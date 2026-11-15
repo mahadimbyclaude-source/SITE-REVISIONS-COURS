@@ -1,0 +1,68 @@
+---
+// « Exercices personnalisés » d'une matière (ex. /premiere/maths/exercices-personnalises/) :
+// les exercices créés par l'élève, lus dans son navigateur et affichés côté client, chacun
+// avec les chapitres qu'il utilise. Accessible depuis la liste des chapitres de la matière.
+// Page non indexée et exclue de la recherche (aucun data-pagefind-body).
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import DonneesChapitres from '../../../components/DonneesChapitres.astro';
+import Fil from '../../../components/Fil.astro';
+import { CLASSES, MATIERES, urlClasse, urlMatiere, type Classe, type Matiere } from '../../../lib/catalogue';
+import { chapitresDe } from '../../../lib/contenu';
+
+export const getStaticPaths = (async () => {
+  const chemins = [];
+  for (const classe of CLASSES) {
+    for (const matiere of MATIERES) {
+      if ((await chapitresDe(classe.slug, matiere.slug)).length) {
+        chemins.push({ params: { classe: classe.slug, matiere: matiere.slug }, props: { classe, matiere } });
+      }
+    }
+  }
+  return chemins;
+}) satisfies GetStaticPaths;
+
+const { classe, matiere } = Astro.props as { classe: Classe; matiere: Matiere };
+---
+
+<Base
+  titre={`Exercices personnalisés · ${matiere.court} ${classe.nom}`}
+  description="Tes exercices personnels, stockés dans ce navigateur."
+  noindex
+>
+  <Fil
+    elements={[
+      { nom: classe.nom, url: urlClasse(classe.slug) },
+      { nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) },
+      { nom: 'Exercices personnalisés' },
+    ]}
+  />
+  <section class="intro intro--compacte">
+    <p class="surtitre">{classe.nom} · {matiere.court}</p>
+    <h1>Exercices personnalisés</h1>
+    <p class="chapeau">
+      Les exercices que tu as créés, avec les chapitres qu’ils utilisent. Ils restent privés, dans ce
+      navigateur.
+    </p>
+    <p class="liens-perso">
+      <a href="/mes-exercices/editer/">Créer un exercice</a>
+      <a href="/mes-exercices/">Gérer mes exercices</a>
+      <a href="/mes-exercices/fiche/">Fiche : écrire un exercice</a>
+    </p>
+  </section>
+
+  <p class="perso-alerte" data-perso-bloque hidden>
+    Ton navigateur bloque le stockage local : tes exercices personnalisés ne peuvent pas être affichés ici.
+  </p>
+  <div class="perso-vide-onglet" data-perso-vide hidden>
+    <p class="vide">Tu n’as pas encore créé d’exercice en {matiere.court} de {classe.nom}.</p>
+    <a class="bouton" href="/mes-exercices/editer/">Créer un exercice</a>
+  </div>
+  <div data-exercices-perso data-classe={classe.slug} data-matiere={matiere.slug} hidden></div>
+  <DonneesChapitres />
+</Base>
+
+<script>
+  import { remplirExercicesPerso } from '../../../lib/perso/injection';
+  remplirExercicesPerso();
+</script>

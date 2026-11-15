@@ -1,0 +1,240 @@
+---
+// Fiche « Écrire un exercice » : les symboles ($, &, \\…), le texte, les boutons de
+// l'éditeur, la structure d'un exercice et les erreurs fréquentes. Exemples rendus au build.
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import GuideFormules from '../../components/GuideFormules.astro';
+import { rendreMarkdown } from '../../lib/markdown';
+import { codeEnHtml } from '../../lib/perso/outils';
+
+// Dans les textes, ⟪…⟫ = ce que l'élève tape (police de code).
+const SYMBOLES = [
+  {
+    symbole: '$',
+    role: 'Ouvre et ferme une formule au milieu d’une phrase. Il en faut toujours deux : un au début, un à la fin.',
+    exemple: 'La dérivée vaut $2x + 3$.',
+  },
+  {
+    symbole: '$$',
+    role: 'Ouvre et ferme une formule centrée, seule sur sa ligne. Chaque ⟪$$⟫ s’écrit sur une ligne à part.',
+    exemple: '$$\nx^2 = 4\n$$',
+  },
+  {
+    symbole: '\\',
+    role: 'Commence une commande : ⟪\\dfrac⟫ (fraction), ⟪\\sqrt⟫ (racine), ⟪\\leq⟫ (inférieur ou égal), ⟪\\infty⟫ (infini)…',
+    exemple: '$\\sqrt{2} \\leq 2$',
+  },
+  {
+    symbole: '{ }',
+    role: 'Regroupent plusieurs caractères : ce qu’une commande utilise, ou une puissance ou un indice de plus d’un caractère.',
+    exemple: '$\\dfrac{1}{x}$ et $x^{10}$',
+  },
+  { symbole: '^', role: 'Met en exposant : une puissance.', exemple: '$x^3$' },
+  { symbole: '_', role: 'Met en indice : ⟪u_n⟫, ⟪x_1⟫, ⟪u_{n+1}⟫.', exemple: '$u_{n+1} = 2u_n$' },
+  {
+    symbole: '&',
+    role: 'Dans un tableau (de signes, de variations) ou un système : sépare deux cases d’une même ligne.',
+  },
+  { symbole: '\\\\', role: 'Dans un tableau ou un système : termine la ligne, la suite va sur la ligne suivante.' },
+  { symbole: '\\hline', role: 'Dans un tableau : trace un trait horizontal entre deux lignes.' },
+  { symbole: '```', role: 'Trois accents graves : ouvrent et ferment un bloc de code Python (voir plus bas).' },
+  {
+    symbole: '**',
+    role: 'Hors formule : met du texte en gras. Dans une correction, ⟪**1.**⟫ numérote la réponse à la question 1.',
+    exemple: '**1.** On calcule la dérivée.',
+  },
+  { symbole: '1.', role: 'En début de ligne : une question numérotée.', exemple: '1. Calculer $f(0)$.\n2. Conclure.' },
+  { symbole: '-', role: 'En début de ligne : une puce (liste sans numéros).', exemple: '- si $x > 0$ ;\n- si $x < 0$.' },
+];
+const symboles = await Promise.all(
+  SYMBOLES.map(async (s) => ({ ...s, rendu: s.exemple ? await rendreMarkdown(s.exemple) : undefined })),
+);
+
+const TEXTE = [
+  'Soit $f(x) = x^2 - 4x + 1$ définie sur $\\R$.',
+  '',
+  '1. Calculer $f\'(x)$.',
+  '2. Étudier les variations de $f$.',
+  '   1. Signe de $f\'(x)$.',
+  '   2. Tableau de variations.',
+  '3. **Conclure** sur le minimum de $f$.',
+].join('\n');
+const texteRendu = await rendreMarkdown(TEXTE);
+
+const ERREURS = [
+  {
+    eviter: '$x^2 + 1',
+    ecrire: '$x^2 + 1$',
+    pourquoi: 'Une formule ouverte doit être fermée, sinon les symboles s’affichent tels quels.',
+  },
+  {
+    eviter: '1/2',
+    ecrire: '\\dfrac{1}{2}',
+    pourquoi: 'Sur le site, une fraction s’écrit avec une barre horizontale.',
+  },
+  {
+    eviter: '0.5',
+    ecrire: '0,5',
+    pourquoi: 'La virgule s’écrit normalement : le site l’affiche correctement dans les formules.',
+  },
+  {
+    eviter: 'x^10',
+    ecrire: 'x^{10}',
+    pourquoi: 'Sans accolades, seul le premier caractère passe en exposant.',
+  },
+  {
+    eviter: '\\dfrac{1}{2',
+    ecrire: '\\dfrac{1}{2}',
+    pourquoi: 'Chaque accolade ouverte doit être fermée : l’aperçu signale alors « Formule LaTeX incorrecte ».',
+  },
+  {
+    eviter: 'f & & + & 0 \\\\',
+    ecrire: 'f & & + & 0 & \\\\',
+    pourquoi: 'Dans un tableau, toutes les lignes doivent avoir le même nombre de cases.',
+  },
+];
+---
+
+<Base titre="Fiche : écrire un exercice" description="Comment écrire un exercice personnel : formules, symboles et structure." noindex>
+  <Fil elements={[{ nom: 'Mes exercices', url: '/mes-exercices/' }, { nom: 'Fiche : écrire un exercice' }]} />
+  <section class="intro intro--compacte">
+    <p class="surtitre">Mes exercices</p>
+    <h1>Fiche : écrire un exercice</h1>
+    <p class="chapeau">
+      Dans l’éditeur, le texte et les formules s’écrivent avec quelques symboles. Cette fiche explique à quoi
+      ils servent, avec des exemples : à gauche ce que tu écris, à droite ce qui s’affiche sur le site.
+    </p>
+    <div class="perso-actions">
+      <a class="bouton" href="/mes-exercices/editer/">Créer un exercice</a>
+      <a class="bouton bouton--contour" href="/mes-exercices/">Mes exercices</a>
+    </div>
+  </section>
+
+  <nav class="sommaire-fiche" aria-label="Sommaire de la fiche">
+    <ol>
+      <li><a href="#symboles">Les symboles à connaître</a></li>
+      <li><a href="#texte">Écrire le texte et les questions</a></li>
+      <li><a href="#boutons">Les boutons de l’éditeur, avec exemples</a></li>
+      <li><a href="#structure">Construire un bon exercice</a></li>
+      <li><a href="#erreurs">Les erreurs fréquentes</a></li>
+    </ol>
+  </nav>
+
+  <article class="fiche-perso">
+    <section id="symboles">
+      <h2>Les symboles à connaître</h2>
+      <p>
+        Une formule s’écrit entre des <code>$</code>. À l’intérieur, les commandes commencent par
+        <code>\</code> et les accolades regroupent ce qu’elles utilisent.
+      </p>
+      <div class="tableau-defilant">
+        <table class="table-symboles">
+          <thead>
+            <tr><th>Symbole</th><th>À quoi il sert</th><th>Exemple écrit</th><th>Résultat</th></tr>
+          </thead>
+          <tbody>
+            {
+              symboles.map((s) => (
+                <tr>
+                  <td><code class="symbole">{s.symbole}</code></td>
+                  <td set:html={codeEnHtml(s.role)} />
+                  <td>{s.exemple ? <pre><code>{s.exemple}</code></pre> : <span class="vide">voir les tableaux plus bas</span>}</td>
+                  <td>{s.rendu ? <div class="prose rendu-symbole" set:html={s.rendu} /> : <span class="vide">—</span>}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="texte">
+      <h2>Écrire le texte et les questions</h2>
+      <ul>
+        <li>Une ligne vide sépare deux paragraphes.</li>
+        <li>Les questions s’écrivent en liste numérotée : <code>1.</code>, <code>2.</code>… en début de ligne.</li>
+        <li>
+          Pour des sous-questions, décale la ligne de trois espaces et numérote-la aussi : le site les affiche
+          a., b., c.
+        </li>
+        <li>Deux astérisques de chaque côté mettent en gras : <code>**Conclure**</code>.</li>
+      </ul>
+      <div class="aide-exemple">
+        <div>
+          <p class="aide-exemple-titre">Ce que tu écris</p>
+          <pre><code>{TEXTE}</code></pre>
+        </div>
+        <div>
+          <p class="aide-exemple-titre">Ce que ça donne</p>
+          <div class="prose aide-exemple-rendu" set:html={texteRendu} />
+        </div>
+      </div>
+    </section>
+
+    <section id="boutons">
+      <h2>Les boutons de l’éditeur, avec exemples</h2>
+      <p>
+        Au-dessus de chaque zone de texte, des boutons insèrent un modèle à compléter. Voici ce que fait
+        chacun, puis un aide-mémoire des symboles les plus courants.
+      </p>
+      <div class="aide-formules-contenu">
+        <GuideFormules />
+      </div>
+    </section>
+
+    <section id="structure">
+      <h2>Construire un bon exercice</h2>
+      <ul>
+        <li>
+          <strong>Titre.</strong> Court, sans deux-points. Une formule est possible entre deux
+          <code>$</code>.
+        </li>
+        <li>
+          <strong>Chapitres.</strong> Le chapitre principal range l’exercice ; coche aussi les autres chapitres
+          utilisés. Tes exercices se retrouvent dans « Exercices personnalisés », sur la page de la matière à
+          côté des chapitres : chacun y indique les chapitres qu’il utilise.
+        </li>
+        <li>
+          <strong>Type.</strong> Un exercice d’application travaille une seule méthode (notion, difficulté
+          Facile ou Moyen). Un exo type contrôle enchaîne plusieurs questions (difficulté Moyen à Très
+          difficile, avec une durée estimée).
+        </li>
+        <li><strong>Énoncé.</strong> Les données, puis les questions numérotées.</li>
+        <li>
+          <strong>Indices.</strong> Au moins deux, du plus général au plus précis. Le site ajoute lui-même
+          les étiquettes « piste générale » et « plus précis ».
+        </li>
+        <li>
+          <strong>Correction.</strong> Rédigée : une réponse par question, qui commence par
+          <code>**1.**</code>, <code>**2.**</code>…, avec les calculs et une phrase de conclusion.
+        </li>
+      </ul>
+    </section>
+
+    <section id="erreurs">
+      <h2>Les erreurs fréquentes</h2>
+      <div class="tableau-defilant">
+        <table class="table-symboles">
+          <thead>
+            <tr><th>À éviter</th><th>À écrire</th><th>Pourquoi</th></tr>
+          </thead>
+          <tbody>
+            {
+              ERREURS.map((e) => (
+                <tr>
+                  <td><code>{e.eviter}</code></td>
+                  <td><code>{e.ecrire}</code></td>
+                  <td>{e.pourquoi}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>
+        En Python, garde les espaces au début des lignes : ils font partie du programme. Et en cas de doute,
+        regarde l’aperçu : il affiche le résultat exactement comme sur le site.
+      </p>
+    </section>
+  </article>
+</Base>

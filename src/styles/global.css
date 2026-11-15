@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  /* Le site reste clair : formulaires lisibles même si le système est en mode sombre. */
+  color-scheme: light;
   --bleu-900: #0b1f3a;
   --bleu-800: #12305a;
   --bleu-700: #1b4079;
@@ -34,6 +36,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* L'attribut hidden l'emporte toujours, même sur un display: flex ou grid. */
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -242,6 +249,21 @@ p {
   color: var(--texte-doux);
 }
 
+/* Lien discret vers « Mes exercices » (icône seule sur téléphone). */
+.entete-nav .lien-perso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.entete-nav .lien-perso svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
 @media (max-width: 34rem) {
   .btn-recherche-texte,
   .btn-recherche kbd {
@@ -250,6 +272,23 @@ p {
 
   .btn-recherche {
     padding: 0.5rem;
+  }
+
+  .lien-perso-texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .entete-interieur {
+    gap: 0.4rem;
+  }
+
+  .entete-nav {
+    gap: 0.25rem;
   }
 }
 
@@ -1497,4 +1536,749 @@ details.bloc--demonstration[open] > summary {
 .chapitre-compact--en-avant {
   border: 2px solid var(--jaune-500);
   background: var(--jaune-100);
+}
+
+/* Entrée « Exercices personnalisés », à la suite des chapitres. */
+.chapitres-compacts--suite {
+  margin-top: 0.5rem;
+}
+
+.chapitre-compact--perso {
+  border-style: dashed;
+  background: var(--bleu-50);
+}
+
+.chapitre-compact--perso .chapitre-numero svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.chapitre-compact-note {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Mes exercices (exercices perso stockés dans le navigateur)
+   ========================================================================== */
+
+.badge--perso {
+  background: var(--bleu-100);
+  color: var(--bleu-800);
+  border: 1px solid var(--bleu-200);
+}
+
+.intro--compacte {
+  margin: 1.25rem 0 1rem;
+}
+
+.intro--compacte h1 {
+  margin-top: 0.15rem;
+}
+
+.perso-alerte,
+.perso-statut,
+.perso-brouillon {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon-petit);
+  font-size: 0.95rem;
+}
+
+.perso-alerte {
+  background: var(--jaune-100);
+  border: 1px solid var(--jaune-300);
+  color: var(--jaune-texte);
+}
+
+.perso-statut {
+  background: var(--bleu-50);
+  border: 1px solid var(--bleu-100);
+  color: var(--bleu-900);
+}
+
+.perso-brouillon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  background: var(--fond-doux);
+  border: 1px dashed var(--bord);
+}
+
+.perso-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+}
+
+.perso-actions--bas {
+  margin-top: 1.5rem;
+}
+
+.perso-aide,
+.aide {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+}
+
+.perso-aide {
+  margin-bottom: 1.25rem;
+}
+
+.perso-import {
+  position: relative;
+}
+
+.perso-import:focus-within {
+  outline: 3px solid var(--jaune-500);
+  outline-offset: 2px;
+}
+
+.bouton--petit {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  border-width: 1px;
+}
+
+.bouton--danger {
+  background: #fff;
+  border-color: #b4232a;
+  color: #9b1c22;
+}
+
+.bouton--danger:hover {
+  background: #fdf0f0;
+  border-color: #9b1c22;
+  color: #7f161b;
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.perso-vide {
+  padding: 1rem 0;
+}
+
+.perso-groupe {
+  margin-top: 1.5rem;
+}
+
+.perso-chapitre {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.6rem;
+}
+
+.perso-chapitre a {
+  color: var(--bleu-900);
+  text-decoration: none;
+}
+
+.perso-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.perso-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon-petit);
+  background: #fff;
+}
+
+.perso-ligne-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.perso-ligne-titre {
+  font-weight: 700;
+  color: var(--bleu-900);
+  text-decoration: none;
+}
+
+.perso-ligne-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.perso-ligne-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.perso-dialogue {
+  width: min(32rem, calc(100vw - 2rem));
+  border: 0;
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  box-shadow: 0 20px 60px rgb(11 31 58 / 0.35);
+}
+
+.perso-dialogue::backdrop {
+  background: rgb(11 31 58 / 0.55);
+}
+
+.perso-dialogue h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.perso-dialogue-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Page « Exercices personnalisés » d'une matière. */
+.liens-perso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+.perso-vide-onglet {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.perso-vide-onglet .vide {
+  margin: 0;
+}
+
+/* --- Éditeur ------------------------------------------------------------- */
+
+.editeur {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 72rem) {
+  .editeur {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: min(76rem, calc(100vw - 2rem));
+    margin-left: calc(50% - min(38rem, 50vw - 1rem));
+  }
+
+  .editeur-apercu {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+.editeur-formulaire {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ > label,
+.champ > legend {
+  font-weight: 700;
+  color: var(--bleu-900);
+  padding: 0;
+}
+
+.champ[hidden] {
+  display: none;
+}
+
+.editeur input[type='text'],
+.editeur input[type='number'],
+.editeur select,
+.editeur textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--texte);
+  background: #fff;
+  border: 1px solid var(--bleu-200);
+  border-radius: var(--rayon-petit);
+  padding: 0.55rem 0.7rem;
+}
+
+.editeur textarea {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+  font-variant-ligatures: none;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.editeur input:focus,
+.editeur select:focus,
+.editeur textarea:focus {
+  outline: 3px solid var(--jaune-400);
+  outline-offset: 0;
+  border-color: var(--bleu-600);
+}
+
+.choix-type,
+.cases-chapitres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.cases-chapitres {
+  flex-direction: column;
+}
+
+.choix-type label,
+.case-chapitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.barre-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.outil {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: var(--fond-doux);
+  color: var(--bleu-800);
+  cursor: pointer;
+}
+
+.outil:hover:not(:disabled) {
+  background: var(--jaune-100);
+  border-color: var(--jaune-300);
+}
+
+.outil:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.outil--danger {
+  color: #9b1c22;
+}
+
+.liste-indices-editeur {
+  list-style: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.indice-editeur {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem;
+  border: 1px solid var(--jaune-200);
+  border-left: 4px solid var(--jaune-500);
+  border-radius: var(--rayon-petit);
+  background: var(--jaune-100);
+}
+
+.indice-editeur-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.indice-editeur-entete label {
+  font-weight: 700;
+  color: var(--jaune-texte);
+}
+
+.indice-editeur-boutons {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.validation {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon-petit);
+  background: var(--jaune-100);
+  border: 1px solid var(--jaune-300);
+  color: var(--jaune-texte);
+  font-size: 0.92rem;
+}
+
+.validation--ok {
+  background: var(--bleu-50);
+  border-color: var(--bleu-100);
+  color: var(--bleu-900);
+}
+
+.validation-titre {
+  margin: 0;
+  font-weight: 700;
+}
+
+.validation ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.validation ul:empty {
+  display: none;
+}
+
+.editeur-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.apercu-titre {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.editeur-apercu .exercices {
+  margin-top: 0.75rem;
+}
+
+/* --- Explications des boutons de formules ------------------------------- */
+
+.outil--aide {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: #fff;
+  border-style: dashed;
+}
+
+.aide-outil {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--rayon-petit);
+  background: var(--bleu-50);
+  border: 1px solid var(--bleu-100);
+  font-size: 0.88rem;
+  color: var(--texte);
+}
+
+.aide-outil p {
+  margin: 0;
+}
+
+.aide-outil-liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.4rem !important;
+}
+
+.aide-outil code,
+.aide-formules code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+  font-variant-ligatures: none;
+  font-size: 0.9em;
+  background: #fff;
+  border: 1px solid var(--bleu-100);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.aide-formules {
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: #fff;
+  padding: 0.6rem 1rem;
+}
+
+.aide-formules > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--bleu-900);
+}
+
+.aide-formules[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+.aide-formules-contenu {
+  font-size: 0.95rem;
+}
+
+.aide-formules-contenu > p {
+  color: var(--texte-doux);
+}
+
+.aide-outil-section {
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--bord);
+}
+
+.aide-outil-section h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.aide-outil-section ul {
+  margin: 0.3rem 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.aide-outil-section li {
+  margin: 0.25rem 0;
+}
+
+.aide-exemple {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.aide-exemple > div {
+  min-width: 0;
+}
+
+.aide-exemple-titre {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bleu-600);
+}
+
+.aide-exemple pre {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  overflow-x: auto;
+  background: var(--bleu-900);
+  color: #e8eef8;
+  border-radius: var(--rayon-petit);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.aide-exemple pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  overflow-wrap: normal;
+}
+
+.aide-exemple-rendu {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon-petit);
+  background: var(--fond-doux);
+  --fond-local: var(--fond-doux);
+}
+
+.aide-exemple-rendu p {
+  margin: 0;
+}
+
+.aide-memoire {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.aide-memoire th,
+.aide-memoire td {
+  border: 1px solid var(--bord);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.aide-memoire th {
+  background: var(--bleu-50);
+  color: var(--bleu-900);
+}
+
+/* Exemple large (tableau de variations) : code puis résultat, l'un sous l'autre. */
+.aide-exemple--large {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Aide-mémoire : les commandes restent sur une ligne, le tableau défile si besoin. */
+.aide-memoire td:first-child code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.aide-memoire td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* Champs de l'éditeur (désactivés le temps du chargement de l'exercice). */
+.editeur-champs {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.perso-ligne-chapitres {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.cases-groupe {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bleu-600);
+}
+
+.cases-groupe:first-child {
+  margin-top: 0;
+}
+
+/* --- Fiche « Écrire un exercice » ---------------------------------------- */
+
+.chapeau-petit {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+}
+
+.sommaire-fiche {
+  margin: 0 0 1.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--fond-doux);
+}
+
+.sommaire-fiche ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.sommaire-fiche li {
+  margin: 0.2rem 0;
+}
+
+.fiche-perso > section + section {
+  margin-top: 2.5rem;
+}
+
+.fiche-perso h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--bleu-100);
+}
+
+.fiche-perso code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+  font-variant-ligatures: none;
+  font-size: 0.9em;
+  background: var(--bleu-50);
+  border: 1px solid var(--bleu-100);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+
+.fiche-perso pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.table-symboles {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.table-symboles th,
+.table-symboles td {
+  border: 1px solid var(--bord);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-symboles th {
+  background: var(--bleu-50);
+  color: var(--bleu-900);
+}
+
+.table-symboles td:first-child code,
+.table-symboles td:nth-child(2) code {
+  white-space: nowrap;
+}
+
+.table-symboles .symbole {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bleu-900);
+}
+
+.table-symboles pre {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--fond-doux);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.rendu-symbole > :first-child {
+  margin-top: 0;
+}
+
+.rendu-symbole > :last-child {
+  margin-bottom: 0;
+}
+
+.rendu-symbole .katex-display {
+  margin: 0;
 }

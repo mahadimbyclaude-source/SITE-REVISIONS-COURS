@@ -1,0 +1,209 @@
+---
+// « Mes exercices » : liste des exercices perso (stockés dans le navigateur),
+// avec sauvegarde (.json) et restauration. Page non référencée et non indexée.
+import Base from '../../layouts/Base.astro';
+import DonneesChapitres from '../../components/DonneesChapitres.astro';
+import Fil from '../../components/Fil.astro';
+---
+
+<Base titre="Mes exercices" description="Tes exercices personnels, stockés dans ce navigateur." noindex>
+  <Fil elements={[{ nom: 'Mes exercices' }]} />
+  <section class="intro">
+    <h1>Mes exercices</h1>
+    <p class="chapeau">
+      Crée tes propres exercices, avec indices et correction. Ils restent privés : ils sont enregistrés
+      dans ce navigateur, jamais envoyés sur Internet.
+    </p>
+  </section>
+
+  <p class="perso-alerte" data-alerte-stockage hidden>
+    Ton navigateur bloque le stockage local (navigation privée ou réglage de confidentialité). Tes
+    exercices ne peuvent pas être lus ni enregistrés ici.
+  </p>
+
+  <div class="perso-actions" data-actions>
+    <a class="bouton" href="/mes-exercices/editer/">Nouvel exercice</a>
+    <button type="button" class="bouton bouton--contour" data-exporter>Exporter (sauvegarde .json)</button>
+    <label class="bouton bouton--contour perso-import">
+      Importer
+      <input type="file" accept=".json,application/json" data-importer class="sr-only" />
+    </label>
+    <a class="bouton bouton--contour" href="/mes-exercices/fiche/">Fiche : écrire un exercice</a>
+  </div>
+  <p class="perso-aide">
+    Le navigateur peut effacer ses données (nettoyage, navigation privée) : exporte régulièrement une
+    sauvegarde pour pouvoir restaurer tes exercices.
+  </p>
+
+  <p class="perso-statut" data-statut role="status" aria-live="polite" hidden></p>
+
+  <div data-liste>
+    <p class="vide">Chargement…</p>
+  </div>
+
+  <dialog class="perso-dialogue" data-dialogue-conflit aria-labelledby="titre-conflit">
+    <form method="dialog">
+      <h2 id="titre-conflit">Exercices déjà présents</h2>
+      <p data-texte-conflit></p>
+      <div class="perso-dialogue-actions">
+        <button class="bouton" value="remplacer">Remplacer par la version importée</button>
+        <button class="bouton bouton--contour" value="garder">Garder mes versions</button>
+        <button class="bouton bouton--contour" value="dupliquer">Garder les deux</button>
+        <button class="bouton bouton--contour" value="annuler">Annuler l’import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <DonneesChapitres />
+</Base>
+
+<script>
+  import { CLASSES, MATIERES } from '../../lib/catalogue';
+  import { htmlBadge } from '../../lib/exercice-html';
+  import { echapperHtml } from '../../lib/texte';
+  import { lireCatalogue, nommerChapitresUtilises } from '../../lib/perso/catalogue';
+  import { analyserImport, appliquerImport, sauvegardeJson, telecharger, type ChoixConflit } from '../../lib/perso/echange';
+  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { rendreEnLignePerso } from '../../lib/perso/rendu';
+  import { ecrireExercices, lireExercices, stockageDisponible, supprimerExercice } from '../../lib/perso/stockage';
+  import { NOMS_TYPES, type ExercicePerso } from '../../lib/perso/types';
+
+  const catalogue = lireCatalogue();
+  const cles = new Set(catalogue.map((c) => c.cle));
+  const liste = document.querySelector<HTMLElement>('[data-liste]')!;
+  const statut = document.querySelector<HTMLElement>('[data-statut]')!;
+
+  function annoncer(message: string) {
+    statut.textContent = message;
+    statut.hidden = false;
+  }
+
+  function ligne(exo: ExercicePerso) {
+    const id = encodeURIComponent(exo.id);
+    return (
+      `<li class="perso-ligne" data-id="${echapperHtml(exo.id)}">` +
+      `<div class="perso-ligne-info"><a class="perso-ligne-titre" href="/mes-exercices/voir/?id=${id}">${rendreEnLignePerso(exo.titre)}</a>` +
+      `<span class="perso-ligne-meta">${NOMS_TYPES[exo.type]} ${htmlBadge(exo.difficulte)}</span>` +
+      `<span class="perso-ligne-chapitres">Chapitres utilisés : ${nommerChapitresUtilises(catalogue, exo)
+        .map((c) => echapperHtml(c.titre))
+        .join(' + ')}</span></div>` +
+      `<div class="perso-ligne-actions">` +
+      `<a class="bouton bouton--contour bouton--petit" href="/mes-exercices/voir/?id=${id}">Voir</a>` +
+      `<a class="bouton bouton--contour bouton--petit" href="/mes-exercices/editer/?id=${id}">Modifier</a>` +
+      `<button type="button" class="bouton bouton--contour bouton--petit" data-md>Exporter en .md</button>` +
+      `<button type="button" class="bouton bouton--danger bouton--petit" data-supprimer>Supprimer</button>` +
+      `</div></li>`
+    );
+  }
+
+  function afficher() {
+    const exercices = lireExercices();
+    if (!exercices.length) {
+      liste.innerHTML =
+        '<p class="vide perso-vide">Tu n’as pas encore créé d’exercice. Commence par « Nouvel exercice ».</p>';
+      return;
+    }
+    let html = '';
+    // Classe › matière › chapitre, dans l'ordre du site.
+    for (const classe of CLASSES) {
+      for (const matiere of MATIERES) {
+        const chapitres = catalogue.filter((c) => c.classe === classe.slug && c.matiere === matiere.slug);
+        const blocs = chapitres
+          .map((c) => {
+            const exos = exercices
+              .filter((e) => e.chapitre === c.cle)
+              .sort((a, b) => a.cree_le.localeCompare(b.cree_le));
+            return exos.length
+              ? `<h3 class="perso-chapitre"><a href="${c.url}">${c.numero}. ${echapperHtml(c.titre)}</a></h3>` +
+                  `<ul class="perso-liste">${exos.map(ligne).join('')}</ul>`
+              : '';
+          })
+          .join('');
+        if (blocs) html += `<section class="perso-groupe"><h2 class="section-titre">${classe.nom} · ${matiere.court}</h2>${blocs}</section>`;
+      }
+    }
+    const orphelins = exercices.filter((e) => !cles.has(e.chapitre));
+    if (orphelins.length) {
+      html +=
+        '<section class="perso-groupe"><h2 class="section-titre">Chapitre introuvable</h2>' +
+        `<ul class="perso-liste">${orphelins.map(ligne).join('')}</ul></section>`;
+    }
+    liste.innerHTML = html;
+  }
+
+  if (!stockageDisponible()) {
+    document.querySelector<HTMLElement>('[data-alerte-stockage]')!.hidden = false;
+    document.querySelector<HTMLElement>('[data-actions]')!.hidden = true;
+    liste.innerHTML = '';
+  } else {
+    afficher();
+  }
+
+  liste.addEventListener('click', (evt) => {
+    const cible = evt.target as HTMLElement;
+    const ligneEl = cible.closest<HTMLElement>('[data-id]');
+    if (!ligneEl) return;
+    const exo = lireExercices().find((e) => e.id === ligneEl.dataset.id);
+    if (!exo) return;
+    if (cible.closest('[data-supprimer]')) {
+      if (!confirm(`Supprimer définitivement l’exercice « ${exo.titre} » ?`)) return;
+      if (supprimerExercice(exo.id)) {
+        afficher();
+        annoncer(`Exercice « ${exo.titre} » supprimé.`);
+      }
+    } else if (cible.closest('[data-md]')) {
+      const { nom, contenu } = exerciceEnMarkdown(exo);
+      telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+    }
+  });
+
+  document.querySelector('[data-exporter]')!.addEventListener('click', () => {
+    const exercices = lireExercices();
+    const { nom, contenu } = sauvegardeJson(exercices);
+    telecharger(nom, contenu, 'application/json');
+    annoncer(`Sauvegarde téléchargée : ${exercices.length} exercice${exercices.length > 1 ? 's' : ''}.`);
+  });
+
+  const dialogue = document.querySelector<HTMLDialogElement>('[data-dialogue-conflit]')!;
+  function demanderChoix(n: number): Promise<ChoixConflit | 'annuler'> {
+    document.querySelector('[data-texte-conflit]')!.textContent =
+      n > 1
+        ? `${n} exercices de la sauvegarde existent déjà ici avec un contenu différent. Que veux-tu faire ?`
+        : 'Un exercice de la sauvegarde existe déjà ici avec un contenu différent. Que veux-tu faire ?';
+    dialogue.returnValue = 'annuler';
+    dialogue.showModal();
+    return new Promise((resolve) =>
+      dialogue.addEventListener('close', () => resolve(dialogue.returnValue as ChoixConflit | 'annuler'), {
+        once: true,
+      }),
+    );
+  }
+
+  const champImport = document.querySelector<HTMLInputElement>('[data-importer]')!;
+  champImport.addEventListener('change', async () => {
+    const fichier = champImport.files?.[0];
+    champImport.value = '';
+    if (!fichier) return;
+    try {
+      const existants = lireExercices();
+      const analyse = analyserImport(await fichier.text(), existants, cles);
+      let choix: ChoixConflit | 'annuler' = 'garder';
+      if (analyse.conflits.length) choix = await demanderChoix(analyse.conflits.length);
+      if (choix === 'annuler') return annoncer('Import annulé.');
+      const { exercices, resume: r } = appliquerImport(existants, analyse, choix);
+      if (!ecrireExercices(exercices)) return annoncer('Import impossible : le stockage du navigateur est plein ou bloqué.');
+      afficher();
+      const parties = [
+        `${r.ajoutes} ajouté${r.ajoutes > 1 ? 's' : ''}`,
+        r.remplaces && `${r.remplaces} remplacé${r.remplaces > 1 ? 's' : ''}`,
+        r.dupliques && `${r.dupliques} copié${r.dupliques > 1 ? 's' : ''} en double`,
+        r.conserves && `${r.conserves} conservé${r.conserves > 1 ? 's' : ''} tel${r.conserves > 1 ? 's' : ''} quel${r.conserves > 1 ? 's' : ''}`,
+        r.identiques && `${r.identiques} déjà présent${r.identiques > 1 ? 's' : ''}`,
+        r.invalides && `${r.invalides} ignoré${r.invalides > 1 ? 's' : ''} (incomplet${r.invalides > 1 ? 's' : ''} ou invalide${r.invalides > 1 ? 's' : ''})`,
+      ].filter(Boolean);
+      annoncer(`Import terminé : ${parties.join(', ')}.`);
+    } catch (e) {
+      annoncer((e as Error).message);
+    }
+  });
+</script>

@@ -8,6 +8,7 @@ import rehypeStringify from 'rehype-stringify';
 import katex from 'katex';
 import { katexOptions } from './math/katex-options.mjs';
 import { rehypePlugins, remarkPlugins } from './math/plugins.mjs';
+import { echapperHtml } from './texte';
 
 const processeur = unified()
   .use(remarkParse)
@@ -26,8 +27,7 @@ export async function rendreMarkdownEnLigne(source: string): Promise<string> {
   return (await rendreMarkdown(source)).trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
 }
 
-export const echapperHtml = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+export { echapperHtml };
 
 /** Texte de titre dont les formules sont notées ⟦LaTeX⟧ (sommaire) → HTML avec KaTeX. */
 export function rendreTitreAvecFormules(texte: string): string {

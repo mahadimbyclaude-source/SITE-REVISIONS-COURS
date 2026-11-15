@@ -1,0 +1,24 @@
+---
+// Catalogue des chapitres (généré au build depuis la collection), lu par les scripts
+// de « Mes exercices » : liste déroulante des chapitres, liens, notions proposées.
+import { classeParSlug, matiereParSlug, urlChapitre } from '../lib/catalogue';
+import { tousLesChapitres } from '../lib/contenu';
+import type { ChapitreCatalogue } from '../lib/perso/types';
+
+const chapitres = await tousLesChapitres();
+const catalogue: ChapitreCatalogue[] = chapitres.map((c) => ({
+  cle: `${c.classe}/${c.matiere}/${c.slug}`,
+  classe: c.classe,
+  classeNom: classeParSlug(c.classe)?.nom ?? c.classe,
+  matiere: c.matiere,
+  matiereCourt: matiereParSlug(c.matiere)?.court ?? c.matiere,
+  slug: c.slug,
+  titre: c.titre,
+  numero: c.numero,
+  url: urlChapitre(c.classe, c.matiere, c.slug),
+  notions: [...new Set(c.application.map((e) => (e.data.type === 'application' ? e.data.notion : '')).filter(Boolean))],
+}));
+const json = JSON.stringify(catalogue).replace(/</g, '\\u003c');
+---
+
+<script type="application/json" id="catalogue-chapitres" set:html={json} />

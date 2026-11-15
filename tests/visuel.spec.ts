@@ -19,11 +19,14 @@ function pages(dossier = DIST): string[] {
   });
 }
 
+// Exercices du site (les cartes perso de « Mes exercices » ont leurs propres tests).
+const EXO_SITE = 'article.exo:not([data-exercice-perso])';
+
 const LATEX_BRUT = /\\[a-zA-Z]{2,}|\$|⟦|⟧/;
 
 async function toutDeplier(page: Page) {
   // Indices : un clic par indice, jusqu'à ce que le bouton soit désactivé.
-  for (const bouton of await page.locator('.btn-indice').all()) {
+  for (const bouton of await page.locator(`${EXO_SITE} .btn-indice`).all()) {
     while (await bouton.isEnabled()) await bouton.click();
   }
   // Corrections, démonstrations, sommaire.
@@ -42,19 +45,18 @@ for (const url of liste) {
 
     // 0. Avant toute action : corrections fermées, indices masqués, et un clic
     //    sur « Indice » n'affiche qu'un seul indice. Durée affichée sur les exos type contrôle.
-    for (const exo of await page.locator('article.exo').all()) {
+    for (const exo of await page.locator(EXO_SITE).all()) {
       await expect(exo.locator('details.correction')).not.toHaveAttribute('open', /.*/);
       await expect(exo.locator('.correction-contenu')).toBeHidden();
       await expect(exo.locator('.indice:visible')).toHaveCount(0);
     }
-    const premierBouton = page.locator('.btn-indice').first();
-    if (await premierBouton.count()) {
-      const exo = page.locator('article.exo').filter({ has: premierBouton });
-      await premierBouton.click();
-      await expect(exo.locator('.indice:visible')).toHaveCount(1);
+    const premierExo = page.locator(EXO_SITE).filter({ has: page.locator('.btn-indice') }).first();
+    if (await premierExo.count()) {
+      await premierExo.locator('.btn-indice').click();
+      await expect(premierExo.locator('.indice:visible')).toHaveCount(1);
     }
     if (url.endsWith('/exos-controle/')) {
-      for (const exo of await page.locator('article.exo').all()) {
+      for (const exo of await page.locator(EXO_SITE).all()) {
         await expect(exo.locator('.exo-meta')).toContainText('Durée estimée');
       }
     }
@@ -65,7 +67,15 @@ for (const url of liste) {
     await expect(page.locator('.katex-error')).toHaveCount(0);
 
     // 2. Aucun LaTeX brut dans le texte visible (indices et corrections dépliés).
-    const texte = await page.evaluate(() => document.body.innerText);
+    //    Le code et les zones de saisie (aide de l'éditeur « Mes exercices ») sont exclus.
+    const texte = await page.evaluate(() => {
+      const exclus = [...document.querySelectorAll<HTMLElement>('code, pre, textarea')];
+      const affichages = exclus.map((el) => el.style.display);
+      exclus.forEach((el) => (el.style.display = 'none'));
+      const visible = document.body.innerText;
+      exclus.forEach((el, i) => (el.style.display = affichages[i]));
+      return visible;
+    });
     const brut = texte.match(LATEX_BRUT);
     expect(brut, `LaTeX brut visible : « ${texte.slice(Math.max(0, (brut?.index ?? 0) - 40), (brut?.index ?? 0) + 40)} »`).toBeNull();
 
@@ -84,7 +94,12 @@ for (const url of liste) {
     );
     expect(svgVides, 'Accents ou flèches KaTeX invisibles').toEqual([]);
     if (await page.locator('.katex').count()) {
-      expect(await page.evaluate(() => document.fonts.check('16px KaTeX_Main'))).toBe(true);
+      // La police peut ne commencer à charger qu'au dépliage (guide de l'éditeur) : on la demande.
+      const policeChargee = await page.evaluate(async () => {
+        await document.fonts.load('16px KaTeX_Main');
+        return document.fonts.check('16px KaTeX_Main');
+      });
+      expect(policeChargee).toBe(true);
     }
 
     // 4. Les formules larges défilent dans leur cadre : la page ne déborde pas.
@@ -98,15 +113,16 @@ for (const url of liste) {
     const verifierLien = async (lien: ReturnType<Page['locator']>, attendu: string) => {
       await expect(lien).toHaveAttribute('target', '_blank');
       await expect(lien).toHaveAttribute('rel', 'noopener noreferrer');
-      const href = new URL((await lien.getAttribute('href'))!);
-      expect(href.origin + href.pathname).toBe(FORMULAIRE_RETOURS.url);
-      expect(href.searchParams.get(FORMULAIRE_RETOURS.champs.page)).toBe(attendu);
+      const href = async () => new URL((await lien.getAttribute('href'))!);
+      expect((await href()).origin + (await href()).pathname).toBe(FORMULAIRE_RETOURS.url);
+      // L'URL complète est posée par un script après le chargement : on lui laisse le temps.
+      await expect.poll(async () => (await href()).searchParams.get(FORMULAIRE_RETOURS.champs.page)).toBe(attendu);
     };
     const pied = page.locator('footer a[data-retour]');
     await expect(pied).toHaveCount(1);
     await expect(pied).toHaveText(/Signaler une erreur ou faire une suggestion/);
     await verifierLien(pied, pageCourante);
-    for (const exo of await page.locator('article.exo').all()) {
+    for (const exo of await page.locator(EXO_SITE).all()) {
       const lien = exo.locator('a[data-retour]');
       await expect(lien).toHaveCount(1);
       await expect(lien).toHaveText(/Une erreur dans cet exercice\s?\?\s?Signale-la/);
@@ -192,9 +208,14 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     expect(dansLOrdre).toBe(true);
 
     // Autant de chapitres que sur la carte Mathématiques, numérotés 1, 2, 3…
-    await expect(page.locator('.chapitres-compacts > li')).toHaveCount(nbChapitres);
-    const numeros = (await page.locator('.chapitres-compacts .chapitre-numero').allInnerTexts()).map(Number);
+    await expect(page.locator('ol.chapitres-compacts > li')).toHaveCount(nbChapitres);
+    const numeros = (await page.locator('ol.chapitres-compacts .chapitre-numero').allInnerTexts()).map(Number);
     expect(numeros).toEqual(Array.from({ length: nbChapitres }, (_, i) => i + 1));
+    // Juste après la liste : l'entrée « Exercices personnalisés ».
+    await expect(page.locator('ol.chapitres-compacts + ul .chapitre-compact--perso')).toHaveAttribute(
+      'href',
+      '/premiere/maths/exercices-personnalises/',
+    );
     const automatismes = page.locator('.chapitre-compact', { hasText: 'Automatismes' });
     await expect(automatismes).toHaveClass(/chapitre-compact--en-avant/);
     await expect(automatismes).toContainText('Sans calculatrice');

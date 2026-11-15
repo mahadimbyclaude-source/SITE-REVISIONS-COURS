@@ -1,12 +1,23 @@
 ---
 // Page d'une matière dans une classe (ex. /premiere/maths/) : chapitre mis en avant,
-// puis la liste numérotée des chapitres, générée depuis la collection et triée par `ordre`.
+// puis la liste numérotée des chapitres, générée depuis la collection et triée par `ordre`,
+// suivie de l'entrée « Exercices personnalisés » (exercices créés par l'élève).
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import BientotDisponible from '../../../components/BientotDisponible.astro';
 import Fil from '../../../components/Fil.astro';
 import EncartEnAvant from '../../../components/EncartEnAvant.astro';
-import { CLASSES, MATIERES, miseEnAvant, urlChapitre, urlClasse, type Classe, type Matiere } from '../../../lib/catalogue';
+import Icone from '../../../components/Icone.astro';
+import {
+  CLASSES,
+  MATIERES,
+  miseEnAvant,
+  urlChapitre,
+  urlClasse,
+  urlMatiere,
+  type Classe,
+  type Matiere,
+} from '../../../lib/catalogue';
 import { chapitresDe } from '../../../lib/contenu';
 
 export const getStaticPaths = (() =>
@@ -61,6 +72,19 @@ const enAvant = chapitres.filter((c) => miseEnAvant(c));
             );
           })}
         </ol>
+        <ul class="chapitres-compacts chapitres-compacts--suite">
+          <li>
+            <a class="chapitre-compact chapitre-compact--perso" href={`${urlMatiere(classe.slug, matiere.slug)}exercices-personnalises/`}>
+              <span class="chapitre-numero" aria-hidden="true">
+                <Icone nom="perso" />
+              </span>
+              <span class="chapitre-compact-titre">
+                Exercices personnalisés
+                <span class="chapitre-compact-note">Tes exercices, avec les chapitres utilisés</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </>
     ) : (
       <BientotDisponible

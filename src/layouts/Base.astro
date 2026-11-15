@@ -9,10 +9,13 @@ import { SITE } from '../lib/catalogue';
 interface Props {
   titre: string;
   description?: string;
+  /** Page à ne pas référencer par les moteurs de recherche (outils personnels). */
+  noindex?: boolean;
 }
-const { titre, description = SITE.description } = Astro.props;
+const { titre, description = SITE.description, noindex = false } = Astro.props;
 const titreComplet = titre === SITE.nom ? titre : `${titre} · ${SITE.nom}`;
 const surAnnales = Astro.url.pathname.startsWith('/annales');
+const surMesExercices = Astro.url.pathname.startsWith('/mes-exercices');
 ---
 
 <!doctype html>
@@ -24,6 +27,7 @@ const surAnnales = Astro.url.pathname.startsWith('/annales');
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1f3a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -34,6 +38,15 @@ const surAnnales = Astro.url.pathname.startsWith('/annales');
           <span class="logo-texte">Révisions <strong>Spé</strong></span>
         </a>
         <nav class="entete-nav" aria-label="Navigation principale">
+          <a
+            class="lien-perso"
+            href="/mes-exercices/"
+            aria-current={surMesExercices ? 'page' : undefined}
+            title="Mes exercices"
+          >
+            <Icone nom="application" />
+            <span class="lien-perso-texte">Mes exercices</span>
+          </a>
           <a href="/annales/" aria-current={surAnnales ? 'page' : undefined}>Annales</a>
           <button type="button" class="btn-recherche" data-ouvrir-recherche aria-haspopup="dialog">
             <Icone nom="recherche" />

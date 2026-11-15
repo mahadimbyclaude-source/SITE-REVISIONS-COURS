@@ -1,0 +1,79 @@
+---
+// Lecture d'un exercice perso : /mes-exercices/voir/?id=…
+// Même carte que les exercices du site (énoncé, indices progressifs, correction repliable).
+import Base from '../../layouts/Base.astro';
+import DonneesChapitres from '../../components/DonneesChapitres.astro';
+import Fil from '../../components/Fil.astro';
+---
+
+<Base titre="Mon exercice" description="Un exercice personnel, stocké dans ce navigateur." noindex>
+  <Fil elements={[{ nom: 'Mes exercices', url: '/mes-exercices/' }, { nom: 'Exercice' }]} />
+
+  <p class="perso-statut" data-enregistre role="status" hidden>Exercice enregistré.</p>
+  <p class="perso-alerte" data-message hidden></p>
+
+  <div data-contenu hidden>
+    <section class="intro intro--compacte">
+      <p class="surtitre" data-chapitre></p>
+      <h1 data-titre></h1>
+    </section>
+    <div class="exercices" data-carte></div>
+    <div class="perso-actions perso-actions--bas">
+      <a class="bouton" data-modifier href="/mes-exercices/editer/">Modifier</a>
+      <button type="button" class="bouton bouton--contour" data-md>Exporter en .md</button>
+      <a class="bouton bouton--contour" href="/mes-exercices/">Retour à mes exercices</a>
+    </div>
+  </div>
+  <p class="perso-actions perso-actions--bas" data-retour hidden>
+    <a class="bouton bouton--contour" href="/mes-exercices/">Retour à mes exercices</a>
+  </p>
+
+  <DonneesChapitres />
+</Base>
+
+<script>
+  import { activerIndices } from '../../lib/indices';
+  import { chapitreParCle, lireCatalogue } from '../../lib/perso/catalogue';
+  import { htmlCartePerso } from '../../lib/perso/carte';
+  import { telecharger } from '../../lib/perso/echange';
+  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { rendreEnLignePerso } from '../../lib/perso/rendu';
+  import { stockageDisponible, trouverExercice } from '../../lib/perso/stockage';
+  import { NOMS_TYPES } from '../../lib/perso/types';
+
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const parametres = new URLSearchParams(location.search);
+  const id = parametres.get('id');
+  const message = (texte: string) => {
+    $('[data-message]').textContent = texte;
+    $('[data-message]').hidden = false;
+    $('[data-retour]').hidden = false;
+  };
+
+  if (!stockageDisponible()) {
+    message('Ton navigateur bloque le stockage local : tes exercices ne peuvent pas être lus ici.');
+  } else {
+    const exo = id ? trouverExercice(id) : undefined;
+    if (!exo) {
+      message('Cet exercice est introuvable dans ce navigateur.');
+    } else {
+      const catalogue = lireCatalogue();
+      const chapitre = chapitreParCle(catalogue, exo.chapitre);
+      $('[data-chapitre]').innerHTML = chapitre
+        ? `${NOMS_TYPES[exo.type]} · <a href="${chapitre.url}">${chapitre.classeNom} · ${chapitre.matiereCourt} · ${chapitre.titre}</a>`
+        : NOMS_TYPES[exo.type];
+      $('[data-titre]').innerHTML = rendreEnLignePerso(exo.titre);
+      document.title = `${$('[data-titre]').textContent} · Mes exercices`;
+      const carte = $('[data-carte]');
+      carte.innerHTML = htmlCartePerso(exo, catalogue, 'Mon exercice');
+      activerIndices(carte);
+      $('[data-modifier]').setAttribute('href', `/mes-exercices/editer/?id=${encodeURIComponent(exo.id)}`);
+      $('[data-md]').addEventListener('click', () => {
+        const { nom, contenu } = exerciceEnMarkdown(exo);
+        telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+      });
+      $('[data-contenu]').hidden = false;
+      if (parametres.get('enregistre')) $('[data-enregistre]').hidden = false;
+    }
+  }
+</script>

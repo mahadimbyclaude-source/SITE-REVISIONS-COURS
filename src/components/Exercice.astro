@@ -1,16 +1,16 @@
 ---
 // Carte d'exercice : énoncé, puis indices progressifs, puis correction repliable.
 // Les indices et la correction sont exclus de l'index de recherche.
-import Badge from './Badge.astro';
-import Icone from './Icone.astro';
-import LienRetour from './LienRetour.astro';
-import { formaterDuree, urlChapitre } from '../lib/catalogue';
+// Le balisage vient de src/lib/exercice-html.ts, partagé avec les exercices perso.
+import { lienRetour, urlChapitre } from '../lib/catalogue';
 import {
   ancreExercice,
   nommerChapitresMobilises,
   type Chapitre,
   type Exercice as ExerciceEntree,
 } from '../lib/contenu';
+import { htmlExercice, htmlLienRetour } from '../lib/exercice-html';
+import { preparerIndices } from '../lib/indices';
 import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
 
 interface Props {
@@ -22,131 +22,46 @@ interface Props {
 const { exo, numero, chapitres } = Astro.props;
 const d = exo.data;
 const ancre = ancreExercice(exo);
-
-// Un indice qui commence par « Piste générale : » ou « Plus précis : » : ce mot devient
-// l'étiquette de l'indice au lieu d'être répété dans le texte.
-const PREFIXE_INDICE = /^\s*(piste générale|plus précis)\s*:\s*/i;
-const sourcesIndices = d.indices.map((texte) => {
-  const m = texte.match(PREFIXE_INDICE);
-  if (!m) return { texte, etiquette: undefined };
-  const reste = texte.slice(m[0].length);
-  return { texte: reste.charAt(0).toUpperCase() + reste.slice(1), etiquette: m[1].toLowerCase() };
-});
+const indicesPrepares = preparerIndices(d.indices);
 
 // Le titre peut contenir une formule : « Étude de $f(x) = 2\sin x - \sin 2x$ ».
 const [titre, enonce, correction, ...indices] = await Promise.all([
   rendreMarkdownEnLigne(d.titre),
   rendreMarkdown(d.enonce),
   rendreMarkdown(d.correction),
-  ...sourcesIndices.map((i) => rendreMarkdown(i.texte)),
+  ...indicesPrepares.map((i) => rendreMarkdown(i.texte)),
 ]);
 
 const mobilises =
-  d.type === 'controle' ? nommerChapitresMobilises(d.chapitres_mobilises, chapitres) : [];
-const nbIndices = indices.length;
-const etiquettes = sourcesIndices.map(
-  (s, i) =>
-    s.etiquette ??
-    (nbIndices > 1 && i === 0 ? 'piste générale' : nbIndices > 1 && i === nbIndices - 1 ? 'plus précis' : undefined),
-);
+  d.type === 'controle'
+    ? nommerChapitresMobilises(d.chapitres_mobilises, chapitres).map((m) => ({
+        titre: m.titre,
+        url: m.chapitre ? urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug) : undefined,
+      }))
+    : [];
+
+const html = htmlExercice({
+  ancre,
+  libelle: `Exercice ${numero}`,
+  titreHtml: titre,
+  difficulte: d.difficulte,
+  dureeEstimee: d.duree_estimee,
+  mobilises,
+  enonceHtml: enonce,
+  indices: indices.map((h, i) => ({ html: h, etiquette: indicesPrepares[i].etiquette })),
+  correctionHtml: correction,
+  lienRetourHtml: htmlLienRetour({
+    href: lienRetour(`${Astro.url.pathname}#${ancre}`, { erreurExercice: true }),
+    ancre,
+    icone: 'drapeau',
+    texte: 'Une erreur dans cet exercice ? Signale-la',
+  }),
+});
 ---
 
-<article class="exo" id={ancre} aria-labelledby={`${ancre}-titre`}>
-  <header class="exo-entete">
-    <h3 class="exo-titre" id={`${ancre}-titre`}>
-      <span class="exo-numero">Exercice {numero}<span class="sr-only"> — </span></span>
-      <Fragment set:html={titre} />
-    </h3>
-    <div class="exo-meta">
-      <Badge difficulte={d.difficulte} />
-      {
-        d.duree_estimee && (
-          <span>
-            <Icone nom="horloge" />
-            Durée estimée : <strong>{formaterDuree(d.duree_estimee)}</strong>
-          </span>
-        )
-      }
-      {
-        mobilises.length > 0 && (
-          <span class="exo-mobilises">
-            <Icone nom="liens" />
-            Chapitres mobilisés :{' '}
-            {mobilises.map((m, i) => (
-              <>
-                {i > 0 && ' + '}
-                {m.chapitre ? (
-                  <a href={urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug)}><strong>{m.titre}</strong></a>
-                ) : (
-                  <strong>{m.titre}</strong>
-                )}
-              </>
-            ))}
-          </span>
-        )
-      }
-    </div>
-  </header>
-
-  <div class="exo-corps">
-    <div class="exo-enonce prose" set:html={enonce} />
-
-    <div class="indices" data-indices data-pagefind-ignore="all">
-      <ol class="indices-liste" aria-live="polite">
-        {
-          indices.map((html, i) => (
-            <li class="indice" hidden>
-              <p class="indice-label">
-                Indice {i + 1}
-                {etiquettes[i] && ` · ${etiquettes[i]}`}
-              </p>
-              <div class="indice-contenu prose" set:html={html} />
-            </li>
-          ))
-        }
-      </ol>
-      <button type="button" class="btn-indice" data-total={nbIndices}>
-        <Icone nom="ampoule" />
-        <span class="btn-indice-texte">Indice</span>
-        <span class="btn-indice-compteur">0 sur {nbIndices}</span>
-      </button>
-    </div>
-
-    <details class="correction" data-pagefind-ignore="all">
-      <summary>
-        <Icone nom="chevron" />
-        <span class="voir">Voir la correction</span>
-        <span class="masquer">Masquer la correction</span>
-      </summary>
-      <div class="correction-contenu prose" set:html={correction} />
-    </details>
-
-    <p class="exo-retour" data-pagefind-ignore="all">
-      <LienRetour ancre={ancre} icone="drapeau">Une erreur dans cet exercice ? Signale-la</LienRetour>
-    </p>
-  </div>
-</article>
+<Fragment set:html={html} />
 
 <script>
-  // Un clic sur « Indice » affiche l'indice suivant.
-  for (const bloc of document.querySelectorAll<HTMLElement>('[data-indices]')) {
-    const bouton = bloc.querySelector<HTMLButtonElement>('.btn-indice')!;
-    const texte = bouton.querySelector('.btn-indice-texte')!;
-    const compteur = bouton.querySelector('.btn-indice-compteur')!;
-    const indices = [...bloc.querySelectorAll<HTMLElement>('.indice')];
-
-    bouton.addEventListener('click', () => {
-      const suivant = indices.find((li) => li.hidden);
-      if (!suivant) return;
-      suivant.hidden = false;
-      const affiches = indices.filter((li) => !li.hidden).length;
-      compteur.textContent = `${affiches} sur ${indices.length}`;
-      if (affiches === indices.length) {
-        texte.textContent = 'Tous les indices sont affichés';
-        bouton.disabled = true;
-      } else {
-        texte.textContent = 'Indice suivant';
-      }
-    });
-  }
+  import { activerIndices } from '../lib/indices';
+  activerIndices();
 </script>

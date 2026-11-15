@@ -1,0 +1,62 @@
+---
+// Guide des boutons de formules (un exemple rendu par bouton) et aide-mémoire des symboles.
+// Partagé entre l'éditeur (guide dépliable) et la fiche « Écrire un exercice ».
+import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
+import { AIDE_MEMOIRE, OUTILS, codeEnHtml } from '../lib/perso/outils';
+
+const guide = await Promise.all(OUTILS.map(async (o) => ({ ...o, exempleHtml: await rendreMarkdown(o.exemple) })));
+const memo = await Promise.all(
+  AIDE_MEMOIRE.map(async (m) => ({ ...m, rendu: await rendreMarkdownEnLigne(`$${m.code}$`) })),
+);
+---
+
+{
+  guide.map((o) => (
+    <section class="aide-outil-section" id={`aide-${o.id}`}>
+      <h3>{o.libelle}</h3>
+      <p>
+        <strong>À quoi ça sert.</strong> {o.role}
+      </p>
+      <ul>
+        {o.etapes.map((e) => (
+          <li set:html={codeEnHtml(e)} />
+        ))}
+      </ul>
+      <div class:list={['aide-exemple', { 'aide-exemple--large': o.id === 'variations' }]}>
+        <div>
+          <p class="aide-exemple-titre">Ce que tu écris</p>
+          <pre><code>{o.exemple}</code></pre>
+        </div>
+        <div>
+          <p class="aide-exemple-titre">Ce que ça donne</p>
+          <div class="prose aide-exemple-rendu" set:html={o.exempleHtml} />
+        </div>
+      </div>
+    </section>
+  ))
+}
+<section class="aide-outil-section" id="aide-memoire">
+  <h3>Aide-mémoire des symboles</h3>
+  <div class="tableau-defilant">
+    <table class="aide-memoire">
+      <thead>
+        <tr><th>Tu écris</th><th>Ça donne</th><th>Sens</th></tr>
+      </thead>
+      <tbody>
+        {
+          memo.map((m) => (
+            <tr>
+              <td><code>{m.code}</code></td>
+              <td set:html={m.rendu} />
+              <td set:html={codeEnHtml(m.sens)} />
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="aide">
+    Dans le tableau, la colonne « Tu écris » se place entre deux <code>$</code> (ou entre deux lignes
+    <code>$$</code>).
+  </p>
+</section>

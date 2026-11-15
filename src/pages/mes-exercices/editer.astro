@@ -1,0 +1,501 @@
+---
+// Éditeur d'exercice perso : formulaire, validation en direct, aperçu rendu comme sur le site,
+// brouillon enregistré automatiquement. /mes-exercices/editer/ (nouveau) ou ?id=… (modification).
+import Base from '../../layouts/Base.astro';
+import DonneesChapitres from '../../components/DonneesChapitres.astro';
+import Fil from '../../components/Fil.astro';
+import { CLASSES, MATIERES } from '../../lib/catalogue';
+import { tousLesChapitres } from '../../lib/contenu';
+import GuideFormules from '../../components/GuideFormules.astro';
+
+const chapitres = await tousLesChapitres();
+const groupes = CLASSES.flatMap((classe) =>
+  MATIERES.map((matiere) => ({
+    libelle: `${classe.nom} · ${matiere.court}`,
+    chapitres: chapitres.filter((c) => c.classe === classe.slug && c.matiere === matiere.slug),
+  })),
+).filter((g) => g.chapitres.length);
+---
+
+<Base titre="Éditeur d’exercice" description="Créer ou modifier un exercice personnel." noindex>
+  <Fil elements={[{ nom: 'Mes exercices', url: '/mes-exercices/' }, { nom: 'Éditeur' }]} />
+  <section class="intro intro--compacte">
+    <h1 data-titre-page>Nouvel exercice</h1>
+    <p class="chapeau-petit">
+      Première fois ? Lis la <a href="/mes-exercices/fiche/">fiche « Écrire un exercice »</a> : elle explique
+      les formules et les symboles à utiliser.
+    </p>
+  </section>
+
+  <p class="perso-alerte" data-alerte-stockage hidden>
+    Ton navigateur bloque le stockage local : cet exercice ne pourra pas être enregistré ici. L’aperçu
+    fonctionne quand même, et tu peux l’exporter en .md.
+  </p>
+  <p class="perso-alerte" data-introuvable hidden>
+    Cet exercice n’existe pas (ou plus) dans ce navigateur. Tu peux en créer un nouveau ci-dessous.
+  </p>
+  <div class="perso-brouillon" data-bandeau-brouillon hidden>
+    <span>Brouillon du <strong data-date-brouillon></strong> restauré.</span>
+    <button type="button" class="bouton bouton--contour bouton--petit" data-abandonner-brouillon>
+      Abandonner le brouillon
+    </button>
+  </div>
+
+  <div class="editeur">
+    <form class="editeur-formulaire" data-formulaire novalidate>
+      <!-- Champs désactivés tant que le script n'a pas chargé l'exercice ou le brouillon. -->
+      <fieldset class="editeur-champs" data-champs disabled>
+      <div class="champ">
+        <label for="champ-chapitre">Chapitre principal</label>
+        <select id="champ-chapitre" name="chapitre">
+          <option value="">Choisir un chapitre</option>
+          {
+            groupes.map((g) => (
+              <optgroup label={g.libelle}>
+                {g.chapitres.map((c) => (
+                  <option value={`${c.classe}/${c.matiere}/${c.slug}`}>
+                    {c.numero}. {c.titre}
+                  </option>
+                ))}
+              </optgroup>
+            ))
+          }
+        </select>
+        <p class="aide">L’exercice est rangé dans ce chapitre.</p>
+      </div>
+
+      <fieldset class="champ">
+        <legend>Autres chapitres utilisés (facultatif)</legend>
+        <p class="aide">
+          Coche les chapitres dont l’exercice a aussi besoin. Ils seront indiqués sur l’exercice, dans
+          « Exercices personnalisés » (page de la matière, à côté des chapitres).
+        </p>
+        <div class="cases-chapitres" data-mobilises>
+          <p class="aide">Choisis d’abord le chapitre principal.</p>
+        </div>
+      </fieldset>
+
+      <div class="champ">
+        <label for="champ-titre">Titre</label>
+        <input id="champ-titre" name="titre" type="text" maxlength="140" autocomplete="off" />
+        <p class="aide">Sans deux-points. Une formule est possible, par exemple <code>$f(x) = x^2$</code>.</p>
+      </div>
+
+      <fieldset class="champ">
+        <legend>Type</legend>
+        <div class="choix-type">
+          <label><input type="radio" name="type" value="application" checked /> Exercice d’application</label>
+          <label><input type="radio" name="type" value="controle" /> Exo type contrôle</label>
+        </div>
+      </fieldset>
+
+      <div class="champ" data-si="application">
+        <label for="champ-notion">Notion</label>
+        <input id="champ-notion" name="notion" type="text" list="liste-notions" autocomplete="off" />
+        <datalist id="liste-notions"></datalist>
+        <p class="aide">Une seule méthode du chapitre, par exemple « Dériver un produit ».</p>
+      </div>
+
+      <div class="champ">
+        <label for="champ-difficulte">Difficulté</label>
+        <select id="champ-difficulte" name="difficulte"></select>
+      </div>
+
+      <div class="champ" data-si="controle">
+        <label for="champ-duree">Durée estimée (en minutes)</label>
+        <input id="champ-duree" name="duree" type="number" min="1" step="1" inputmode="numeric" />
+      </div>
+
+      <details class="aide-formules" id="aide-formules">
+        <summary>Comment écrire les formules ? Guide et exemples</summary>
+        <div class="aide-formules-contenu">
+          <p>
+            Les formules s’écrivent en LaTeX, le langage des mathématiciens. Pas besoin de tout connaître :
+            les boutons au-dessus des zones de texte insèrent des modèles à compléter, et l’aperçu montre le
+            résultat en direct. Pour tout comprendre (le rôle de chaque symbole, la structure d’un exercice,
+            les erreurs fréquentes), ouvre la
+            <a href="/mes-exercices/fiche/" target="_blank" rel="noopener">fiche « Écrire un exercice »</a>.
+          </p>
+          <GuideFormules />
+        </div>
+      </details>
+
+      <div class="champ">
+        <label for="champ-enonce">Énoncé</label>
+        <div class="barre-outils" data-outils-pour="champ-enonce"></div>
+        <textarea id="champ-enonce" name="enonce" rows="8" spellcheck="true"></textarea>
+        <p class="aide">
+          Markdown et LaTeX : <code>$…$</code> dans le texte, <code>$$…$$</code> pour une formule centrée,
+          listes numérotées pour les questions.
+          <a href="#aide-formules" data-ouvrir-guide="formules">Voir le guide des formules</a>.
+        </p>
+      </div>
+
+      <fieldset class="champ">
+        <legend>Indices</legend>
+        <p class="aide">
+          Au moins deux, du plus général (indice 1, piste générale) au plus précis (dernier indice). Le site
+          ajoute lui-même ces étiquettes : inutile de les écrire.
+        </p>
+        <ol class="liste-indices-editeur" data-liste-indices></ol>
+        <button type="button" class="bouton bouton--contour bouton--petit" data-ajouter-indice>Ajouter un indice</button>
+      </fieldset>
+
+      <div class="champ">
+        <label for="champ-correction">Correction</label>
+        <div class="barre-outils" data-outils-pour="champ-correction"></div>
+        <textarea id="champ-correction" name="correction" rows="10" spellcheck="true"></textarea>
+      </div>
+
+      <div class="validation" data-validation aria-live="polite">
+        <p class="validation-titre" data-validation-titre></p>
+        <ul data-validation-liste></ul>
+      </div>
+
+      <div class="editeur-actions">
+        <button type="submit" class="bouton" data-enregistrer>Enregistrer</button>
+        <a class="bouton bouton--contour" href="/mes-exercices/">Annuler</a>
+        <button type="button" class="bouton bouton--contour" data-exporter-md>Exporter en .md</button>
+      </div>
+      </fieldset>
+    </form>
+
+    <section class="editeur-apercu" aria-labelledby="titre-apercu">
+      <h2 id="titre-apercu" class="apercu-titre">Aperçu</h2>
+      <p class="aide">Rendu exactement comme sur le site, avec les indices et la correction repliable.</p>
+      <div class="exercices" data-apercu></div>
+    </section>
+  </div>
+
+  <DonneesChapitres />
+</Base>
+
+<script>
+  import { activerIndices } from '../../lib/indices';
+  import { chapitreParCle, lireCatalogue } from '../../lib/perso/catalogue';
+  import { normaliserChapitres } from '../../lib/perso/chapitres';
+  import { echapperHtml } from '../../lib/texte';
+  import { htmlCartePerso } from '../../lib/perso/carte';
+  import { telecharger } from '../../lib/perso/echange';
+  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { OUTILS, codeEnHtml, insererModele, type IdOutil } from '../../lib/perso/outils';
+  import { erreursFormules } from '../../lib/perso/rendu';
+  import {
+    effacerBrouillon,
+    ecrireBrouillon,
+    enregistrerExercice,
+    lireBrouillon,
+    nouvelId,
+    stockageDisponible,
+    trouverExercice,
+  } from '../../lib/perso/stockage';
+  import { DIFFICULTES_PAR_TYPE, type DonneesExercice, type ExercicePerso, type TypeExercice } from '../../lib/perso/types';
+  import { validerExercice } from '../../lib/perso/validation';
+
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const catalogue = lireCatalogue();
+  const cles = new Set(catalogue.map((c) => c.cle));
+  const formulaire = $<HTMLFormElement>('[data-formulaire]');
+  const champ = {
+    chapitre: $<HTMLSelectElement>('#champ-chapitre'),
+    titre: $<HTMLInputElement>('#champ-titre'),
+    notion: $<HTMLInputElement>('#champ-notion'),
+    difficulte: $<HTMLSelectElement>('#champ-difficulte'),
+    duree: $<HTMLInputElement>('#champ-duree'),
+    enonce: $<HTMLTextAreaElement>('#champ-enonce'),
+    correction: $<HTMLTextAreaElement>('#champ-correction'),
+  };
+  const listeIndices = $<HTMLOListElement>('[data-liste-indices]');
+  const zoneMobilises = $('[data-mobilises]');
+  const apercu = $('[data-apercu]');
+  const boutonEnregistrer = $<HTMLButtonElement>('[data-enregistrer]');
+  const boutonMd = $<HTMLButtonElement>('[data-exporter-md]');
+
+  const stockageOk = stockageDisponible();
+  if (!stockageOk) $('[data-alerte-stockage]').hidden = false;
+
+  // --- Barre d'outils -------------------------------------------------------------------
+  function barreOutils(conteneur: HTMLElement, zone: HTMLTextAreaElement) {
+    conteneur.setAttribute('role', 'toolbar');
+    conteneur.setAttribute('aria-label', 'Insérer');
+    conteneur.innerHTML =
+      OUTILS.map(
+        (o) => `<button type="button" class="outil" data-outil="${o.id}" title="${o.aide}">${o.libelle}</button>`,
+      ).join('') +
+      '<a class="outil outil--aide" href="#aide-formules" data-ouvrir-guide="formules">Aide</a>';
+
+    // Après chaque insertion : ce qui a été ajouté et comment le compléter.
+    const aide = document.createElement('div');
+    aide.className = 'aide-outil';
+    aide.setAttribute('data-aide-outil', '');
+    aide.setAttribute('role', 'status');
+    aide.hidden = true;
+    conteneur.after(aide);
+
+    conteneur.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-outil]');
+      if (!bouton) return;
+      const outil = OUTILS.find((o) => o.id === bouton.dataset.outil)!;
+      insererModele(zone, outil.id as IdOutil);
+      aide.innerHTML =
+        `<p><strong>${outil.insere}.</strong> ${codeEnHtml(outil.rappel)}</p>` +
+        `<p class="aide-outil-liens"><a href="#aide-${outil.id}" data-ouvrir-guide="${outil.id}">Comment ça marche ?</a>` +
+        `<button type="button" class="outil" data-fermer-aide>Fermer</button></p>`;
+      aide.hidden = false;
+    });
+    aide.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-fermer-aide]')) aide.hidden = true;
+    });
+  }
+
+  // Liens vers le guide : l'ouvrir et faire défiler jusqu'à la bonne section.
+  document.addEventListener('click', (e) => {
+    const lien = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-ouvrir-guide]');
+    if (!lien) return;
+    e.preventDefault();
+    const guide = document.getElementById('aide-formules') as HTMLDetailsElement;
+    guide.open = true;
+    document.getElementById(`aide-${lien.dataset.ouvrirGuide}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  for (const c of document.querySelectorAll<HTMLElement>('[data-outils-pour]')) {
+    barreOutils(c, document.getElementById(c.dataset.outilsPour!) as HTMLTextAreaElement);
+  }
+
+  // --- Indices --------------------------------------------------------------------------
+  function zonesIndices() {
+    return [...listeIndices.querySelectorAll<HTMLTextAreaElement>('textarea')];
+  }
+  function afficherIndices(valeurs: string[]) {
+    listeIndices.innerHTML = valeurs
+      .map(
+        (_, i) =>
+          `<li class="indice-editeur"><div class="indice-editeur-entete"><label for="champ-indice-${i}">Indice ${i + 1}</label>` +
+          `<span class="indice-editeur-boutons">` +
+          `<button type="button" class="outil" data-monter="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter l’indice ${i + 1}">↑</button>` +
+          `<button type="button" class="outil" data-descendre="${i}" ${i === valeurs.length - 1 ? 'disabled' : ''} aria-label="Descendre l’indice ${i + 1}">↓</button>` +
+          `<button type="button" class="outil outil--danger" data-retirer="${i}" aria-label="Supprimer l’indice ${i + 1}">Supprimer</button>` +
+          `</span></div><div class="barre-outils" data-outils-indice="${i}"></div>` +
+          `<textarea id="champ-indice-${i}" rows="3" spellcheck="true"></textarea></li>`,
+      )
+      .join('');
+    zonesIndices().forEach((zone, i) => {
+      zone.value = valeurs[i];
+      barreOutils(listeIndices.querySelector<HTMLElement>(`[data-outils-indice="${i}"]`)!, zone);
+    });
+  }
+  listeIndices.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-monter],[data-descendre],[data-retirer]');
+    if (!b) return;
+    const valeurs = zonesIndices().map((z) => z.value);
+    const i = Number(b.dataset.monter ?? b.dataset.descendre ?? b.dataset.retirer);
+    if (b.dataset.monter) [valeurs[i - 1], valeurs[i]] = [valeurs[i], valeurs[i - 1]];
+    else if (b.dataset.descendre) [valeurs[i + 1], valeurs[i]] = [valeurs[i], valeurs[i + 1]];
+    else valeurs.splice(i, 1);
+    afficherIndices(valeurs);
+    planifier();
+  });
+  $('[data-ajouter-indice]').addEventListener('click', () => {
+    afficherIndices([...zonesIndices().map((z) => z.value), '']);
+    zonesIndices().at(-1)?.focus();
+    planifier();
+  });
+
+  // --- Champs qui dépendent du type et du chapitre --------------------------------------
+  const typeChoisi = () =>
+    (formulaire.querySelector<HTMLInputElement>('input[name="type"]:checked')?.value ?? 'application') as TypeExercice;
+
+  function majType(difficulte?: string) {
+    const type = typeChoisi();
+    for (const el of document.querySelectorAll<HTMLElement>('[data-si]')) el.hidden = el.dataset.si !== type;
+    const actuelle = difficulte ?? champ.difficulte.value;
+    champ.difficulte.innerHTML = DIFFICULTES_PAR_TYPE[type].map((d) => `<option>${d}</option>`).join('');
+    if (DIFFICULTES_PAR_TYPE[type].includes(actuelle as never)) champ.difficulte.value = actuelle;
+  }
+
+  function majChapitre(coches?: string[]) {
+    const cle = champ.chapitre.value;
+    const c = chapitreParCle(catalogue, cle);
+    $('#liste-notions').innerHTML = (c?.notions ?? []).map((n) => `<option value="${echapperHtml(n)}"></option>`).join('');
+    const garder = coches ?? [...zoneMobilises.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
+    if (!c) {
+      zoneMobilises.innerHTML = '<p class="aide">Choisis d’abord le chapitre principal.</p>';
+      return;
+    }
+    // Tous les chapitres du site, sauf le principal, groupés par classe et matière.
+    const groupes = new Map<string, typeof catalogue>();
+    for (const x of catalogue) {
+      if (x.cle === cle) continue;
+      const nom = `${x.classeNom} · ${x.matiereCourt}`;
+      groupes.set(nom, [...(groupes.get(nom) ?? []), x]);
+    }
+    zoneMobilises.innerHTML = [...groupes]
+      .map(
+        ([nom, liste]) =>
+          `<p class="cases-groupe">${echapperHtml(nom)}</p>` +
+          liste
+            .map(
+              (v) =>
+                `<label class="case-chapitre"><input type="checkbox" value="${echapperHtml(v.cle)}" ${garder.includes(v.cle) ? 'checked' : ''} /> ${v.numero}. ${echapperHtml(v.titre)}</label>`,
+            )
+            .join(''),
+      )
+      .join('');
+  }
+
+  // --- Lecture et remplissage du formulaire ---------------------------------------------
+  function lireFormulaire(): DonneesExercice {
+    const type = typeChoisi();
+    const duree = Number.parseInt(champ.duree.value, 10);
+    return {
+      chapitre: champ.chapitre.value,
+      titre: champ.titre.value,
+      type,
+      notion: type === 'application' ? champ.notion.value : '',
+      difficulte: champ.difficulte.value as DonneesExercice['difficulte'],
+      duree_estimee: type === 'controle' && Number.isFinite(duree) ? duree : null,
+      chapitres_mobilises: [...zoneMobilises.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value),
+      enonce: champ.enonce.value,
+      indices: zonesIndices().map((z) => z.value),
+      correction: champ.correction.value,
+    };
+  }
+
+  function remplir(d: DonneesExercice) {
+    champ.chapitre.value = cles.has(d.chapitre) ? d.chapitre : '';
+    champ.titre.value = d.titre;
+    formulaire.querySelector<HTMLInputElement>(`input[name="type"][value="${d.type}"]`)!.checked = true;
+    majType(d.difficulte);
+    champ.notion.value = d.notion;
+    champ.duree.value = d.duree_estimee ? String(d.duree_estimee) : '';
+    majChapitre(normaliserChapitres(d.chapitre, d.chapitres_mobilises ?? []));
+    champ.enonce.value = d.enonce;
+    afficherIndices(d.indices.length >= 2 ? d.indices : [...d.indices, '', ''].slice(0, Math.max(2, d.indices.length)));
+    champ.correction.value = d.correction;
+  }
+
+  const VIDE: DonneesExercice = {
+    chapitre: '',
+    titre: '',
+    type: 'application',
+    notion: '',
+    difficulte: 'Facile',
+    duree_estimee: null,
+    chapitres_mobilises: [],
+    enonce: '',
+    indices: ['', ''],
+    correction: '',
+  };
+
+  // --- Exercice à modifier, brouillon ---------------------------------------------------
+  const idDemande = new URLSearchParams(location.search).get('id');
+  const existant = idDemande ? trouverExercice(idDemande) : undefined;
+  if (idDemande && !existant) $('[data-introuvable]').hidden = false;
+  const idEdite = existant?.id ?? null;
+  if (existant) {
+    $('[data-titre-page]').textContent = 'Modifier l’exercice';
+    document.title = document.title.replace('Éditeur d’exercice', 'Modifier l’exercice');
+  }
+
+  const nouveau: DonneesExercice = { ...VIDE };
+  const brouillon = lireBrouillon();
+  const reprendre = brouillon && brouillon.id === idEdite;
+  remplir(reprendre ? { ...VIDE, ...brouillon!.donnees } : existant ?? nouveau);
+  if (reprendre) {
+    $('[data-bandeau-brouillon]').hidden = false;
+    $('[data-date-brouillon]').textContent = new Date(brouillon!.sauvegarde_le).toLocaleString('fr-FR', {
+      dateStyle: 'long',
+      timeStyle: 'short',
+    });
+  }
+  $('[data-abandonner-brouillon]').addEventListener('click', () => {
+    effacerBrouillon();
+    remplir(existant ?? nouveau);
+    $('[data-bandeau-brouillon]').hidden = true;
+    miseAJour(false);
+  });
+
+  // --- Validation et aperçu en direct ---------------------------------------------------
+  let erreursCourantes: string[] = [];
+  function miseAJour(sauverBrouillon = true) {
+    const donnees = lireFormulaire();
+    const maintenant = new Date().toISOString();
+    const exo: ExercicePerso = { ...donnees, id: idEdite ?? 'apercu', cree_le: maintenant, modifie_le: maintenant };
+
+    const html = htmlCartePerso(exo, catalogue, existant ? 'Mon exercice' : 'Nouvel exercice');
+    apercu.innerHTML = html;
+    activerIndices(apercu);
+
+    const erreurs = validerExercice(donnees, cles);
+    for (const f of erreursFormules(html)) erreurs.push(`Formule LaTeX incorrecte : « ${f} ».`);
+    erreursCourantes = erreurs;
+
+    const titre = $('[data-validation-titre]');
+    const liste = $('[data-validation-liste]');
+    $('[data-validation]').classList.toggle('validation--ok', !erreurs.length);
+    titre.textContent = erreurs.length
+      ? `À compléter avant d’enregistrer (${erreurs.length}) :`
+      : 'Exercice complet : tu peux l’enregistrer.';
+    liste.innerHTML = erreurs.map((e) => `<li></li>`).join('');
+    [...liste.children].forEach((li, i) => (li.textContent = erreurs[i]));
+    boutonEnregistrer.disabled = !stockageOk || erreurs.length > 0;
+    boutonMd.disabled = erreurs.length > 0;
+
+    if (sauverBrouillon && stockageOk) {
+      ecrireBrouillon({ id: idEdite, donnees, sauvegarde_le: maintenant });
+    }
+  }
+
+  let minuteur: ReturnType<typeof setTimeout> | undefined;
+  function planifier() {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => miseAJour(), 250);
+  }
+
+  formulaire.addEventListener('input', planifier);
+  formulaire.addEventListener('change', (e) => {
+    const cible = e.target as HTMLElement;
+    if (cible.matches('input[name="type"]')) majType();
+    if (cible === champ.chapitre) majChapitre();
+    planifier();
+  });
+
+  // --- Enregistrement et export ---------------------------------------------------------
+  formulaire.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearTimeout(minuteur);
+    miseAJour(false);
+    if (erreursCourantes.length || !stockageOk) {
+      $('[data-validation]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const maintenant = new Date().toISOString();
+    const exo: ExercicePerso = {
+      ...lireFormulaire(),
+      id: idEdite ?? nouvelId(),
+      cree_le: existant?.cree_le ?? maintenant,
+      modifie_le: maintenant,
+    };
+    exo.indices = exo.indices.filter((i) => i.trim());
+    if (!enregistrerExercice(exo)) {
+      alert('Enregistrement impossible : le stockage du navigateur est plein ou bloqué.');
+      return;
+    }
+    effacerBrouillon();
+    location.href = `/mes-exercices/voir/?id=${encodeURIComponent(exo.id)}&enregistre=1`;
+  });
+
+  boutonMd.addEventListener('click', () => {
+    const maintenant = new Date().toISOString();
+    const { nom, contenu } = exerciceEnMarkdown({
+      ...lireFormulaire(),
+      id: idEdite ?? 'export',
+      cree_le: maintenant,
+      modifie_le: maintenant,
+    });
+    telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+  });
+
+  miseAJour(false);
+  // Formulaire prêt (exercice ou brouillon chargé) : on peut le modifier.
+  $('[data-champs]').removeAttribute('disabled');
+</script>

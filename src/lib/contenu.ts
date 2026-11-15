@@ -94,11 +94,4 @@ export function ancreExercice(exo: Exercice) {
   return decouperId(exo.id).fichier.replace(/^exercices\//, '');
 }
 
-export function slugifier(texte: string) {
-  return texte
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+export { slugifier } from './texte';
