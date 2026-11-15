@@ -1,11 +1,12 @@
 ---
 // « Exercices personnalisés » d'une matière (ex. /premiere/maths/exercices-personnalises/) :
-// les exercices créés par l'élève, lus dans son navigateur et affichés côté client, chacun
-// avec les chapitres qu'il utilise. Accessible depuis la liste des chapitres de la matière.
-// Page non indexée et exclue de la recherche (aucun data-pagefind-body).
+// les exercices créés dans l'éditeur admin (« Mes exercices »), exportés en .md puis ajoutés
+// au site (fichiers app-perso-….md / ctl-perso-….md dans le dossier exercices/ d'un chapitre).
+// Visible par tous, accessible depuis la liste des chapitres ; chaque exercice indique les
+// chapitres qu'il utilise. Les indices et corrections sont exclus de la recherche.
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
-import DonneesChapitres from '../../../components/DonneesChapitres.astro';
+import Exercice from '../../../components/Exercice.astro';
 import Fil from '../../../components/Fil.astro';
 import { CLASSES, MATIERES, urlClasse, urlMatiere, type Classe, type Matiere } from '../../../lib/catalogue';
 import { chapitresDe } from '../../../lib/contenu';
@@ -23,46 +24,66 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { classe, matiere } = Astro.props as { classe: Classe; matiere: Matiere };
+const chapitres = await chapitresDe(classe.slug, matiere.slug);
+// Dans l'ordre des chapitres, puis dans l'ordre des fichiers ; d'abord l'application.
+const perso = chapitres.flatMap((c) => c.perso);
+const groupes = [
+  { titre: 'Exercices d’application', exos: perso.filter((e) => e.data.type === 'application') },
+  { titre: 'Exos type contrôle', exos: perso.filter((e) => e.data.type === 'controle') },
+].filter((g) => g.exos.length);
+const numeros = new Map(groupes.flatMap((g) => g.exos).map((e, i) => [e.id, i + 1]));
+const titre = 'Exercices personnalisés';
 ---
 
 <Base
-  titre={`Exercices personnalisés · ${matiere.court} ${classe.nom}`}
-  description="Tes exercices personnels, stockés dans ce navigateur."
-  noindex
+  titre={`${titre} · ${matiere.court} ${classe.nom}`}
+  description={`Exercices supplémentaires de ${matiere.nom} (${classe.nom}), avec les chapitres qu’ils utilisent.`}
 >
   <Fil
     elements={[
       { nom: classe.nom, url: urlClasse(classe.slug) },
       { nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) },
-      { nom: 'Exercices personnalisés' },
+      { nom: titre },
     ]}
   />
   <section class="intro intro--compacte">
     <p class="surtitre">{classe.nom} · {matiere.court}</p>
-    <h1>Exercices personnalisés</h1>
+    <h1>{titre}</h1>
     <p class="chapeau">
-      Les exercices que tu as créés, avec les chapitres qu’ils utilisent. Ils restent privés, dans ce
-      navigateur.
-    </p>
-    <p class="liens-perso">
-      <a href="/mes-exercices/editer/">Créer un exercice</a>
-      <a href="/mes-exercices/">Gérer mes exercices</a>
-      <a href="/mes-exercices/fiche/">Fiche : écrire un exercice</a>
+      Des exercices en plus, qui peuvent mélanger plusieurs chapitres : chacun indique les chapitres
+      qu’il utilise.
     </p>
   </section>
 
-  <p class="perso-alerte" data-perso-bloque hidden>
-    Ton navigateur bloque le stockage local : tes exercices personnalisés ne peuvent pas être affichés ici.
-  </p>
-  <div class="perso-vide-onglet" data-perso-vide hidden>
-    <p class="vide">Tu n’as pas encore créé d’exercice en {matiere.court} de {classe.nom}.</p>
-    <a class="bouton" href="/mes-exercices/editer/">Créer un exercice</a>
-  </div>
-  <div data-exercices-perso data-classe={classe.slug} data-matiere={matiere.slug} hidden></div>
-  <DonneesChapitres />
+  {
+    perso.length ? (
+      <section data-pagefind-body aria-label={titre}>
+        <div hidden data-pagefind-ignore>
+          <span data-pagefind-meta="title">
+            {titre} — {matiere.court} {classe.nom}
+          </span>
+          <span data-pagefind-meta="chapitre">{titre}</span>
+          <span data-pagefind-meta="classe" data-pagefind-filter="classe">
+            {classe.nom}
+          </span>
+          <span data-pagefind-meta="matiere" data-pagefind-filter="matiere">
+            {matiere.court}
+          </span>
+          <span data-pagefind-filter="onglet">{titre}</span>
+        </div>
+        {groupes.map((g) => (
+          <section aria-label={g.titre}>
+            <h2 class="titre-notion">{g.titre}</h2>
+            <div class="exercices">
+              {g.exos.map((exo) => (
+                <Exercice exo={exo} numero={numeros.get(exo.id)!} chapitres={chapitres} perso />
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+    ) : (
+      <p class="vide">Pas encore d’exercice personnalisé en {matiere.court} de {classe.nom}. Reviens bientôt !</p>
+    )
+  }
 </Base>
-
-<script>
-  import { remplirExercicesPerso } from '../../../lib/perso/injection';
-  remplirExercicesPerso();
-</script>

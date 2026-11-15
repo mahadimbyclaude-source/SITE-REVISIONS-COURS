@@ -5,6 +5,7 @@
 import { lienRetour, urlChapitre } from '../lib/catalogue';
 import {
   ancreExercice,
+  decouperId,
   nommerChapitresMobilises,
   type Chapitre,
   type Exercice as ExerciceEntree,
@@ -18,10 +19,16 @@ interface Props {
   numero: number;
   /** Chapitres de la même classe/matière, pour nommer les chapitres mobilisés. */
   chapitres: Chapitre[];
+  /**
+   * Exercice personnalisé (page « Exercices personnalisés ») : « Chapitres utilisés »
+   * pour tous les types, chapitre du fichier en premier, et ancre préfixée par ce chapitre.
+   */
+  perso?: boolean;
 }
-const { exo, numero, chapitres } = Astro.props;
+const { exo, numero, chapitres, perso = false } = Astro.props;
 const d = exo.data;
-const ancre = ancreExercice(exo);
+const { chapitre: slugChapitre } = decouperId(exo.id);
+const ancre = perso ? `${slugChapitre}-${ancreExercice(exo)}` : ancreExercice(exo);
 const indicesPrepares = preparerIndices(d.indices);
 
 // Le titre peut contenir une formule : « Étude de $f(x) = 2\sin x - \sin 2x$ ».
@@ -32,13 +39,15 @@ const [titre, enonce, correction, ...indices] = await Promise.all([
   ...indicesPrepares.map((i) => rendreMarkdown(i.texte)),
 ]);
 
-const mobilises =
-  d.type === 'controle'
-    ? nommerChapitresMobilises(d.chapitres_mobilises, chapitres).map((m) => ({
-        titre: m.titre,
-        url: m.chapitre ? urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug) : undefined,
-      }))
+const slugsMobilises = perso
+  ? [...new Set([slugChapitre, ...(d.chapitres_mobilises ?? [])])]
+  : d.type === 'controle'
+    ? d.chapitres_mobilises
     : [];
+const mobilises = nommerChapitresMobilises(slugsMobilises, chapitres).map((m) => ({
+  titre: m.titre,
+  url: m.chapitre ? urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug) : undefined,
+}));
 
 const html = htmlExercice({
   ancre,
@@ -47,6 +56,7 @@ const html = htmlExercice({
   difficulte: d.difficulte,
   dureeEstimee: d.duree_estimee,
   mobilises,
+  libelleChapitres: perso ? 'Chapitres utilisés' : undefined,
   enonceHtml: enonce,
   indices: indices.map((h, i) => ({ html: h, etiquette: indicesPrepares[i].etiquette })),
   correctionHtml: correction,

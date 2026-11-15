@@ -249,21 +249,6 @@ p {
   color: var(--texte-doux);
 }
 
-/* Lien discret vers « Mes exercices » (icône seule sur téléphone). */
-.entete-nav .lien-perso {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 500;
-  opacity: 0.9;
-}
-
-.entete-nav .lien-perso svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex: none;
-}
-
 @media (max-width: 34rem) {
   .btn-recherche-texte,
   .btn-recherche kbd {
@@ -272,23 +257,6 @@ p {
 
   .btn-recherche {
     padding: 0.5rem;
-  }
-
-  .lien-perso-texte {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-
-  .entete-interieur {
-    gap: 0.4rem;
-  }
-
-  .entete-nav {
-    gap: 0.25rem;
   }
 }
 
@@ -1750,24 +1718,6 @@ details.bloc--demonstration[open] > summary {
 .perso-dialogue-actions {
   display: grid;
   gap: 0.5rem;
-}
-
-/* Page « Exercices personnalisés » d'une matière. */
-.liens-perso {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.2rem;
-}
-
-.perso-vide-onglet {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  padding: 1rem 0;
-}
-
-.perso-vide-onglet .vide {
-  margin: 0;
 }
 
 /* --- Éditeur ------------------------------------------------------------- */

@@ -1,18 +1,21 @@
 ---
-// « Mes exercices » : liste des exercices perso (stockés dans le navigateur),
-// avec sauvegarde (.json) et restauration. Page non référencée et non indexée.
+// « Mes exercices » (espace admin, protégé par Cloudflare Access) : liste des exercices
+// créés dans ce navigateur, publication en .md, sauvegarde (.json) et restauration.
+// Page non référencée et non indexée.
 import Base from '../../layouts/Base.astro';
 import DonneesChapitres from '../../components/DonneesChapitres.astro';
 import Fil from '../../components/Fil.astro';
 ---
 
-<Base titre="Mes exercices" description="Tes exercices personnels, stockés dans ce navigateur." noindex>
+<Base titre="Mes exercices" description="Espace admin : créer et publier des exercices." noindex>
   <Fil elements={[{ nom: 'Mes exercices' }]} />
   <section class="intro">
+    <p class="surtitre">Espace admin</p>
     <h1>Mes exercices</h1>
     <p class="chapeau">
-      Crée tes propres exercices, avec indices et correction. Ils restent privés : ils sont enregistrés
-      dans ce navigateur, jamais envoyés sur Internet.
+      Crée des exercices avec indices et correction, puis publie-les : ils apparaîtront pour tous les
+      élèves dans « Exercices personnalisés », à côté des chapitres. Tant qu’un exercice n’est pas publié,
+      il reste dans ce navigateur.
     </p>
   </section>
 
@@ -30,6 +33,10 @@ import Fil from '../../components/Fil.astro';
     </label>
     <a class="bouton bouton--contour" href="/mes-exercices/fiche/">Fiche : écrire un exercice</a>
   </div>
+  <p class="perso-aide">
+    <strong>Publier un exercice :</strong> « Publier (.md) » télécharge son fichier et indique le dossier du
+    site où le placer. Une fois le site mis en ligne (commit et push), l’exercice est visible par tous.
+  </p>
   <p class="perso-aide">
     Le navigateur peut effacer ses données (nettoyage, navigation privée) : exporte régulièrement une
     sauvegarde pour pouvoir restaurer tes exercices.
@@ -63,7 +70,7 @@ import Fil from '../../components/Fil.astro';
   import { echapperHtml } from '../../lib/texte';
   import { lireCatalogue, nommerChapitresUtilises } from '../../lib/perso/catalogue';
   import { analyserImport, appliquerImport, sauvegardeJson, telecharger, type ChoixConflit } from '../../lib/perso/echange';
-  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { consignePublication, exerciceEnMarkdown } from '../../lib/perso/export-md';
   import { rendreEnLignePerso } from '../../lib/perso/rendu';
   import { ecrireExercices, lireExercices, stockageDisponible, supprimerExercice } from '../../lib/perso/stockage';
   import { NOMS_TYPES, type ExercicePerso } from '../../lib/perso/types';
@@ -90,7 +97,7 @@ import Fil from '../../components/Fil.astro';
       `<div class="perso-ligne-actions">` +
       `<a class="bouton bouton--contour bouton--petit" href="/mes-exercices/voir/?id=${id}">Voir</a>` +
       `<a class="bouton bouton--contour bouton--petit" href="/mes-exercices/editer/?id=${id}">Modifier</a>` +
-      `<button type="button" class="bouton bouton--contour bouton--petit" data-md>Exporter en .md</button>` +
+      `<button type="button" class="bouton bouton--contour bouton--petit" data-md>Publier (.md)</button>` +
       `<button type="button" class="bouton bouton--danger bouton--petit" data-supprimer>Supprimer</button>` +
       `</div></li>`
     );
@@ -154,6 +161,7 @@ import Fil from '../../components/Fil.astro';
     } else if (cible.closest('[data-md]')) {
       const { nom, contenu } = exerciceEnMarkdown(exo);
       telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+      annoncer(consignePublication(exo, nom));
     }
   });
 

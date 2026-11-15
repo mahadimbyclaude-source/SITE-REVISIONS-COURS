@@ -1,7 +1,7 @@
 ---
 // Page d'une matière dans une classe (ex. /premiere/maths/) : chapitre mis en avant,
 // puis la liste numérotée des chapitres, générée depuis la collection et triée par `ordre`,
-// suivie de l'entrée « Exercices personnalisés » (exercices créés par l'élève).
+// suivie de l'entrée « Exercices personnalisés » (exercices créés dans l'éditeur admin).
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import BientotDisponible from '../../../components/BientotDisponible.astro';
@@ -32,6 +32,7 @@ const { classe, matiere } = Astro.props as { classe: Classe; matiere: Matiere };
 const chapitres = await chapitresDe(classe.slug, matiere.slug);
 const titre = `${matiere.nom} · ${classe.nom}`;
 const enAvant = chapitres.filter((c) => miseEnAvant(c));
+const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
 ---
 
 <Base titre={titre}>
@@ -80,7 +81,11 @@ const enAvant = chapitres.filter((c) => miseEnAvant(c));
               </span>
               <span class="chapitre-compact-titre">
                 Exercices personnalisés
-                <span class="chapitre-compact-note">Tes exercices, avec les chapitres utilisés</span>
+                <span class="chapitre-compact-note">
+                  {nbPerso === 0
+                    ? 'Aucun exercice pour l’instant'
+                    : `${nbPerso} exercice${nbPerso > 1 ? 's' : ''}, avec les chapitres utilisés`}
+                </span>
               </span>
             </a>
           </li>

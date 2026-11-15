@@ -17,7 +17,7 @@ const groupes = CLASSES.flatMap((classe) =>
 ).filter((g) => g.chapitres.length);
 ---
 
-<Base titre="Éditeur d’exercice" description="Créer ou modifier un exercice personnel." noindex>
+<Base titre="Éditeur d’exercice" description="Espace admin : créer ou modifier un exercice." noindex>
   <Fil elements={[{ nom: 'Mes exercices', url: '/mes-exercices/' }, { nom: 'Éditeur' }]} />
   <section class="intro intro--compacte">
     <h1 data-titre-page>Nouvel exercice</h1>
@@ -29,7 +29,7 @@ const groupes = CLASSES.flatMap((classe) =>
 
   <p class="perso-alerte" data-alerte-stockage hidden>
     Ton navigateur bloque le stockage local : cet exercice ne pourra pas être enregistré ici. L’aperçu
-    fonctionne quand même, et tu peux l’exporter en .md.
+    fonctionne quand même, et tu peux le publier en .md.
   </p>
   <p class="perso-alerte" data-introuvable hidden>
     Cet exercice n’existe pas (ou plus) dans ce navigateur. Tu peux en créer un nouveau ci-dessous.
@@ -155,8 +155,9 @@ const groupes = CLASSES.flatMap((classe) =>
       <div class="editeur-actions">
         <button type="submit" class="bouton" data-enregistrer>Enregistrer</button>
         <a class="bouton bouton--contour" href="/mes-exercices/">Annuler</a>
-        <button type="button" class="bouton bouton--contour" data-exporter-md>Exporter en .md</button>
+        <button type="button" class="bouton bouton--contour" data-exporter-md>Publier (.md)</button>
       </div>
+      <p class="perso-statut" data-consigne-md role="status" hidden></p>
       </fieldset>
     </form>
 
@@ -177,7 +178,7 @@ const groupes = CLASSES.flatMap((classe) =>
   import { echapperHtml } from '../../lib/texte';
   import { htmlCartePerso } from '../../lib/perso/carte';
   import { telecharger } from '../../lib/perso/echange';
-  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { consignePublication, exerciceEnMarkdown } from '../../lib/perso/export-md';
   import { OUTILS, codeEnHtml, insererModele, type IdOutil } from '../../lib/perso/outils';
   import { erreursFormules } from '../../lib/perso/rendu';
   import {
@@ -486,13 +487,11 @@ const groupes = CLASSES.flatMap((classe) =>
 
   boutonMd.addEventListener('click', () => {
     const maintenant = new Date().toISOString();
-    const { nom, contenu } = exerciceEnMarkdown({
-      ...lireFormulaire(),
-      id: idEdite ?? 'export',
-      cree_le: maintenant,
-      modifie_le: maintenant,
-    });
+    const exo = { ...lireFormulaire(), id: idEdite ?? 'export', cree_le: maintenant, modifie_le: maintenant };
+    const { nom, contenu } = exerciceEnMarkdown(exo);
     telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+    $('[data-consigne-md]').textContent = consignePublication(exo, nom);
+    $('[data-consigne-md]').hidden = false;
   });
 
   miseAJour(false);

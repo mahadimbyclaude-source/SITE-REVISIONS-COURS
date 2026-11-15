@@ -1,4 +1,4 @@
-// « Mes exercices » : création, validation, persistance, page « Exercices personnalisés »,
+// « Mes exercices » (espace admin) : création, validation, persistance, publication en .md,
 // modification, suppression, sauvegarde et restauration, stockage bloqué, sécurité,
 // téléphone et mode sombre.
 import { readFileSync } from 'node:fs';
@@ -124,7 +124,7 @@ test('éditeur : validation en direct, aperçu fidèle, enregistrement et persis
   expect(erreurs).toEqual([]);
 });
 
-test('plusieurs chapitres : l’exercice indique ses chapitres utilisés dans « Exercices personnalisés »', async ({ page }) => {
+test('plusieurs chapitres : chapitres utilisés dans la liste admin et dans le fichier publié', async ({ page }, info) => {
   test.slow(); // plusieurs pages à vérifier
   const erreurs = surveillerConsole(page);
   await page.goto('/mes-exercices/editer/');
@@ -150,20 +150,32 @@ test('plusieurs chapitres : l’exercice indique ses chapitres utilisés dans «
   );
   await enregistrer(page);
 
-  await page.goto('/premiere/maths/exercices-personnalises/');
-  const zone = page.locator('[data-exercices-perso]');
-  await expect(zone).toBeVisible();
-  await expect(zone.locator('h2')).toHaveText('Exos type contrôle');
-  const carte = zone.locator('article.exo');
-  await expect(carte).toHaveCount(1);
-  await expect(carte.locator('.exo-meta')).toContainText('Durée estimée : 40 min');
-  await expect(carte.locator('.exo-mobilises a')).toHaveText([
-    'Dérivation',
-    'Second degré',
-    'Variations et courbes représentatives',
+  // Liste admin : chapitres utilisés, puis publication en .md (fichier et consigne).
+  await page.goto('/mes-exercices/');
+  await expect(page.locator('.perso-ligne-chapitres')).toHaveText(
+    'Chapitres utilisés : Dérivation + Second degré + Variations et courbes représentatives',
+  );
+  const [telechargement] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('.perso-ligne').getByRole('button', { name: 'Publier (.md)' }).click(),
   ]);
-  await expect(carte.locator('.exo-titre .katex')).toBeVisible();
-  // Rien dans les pages de chapitre : ni onglet supplémentaire, ni carte perso.
+  expect(telechargement.suggestedFilename()).toBe('ctl-perso-etude-de-g-x-x-3-3x.md');
+  const chemin = info.outputPath('controle.md');
+  await telechargement.saveAs(chemin);
+  const frontmatter = lireYaml(readFileSync(chemin, 'utf8').match(/^---\n([\s\S]*?)\n---\n/)![1]) as Record<string, unknown>;
+  expect(frontmatter).toMatchObject({
+    type: 'controle',
+    difficulte: 'Difficile',
+    duree_estimee: 40,
+    chapitres_mobilises: ['derivation', 'second-degre', 'variations-courbes'],
+  });
+  await expect(page.locator('[data-statut]')).toContainText(
+    'place-le dans src/content/chapitres/premiere/maths/derivation/exercices/',
+  );
+
+  // Non publié : absent de la page publique et des chapitres.
+  await page.goto('/premiere/maths/exercices-personnalises/');
+  await expect(page.locator('article.exo')).toHaveCount(0);
   for (const chapitre of ['derivation', 'second-degre']) {
     await page.goto(`/premiere/maths/${chapitre}/exos-controle/`);
     await expect(page.locator('.onglets li')).toHaveCount(4);
@@ -172,38 +184,24 @@ test('plusieurs chapitres : l’exercice indique ses chapitres utilisés dans «
   expect(erreurs).toEqual([]);
 });
 
-test('« Exercices personnalisés » à côté des chapitres : vide, puis avec l’exercice (badge, indices, correction)', async ({ page }) => {
+test('« Exercices personnalisés » : page publique à côté des chapitres, sans accès à l’éditeur', async ({ page }) => {
   const erreurs = surveillerConsole(page);
   await page.goto('/premiere/maths/');
-  // L'entrée suit la liste des chapitres.
-  await page.locator('.chapitre-compact--perso').click();
+  // L'entrée suit la liste des chapitres (aucun exercice publié pour l'instant).
+  const entree = page.locator('.chapitre-compact--perso');
+  await expect(entree).toContainText('Aucun exercice pour l’instant');
+  await entree.click();
   await expect(page).toHaveURL(/\/premiere\/maths\/exercices-personnalises\/$/);
   await expect(page.locator('h1')).toHaveText('Exercices personnalisés');
-  await expect(page.locator('[data-perso-vide]')).toBeVisible();
-  await page.locator('[data-perso-vide]').getByRole('link', { name: 'Créer un exercice' }).click();
-  await expect(page).toHaveURL(/\/mes-exercices\/editer\/$/);
-
-  await remplirApplication(page);
-  await enregistrer(page);
-  await page.goto('/premiere/maths/exercices-personnalises/');
-  const zone = page.locator('[data-exercices-perso]');
-  await expect(zone).toBeVisible();
-  await expect(page.locator('[data-perso-vide]')).toBeHidden();
-  await expect(zone.locator('h2')).toHaveText('Exercices d’application');
-  const carte = zone.locator('article.exo');
-  await expect(carte.locator('.exo-numero')).toContainText('Exercice perso 1');
-  await expect(carte.locator('.badge--perso')).toHaveText('Perso');
-  await expect(carte.locator('.exo-mobilises')).toHaveText('Chapitres utilisés : Dérivation');
-  await expect(carte.locator('.correction-contenu')).toBeHidden();
-  await carte.locator('.btn-indice').click();
-  await expect(carte.locator('.indice:visible')).toHaveCount(1);
-  await expect(carte.locator('.katex-error')).toHaveCount(0);
-  // Page non indexée, hors de la recherche.
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-  await expect(page.locator('[data-pagefind-body]')).toHaveCount(0);
-  // Les onglets d'exercices du site ne changent pas.
-  await page.goto('/premiere/maths/derivation/exercices-application/');
-  await expect(page.locator('article.exo[data-exercice-perso]')).toHaveCount(0);
+  await expect(page.locator('.vide')).toContainText('Pas encore d’exercice personnalisé');
+  // Page publique (référencée), sans lien vers l'espace admin.
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('a[href^="/mes-exercices/"]')).toHaveCount(0);
+  // L'en-tête ne mène plus à « Mes exercices ».
+  for (const url of ['/', '/premiere/maths/', '/premiere/maths/derivation/']) {
+    await page.goto(url);
+    await expect(page.locator('a[href^="/mes-exercices"]')).toHaveCount(0);
+  }
   expect(erreurs).toEqual([]);
 });
 
@@ -235,10 +233,6 @@ test('anciens exercices (un chapitre et des slugs) : toujours lus, avec leurs ch
       }),
     );
   });
-  await page.goto('/premiere/maths/exercices-personnalises/');
-  const carte = page.locator('[data-exercices-perso] article.exo');
-  await expect(carte).toHaveCount(1);
-  await expect(carte.locator('.exo-mobilises a')).toHaveText(['Dérivation', 'Second degré']);
   await page.goto('/mes-exercices/');
   await expect(page.locator('.perso-ligne-chapitres')).toHaveText('Chapitres utilisés : Dérivation + Second degré');
 });
@@ -260,11 +254,9 @@ test('fiche « Écrire un exercice » : symboles expliqués, exemples rendus, li
   await expect(page.locator('#erreurs tbody tr')).toHaveCount(6);
   await expect(page.locator('.katex-error')).toHaveCount(0);
 
-  // Liens vers la fiche depuis l'éditeur et la page « Exercices personnalisés ».
+  // Lien vers la fiche depuis l'éditeur.
   await page.goto('/mes-exercices/editer/');
   await expect(page.locator('.chapeau-petit a[href="/mes-exercices/fiche/"]')).toBeVisible();
-  await page.goto('/premiere/maths/exercices-personnalises/');
-  await expect(page.locator('.liens-perso a[href="/mes-exercices/fiche/"]')).toBeVisible();
   expect(erreurs).toEqual([]);
 });
 
@@ -284,8 +276,6 @@ test('modifier puis supprimer un exercice', async ({ page }) => {
   await page.locator('.perso-ligne').getByRole('button', { name: 'Supprimer' }).click();
   await expect(page.locator('.perso-ligne')).toHaveCount(0);
   await expect(page.locator('[data-statut]')).toContainText('supprimé');
-  await page.goto('/premiere/maths/exercices-personnalises/');
-  await expect(page.locator('[data-perso-vide]')).toBeVisible();
 });
 
 test('sauvegarde .json puis restauration, avec gestion des conflits', async ({ page }, info) => {
@@ -448,8 +438,7 @@ test.describe('stockage bloqué par le navigateur', () => {
     await expect(page.locator('[data-message]')).toContainText('bloque le stockage');
 
     await page.goto('/premiere/maths/exercices-personnalises/');
-    await expect(page.locator('[data-perso-bloque]')).toBeVisible();
-    await expect(page.locator('[data-perso-vide]')).toBeHidden();
+    await expect(page.locator('h1')).toHaveText('Exercices personnalisés');
     await page.goto('/premiere/maths/derivation/exercices-application/');
     await expect(page.locator('article.exo').first()).toBeVisible();
     expect(erreurs).toEqual([]);

@@ -6,7 +6,7 @@ import DonneesChapitres from '../../components/DonneesChapitres.astro';
 import Fil from '../../components/Fil.astro';
 ---
 
-<Base titre="Mon exercice" description="Un exercice personnel, stocké dans ce navigateur." noindex>
+<Base titre="Mon exercice" description="Espace admin : un exercice pas encore publié." noindex>
   <Fil elements={[{ nom: 'Mes exercices', url: '/mes-exercices/' }, { nom: 'Exercice' }]} />
 
   <p class="perso-statut" data-enregistre role="status" hidden>Exercice enregistré.</p>
@@ -20,9 +20,10 @@ import Fil from '../../components/Fil.astro';
     <div class="exercices" data-carte></div>
     <div class="perso-actions perso-actions--bas">
       <a class="bouton" data-modifier href="/mes-exercices/editer/">Modifier</a>
-      <button type="button" class="bouton bouton--contour" data-md>Exporter en .md</button>
+      <button type="button" class="bouton bouton--contour" data-md>Publier (.md)</button>
       <a class="bouton bouton--contour" href="/mes-exercices/">Retour à mes exercices</a>
     </div>
+    <p class="perso-statut" data-consigne-md role="status" hidden></p>
   </div>
   <p class="perso-actions perso-actions--bas" data-retour hidden>
     <a class="bouton bouton--contour" href="/mes-exercices/">Retour à mes exercices</a>
@@ -36,7 +37,7 @@ import Fil from '../../components/Fil.astro';
   import { chapitreParCle, lireCatalogue } from '../../lib/perso/catalogue';
   import { htmlCartePerso } from '../../lib/perso/carte';
   import { telecharger } from '../../lib/perso/echange';
-  import { exerciceEnMarkdown } from '../../lib/perso/export-md';
+  import { consignePublication, exerciceEnMarkdown } from '../../lib/perso/export-md';
   import { rendreEnLignePerso } from '../../lib/perso/rendu';
   import { stockageDisponible, trouverExercice } from '../../lib/perso/stockage';
   import { NOMS_TYPES } from '../../lib/perso/types';
@@ -71,6 +72,8 @@ import Fil from '../../components/Fil.astro';
       $('[data-md]').addEventListener('click', () => {
         const { nom, contenu } = exerciceEnMarkdown(exo);
         telecharger(nom, contenu, 'text/markdown;charset=utf-8');
+        $('[data-consigne-md]').textContent = consignePublication(exo, nom);
+        $('[data-consigne-md]').hidden = false;
       });
       $('[data-contenu]').hidden = false;
       if (parametres.get('enregistre')) $('[data-enregistre]').hidden = false;

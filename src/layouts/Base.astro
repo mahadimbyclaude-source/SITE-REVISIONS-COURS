@@ -15,7 +15,6 @@ interface Props {
 const { titre, description = SITE.description, noindex = false } = Astro.props;
 const titreComplet = titre === SITE.nom ? titre : `${titre} · ${SITE.nom}`;
 const surAnnales = Astro.url.pathname.startsWith('/annales');
-const surMesExercices = Astro.url.pathname.startsWith('/mes-exercices');
 ---
 
 <!doctype html>
@@ -38,15 +37,6 @@ const surMesExercices = Astro.url.pathname.startsWith('/mes-exercices');
           <span class="logo-texte">Révisions <strong>Spé</strong></span>
         </a>
         <nav class="entete-nav" aria-label="Navigation principale">
-          <a
-            class="lien-perso"
-            href="/mes-exercices/"
-            aria-current={surMesExercices ? 'page' : undefined}
-            title="Mes exercices"
-          >
-            <Icone nom="application" />
-            <span class="lien-perso-texte">Mes exercices</span>
-          </a>
           <a href="/annales/" aria-current={surAnnales ? 'page' : undefined}>Annales</a>
           <button type="button" class="btn-recherche" data-ouvrir-recherche aria-haspopup="dialog">
             <Icone nom="recherche" />

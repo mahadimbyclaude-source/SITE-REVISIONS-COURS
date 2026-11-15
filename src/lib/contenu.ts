@@ -14,6 +14,8 @@ export interface Chapitre {
   fiche?: CollectionEntry<'fiches'>;
   application: Exercice[];
   controle: Exercice[];
+  /** Exercices personnalisés (créés dans l'éditeur admin) : page « Exercices personnalisés ». */
+  perso: Exercice[];
 }
 
 export function decouperId(id: string) {
@@ -54,8 +56,9 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
         numero: 0,
         cours: entree,
         fiche: fiches.find((f) => cleChapitre(f.id) === cle),
-        application: exos.filter((e) => e.data.type === 'application'),
-        controle: exos.filter((e) => e.data.type === 'controle'),
+        application: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'application'),
+        controle: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'controle'),
+        perso: exos.filter(estExercicePerso),
       };
     })
     .sort(
@@ -92,6 +95,15 @@ export function nommerChapitresMobilises(slugs: string[], chapitres: Chapitre[])
 
 export function ancreExercice(exo: Exercice) {
   return decouperId(exo.id).fichier.replace(/^exercices\//, '');
+}
+
+/**
+ * Exercice personnalisé : fichier exporté depuis l'éditeur admin (« Mes exercices »),
+ * nommé app-perso-….md ou ctl-perso-….md. Il n'apparaît pas dans les onglets du
+ * chapitre, mais dans la page « Exercices personnalisés » de la matière.
+ */
+export function estExercicePerso(exo: Exercice) {
+  return /^(app|ctl)-perso-/.test(ancreExercice(exo));
 }
 
 export { slugifier } from './texte';

@@ -41,7 +41,18 @@ export function exerciceEnMarkdown(exo: ExercicePerso) {
   for (const indice of exo.indices.filter((i) => i.trim())) l.push('  - |', blocLitteral(indice, 4));
   l.push('correction: |', blocLitteral(exo.correction, 2), '---', '');
 
+  // Le préfixe « app-perso- » / « ctl-perso- » range l'exercice dans la page
+  // « Exercices personnalisés » de la matière (voir estExercicePerso dans src/lib/contenu.ts).
   const prefixe = exo.type === 'application' ? 'app' : 'ctl';
   const nom = `${prefixe}-perso-${slugifier(exo.titre).slice(0, 50).replace(/-$/, '') || 'exercice'}.md`;
   return { nom, contenu: l.join('\n') };
+}
+
+/** Message affiché après l'export : où placer le fichier pour publier l'exercice. */
+export function consignePublication(exo: ExercicePerso, nom: string) {
+  return (
+    `Fichier « ${nom} » téléchargé. Pour publier l’exercice pour tous : place-le dans ` +
+    `src/content/chapitres/${exo.chapitre}/exercices/, puis mets le site en ligne (commit et push). ` +
+    'Il apparaîtra dans « Exercices personnalisés », à côté des chapitres.'
+  );
 }
