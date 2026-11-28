@@ -142,11 +142,21 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     const titres = (await page.locator('main h2').allInnerTexts()).map((t) => t.trim());
     expect(titres).toEqual(['Choisis ta classe', 'Comment travailler un chapitre', 'S’entraîner sur de vrais sujets']);
 
-    // Terminale : carte inactive, « Bientôt disponible », sans lien.
-    const terminale = page.locator('main .carte', { hasText: 'Terminale' });
-    await expect(terminale).toContainText('Bientôt disponible');
-    expect(await terminale.evaluate((el) => el.tagName)).not.toBe('A');
-    await expect(page.locator('main a[href="/terminale/"]')).toHaveCount(0);
+    // Terminale : carte active dès qu'un chapitre est en ligne.
+    const terminale = page.locator('main a.carte', { hasText: 'Terminale' });
+    await expect(terminale).toHaveAttribute('href', '/terminale/');
+    await expect(terminale).toContainText(/\d+ chapitres? en ligne/);
+    await terminale.click();
+    await expect(page).toHaveURL(/\/terminale\/$/);
+    await expect(page.locator('h1')).toHaveText('Terminale · Spécialité');
+    const mathsTerminale = page.locator('main a.carte', { hasText: 'Mathématiques' });
+    await expect(mathsTerminale).toHaveAttribute('href', '/terminale/maths/');
+    await mathsTerminale.click();
+    await expect(page.locator('ol.chapitres-compacts .chapitre-compact', { hasText: 'Suites et récurrence' })).toHaveAttribute(
+      'href',
+      '/terminale/maths/suites/',
+    );
+    await page.goto('/');
 
     // Menu du haut inchangé.
     await expect(page.locator('header a[href="/annales/"]')).toBeVisible();

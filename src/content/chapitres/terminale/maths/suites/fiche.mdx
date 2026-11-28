@@ -1,0 +1,88 @@
+---
+titre: Fiche — Suites et récurrence
+---
+
+## La récurrence en quatre étapes
+
+| Étape | Ce qu’on écrit |
+| --- | --- |
+| Propriété | « Pour tout $n \geq n_0$, on note $P(n)$ : … » |
+| Initialisation | On vérifie $P(n_0)$ par un calcul. |
+| Hérédité | « Soit $n \geq n_0$ tel que $P(n)$ est vraie. » On montre $P(n+1)$ en utilisant $P(n)$. |
+| Conclusion | « $P$ est initialisée et héréditaire, donc vraie pour tout $n \geq n_0$. » |
+
+## Limites à connaître
+
+| Suite | Limite |
+| --- | --- |
+| $n$, $n^2$, $n^k$ ($k \geq 1$), $\sqrt{n}$ | $+\infty$ |
+| $\dfrac{1}{n}$, $\dfrac{1}{n^2}$, $\dfrac{1}{n^k}$ ($k \geq 1$), $\dfrac{1}{\sqrt{n}}$ | $0$ |
+| $q^n$ avec $q > 1$ | $+\infty$ |
+| $q^n$ avec $-1 < q < 1$ | $0$ |
+| $q^n$ avec $q \leq -1$ | pas de limite |
+| $1 + q + \cdots + q^n$ avec $-1 < q < 1$ | $\dfrac{1}{1 - q}$ |
+
+## Formes indéterminées
+
+| Forme | Exemple | Ce qu’on fait |
+| --- | --- | --- |
+| $\infty - \infty$ | $n^2 - 5n$ | factoriser par le terme dominant |
+| $\infty - \infty$ avec des racines | $\sqrt{n + 1} - \sqrt{n}$ | quantité conjuguée |
+| $\dfrac{\infty}{\infty}$ | $\dfrac{3n^2 + 1}{2n^2 - n}$ | factoriser en haut et en bas |
+| $0 \times \infty$ et $\dfrac{0}{0}$ | $\dfrac{1}{n} \times n^2$ | transformer l’écriture |
+
+Pour un quotient de polynômes en $n$ : si le degré du haut est plus petit, la limite est $0$ ; s’il est égal, c’est le quotient des coefficients dominants ; s’il est plus grand, la limite est infinie.
+
+## Théorèmes clés
+
+| Théorème | Hypothèses | Conclusion |
+| --- | --- | --- |
+| Comparaison | $u_n \leq v_n$ et $\lim u_n = +\infty$ | $\lim v_n = +\infty$ |
+| Comparaison | $u_n \leq v_n$ et $\lim v_n = -\infty$ | $\lim u_n = -\infty$ |
+| Gendarmes | $u_n \leq v_n \leq w_n$, $\lim u_n = \lim w_n = \ell$ | $\lim v_n = \ell$ |
+| Convergence monotone | croissante et majorée (ou décroissante et minorée) | la suite converge |
+| Croissante non majorée | croissante, non majorée | $\lim u_n = +\infty$ |
+| Point fixe | $u_{n+1} = f(u_n)$, $\lim u_n = \ell$, $f$ continue en $\ell$ | $f(\ell) = \ell$ |
+| Bernoulli | $a > 0$, $n \in \N$ | $(1 + a)^n \geq 1 + na$ |
+
+Les inégalités « à partir d’un certain rang » suffisent dans les théorèmes de comparaison et des gendarmes.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Montrer qu’une suite récurrente converge">
+
+Prouver par récurrence $a \leq u_n \leq u_{n+1} \leq b$ (ou $a \leq u_{n+1} \leq u_n \leq b$), en utilisant que $f$ est croissante. Conclure avec le théorème de convergence monotone, puis résoudre $f(\ell) = \ell$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une suite avec cosinus, sinus ou $(-1)^n$">
+
+Encadrer : $-1 \leq \cos n \leq 1$, $-1 \leq \sin n \leq 1$ et $-1 \leq (-1)^n \leq 1$. Puis comparaison (limite infinie) ou gendarmes (limite finie).
+
+</Bloc>
+
+<Bloc type="methode" titre="Quotient avec des puissances">
+
+Factoriser par la puissance de plus grande base. Exemple : $\dfrac{2^n + 3^n}{3^n} = \left(\dfrac{2}{3}\right)^n + 1$, qui tend vers $1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Chercher un seuil">
+
+Boucle `while` dont la condition est la **négation** de ce qu’on cherche : `while u <= A` pour le premier rang où $u_n > A$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Ne jamais oublier l’initialisation : une propriété héréditaire peut être fausse partout.
+- « Croissante et majorée par $3$ » prouve la convergence, pas que la limite vaut $3$.
+- « Divergente » ne veut pas dire « tend vers l’infini » : $(-1)^n$ diverge sans limite.
+- Les inégalités strictes deviennent larges à la limite.
+- $q^n$ tend vers $0$ seulement si $-1 < q < 1$ : pour $q = -1$, la suite vaut $1$, $-1$, $1$, …
+- Avant d’écrire $f(\ell) = \ell$, il faut avoir prouvé que la suite converge.
+- Pour un quotient dont le dénominateur tend vers $0$, il faut connaître le signe du dénominateur.
+
+</Bloc>

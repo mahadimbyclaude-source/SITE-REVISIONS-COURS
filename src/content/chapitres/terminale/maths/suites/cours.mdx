@@ -1,0 +1,488 @@
+---
+titre: Suites et récurrence
+ordre: 1
+description: Raisonnement par récurrence, suites bornées, limites de suites, opérations, comparaison et encadrement, suites géométriques, convergence monotone et algorithmes de seuil.
+---
+
+{/*
+  Chapitre Suites (Terminale, spécialité maths).
+  Plan : récurrence, suites bornées, limites, opérations, comparaison, suites géométriques,
+  suites monotones, seuils et algorithmes.
+  Démonstrations du programme : inégalité de Bernoulli, limite de q^n, théorème de comparaison,
+  suite croissante non majorée.
+*/}
+
+## Raisonnement par récurrence
+
+<Bloc type="theoreme" titre="Principe de récurrence">
+
+Soit $P(n)$ une propriété qui dépend d’un entier naturel $n$, et soit $n_0$ un entier naturel. Si :
+
+- **initialisation** : $P(n_0)$ est vraie ;
+- **hérédité** : pour tout entier $n \geq n_0$, si $P(n)$ est vraie, alors $P(n+1)$ est vraie ;
+
+alors $P(n)$ est vraie pour tout entier $n \geq n_0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+On peut penser à une file de dominos : le premier tombe (initialisation) et chaque domino qui tombe fait tomber le suivant (hérédité). Alors tous les dominos tombent.
+
+</Bloc>
+
+<Bloc type="methode" titre="Rédiger une récurrence">
+
+1. **Énoncer** la propriété : « Pour tout entier $n \geq n_0$, on note $P(n)$ : … ».
+2. **Initialisation** : vérifier $P(n_0)$ par un calcul.
+3. **Hérédité** : soit $n \geq n_0$ un entier tel que $P(n)$ est vraie (c’est l’**hypothèse de récurrence**). Montrer que $P(n+1)$ est vraie, en utilisant cette hypothèse.
+4. **Conclusion** : « La propriété est initialisée et héréditaire, donc $P(n)$ est vraie pour tout entier $n \geq n_0$. »
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une égalité">
+
+Montrons que, pour tout entier $n \geq 1$, $1 + 3 + 5 + \cdots + (2n - 1) = n^2$.
+
+**Initialisation.** Pour $n = 1$, la somme vaut $1$ et $1^2 = 1$ : l’égalité est vraie.
+
+**Hérédité.** Soit $n \geq 1$ tel que $1 + 3 + \cdots + (2n - 1) = n^2$. On ajoute le terme suivant, $2(n+1) - 1 = 2n + 1$ :
+
+$$
+1 + 3 + \cdots + (2n - 1) + (2n + 1) = n^2 + 2n + 1 = (n + 1)^2.
+$$
+
+C’est l’égalité au rang $n + 1$.
+
+**Conclusion.** L’égalité est vraie pour tout entier $n \geq 1$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une suite définie par récurrence">
+
+Soit $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = \dfrac{1}{2}u_n + 1$. Montrons que $u_n \leq 2$ pour tout $n \in \N$.
+
+**Initialisation.** $u_0 = 1 \leq 2$.
+
+**Hérédité.** Soit $n \in \N$ tel que $u_n \leq 2$. Alors $\dfrac{1}{2}u_n \leq 1$, donc $u_{n+1} = \dfrac{1}{2}u_n + 1 \leq 2$.
+
+**Conclusion.** Pour tout $n \in \N$, $u_n \leq 2$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Inégalité de Bernoulli">
+
+Pour tout réel $a > 0$ et tout entier naturel $n$ :
+
+$$
+(1 + a)^n \geq 1 + na.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $a > 0$. Pour $n \in \N$, on note $P(n)$ : $(1 + a)^n \geq 1 + na$.
+
+**Initialisation.** $(1 + a)^0 = 1$ et $1 + 0 \times a = 1$ : $P(0)$ est vraie.
+
+**Hérédité.** Soit $n \in \N$ tel que $(1 + a)^n \geq 1 + na$. Comme $1 + a > 0$, on peut multiplier les deux membres par $1 + a$ sans changer le sens de l’inégalité :
+
+$$
+(1 + a)^{n+1} \geq (1 + na)(1 + a) = 1 + (n + 1)a + na^2 \geq 1 + (n + 1)a,
+$$
+
+car $na^2 \geq 0$. Donc $P(n+1)$ est vraie.
+
+**Conclusion.** Pour tout $n \in \N$, $(1 + a)^n \geq 1 + na$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- L’initialisation est indispensable. La propriété « $10^n + 1$ est divisible par $9$ » est héréditaire : si $10^n + 1 = 9k$, alors $10^{n+1} + 1 = 10(9k - 1) + 1 = 9(10k - 1)$. Pourtant, elle n’est vraie pour aucun $n$.
+- Dans l’hérédité, on suppose $P(n)$ vraie pour **un** entier $n$ fixé, pas pour tous les entiers : sinon, on suppose ce qu’on veut démontrer.
+- Il faut utiliser l’hypothèse de récurrence. Si on ne s’en sert pas, c’est souvent le signe d’une erreur.
+
+</Bloc>
+
+## Suites majorées, minorées, bornées
+
+<Bloc type="definition">
+
+Soit $(u_n)$ une suite.
+
+- $(u_n)$ est **majorée** s’il existe un réel $M$ tel que $u_n \leq M$ pour tout $n \in \N$. Le réel $M$ est un **majorant** de la suite.
+- $(u_n)$ est **minorée** s’il existe un réel $m$ tel que $u_n \geq m$ pour tout $n \in \N$. Le réel $m$ est un **minorant** de la suite.
+- $(u_n)$ est **bornée** si elle est à la fois majorée et minorée.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $u_n = \dfrac{1}{n + 1}$ est bornée : $0 < u_n \leq 1$ pour tout $n \in \N$.
+- $u_n = n^2$ est minorée par $0$, mais elle n’est pas majorée.
+- $u_n = (-1)^n$ est bornée : $-1 \leq u_n \leq 1$ pour tout $n \in \N$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+- Une suite croissante est minorée par son premier terme ; une suite décroissante est majorée par son premier terme.
+- Un majorant n’est pas unique : si $2$ majore une suite, $3$ la majore aussi.
+- Pour une suite définie par récurrence, on montre souvent qu’elle est majorée ou minorée **par récurrence**.
+
+</Bloc>
+
+## Limite d’une suite
+
+<Bloc type="definition" titre="Limite infinie">
+
+La suite $(u_n)$ **tend vers $+\infty$** si tout intervalle $\interoo{A}{+\infty}$ contient tous les termes $u_n$ à partir d’un certain rang. On note $\lim\limits_{n \to +\infty} u_n = +\infty$.
+
+De même, $(u_n)$ **tend vers $-\infty$** si tout intervalle $\interoo{-\infty}{A}$ contient tous les termes $u_n$ à partir d’un certain rang.
+
+</Bloc>
+
+<Bloc type="definition" titre="Limite finie">
+
+La suite $(u_n)$ **converge vers le réel $\ell$** si tout intervalle ouvert contenant $\ell$ contient tous les termes $u_n$ à partir d’un certain rang. On note $\lim\limits_{n \to +\infty} u_n = \ell$. Si elle existe, cette limite est unique.
+
+Une suite qui converge vers un réel est dite **convergente**. Sinon, elle est dite **divergente**.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $u_n = 2 + \dfrac{1}{n}$ pour $n \geq 1$. L’intervalle $\interoo{1,99}{2,01}$ contient $u_n$ dès que $\dfrac{1}{n} < 0,01$, c’est-à-dire dès que $n > 100$. On montrerait de la même façon que n’importe quel intervalle ouvert contenant $2$ contient tous les termes à partir d’un certain rang : la suite $(u_n)$ converge vers $2$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Limites de référence">
+
+$$
+\lim_{n \to +\infty} n = +\infty
+\qquad
+\lim_{n \to +\infty} n^2 = +\infty
+\qquad
+\lim_{n \to +\infty} \sqrt{n} = +\infty
+$$
+
+$$
+\lim_{n \to +\infty} \frac{1}{n} = 0
+\qquad
+\lim_{n \to +\infty} \frac{1}{n^2} = 0
+\qquad
+\lim_{n \to +\infty} \frac{1}{\sqrt{n}} = 0
+$$
+
+Plus généralement, pour tout entier $k \geq 1$ : $\lim\limits_{n \to +\infty} n^k = +\infty$ et $\lim\limits_{n \to +\infty} \dfrac{1}{n^k} = 0$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Divergente ne veut pas dire « tend vers l’infini ». La suite $u_n = (-1)^n$ vaut alternativement $1$ et $-1$ : elle n’a pas de limite, elle est divergente.
+- Une suite peut converger sans être monotone : $u_n = \dfrac{(-1)^n}{n}$ tend vers $0$ en changeant de signe à chaque rang.
+
+</Bloc>
+
+## Opérations sur les limites
+
+Dans les tableaux, $\ell$ et $\ell'$ sont des réels, et « F.I. » signifie **forme indéterminée** : on ne peut pas conclure directement.
+
+<Bloc type="propriete" titre="Limite d’une somme">
+
+| $\lim u_n$ | $\ell$ | $\ell$ | $\ell$ | $+\infty$ | $-\infty$ | $+\infty$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\lim v_n$ | $\ell'$ | $+\infty$ | $-\infty$ | $+\infty$ | $-\infty$ | $-\infty$ |
+| $\lim (u_n + v_n)$ | $\ell + \ell'$ | $+\infty$ | $-\infty$ | $+\infty$ | $-\infty$ | F.I. |
+
+</Bloc>
+
+<Bloc type="propriete" titre="Limite d’un produit">
+
+| $\lim u_n$ | $\ell$ | $\ell \neq 0$ | $\infty$ | $0$ |
+| --- | --- | --- | --- | --- |
+| $\lim v_n$ | $\ell'$ | $\infty$ | $\infty$ | $\infty$ |
+| $\lim (u_n v_n)$ | $\ell\ell'$ | $\infty$ | $\infty$ | F.I. |
+
+Le signe de l’infini obtenu suit la règle des signes d’un produit.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Limite d’un quotient">
+
+| $\lim u_n$ | $\ell$ | $\ell$ | $\ell \neq 0$ | $\infty$ | $\infty$ | $0$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\lim v_n$ | $\ell' \neq 0$ | $\infty$ | $0$ | $\ell'$ | $\infty$ | $0$ |
+| $\lim \dfrac{u_n}{v_n}$ | $\dfrac{\ell}{\ell'}$ | $0$ | $\infty$ | $\infty$ | F.I. | F.I. |
+
+Le signe de l’infini obtenu suit la règle des signes d’un quotient. Quand $\lim v_n = 0$, il faut connaître le signe de $v_n$ à partir d’un certain rang.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Les quatre formes indéterminées sont « $\infty - \infty$ », « $0 \times \infty$ », « $\dfrac{\infty}{\infty}$ » et « $\dfrac{0}{0}$ ». Dans ces cas, on transforme l’écriture de la suite pour pouvoir conclure.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lever une forme indéterminée">
+
+- **Polynôme en $n$** : factoriser par le terme de plus haut degré.
+- **Quotient** : factoriser le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifier.
+- **Différence de racines carrées** : multiplier et diviser par la quantité conjuguée.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Factoriser par le terme de plus haut degré">
+
+Soit $u_n = n^2 - 5n$ : c’est une forme « $\infty - \infty$ ». Pour $n \geq 1$, $u_n = n^2\left(1 - \dfrac{5}{n}\right)$. Comme $\lim\limits_{n \to +\infty} n^2 = +\infty$ et $\lim\limits_{n \to +\infty} \left(1 - \dfrac{5}{n}\right) = 1$, on obtient $\lim\limits_{n \to +\infty} u_n = +\infty$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un quotient">
+
+Soit $v_n = \dfrac{3n^2 + 1}{2n^2 - n}$ pour $n \geq 1$ : c’est une forme « $\dfrac{\infty}{\infty}$ ». On factorise en haut et en bas par $n^2$ :
+
+$$
+v_n = \frac{n^2\left(3 + \frac{1}{n^2}\right)}{n^2\left(2 - \frac{1}{n}\right)} = \frac{3 + \frac{1}{n^2}}{2 - \frac{1}{n}}.
+$$
+
+Le numérateur tend vers $3$ et le dénominateur vers $2$, donc $\lim\limits_{n \to +\infty} v_n = \dfrac{3}{2}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La quantité conjuguée">
+
+Soit $w_n = \sqrt{n + 1} - \sqrt{n}$ : c’est une forme « $\infty - \infty$ ». On multiplie et on divise par $\sqrt{n + 1} + \sqrt{n}$, qui est strictement positif :
+
+$$
+w_n = \frac{\left(\sqrt{n+1} - \sqrt{n}\right)\left(\sqrt{n+1} + \sqrt{n}\right)}{\sqrt{n+1} + \sqrt{n}} = \frac{(n + 1) - n}{\sqrt{n+1} + \sqrt{n}} = \frac{1}{\sqrt{n+1} + \sqrt{n}}.
+$$
+
+Le dénominateur tend vers $+\infty$, donc $\lim\limits_{n \to +\infty} w_n = 0$.
+
+</Bloc>
+
+## Comparaison et encadrement
+
+<Bloc type="theoreme" titre="Théorème de comparaison">
+
+Soit $(u_n)$ et $(v_n)$ deux suites telles que $u_n \leq v_n$ à partir d’un certain rang.
+
+- Si $\lim\limits_{n \to +\infty} u_n = +\infty$, alors $\lim\limits_{n \to +\infty} v_n = +\infty$.
+- Si $\lim\limits_{n \to +\infty} v_n = -\infty$, alors $\lim\limits_{n \to +\infty} u_n = -\infty$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Supposons que $u_n \leq v_n$ pour tout $n \geq n_1$ et que $\lim\limits_{n \to +\infty} u_n = +\infty$. Soit $A$ un réel. Comme $(u_n)$ tend vers $+\infty$, il existe un rang $n_2$ à partir duquel $u_n > A$.
+
+Pour tout $n \geq \max(n_1\,;\,n_2)$, on a alors $v_n \geq u_n > A$ : l’intervalle $\interoo{A}{+\infty}$ contient tous les termes $v_n$ à partir de ce rang. Donc $\lim\limits_{n \to +\infty} v_n = +\infty$.
+
+Le second point se démontre de la même façon, avec les intervalles $\interoo{-\infty}{A}$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Théorème des gendarmes">
+
+Soit $(u_n)$, $(v_n)$ et $(w_n)$ trois suites telles que $u_n \leq v_n \leq w_n$ à partir d’un certain rang. Si $(u_n)$ et $(w_n)$ convergent vers la même limite $\ell$, alors $(v_n)$ converge aussi vers $\ell$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Ce théorème est admis. On l’appelle aussi théorème d’encadrement.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $n \geq 1$, soit $v_n = \dfrac{(-1)^n}{n}$. On a $-\dfrac{1}{n} \leq v_n \leq \dfrac{1}{n}$, et les deux suites qui encadrent $v_n$ tendent vers $0$. D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} v_n = 0$.
+
+Soit $u_n = n + \cos n$. Comme $\cos n \geq -1$, on a $u_n \geq n - 1$, et $\lim\limits_{n \to +\infty} (n - 1) = +\infty$. Par comparaison, $\lim\limits_{n \to +\infty} u_n = +\infty$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Passage à la limite dans une inégalité">
+
+Si $u_n \leq v_n$ à partir d’un certain rang, et si $(u_n)$ et $(v_n)$ convergent respectivement vers $\ell$ et $\ell'$, alors $\ell \leq \ell'$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Les inégalités strictes deviennent larges à la limite : $\dfrac{1}{n} > 0$ pour tout $n \geq 1$, mais $\lim\limits_{n \to +\infty} \dfrac{1}{n} = 0$.
+
+</Bloc>
+
+## Suites géométriques
+
+<Bloc type="theoreme" titre="Limite de $q^n$">
+
+Soit $q$ un réel.
+
+- Si $q > 1$, alors $\lim\limits_{n \to +\infty} q^n = +\infty$.
+- Si $q = 1$, alors $q^n = 1$ pour tout $n$ : la limite vaut $1$.
+- Si $-1 < q < 1$, alors $\lim\limits_{n \to +\infty} q^n = 0$.
+- Si $q \leq -1$, la suite $(q^n)$ n’a pas de limite.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+**Cas $q > 1$.** On pose $a = q - 1$, qui est strictement positif. D’après l’inégalité de Bernoulli, pour tout $n \in \N$ :
+
+$$
+q^n = (1 + a)^n \geq 1 + na.
+$$
+
+Comme $a > 0$, $\lim\limits_{n \to +\infty} (1 + na) = +\infty$. Par comparaison, $\lim\limits_{n \to +\infty} q^n = +\infty$.
+
+**Cas $-1 < q < 1$ avec $q \neq 0$.** On a $0 < |q| < 1$, donc $\dfrac{1}{|q|} > 1$. D’après le premier cas, $\left(\dfrac{1}{|q|}\right)^n$ tend vers $+\infty$, donc $|q|^n = \dfrac{1}{\left(\frac{1}{|q|}\right)^n}$ tend vers $0$. Comme $-|q|^n \leq q^n \leq |q|^n$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} q^n = 0$. Pour $q = 0$, la suite est nulle à partir du rang $1$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Limite d’une suite géométrique">
+
+Soit $(u_n)$ une suite géométrique de premier terme $u_0 \neq 0$ et de raison $q$, de sorte que $u_n = u_0 \times q^n$.
+
+- Si $-1 < q < 1$, la suite $(u_n)$ converge vers $0$.
+- Si $q > 1$, la suite $(u_n)$ tend vers $+\infty$ lorsque $u_0 > 0$, et vers $-\infty$ lorsque $u_0 < 0$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Somme de termes d’une suite géométrique">
+
+Soit $S_n = 1 + \dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^n}$. C’est la somme des $n + 1$ premiers termes d’une suite géométrique de premier terme $1$ et de raison $\dfrac{1}{2}$ :
+
+$$
+S_n = \frac{1 - \left(\frac{1}{2}\right)^{n+1}}{1 - \frac{1}{2}} = 2\left(1 - \left(\frac{1}{2}\right)^{n+1}\right).
+$$
+
+Comme $-1 < \dfrac{1}{2} < 1$, $\left(\dfrac{1}{2}\right)^{n+1}$ tend vers $0$, donc $\lim\limits_{n \to +\infty} S_n = 2$.
+
+</Bloc>
+
+## Suites monotones
+
+<Bloc type="theoreme" titre="Théorème de convergence monotone">
+
+- Toute suite **croissante et majorée** converge.
+- Toute suite **décroissante et minorée** converge.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Ce théorème est admis. Il prouve que la limite existe, mais il ne donne pas sa valeur. La limite est inférieure ou égale à n’importe quel majorant : elle n’est pas forcément égale au majorant trouvé.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Suite croissante convergente">
+
+Si $(u_n)$ est croissante et converge vers $\ell$, alors $u_n \leq \ell$ pour tout $n \in \N$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Raisonnons par l’absurde : supposons qu’il existe un rang $p$ tel que $u_p > \ell$. La suite étant croissante, pour tout $n \geq p$, $u_n \geq u_p$. L’intervalle ouvert $\interoo{\ell - 1}{u_p}$ contient $\ell$, mais il ne contient aucun terme $u_n$ pour $n \geq p$. Cela contredit le fait que $(u_n)$ converge vers $\ell$. Donc $u_n \leq \ell$ pour tout $n \in \N$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Suite croissante non majorée">
+
+Une suite croissante et non majorée tend vers $+\infty$. De même, une suite décroissante et non minorée tend vers $-\infty$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $(u_n)$ une suite croissante et non majorée, et soit $A$ un réel. Comme $A$ n’est pas un majorant de la suite, il existe un rang $p$ tel que $u_p > A$. La suite étant croissante, pour tout $n \geq p$, $u_n \geq u_p > A$.
+
+L’intervalle $\interoo{A}{+\infty}$ contient donc tous les termes à partir du rang $p$ : $\lim\limits_{n \to +\infty} u_n = +\infty$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Limite d’une suite définie par récurrence">
+
+Soit $(u_n)$ une suite définie par $u_{n+1} = f(u_n)$. Si $(u_n)$ converge vers $\ell$ et si $f$ est continue en $\ell$, alors $f(\ell) = \ell$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Cette propriété est démontrée dans le chapitre sur la continuité. Les fonctions usuelles (fonctions affines, polynômes, quotients, racine carrée) sont continues là où elles sont définies : on peut donc l’utiliser dès maintenant.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une suite définie par $u_{n+1} = f(u_n)$">
+
+1. Étudier les variations de $f$ sur un intervalle $I$ qui contient les termes de la suite.
+2. Montrer par récurrence un encadrement et le sens de variation, par exemple $a \leq u_n \leq u_{n+1} \leq b$. On utilise que $f$ est croissante sur $I$ : elle conserve l’ordre.
+3. Conclure avec le théorème de convergence monotone : la suite converge.
+4. Trouver la limite $\ell$ en résolvant $f(\ell) = \ell$, et garder la solution compatible avec l’encadrement.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $(u_n)$ définie par $u_0 = 0$ et $u_{n+1} = f(u_n)$, avec $f(x) = \dfrac{1}{2}x + 1$. La fonction $f$ est croissante sur $\R$.
+
+Montrons par récurrence que $0 \leq u_n \leq u_{n+1} \leq 2$ pour tout $n \in \N$.
+
+**Initialisation.** $u_0 = 0$ et $u_1 = 1$, donc $0 \leq u_0 \leq u_1 \leq 2$.
+
+**Hérédité.** Soit $n \in \N$ tel que $0 \leq u_n \leq u_{n+1} \leq 2$. Comme $f$ est croissante, $f(0) \leq f(u_n) \leq f(u_{n+1}) \leq f(2)$, c’est-à-dire $1 \leq u_{n+1} \leq u_{n+2} \leq 2$. A fortiori, $0 \leq u_{n+1} \leq u_{n+2} \leq 2$.
+
+**Conclusion.** La suite $(u_n)$ est croissante et majorée par $2$ : elle converge vers un réel $\ell$. Comme $f$ est continue, $\ell = \dfrac{1}{2}\ell + 1$, d’où $\ell = 2$.
+
+</Bloc>
+
+## Seuils et algorithmes
+
+<Bloc type="methode" titre="Trouver un seuil">
+
+- Si $\lim\limits_{n \to +\infty} u_n = +\infty$, pour tout réel $A$ il existe un rang à partir duquel $u_n > A$. On cherche le premier de ces rangs avec une boucle `while u <= A`.
+- Si $(u_n)$ converge vers $\ell$, on cherche le premier rang où l’écart $|u_n - \ell|$ devient inférieur à une précision donnée, par exemple $10^{-3}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On reprend la suite $u_0 = 0$, $u_{n+1} = \dfrac{1}{2}u_n + 1$, croissante et de limite $2$. Comme $u_n \leq 2$, l’écart vaut $2 - u_n$. Ce programme affiche le premier rang $n$ tel que $2 - u_n < 10^{-3}$ :
+
+```python
+n = 0
+u = 0
+while 2 - u >= 0.001:
+    n = n + 1
+    u = u / 2 + 1
+print(n)
+```
+
+Il affiche $11$. En effet, on peut vérifier que $u_n = 2 - 2 \times \left(\dfrac{1}{2}\right)^n$, donc $2 - u_n = \dfrac{1}{2^{n-1}}$ : on a $2 - u_{10} = \dfrac{1}{512} \geq 10^{-3}$ et $2 - u_{11} = \dfrac{1}{1024} < 10^{-3}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Liste des premiers termes">
+
+Cette fonction renvoie la liste des termes $u_0$, $u_1$, …, $u_n$ de la même suite :
+
+```python
+def termes(n):
+    u = 0
+    liste = [u]
+    for k in range(n):
+        u = u / 2 + 1
+        liste.append(u)
+    return liste
+```
+
+L’appel `termes(4)` renvoie `[0, 1.0, 1.5, 1.75, 1.875]`.
+
+</Bloc>
