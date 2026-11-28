@@ -40,6 +40,8 @@ test('le site construit contient des pages', () => {
 
 for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
+    // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
+    test.slow(/\/(exercices-application|exos-controle|exercices-personnalises)\/$/.test(url), 'nombreux exercices');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 

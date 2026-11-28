@@ -1,0 +1,77 @@
+---
+titre: Fiche — Limites de fonctions
+---
+
+## Limites et asymptotes
+
+| Si… | alors la courbe de $f$ admet… |
+| --- | --- |
+| $\lim\limits_{x \to +\infty} f(x) = \ell$ (ou en $-\infty$) | une asymptote horizontale d’équation $y = \ell$ |
+| $\lim\limits_{x \to a} f(x) = \pm\infty$ (même d’un seul côté) | une asymptote verticale d’équation $x = a$ |
+
+## Limites à connaître
+
+| Fonction | En $-\infty$ | En $+\infty$ | En $0$ |
+| --- | --- | --- | --- |
+| $x^n$ ($n \geq 1$) | $+\infty$ si $n$ pair, $-\infty$ si $n$ impair | $+\infty$ | $0$ |
+| $\dfrac{1}{x^n}$ ($n \geq 1$) | $0$ | $0$ | $+\infty$ si $n$ pair ; si $n$ impair, $-\infty$ à gauche et $+\infty$ à droite |
+| $\sqrt{x}$ | — | $+\infty$ | $0$ |
+| $\dfrac{1}{\sqrt{x}}$ | — | $0$ | $+\infty$ à droite |
+| $\mathrm{e}^x$ | $0$ | $+\infty$ | $1$ |
+
+## Croissances comparées
+
+| Limite | Valeur |
+| --- | --- |
+| $\lim\limits_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n}$ | $+\infty$ |
+| $\lim\limits_{x \to +\infty} x^n\,\mathrm{e}^{-x}$ | $0$ |
+| $\lim\limits_{x \to -\infty} x^n\,\mathrm{e}^x$ | $0$ |
+| $\lim\limits_{x \to 0} \dfrac{\mathrm{e}^x - 1}{x}$ | $1$ (nombre dérivé de $\exp$ en $0$) |
+
+## Formes indéterminées et méthodes
+
+| Forme | Exemple | Méthode |
+| --- | --- | --- |
+| $\infty - \infty$ | $x^3 - x^2$ en $+\infty$ | factoriser par le terme dominant |
+| $\infty - \infty$ avec racine | $\sqrt{x^2 + 1} - x$ | quantité conjuguée |
+| $\dfrac{\infty}{\infty}$ | $\dfrac{3x^2 + 1}{x^2 - 4}$ | quotient des termes de plus haut degré |
+| avec $\mathrm{e}^x$ et $x^n$ | $\mathrm{e}^x - x^2$ | factoriser, puis croissances comparées |
+| $\dfrac{0}{0}$ en $a$ | $\dfrac{\mathrm{e}^x - 1}{x}$ en $0$ | reconnaître un nombre dérivé |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Limite en une valeur interdite">
+
+Le numérateur tend vers $\ell \neq 0$ et le dénominateur vers $0$ : la limite est infinie. Son signe vient d’un tableau de signes du dénominateur, à gauche et à droite.
+
+</Bloc>
+
+<Bloc type="methode" titre="Composée">
+
+Poser $X = u(x)$, chercher la limite $b$ de $X$, puis la limite de $v(X)$ quand $X$ tend vers $b$. Exemple : $\mathrm{e}^{-x^2}$ en $+\infty$, avec $X = -x^2 \to -\infty$, tend vers $0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Fonction avec cosinus ou sinus">
+
+Encadrer entre $-1$ et $1$, puis comparaison (limite infinie) ou gendarmes (limite finie).
+
+</Bloc>
+
+<Bloc type="methode" titre="Quotient avec des exponentielles">
+
+Factoriser en haut et en bas par l’exponentielle dominante. En $+\infty$ : $\dfrac{\mathrm{e}^x + 1}{\mathrm{e}^x - 1} = \dfrac{1 + \mathrm{e}^{-x}}{1 - \mathrm{e}^{-x}} \to 1$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- $\dfrac{1}{x}$ n’a pas la même limite à gauche et à droite de $0$ : toujours séparer les deux côtés.
+- « $\dfrac{\ell}{0}$ » ne suffit pas : il faut le signe du dénominateur.
+- Un polynôme en $-\infty$ : attention au signe de la puissance impaire, $\lim\limits_{x \to -\infty} x^3 = -\infty$.
+- $\mathrm{e}^x$ tend vers $0$ en $-\infty$, mais ne vaut jamais $0$ : $\mathrm{e}^x > 0$ pour tout réel $x$.
+- Les croissances comparées ne s’appliquent qu’aux formes indéterminées : $x + \mathrm{e}^x$ en $+\infty$ se traite directement par somme.
+
+</Bloc>

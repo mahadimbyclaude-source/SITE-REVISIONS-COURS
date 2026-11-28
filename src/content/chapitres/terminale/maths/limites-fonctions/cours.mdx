@@ -1,0 +1,317 @@
+---
+titre: Limites de fonctions
+ordre: 2
+description: Limites en l’infini et en un réel, asymptotes, limites des fonctions de référence et de l’exponentielle, opérations, composition, comparaison et croissances comparées.
+---
+
+{/*
+  Chapitre Limites de fonctions (Terminale, spécialité maths).
+  Plan : limite en l'infini, limite en un réel, fonctions de référence, opérations,
+  composition, comparaison, croissances comparées, lien avec les suites.
+  Démonstrations du programme : limites de l'exponentielle en +∞ et en −∞,
+  croissance comparée de x^n et de exp en +∞.
+*/}
+
+## Limite en l’infini
+
+<Bloc type="definition" titre="Limite infinie en l’infini">
+
+La fonction $f$ **tend vers $+\infty$ en $+\infty$** si tout intervalle $\interoo{A}{+\infty}$ contient toutes les valeurs $f(x)$ dès que $x$ est assez grand. On note $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+
+On définit de la même façon $\lim\limits_{x \to +\infty} f(x) = -\infty$, puis les limites en $-\infty$ (pour $x$ négatif assez grand en valeur absolue).
+
+</Bloc>
+
+<Bloc type="definition" titre="Limite finie en l’infini et asymptote horizontale">
+
+La fonction $f$ **tend vers le réel $\ell$ en $+\infty$** si tout intervalle ouvert contenant $\ell$ contient toutes les valeurs $f(x)$ dès que $x$ est assez grand. On note $\lim\limits_{x \to +\infty} f(x) = \ell$.
+
+On dit alors que la droite d’équation $y = \ell$ est **asymptote horizontale** à la courbe de $f$ en $+\infty$. Même définition en $-\infty$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\lim\limits_{x \to +\infty} \dfrac{1}{x} = 0$ et $\lim\limits_{x \to -\infty} \dfrac{1}{x} = 0$ : l’axe des abscisses, d’équation $y = 0$, est asymptote horizontale à l’hyperbole en $+\infty$ et en $-\infty$.
+
+Pour $f(x) = 3 + \dfrac{1}{x}$, on a $\lim\limits_{x \to +\infty} f(x) = 3$ : la droite d’équation $y = 3$ est asymptote horizontale en $+\infty$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Une fonction n’a pas toujours de limite en l’infini : $\cos x$ oscille entre $-1$ et $1$ sans se rapprocher d’aucune valeur.
+
+</Bloc>
+
+## Limite en un réel
+
+<Bloc type="definition" titre="Limite infinie en un réel et asymptote verticale">
+
+Soit $a$ un réel au bord de l’ensemble de définition de $f$. La fonction $f$ **tend vers $+\infty$ quand $x$ tend vers $a$** si tout intervalle $\interoo{A}{+\infty}$ contient toutes les valeurs $f(x)$ dès que $x$ est assez proche de $a$. On note $\lim\limits_{x \to a} f(x) = +\infty$. Même définition avec $-\infty$.
+
+On dit alors que la droite d’équation $x = a$ est **asymptote verticale** à la courbe de $f$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Limite à droite, limite à gauche">
+
+Quand on ne s’intéresse qu’aux réels $x > a$, on parle de **limite à droite** en $a$, notée $\lim\limits_{\substack{x \to a \\ x > a}} f(x)$ ou $\lim\limits_{x \to a^+} f(x)$. Pour $x < a$, on parle de **limite à gauche**, notée $\lim\limits_{x \to a^-} f(x)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\lim\limits_{x \to 0^+} \dfrac{1}{x} = +\infty$ et $\lim\limits_{x \to 0^-} \dfrac{1}{x} = -\infty$ : les limites à droite et à gauche sont différentes, mais dans les deux cas la droite d’équation $x = 0$ (l’axe des ordonnées) est asymptote verticale.
+
+$\lim\limits_{x \to 0} \dfrac{1}{x^2} = +\infty$, des deux côtés.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Pour une fonction usuelle (polynôme, quotient, racine carrée, exponentielle) définie en $a$, la limite en $a$ est simplement $f(a)$ : par exemple $\lim\limits_{x \to 2} (x^2 + 1) = 5$. Les cas intéressants sont ceux où $f$ n’est pas définie en $a$.
+
+</Bloc>
+
+## Fonctions de référence
+
+<Bloc type="propriete" titre="Limites des fonctions de référence">
+
+Dans ce tableau, $n$ est un entier naturel non nul.
+
+| Fonction | En $-\infty$ | En $+\infty$ | En $0$ |
+| --- | --- | --- | --- |
+| $x^n$, $n$ pair | $+\infty$ | $+\infty$ | $0$ |
+| $x^n$, $n$ impair | $-\infty$ | $+\infty$ | $0$ |
+| $\dfrac{1}{x^n}$, $n$ pair | $0$ | $0$ | $+\infty$ |
+| $\dfrac{1}{x^n}$, $n$ impair | $0$ | $0$ | $-\infty$ à gauche, $+\infty$ à droite |
+| $\sqrt{x}$ | non définie | $+\infty$ | $0$ |
+| $\dfrac{1}{\sqrt{x}}$ | non définie | $0$ | $+\infty$ à droite |
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Limites de l’exponentielle">
+
+$$
+\lim_{x \to +\infty} \mathrm{e}^x = +\infty
+\qquad\qquad
+\lim_{x \to -\infty} \mathrm{e}^x = 0
+$$
+
+En particulier, l’axe des abscisses est asymptote horizontale à la courbe de l’exponentielle en $-\infty$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+**En $+\infty$.** Soit $g$ la fonction définie sur $\R$ par $g(x) = \mathrm{e}^x - x$. Elle est dérivable et $g'(x) = \mathrm{e}^x - 1$. Comme l’exponentielle est croissante et que $\mathrm{e}^0 = 1$, on a $g'(x) \leq 0$ sur $\interof{-\infty}{0}$ et $g'(x) \geq 0$ sur $\interfo{0}{+\infty}$. La fonction $g$ admet donc un minimum en $0$, égal à $g(0) = 1 > 0$.
+
+Ainsi $\mathrm{e}^x > x$ pour tout réel $x$. Comme $\lim\limits_{x \to +\infty} x = +\infty$, le théorème de comparaison (voir plus bas) donne $\lim\limits_{x \to +\infty} \mathrm{e}^x = +\infty$.
+
+**En $-\infty$.** Pour tout réel $x$, $\mathrm{e}^x = \dfrac{1}{\mathrm{e}^{-x}}$. Quand $x$ tend vers $-\infty$, $X = -x$ tend vers $+\infty$, donc $\mathrm{e}^{-x} = \mathrm{e}^X$ tend vers $+\infty$ d’après le premier point. Par quotient, $\lim\limits_{x \to -\infty} \mathrm{e}^x = 0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+La démonstration montre au passage que $\mathrm{e}^x > x$ pour tout réel $x$. On a même $\mathrm{e}^x \geq x + 1$ : la courbe de l’exponentielle est au-dessus de sa tangente en $0$ (étudier $x \mapsto \mathrm{e}^x - x - 1$ de la même façon).
+
+</Bloc>
+
+## Opérations sur les limites
+
+Les règles sont les mêmes que pour les suites (voir le [cours sur les suites](/terminale/maths/suites/#opérations-sur-les-limites)), que $x$ tende vers $+\infty$, vers $-\infty$ ou vers un réel $a$.
+
+<Bloc type="propriete" titre="Les quatre formes indéterminées">
+
+- **Somme** : seule « $+\infty + (-\infty)$ », c’est-à-dire « $\infty - \infty$ », est indéterminée.
+- **Produit** : seule « $0 \times \infty$ » est indéterminée. Sinon, le signe suit la règle des signes.
+- **Quotient** : « $\dfrac{\infty}{\infty}$ » et « $\dfrac{0}{0}$ » sont indéterminées. Un quotient « $\dfrac{\ell}{0}$ » avec $\ell \neq 0$ donne un infini, dont le signe dépend du signe du dénominateur.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Polynômes et fonctions rationnelles en l’infini">
+
+- En $+\infty$ et en $-\infty$, un polynôme a la même limite que son terme de plus haut degré.
+- En $+\infty$ et en $-\infty$, un quotient de polynômes a la même limite que le quotient de leurs termes de plus haut degré.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par exemple, pour $x \neq 0$, $2x^3 - 5x + 1 = 2x^3\left(1 - \dfrac{5}{2x^2} + \dfrac{1}{2x^3}\right)$, et la parenthèse tend vers $1$ en $\pm\infty$. On factorise ainsi tout polynôme par son terme de plus haut degré ; pour un quotient, on factorise le numérateur et le dénominateur.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\lim\limits_{x \to -\infty} (2x^3 - 5x + 1) = \lim\limits_{x \to -\infty} 2x^3 = -\infty$.
+
+$\lim\limits_{x \to +\infty} \dfrac{4x^2 - x}{2x^2 + 3} = \lim\limits_{x \to +\infty} \dfrac{4x^2}{2x^2} = 2$ : la droite d’équation $y = 2$ est asymptote horizontale en $+\infty$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Limite en $a$ quand le dénominateur tend vers 0">
+
+1. Calculer la limite du numérateur en $a$ : si elle est non nulle, la limite du quotient est infinie.
+2. Étudier le **signe du dénominateur** à gauche et à droite de $a$ (tableau de signes).
+3. Conclure avec la règle des signes, séparément à gauche et à droite.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $f(x) = \dfrac{2x + 1}{x - 3}$ sur $\R \setminus \{3\}$. En $3$, le numérateur tend vers $7 > 0$ et le dénominateur tend vers $0$.
+
+- Si $x > 3$, alors $x - 3 > 0$ : $\lim\limits_{x \to 3^+} f(x) = +\infty$.
+- Si $x < 3$, alors $x - 3 < 0$ : $\lim\limits_{x \to 3^-} f(x) = -\infty$.
+
+La droite d’équation $x = 3$ est asymptote verticale à la courbe de $f$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lever une forme indéterminée">
+
+- **Factoriser** par le terme dominant : la plus haute puissance de $x$, ou $\mathrm{e}^x$.
+- **Quantité conjuguée** pour une différence avec une racine carrée.
+- **Taux d’accroissement** : une limite « $\dfrac{0}{0}$ » en $a$ peut être un nombre dérivé, $\lim\limits_{x \to a} \dfrac{f(x) - f(a)}{x - a} = f'(a)$.
+- **Croissances comparées** quand il y a une exponentielle et une puissance de $x$ (voir plus bas).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un taux d’accroissement">
+
+$\lim\limits_{x \to 0} \dfrac{\mathrm{e}^x - 1}{x}$ est une forme « $\dfrac{0}{0}$ ». C’est le taux d’accroissement de l’exponentielle entre $0$ et $x$ : il tend vers le nombre dérivé $\exp'(0) = \mathrm{e}^0 = 1$. Donc $\lim\limits_{x \to 0} \dfrac{\mathrm{e}^x - 1}{x} = 1$.
+
+</Bloc>
+
+## Composition
+
+<Bloc type="propriete" titre="Limite d’une fonction composée">
+
+Soit $a$, $b$ et $c$ des réels ou $\pm\infty$. Si $\lim\limits_{x \to a} u(x) = b$ et $\lim\limits_{X \to b} v(X) = c$, alors :
+
+$$
+\lim_{x \to a} v\big(u(x)\big) = c.
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer la limite d’une composée">
+
+1. Repérer la fonction « intérieure » $u$ et calculer sa limite $b$.
+2. Poser $X = u(x)$ : quand $x$ tend vers $a$, $X$ tend vers $b$.
+3. Calculer la limite de $v(X)$ quand $X$ tend vers $b$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\lim\limits_{x \to +\infty} \mathrm{e}^{-x^2}$ : quand $x$ tend vers $+\infty$, $X = -x^2$ tend vers $-\infty$, et $\lim\limits_{X \to -\infty} \mathrm{e}^X = 0$. Donc $\lim\limits_{x \to +\infty} \mathrm{e}^{-x^2} = 0$.
+
+$\lim\limits_{x \to +\infty} \sqrt{4 + \dfrac{1}{x}}$ : $X = 4 + \dfrac{1}{x}$ tend vers $4$, et $\lim\limits_{X \to 4} \sqrt{X} = 2$. Donc la limite vaut $2$.
+
+$\lim\limits_{x \to 0^-} \mathrm{e}^{\frac{1}{x}}$ : $X = \dfrac{1}{x}$ tend vers $-\infty$, donc la limite vaut $0$. En revanche, $\lim\limits_{x \to 0^+} \mathrm{e}^{\frac{1}{x}} = +\infty$.
+
+</Bloc>
+
+## Comparaison et encadrement
+
+<Bloc type="theoreme" titre="Théorèmes de comparaison">
+
+Soit $f$ et $g$ deux fonctions telles que $f(x) \leq g(x)$ pour $x$ assez grand.
+
+- Si $\lim\limits_{x \to +\infty} f(x) = +\infty$, alors $\lim\limits_{x \to +\infty} g(x) = +\infty$.
+- Si $\lim\limits_{x \to +\infty} g(x) = -\infty$, alors $\lim\limits_{x \to +\infty} f(x) = -\infty$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Théorème des gendarmes">
+
+Soit $f$, $g$ et $h$ trois fonctions telles que $f(x) \leq g(x) \leq h(x)$ pour $x$ assez grand. Si $f$ et $h$ ont la même limite $\ell$ en $+\infty$, alors $\lim\limits_{x \to +\infty} g(x) = \ell$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Ces théorèmes s’adaptent en $-\infty$ et en un réel $a$ (l’inégalité doit alors être vraie pour $x$ assez proche de $a$). Ils se démontrent comme pour les suites.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour tout réel $x$, $\sin x \geq -1$, donc $x + \sin x \geq x - 1$. Comme $\lim\limits_{x \to +\infty} (x - 1) = +\infty$, on obtient $\lim\limits_{x \to +\infty} (x + \sin x) = +\infty$ par comparaison.
+
+Pour $x > 0$, $-1 \leq \cos x \leq 1$ donne $-\dfrac{1}{x} \leq \dfrac{\cos x}{x} \leq \dfrac{1}{x}$. D’après le théorème des gendarmes, $\lim\limits_{x \to +\infty} \dfrac{\cos x}{x} = 0$.
+
+</Bloc>
+
+## Croissances comparées
+
+<Bloc type="theoreme" titre="Croissances comparées">
+
+Pour tout entier naturel $n \geq 1$ :
+
+$$
+\lim_{x \to +\infty} \frac{\mathrm{e}^x}{x^n} = +\infty
+\qquad\qquad
+\lim_{x \to -\infty} x^n\,\mathrm{e}^x = 0
+$$
+
+En particulier, $\lim\limits_{x \to +\infty} \dfrac{\mathrm{e}^x}{x} = +\infty$, $\lim\limits_{x \to +\infty} x\,\mathrm{e}^{-x} = 0$ et $\lim\limits_{x \to -\infty} x\,\mathrm{e}^x = 0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En $+\infty$ (et en $-\infty$), l’exponentielle « l’emporte » sur toute puissance de $x$ : ces limites lèvent les formes indéterminées qui mélangent $\mathrm{e}^x$ et $x^n$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+**Cas $n = 1$.** Soit $h$ la fonction définie sur $\interfo{0}{+\infty}$ par $h(x) = \mathrm{e}^x - \dfrac{x^2}{2}$. Elle est dérivable et $h'(x) = \mathrm{e}^x - x > 0$, d’après la démonstration des limites de l’exponentielle. La fonction $h$ est donc croissante sur $\interfo{0}{+\infty}$, et $h(x) \geq h(0) = 1 > 0$.
+
+Ainsi, pour $x > 0$, $\mathrm{e}^x > \dfrac{x^2}{2}$, donc $\dfrac{\mathrm{e}^x}{x} > \dfrac{x}{2}$. Comme $\lim\limits_{x \to +\infty} \dfrac{x}{2} = +\infty$, on obtient $\lim\limits_{x \to +\infty} \dfrac{\mathrm{e}^x}{x} = +\infty$ par comparaison.
+
+**Cas général.** Pour $x > 0$, on écrit, avec $X = \dfrac{x}{n}$ :
+
+$$
+\frac{\mathrm{e}^x}{x^n} = \frac{\left(\mathrm{e}^{\frac{x}{n}}\right)^n}{x^n} = \left(\frac{\mathrm{e}^{\frac{x}{n}}}{x}\right)^n = \frac{1}{n^n}\left(\frac{\mathrm{e}^{X}}{X}\right)^n.
+$$
+
+Quand $x$ tend vers $+\infty$, $X$ tend vers $+\infty$, donc $\dfrac{\mathrm{e}^X}{X}$ tend vers $+\infty$ (cas $n = 1$), puis sa puissance $n$-ième aussi. Par produit avec $\dfrac{1}{n^n} > 0$, $\lim\limits_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n} = +\infty$.
+
+**En $-\infty$.** On pose $X = -x$, qui tend vers $+\infty$ : $x^n\,\mathrm{e}^x = (-X)^n\,\mathrm{e}^{-X} = (-1)^n \dfrac{X^n}{\mathrm{e}^X}$. Comme $\dfrac{\mathrm{e}^X}{X^n}$ tend vers $+\infty$, son inverse tend vers $0$, donc $\lim\limits_{x \to -\infty} x^n\,\mathrm{e}^x = 0$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\lim\limits_{x \to +\infty} (\mathrm{e}^x - x)$ est une forme « $\infty - \infty$ ». Pour $x > 0$, on factorise par $x$ :
+
+$$
+\mathrm{e}^x - x = x\left(\frac{\mathrm{e}^x}{x} - 1\right).
+$$
+
+Par croissances comparées, la parenthèse tend vers $+\infty$. Par produit, $\lim\limits_{x \to +\infty} (\mathrm{e}^x - x) = +\infty$.
+
+</Bloc>
+
+## Limites de fonctions et suites
+
+<Bloc type="propriete" titre="Suite définie par une fonction">
+
+- Si $u_n = f(n)$ et si $\lim\limits_{x \to +\infty} f(x) = \ell$ (réel ou infini), alors $\lim\limits_{n \to +\infty} u_n = \ell$.
+- Si $\lim\limits_{n \to +\infty} u_n = a$ et si $\lim\limits_{x \to a} f(x) = \ell$, alors $\lim\limits_{n \to +\infty} f(u_n) = \ell$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $u_n = n\,\mathrm{e}^{-n}$. Par croissances comparées, $\lim\limits_{x \to +\infty} x\,\mathrm{e}^{-x} = 0$, donc $\lim\limits_{n \to +\infty} u_n = 0$.
+
+Soit $v_n = \mathrm{e}^{\frac{1}{n}}$ pour $n \geq 1$. Comme $\dfrac{1}{n}$ tend vers $0$ et que $\lim\limits_{x \to 0} \mathrm{e}^x = 1$, on a $\lim\limits_{n \to +\infty} v_n = 1$.
+
+</Bloc>
