@@ -1,0 +1,90 @@
+---
+titre: Fiche — Continuité
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Continuité en $a$ | $\lim\limits_{x \to a} f(x) = f(a)$ : la courbe se trace sans lever le crayon |
+| Fonctions continues | polynômes, $\mathrm{e}^x$, $\cos$, $\sin$, $\lvert x \rvert$ sur $\R$ ; $\sqrt{x}$ sur $\interfo{0}{+\infty}$ ; sommes, produits, quotients, composées |
+| Dérivabilité | dérivable $\Rightarrow$ continue ; la réciproque est fausse ($\lvert x \rvert$ et $\sqrt{x}$ en $0$) |
+| Suites | si $u_n \to \ell$ et $f$ continue en $\ell$, alors $f(u_n) \to f(\ell)$ |
+| Point fixe | si $u_{n+1} = f(u_n)$, $u_n \to \ell$ et $f$ continue en $\ell$, alors $f(\ell) = \ell$ |
+| Flèche oblique | dans un tableau de variations : fonction continue et strictement monotone |
+
+## Les deux théorèmes
+
+| Hypothèses sur $\interff{a}{b}$ | Conclusion pour $k$ entre $f(a)$ et $f(b)$ |
+| --- | --- |
+| $f$ continue | $f(x) = k$ a **au moins une** solution (TVI) |
+| $f$ continue **et strictement monotone** | $f(x) = k$ a **une unique** solution (corollaire) |
+
+Sur un intervalle ouvert ou non borné, on remplace $f(a)$ et $f(b)$ par les limites aux bornes.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Continuité d’une fonction définie par morceaux">
+
+Au point de raccord $a$ : calculer $f(a)$, la limite à gauche et la limite à droite. Continue si les trois sont égales.
+
+</Bloc>
+
+<Bloc type="methode" titre="Unique solution de $f(x) = k$">
+
+1. Tableau de variations complet (limites et extremums).
+2. Sur l’intervalle où $f$ est continue et strictement monotone, vérifier que $k$ est entre les valeurs aux bornes : corollaire.
+3. Ailleurs, montrer qu’il n’y a pas de solution ($f(x) < k$ ou $f(x) > k$).
+4. Encadrer par balayage ou dichotomie : $f(0,6) < 0 < f(0,7)$ donne $0,6 < \alpha < 0,7$ si $f$ est croissante.
+
+</Bloc>
+
+<Bloc type="methode" titre="Signe d’une fonction qui s’annule en $\alpha$">
+
+Si $f$ est strictement croissante et $f(\alpha) = 0$ : $f(x) < 0$ pour $x < \alpha$ et $f(x) > 0$ pour $x > \alpha$. C’est l’inverse si $f$ est strictement décroissante.
+
+</Bloc>
+
+<Bloc type="methode" titre="Remplacer une exponentielle grâce à $\alpha$">
+
+Si $\alpha$ vérifie une équation comme $\alpha\,\mathrm{e}^{\alpha} = 1$, on remplace $\mathrm{e}^{\alpha}$ par $\dfrac{1}{\alpha}$ dans le calcul de $f(\alpha)$ pour obtenir une expression sans exponentielle.
+
+</Bloc>
+
+<Bloc type="methode" titre="Limite d’une suite récurrente">
+
+1. Montrer que la suite converge (récurrence, puis convergence monotone).
+2. Résoudre $f(\ell) = \ell$, avec $f$ continue en $\ell$.
+3. Garder la solution compatible avec l’encadrement de la suite.
+
+</Bloc>
+
+## Algorithmes
+
+| Méthode | Principe | Après $n$ étapes |
+| --- | --- | --- |
+| Dichotomie | couper $\interff{a}{b}$ en deux et garder la moitié où $f$ change de signe | amplitude $\dfrac{b - a}{2^n}$ |
+| Newton | $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$ (tangente) | convergence très rapide dans les cas favorables |
+
+```python
+def dichotomie(a, b, precision):
+    while b - a > precision:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return a, b
+```
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Le TVI donne l’existence, pas l’unicité : pour « une unique solution », il faut la **stricte monotonie**.
+- Sans continuité, pas de TVI : la partie entière passe de $0$ à $1$ sans jamais valoir $\dfrac{1}{2}$.
+- L’équation $f(\ell) = \ell$ donne les limites possibles **seulement si** on sait que la suite converge.
+- Pour le nombre de solutions, découper selon les variations : une solution par intervalle de stricte monotonie, au plus.
+- Un encadrement à $10^{-2}$ demande deux valeurs qui diffèrent de $0,01$, avec un changement de signe entre elles.
+
+</Bloc>

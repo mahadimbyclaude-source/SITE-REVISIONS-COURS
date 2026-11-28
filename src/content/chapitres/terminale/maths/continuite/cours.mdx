@@ -1,0 +1,269 @@
+---
+titre: Continuité
+ordre: 3
+description: Fonctions continues, lien avec la dérivabilité, image d’une suite convergente, théorème des valeurs intermédiaires et son corollaire, résolution d’équations, dichotomie et méthode de Newton.
+---
+
+{/*
+  Chapitre Continuité (Terminale, spécialité maths).
+  Plan : fonction continue, continuité et dérivabilité, continuité et suites (point fixe),
+  théorème des valeurs intermédiaires et corollaire, équations f(x) = k, algorithmes.
+  Algorithmes du programme : dichotomie, méthode de Newton (cas favorables).
+  Le théorème du point fixe démontré ici est utilisé (admis) dans le chapitre Suites.
+*/}
+
+## Fonction continue
+
+<Bloc type="definition" titre="Continuité en un point, sur un intervalle">
+
+Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$.
+
+- $f$ est **continue en $a$** si $\lim\limits_{x \to a} f(x) = f(a)$.
+- $f$ est **continue sur $I$** si elle est continue en tout réel de $I$.
+
+Graphiquement, une fonction continue sur un intervalle a une courbe que l’on peut tracer **sans lever le crayon**.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Fonctions continues usuelles">
+
+On admet les résultats suivants.
+
+- Les fonctions polynômes, la fonction exponentielle, les fonctions cosinus et sinus et la fonction valeur absolue sont continues sur $\R$.
+- La fonction racine carrée est continue sur $\interfo{0}{+\infty}$, la fonction inverse sur $\interoo{-\infty}{0}$ et sur $\interoo{0}{+\infty}$.
+- Une somme, un produit, un quotient (là où le dénominateur ne s’annule pas) ou une composée de fonctions continues est continue.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$f(x) = \dfrac{\mathrm{e}^x}{x^2 + 1}$ est continue sur $\R$ : quotient de deux fonctions continues, et $x^2 + 1$ ne s’annule jamais.
+
+$g(x) = \sqrt{x - 3}$ est continue sur $\interfo{3}{+\infty}$ : composée de $x \mapsto x - 3$, continue, et de la racine carrée, continue sur $\interfo{0}{+\infty}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Fonction définie par morceaux">
+
+Pour étudier la continuité en un point $a$ où la formule change :
+
+1. Calculer $f(a)$ avec la formule qui s’applique en $a$.
+2. Calculer la limite à gauche $\lim\limits_{x \to a^-} f(x)$ et la limite à droite $\lim\limits_{x \to a^+} f(x)$.
+3. $f$ est continue en $a$ si et seulement si ces deux limites sont égales à $f(a)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $f$ la fonction définie sur $\R$ par :
+
+$$
+f(x) = \begin{cases} x^2 & \text{si } x \leq 1 \\ 2x - 1 & \text{si } x > 1 \end{cases}
+$$
+
+Sur $\interoo{-\infty}{1}$ et sur $\interoo{1}{+\infty}$, $f$ est continue (polynômes). En $1$ : $f(1) = 1$, $\lim\limits_{x \to 1^-} x^2 = 1$ et $\lim\limits_{x \to 1^+} (2x - 1) = 1$. Les trois valeurs sont égales, donc $f$ est continue en $1$, et donc sur $\R$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La fonction partie entière">
+
+La **partie entière** d’un réel $x$, notée $E(x)$, est le plus grand entier inférieur ou égal à $x$ : $E(2,7) = 2$, $E(3) = 3$, $E(-0,5) = -1$. En Python, c’est `floor(x)` (module `math`).
+
+Pour $x \in \interfo{0}{1}$, $E(x) = 0$, et $E(1) = 1$. Donc $\lim\limits_{x \to 1^-} E(x) = 0 \neq E(1)$ : la fonction partie entière n’est **pas continue en $1$**. Sa courbe est un « escalier », avec un saut en chaque entier.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Convention des tableaux de variations">
+
+Dans un tableau de variations, une **flèche oblique** signifie que la fonction est **continue et strictement monotone** sur l’intervalle correspondant.
+
+</Bloc>
+
+## Continuité et dérivabilité
+
+<Bloc type="theoreme" titre="Dérivable implique continue">
+
+Si $f$ est dérivable en $a$, alors $f$ est continue en $a$. Par conséquent, une fonction dérivable sur un intervalle $I$ est continue sur $I$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour $x \neq a$, on écrit :
+
+$$
+f(x) - f(a) = (x - a) \times \frac{f(x) - f(a)}{x - a}.
+$$
+
+Quand $x$ tend vers $a$, $x - a$ tend vers $0$ et le taux d’accroissement tend vers le nombre dérivé $f'(a)$. Par produit, $f(x) - f(a)$ tend vers $0 \times f'(a) = 0$, c’est-à-dire $\lim\limits_{x \to a} f(x) = f(a)$ : $f$ est continue en $a$.
+
+</Bloc>
+
+<Bloc type="attention" titre="La réciproque est fausse">
+
+Une fonction peut être continue en $a$ sans y être dérivable.
+
+- La valeur absolue est continue en $0$, mais pour $h \neq 0$, $\dfrac{|h| - |0|}{h}$ vaut $1$ si $h > 0$ et $-1$ si $h < 0$ : le taux d’accroissement n’a pas de limite, la courbe forme un angle.
+- La racine carrée est continue en $0$, mais pour $h > 0$, $\dfrac{\sqrt{h} - \sqrt{0}}{h} = \dfrac{1}{\sqrt{h}}$ tend vers $+\infty$ : la courbe a une tangente verticale.
+
+</Bloc>
+
+## Continuité et suites
+
+<Bloc type="propriete" titre="Image d’une suite convergente">
+
+Si une suite $(u_n)$ converge vers un réel $\ell$ et si $f$ est continue en $\ell$, alors la suite $\big(f(u_n)\big)$ converge vers $f(\ell)$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+C’est la composition des limites : $u_n$ tend vers $\ell$ et $\lim\limits_{x \to \ell} f(x) = f(\ell)$ par continuité. Par exemple, si $u_n$ tend vers $2$, alors $\mathrm{e}^{u_n}$ tend vers $\mathrm{e}^2$ et $\sqrt{u_n + 7}$ tend vers $3$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Théorème du point fixe">
+
+Soit $f$ une fonction définie sur un intervalle $I$ telle que $f(I) \subset I$, et $(u_n)$ la suite définie par $u_0 \in I$ et $u_{n+1} = f(u_n)$.
+
+Si $(u_n)$ converge vers un réel $\ell \in I$ et si $f$ est continue en $\ell$, alors $f(\ell) = \ell$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Comme $(u_n)$ converge vers $\ell$, la suite $(u_{n+1})$ converge aussi vers $\ell$ : ce sont les mêmes termes, décalés d’un rang.
+
+Comme $f$ est continue en $\ell$, la suite $\big(f(u_n)\big)$ converge vers $f(\ell)$ d’après la propriété précédente.
+
+Or $u_{n+1} = f(u_n)$ pour tout $n$ : c’est la même suite, qui a donc les deux limites $\ell$ et $f(\ell)$. Par unicité de la limite, $f(\ell) = \ell$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Ce théorème ne dit pas que la suite converge : il donne seulement les **limites possibles**, une fois la convergence démontrée (par exemple avec le théorème de convergence monotone, voir le [cours sur les suites](/terminale/maths/suites/#suites-monotones)).
+
+Exemple : avec $u_0 = 2$ et $u_{n+1} = u_n^2$, l’équation $\ell^2 = \ell$ a pour solutions $0$ et $1$, et pourtant $u_n = 2^{2^n}$ tend vers $+\infty$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $u_0 = 1$ et $u_{n+1} = \sqrt{2u_n + 3}$. On admet que $(u_n)$ converge vers un réel $\ell$, et que $u_n \geq 0$ pour tout $n$, donc $\ell \geq 0$.
+
+La fonction $f : x \mapsto \sqrt{2x + 3}$ est continue sur $\interfo{0}{+\infty}$, donc $\ell = \sqrt{2\ell + 3}$. En élevant au carré, $\ell^2 - 2\ell - 3 = 0$, soit $(\ell - 3)(\ell + 1) = 0$. Comme $\ell \geq 0$, on obtient $\ell = 3$.
+
+</Bloc>
+
+## Théorème des valeurs intermédiaires
+
+<Bloc type="theoreme" titre="Théorème des valeurs intermédiaires">
+
+Soit $f$ une fonction **continue** sur un intervalle $\interff{a}{b}$. Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, il existe **au moins un** réel $c \in \interff{a}{b}$ tel que $f(c) = k$.
+
+Autrement dit, l’équation $f(x) = k$ admet au moins une solution dans $\interff{a}{b}$. Ce théorème est admis.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Graphiquement, la droite horizontale d’équation $y = k$ coupe au moins une fois la courbe de $f$ entre les abscisses $a$ et $b$. Le théorème donne l’**existence** d’une solution, mais ni son unicité ni sa valeur.
+
+</Bloc>
+
+<Bloc type="attention" titre="La continuité est indispensable">
+
+Pour la partie entière sur $\interff{0}{1}$ : $E(0) = 0$ et $E(1) = 1$, mais l’équation $E(x) = \dfrac{1}{2}$ n’a aucune solution, car $E$ ne prend que des valeurs entières. Le théorème ne s’applique pas : $E$ n’est pas continue sur $\interff{0}{1}$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Corollaire : fonction continue et strictement monotone">
+
+Soit $f$ une fonction **continue et strictement monotone** sur $\interff{a}{b}$. Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l’équation $f(x) = k$ admet une **unique** solution dans $\interff{a}{b}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+**Existence.** $f$ est continue sur $\interff{a}{b}$ : d’après le théorème des valeurs intermédiaires, l’équation $f(x) = k$ a au moins une solution.
+
+**Unicité.** Supposons que $c_1 < c_2$ soient deux solutions. Si $f$ est strictement croissante, $f(c_1) < f(c_2)$ ; si elle est strictement décroissante, $f(c_1) > f(c_2)$. Dans les deux cas $f(c_1) \neq f(c_2)$, ce qui contredit $f(c_1) = f(c_2) = k$. La solution est donc unique.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Intervalles ouverts ou non bornés">
+
+Le corollaire s’étend aux intervalles $\interoo{a}{b}$, avec $a$ et $b$ réels ou infinis, en remplaçant $f(a)$ et $f(b)$ par les limites de $f$ aux bornes. Par exemple, si $f$ est continue et strictement croissante sur $\R$ avec $\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$, alors pour tout réel $k$, l’équation $f(x) = k$ admet une unique solution dans $\R$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer qu’une équation a une unique solution">
+
+1. Dresser le tableau de variations de $f$ (dérivée, limites, extremums).
+2. Sur chaque intervalle où $f$ est continue et strictement monotone, regarder si $k$ est compris entre les valeurs (ou les limites) aux bornes.
+3. Conclure avec le corollaire sur l’intervalle qui convient, et montrer qu’il n’y a pas de solution ailleurs (par exemple parce que $f(x) < k$ sur le reste de l’ensemble).
+4. Encadrer la solution par **balayage** (tableau de valeurs de la calculatrice) ou par **dichotomie**.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une équation qu’on ne sait pas résoudre">
+
+Soit $f(x) = x^3 + x - 1$ sur $\R$. On ne sait pas résoudre $f(x) = 0$ par le calcul, mais :
+
+- $f$ est dérivable, donc continue, et $f'(x) = 3x^2 + 1 > 0$ : $f$ est strictement croissante sur $\R$ ;
+- $\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$ (terme de plus haut degré).
+
+D’après le corollaire, l’équation $f(x) = 0$ admet une unique solution $\alpha$ dans $\R$. Comme $f(0) = -1 < 0$ et $f(1) = 1 > 0$, on a $0 < \alpha < 1$. Par balayage avec un pas de $0,1$ : $f(0,6) = -0,184 < 0$ et $f(0,7) = 0,043 > 0$, donc $0,6 < \alpha < 0,7$.
+
+De plus, $f$ étant croissante, $f(x) < 0$ pour $x < \alpha$ et $f(x) > 0$ pour $x > \alpha$ : on connaît le **signe** de $f$ sans connaître $\alpha$.
+
+</Bloc>
+
+## Algorithmes
+
+<Bloc type="methode" titre="La méthode de dichotomie">
+
+On suppose $f$ continue et strictement monotone sur $\interff{a}{b}$, avec $f(a)$ et $f(b)$ de signes contraires : l’équation $f(x) = 0$ a une unique solution $\alpha$ dans $\interff{a}{b}$.
+
+1. On calcule le milieu $m = \dfrac{a + b}{2}$.
+2. Si $f(a)$ et $f(m)$ sont de signes contraires (ou si $f(m) = 0$), alors $\alpha \in \interff{a}{m}$ : on remplace $b$ par $m$. Sinon, $\alpha \in \interff{m}{b}$ : on remplace $a$ par $m$.
+3. On recommence tant que l’amplitude $b - a$ est plus grande que la précision voulue.
+
+À chaque étape, l’amplitude est divisée par $2$ : après $n$ étapes, elle vaut $\dfrac{b - a}{2^n}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $f(x) = x^3 + x - 1$ sur $\interff{0}{1}$ :
+
+```python
+def f(x):
+    return x**3 + x - 1
+
+def dichotomie(a, b, precision):
+    while b - a > precision:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return a, b
+```
+
+Le test `f(a) * f(m) <= 0` vérifie que $f(a)$ et $f(m)$ sont de signes contraires (ou que l’un est nul). L’appel `dichotomie(0, 1, 0.01)` fait $7$ étapes, car $2^7 = 128$ est la première puissance de $2$ supérieure à $100$. Il renvoie $a = 0,6796875$ et $b = 0,6875$, donc $0,679 < \alpha < 0,688$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="La méthode de Newton">
+
+Si $f$ est dérivable, on part d’une valeur $x_0$ proche de $\alpha$, puis on remplace la courbe par sa **tangente** au point d’abscisse $x_n$ : $x_{n+1}$ est l’abscisse du point où cette tangente coupe l’axe des abscisses, c’est-à-dire
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+$$
+
+Dans les cas favorables, la suite $(x_n)$ converge vers $\alpha$ beaucoup plus vite qu’avec la dichotomie. Par exemple, avec $f(x) = x^2 - 2$ et $x_0 = 2$, on obtient $x_1 = 1,5$, $x_2 \approx 1,416\,67$ et $x_3 \approx 1,414\,215\,7$, déjà proche de $\sqrt{2} \approx 1,414\,213\,6$.
+
+</Bloc>
