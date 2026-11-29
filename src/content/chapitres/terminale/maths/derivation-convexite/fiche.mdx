@@ -1,0 +1,81 @@
+---
+titre: Fiche — Dérivation et convexité
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Composée | $(v \circ u)(x) = v\big(u(x)\big)$ : on applique $u$, puis $v$ ; en général $v \circ u \neq u \circ v$ |
+| Dérivée d’une composée | $(v \circ u)' = u' \times (v' \circ u)$ |
+| Dérivée seconde | $f'' = (f')'$ ; son signe donne les variations de $f'$ |
+| Convexe | courbe en dessous de ses cordes, au-dessus de ses tangentes ; $f'$ croissante ; $f'' \geq 0$ |
+| Concave | courbe au-dessus de ses cordes, en dessous de ses tangentes ; $f'$ décroissante ; $f'' \leq 0$ |
+| Point d’inflexion | la courbe traverse sa tangente ; $f''$ s’annule **en changeant de signe** |
+
+## Formules de dérivation
+
+| Fonction | Dérivée | Condition |
+| --- | --- | --- |
+| $u^n$ | $n\,u'\,u^{n-1}$ | $u \neq 0$ si $n$ est négatif |
+| $\dfrac{1}{u}$ | $-\dfrac{u'}{u^2}$ | $u \neq 0$ |
+| $\sqrt{u}$ | $\dfrac{u'}{2\sqrt{u}}$ | $u > 0$ |
+| $\mathrm{e}^u$ | $u'\,\mathrm{e}^u$ | aucune |
+| $v(ax + b)$ | $a\,v'(ax + b)$ | aucune |
+
+## Convexité des fonctions de référence
+
+| Convexes | Concaves | Les deux selon l’intervalle |
+| --- | --- | --- |
+| $x^2$ et $\mathrm{e}^x$ sur $\R$ | $\sqrt{x}$ sur $\interfo{0}{+\infty}$ | $x^3$ : concave sur $\interof{-\infty}{0}$, convexe sur $\interfo{0}{+\infty}$ |
+| $\dfrac{1}{x}$ sur $\interoo{0}{+\infty}$ | $\dfrac{1}{x}$ sur $\interoo{-\infty}{0}$ | fonctions affines : convexes et concaves |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Dériver une composée">
+
+Repérer la fonction intérieure $u$, calculer $u'$, appliquer la formule **sans oublier le facteur $u'$**, puis factoriser. Pour $\mathrm{e}^u$ et $\sqrt{u}$, la dérivée a le signe de $u'$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier la convexité">
+
+1. Calculer $f''(x)$ et la factoriser.
+2. Tableau de signes de $f''(x)$.
+3. Convexe où $f'' \geq 0$, concave où $f'' \leq 0$ ; point d’inflexion où $f''$ change de signe.
+
+</Bloc>
+
+<Bloc type="methode" titre="Point d’inflexion et tangente">
+
+En un réel $a$ où $f''$ change de signe : le point $A\big(a\,;\,f(a)\big)$ est un point d’inflexion, et la tangente $y = f'(a)(x - a) + f(a)$ traverse la courbe en $A$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Inégalité de convexité">
+
+$f$ convexe sur $I$ : $f(x) \geq f'(a)(x - a) + f(a)$ pour tout $x \in I$. Exemple : $\mathrm{e}^x \geq x + 1$ pour tout réel $x$ (tangente en $0$).
+
+$f$ concave sur $I$ : l’inégalité change de sens. Exemple : $\sqrt{x} \leq \dfrac{x + 1}{2}$ pour tout $x \geq 0$ (tangente en $1$).
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire la convexité sur un graphique ou un tableau">
+
+- Sur la courbe de $f$ : « creux » = convexe, « bosse » = concave.
+- Sur la courbe ou le tableau de variations de $f'$ : $f'$ croissante = $f$ convexe ; un extremum de $f'$ = un point d’inflexion de $f$.
+- Sur le signe de $f''$ : directement.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier le facteur $u'$ : la dérivée de $\mathrm{e}^{x^2}$ est $2x\,\mathrm{e}^{x^2}$, pas $\mathrm{e}^{x^2}$.
+- Confondre $v \circ u$ et $u \circ v$ : on applique **d’abord** la fonction écrite à droite.
+- $f''(a) = 0$ ne suffit pas pour un point d’inflexion : avec $x^4$, $f''(0) = 0$ mais $f''$ ne change pas de signe.
+- Ne pas confondre le signe de $f'$ (variations de $f$) et celui de $f''$ (convexité de $f$) : une fonction croissante peut être convexe ou concave.
+- Pour une inégalité de convexité, vérifier que la convexité porte sur **tout** l’intervalle où on l’utilise.
+
+</Bloc>

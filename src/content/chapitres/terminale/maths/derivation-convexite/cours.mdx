@@ -1,0 +1,330 @@
+---
+titre: Dérivation et convexité
+ordre: 4
+description: Fonctions composées et leur dérivée, dérivée seconde, fonctions convexes et concaves, position par rapport aux tangentes, points d’inflexion et inégalités de convexité.
+---
+
+{/*
+  Chapitre Dérivation et convexité (Terminale, spécialité maths).
+  Plan : composée de deux fonctions, dérivée d’une composée (formules u^n, 1/u, racine de u, e^u),
+  dérivée seconde, convexité (définition par les cordes), lien avec f' et f'',
+  position par rapport aux tangentes (démontrée), points d’inflexion, inégalités de convexité.
+  Le logarithme n’est pas encore étudié : aucun exemple ne l’utilise.
+*/}
+
+## Composée de deux fonctions
+
+<Bloc type="definition" titre="Fonction composée">
+
+Soit $u$ une fonction définie sur un intervalle $I$, à valeurs dans un intervalle $J$, et $v$ une fonction définie sur $J$. La **composée** de $u$ suivie de $v$ est la fonction notée $v \circ u$, définie sur $I$ par :
+
+$$
+(v \circ u)(x) = v\big(u(x)\big).
+$$
+
+On applique d’abord $u$, puis $v$. On lit $v \circ u$ « $v$ rond $u$ ».
+
+</Bloc>
+
+<Bloc type="exemple">
+
+La fonction $h : x \mapsto \sqrt{x^2 + 1}$ est la composée $v \circ u$ avec $u(x) = x^2 + 1$ et $v(X) = \sqrt{X}$ : on calcule d’abord $x^2 + 1$, puis on en prend la racine carrée. Elle est définie sur $\R$, car $x^2 + 1 > 0$ pour tout réel $x$.
+
+De même, $x \mapsto \mathrm{e}^{-x^2}$ est la composée $v \circ u$ avec $u(x) = -x^2$ et $v(X) = \mathrm{e}^X$.
+
+</Bloc>
+
+<Bloc type="attention" titre="L’ordre compte">
+
+En général, $v \circ u \neq u \circ v$. Avec $u(x) = x^2 + 1$ et $v(x) = \sqrt{x}$ :
+
+- $(v \circ u)(x) = \sqrt{x^2 + 1}$, définie sur $\R$ ;
+- $(u \circ v)(x) = \left(\sqrt{x}\right)^2 + 1 = x + 1$, définie seulement sur $\interfo{0}{+\infty}$.
+
+Pour $x = 3$, on obtient $\sqrt{10}$ dans un cas et $4$ dans l’autre.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+La limite d’une fonction composée se calcule en enchaînant les limites de $u$ puis de $v$ : voir le [chapitre sur les limites](/terminale/maths/limites-fonctions/#composition).
+
+</Bloc>
+
+## Dérivée d’une fonction composée
+
+<Bloc type="theoreme" titre="Dérivée de $v \circ u$">
+
+Soit $u$ une fonction dérivable sur un intervalle $I$, à valeurs dans un intervalle $J$, et $v$ une fonction dérivable sur $J$. Alors $v \circ u$ est dérivable sur $I$ et :
+
+$$
+(v \circ u)' = u' \times (v' \circ u),
+$$
+
+c’est-à-dire, pour tout $x \in I$ :
+
+$$
+\Big(v\big(u(x)\big)\Big)' = u'(x) \times v'\big(u(x)\big).
+$$
+
+Ce théorème est admis.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En Première, on a vu le cas particulier $u(x) = ax + b$ : la dérivée de $x \mapsto v(ax + b)$ est $x \mapsto a\,v'(ax + b)$. Par exemple, la dérivée de $x \mapsto \mathrm{e}^{3x - 1}$ est $x \mapsto 3\,\mathrm{e}^{3x - 1}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Formules à connaître">
+
+Soit $u$ une fonction dérivable sur un intervalle $I$.
+
+| Fonction | Dérivée | Condition sur $I$ |
+| --- | --- | --- |
+| $u^n$, avec $n$ entier naturel non nul | $n\,u'\,u^{n-1}$ | aucune |
+| $u^n$, avec $n$ entier négatif | $n\,u'\,u^{n-1}$ | $u$ ne s’annule pas |
+| $\dfrac{1}{u}$ | $-\dfrac{u'}{u^2}$ | $u$ ne s’annule pas |
+| $\sqrt{u}$ | $\dfrac{u'}{2\sqrt{u}}$ | $u > 0$ |
+| $\mathrm{e}^u$ | $u'\,\mathrm{e}^u$ | aucune |
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Chaque formule est le théorème appliqué à une fonction $v$ de référence :
+
+- avec $v(X) = X^n$ et $v'(X) = nX^{n-1}$, on obtient $(u^n)' = u' \times n\,u^{n-1}$ ;
+- avec $v(X) = \sqrt{X}$ et $v'(X) = \dfrac{1}{2\sqrt{X}}$ pour $X > 0$, on obtient $\left(\sqrt{u}\right)' = u' \times \dfrac{1}{2\sqrt{u}}$ ;
+- avec $v(X) = \mathrm{e}^X$ et $v'(X) = \mathrm{e}^X$, on obtient $\left(\mathrm{e}^u\right)' = u' \times \mathrm{e}^u$.
+
+La formule pour $\dfrac{1}{u}$ est le cas $n = -1$ : $\left(u^{-1}\right)' = -u'\,u^{-2} = -\dfrac{u'}{u^2}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $f(x) = (3x^2 - 1)^5$ sur $\R$ : avec $u(x) = 3x^2 - 1$ et $u'(x) = 6x$, on a $f'(x) = 5 \times 6x \times (3x^2 - 1)^4 = 30x(3x^2 - 1)^4$.
+- $g(x) = \sqrt{x^2 + 1}$ sur $\R$ : avec $u(x) = x^2 + 1 > 0$, on a $g'(x) = \dfrac{2x}{2\sqrt{x^2 + 1}} = \dfrac{x}{\sqrt{x^2 + 1}}$.
+- $h(x) = \mathrm{e}^{-x^2}$ sur $\R$ : avec $u(x) = -x^2$, on a $h'(x) = -2x\,\mathrm{e}^{-x^2}$.
+- $k(x) = \dfrac{1}{(x^2 + 1)^2} = (x^2 + 1)^{-2}$ sur $\R$ : on a $k'(x) = -2 \times 2x \times (x^2 + 1)^{-3} = -\dfrac{4x}{(x^2 + 1)^3}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Dériver une composée">
+
+1. Repérer la fonction « intérieure » $u$, celle que l’on calcule en premier, et la fonction « extérieure ».
+2. Calculer $u'(x)$.
+3. Appliquer la formule qui correspond, **sans oublier le facteur $u'(x)$**.
+4. Factoriser le résultat pour pouvoir étudier son signe.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Variations de $\mathrm{e}^u$ et de $\sqrt{u}$">
+
+Comme $\mathrm{e}^{u(x)} > 0$ et $2\sqrt{u(x)} > 0$, les dérivées $u'\,\mathrm{e}^u$ et $\dfrac{u'}{2\sqrt{u}}$ ont le signe de $u'$. Donc $\mathrm{e}^u$ et $\sqrt{u}$ ont les **mêmes variations que $u$**. Par exemple, $x \mapsto \mathrm{e}^{-x^2}$ est croissante sur $\interof{-\infty}{0}$ et décroissante sur $\interfo{0}{+\infty}$, comme $x \mapsto -x^2$.
+
+</Bloc>
+
+## Dérivée seconde
+
+<Bloc type="definition" titre="Dérivée seconde">
+
+Soit $f$ une fonction dérivable sur un intervalle $I$. Si $f'$ est elle-même dérivable sur $I$, on dit que $f$ est **deux fois dérivable** sur $I$. La dérivée de $f'$ s’appelle la **dérivée seconde** de $f$ ; on la note $f''$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $f(x) = x^3 - 3x^2 + 2$ : $f'(x) = 3x^2 - 6x$ et $f''(x) = 6x - 6$.
+- $g(x) = \mathrm{e}^{-x^2}$ : $g'(x) = -2x\,\mathrm{e}^{-x^2}$. On dérive ce produit :
+
+$$
+g''(x) = -2\,\mathrm{e}^{-x^2} + (-2x) \times \left(-2x\,\mathrm{e}^{-x^2}\right) = (4x^2 - 2)\,\mathrm{e}^{-x^2}.
+$$
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Le signe de $f''$ donne les variations de $f'$ : si $f''(x) \geq 0$ sur $I$, alors $f'$ est croissante sur $I$. En physique, si $x(t)$ est la position d’un objet à l’instant $t$, alors $x'(t)$ est sa vitesse et $x''(t)$ son accélération.
+
+</Bloc>
+
+## Fonctions convexes et concaves
+
+<Bloc type="definition" titre="Fonction convexe, fonction concave">
+
+Soit $f$ une fonction définie sur un intervalle $I$, et $\mathcal{C}$ sa courbe représentative. Pour deux points $A$ et $B$ de $\mathcal{C}$ d’abscisses dans $I$, le segment $[AB]$ s’appelle une **corde** de la courbe.
+
+- $f$ est **convexe** sur $I$ si, pour tous points $A$ et $B$ de $\mathcal{C}$ d’abscisses dans $I$, la portion de courbe entre $A$ et $B$ est située **en dessous** de la corde $[AB]$.
+- $f$ est **concave** sur $I$ si cette portion de courbe est toujours située **au-dessus** de la corde $[AB]$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Une fonction convexe a une courbe « en creux », comme une vallée : c’est le cas de la fonction carré. Une fonction concave a une courbe « en bosse », comme une colline : c’est le cas de la fonction racine carrée. Une fonction $f$ est concave sur $I$ si et seulement si $-f$ est convexe sur $I$. Une fonction affine est à la fois convexe et concave : sa courbe est confondue avec ses cordes.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Inégalité du milieu">
+
+Si $f$ est convexe sur $I$, alors pour tous réels $a$ et $b$ de $I$ :
+
+$$
+f\left(\frac{a + b}{2}\right) \leq \frac{f(a) + f(b)}{2}.
+$$
+
+L’inégalité est dans l’autre sens si $f$ est concave.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $A\big(a\,;\,f(a)\big)$ et $B\big(b\,;\,f(b)\big)$. Le milieu $M$ de la corde $[AB]$ a pour coordonnées $\left(\dfrac{a + b}{2}\,;\,\dfrac{f(a) + f(b)}{2}\right)$. Comme $f$ est convexe, le point de la courbe de même abscisse $\dfrac{a + b}{2}$ est en dessous de $M$ : son ordonnée $f\left(\dfrac{a + b}{2}\right)$ est inférieure ou égale à celle de $M$.
+
+</Bloc>
+
+## Convexité et dérivées
+
+<Bloc type="theoreme" titre="Convexité et dérivée seconde">
+
+Soit $f$ une fonction deux fois dérivable sur un intervalle $I$. On admet les équivalences suivantes.
+
+- $f$ est convexe sur $I$ $\iff$ $f'$ est croissante sur $I$ $\iff$ $f''(x) \geq 0$ pour tout $x \in I$.
+- $f$ est concave sur $I$ $\iff$ $f'$ est décroissante sur $I$ $\iff$ $f''(x) \leq 0$ pour tout $x \in I$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Position de la courbe par rapport à ses tangentes">
+
+Soit $f$ une fonction deux fois dérivable sur un intervalle $I$.
+
+- Si $f''(x) \geq 0$ sur $I$ ($f$ convexe), la courbe de $f$ est située **au-dessus de chacune de ses tangentes** sur $I$.
+- Si $f''(x) \leq 0$ sur $I$ ($f$ concave), la courbe de $f$ est située **en dessous de chacune de ses tangentes** sur $I$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $a \in I$. La tangente au point d’abscisse $a$ a pour équation $y = f'(a)(x - a) + f(a)$. On étudie l’écart entre la courbe et cette tangente, c’est-à-dire la fonction $g$ définie sur $I$ par :
+
+$$
+g(x) = f(x) - \big[f'(a)(x - a) + f(a)\big].
+$$
+
+La fonction $g$ est dérivable sur $I$ et $g'(x) = f'(x) - f'(a)$.
+
+Comme $f'' \geq 0$ sur $I$, la fonction $f'$ est croissante sur $I$. Donc, pour $x \leq a$, $f'(x) \leq f'(a)$, soit $g'(x) \leq 0$ ; et pour $x \geq a$, $f'(x) \geq f'(a)$, soit $g'(x) \geq 0$.
+
+Ainsi $g$ est décroissante pour $x \leq a$ puis croissante pour $x \geq a$ : elle admet en $a$ un minimum, égal à $g(a) = f(a) - f(a) = 0$. Donc $g(x) \geq 0$ pour tout $x \in I$ : la courbe est au-dessus de la tangente.
+
+Si $f'' \leq 0$, on applique ce résultat à $-f$, dont la dérivée seconde $-f''$ est positive.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier la convexité d’une fonction">
+
+1. Calculer $f'(x)$, puis $f''(x)$.
+2. Étudier le signe de $f''(x)$ : factoriser, et se rappeler qu’une exponentielle est toujours strictement positive.
+3. Conclure : $f$ est convexe là où $f'' \geq 0$, concave là où $f'' \leq 0$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $f(x) = x^3 - 3x^2 + 2$ sur $\R$, on a $f''(x) = 6x - 6 = 6(x - 1)$.
+
+- Sur $\interof{-\infty}{1}$, $f''(x) \leq 0$ : $f$ est concave.
+- Sur $\interfo{1}{+\infty}$, $f''(x) \geq 0$ : $f$ est convexe.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Convexité des fonctions de référence">
+
+| Fonction | $f''(x)$ | Convexité |
+| --- | --- | --- |
+| $x \mapsto ax + b$ | $0$ | convexe et concave sur $\R$ |
+| $x \mapsto x^2$ | $2$ | convexe sur $\R$ |
+| $x \mapsto \mathrm{e}^x$ | $\mathrm{e}^x$ | convexe sur $\R$ |
+| $x \mapsto x^3$ | $6x$ | concave sur $\interof{-\infty}{0}$, convexe sur $\interfo{0}{+\infty}$ |
+| $x \mapsto \dfrac{1}{x}$ | $\dfrac{2}{x^3}$ | concave sur $\interoo{-\infty}{0}$, convexe sur $\interoo{0}{+\infty}$ |
+| $x \mapsto \sqrt{x}$ | $-\dfrac{1}{4x\sqrt{x}}$ | concave sur $\interoo{0}{+\infty}$ |
+
+</Bloc>
+
+## Point d’inflexion
+
+<Bloc type="definition" titre="Point d’inflexion">
+
+Soit $f$ une fonction dérivable sur un intervalle $I$, et $a$ un réel de $I$ qui n’est pas une borne de $I$. Le point $A\big(a\,;\,f(a)\big)$ est un **point d’inflexion** de la courbe de $f$ si, en ce point, la courbe **traverse sa tangente**.
+
+Cela se produit lorsque $f$ **change de convexité** en $a$ : convexe d’un côté de $a$, concave de l’autre.
+
+</Bloc>
+
+<Bloc type="propriete">
+
+Soit $f$ une fonction deux fois dérivable sur $I$. Si $f''$ **s’annule en changeant de signe** en $a$, alors le point $A\big(a\,;\,f(a)\big)$ est un point d’inflexion de la courbe de $f$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On reprend $f(x) = x^3 - 3x^2 + 2$ : $f''(x) = 6(x - 1)$ s’annule en changeant de signe en $1$, et $f(1) = 0$. Le point $A(1\,;\,0)$ est un point d’inflexion.
+
+Comme $f'(1) = 3 - 6 = -3$, la tangente en $A$ a pour équation $y = -3(x - 1)$, soit $y = -3x + 3$. On peut le vérifier par le calcul :
+
+$$
+f(x) - (-3x + 3) = x^3 - 3x^2 + 3x - 1 = (x - 1)^3,
+$$
+
+qui est négatif pour $x \leq 1$ (courbe sous la tangente, $f$ concave) et positif pour $x \geq 1$ (courbe au-dessus, $f$ convexe).
+
+</Bloc>
+
+<Bloc type="attention" titre="$f''(a) = 0$ ne suffit pas">
+
+Pour $f(x) = x^4$, on a $f''(x) = 12x^2$, donc $f''(0) = 0$. Mais $f''(x) \geq 0$ pour tout réel $x$ : $f''$ ne change pas de signe, $f$ est convexe sur $\R$ et sa courbe reste au-dessus de sa tangente $y = 0$ en l’origine. L’origine n’est **pas** un point d’inflexion.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Le point d’inflexion le plus connu est l’origine pour la fonction cube : sa tangente en $O$ est l’axe des abscisses, et la courbe le traverse. Dans le tableau de variations de $f'$, un point d’inflexion correspond à un **extremum de $f'$** : la pente des tangentes y est maximale ou minimale.
+
+</Bloc>
+
+## Inégalités de convexité
+
+<Bloc type="methode" titre="Obtenir une inégalité avec une tangente ou une corde">
+
+1. Montrer que $f$ est convexe (ou concave) sur un intervalle $I$, en général avec le signe de $f''$.
+2. Écrire l’équation d’une tangente bien choisie, ou d’une corde.
+3. Conclure : si $f$ est convexe, $f(x)$ est **supérieur** à l’ordonnée sur la tangente pour tout $x \in I$, et **inférieur** à l’ordonnée sur la corde entre ses extrémités. C’est l’inverse si $f$ est concave.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une inégalité à connaître">
+
+La fonction exponentielle est convexe sur $\R$, et sa tangente au point d’abscisse $0$ a pour équation $y = \mathrm{e}^0(x - 0) + \mathrm{e}^0 = x + 1$. La courbe est au-dessus de cette tangente, donc :
+
+$$
+\text{pour tout réel } x, \quad \mathrm{e}^x \geq x + 1.
+$$
+
+Dans le [chapitre sur les limites](/terminale/maths/limites-fonctions/#fonctions-de-référence), on l’obtenait en étudiant la fonction $x \mapsto \mathrm{e}^x - x - 1$ : la convexité donne une preuve plus rapide.
+
+Sur $\interff{0}{1}$, la corde qui joint les points $(0\,;\,1)$ et $(1\,;\,\mathrm{e})$ a pour équation $y = 1 + (\mathrm{e} - 1)x$, et la courbe est en dessous. On obtient l’encadrement $1 + x \leq \mathrm{e}^x \leq 1 + (\mathrm{e} - 1)x$ pour tout $x \in \interff{0}{1}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+La fonction racine carrée est concave sur $\interoo{0}{+\infty}$. Sa tangente au point d’abscisse $1$ a pour équation $y = \dfrac{1}{2}(x - 1) + 1 = \dfrac{x + 1}{2}$. La courbe est en dessous, donc $\sqrt{x} \leq \dfrac{x + 1}{2}$ pour tout $x > 0$, et aussi pour $x = 0$.
+
+On peut le vérifier directement : $\dfrac{x + 1}{2} - \sqrt{x} = \dfrac{\left(\sqrt{x} - 1\right)^2}{2} \geq 0$.
+
+</Bloc>
