@@ -1,0 +1,101 @@
+---
+titre: Approcher π avec des polygones
+type: controle
+difficulte: Très difficile
+duree_estimee: 55
+chapitres_mobilises:
+  - sinus-cosinus
+  - suites
+  - limites-fonctions
+ordre: 5
+
+enonce: |
+  **Partie A. Trois inégalités.** Pour tout réel $x \geq 0$, on veut montrer que :
+
+  $$
+  x - \frac{x^3}{6} \leq \sin x \leq x \qquad\text{et}\qquad \cos x \geq 1 - \frac{x^2}{2}.
+  $$
+
+  1. Montrer que $\sin x \leq x$ pour tout $x \geq 0$.
+  2. En étudiant $k(x) = \cos x - 1 + \dfrac{x^2}{2}$, montrer que $\cos x \geq 1 - \dfrac{x^2}{2}$ pour tout $x \geq 0$.
+  3. En étudiant $h(x) = \sin x - x + \dfrac{x^3}{6}$, montrer que $\sin x \geq x - \dfrac{x^3}{6}$ pour tout $x \geq 0$.
+
+  **Partie B. Polygones inscrits dans un cercle.** Pour tout entier $n \geq 3$, on inscrit dans un cercle de centre $O$ et de rayon $1$ un polygone régulier à $n$ côtés. On note $p_n$ son demi-périmètre.
+
+  4. Soit $[AB]$ un côté du polygone. Justifier que l’angle $\widehat{AOB}$ mesure $\dfrac{2\pi}{n}$, puis que $AB = 2\sin\left(\dfrac{\pi}{n}\right)$. En déduire que $p_n = n\sin\left(\dfrac{\pi}{n}\right)$.
+  5. Calculer $p_6$ et interpréter.
+  6. Montrer que, pour tout $n \geq 3$ :
+
+     $$
+     \pi - \frac{\pi^3}{6n^2} \leq p_n \leq \pi.
+     $$
+
+  7. En déduire la limite de la suite $(p_n)$. Interpréter.
+  8. Archimède a utilisé un polygone à $96$ côtés. On donne $p_{96} \approx 3,141\,03$. Majorer l’erreur commise en approchant $\pi$ par $p_{96}$.
+  9. En utilisant $\pi < 3,2$, déterminer un entier $n$ pour lequel $p_n$ est une valeur approchée de $\pi$ à $10^{-4}$ près.
+
+indices:
+  - |
+    Partie A : chaque inégalité sert à trouver le signe de la dérivée dans la suivante. $k'(x) = x - \sin x$ et $h'(x) = \cos x - 1 + \dfrac{x^2}{2} = k(x)$.
+  - |
+    Question 4 : les $n$ angles au centre ont la même mesure et font un tour complet. Le triangle $AOB$ est isocèle en $O$ : la hauteur issue de $O$ le coupe en deux triangles rectangles d’angle $\dfrac{\pi}{n}$ en $O$.
+  - |
+    Question 6 : applique la partie A avec $x = \dfrac{\pi}{n}$, puis multiplie par $n$. Question 9 : cherche $n$ tel que $\dfrac{\pi^3}{6n^2} < 10^{-4}$, en majorant $\pi^3$ grâce à $\pi < 3,2$.
+
+correction: |
+  **Partie A.**
+
+  > **Démarche.** Les trois inégalités se démontrent « en cascade » : on étudie chaque fois une fonction différence, et le signe de sa dérivée découle de l’inégalité précédente.
+
+  **1.** Soit $g(x) = x - \sin x$. Alors $g'(x) = 1 - \cos x \geq 0$, donc $g$ est croissante sur $\interfo{0}{+\infty}$ et $g(x) \geq g(0) = 0$ : $\sin x \leq x$.
+
+  **2.** $k'(x) = -\sin x + x = g(x) \geq 0$ d’après la question 1. Donc $k$ est croissante sur $\interfo{0}{+\infty}$, et $k(x) \geq k(0) = 0$ : $\cos x \geq 1 - \dfrac{x^2}{2}$.
+
+  **3.** $h'(x) = \cos x - 1 + \dfrac{x^2}{2} = k(x) \geq 0$ d’après la question 2. Donc $h$ est croissante sur $\interfo{0}{+\infty}$, et $h(x) \geq h(0) = 0$ : $\sin x \geq x - \dfrac{x^3}{6}$.
+
+  **Partie B.**
+
+  > **4. Démarche.** On découpe le polygone en $n$ triangles isocèles identiques de sommet $O$. Dans l’un d’eux, la hauteur issue de $O$ crée un triangle rectangle, où l’on applique la définition du sinus.
+
+  Les $n$ angles au centre interceptent les $n$ côtés, qui ont la même longueur : ils sont égaux et font un tour complet, donc chacun mesure $\dfrac{2\pi}{n}$.
+
+  Le triangle $AOB$ est isocèle en $O$ (avec $OA = OB = 1$). Soit $H$ le milieu de $[AB]$ : la droite $(OH)$ est la hauteur et la bissectrice issue de $O$, donc le triangle $AOH$ est rectangle en $H$ avec $\widehat{AOH} = \dfrac{\pi}{n}$. Ainsi $AH = OA \times \sin\dfrac{\pi}{n} = \sin\dfrac{\pi}{n}$, et $AB = 2AH = 2\sin\dfrac{\pi}{n}$.
+
+  Le périmètre vaut $n \times 2\sin\dfrac{\pi}{n}$, donc le demi-périmètre est $p_n = n\sin\left(\dfrac{\pi}{n}\right)$.
+
+  > **5. Démarche.** On applique la formule avec $n = 6$ et une valeur remarquable, puis on reconnaît la figure.
+
+  $p_6 = 6\sin\dfrac{\pi}{6} = 6 \times \dfrac{1}{2} = 3$. L’hexagone régulier inscrit a des côtés égaux au rayon $1$ : son périmètre vaut $6$. C’est une première approximation, grossière, de $\pi$.
+
+  > **6. Démarche.** On applique l’encadrement de la partie A avec $x = \dfrac{\pi}{n} \geq 0$, puis on multiplie par $n > 0$ pour faire apparaître $p_n$.
+
+  Avec $x = \dfrac{\pi}{n}$ :
+
+  $$
+  \frac{\pi}{n} - \frac{\pi^3}{6n^3} \leq \sin\left(\frac{\pi}{n}\right) \leq \frac{\pi}{n}.
+  $$
+
+  En multipliant par $n > 0$ : $\pi - \dfrac{\pi^3}{6n^2} \leq p_n \leq \pi$.
+
+  > **7. Démarche.** L’encadrement a deux bornes qui tendent vers $\pi$ : le théorème des gendarmes conclut.
+
+  $\lim\limits_{n \to +\infty} \dfrac{\pi^3}{6n^2} = 0$, donc $\lim\limits_{n \to +\infty} \left(\pi - \dfrac{\pi^3}{6n^2}\right) = \pi$. Par le théorème des gendarmes, $\lim\limits_{n \to +\infty} p_n = \pi$.
+
+  Le périmètre $2p_n$ du polygone tend vers $2\pi$, le périmètre du cercle : quand le nombre de côtés augmente, le polygone « épouse » le cercle.
+
+  > **8. Démarche.** L’encadrement donne $0 \leq \pi - p_n \leq \dfrac{\pi^3}{6n^2}$ : il suffit d’évaluer ce majorant pour $n = 96$.
+
+  $0 \leq \pi - p_{96} \leq \dfrac{\pi^3}{6 \times 96^2} \approx 0,000\,56$. L’erreur est inférieure à $6 \times 10^{-4}$ : Archimède savait donc que $\pi \approx 3,141$.
+
+  > **9. Démarche.** On ne peut pas utiliser la valeur de $\pi$ qu’on cherche à approcher : on majore $\pi^3$ avec $\pi < 3,2$, puis on résout une inéquation sur $n$.
+
+  Comme $\pi < 3,2$, on a $\dfrac{\pi^3}{6n^2} < \dfrac{3,2^3}{6n^2} = \dfrac{32,768}{6n^2}$. Il suffit donc que $\dfrac{32,768}{6n^2} \leq 10^{-4}$, c’est-à-dire :
+
+  $$
+  n^2 \geq \frac{32,768}{6 \times 10^{-4}} \approx 54\,613,3, \qquad\text{soit}\qquad n \geq 234.
+  $$
+
+  Pour $n = 234$, $0 \leq \pi - p_{234} < 10^{-4}$ : $p_{234}$ est une valeur approchée de $\pi$ à $10^{-4}$ près.
+
+  **À retenir.** Des inégalités obtenues en cascade par l’étude de fonctions donnent des encadrements précis. Appliquées à une suite, elles fournissent à la fois sa limite (par les gendarmes) et une majoration explicite de l’erreur.
+---

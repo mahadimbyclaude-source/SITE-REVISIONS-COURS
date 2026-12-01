@@ -1,0 +1,84 @@
+---
+titre: Fiche — Fonction logarithme
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Définition | pour $a > 0$, $\ln a$ est l’unique réel tel que $\mathrm{e}^{\ln a} = a$ |
+| Valeurs | $\ln 1 = 0$, $\ln \mathrm{e} = 1$, $\ln 2 \approx 0,693$ |
+| Réciproques | $\mathrm{e}^{\ln x} = x$ pour $x > 0$ ; $\ln\left(\mathrm{e}^x\right) = x$ pour tout $x$ |
+| Équivalences | $\mathrm{e}^x = y \iff x = \ln y$ ($y > 0$) ; $\ln a < \ln b \iff a < b$ ($a, b > 0$) |
+| Dérivée | $\ln'(x) = \dfrac{1}{x}$ ; $\big(\ln(u)\big)' = \dfrac{u'}{u}$ si $u > 0$ |
+| Variations | strictement croissante et concave sur $\interoo{0}{+\infty}$ ; $\ln x \leq x - 1$ |
+| Signe | $\ln x < 0$ sur $\interoo{0}{1}$, $\ln x > 0$ sur $\interoo{1}{+\infty}$ |
+
+## Propriétés algébriques
+
+Pour $a > 0$, $b > 0$ et $n$ entier relatif :
+
+| Propriété | Formule |
+| --- | --- |
+| Produit | $\ln(ab) = \ln a + \ln b$ |
+| Inverse | $\ln\left(\dfrac{1}{b}\right) = -\ln b$ |
+| Quotient | $\ln\left(\dfrac{a}{b}\right) = \ln a - \ln b$ |
+| Puissance | $\ln\left(a^n\right) = n\ln a$ |
+| Racine carrée | $\ln\left(\sqrt{a}\right) = \dfrac{1}{2}\ln a$ |
+
+## Limites
+
+| Limite | Valeur |
+| --- | --- |
+| $\ln x$ en $+\infty$ | $+\infty$ |
+| $\ln x$ en $0^+$ | $-\infty$ (asymptote verticale $x = 0$) |
+| $\dfrac{\ln x}{x}$ en $+\infty$ | $0$ |
+| $x\ln x$ en $0^+$ | $0$ |
+| $\dfrac{\ln(1 + x)}{x}$ en $0$ | $1$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Résoudre une équation ou une inéquation">
+
+1. Ensemble de définition : ce qui est dans un $\ln$ doit être strictement positif.
+2. Se ramener à $\ln A = \ln B$ ou $\mathrm{e}^A = \mathrm{e}^B$, puis à $A = B$ (même chose avec $<$).
+3. Garder seulement les solutions de l’ensemble de définition.
+
+</Bloc>
+
+<Bloc type="methode" titre="Seuil d’une suite géométrique">
+
+$q^n < c \iff n\ln q < \ln c$. On divise par $\ln q$ **en changeant le sens** si $0 < q < 1$. Exemple : $0,9^n < 0,01 \iff n > \dfrac{\ln 0,01}{\ln 0,9} \approx 43,7$, donc $n \geq 44$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lever une forme indéterminée">
+
+Factoriser par le terme qui « l’emporte » ($x$ ou $x^n$ face à $\ln x$), puis utiliser $\dfrac{\ln x}{x} \to 0$ en $+\infty$ ou $x\ln x \to 0$ en $0$. Exemple : $x - \ln x = x\left(1 - \dfrac{\ln x}{x}\right) \to +\infty$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une fonction avec ln">
+
+Ensemble de définition, limites aux bornes, dérivée réduite au même dénominateur, signe, tableau de variations avec valeurs exactes. Pour $\ln(u)$, les variations sont celles de $u$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Logarithme décimal">
+
+$\log x = \dfrac{\ln x}{\ln 10}$ et $\log\left(10^n\right) = n$. Un entier $N$ a $k$ chiffres si $k - 1 \leq \log N < k$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier l’ensemble de définition : $\ln(x - 3)$ n’existe que pour $x > 3$, et une « solution » hors de cet ensemble doit être rejetée.
+- $\ln(a + b) \neq \ln a + \ln b$ : seul le logarithme d’un **produit** devient une somme.
+- $\ln\left(x^2\right) = 2\ln x$ seulement si $x > 0$ ; sinon $\ln\left(x^2\right) = 2\ln \lvert x \rvert$.
+- Diviser par $\ln q$ sans changer le sens alors que $\ln q < 0$ (cas $0 < q < 1$).
+- Confondre $(\ln x)^2$ et $\ln\left(x^2\right)$.
+- Écrire $\ln 0 = 0$ ou $\ln 0 = -\infty$ : $\ln 0$ n’existe pas, seule la **limite** en $0^+$ vaut $-\infty$.
+
+</Bloc>

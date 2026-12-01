@@ -1,0 +1,284 @@
+---
+titre: Primitives et équations différentielles
+ordre: 7
+description: Équations différentielles, primitives d’une fonction continue, primitives usuelles et formes composées, équations y' = ay, y' = ay + b et y' = ay + f, modélisation et méthode d’Euler.
+---
+
+{/*
+  Chapitre Primitives et équations différentielles (Terminale, spécialité maths).
+  Plan : notion d’équation différentielle, primitives (définition, existence admise,
+  deux primitives diffèrent d’une constante, démontré), tableaux de primitives,
+  formes composées, équation y' = ay (démontré), y' = ay + b (démontré),
+  y' = ay + f avec une solution particulière, modélisation (refroidissement),
+  méthode d’Euler.
+*/}
+
+## Équations différentielles
+
+<Bloc type="definition" titre="Équation différentielle">
+
+Une **équation différentielle** est une équation dont l’inconnue est une **fonction**, souvent notée $y$, et qui fait intervenir sa dérivée $y'$. Une **solution** sur un intervalle $I$ est une fonction dérivable sur $I$ qui vérifie l’équation pour tout $x \in I$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- La fonction $f : x \mapsto \mathrm{e}^{2x}$ est solution sur $\R$ de l’équation $y' = 2y$ : en effet $f'(x) = 2\mathrm{e}^{2x} = 2f(x)$.
+- La fonction $g : x \mapsto x^2$ est solution sur $\R$ de l’équation $y' = 2x$, car $g'(x) = 2x$. La fonction $x \mapsto x^2 + 5$ l’est aussi : une équation différentielle a en général une **infinité** de solutions.
+
+</Bloc>
+
+<Bloc type="methode" titre="Vérifier qu’une fonction est solution">
+
+1. Calculer la dérivée de la fonction proposée.
+2. Remplacer $y$ et $y'$ dans l’équation, membre par membre.
+3. Vérifier que les deux membres sont égaux **pour tout** $x$ de l’intervalle.
+
+</Bloc>
+
+## Primitives
+
+<Bloc type="definition" titre="Primitive">
+
+Soit $f$ une fonction définie sur un intervalle $I$. On appelle **primitive** de $f$ sur $I$ toute fonction $F$ dérivable sur $I$ telle que $F' = f$.
+
+Autrement dit, $F$ est une solution de l’équation différentielle $y' = f$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Existence (admis)">
+
+Toute fonction **continue** sur un intervalle $I$ admet des primitives sur $I$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Deux primitives diffèrent d’une constante">
+
+Soit $F$ une primitive de $f$ sur un intervalle $I$. Les primitives de $f$ sur $I$ sont exactement les fonctions $x \mapsto F(x) + C$, où $C$ est un réel quelconque.
+
+En particulier, si l’on impose une condition $G(x_0) = y_0$ (avec $x_0 \in I$ et $y_0$ réel), il existe une **unique** primitive $G$ de $f$ sur $I$ qui la vérifie.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour tout réel $C$, $(F + C)' = F' = f$ : la fonction $F + C$ est une primitive de $f$.
+
+Réciproquement, soit $G$ une primitive de $f$ sur $I$. Alors $(G - F)' = f - f = 0$ sur l’**intervalle** $I$, donc $G - F$ est constante : il existe un réel $C$ tel que $G = F + C$.
+
+Enfin, $G(x_0) = y_0$ s’écrit $F(x_0) + C = y_0$, ce qui impose $C = y_0 - F(x_0)$ : la constante, donc la primitive, est unique.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Les primitives de $f(x) = 2x$ sur $\R$ sont les fonctions $x \mapsto x^2 + C$. Celle qui vaut $3$ en $1$ vérifie $1 + C = 3$, soit $C = 2$ : c’est $x \mapsto x^2 + 2$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Primitives des fonctions usuelles">
+
+| Fonction $f$ | Une primitive $F$ | Intervalle |
+| --- | --- | --- |
+| $a$ (constante) | $ax$ | $\R$ |
+| $x^n$ ($n$ entier, $n \neq -1$) | $\dfrac{x^{n+1}}{n + 1}$ | $\R$ si $n \geq 0$ ; $\interoo{-\infty}{0}$ ou $\interoo{0}{+\infty}$ si $n \leq -2$ |
+| $\dfrac{1}{x}$ | $\ln x$ | $\interoo{0}{+\infty}$ |
+| $\dfrac{1}{\sqrt{x}}$ | $2\sqrt{x}$ | $\interoo{0}{+\infty}$ |
+| $\mathrm{e}^x$ | $\mathrm{e}^x$ | $\R$ |
+| $\cos x$ | $\sin x$ | $\R$ |
+| $\sin x$ | $-\cos x$ | $\R$ |
+
+</Bloc>
+
+<Bloc type="propriete" titre="Opérations">
+
+Si $F$ et $G$ sont des primitives de $f$ et $g$ sur $I$, et $k$ un réel, alors $F + G$ est une primitive de $f + g$ et $kF$ une primitive de $kf$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Formes composées">
+
+Soit $u$ une fonction dérivable sur un intervalle $I$.
+
+| Fonction | Une primitive | Condition |
+| --- | --- | --- |
+| $u'\,u^n$ ($n$ entier, $n \neq -1$) | $\dfrac{u^{n+1}}{n + 1}$ | $u \neq 0$ sur $I$ si $n \leq -2$ |
+| $\dfrac{u'}{u}$ | $\ln(u)$ | $u > 0$ sur $I$ |
+| $\dfrac{u'}{\sqrt{u}}$ | $2\sqrt{u}$ | $u > 0$ sur $I$ |
+| $u'\,\mathrm{e}^u$ | $\mathrm{e}^u$ | aucune |
+| $u'\cos(u)$ | $\sin(u)$ | aucune |
+| $u'\sin(u)$ | $-\cos(u)$ | aucune |
+
+Plus généralement, une primitive de $u' \times (v' \circ u)$ est $v \circ u$ : c’est la [dérivée d’une composée](/terminale/maths/derivation-convexite/#dérivée-dune-fonction-composée) lue à l’envers.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver une primitive">
+
+1. Si la fonction est une somme, chercher une primitive de chaque terme.
+2. Reconnaître une forme du tableau : repérer la fonction $u$, puis vérifier que $u'$ est présent en facteur.
+3. S’il manque une constante multiplicative, on l’ajuste : par exemple $x\,\mathrm{e}^{x^2} = \dfrac{1}{2} \times 2x\,\mathrm{e}^{x^2}$.
+4. Vérifier le résultat en le dérivant.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $f(x) = 3x^2 - \dfrac{4}{x^2} + \cos x$ sur $\interoo{0}{+\infty}$ : $F(x) = x^3 + \dfrac{4}{x} + \sin x$.
+- $g(x) = x\,\mathrm{e}^{x^2}$ sur $\R$ : c’est $\dfrac{1}{2}u'\mathrm{e}^u$ avec $u(x) = x^2$, donc $G(x) = \dfrac{1}{2}\mathrm{e}^{x^2}$.
+- $h(x) = \dfrac{2x}{x^2 + 1}$ sur $\R$ : c’est $\dfrac{u'}{u}$ avec $u(x) = x^2 + 1 > 0$, donc $H(x) = \ln\left(x^2 + 1\right)$.
+- $k(x) = \mathrm{e}^{3x}$ : c’est $\dfrac{1}{3} \times 3\,\mathrm{e}^{3x}$, donc $K(x) = \dfrac{1}{3}\mathrm{e}^{3x}$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Une primitive d’un **produit** n’est pas le produit des primitives : une primitive de $x\cos x$ n’est pas $\dfrac{x^2}{2}\sin x$ (dérive pour t’en convaincre).
+- Pour $\dfrac{u'}{u}$, la primitive $\ln(u)$ n’a de sens que là où $u > 0$.
+- Le facteur $u'$ doit être présent à une constante près : on ne sait pas trouver « à la main » une primitive de $\mathrm{e}^{x^2}$.
+
+</Bloc>
+
+## L’équation $y^{\prime} = ay$
+
+<Bloc type="theoreme" titre="Solutions de $y' = ay$">
+
+Soit $a$ un réel. Les solutions sur $\R$ de l’équation différentielle $y' = ay$ sont les fonctions
+
+$$
+x \mapsto C\,\mathrm{e}^{ax}, \qquad C \in \R.
+$$
+
+Pour $x_0$ et $y_0$ réels, il existe une **unique** solution vérifiant $y(x_0) = y_0$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour tout réel $C$, la fonction $f : x \mapsto C\mathrm{e}^{ax}$ vérifie $f'(x) = aC\mathrm{e}^{ax} = af(x)$ : c’est une solution.
+
+Réciproquement, soit $y$ une solution. On pose $g(x) = y(x)\,\mathrm{e}^{-ax}$. Alors :
+
+$$
+g'(x) = y'(x)\,\mathrm{e}^{-ax} - a\,y(x)\,\mathrm{e}^{-ax} = \big(y'(x) - a\,y(x)\big)\mathrm{e}^{-ax} = 0.
+$$
+
+La fonction $g$ est donc constante sur $\R$ : il existe $C$ tel que $y(x)\,\mathrm{e}^{-ax} = C$, c’est-à-dire $y(x) = C\,\mathrm{e}^{ax}$.
+
+Enfin, $y(x_0) = y_0$ impose $C\mathrm{e}^{ax_0} = y_0$, soit $C = y_0\,\mathrm{e}^{-ax_0}$ : une seule valeur de $C$ convient.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $y' = -0,5y$ avec $y(0) = 3$. Les solutions sont $x \mapsto C\mathrm{e}^{-0,5x}$, et $y(0) = C = 3$ : la solution cherchée est $x \mapsto 3\,\mathrm{e}^{-0,5x}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Cette équation modélise les phénomènes dont la vitesse d’évolution est proportionnelle à la quantité présente : croissance d’une population ou d’un capital ($a > 0$), désintégration radioactive ou élimination d’un médicament ($a < 0$).
+
+</Bloc>
+
+## L’équation $y^{\prime} = ay + b$
+
+<Bloc type="theoreme" titre="Solutions de $y' = ay + b$">
+
+Soit $a \neq 0$ et $b$ deux réels. Les solutions sur $\R$ de l’équation $y' = ay + b$ sont les fonctions
+
+$$
+x \mapsto C\,\mathrm{e}^{ax} - \frac{b}{a}, \qquad C \in \R.
+$$
+
+La fonction constante $x \mapsto -\dfrac{b}{a}$ est la seule solution constante.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Une fonction constante $y = k$ est solution si $0 = ak + b$, soit $k = -\dfrac{b}{a}$.
+
+Soit $y$ une fonction dérivable, et $z = y + \dfrac{b}{a}$. Alors $z' = y'$ et $az = ay + b$. Donc $y$ est solution de $y' = ay + b$ si et seulement si $z$ est solution de $z' = az$, c’est-à-dire $z(x) = C\mathrm{e}^{ax}$, ou encore $y(x) = C\mathrm{e}^{ax} - \dfrac{b}{a}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Refroidissement d’un café">
+
+D’après la loi de Newton, la température $\theta(t)$ d’un café (en °C, $t$ en minutes) dans une pièce à $20$ °C vérifie $\theta' = -0,1(\theta - 20)$, soit $\theta' = -0,1\,\theta + 2$, avec $\theta(0) = 90$.
+
+Les solutions sont $t \mapsto C\mathrm{e}^{-0,1t} + 20$, et $\theta(0) = C + 20 = 90$ donne $C = 70$ : $\theta(t) = 70\,\mathrm{e}^{-0,1t} + 20$.
+
+Le café atteint $40$ °C quand $70\,\mathrm{e}^{-0,1t} = 20$, soit $t = 10\ln(3,5) \approx 12,5$ minutes. Et $\lim\limits_{t \to +\infty} \theta(t) = 20$ : il finit à la température de la pièce.
+
+</Bloc>
+
+## L’équation $y^{\prime} = ay + f$
+
+<Bloc type="propriete" titre="Solution particulière et solutions générales">
+
+Soit $a$ un réel et $f$ une fonction définie sur un intervalle $I$. Si $p$ est une solution particulière de l’équation $(E) : y' = ay + f$, alors les solutions de $(E)$ sur $I$ sont les fonctions
+
+$$
+x \mapsto p(x) + C\,\mathrm{e}^{ax}, \qquad C \in \R.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $y$ une fonction dérivable sur $I$. Comme $p' = ap + f$ :
+
+$$
+y' = ay + f \iff y' - p' = a(y - p) \iff (y - p)' = a(y - p).
+$$
+
+Donc $y$ est solution de $(E)$ si et seulement si $y - p$ est solution de $z' = az$, c’est-à-dire $y - p = C\mathrm{e}^{ax}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre $y' = ay + f$">
+
+1. Chercher une solution particulière $p$, souvent de la même forme que $f$ : affine si $f$ est affine, de la forme $k\mathrm{e}^{mx}$ si $f$ l’est, etc. (l’énoncé guide en général). On identifie les coefficients.
+2. Écrire les solutions : $y(x) = p(x) + C\mathrm{e}^{ax}$.
+3. Utiliser la condition initiale, s’il y en a une, pour trouver $C$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $(E) : y' = y + x$. On cherche une solution particulière affine $p(x) = mx + q$ : $p'(x) = m$ et $p(x) + x = (m + 1)x + q$. L’égalité pour tout $x$ impose $m + 1 = 0$ et $q = m$, soit $m = q = -1$ : $p(x) = -x - 1$.
+
+Les solutions de $(E)$ sont les fonctions $x \mapsto -x - 1 + C\mathrm{e}^{x}$, $C \in \R$.
+
+</Bloc>
+
+## Méthode d’Euler
+
+<Bloc type="methode" titre="Approcher une solution pas à pas">
+
+Pour approcher la solution de $y' = F(x, y)$ telle que $y(x_0) = y_0$, on choisit un pas $h$ petit et on utilise l’approximation par la tangente : $y(x + h) \approx y(x) + h\,y'(x)$. On construit ainsi les points $(x_k\,;\,y_k)$ :
+
+$$
+x_{k+1} = x_k + h, \qquad y_{k+1} = y_k + h\,F(x_k, y_k).
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $y' = y$ et $y(0) = 1$ (dont la solution est l’exponentielle), on a $y_{k+1} = y_k + h\,y_k = (1 + h)\,y_k$. Avec $h = \dfrac{1}{n}$, on obtient $y_n = \left(1 + \dfrac{1}{n}\right)^n$, une valeur approchée de $\mathrm{e}^1 = \mathrm{e}$.
+
+```python
+def euler(n):
+    h = 1 / n
+    x, y = 0, 1
+    for k in range(n):
+        y = y + h * y
+        x = x + h
+    return y
+```
+
+`euler(100)` renvoie environ `2.7048`, et `euler(10000)` environ `2.7181` : plus le pas est petit, meilleure est l’approximation de $\mathrm{e} \approx 2,7183$.
+
+</Bloc>

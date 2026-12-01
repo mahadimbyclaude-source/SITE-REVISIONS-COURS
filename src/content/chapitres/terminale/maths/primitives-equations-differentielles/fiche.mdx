@@ -1,0 +1,81 @@
+---
+titre: Fiche — Primitives et équations différentielles
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Primitive | $F$ primitive de $f$ sur $I$ : $F' = f$ ; toute fonction continue sur un intervalle en a |
+| Toutes les primitives | $x \mapsto F(x) + C$, $C \in \R$ ; une seule vérifie $F(x_0) = y_0$ |
+| $y' = ay$ | $y(x) = C\mathrm{e}^{ax}$ |
+| $y' = ay + b$ ($a \neq 0$) | $y(x) = C\mathrm{e}^{ax} - \dfrac{b}{a}$ ; solution constante $-\dfrac{b}{a}$ |
+| $y' = ay + f$ | $y = p + C\mathrm{e}^{ax}$, où $p$ est une solution particulière |
+| Condition initiale | $y(x_0) = y_0$ fixe la constante $C$ : la solution est unique |
+
+## Primitives usuelles
+
+| Fonction | Une primitive | Intervalle |
+| --- | --- | --- |
+| $x^n$ ($n \neq -1$) | $\dfrac{x^{n+1}}{n + 1}$ | $\R$, ou $x \neq 0$ si $n \leq -2$ |
+| $\dfrac{1}{x}$ | $\ln x$ | $\interoo{0}{+\infty}$ |
+| $\dfrac{1}{\sqrt{x}}$ | $2\sqrt{x}$ | $\interoo{0}{+\infty}$ |
+| $\mathrm{e}^x$ | $\mathrm{e}^x$ | $\R$ |
+| $\cos x$ | $\sin x$ | $\R$ |
+| $\sin x$ | $-\cos x$ | $\R$ |
+
+## Formes composées
+
+| Fonction | Une primitive | Condition |
+| --- | --- | --- |
+| $u'u^n$ ($n \neq -1$) | $\dfrac{u^{n+1}}{n + 1}$ | $u \neq 0$ si $n \leq -2$ |
+| $\dfrac{u'}{u}$ | $\ln(u)$ | $u > 0$ |
+| $\dfrac{u'}{\sqrt{u}}$ | $2\sqrt{u}$ | $u > 0$ |
+| $u'\mathrm{e}^u$ | $\mathrm{e}^u$ | aucune |
+| $u'\cos(u)$ | $\sin(u)$ | aucune |
+| $u'\sin(u)$ | $-\cos(u)$ | aucune |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Trouver une primitive">
+
+Repérer $u$, vérifier que $u'$ est en facteur (à une constante près), ajuster la constante, puis **dériver pour vérifier**. Exemple : $x\,\mathrm{e}^{x^2} = \dfrac{1}{2} \times 2x\,\mathrm{e}^{x^2}$ a pour primitive $\dfrac{1}{2}\mathrm{e}^{x^2}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Primitive avec une condition">
+
+Écrire toutes les primitives $F(x) + C$, puis résoudre $F(x_0) + C = y_0$ pour trouver $C$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre $y' = ay + b$">
+
+Mettre l’équation sous la forme $y' = ay + b$ (par exemple $2y' + y = 4$ devient $y' = -\dfrac{1}{2}y + 2$), écrire $y = C\mathrm{e}^{ax} - \dfrac{b}{a}$, puis utiliser la condition initiale.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre $y' = ay + f$">
+
+Chercher une solution particulière $p$ de la forme suggérée (affine, $k\mathrm{e}^{mx}$, $\alpha\cos x + \beta\sin x$…) en identifiant les coefficients, puis $y = p + C\mathrm{e}^{ax}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Méthode d’Euler">
+
+Pas $h$ : $x_{k+1} = x_k + h$ et $y_{k+1} = y_k + h \times y'(x_k)$, où $y'(x_k)$ se calcule avec l’équation. Pour $y' = y$, $y(0) = 1$ : $y_n = \left(1 + \dfrac{1}{n}\right)^n \approx \mathrm{e}$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier la constante : une fonction a une **infinité** de primitives.
+- Prendre la primitive d’un produit comme le produit des primitives.
+- Oublier d’ajuster le facteur : une primitive de $\mathrm{e}^{3x}$ est $\dfrac{1}{3}\mathrm{e}^{3x}$, pas $\mathrm{e}^{3x}$ ni $3\mathrm{e}^{3x}$.
+- Écrire $\ln(u)$ là où $u$ n’est pas strictement positive.
+- Se tromper de signe pour $y' = ay + b$ : la solution constante est $-\dfrac{b}{a}$. Exemple : $y' = -2y + 6$ a pour solution constante $3$.
+- Appliquer la condition initiale à la solution particulière seule : on l’applique à la solution **générale** $p + C\mathrm{e}^{ax}$.
+
+</Bloc>

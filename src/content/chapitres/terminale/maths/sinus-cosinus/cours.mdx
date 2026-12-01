@@ -1,0 +1,332 @@
+---
+titre: Fonctions sinus et cosinus
+ordre: 6
+description: Rappels de trigonométrie, parité et périodicité, dérivées de sin(u) et cos(u), limite de sin(x) sur x en 0, variations et courbes, équations et inéquations, étude de fonctions trigonométriques et inégalités.
+---
+
+{/*
+  Chapitre Fonctions sinus et cosinus (Terminale, spécialité maths).
+  Plan : rappels (valeurs remarquables, angles associés), parité et périodicité, dérivées
+  (y compris cos(u) et sin(u)), limite de sin(x) sur x en 0, variations et courbes,
+  équations cos x = a et sin x = a, inéquations sur [-π ; π], étude de fonctions,
+  inégalités (sin x <= x), convexité de sinus, oscillations.
+  Les formules d’addition et de duplication ne sont pas au programme de spécialité :
+  quand un exercice en a besoin, elles sont données dans l’énoncé.
+*/}
+
+## Rappels de trigonométrie
+
+<Bloc type="remarque">
+
+Ce chapitre prolonge le [chapitre de Première](/premiere/maths/trigonometrie/) : cercle trigonométrique, radian, cosinus et sinus d’un réel. Pour tout réel $x$, le point $M$ du cercle trigonométrique associé à $x$ a pour coordonnées $(\cos x\,;\,\sin x)$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Propriétés fondamentales">
+
+Pour tout réel $x$ :
+
+$$
+-1 \leq \cos x \leq 1, \qquad -1 \leq \sin x \leq 1, \qquad \cos^2 x + \sin^2 x = 1.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Valeurs remarquables">
+
+| $x$ | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ | $\pi$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\cos x$ | $1$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{1}{2}$ | $0$ | $-1$ |
+| $\sin x$ | $0$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{3}}{2}$ | $1$ | $0$ |
+
+</Bloc>
+
+<Bloc type="propriete" titre="Angles associés">
+
+Pour tout réel $x$ :
+
+| Angle | $-x$ | $\pi - x$ | $\pi + x$ | $\dfrac{\pi}{2} - x$ | $\dfrac{\pi}{2} + x$ |
+| --- | --- | --- | --- | --- | --- |
+| cosinus | $\cos x$ | $-\cos x$ | $-\cos x$ | $\sin x$ | $-\sin x$ |
+| sinus | $-\sin x$ | $\sin x$ | $-\sin x$ | $\cos x$ | $\cos x$ |
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\cos\left(\dfrac{2\pi}{3}\right) = \cos\left(\pi - \dfrac{\pi}{3}\right) = -\cos\dfrac{\pi}{3} = -\dfrac{1}{2}$ et $\sin\left(-\dfrac{5\pi}{6}\right) = -\sin\left(\pi - \dfrac{\pi}{6}\right) = -\sin\dfrac{\pi}{6} = -\dfrac{1}{2}$.
+
+</Bloc>
+
+## Parité et périodicité
+
+<Bloc type="definition" titre="Fonction périodique, paire, impaire">
+
+Soit $f$ une fonction définie sur $\R$.
+
+- $f$ est **périodique de période $T$** (avec $T > 0$) si $f(x + T) = f(x)$ pour tout réel $x$.
+- $f$ est **paire** si $f(-x) = f(x)$ pour tout réel $x$ : sa courbe est symétrique par rapport à l’axe des ordonnées.
+- $f$ est **impaire** si $f(-x) = -f(x)$ pour tout réel $x$ : sa courbe est symétrique par rapport à l’origine.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Le cas des fonctions sinus et cosinus">
+
+- Les fonctions $\cos$ et $\sin$ sont définies sur $\R$ et **périodiques de période $2\pi$**.
+- La fonction $\cos$ est **paire** et la fonction $\sin$ est **impaire**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Réduire l’intervalle d’étude">
+
+- Si $f$ est périodique de période $T$, on l’étudie sur un intervalle de longueur $T$ (par exemple $\interff{-\frac{T}{2}}{\frac{T}{2}}$) ; la courbe complète s’obtient par translations.
+- Si de plus $f$ est paire ou impaire, on l’étudie sur la moitié positive de cet intervalle ; on complète par symétrie.
+
+Pour $\cos$ et $\sin$, il suffit donc d’étudier les fonctions sur $\interff{0}{\pi}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $f(x) = \cos(2x)$. Pour tout réel $x$, $f(x + \pi) = \cos(2x + 2\pi) = \cos(2x) = f(x)$ : la fonction $f$ est périodique de période $\pi$. De plus $f(-x) = \cos(-2x) = \cos(2x) = f(x)$ : elle est paire. On peut l’étudier sur $\interff{0}{\frac{\pi}{2}}$.
+
+Plus généralement, pour $\omega > 0$, les fonctions $x \mapsto \cos(\omega x)$ et $x \mapsto \sin(\omega x)$ sont périodiques de période $\dfrac{2\pi}{\omega}$.
+
+</Bloc>
+
+## Dérivées
+
+<Bloc type="propriete" titre="Dérivées de sinus et cosinus">
+
+Les fonctions $\sin$ et $\cos$ sont dérivables sur $\R$ et, pour tout réel $x$ :
+
+$$
+\sin'(x) = \cos x \qquad\qquad \cos'(x) = -\sin x.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Dérivées de sin(u) et cos(u)">
+
+Soit $u$ une fonction dérivable sur un intervalle $I$. Les fonctions $\sin(u)$ et $\cos(u)$ sont dérivables sur $I$ et :
+
+$$
+\big(\sin(u)\big)' = u'\cos(u) \qquad\qquad \big(\cos(u)\big)' = -u'\sin(u).
+$$
+
+En particulier, pour des réels $a$ et $b$ : la dérivée de $x \mapsto \sin(ax + b)$ est $x \mapsto a\cos(ax + b)$, et celle de $x \mapsto \cos(ax + b)$ est $x \mapsto -a\sin(ax + b)$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Ce sont des cas particuliers de la [dérivée d’une composée](/terminale/maths/derivation-convexite/#dérivée-dune-fonction-composée) $(v \circ u)' = u' \times (v' \circ u)$, avec $v = \sin$ ou $v = \cos$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Pour $f(x) = \sin\left(3x - \dfrac{\pi}{4}\right)$ : $f'(x) = 3\cos\left(3x - \dfrac{\pi}{4}\right)$.
+- Pour $g(x) = \cos\left(x^2\right)$ : $g'(x) = -2x\sin\left(x^2\right)$.
+- Pour $h(x) = \cos^2 x = (\cos x)^2$ : avec $\left(u^2\right)' = 2u'u$, $h'(x) = -2\sin x\cos x$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Une limite en 0">
+
+$$
+\lim_{x \to 0} \frac{\sin x}{x} = 1.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On reconnaît le taux d’accroissement de la fonction $\sin$ entre $0$ et $x$ :
+
+$$
+\frac{\sin x}{x} = \frac{\sin x - \sin 0}{x - 0}.
+$$
+
+Comme $\sin$ est dérivable en $0$, ce taux tend vers $\sin'(0) = \cos 0 = 1$ quand $x$ tend vers $0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+De la même façon, $\dfrac{\cos x - 1}{x} = \dfrac{\cos x - \cos 0}{x - 0}$ tend vers $\cos'(0) = -\sin 0 = 0$.
+
+Pour $x$ proche de $0$, on a donc $\sin x \approx x$ (avec $x$ en radians) : c’est l’approximation utilisée en physique pour les petits angles.
+
+</Bloc>
+
+## Variations et courbes
+
+<Bloc type="propriete" titre="Variations sur [−π ; π]">
+
+La dérivée de $\cos$ est $-\sin$, positive sur $\interff{-\pi}{0}$ et négative sur $\interff{0}{\pi}$ :
+
+$$
+\begin{array}{|c|ccccc|}
+\hline
+x & -\pi & & 0 & & \pi \\
+\hline
+-\sin x & 0 & + & 0 & - & 0 \\
+\hline
+ & & & 1 & & \\
+\cos & & \nearrow & & \searrow & \\
+ & -1 & & & & -1 \\
+\hline
+\end{array}
+$$
+
+La dérivée de $\sin$ est $\cos$, négative sur $\interff{-\pi}{-\frac{\pi}{2}}$ et sur $\interff{\frac{\pi}{2}}{\pi}$, positive sur $\interff{-\frac{\pi}{2}}{\frac{\pi}{2}}$ :
+
+$$
+\begin{array}{|c|ccccccc|}
+\hline
+x & -\pi & & -\frac{\pi}{2} & & \frac{\pi}{2} & & \pi \\
+\hline
+\cos x & -1 & - & 0 & + & 0 & - & -1 \\
+\hline
+ & & & & & 1 & & \\
+\sin & 0 & \searrow & & \nearrow & & \searrow & 0 \\
+ & & & -1 & & & & \\
+\hline
+\end{array}
+$$
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Les courbes de $\sin$ et $\cos$ sont des **sinusoïdes** : elles ondulent entre $-1$ et $1$, et leur motif se répète tous les $2\pi$ radians. Comme $\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$, la courbe de $\cos$ est celle de $\sin$ décalée de $\dfrac{\pi}{2}$ vers la gauche.
+
+Les fonctions $\sin$ et $\cos$ n’ont pas de limite en $+\infty$ ni en $-\infty$ : elles prennent sans cesse toutes les valeurs entre $-1$ et $1$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Comme $-1 \leq \sin x \leq 1$, on a pour $x > 0$ : $-\dfrac{1}{x} \leq \dfrac{\sin x}{x} \leq \dfrac{1}{x}$. Les deux encadrants tendent vers $0$, donc d’après le [théorème des gendarmes](/terminale/maths/limites-fonctions/#comparaison-et-encadrement), $\lim\limits_{x \to +\infty} \dfrac{\sin x}{x} = 0$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Convexité">
+
+$\sin''(x) = -\sin x$ et $\cos''(x) = -\cos x$. Ainsi $\sin$ est concave sur $\interff{0}{\pi}$ et convexe sur $\interff{-\pi}{0}$ : l’origine est un point d’inflexion de sa courbe, où la tangente a pour équation $y = x$.
+
+</Bloc>
+
+## Équations et inéquations
+
+<Bloc type="propriete" titre="Équations cos x = cos a et sin x = sin a">
+
+Pour tous réels $x$ et $a$ :
+
+$$
+\cos x = \cos a \iff x = a + 2k\pi \ \text{ ou } \ x = -a + 2k\pi, \text{ avec } k \in \Z,
+$$
+
+$$
+\sin x = \sin a \iff x = a + 2k\pi \ \text{ ou } \ x = \pi - a + 2k\pi, \text{ avec } k \in \Z.
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre cos x = c ou sin x = c">
+
+1. Si $c < -1$ ou $c > 1$, il n’y a pas de solution.
+2. Sinon, chercher une valeur remarquable $a$ telle que $\cos a = c$ (ou $\sin a = c$).
+3. Appliquer la propriété ci-dessus, puis ne garder que les solutions dans l’intervalle demandé. Le cercle trigonométrique aide à visualiser les deux points solutions.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $\sin x = \dfrac{\sqrt{3}}{2}$ sur $\interof{-\pi}{\pi}$. On a $\sin\dfrac{\pi}{3} = \dfrac{\sqrt{3}}{2}$, donc $x = \dfrac{\pi}{3} + 2k\pi$ ou $x = \pi - \dfrac{\pi}{3} + 2k\pi = \dfrac{2\pi}{3} + 2k\pi$. Dans $\interof{-\pi}{\pi}$, les solutions sont $\dfrac{\pi}{3}$ et $\dfrac{2\pi}{3}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une inéquation sur [−π ; π]">
+
+1. Résoudre l’équation associée ($\cos x = c$ ou $\sin x = c$) dans l’intervalle.
+2. Sur le cercle trigonométrique, repérer l’arc des points dont l’abscisse (pour $\cos$) ou l’ordonnée (pour $\sin$) vérifie l’inégalité.
+3. Traduire cet arc en intervalle(s), en lisant les bornes dans le bon sens.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $\cos x \geq \dfrac{1}{2}$ sur $\interff{-\pi}{\pi}$. L’équation $\cos x = \dfrac{1}{2}$ a pour solutions $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$. Les points du cercle d’abscisse supérieure ou égale à $\dfrac{1}{2}$ forment l’arc de droite, entre ces deux points : l’ensemble des solutions est $\interff{-\frac{\pi}{3}}{\frac{\pi}{3}}$. On le retrouve sur le tableau de variations de $\cos$.
+
+</Bloc>
+
+## Étude de fonctions trigonométriques
+
+<Bloc type="methode" titre="Étudier une fonction trigonométrique">
+
+1. Chercher la **période** et la **parité** pour réduire l’intervalle d’étude.
+2. Calculer la dérivée et la **factoriser**, souvent en faisant apparaître $\sin x$ ou $\cos x$ en facteur.
+3. Étudier le signe de chaque facteur sur l’intervalle, avec le cercle trigonométrique ou les variations de $\sin$ et $\cos$.
+4. Dresser le tableau de variations avec les valeurs exactes, puis compléter par symétrie et périodicité.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $f(x) = \cos(2x) + 2\cos x$, périodique de période $2\pi$ et paire : on l’étudie sur $\interff{0}{\pi}$. On admet que $\sin(2x) = 2\sin x\cos x$. Alors :
+
+$$
+f'(x) = -2\sin(2x) - 2\sin x = -4\sin x\cos x - 2\sin x = -2\sin x\,(2\cos x + 1).
+$$
+
+Sur $\interff{0}{\pi}$, $\sin x \geq 0$, et $2\cos x + 1 > 0 \iff \cos x > -\dfrac{1}{2} \iff x < \dfrac{2\pi}{3}$. Donc $f'(x) \leq 0$ sur $\interff{0}{\frac{2\pi}{3}}$ et $f'(x) \geq 0$ sur $\interff{\frac{2\pi}{3}}{\pi}$.
+
+$$
+\begin{array}{|c|ccccc|}
+\hline
+x & 0 & & \frac{2\pi}{3} & & \pi \\
+\hline
+f'(x) & 0 & - & 0 & + & 0 \\
+\hline
+ & 3 & & & & -1 \\
+f & & \searrow & & \nearrow & \\
+ & & & -\frac{3}{2} & & \\
+\hline
+\end{array}
+$$
+
+En effet $f(0) = 1 + 2 = 3$, $f\left(\dfrac{2\pi}{3}\right) = \cos\dfrac{4\pi}{3} + 2\cos\dfrac{2\pi}{3} = -\dfrac{1}{2} - 1 = -\dfrac{3}{2}$ et $f(\pi) = 1 - 2 = -1$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Une inégalité à connaître">
+
+Pour tout réel $x \geq 0$ :
+
+$$
+\sin x \leq x.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $g(x) = x - \sin x$ sur $\interfo{0}{+\infty}$. On a $g'(x) = 1 - \cos x \geq 0$, car $\cos x \leq 1$. La fonction $g$ est donc croissante sur $\interfo{0}{+\infty}$, et $g(x) \geq g(0) = 0$, c’est-à-dire $\sin x \leq x$.
+
+</Bloc>
+
+## Oscillations
+
+<Bloc type="remarque">
+
+En physique, un mouvement oscillant (ressort, pendule, courant alternatif) se modélise par une fonction de la forme
+
+$$
+x(t) = A\cos(\omega t + \varphi),
+$$
+
+où $A > 0$ est l’**amplitude**, $\omega > 0$ la **pulsation** et $\varphi$ la **phase à l’origine**. La période est $T = \dfrac{2\pi}{\omega}$. La vitesse est la dérivée $x'(t) = -A\omega\sin(\omega t + \varphi)$ : elle est maximale (en valeur absolue) quand l’objet passe par la position d’équilibre $x = 0$.
+
+</Bloc>

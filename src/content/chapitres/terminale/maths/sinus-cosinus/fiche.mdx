@@ -1,0 +1,77 @@
+---
+titre: Fiche — Fonctions sinus et cosinus
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Encadrement | $-1 \leq \cos x \leq 1$, $-1 \leq \sin x \leq 1$, $\cos^2 x + \sin^2 x = 1$ |
+| Période | $\cos$ et $\sin$ sont $2\pi$-périodiques ; $\cos(\omega x)$ et $\sin(\omega x)$ ont pour période $\dfrac{2\pi}{\omega}$ |
+| Parité | $\cos$ est paire, $\sin$ est impaire |
+| Dérivées | $\sin' = \cos$, $\cos' = -\sin$ |
+| Composées | $\big(\sin(u)\big)' = u'\cos(u)$, $\big(\cos(u)\big)' = -u'\sin(u)$ |
+| Limite | $\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1$ |
+| Inégalité | $\sin x \leq x$ pour tout $x \geq 0$ |
+
+## Valeurs remarquables
+
+| $x$ | $0$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{3}$ | $\dfrac{\pi}{2}$ | $\pi$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\cos x$ | $1$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{1}{2}$ | $0$ | $-1$ |
+| $\sin x$ | $0$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{3}}{2}$ | $1$ | $0$ |
+
+## Angles associés
+
+| Angle | $-x$ | $\pi - x$ | $\pi + x$ | $\dfrac{\pi}{2} - x$ | $\dfrac{\pi}{2} + x$ |
+| --- | --- | --- | --- | --- | --- |
+| cosinus | $\cos x$ | $-\cos x$ | $-\cos x$ | $\sin x$ | $-\sin x$ |
+| sinus | $-\sin x$ | $\sin x$ | $-\sin x$ | $\cos x$ | $\cos x$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Résoudre cos x = c ou sin x = c">
+
+Trouver une valeur remarquable $a$, puis : $\cos x = \cos a \iff x = \pm a + 2k\pi$ ; $\sin x = \sin a \iff x = a + 2k\pi$ ou $x = \pi - a + 2k\pi$ ($k \in \Z$). Garder les solutions de l’intervalle demandé.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une inéquation">
+
+Résoudre l’équation associée, puis lire sur le cercle l’arc qui convient : abscisse pour $\cos$, ordonnée pour $\sin$. Exemple : $\cos x \geq \dfrac{1}{2}$ sur $\interff{-\pi}{\pi}$ donne $\interff{-\frac{\pi}{3}}{\frac{\pi}{3}}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une fonction trigonométrique">
+
+1. Période et parité : réduire l’intervalle (souvent $\interff{0}{\pi}$).
+2. Dériver et **factoriser** (faire apparaître $\sin x$ ou $\cos x$ en facteur).
+3. Signe de chaque facteur avec le cercle ; tableau avec valeurs exactes.
+4. Compléter par symétrie et translation.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lever une forme indéterminée">
+
+En $0$ : faire apparaître $\dfrac{\sin X}{X}$ avec $X \to 0$, par exemple $\dfrac{\sin(3x)}{x} = 3 \times \dfrac{\sin(3x)}{3x} \to 3$. En l’infini : encadrer avec $-1 \leq \sin x \leq 1$ et utiliser les gendarmes ou la comparaison.
+
+</Bloc>
+
+<Bloc type="methode" titre="Oscillations">
+
+$x(t) = A\cos(\omega t + \varphi)$ : amplitude $A$, période $T = \dfrac{2\pi}{\omega}$, vitesse $x'(t) = -A\omega\sin(\omega t + \varphi)$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier le facteur $u'$ : la dérivée de $\sin(3x)$ est $3\cos(3x)$, pas $\cos(3x)$.
+- Se tromper de signe : $\cos' = -\sin$, mais $\sin' = +\cos$.
+- Oublier l’une des deux familles de solutions de $\cos x = c$ ou $\sin x = c$, ou les solutions hors de l’intervalle demandé.
+- Croire que $\sin$ ou $\cos$ ont une limite en $+\infty$ : elles n’en ont pas.
+- Utiliser des degrés au lieu de radians : $\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1$ et $\sin' = \cos$ ne sont vrais qu’en radians.
+- Écrire $\sin(2x) = 2\sin x$ : c’est faux (par exemple pour $x = \dfrac{\pi}{2}$).
+
+</Bloc>
