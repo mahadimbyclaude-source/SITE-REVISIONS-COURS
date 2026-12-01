@@ -1069,6 +1069,121 @@ details.bloc--demonstration[open] > summary {
 }
 
 /* --------------------------------------------------------------------------
+   Schémas (dessins SVG des cours et des fiches, voir Schema.astro)
+   -------------------------------------------------------------------------- */
+
+.schema {
+  margin: 1.5rem 0;
+}
+
+.schema svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.schema figcaption {
+  max-width: 34rem;
+  margin: 0.6rem auto 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+.schema text {
+  font-family: var(--police);
+  fill: var(--texte);
+}
+
+.schema .s-doux {
+  fill: var(--texte-doux);
+}
+
+.schema .s-gras {
+  font-weight: 700;
+}
+
+.schema .s-variable {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+}
+
+.schema .s-blanc {
+  fill: #fff;
+}
+
+.schema .s-cadre {
+  fill: var(--bleu-50);
+  stroke: var(--bleu-200);
+  stroke-width: 1.5;
+}
+
+.schema .s-accent {
+  fill: var(--jaune-200);
+  stroke: var(--jaune-500);
+  stroke-width: 2;
+}
+
+.schema .s-verre {
+  fill: none;
+  stroke: var(--bleu-800);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.schema .s-trait {
+  fill: none;
+  stroke: var(--bleu-200);
+  stroke-width: 2;
+}
+
+.schema .s-jauge {
+  stroke: var(--bleu-800);
+  stroke-width: 1.5;
+}
+
+.schema .s-liquide {
+  fill: #d4e5f7;
+}
+
+.schema .s-particule {
+  fill: var(--bleu-600);
+}
+
+.schema .s-fleche {
+  fill: none;
+  stroke: var(--bleu-600);
+  stroke-width: 2;
+}
+
+.schema .s-pointe {
+  fill: var(--bleu-600);
+}
+
+/* Couleurs habituelles des modèles moléculaires */
+.schema .s-atome-o {
+  fill: #e05a4f;
+  stroke: #b03f36;
+  stroke-width: 1;
+}
+
+.schema .s-atome-h {
+  fill: #fff;
+  stroke: #7d8796;
+  stroke-width: 1.2;
+}
+
+.schema .s-atome-c {
+  fill: #3d4552;
+  stroke: #232830;
+  stroke-width: 1;
+}
+
+/* --------------------------------------------------------------------------
    Exercices
    -------------------------------------------------------------------------- */
 

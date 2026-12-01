@@ -1,0 +1,36 @@
+---
+// Masse molaire de l'eau : une molécule H2O = 1 atome O + 2 atomes H.
+import Schema from '../../Schema.astro';
+
+// Légende (String.raw garde les barres obliques inverses du LaTeX).
+const legende = String.raw`La masse d’une molécule est la somme des masses de ses atomes. En multipliant par $N_\mathrm{A}$ (une mole de chaque), on obtient : la masse molaire d’une molécule est la somme des masses molaires de ses atomes.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 196" role="img" aria-label="Une molécule d’eau est formée d’un atome d’oxygène et de deux atomes d’hydrogène ; M(H₂O) = 16,0 + 2 × 1,0 = 18,0 g·mol⁻¹.">
+    <!-- Molécule d'eau -->
+    <circle class="s-atome-h" cx="55" cy="100" r="15"></circle>
+    <circle class="s-atome-h" cx="105" cy="100" r="15"></circle>
+    <circle class="s-atome-o" cx="80" cy="78" r="26"></circle>
+    <text x="80" y="84" font-size="18" text-anchor="middle" class="s-gras s-blanc">O</text>
+    <text x="51" y="108" font-size="13" text-anchor="middle" class="s-gras">H</text>
+    <text x="109" y="108" font-size="13" text-anchor="middle" class="s-gras">H</text>
+    <text x="80" y="140" font-size="14" text-anchor="middle">1 molécule H₂O</text>
+
+    <text x="160" y="92" font-size="30" text-anchor="middle" class="s-doux">=</text>
+
+    <!-- Atomes séparés -->
+    <circle class="s-atome-o" cx="215" cy="82" r="26"></circle>
+    <text x="215" y="88" font-size="18" text-anchor="middle" class="s-gras s-blanc">O</text>
+    <text x="262" y="91" font-size="26" text-anchor="middle" class="s-doux">+</text>
+    <circle class="s-atome-h" cx="303" cy="82" r="15"></circle>
+    <circle class="s-atome-h" cx="343" cy="82" r="15"></circle>
+    <text x="303" y="87" font-size="13" text-anchor="middle" class="s-gras">H</text>
+    <text x="343" y="87" font-size="13" text-anchor="middle" class="s-gras">H</text>
+    <text x="215" y="140" font-size="13" text-anchor="middle"><tspan class="s-variable">M</tspan>(O) = 16,0</text>
+    <text x="323" y="140" font-size="13" text-anchor="middle">2 × <tspan class="s-variable">M</tspan>(H) = 2 × 1,0</text>
+
+    <rect class="s-accent" x="62" y="156" width="316" height="34" rx="8"></rect>
+    <text x="220" y="179" font-size="15" text-anchor="middle" class="s-gras"><tspan class="s-variable">M</tspan>(H₂O) = 16,0 + 2 × 1,0 = 18,0 g·mol⁻¹</text>
+  </svg>
+</Schema>

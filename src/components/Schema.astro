@@ -1,0 +1,23 @@
+---
+// Schéma d'un cours ou d'une fiche : un dessin SVG (dans le slot) suivi de sa légende.
+//   const legende = String.raw`Une mole est un paquet de $N_\mathrm{A}$ entités.`;
+//   <Schema legende={legende}><svg …>…</svg></Schema>
+// Les dessins d'un chapitre sont rangés dans src/components/schemas/<chapitre>/ et importés
+// dans le .mdx du cours. La légende peut contenir des formules ($…$) : dans un fichier .astro,
+// l'écrire avec String.raw, sinon les barres obliques inverses (\mathrm…) disparaissent.
+// Le texte écrit dans le dessin n'est pas indexé par la recherche : la légende, elle, l'est.
+import { rendreMarkdownEnLigne } from '../lib/markdown';
+
+interface Props {
+  legende?: string;
+}
+const { legende } = Astro.props;
+const legendeHtml = legende ? await rendreMarkdownEnLigne(legende) : undefined;
+---
+
+<figure class="schema">
+  <div data-pagefind-ignore="all">
+    <slot />
+  </div>
+  {legendeHtml && <figcaption set:html={legendeHtml} />}
+</figure>

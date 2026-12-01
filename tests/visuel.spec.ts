@@ -151,6 +151,10 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await terminale.click();
     await expect(page).toHaveURL(/\/terminale\/$/);
     await expect(page.locator('h1')).toHaveText('Terminale · Spécialité');
+    // Une matière sans chapitre reste une carte « Bientôt disponible », sans lien.
+    const physiqueTerminale = page.locator('main .grille-cartes .carte', { hasText: 'Physique-chimie' });
+    await expect(physiqueTerminale).toContainText('Bientôt disponible');
+    expect(await physiqueTerminale.evaluate((el) => el.tagName)).not.toBe('A');
     const mathsTerminale = page.locator('main a.carte', { hasText: 'Mathématiques' });
     await expect(mathsTerminale).toHaveAttribute('href', '/terminale/maths/');
     await mathsTerminale.click();
@@ -182,8 +186,8 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await expect(maths).toHaveAttribute('href', '/premiere/maths/');
     await expect(maths).toContainText(/\d+ chapitres? en ligne/);
     const physique = cartes.filter({ hasText: 'Physique-chimie' });
-    await expect(physique).toContainText('Bientôt disponible');
-    expect(await physique.evaluate((el) => el.tagName)).not.toBe('A');
+    await expect(physique).toHaveAttribute('href', '/premiere/physique-chimie/');
+    await expect(physique).toContainText(/\d+ chapitres? en ligne/);
 
     // Même taille sur ordinateur (côte à côte), même largeur sur téléphone (l'une sous l'autre).
     const [a, b] = [await maths.boundingBox(), await physique.boundingBox()];
@@ -314,6 +318,7 @@ test.describe('recherche', () => {
     ['probabilités conditionnelles', 'Probabilités conditionnelles'],
     ['automatismes', 'Automatismes'],
     ['courbes représentatives', 'Variations et courbes représentatives'],
+    ['volume molaire', 'La mole et la quantité de matière'],
   ]) {
     test(`la recherche « ${requete} » trouve le chapitre ${chapitre}`, async ({ page }) => {
       await chercher(page, requete);
@@ -394,5 +399,26 @@ test.describe('tri des exercices par difficulté', () => {
     await expect(page.locator(EXO_SITE).first()).toHaveAttribute('id', premierChapitre!);
     await page.reload();
     await expect(menu).toHaveValue('chapitre');
+  });
+});
+
+test.describe('schémas du cours', () => {
+  test('La mole : six schémas lisibles, légendes avec formules rendues', async ({ page }) => {
+    await page.goto('/premiere/physique-chimie/quantite-de-matiere/');
+    const schemas = page.locator('figure.schema');
+    await expect(schemas).toHaveCount(6);
+    const largeurPage = await page.evaluate(() => document.documentElement.clientWidth);
+    for (const schema of await schemas.all()) {
+      // Le dessin occupe une largeur lisible, sans dépasser de la page.
+      const boite = (await schema.locator('svg').first().boundingBox())!;
+      expect(boite.width).toBeGreaterThan(250);
+      expect(boite.x + boite.width).toBeLessThanOrEqual(largeurPage);
+      // Légende présente, sans nom de commande LaTeX resté visible (\mathrm perdu, par exemple).
+      const legende = await schema.locator('figcaption').innerText();
+      expect(legende.length).toBeGreaterThan(20);
+      expect(legende).not.toMatch(/mathrm|\|\$/);
+    }
+    // Les formules des légendes sont rendues par KaTeX.
+    await expect(schemas.first().locator('figcaption .katex').first()).toBeVisible();
   });
 });

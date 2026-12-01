@@ -1,0 +1,44 @@
+---
+// Loi d'Avogadro-Ampère : même volume, même température, même pression → même nombre de molécules,
+// que les molécules soient petites (H2) ou grosses (CO2).
+import Schema from '../../Schema.astro';
+import { anglesAuHasard, pointsAuHasard } from '../../../lib/schemas';
+
+const N = 8;
+const h2 = pointsAuHasard(N, { x: 42, y: 36, largeur: 136, hauteur: 106 }, 38, 7);
+const anglesH2 = anglesAuHasard(N, 3);
+const co2 = pointsAuHasard(N, { x: 263, y: 37, largeur: 134, hauteur: 104 }, 46, 21);
+const anglesCo2 = anglesAuHasard(N, 9);
+
+// Légende (String.raw garde les barres obliques inverses du LaTeX).
+const legende = String.raw`Deux récipients identiques, à la même température et à la même pression. Les molécules de $\mathrm{CO_2}$ sont plus grosses que celles de $\mathrm{H_2}$, mais il y en a autant : dans un gaz, presque tout le volume est du vide. (Les molécules sont dessinées bien plus grosses et plus serrées qu’en réalité.)`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 248" role="img" aria-label="À gauche, un récipient contenant 8 molécules de dihydrogène ; à droite, un récipient identique contenant 8 molécules de dioxyde de carbone.">
+    <rect class="s-cadre" x="20" y="14" width="180" height="150" rx="10"></rect>
+    <rect class="s-cadre" x="240" y="14" width="180" height="150" rx="10"></rect>
+    {
+      h2.map((p, i) => (
+        <g transform={`translate(${p.x} ${p.y}) rotate(${anglesH2[i]})`}>
+          <circle class="s-atome-h" cx="-5" cy="0" r="6.5" />
+          <circle class="s-atome-h" cx="5" cy="0" r="6.5" />
+        </g>
+      ))
+    }
+    {
+      co2.map((p, i) => (
+        <g transform={`translate(${p.x} ${p.y}) rotate(${anglesCo2[i]})`}>
+          <circle class="s-atome-o" cx="-13" cy="0" r="8" />
+          <circle class="s-atome-o" cx="13" cy="0" r="8" />
+          <circle class="s-atome-c" cx="0" cy="0" r="8.5" />
+        </g>
+      ))
+    }
+    <text x="110" y="188" font-size="14" text-anchor="middle" class="s-gras">Dihydrogène H₂</text>
+    <text x="330" y="188" font-size="14" text-anchor="middle" class="s-gras">Dioxyde de carbone CO₂</text>
+    <text x="110" y="207" font-size="14" text-anchor="middle" class="s-doux">8 molécules</text>
+    <text x="330" y="207" font-size="14" text-anchor="middle" class="s-doux">8 molécules</text>
+    <text x="220" y="238" font-size="13" text-anchor="middle">Même volume, même température, même pression</text>
+  </svg>
+</Schema>

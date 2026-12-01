@@ -1,0 +1,640 @@
+---
+titre: La mole et la quantité de matière
+ordre: 1
+description: Pourquoi on compte les entités chimiques par moles, constante d’Avogadro, masse molaire, quantité de matière d’un solide, d’un liquide, d’un gaz et d’une solution, dilution. Chaque formule est expliquée et illustrée par un schéma.
+---
+
+import SchemaPaquets from '../../../../../components/schemas/quantite-de-matiere/Paquets.astro';
+import SchemaMasseMolaire from '../../../../../components/schemas/quantite-de-matiere/MasseMolaire.astro';
+import SchemaGaz from '../../../../../components/schemas/quantite-de-matiere/Gaz.astro';
+import SchemaConcentration from '../../../../../components/schemas/quantite-de-matiere/Concentration.astro';
+import SchemaDilution from '../../../../../components/schemas/quantite-de-matiere/Dilution.astro';
+import SchemaCarrefour from '../../../../../components/schemas/quantite-de-matiere/Carrefour.astro';
+
+{/*
+  Chapitre La mole et la quantité de matière (Première, spécialité physique-chimie).
+  Plan : pourquoi compter par paquets, mole et constante d'Avogadro, masse molaire,
+  n = m/M, liquides (masse volumique), gaz (volume molaire), solutions (concentration),
+  dilution, synthèse et composition d'un système initial.
+  Chaque formule est d'abord justifiée par un raisonnement, puis encadrée.
+*/}
+
+## Pourquoi compter par paquets ?
+
+Une transformation chimique se joue entre des **entités** : des atomes, des molécules ou des ions. Par exemple, quand le méthane brûle, chaque molécule de méthane réagit avec **deux** molécules de dioxygène. Pour mélanger les réactifs dans les bonnes proportions, le chimiste doit donc savoir **combien d’entités** il met en jeu.
+
+Le problème, c’est que les entités sont minuscules et extraordinairement nombreuses.
+
+<Bloc type="exemple" titre="Combien de molécules dans un verre d’eau ?">
+
+Une molécule d’eau a une masse d’environ $3,0 \times 10^{-23}$ g. Un verre contient $200$ g d’eau, donc le nombre de molécules est :
+
+$$
+N = \frac{200\ \text{g}}{3,0 \times 10^{-23}\ \text{g}} \approx 6,7 \times 10^{24}.
+$$
+
+En comptant une molécule par seconde, il faudrait environ $2 \times 10^{17}$ années pour toutes les compter, soit plus de dix millions de fois l’âge de l’Univers.
+
+</Bloc>
+
+Des nombres pareils sont impossibles à manipuler au quotidien. À notre échelle, on a le même problème avec les petits objets nombreux, et on le résout toujours de la même façon : **on compte par paquets**. On achète les œufs par douzaines, le papier par ramettes de $500$ feuilles. Le chimiste fait pareil, avec un paquet gigantesque : la **mole**.
+
+## La mole et la constante d’Avogadro
+
+<Bloc type="definition" titre="Mole et constante d’Avogadro">
+
+Une **mole** est un paquet d’entités identiques. Le nombre d’entités dans une mole vaut exactement :
+
+$$
+N_\mathrm{A} = 6,022\,140\,76 \times 10^{23}.
+$$
+
+Ce nombre s’appelle la **constante d’Avogadro**. Dans les calculs, on utilise la valeur arrondie $N_\mathrm{A} = 6,02 \times 10^{23}$ mol⁻¹.
+
+La **quantité de matière** $n$ d’un échantillon est le nombre de moles qu’il contient, c’est-à-dire le nombre de paquets. Elle s’exprime en **mole** (symbole mol).
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi l’unité de $N_\mathrm{A}$ est-elle mol⁻¹ ?">
+
+$N_\mathrm{A}$ est un nombre d’entités **par mole** : il y a $6,02 \times 10^{23}$ entités dans chaque mole. « Par mole » s’écrit mol⁻¹, de la même façon que « par heure » s’écrit h⁻¹ dans l’unité de vitesse km·h⁻¹.
+
+</Bloc>
+
+Pour trouver la formule qui relie le nombre d’entités $N$ et la quantité de matière $n$, il suffit de raisonner comme avec des œufs.
+
+<div class="tableau-defilant">
+
+| Avec des œufs | Avec des entités chimiques |
+| --- | --- |
+| $1$ douzaine $= 12$ œufs | $1$ mole $= N_\mathrm{A}$ entités |
+| $3$ douzaines $= 3 \times 12 = 36$ œufs | $n$ moles $= n \times N_\mathrm{A}$ entités |
+| $60$ œufs $= \dfrac{60}{12} = 5$ douzaines | $N$ entités $= \dfrac{N}{N_\mathrm{A}}$ moles |
+
+</div>
+
+Pour passer du nombre de paquets au nombre d’objets, on **multiplie** par la taille d’un paquet ; pour revenir au nombre de paquets, on **divise**.
+
+<SchemaPaquets />
+
+<Bloc type="propriete" titre="Nombre d’entités et quantité de matière">
+
+Un échantillon de quantité de matière $n$ contient $N$ entités, avec :
+
+$$
+N = n \times N_\mathrm{A}
+\qquad \text{donc} \qquad
+n = \frac{N}{N_\mathrm{A}}
+$$
+
+- $N$ : nombre d’entités (un nombre, sans unité) ;
+- $n$ : quantité de matière, en mol ;
+- $N_\mathrm{A} = 6,02 \times 10^{23}$ mol⁻¹ : constante d’Avogadro.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un clou en fer contient $N = 1,5 \times 10^{23}$ atomes de fer. Sa quantité de matière en fer est :
+
+$$
+n = \frac{N}{N_\mathrm{A}} = \frac{1,5 \times 10^{23}}{6,02 \times 10^{23}\ \text{mol}^{-1}} \approx 0,25\ \text{mol}.
+$$
+
+Le clou contient un quart de mole d’atomes de fer : c’est beaucoup plus parlant que $150\,000$ milliards de milliards d’atomes.
+
+</Bloc>
+
+<Bloc type="attention" titre="Toujours préciser de quelles entités on parle">
+
+« Une mole d’oxygène » ne veut rien dire tant qu’on n’a pas précisé s’il s’agit d’atomes $\mathrm{O}$ ou de molécules $\mathrm{O_2}$. Une mole de molécules $\mathrm{O_2}$ contient **deux** moles d’atomes $\mathrm{O}$, puisque chaque molécule contient deux atomes.
+
+</Bloc>
+
+<Bloc type="remarque" titre="D’où vient ce nombre étrange ?">
+
+On a choisi $N_\mathrm{A}$ pour qu’une mole d’atomes de carbone 12 ait une masse de $12$ g exactement. Un atome de carbone 12 a une masse de $1,993 \times 10^{-23}$ g, donc il faut
+
+$$
+N_\mathrm{A} = \frac{12\ \text{g}}{1,993 \times 10^{-23}\ \text{g}} \approx 6,02 \times 10^{23}
+$$
+
+atomes pour obtenir $12$ g. Ce choix rend les masses molaires très simples, comme on va le voir. Depuis 2019, la valeur de $N_\mathrm{A}$ est fixée exactement par convention.
+
+</Bloc>
+
+## La masse molaire
+
+Compter les entités une à une est impossible, mais on peut facilement les **peser**. Pour passer d’une masse à un nombre de moles, il faut connaître la masse d’un paquet : c’est la masse molaire.
+
+<Bloc type="definition" titre="Masse molaire">
+
+La **masse molaire** $M$ d’une espèce chimique est la masse d’**une mole** de ses entités. Elle s’exprime en **grammes par mole** (g·mol⁻¹).
+
+</Bloc>
+
+Une mole contient $N_\mathrm{A}$ entités. Si chaque entité a une masse $m_0$, le paquet entier a une masse $N_\mathrm{A}$ fois plus grande.
+
+<Bloc type="propriete" titre="Masse molaire et masse d’une entité">
+
+$$
+M = N_\mathrm{A} \times m_0
+$$
+
+où $m_0$ est la masse d’une seule entité. Si $m_0$ est en grammes, $M$ est en g·mol⁻¹.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+La masse molaire du carbone est $M = 12,0$ g·mol⁻¹. La masse d’un atome de carbone est donc :
+
+$$
+m_0 = \frac{M}{N_\mathrm{A}} = \frac{12,0\ \text{g·mol}^{-1}}{6,02 \times 10^{23}\ \text{mol}^{-1}} \approx 1,99 \times 10^{-23}\ \text{g}.
+$$
+
+</Bloc>
+
+### Pourquoi les masses molaires sont-elles si simples ?
+
+On a vu en Seconde que la masse d’un atome est concentrée dans son noyau : les électrons sont environ $2\,000$ fois plus légers que les nucléons. Un atome à $A$ nucléons a donc une masse $m_0 \approx A \times m_\mathrm{n}$, avec $m_\mathrm{n} = 1,67 \times 10^{-24}$ g la masse d’un nucléon. Sa masse molaire vaut alors :
+
+$$
+M = N_\mathrm{A} \times m_0 \approx A \times \left(6,02 \times 10^{23} \times 1,67 \times 10^{-24}\ \text{g}\right) \approx A \times 1,0\ \text{g}.
+$$
+
+Une mole de nucléons pèse environ $1$ gramme ! C’est exactement l’effet du choix de $N_\mathrm{A}$. La masse molaire atomique d’un atome, en g·mol⁻¹, est donc à peu près égale à son nombre de nucléons : environ $12$ pour le carbone 12, $16$ pour l’oxygène 16.
+
+<Bloc type="definition" titre="Masse molaire atomique d’un élément">
+
+La **masse molaire atomique** d’un élément est la masse d’une mole de ses atomes. On la lit dans la classification périodique. Elle tient compte des différents isotopes de l’élément présents dans la nature, dans leurs proportions naturelles.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Pourquoi 35,5 pour le chlore ?">
+
+Le chlore naturel contient environ $75,8\,\%$ d’atomes de chlore 35 et $24,2\,\%$ d’atomes de chlore 37. Une mole d’atomes de chlore pèse donc en moyenne :
+
+$$
+0,758 \times 35 + 0,242 \times 37 \approx 35,5\ \text{g}.
+$$
+
+C’est pour cela que la classification indique $M(\mathrm{Cl}) = 35,5$ g·mol⁻¹, qui n’est pas un nombre entier.
+
+</Bloc>
+
+Pour une molécule, le raisonnement est le même qu’à l’échelle d’une seule molécule. La masse d’une molécule d’eau est la somme des masses de ses atomes : $m_0(\mathrm{H_2O}) = m_0(\mathrm{O}) + 2\,m_0(\mathrm{H})$. En multipliant les deux membres par $N_\mathrm{A}$, on passe à une mole de chaque :
+
+$$
+\begin{aligned}
+M(\mathrm{H_2O}) &= N_\mathrm{A} \times m_0(\mathrm{H_2O}) \\
+&= N_\mathrm{A} \times m_0(\mathrm{O}) + 2 \times N_\mathrm{A} \times m_0(\mathrm{H}) \\
+&= M(\mathrm{O}) + 2\,M(\mathrm{H}).
+\end{aligned}
+$$
+
+<SchemaMasseMolaire />
+
+<Bloc type="propriete" titre="Masse molaire moléculaire">
+
+La masse molaire d’une molécule est la **somme des masses molaires atomiques** de tous ses atomes, chacune étant comptée autant de fois que l’atome apparaît dans la formule.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec $M(\mathrm{H}) = 1,0$ g·mol⁻¹, $M(\mathrm{C}) = 12,0$ g·mol⁻¹ et $M(\mathrm{O}) = 16,0$ g·mol⁻¹ :
+
+- dioxyde de carbone $\mathrm{CO_2}$ : $M = 12,0 + 2 \times 16,0 = 44,0$ g·mol⁻¹ ;
+- glucose $\mathrm{C_6H_{12}O_6}$ : $M = 6 \times 12,0 + 12 \times 1,0 + 6 \times 16,0 = 180,0$ g·mol⁻¹.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Et les ions ?">
+
+Un ion n’est qu’un atome (ou un groupe d’atomes) qui a gagné ou perdu quelques électrons. Comme la masse des électrons est négligeable, la masse molaire d’un ion est celle des atomes qui le forment : $M(\mathrm{Na^+}) = M(\mathrm{Na}) = 23,0$ g·mol⁻¹ et $M(\mathrm{SO_4^{2-}}) = 32,1 + 4 \times 16,0 = 96,1$ g·mol⁻¹. Pour un solide ionique comme le chlorure de sodium $\mathrm{NaCl}$, on additionne : $M = 23,0 + 35,5 = 58,5$ g·mol⁻¹.
+
+</Bloc>
+
+## Quantité de matière et masse
+
+Une mole d’une espèce a une masse $M$. Deux moles ont une masse $2M$, trois moles une masse $3M$… La masse et la quantité de matière sont **proportionnelles**, et le coefficient de proportionnalité est la masse molaire.
+
+<div class="tableau-defilant">
+
+| Quantité de matière (mol) | $1$ | $2$ | $3$ | $n$ |
+| --- | --- | --- | --- | --- |
+| Masse (g) | $M$ | $2M$ | $3M$ | $m = n \times M$ |
+
+</div>
+
+<Bloc type="propriete" titre="Masse et quantité de matière">
+
+Un échantillon de masse $m$ d’une espèce de masse molaire $M$ a pour quantité de matière $n$, avec :
+
+$$
+m = n \times M
+\qquad \text{donc} \qquad
+n = \frac{m}{M}
+$$
+
+- $m$ : masse de l’échantillon, en g ;
+- $M$ : masse molaire, en g·mol⁻¹ ;
+- $n$ : quantité de matière, en mol.
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Retrouver la formule en comptant les entités">
+
+L’échantillon contient $N = \dfrac{m}{m_0}$ entités (sa masse totale divisée par la masse d’une entité). Donc :
+
+$$
+n = \frac{N}{N_\mathrm{A}} = \frac{m}{m_0 \times N_\mathrm{A}} = \frac{m}{M},
+$$
+
+puisque $m_0 \times N_\mathrm{A} = M$. Les deux raisonnements mènent à la même formule.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Vérifier une formule avec les unités">
+
+Dans $n = \dfrac{m}{M}$, les unités donnent $\dfrac{\text{g}}{\text{g·mol}^{-1}} = \dfrac{\text{g}}{\text{g}} \times \text{mol} = \text{mol}$ : c’est bien une quantité de matière. Si on s’était trompé (par exemple en écrivant $n = m \times M$), on obtiendrait des g²·mol⁻¹, ce qui ne peut pas être une quantité de matière. Ce contrôle rapide évite beaucoup d’erreurs.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une quantité de matière à partir d’une masse">
+
+1. Écrire la formule de l’espèce et calculer sa masse molaire $M$.
+2. Exprimer la masse $m$ en grammes.
+3. Calculer $n = \dfrac{m}{M}$ et l’arrondir avec le bon nombre de chiffres significatifs.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Quelle quantité de matière d’eau y a-t-il dans $9,0$ g d’eau ? Combien de molécules ?
+
+$$
+n = \frac{m}{M} = \frac{9,0\ \text{g}}{18,0\ \text{g·mol}^{-1}} = 0,50\ \text{mol}
+$$
+
+$$
+N = n \times N_\mathrm{A} = 0,50 \times 6,02 \times 10^{23} \approx 3,0 \times 10^{23}.
+$$
+
+Dans l’autre sens : pour prélever $0,400$ mol de chlorure de sodium, il faut peser $m = n \times M = 0,400 \times 58,5 = 23,4$ g.
+
+</Bloc>
+
+## Les liquides : utiliser la masse volumique
+
+Un liquide se pèse, mais il est souvent plus pratique d’en **mesurer le volume**, avec une éprouvette graduée ou une pipette. Pour passer du volume à la masse, on utilise la masse volumique.
+
+<Bloc type="definition" titre="Masse volumique">
+
+La **masse volumique** $\rho$ (lettre grecque « rhô ») d’un corps est sa masse par unité de volume :
+
+$$
+\rho = \frac{m}{V}.
+$$
+
+Elle s’exprime par exemple en g·mL⁻¹. Pour l’eau liquide, $\rho = 1,00$ g·mL⁻¹ : $1$ mL d’eau pèse $1,00$ g.
+
+</Bloc>
+
+Le raisonnement se fait en deux étapes : le volume donne la masse ($m = \rho \times V$), puis la masse donne la quantité de matière ($n = \dfrac{m}{M}$).
+
+<Bloc type="propriete" titre="Quantité de matière d’un liquide">
+
+Un volume $V$ d’un liquide pur de masse volumique $\rho$ et de masse molaire $M$ contient :
+
+$$
+n = \frac{m}{M} = \frac{\rho \times V}{M}
+$$
+
+avec $\rho$ et $V$ exprimés avec la **même** unité de volume (par exemple $\rho$ en g·mL⁻¹ et $V$ en mL).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On prélève $V = 10,0$ mL d’éthanol $\mathrm{C_2H_6O}$, de masse volumique $\rho = 0,789$ g·mL⁻¹. Sa masse molaire est $M = 2 \times 12,0 + 6 \times 1,0 + 16,0 = 46,0$ g·mol⁻¹.
+
+$$
+m = \rho \times V = 0,789 \times 10,0 = 7,89\ \text{g}
+$$
+
+$$
+n = \frac{m}{M} = \frac{7,89}{46,0} \approx 0,172\ \text{mol}.
+$$
+
+</Bloc>
+
+<Bloc type="attention" titre="Les unités de volume">
+
+$1$ L $= 1\,000$ mL et $1$ mL $= 1$ cm³. Une masse volumique de $0,789$ g·mL⁻¹ vaut aussi $789$ g·L⁻¹. On ne mélange jamais un $\rho$ en g·mL⁻¹ avec un volume en L.
+
+La **densité** d’un liquide est le rapport $d = \dfrac{\rho}{\rho_\text{eau}}$, sans unité. Comme $\rho_\text{eau} = 1,00$ g·mL⁻¹, un liquide de densité $0,789$ a une masse volumique de $0,789$ g·mL⁻¹.
+
+</Bloc>
+
+## Les gaz : le volume molaire
+
+Pour un gaz, mesurer un volume est encore plus naturel : on ne pèse pas facilement un ballon de gaz. Et les gaz ont une propriété remarquable qui rend les calculs très simples.
+
+### Un gaz, c’est surtout du vide
+
+Une mole d’eau liquide occupe $18$ mL. La même mole d’eau, transformée en vapeur à $100$ °C, occupe environ $30,6$ L, soit **$1\,700$ fois plus**. Les molécules n’ont pas grossi : elles se sont écartées. Dans un gaz, les molécules sont très éloignées les unes des autres, et presque tout le volume est vide.
+
+Conséquence : la **taille** des molécules ne joue presque aucun rôle dans le volume d’un gaz. Ce qui compte, c’est le **nombre** de molécules, la température et la pression. Des molécules grosses ou petites occupent la même place, comme quelques billes ou quelques ballons perdus dans un immense hangar.
+
+<Bloc type="propriete" titre="Loi d’Avogadro-Ampère">
+
+À la même température et à la même pression, des volumes égaux de gaz différents contiennent **le même nombre de molécules**.
+
+</Bloc>
+
+<SchemaGaz />
+
+Puisque le volume d’un gaz ne dépend que du nombre de molécules (à température et pression fixées), une mole de n’importe quel gaz occupe le même volume.
+
+<Bloc type="definition" titre="Volume molaire d’un gaz">
+
+Le **volume molaire** $V_\mathrm{m}$ est le volume occupé par une mole de gaz. À température et pression données, il est **le même pour tous les gaz**. Il s’exprime en L·mol⁻¹.
+
+| Conditions | Volume molaire |
+| --- | --- |
+| $0$ °C, pression atmosphérique normale ($1\,013$ hPa) | $V_\mathrm{m} = 22,4$ L·mol⁻¹ |
+| $20$ °C, $1\,013$ hPa | $V_\mathrm{m} = 24,0$ L·mol⁻¹ |
+| $25$ °C, $1\,013$ hPa | $V_\mathrm{m} = 24,5$ L·mol⁻¹ |
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi le volume molaire augmente-t-il avec la température ?">
+
+Plus la température est élevée, plus les molécules s’agitent vite et frappent fort les parois. Pour que la pression reste la même, le gaz doit occuper plus de place : il se dilate. Une mole de gaz occupe donc un plus grand volume à $25$ °C qu’à $0$ °C.
+
+</Bloc>
+
+On retrouve exactement le même raisonnement de proportionnalité que pour la masse : $1$ mole occupe $V_\mathrm{m}$, donc $n$ moles occupent $n \times V_\mathrm{m}$.
+
+<Bloc type="propriete" titre="Quantité de matière d’un gaz">
+
+Un volume $V$ de gaz, dans des conditions où le volume molaire vaut $V_\mathrm{m}$, contient :
+
+$$
+V = n \times V_\mathrm{m}
+\qquad \text{donc} \qquad
+n = \frac{V}{V_\mathrm{m}}
+$$
+
+avec $V$ en L et $V_\mathrm{m}$ en L·mol⁻¹.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une bouteille de $1,2$ L contient du dioxyde de carbone à $20$ °C, sous la pression atmosphérique normale.
+
+$$
+n = \frac{V}{V_\mathrm{m}} = \frac{1,2\ \text{L}}{24,0\ \text{L·mol}^{-1}} = 0,050\ \text{mol}
+$$
+
+$$
+m = n \times M = 0,050 \times 44,0 = 2,2\ \text{g}.
+$$
+
+</Bloc>
+
+<Bloc type="attention" titre="Seulement pour les gaz">
+
+Le volume molaire ne s’applique **pas** aux liquides ni aux solides. Leurs entités sont en contact les unes avec les autres, donc leur taille compte : une mole d’eau liquide occupe $18$ mL, une mole d’éthanol liquide occupe $58$ mL. Pour un liquide, on passe par la masse volumique.
+
+</Bloc>
+
+## Les solutions : la concentration
+
+Une **solution** est obtenue en dissolvant une espèce, le **soluté**, dans un liquide, le **solvant**. Quand le solvant est l’eau, on parle de solution aqueuse. Pour décrire une solution, il faut dire « combien » de soluté elle contient, mais la quantité de soluté seule ne suffit pas : $0,10$ mol de sucre dans une tasse ou dans une baignoire, ce n’est pas du tout la même chose.
+
+Ce qui compte, c’est la quantité de soluté **rapportée au volume** de solution : c’est la concentration.
+
+<SchemaConcentration />
+
+<Bloc type="definition" titre="Concentration en quantité de matière">
+
+La **concentration en quantité de matière** $C$ d’un soluté dans une solution est la quantité de matière de soluté par unité de volume de solution :
+
+$$
+C = \frac{n}{V}
+$$
+
+- $n$ : quantité de matière de soluté, en mol ;
+- $V$ : volume de la **solution**, en L ;
+- $C$ : concentration, en mol·L⁻¹.
+
+</Bloc>
+
+Pourquoi une division ? Si $0,30$ mol de soluté sont réparties uniformément dans $1,5$ L de solution, chaque volume de $1$ L en contient $\dfrac{0,30}{1,5} = 0,20$ mol : la concentration est $0,20$ mol·L⁻¹. Diviser par le volume, c’est calculer « la part » d’un volume de $1$ L.
+
+<Bloc type="attention" titre="Le volume de la solution, pas celui du solvant">
+
+Dans $C = \dfrac{n}{V}$, $V$ est le volume **final** de la solution. Dissoudre du sel dans $100$ mL d’eau ne donne pas exactement $100$ mL de solution. C’est pour cela qu’on prépare les solutions dans une fiole jaugée : on complète jusqu’au trait de jauge pour que le volume de la solution soit connu précisément.
+
+</Bloc>
+
+<Bloc type="definition" titre="Concentration en masse">
+
+La **concentration en masse** $C_\mathrm{m}$ (vue en Seconde) est la masse de soluté par unité de volume de solution : $C_\mathrm{m} = \dfrac{m}{V}$, en g·L⁻¹.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Lien entre les deux concentrations">
+
+$$
+C_\mathrm{m} = C \times M
+\qquad \text{donc} \qquad
+C = \frac{C_\mathrm{m}}{M}
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On part de $m = n \times M$ et on divise les deux membres par le volume $V$ de la solution :
+
+$$
+C_\mathrm{m} = \frac{m}{V} = \frac{n \times M}{V} = \frac{n}{V} \times M = C \times M.
+$$
+
+C’est la même relation que $m = n \times M$, mais « par unité de volume ».
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Le sérum physiologique contient $9,0$ g de chlorure de sodium par litre de solution : $C_\mathrm{m} = 9,0$ g·L⁻¹. Sa concentration en quantité de matière est :
+
+$$
+C = \frac{C_\mathrm{m}}{M} = \frac{9,0\ \text{g·L}^{-1}}{58,5\ \text{g·mol}^{-1}} \approx 0,15\ \text{mol·L}^{-1}.
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Préparer une solution par dissolution">
+
+Pour préparer un volume $V$ de solution de concentration $C$ :
+
+1. Calculer la quantité de soluté nécessaire, $n = C \times V$, puis la masse à peser, $m = n \times M$.
+2. Peser cette masse dans une coupelle, avec une balance.
+3. L’introduire dans une fiole jaugée de volume $V$ à l’aide d’un entonnoir, en rinçant la coupelle et l’entonnoir à l’eau distillée.
+4. Remplir la fiole aux trois quarts avec de l’eau distillée, boucher et agiter jusqu’à dissolution complète.
+5. Compléter avec de l’eau distillée jusqu’au trait de jauge, boucher et retourner plusieurs fois pour homogénéiser.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour préparer $V = 100,0$ mL $= 0,1000$ L de solution de glucose de concentration $C = 0,050$ mol·L⁻¹ :
+
+$$
+n = C \times V = 0,050 \times 0,1000 = 5,0 \times 10^{-3}\ \text{mol}
+$$
+
+$$
+m = n \times M = 5,0 \times 10^{-3} \times 180,0 = 0,90\ \text{g}.
+$$
+
+</Bloc>
+
+## Diluer une solution
+
+**Diluer** une solution, c’est lui ajouter du solvant. La question essentielle est : qu’est-ce qui change, et qu’est-ce qui ne change pas ?
+
+- La **quantité de soluté** ne change pas : on n’a ajouté que de l’eau.
+- Le **volume** augmente.
+- Donc la **concentration** diminue, puisque la même quantité de soluté est répartie dans un plus grand volume.
+
+<SchemaDilution />
+
+<Bloc type="propriete" titre="Conservation de la quantité de soluté">
+
+Lors d’une dilution d’une solution mère (concentration $C_0$, volume prélevé $V_0$) en une solution fille (concentration $C_1$, volume $V_1$) :
+
+$$
+C_0 \times V_0 = C_1 \times V_1.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+D’après $C = \dfrac{n}{V}$, on a $n = C \times V$. La quantité de soluté prélevée dans la solution mère est $n = C_0 \times V_0$. Toute cette quantité se retrouve dans la fiole, où elle vaut $n = C_1 \times V_1$. Ces deux expressions désignent la même quantité $n$, donc $C_0 \times V_0 = C_1 \times V_1$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Facteur de dilution">
+
+Le **facteur de dilution** $F$ indique combien de fois la solution a été diluée :
+
+$$
+F = \frac{C_0}{C_1} = \frac{V_1}{V_0}.
+$$
+
+Il est toujours supérieur à $1$. Les deux expressions sont égales car $C_0 \times V_0 = C_1 \times V_1$ : on divise les deux membres par $C_1 \times V_0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Le facteur de dilution se lit très simplement : diluer $10$ fois, c’est rendre le volume $10$ fois plus grand, et donc la concentration $10$ fois plus petite. Par exemple, $10,0$ mL de solution mère complétés à $100,0$ mL donnent $F = 10$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Réaliser une dilution">
+
+Pour préparer un volume $V_1$ de solution fille de concentration $C_1$ à partir d’une solution mère de concentration $C_0$ :
+
+1. Calculer le volume à prélever : $V_0 = \dfrac{C_1 \times V_1}{C_0}$ (ou $V_0 = \dfrac{V_1}{F}$).
+2. Verser un peu de solution mère dans un bécher, puis prélever $V_0$ avec une **pipette jaugée** munie d’une propipette.
+3. Verser ce prélèvement dans une **fiole jaugée** de volume $V_1$.
+4. Ajouter de l’eau distillée aux trois quarts, boucher et agiter.
+5. Compléter jusqu’au trait de jauge avec de l’eau distillée, boucher et homogénéiser.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On dispose d’une solution mère de concentration $C_0 = 0,50$ mol·L⁻¹ et on veut $V_1 = 100,0$ mL de solution fille de concentration $C_1 = 0,050$ mol·L⁻¹.
+
+$$
+V_0 = \frac{C_1 \times V_1}{C_0} = \frac{0,050 \times 100,0}{0,50} = 10,0\ \text{mL}
+$$
+
+$$
+F = \frac{C_0}{C_1} = \frac{0,50}{0,050} = 10.
+$$
+
+On prélève $10,0$ mL de solution mère à la pipette jaugée et on complète à $100,0$ mL dans une fiole jaugée.
+
+</Bloc>
+
+## Synthèse : tout passe par la quantité de matière
+
+Toutes les formules du chapitre relient la quantité de matière $n$ à une grandeur que l’on sait mesurer : un nombre d’entités, une masse, un volume de gaz ou un volume de solution. La quantité de matière est le « carrefour » par lequel on passe pour aller de l’une à l’autre.
+
+<SchemaCarrefour />
+
+<div class="tableau-defilant">
+
+| On connaît… | Formule | Unités |
+| --- | --- | --- |
+| un nombre d’entités $N$ | $n = \dfrac{N}{N_\mathrm{A}}$ | $N_\mathrm{A} = 6,02 \times 10^{23}$ mol⁻¹ |
+| la masse $m$ d’un solide ou d’un liquide | $n = \dfrac{m}{M}$ | $m$ en g, $M$ en g·mol⁻¹ |
+| le volume $V$ d’un liquide pur | $n = \dfrac{\rho \times V}{M}$ | $\rho$ en g·mL⁻¹, $V$ en mL |
+| le volume $V$ d’un gaz | $n = \dfrac{V}{V_\mathrm{m}}$ | $V$ en L, $V_\mathrm{m}$ en L·mol⁻¹ |
+| le volume $V$ d’une solution de concentration $C$ | $n = C \times V$ | $C$ en mol·L⁻¹, $V$ en L |
+
+</div>
+
+<Bloc type="exemple" titre="Passer d’une masse à un volume de gaz">
+
+Quel volume occupent $11$ g de dioxyde de carbone à $20$ °C ? On ne peut pas passer directement de la masse au volume : on calcule d’abord $n$.
+
+$$
+n = \frac{m}{M} = \frac{11}{44,0} = 0,25\ \text{mol}
+$$
+
+$$
+V = n \times V_\mathrm{m} = 0,25 \times 24,0 = 6,0\ \text{L}.
+$$
+
+</Bloc>
+
+<Bloc type="attention" titre="Chiffres significatifs">
+
+Un résultat ne peut pas être plus précis que les données qui ont servi à le calculer. On l’écrit avec **autant de chiffres significatifs que la donnée qui en a le moins**. Par exemple, $\dfrac{9,0}{18,0} = 0,50$ : $9,0$ a deux chiffres significatifs, donc le résultat aussi. Pendant un calcul en plusieurs étapes, on garde les valeurs non arrondies dans la calculatrice et on arrondit seulement le résultat final.
+
+</Bloc>
+
+## Déterminer la composition d’un système
+
+Avant une transformation chimique, on décrit le **système initial** en donnant la quantité de matière de chaque espèce présente. Selon l’état de chaque espèce, on choisit la bonne formule.
+
+<Bloc type="methode" titre="Décrire un système initial">
+
+1. Faire la liste des espèces présentes et noter l’état de chacune : solide, liquide pur, gaz ou soluté en solution.
+2. Pour chacune, choisir la formule adaptée : $n = \dfrac{m}{M}$ si on connaît la masse, $n = \dfrac{\rho \times V}{M}$ pour un liquide pur mesuré en volume, $n = \dfrac{V}{V_\mathrm{m}}$ pour un gaz, $n = C \times V$ pour un soluté.
+3. Calculer chaque quantité de matière et présenter les résultats dans un tableau.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans un erlenmeyer, on place $m = 2,43$ g de magnésium $\mathrm{Mg}$ ($M = 24,3$ g·mol⁻¹) et $V = 50,0$ mL d’acide chlorhydrique, une solution qui contient des ions hydrogène $\mathrm{H^+}$ à la concentration $C = 1,0$ mol·L⁻¹.
+
+- Magnésium (solide) : $n(\mathrm{Mg}) = \dfrac{m}{M} = \dfrac{2,43}{24,3} = 0,100$ mol.
+- Ions hydrogène (en solution) : $n(\mathrm{H^+}) = C \times V = 1,0 \times 0,0500 = 0,050$ mol.
+
+Comparer ces quantités, en tenant compte de l’équation de la réaction, permettra ensuite de prévoir quel réactif sera entièrement consommé.
+
+</Bloc>

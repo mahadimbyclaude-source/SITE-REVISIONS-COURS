@@ -1,0 +1,73 @@
+---
+titre: Fiche — La mole et la quantité de matière
+---
+
+import SchemaCarrefour from '../../../../../components/schemas/quantite-de-matiere/Carrefour.astro';
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Mole | paquet de $N_\mathrm{A} = 6,02 \times 10^{23}$ entités ; la quantité de matière $n$ est le nombre de paquets, en mol |
+| Entités | $N = n \times N_\mathrm{A}$, donc $n = \dfrac{N}{N_\mathrm{A}}$ |
+| Masse molaire | masse d’une mole d’entités, en g·mol⁻¹ ; $M = N_\mathrm{A} \times m_0$ ($m_0$ : masse d’une entité) |
+| Molécule | $M$ = somme des masses molaires de ses atomes ; ex. $M(\mathrm{H_2O}) = 2 \times 1,0 + 16,0 = 18,0$ g·mol⁻¹ |
+| Masse | $m = n \times M$, donc $n = \dfrac{m}{M}$ |
+| Liquide pur | $m = \rho \times V$, donc $n = \dfrac{\rho \times V}{M}$ |
+| Gaz | même volume molaire pour tous les gaz ; $V = n \times V_\mathrm{m}$, donc $n = \dfrac{V}{V_\mathrm{m}}$ |
+| Solution | $C = \dfrac{n}{V}$ (mol·L⁻¹) et $C_\mathrm{m} = \dfrac{m}{V} = C \times M$ (g·L⁻¹) |
+| Dilution | la quantité de soluté se conserve : $C_0 \times V_0 = C_1 \times V_1$ ; $F = \dfrac{C_0}{C_1} = \dfrac{V_1}{V_0}$ |
+
+## Le carrefour des formules
+
+<SchemaCarrefour />
+
+## Pourquoi ces formules ?
+
+- **$n = \dfrac{N}{N_\mathrm{A}}$** : comme $60$ œufs font $\dfrac{60}{12} = 5$ douzaines, on divise le nombre d’objets par la taille d’un paquet.
+- **$n = \dfrac{m}{M}$** : $1$ mol pèse $M$, donc $n$ mol pèsent $n \times M$ ; la masse est proportionnelle à la quantité de matière.
+- **$M \approx A$ g·mol⁻¹ pour un atome** : $N_\mathrm{A}$ a été choisi pour qu’une mole de nucléons pèse environ $1$ g.
+- **$n = \dfrac{V}{V_\mathrm{m}}$** : dans un gaz, les molécules sont très écartées, donc seule leur quantité compte (loi d’Avogadro-Ampère) ; $1$ mol occupe $V_\mathrm{m}$, quel que soit le gaz.
+- **$C = \dfrac{n}{V}$** : la concentration est la quantité de soluté dans chaque volume de $1$ L de solution.
+- **$C_0 V_0 = C_1 V_1$** : en ajoutant de l’eau, on ne change pas la quantité de soluté, seulement le volume.
+
+## Unités et valeurs utiles
+
+| Grandeur | Valeurs et conversions |
+| --- | --- |
+| Volumes | $1$ L $= 1\,000$ mL $= 1$ dm³ ; $1$ mL $= 1$ cm³ ; $1$ m³ $= 1\,000$ L |
+| Masses | $1$ kg $= 1\,000$ g ; $1$ g $= 1\,000$ mg |
+| Eau liquide | $\rho = 1,00$ g·mL⁻¹ $= 1\,000$ g·L⁻¹ ; $M = 18,0$ g·mol⁻¹ |
+| Volume molaire | $22,4$ L·mol⁻¹ à $0$ °C ; $24,0$ L·mol⁻¹ à $20$ °C ; $24,5$ L·mol⁻¹ à $25$ °C (à $1\,013$ hPa) |
+| Masses molaires | $\mathrm{H} : 1,0$ ; $\mathrm{C} : 12,0$ ; $\mathrm{N} : 14,0$ ; $\mathrm{O} : 16,0$ ; $\mathrm{Na} : 23,0$ ; $\mathrm{Cl} : 35,5$ (en g·mol⁻¹) |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Calculer une quantité de matière">
+
+1. Repérer l’état de l’espèce : solide pesé, liquide mesuré en volume, gaz ou soluté.
+2. Choisir la formule correspondante et convertir les données dans les bonnes unités (g, L, mL).
+3. Calculer, puis arrondir avec autant de chiffres significatifs que la donnée la moins précise.
+
+</Bloc>
+
+<Bloc type="methode" titre="Préparer une solution par dissolution">
+
+$m = C \times V \times M$ : peser $m$, l’introduire dans une fiole jaugée de volume $V$, dissoudre dans un peu d’eau distillée, compléter jusqu’au trait de jauge et homogénéiser.
+
+</Bloc>
+
+<Bloc type="methode" titre="Préparer une solution par dilution">
+
+$V_0 = \dfrac{C_1 \times V_1}{C_0} = \dfrac{V_1}{F}$ : prélever $V_0$ de solution mère à la pipette jaugée, le verser dans une fiole jaugée de volume $V_1$, compléter avec de l’eau distillée jusqu’au trait de jauge et homogénéiser.
+
+</Bloc>
+
+## Pièges classiques
+
+- Oublier de convertir les mL en L dans $C = \dfrac{n}{V}$ ou dans $n = C \times V$.
+- Utiliser le volume molaire pour un liquide : $V_\mathrm{m}$ ne vaut que pour les gaz.
+- Prendre le volume de solvant ajouté au lieu du volume final de la solution.
+- Confondre la concentration en quantité de matière $C$ (mol·L⁻¹) et la concentration en masse $C_\mathrm{m}$ (g·L⁻¹).
+- Parler d’« une mole d’oxygène » sans préciser s’il s’agit d’atomes $\mathrm{O}$ ou de molécules $\mathrm{O_2}$.
+- Donner un résultat avec trop de chiffres significatifs, ou sans unité.

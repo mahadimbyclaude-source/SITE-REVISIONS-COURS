@@ -1,0 +1,59 @@
+---
+// Concentration : même quantité de soluté, volume double → concentration deux fois plus petite.
+import Schema from '../../Schema.astro';
+import { pointsAuHasard } from '../../../lib/schemas';
+
+const Y = 20; // haut des béchers
+const H = 150; // hauteur des béchers
+const L = 130; // largeur des béchers
+const R = 10; // arrondi du fond
+
+/** Contour d'un bécher (bec verseur à gauche). */
+const becher = (x: number) =>
+  `M ${x - 7},${Y - 2} L ${x},${Y + 5} L ${x},${Y + H - R} Q ${x},${Y + H} ${x + R},${Y + H} ` +
+  `L ${x + L - R},${Y + H} Q ${x + L},${Y + H} ${x + L},${Y + H - R} L ${x + L},${Y}`;
+
+/** Liquide jusqu'à la hauteur `niveau` (ordonnée de la surface). */
+const liquide = (x: number, niveau: number) => {
+  const g = x + 1;
+  const d = x + L - 1;
+  const b = Y + H - 1;
+  return `M ${g},${niveau} L ${g},${b - R} Q ${g},${b} ${g + R},${b} L ${d - R},${b} Q ${d},${b} ${d},${b - R} L ${d},${niveau} Z`;
+};
+
+const bechers = [
+  { x: 45, niveau: Y + H - 60, v: '0,50', c: '0,20', graine: 4 },
+  { x: 265, niveau: Y + H - 120, v: '1,0', c: '0,10', graine: 12 },
+].map((b) => ({
+  ...b,
+  centre: b.x + L / 2,
+  points: pointsAuHasard(
+    10,
+    { x: b.x + 12, y: b.niveau + 10, largeur: L - 24, hauteur: Y + H - b.niveau - 20 },
+    b.niveau > Y + 60 ? 14 : 22,
+    b.graine,
+  ),
+}));
+
+// Légende (String.raw garde les barres obliques inverses du LaTeX).
+const legende = String.raw`Les deux béchers contiennent la même quantité de soluté. Dans un volume deux fois plus grand, les particules sont deux fois moins serrées : la concentration est deux fois plus petite.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 252" role="img" aria-label="Deux béchers contenant chacun 0,10 mol de soluté, l’un dans 0,50 L de solution, l’autre dans 1,0 L.">
+    {
+      bechers.map((b) => (
+        <g>
+          <path class="s-liquide" d={liquide(b.x, b.niveau)} />
+          {b.points.map((p) => (
+            <circle class="s-particule" cx={p.x} cy={p.y} r="4" />
+          ))}
+          <path class="s-verre" d={becher(b.x)} />
+          <text x={b.centre} y="194" font-size="14" text-anchor="middle"><tspan class="s-variable">n</tspan> = 0,10 mol</text>
+          <text x={b.centre} y="213" font-size="14" text-anchor="middle"><tspan class="s-variable">V</tspan> = {b.v} L</text>
+          <text x={b.centre} y="240" font-size="15" text-anchor="middle" class="s-gras"><tspan class="s-variable">C</tspan> = {b.c} mol·L⁻¹</text>
+        </g>
+      ))
+    }
+  </svg>
+</Schema>
