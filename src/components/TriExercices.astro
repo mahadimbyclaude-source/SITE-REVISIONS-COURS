@@ -1,0 +1,18 @@
+---
+// Menu « Trier les exercices » des onglets d'exercices (voir src/lib/tri-exercices.ts).
+// Caché par défaut : il n'apparaît que si le script a démarré, donc jamais inutilisable.
+---
+
+<div class="tri-exos" data-tri hidden data-pagefind-ignore>
+  <label for="tri-exos">Trier les exercices</label>
+  <select id="tri-exos">
+    <option value="chapitre">Dans l’ordre du chapitre</option>
+    <option value="facile">Du plus facile au plus difficile</option>
+    <option value="difficile">Du plus difficile au plus facile</option>
+  </select>
+</div>
+
+<script>
+  import { activerTri } from '../lib/tri-exercices';
+  activerTri();
+</script>

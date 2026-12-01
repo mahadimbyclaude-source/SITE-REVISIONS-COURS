@@ -72,7 +72,8 @@ export function htmlExercice(c: CarteExercice) {
     .join('');
 
   return (
-    `<article class="exo"${c.perso ? ' data-exercice-perso' : ''} id="${a}" aria-labelledby="${a}-titre">` +
+    `<article class="exo"${c.perso ? ' data-exercice-perso' : ''} id="${a}" aria-labelledby="${a}-titre"` +
+    ` data-difficulte="${DIFFICULTES.indexOf(c.difficulte) + 1}">` +
     `<header class="exo-entete"><h3 class="exo-titre" id="${a}-titre">` +
     `<span class="exo-numero">${echapperHtml(c.libelle)}<span class="sr-only"> — </span></span>${c.titreHtml}</h3>` +
     `<div class="exo-meta">${meta}</div></header>` +

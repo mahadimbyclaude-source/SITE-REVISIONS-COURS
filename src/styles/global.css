@@ -664,6 +664,38 @@ a.carte:hover {
   margin-top: 0.4rem;
 }
 
+/* Menu « Trier les exercices » (onglets d'exercices) */
+.tri-exos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.tri-exos label {
+  font-weight: 700;
+  color: var(--bleu-900);
+}
+
+.tri-exos select {
+  max-width: 100%;
+  font: inherit;
+  color: var(--texte);
+  background: #fff;
+  border: 1px solid var(--bleu-200);
+  border-radius: var(--rayon-petit);
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.tri-exos select:focus {
+  outline: 3px solid var(--jaune-400);
+  outline-offset: 0;
+  border-color: var(--bleu-600);
+}
+
 .chapitres-voisins {
   display: flex;
   justify-content: space-between;

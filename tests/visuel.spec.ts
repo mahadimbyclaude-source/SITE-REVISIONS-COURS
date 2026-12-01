@@ -333,3 +333,66 @@ test.describe('recherche', () => {
     expect(await textesResultats(page)).not.toContain('barre');
   });
 });
+
+test.describe('tri des exercices par difficulté', () => {
+  // Niveaux de difficulté (1 = Facile … 4 = Très difficile) des cartes visibles, dans l'ordre affiché.
+  const niveaux = (page: Page) =>
+    page
+      .locator(`${EXO_SITE}:visible`)
+      .evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.difficulte)));
+  const croissant = (t: number[]) => [...t].sort((a, b) => a - b);
+
+  test('exos type contrôle : du plus facile, du plus difficile, puis retour à l’ordre du chapitre', async ({ page }) => {
+    await page.goto('/premiere/maths/suites/exos-controle/');
+    const menu = page.getByLabel('Trier les exercices');
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveValue('chapitre');
+    const ids = () => page.locator(EXO_SITE).evaluateAll((els) => els.map((e) => e.id));
+    const ordreChapitre = await ids();
+
+    await menu.selectOption('facile');
+    const montee = await niveaux(page);
+    expect(montee).toHaveLength(ordreChapitre.length);
+    expect(new Set(montee).size).toBeGreaterThan(1);
+    expect(montee).toEqual(croissant(montee));
+
+    await menu.selectOption('difficile');
+    const descente = await niveaux(page);
+    expect(descente).toEqual(croissant(descente).reverse());
+
+    await menu.selectOption('chapitre');
+    expect(await ids()).toEqual(ordreChapitre);
+  });
+
+  test('exercices d’application : liste à plat pendant le tri, notions ensuite, choix mémorisé', async ({ page }) => {
+    await page.goto('/premiere/maths/suites/exercices-application/');
+    const menu = page.getByLabel('Trier les exercices');
+    const total = await page.locator(EXO_SITE).count();
+    const premierChapitre = await page.locator(EXO_SITE).first().getAttribute('id');
+
+    // Une correction ouverte reste ouverte quand les cartes changent de place.
+    const exo = page.locator('#app-07-deux-termes-arithmetique');
+    await exo.locator('details.correction summary').click();
+
+    await menu.selectOption('facile');
+    await expect(page.locator('.titre-notion:visible')).toHaveCount(0);
+    await expect(page.locator('[data-notions]')).toBeHidden();
+    await expect(page.locator(`[data-liste-triee] ${EXO_SITE}`)).toHaveCount(total);
+    const montee = await niveaux(page);
+    expect(montee).toEqual(croissant(montee));
+    await expect(exo.locator('details.correction')).toHaveAttribute('open', '');
+
+    // Le choix est retenu d'une page à l'autre.
+    await page.reload();
+    await expect(menu).toHaveValue('facile');
+    await expect(page.locator('.titre-notion:visible')).toHaveCount(0);
+
+    await menu.selectOption('chapitre');
+    await expect(page.locator('.titre-notion').first()).toBeVisible();
+    await expect(page.locator('[data-notions]')).toBeVisible();
+    await expect(page.locator(`[data-liste-triee] ${EXO_SITE}`)).toHaveCount(0);
+    await expect(page.locator(EXO_SITE).first()).toHaveAttribute('id', premierChapitre!);
+    await page.reload();
+    await expect(menu).toHaveValue('chapitre');
+  });
+});

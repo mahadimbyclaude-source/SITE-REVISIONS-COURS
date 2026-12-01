@@ -11,6 +11,7 @@ import Bloc from '../../../../components/Bloc.astro';
 import Exercice from '../../../../components/Exercice.astro';
 import Fil from '../../../../components/Fil.astro';
 import Icone from '../../../../components/Icone.astro';
+import TriExercices from '../../../../components/TriExercices.astro';
 import {
   ONGLETS,
   classeParSlug,
@@ -179,8 +180,9 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
           {groupes.length === 0 ? (
             <p class="vide">Les exercices d’application de ce chapitre sont en préparation.</p>
           ) : (
-            <>
-              <ul class="notions" aria-label="Notions" data-pagefind-ignore>
+            <div data-tri-racine>
+              {numeros.size > 1 && <TriExercices />}
+              <ul class="notions" aria-label="Notions" data-notions data-pagefind-ignore>
                 {groupes.map((g) => (
                   <li>
                     <a href={`#${g.ancre}`}>
@@ -190,7 +192,7 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
                 ))}
               </ul>
               {groupes.map((g) => (
-                <section aria-labelledby={g.ancre}>
+                <section aria-labelledby={g.ancre} data-groupe-notion>
                   <h2 class="titre-notion" id={g.ancre}>
                     <span set:html={g.html} />
                   </h2>
@@ -201,7 +203,9 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
                   </div>
                 </section>
               ))}
-            </>
+              {/* Liste à plat, remplie par le script quand on trie par difficulté. */}
+              <div class="exercices" data-liste-triee hidden></div>
+            </div>
           )}
         </>
       )
@@ -220,10 +224,13 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
           {chapitre.controle.length === 0 ? (
             <p class="vide">Les exos type contrôle de ce chapitre sont en préparation.</p>
           ) : (
-            <div class="exercices">
-              {chapitre.controle.map((exo, i) => (
-                <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
-              ))}
+            <div data-tri-racine>
+              {chapitre.controle.length > 1 && <TriExercices />}
+              <div class="exercices">
+                {chapitre.controle.map((exo, i) => (
+                  <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
+                ))}
+              </div>
             </div>
           )}
         </>
