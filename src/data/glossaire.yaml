@@ -1,0 +1,2101 @@
+# Glossaire du site de révisions (maths et physique-chimie, Première et Terminale).
+#
+# Une entrée = un terme ou un symbole. Pour en ajouter une, il suffit d’ajouter un bloc :
+#
+#   - id: masse-volumique          # unique, sans espace (utilisé par <Terme id="…" />)
+#     terme: Masse volumique       # nom affiché
+#     symbole: '\rho'              # facultatif : LaTeX brut, sans $
+#     categorie: physique-chimie   # maths | physique-chimie | logique
+#     classe: premiere             # facultatif : premiere | terminale (première apparition)
+#     aliases: [rho, ρ]            # facultatif : autres écritures (recherche, sélection)
+#     unite: '\text{g·mL}^{-1}'    # facultatif : LaTeX brut
+#     definition: >-               # 1 à 3 phrases ; **gras** et $…$ autorisés
+#       Masse d’un liquide ou d’un solide par unité de volume.
+#     formule: '\rho = \dfrac{m}{V}'   # facultatif : LaTeX brut
+#     chapitre: premiere/physique-chimie/quantite-de-matiere   # facultatif : dossier de src/content/chapitres/
+#
+# Vérification : npm run check:glossaire
+# Les LaTeX entre apostrophes simples gardent leurs barres obliques inverses ;
+# une apostrophe dans ces chaînes s’écrit '' (on préfère l’apostrophe typographique ’ dans les textes).
+
+# ============================== PHYSIQUE-CHIMIE ==============================
+
+# --- La mole et la quantité de matière ---
+
+- id: M
+  terme: Masse molaire
+  symbole: M
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [masse molaire moléculaire, masse molaire atomique]
+  unite: '\text{g·mol}^{-1}'
+  definition: >-
+    Masse d’**une mole** d’entités (atomes, molécules ou ions). Pour un atome, on la lit
+    dans le tableau périodique ; pour une molécule, on additionne les masses molaires
+    atomiques de tous ses atomes. Ne pas confondre avec la masse $m$ d’un échantillon.
+  formule: 'n = \dfrac{m}{M}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: n
+  terme: Quantité de matière
+  symbole: n
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [nombre de moles]
+  unite: '\text{mol}'
+  definition: >-
+    Nombre de moles d’entités dans un échantillon : on compte les entités par paquets de
+    $N_\mathrm{A}$ au lieu de les compter une à une. Ne pas confondre avec l’indice de
+    réfraction $n$, ni avec l’entier $n$ (rang d’une suite, nombre de répétitions).
+  formule: 'n = \dfrac{N}{N_\mathrm{A}} \qquad n = \dfrac{m}{M} \qquad n = C \times V'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: mole
+  terme: Mole
+  symbole: '\text{mol}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [mol, moles]
+  definition: >-
+    Unité de la quantité de matière. Une mole est un « paquet » de
+    $N_\mathrm{A} = 6,02 \times 10^{23}$ entités, comme une douzaine est un paquet de
+    $12$ œufs.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: NA
+  terme: Constante d’Avogadro
+  symbole: 'N_\mathrm{A}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [nombre d’Avogadro, Avogadro, NA, N_A]
+  unite: '\text{mol}^{-1}'
+  definition: >-
+    Nombre d’entités dans une mole : $N_\mathrm{A} = 6,02 \times 10^{23}$ mol⁻¹. Elle
+    relie le nombre d’entités $N$ à la quantité de matière $n$.
+  formule: 'N = n \times N_\mathrm{A}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: N-entites
+  terme: Nombre d’entités
+  symbole: N
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [nombre d’atomes, nombre de molécules]
+  definition: >-
+    Nombre d’atomes, de molécules ou d’ions d’un échantillon : un nombre sans unité, en
+    général gigantesque. Ne pas confondre avec le nombre de neutrons $N = A - Z$ d’un noyau.
+  formule: 'N = n \times N_\mathrm{A}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: entite
+  terme: Entité chimique
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [entité, entités, espèce chimique]
+  definition: >-
+    Un objet microscopique : atome, molécule ou ion. Une **espèce chimique** est un
+    ensemble d’entités identiques (l’eau est formée de molécules $\mathrm{H_2O}$). Il faut
+    toujours préciser de quelles entités on parle : atomes $\mathrm{O}$ ou molécules
+    $\mathrm{O_2}$.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: m
+  terme: Masse
+  symbole: m
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [masse d’un échantillon]
+  unite: '\text{g}'
+  definition: >-
+    Ce que mesure une balance. En chimie, on l’exprime le plus souvent en grammes. Ne pas
+    confondre la masse $m$ (en g) avec la masse molaire $M$ (en g·mol⁻¹) ni avec la quantité
+    de matière $n$ (en mol).
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: V
+  terme: Volume
+  symbole: V
+  categorie: physique-chimie
+  classe: premiere
+  unite: '\text{L}'
+  definition: >-
+    Espace occupé par un solide, un liquide ou un gaz. En chimie, on utilise surtout le
+    litre et le millilitre : $1$ L $= 1\,000$ mL $= 1$ dm³. Ne pas confondre avec la
+    variance $V(X)$ en probabilités.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: rho
+  terme: Masse volumique
+  symbole: '\rho'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [rho, ρ]
+  unite: '\text{g·mL}^{-1}'
+  definition: >-
+    Masse d’un liquide (ou d’un solide) par unité de volume. Elle permet de passer du
+    volume prélevé à la masse, donc à la quantité de matière. Pour l’eau,
+    $\rho = 1,00$ g·mL⁻¹.
+  formule: '\rho = \dfrac{m}{V} \qquad n = \dfrac{\rho \times V}{M}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: densite
+  terme: Densité
+  symbole: d
+  categorie: physique-chimie
+  classe: premiere
+  definition: >-
+    Rapport entre la masse volumique d’un liquide et celle de l’eau : un nombre sans
+    unité. Un liquide de densité $0,789$ a une masse volumique de $0,789$ g·mL⁻¹. Ne pas
+    confondre avec une distance $d$.
+  formule: 'd = \dfrac{\rho}{\rho_\text{eau}}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: Vm
+  terme: Volume molaire
+  symbole: 'V_\mathrm{m}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [volume molaire d’un gaz, V_m]
+  unite: '\text{L·mol}^{-1}'
+  definition: >-
+    Volume occupé par une mole de gaz. À température et pression données, il est le
+    **même pour tous les gaz** : $V_\mathrm{m} = 24,0$ L·mol⁻¹ à $20$ °C sous la pression
+    atmosphérique normale. Il ne s’utilise que pour les gaz.
+  formule: 'n = \dfrac{V}{V_\mathrm{m}}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: avogadro-ampere
+  terme: Loi d’Avogadro-Ampère
+  categorie: physique-chimie
+  classe: premiere
+  definition: >-
+    À la même température et à la même pression, des volumes égaux de gaz différents
+    contiennent le **même nombre de molécules**. C’est pourquoi le volume molaire est le
+    même pour tous les gaz.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: c
+  terme: Concentration en quantité de matière
+  symbole: C
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [concentration molaire, concentration, molarité]
+  unite: '\text{mol·L}^{-1}'
+  definition: >-
+    Quantité de matière de soluté dissous par litre de **solution**. Ne pas confondre avec
+    la vergence $C$ d’une lentille, ni avec la célérité $c$ de la lumière.
+  formule: 'C = \dfrac{n}{V}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: cm
+  terme: Concentration en masse
+  symbole: 'C_\mathrm{m}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [concentration massique, titre massique, C_m]
+  unite: '\text{g·L}^{-1}'
+  definition: >-
+    Masse de soluté dissous par litre de solution. On passe de $C_\mathrm{m}$ à $C$ avec
+    la masse molaire du soluté.
+  formule: 'C_\mathrm{m} = \dfrac{m}{V} \qquad C_\mathrm{m} = C \times M'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: solution
+  terme: Solution, solvant, soluté
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [solution, solvant, soluté, dissolution]
+  definition: >-
+    Le **soluté** est l’espèce dissoute. Le **solvant** est le liquide dans lequel on la
+    dissout (l’eau dans une solution aqueuse). L’ensemble forme la **solution**.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: dilution
+  terme: Dilution
+  symbole: F
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [facteur de dilution, solution mère, solution fille, diluer]
+  definition: >-
+    On ajoute du solvant pour diminuer la concentration ; la quantité de soluté prélevée ne
+    change pas. La solution **mère** a l’indice $0$, la solution **fille** l’indice $1$, et
+    le facteur de dilution $F$ est toujours supérieur à $1$. Ne pas confondre $F$ avec une
+    force ou avec le foyer objet $F$ d’une lentille.
+  formule: 'C_0 \times V_0 = C_1 \times V_1 \qquad F = \dfrac{C_0}{C_1} = \dfrac{V_1}{V_0}'
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: verrerie
+  terme: Verrerie jaugée
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [fiole jaugée, pipette jaugée, trait de jauge, propipette]
+  definition: >-
+    Verrerie qui mesure un volume avec précision grâce à un trait de jauge. La **pipette
+    jaugée** prélève un volume précis ; la **fiole jaugée** contient un volume précis de
+    solution, que l’on complète jusqu’au trait de jauge.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+- id: chiffres-significatifs
+  terme: Chiffres significatifs
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [chiffre significatif, arrondi]
+  definition: >-
+    Les chiffres d’un résultat qui ont un sens, en partant du premier chiffre non nul :
+    $9,0$ en a deux. Un résultat s’écrit avec autant de chiffres significatifs que la donnée
+    qui en a le moins ; on n’arrondit qu’à la fin du calcul.
+  chapitre: premiere/physique-chimie/quantite-de-matiere
+
+# --- Lentilles minces et images ---
+
+- id: lentille-convergente
+  terme: Lentille mince convergente
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [lentille convergente, lentille, lentille mince]
+  definition: >-
+    Lentille plus épaisse au centre qu’au bord, qui fait converger les rayons lumineux.
+    Elle est **mince** si son épaisseur est petite devant la courbure de ses faces. On la
+    dessine par un segment terminé par deux flèches tournées vers l’extérieur.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: axe-optique
+  terme: Axe optique et centre optique
+  symbole: O
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [axe optique, centre optique]
+  definition: >-
+    L’**axe optique** est la droite perpendiculaire à la lentille qui passe par son centre.
+    Le **centre optique** $O$ est le point de la lentille situé sur cet axe : un rayon qui
+    passe par $O$ n’est pas dévié.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: foyers
+  terme: Foyer objet et foyer image
+  symbole: "F,\\ F'"
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [foyer, foyer image, foyer objet]
+  definition: >-
+    Des rayons qui arrivent parallèles à l’axe optique convergent, après la lentille, au
+    **foyer image** $F'$. Le **foyer objet** $F$ est le symétrique de $F'$ par rapport à $O$.
+    Ne pas confondre $F$ avec un facteur de dilution, une force ou une primitive.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: distance-focale
+  terme: Distance focale
+  symbole: "f'"
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [focale]
+  unite: '\text{m}'
+  definition: >-
+    Distance entre le centre optique et le foyer image : $f' = \overline{OF'}$. Plus elle
+    est courte, plus la lentille est convergente. Ne pas confondre avec la dérivée $f'$ d’une
+    fonction en maths.
+  formule: "f' = \\overline{OF'} = \\dfrac{1}{C}"
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: vergence
+  terme: Vergence
+  symbole: C
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [dioptrie, dioptries]
+  unite: '\delta'
+  definition: >-
+    Inverse de la distance focale : elle mesure la « puissance » d’une lentille. Elle
+    s’exprime en dioptries ($\delta$), avec $f'$ **en mètres**. Ne pas confondre avec la
+    concentration $C$ en chimie.
+  formule: "C = \\dfrac{1}{f'}"
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: mesure-algebrique
+  terme: Mesure algébrique
+  symbole: '\overline{OA}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [mesures algébriques, distance algébrique]
+  definition: >-
+    Distance précédée d’un signe : $+$ si l’on va dans le sens de l’axe (sens de la lumière,
+    ou vers le haut), $-$ sinon. Un objet réel placé avant la lentille a toujours
+    $\overline{OA} < 0$.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: relation-conjugaison
+  terme: Relation de conjugaison
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [formule de conjugaison]
+  definition: >-
+    Formule qui donne la position $\overline{OA'}$ de l’image à partir de la position
+    $\overline{OA}$ de l’objet et de la distance focale. Toutes les longueurs doivent être
+    dans la même unité, avec leur signe.
+  formule: "\\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{\\overline{OF'}}"
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: grandissement
+  terme: Grandissement
+  symbole: '\gamma'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [gamma, γ]
+  definition: >-
+    Rapport entre la taille de l’image et celle de l’objet, sans unité. Si $\gamma < 0$,
+    l’image est renversée ; si $|\gamma| > 1$, elle est plus grande que l’objet.
+  formule: "\\gamma = \\dfrac{\\overline{A'B'}}{\\overline{AB}} = \\dfrac{\\overline{OA'}}{\\overline{OA}}"
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: rayons-particuliers
+  terme: Rayons particuliers
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [trois rayons, construction d’une image]
+  definition: >-
+    Trois rayons faciles à tracer pour construire une image : celui qui passe par $O$ n’est
+    pas dévié ; celui qui arrive parallèle à l’axe ressort par $F'$ ; celui qui passe par
+    $F$ ressort parallèle à l’axe.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: image-reelle-virtuelle
+  terme: Image réelle, image virtuelle
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [image réelle, image virtuelle, loupe]
+  definition: >-
+    Une image **réelle** se forme là où les rayons se croisent vraiment : on peut la
+    recueillir sur un écran. Une image **virtuelle** est à l’intersection des
+    **prolongements** des rayons : on la voit à travers la lentille, comme avec une loupe.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: modele-oeil
+  terme: Modèle de l’œil
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [œil réduit, cristallin, rétine, iris, pupille]
+  definition: >-
+    On modélise l’œil par une lentille convergente de vergence variable (le
+    **cristallin**), un écran à distance fixe (la **rétine**, à environ $17$ mm) et un
+    diaphragme (l’**iris**).
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+- id: accommodation
+  terme: Accommodation
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [accommoder, presbytie]
+  definition: >-
+    Pour voir net un objet proche, le cristallin se bombe et sa vergence augmente, car la
+    distance cristallin-rétine ne peut pas changer. Avec l’âge, il devient moins souple :
+    c’est la **presbytie**.
+  chapitre: premiere/physique-chimie/lentilles-et-images
+
+# --- Couleurs et vision ---
+
+- id: lambda
+  terme: Longueur d’onde
+  symbole: '\lambda'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [lambda, λ, nanomètre, nm]
+  unite: '\text{m}'
+  definition: >-
+    Grandeur qui caractérise une radiation lumineuse monochromatique (et plus généralement
+    une onde). Pour la lumière, on l’exprime souvent en nanomètres ($1$ nm $= 10^{-9}$ m) :
+    le domaine visible va d’environ $400$ nm (violet) à $800$ nm (rouge).
+  formule: '\lambda = \dfrac{v}{f} = v \times T'
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: spectre-visible
+  terme: Spectre et domaine visible
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [spectre, domaine visible, ultraviolet, infrarouge, UV, IR, prisme]
+  definition: >-
+    Le **spectre** d’une lumière montre les radiations qu’elle contient, séparées par un
+    prisme. Le **domaine visible** va de $400$ à $800$ nm environ ; en dessous, l’ultraviolet
+    (UV), au-dessus, l’infrarouge (IR).
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: monochromatique
+  terme: Lumière monochromatique, polychromatique
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [monochromatique, polychromatique, lumière blanche]
+  definition: >-
+    Une lumière **monochromatique** ne contient qu’une radiation (un laser). Une lumière
+    **polychromatique** en contient plusieurs ; la **lumière blanche** contient toutes les
+    radiations visibles.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: cones
+  terme: Cônes et bâtonnets
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [cônes, bâtonnets, cônes S, cônes M, cônes L]
+  definition: >-
+    Cellules de la rétine sensibles à la lumière. Les **bâtonnets** servent à voir dans la
+    pénombre, sans couleurs. Les **cônes**, de trois types (S, M et L, sensibles surtout au
+    bleu, au vert et au rouge), permettent de voir les couleurs.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: trichromie
+  terme: Trichromie
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [vision trichromatique, daltonisme]
+  definition: >-
+    Le cerveau ne reçoit que trois informations : la stimulation des cônes S, M et L. Deux
+    lumières qui stimulent les cônes de la même façon paraissent de la même couleur, même si
+    elles sont différentes.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: synthese-additive
+  terme: Synthèse additive
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [additive]
+  definition: >-
+    On superpose des **lumières** colorées : leurs effets s’ajoutent. Rouge + vert = jaune,
+    rouge + bleu = magenta, vert + bleu = cyan, et les trois ensemble donnent du blanc. C’est
+    le principe des écrans.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: synthese-soustractive
+  terme: Synthèse soustractive
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [soustractive, CMJN, imprimante]
+  definition: >-
+    On superpose des **filtres** ou des **encres** éclairés en lumière blanche : chacun
+    retire une partie de la lumière. Cyan et magenta laissent du bleu, cyan et jaune du vert,
+    magenta et jaune du rouge, les trois ensemble rien (noir).
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: couleurs-primaires
+  terme: Couleurs primaires et secondaires
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [couleurs primaires, couleurs secondaires, primaire, secondaire, cyan, magenta]
+  definition: >-
+    En synthèse additive, les primaires sont le **rouge**, le **vert** et le **bleu** (une
+    par type de cônes) ; les secondaires sont le jaune, le cyan et le magenta. En synthèse
+    soustractive, les rôles s’inversent : les primaires sont le cyan, le magenta et le jaune.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: complementaires
+  terme: Couleurs complémentaires
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [complémentaire, cercle chromatique]
+  definition: >-
+    Deux lumières dont la superposition donne du **blanc** : rouge et cyan, vert et magenta,
+    bleu et jaune. Sur le cercle chromatique, elles sont diamétralement opposées.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: filtre
+  terme: Filtre coloré
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [filtre, filtres]
+  definition: >-
+    Un filtre **transmet** la lumière de sa couleur et **absorbe** le reste. Il ne crée pas
+    de couleur : il en retire. Un filtre cyan absorbe le rouge, sa couleur complémentaire.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: absorption-diffusion
+  terme: Absorption, diffusion, transmission
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [absorption, diffusion, transmission, absorber, diffuser, couleur d’un objet]
+  definition: >-
+    Un objet éclairé **absorbe** certaines radiations et **diffuse** (renvoie) les autres ;
+    un filtre ou une solution **transmet** (laisse passer) une partie de la lumière. La
+    couleur perçue d’un objet est celle de la lumière qu’il diffuse.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: pixel
+  terme: Pixel
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [pixels, sous-pixel, RVB, code RVB]
+  definition: >-
+    Petit élément d’un écran, formé de trois sous-pixels rouge, vert et bleu trop petits pour
+    être distingués. En réglant leurs intensités (de $0$ à $255$), on obtient toutes les
+    couleurs par synthèse additive.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: spectre-absorption
+  terme: Spectre d’absorption
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [spectrophotomètre, couleur d’une solution]
+  definition: >-
+    Courbe qui montre, pour chaque longueur d’onde, combien une solution absorbe la lumière.
+    La solution a la couleur **complémentaire** de celle qu’elle absorbe le plus.
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+- id: absorbance
+  terme: Absorbance
+  symbole: A
+  categorie: physique-chimie
+  classe: premiere
+  definition: >-
+    Grandeur sans unité, mesurée par un spectrophotomètre : elle est d’autant plus grande
+    qu’une solution absorbe la lumière. Pour une solution assez diluée, elle est
+    proportionnelle à la concentration. Ne pas confondre avec le nombre de masse $A$ d’un
+    noyau.
+  formule: 'A = k \times C'
+  chapitre: premiere/physique-chimie/couleurs-et-vision
+
+# --- Notions de Première pas encore en ligne sur le site ---
+
+- id: coeff-stoech
+  terme: Coefficient stœchiométrique
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [nombre stœchiométrique, stœchiométrie, stoechiométrie]
+  definition: >-
+    Nombre écrit devant chaque espèce dans l’équation de réaction. Il indique dans quelle
+    proportion les espèces réagissent et sont produites. Il ne se lit pas comme un indice
+    dans une formule : $2\,\mathrm{H_2}$ veut dire deux molécules de $\mathrm{H_2}$.
+
+- id: avancement
+  terme: Avancement
+  symbole: x
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [avancement maximal, x_max, xmax, tableau d’avancement]
+  unite: '\text{mol}'
+  definition: >-
+    Grandeur qui suit la progression d’une réaction. À l’état initial $x = 0$. L’avancement
+    maximal $x_{\max}$ est atteint quand un réactif est entièrement consommé : c’est la plus
+    petite valeur de $x$ qui annule la quantité d’un réactif.
+
+- id: reactif-limitant
+  terme: Réactif limitant
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [mélange stœchiométrique, réactif en excès]
+  definition: >-
+    Réactif qui est entièrement consommé en premier et qui arrête la réaction. Dans un
+    **mélange stœchiométrique**, tous les réactifs sont consommés en même temps.
+
+- id: oxydant
+  terme: Oxydant et réducteur
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [oxydant, réducteur, couple redox, oxydoréduction, demi-équation]
+  definition: >-
+    Un **oxydant** est une espèce qui peut **gagner** des électrons ; un **réducteur** peut en
+    **perdre**. Ils forment un couple $\mathrm{Ox/Red}$, de demi-équation
+    $\mathrm{Ox} + n\,\mathrm{e}^- = \mathrm{Red}$. L’oxydation est une perte d’électrons :
+    le réducteur s’oxyde.
+
+- id: ion
+  terme: Ion, cation, anion
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [ion, cation, anion, ion monoatomique, ion polyatomique]
+  definition: >-
+    Atome ou groupe d’atomes qui a gagné ou perdu des électrons, donc qui porte une charge.
+    Un **cation** est positif (il a perdu des électrons), un **anion** est négatif (il en a
+    gagné).
+
+- id: Z-A
+  terme: Numéro atomique et nombre de masse
+  symbole: 'Z,\ A'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [numéro atomique, nombre de masse, nombre de nucléons, isotope, noyau]
+  definition: >-
+    $Z$ est le nombre de protons du noyau (il définit l’élément) ; $A$ est le nombre de
+    nucléons (protons et neutrons). Des **isotopes** ont le même $Z$ mais un $A$ différent.
+    Ne pas confondre $A$ avec l’absorbance, ni le nombre de neutrons $N$ avec un nombre
+    d’entités.
+  formule: '{}^{A}_{Z}\mathrm{X} \qquad N = A - Z'
+
+- id: electronegativite
+  terme: Électronégativité
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [polarité, liaison polarisée]
+  definition: >-
+    Capacité d’un atome à attirer vers lui les électrons d’une liaison. Quand deux atomes
+    liés ont des électronégativités différentes, la liaison est polarisée.
+
+- id: liaison
+  terme: Liaison covalente et doublet
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [liaison covalente, doublet liant, doublet non liant, Lewis, schéma de Lewis]
+  definition: >-
+    Une liaison covalente est un **doublet liant** : deux électrons mis en commun par deux
+    atomes. Un **doublet non liant** est une paire d’électrons qui reste sur un seul atome.
+
+- id: formules
+  terme: Formules brute, développée, semi-développée
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [formule brute, formule développée, formule semi-développée, formule topologique, isomère]
+  definition: >-
+    La formule **brute** donne seulement le nombre de chaque atome ($\mathrm{C_2H_6O}$). La
+    **développée** montre toutes les liaisons ; la **semi-développée** cache les liaisons
+    avec les atomes $\mathrm{H}$. Des **isomères** ont la même formule brute mais des
+    structures différentes.
+
+- id: groupe-carac
+  terme: Groupe caractéristique
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [famille fonctionnelle, alcool, aldéhyde, cétone, acide carboxylique]
+  definition: >-
+    Groupe d’atomes qui donne à une molécule ses propriétés chimiques et définit sa
+    famille : hydroxyle $-\mathrm{OH}$ (alcool), carbonyle $\mathrm{C{=}O}$ (aldéhyde,
+    cétone), carboxyle $-\mathrm{COOH}$ (acide carboxylique).
+
+- id: v
+  terme: Vitesse
+  symbole: v
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [vitesse moyenne]
+  unite: '\text{m·s}^{-1}'
+  definition: >-
+    Distance parcourue par unité de temps. Pour passer des km·h⁻¹ aux m·s⁻¹, on divise par
+    $3,6$.
+  formule: 'v = \dfrac{d}{\Delta t}'
+
+- id: Dt
+  terme: Durée
+  symbole: '\Delta t'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [intervalle de temps, Delta t, Δt]
+  unite: '\text{s}'
+  definition: >-
+    Le symbole $\Delta$ se lit « variation de » : $\Delta t = t_2 - t_1$ est la durée écoulée
+    entre les instants $t_1$ et $t_2$. Ne pas confondre avec le discriminant $\Delta$ d’un
+    trinôme.
+
+- id: F
+  terme: Force
+  symbole: F
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [vecteur force, newton]
+  unite: '\text{N}'
+  definition: >-
+    Action exercée sur un objet par un autre, représentée par un vecteur (direction, sens,
+    valeur). L’unité est le newton : $1$ N $= 1$ kg·m·s⁻². Ne pas confondre avec le facteur
+    de dilution $F$ ou le foyer objet $F$.
+
+- id: P-poids
+  terme: Poids
+  symbole: P
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [pesanteur, intensité de pesanteur]
+  unite: '\text{N}'
+  definition: >-
+    Force d’attraction exercée par la Terre sur un objet. Sur Terre, $g \approx 9,81$
+    N·kg⁻¹. Le poids dépend du lieu, la masse non. Ne pas confondre avec une probabilité
+    $P(A)$.
+  formule: 'P = m \times g'
+
+- id: newton2
+  terme: Deuxième loi de Newton
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [loi de Newton, principe fondamental de la dynamique, PFD, somme des forces, principe d’inertie]
+  definition: >-
+    La somme des forces qui s’exercent sur un objet est égale à sa masse multipliée par son
+    vecteur accélération. Si cette somme est nulle, la vitesse ne change pas (principe
+    d’inertie).
+  formule: '\sum \vec{F} = m\,\vec{a}'
+
+- id: W
+  terme: Travail d’une force
+  symbole: W
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [travail, joule]
+  unite: '\text{J}'
+  definition: >-
+    Énergie transférée à un objet par une force pendant un déplacement. Pour une force
+    constante et un déplacement rectiligne, il vaut le produit ci-dessous : positif si la
+    force aide le mouvement (moteur), négatif si elle s’y oppose (résistant).
+  formule: 'W = F \times AB \times \cos\alpha'
+
+- id: Ec
+  terme: Énergie cinétique
+  symbole: 'E_\mathrm{c}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [Ec, E_c]
+  unite: '\text{J}'
+  definition: >-
+    Énergie due au mouvement. Elle augmente avec la masse et surtout avec la vitesse (au
+    carré). Masse en kg et vitesse en m·s⁻¹ obligatoirement.
+  formule: 'E_\mathrm{c} = \dfrac{1}{2}\,m\,v^2'
+
+- id: Epp
+  terme: Énergie potentielle de pesanteur
+  symbole: 'E_\mathrm{pp}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [énergie potentielle, Epp]
+  unite: '\text{J}'
+  definition: >-
+    Énergie due à la hauteur d’un objet dans le champ de pesanteur. $z$ est l’altitude par
+    rapport à une référence choisie, sur un axe orienté vers le haut.
+  formule: 'E_\mathrm{pp} = m\,g\,z'
+
+- id: Em
+  terme: Énergie mécanique
+  symbole: 'E_\mathrm{m}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [conservation de l’énergie, Em]
+  unite: '\text{J}'
+  definition: >-
+    Somme de l’énergie cinétique et de l’énergie potentielle. Elle se conserve quand les
+    seules forces qui travaillent sont conservatives, comme le poids (pas de frottements).
+  formule: 'E_\mathrm{m} = E_\mathrm{c} + E_\mathrm{pp}'
+
+- id: puissance
+  terme: Puissance
+  symbole: '\mathcal{P}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [watt]
+  unite: '\text{W}'
+  definition: >-
+    Énergie transférée par unité de temps : un watt correspond à un joule par seconde. En
+    électricité, la puissance reçue par un dipôle est le produit de la tension par
+    l’intensité. Ne pas confondre avec le poids $P$.
+  formule: '\mathcal{P} = \dfrac{E}{\Delta t} \qquad \mathcal{P} = U \times I'
+
+- id: U
+  terme: Tension électrique
+  symbole: U
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [tension, différence de potentiel, volt]
+  unite: '\text{V}'
+  definition: >-
+    Différence de potentiel entre deux points d’un circuit. Elle se mesure avec un
+    voltmètre branché en dérivation (en parallèle).
+
+- id: I
+  terme: Intensité du courant
+  symbole: I
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [intensité, courant, ampère]
+  unite: '\text{A}'
+  definition: >-
+    Débit de charges électriques dans un circuit. Elle se mesure avec un ampèremètre branché
+    en série ; dans un circuit en série, elle est la même partout.
+
+- id: R
+  terme: Résistance, loi d’Ohm
+  symbole: R
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [résistance, loi d’Ohm, ohm, conducteur ohmique]
+  unite: '\Omega'
+  definition: >-
+    Un conducteur ohmique s’oppose au passage du courant : sa tension est proportionnelle à
+    l’intensité. Ne pas confondre $R$ avec l’ensemble des réels $\R$.
+  formule: 'U = R \times I'
+
+- id: e-charge
+  terme: Charge élémentaire
+  symbole: e
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [charge de l’électron, coulomb]
+  unite: '\text{C}'
+  definition: >-
+    Charge d’un proton : $e = 1,602 \times 10^{-19}$ C. L’électron a la charge opposée,
+    $-e$. Ne pas confondre avec le nombre $\mathrm{e}$ de l’exponentielle.
+
+- id: c-lumiere
+  terme: Célérité de la lumière
+  symbole: c
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [vitesse de la lumière, célérité]
+  unite: '\text{m·s}^{-1}'
+  definition: >-
+    Vitesse de la lumière dans le vide : $c = 3,00 \times 10^{8}$ m·s⁻¹. Elle est plus
+    petite dans un milieu transparent. Ne pas confondre avec la concentration $C$.
+
+- id: indice
+  terme: Indice de réfraction
+  symbole: n
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [indice optique, réfraction, Snell-Descartes]
+  definition: >-
+    Rapport entre la célérité de la lumière dans le vide et dans le milieu : il vaut $1$ dans
+    le vide et plus de $1$ ailleurs. La loi de Snell-Descartes relie les angles d’incidence
+    et de réfraction. Ne pas confondre avec la quantité de matière $n$.
+  formule: 'n = \dfrac{c}{v} \qquad n_1 \sin\theta_1 = n_2 \sin\theta_2'
+
+- id: f-T
+  terme: Fréquence et période d’une onde
+  symbole: 'f,\ T'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [fréquence, hertz, Hz]
+  unite: '\text{Hz} \text{ et } \text{s}'
+  definition: >-
+    La **période** $T$ est la durée d’un motif qui se répète ; la **fréquence** $f$ est le
+    nombre de motifs par seconde. Elles sont inverses l’une de l’autre. Ne pas confondre avec
+    la période $T$ d’une fonction en maths.
+  formule: 'f = \dfrac{1}{T}'
+
+- id: photon
+  terme: Énergie d’un photon
+  symbole: E
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [photon, constante de Planck, électronvolt, eV]
+  unite: '\text{J}'
+  definition: >-
+    Un photon est un « grain » de lumière ; son énergie est proportionnelle à la fréquence,
+    avec $h = 6,63 \times 10^{-34}$ J·s. Ne pas confondre avec l’espérance $E(X)$ en
+    probabilités.
+  formule: 'E = h\,\nu = \dfrac{h\,c}{\lambda}'
+
+# ============================ MATHS — PREMIÈRE ===============================
+
+# --- Second degré ---
+
+- id: trinome
+  terme: Trinôme du second degré
+  symbole: 'ax^2 + bx + c'
+  categorie: maths
+  classe: premiere
+  aliases: [trinôme, second degré, polynôme du second degré, parabole, forme canonique, forme développée, sommet]
+  definition: >-
+    Expression $ax^2 + bx + c$ avec $a \neq 0$. Sa courbe est une **parabole**, tournée vers
+    le haut si $a > 0$ et vers le bas si $a < 0$. La **forme canonique**
+    $a(x - \alpha)^2 + \beta$ donne directement le sommet $(\alpha\,;\,\beta)$.
+  formule: '\alpha = -\dfrac{b}{2a} \qquad \beta = f(\alpha)'
+  chapitre: premiere/maths/second-degre
+
+- id: discriminant
+  terme: Discriminant
+  symbole: '\Delta'
+  categorie: maths
+  classe: premiere
+  aliases: [delta, Δ, racines, racine, solutions du second degré]
+  definition: >-
+    $\Delta = b^2 - 4ac$. Si $\Delta > 0$, l’équation $ax^2 + bx + c = 0$ a deux solutions
+    (les racines) ; si $\Delta = 0$, une seule, $x_0 = -\dfrac{b}{2a}$ ; si $\Delta < 0$,
+    aucune. Ne pas confondre avec une variation $\Delta t$ ou une droite $\Delta$.
+  formule: 'x_1 = \dfrac{-b - \sqrt{\Delta}}{2a} \qquad x_2 = \dfrac{-b + \sqrt{\Delta}}{2a}'
+  chapitre: premiere/maths/second-degre
+
+- id: signe-trinome
+  terme: Signe d’un trinôme
+  categorie: maths
+  classe: premiere
+  aliases: [forme factorisée, signe du trinôme]
+  definition: >-
+    Un trinôme est du signe de $a$, **sauf entre ses racines** (quand il en a deux). Avec
+    deux racines, sa **forme factorisée** est $a(x - x_1)(x - x_2)$.
+  formule: 'ax^2 + bx + c = a(x - x_1)(x - x_2)'
+  chapitre: premiere/maths/second-degre
+
+# --- Suites ---
+
+- id: suite
+  terme: Suite numérique
+  symbole: '(u_n)'
+  categorie: maths
+  classe: premiere
+  aliases: [suite, terme général, rang, u_n, un, indice]
+  definition: >-
+    Liste de nombres rangés dans l’ordre : $u_0$, $u_1$, $u_2$… L’entier $n$ est le
+    **rang** et $u_n$ le **terme** de rang $n$. Ne pas confondre $u_{n+1}$ (le terme
+    suivant) avec $u_n + 1$ (le terme $u_n$ augmenté de $1$).
+  chapitre: premiere/maths/suites
+
+- id: explicite-recurrence
+  terme: Suite explicite, suite définie par récurrence
+  categorie: maths
+  classe: premiere
+  aliases: [suite explicite, suite récurrente, relation de récurrence, définie par récurrence, formule explicite]
+  definition: >-
+    **Explicite** : $u_n = f(n)$, on calcule directement n’importe quel terme. **Par
+    récurrence** : on donne le premier terme et une relation $u_{n+1} = f(u_n)$, et on calcule
+    les termes les uns après les autres.
+  chapitre: premiere/maths/suites
+
+- id: arithmetique
+  terme: Suite arithmétique
+  symbole: r
+  categorie: maths
+  classe: premiere
+  aliases: [raison arithmétique, raison r]
+  definition: >-
+    On passe d’un terme au suivant en **ajoutant** toujours le même nombre $r$, appelé la
+    raison.
+  formule: 'u_{n+1} = u_n + r \qquad u_n = u_0 + n\,r'
+  chapitre: premiere/maths/suites
+
+- id: geometrique
+  terme: Suite géométrique
+  symbole: q
+  categorie: maths
+  classe: premiere
+  aliases: [raison géométrique, raison q]
+  definition: >-
+    On passe d’un terme au suivant en **multipliant** toujours par le même nombre $q$, appelé
+    la raison.
+  formule: 'u_{n+1} = q \times u_n \qquad u_n = u_0 \times q^n'
+  chapitre: premiere/maths/suites
+
+- id: somme-termes
+  terme: Somme de termes d’une suite
+  categorie: maths
+  classe: premiere
+  aliases: [somme des termes, somme des premiers entiers]
+  definition: >-
+    Pour une suite arithmétique : (nombre de termes) $\times$ (premier terme + dernier terme)
+    divisé par $2$. Pour une suite géométrique de raison $q \neq 1$, on utilise la formule
+    ci-dessous.
+  formule: '1 + q + q^2 + \cdots + q^n = \dfrac{1 - q^{n+1}}{1 - q}'
+  chapitre: premiere/maths/suites
+
+- id: monotone
+  terme: Suite ou fonction monotone
+  categorie: maths
+  classe: premiere
+  aliases: [monotone, croissante, décroissante, strictement croissante, sens de variation]
+  definition: >-
+    Elle va toujours dans le même sens. **Croissante** : $u_{n+1} \geq u_n$ pour tout $n$ ;
+    **décroissante** : $u_{n+1} \leq u_n$. Pour le prouver, on étudie souvent le signe de
+    $u_{n+1} - u_n$.
+  chapitre: premiere/maths/suites
+
+# --- Dérivation et variations ---
+
+- id: fonction
+  terme: Fonction, image, antécédent
+  symbole: 'f(x)'
+  categorie: maths
+  classe: premiere
+  aliases: [fonction, image, antécédent, ensemble de définition, domaine de définition]
+  definition: >-
+    Une fonction associe à chaque $x$ de son ensemble de définition un seul nombre $f(x)$ :
+    son **image**. Un **antécédent** de $y$ est un $x$ tel que $f(x) = y$ ; un nombre peut
+    avoir plusieurs antécédents, ou aucun.
+  chapitre: premiere/maths/automatismes
+
+- id: taux-accroissement
+  terme: Taux de variation
+  categorie: maths
+  classe: premiere
+  aliases: [taux d’accroissement, pente d’une sécante, coefficient directeur de la sécante]
+  definition: >-
+    Pente de la droite qui passe par deux points de la courbe, d’abscisses $a$ et $a + h$.
+    Quand $h$ tend vers $0$, il tend vers le nombre dérivé $f'(a)$.
+  formule: "\\dfrac{f(a + h) - f(a)}{h} \\longrightarrow f'(a)"
+  chapitre: premiere/maths/derivation
+
+- id: derivee
+  terme: Nombre dérivé, fonction dérivée
+  symbole: "f'"
+  categorie: maths
+  classe: premiere
+  aliases: [dérivée, nombre dérivé, fonction dérivée, dérivable, dérivabilité]
+  definition: >-
+    Le **nombre dérivé** $f'(a)$ est la pente de la tangente à la courbe au point
+    d’abscisse $a$. La **fonction dérivée** $f'$ donne ce nombre pour tout $x$. Ne pas
+    confondre avec la distance focale $f'$ d’une lentille.
+  chapitre: premiere/maths/derivation
+
+- id: tangente
+  terme: Tangente
+  categorie: maths
+  classe: premiere
+  aliases: [équation de la tangente, droite tangente]
+  definition: >-
+    Droite qui « touche » la courbe en un point en suivant sa direction. Son coefficient
+    directeur est le nombre dérivé.
+  formule: "y = f'(a)(x - a) + f(a)"
+  chapitre: premiere/maths/derivation
+
+- id: derivees-usuelles
+  terme: Dérivées usuelles et opérations
+  categorie: maths
+  classe: premiere
+  aliases: [dérivées usuelles, dérivée d’un produit, dérivée d’un quotient, formules de dérivation]
+  definition: >-
+    Tableau des dérivées à connaître ($x^n$, $\dfrac{1}{x}$, $\sqrt{x}$…) et règles pour
+    dériver une somme, un produit ou un quotient de fonctions.
+  formule: "(uv)' = u'v + uv' \\qquad \\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}"
+  chapitre: premiere/maths/derivation
+
+- id: tableau-variations
+  terme: Tableau de variations
+  categorie: maths
+  classe: premiere
+  aliases: [variations, flèches]
+  definition: >-
+    Tableau qui résume le sens de variation d’une fonction (flèches montantes ou
+    descendantes) sur des intervalles, avec les valeurs aux bornes. On le déduit du signe de
+    la dérivée : $f' > 0$ donne une flèche montante.
+  chapitre: premiere/maths/variations-courbes
+
+- id: tableau-signes
+  terme: Tableau de signes
+  categorie: maths
+  classe: premiere
+  aliases: [étude de signe, signe d’un produit]
+  definition: >-
+    Tableau qui donne le signe d’une expression selon les valeurs de $x$. Pour un produit ou
+    un quotient, on écrit le signe de chaque facteur, puis on applique la règle des signes.
+  chapitre: premiere/maths/variations-courbes
+
+- id: max-min
+  terme: Extremum, maximum, minimum
+  categorie: maths
+  classe: premiere
+  aliases: [extremum, maximum, minimum, max, min, extrema, extremum local]
+  definition: >-
+    Le **maximum** est la plus grande valeur prise par la fonction, le **minimum** la plus
+    petite. Pour trouver un extremum, on étudie le signe de la dérivée : s’il passe de $+$ à
+    $-$, c’est un maximum ; de $-$ à $+$, un minimum.
+  chapitre: premiere/maths/variations-courbes
+
+# --- Exponentielle ---
+
+- id: exponentielle
+  terme: Fonction exponentielle
+  symbole: '\mathrm{e}^x'
+  categorie: maths
+  classe: premiere
+  aliases: [exponentielle, exp, e^x]
+  definition: >-
+    Unique fonction dérivable sur $\R$, égale à sa dérivée, qui vaut $1$ en $0$. Elle est
+    toujours strictement positive et transforme les sommes en produits.
+  formule: "\\mathrm{e}^{a+b} = \\mathrm{e}^a \\times \\mathrm{e}^b \\qquad (\\mathrm{e}^x)' = \\mathrm{e}^x"
+  chapitre: premiere/maths/exponentielle
+
+- id: nombre-e
+  terme: Le nombre e
+  symbole: '\mathrm{e}'
+  categorie: maths
+  classe: premiere
+  aliases: [nombre e]
+  definition: >-
+    Image de $1$ par la fonction exponentielle : $\mathrm{e} = \mathrm{e}^1 \approx 2,718$.
+    Ne pas confondre avec la charge élémentaire $e$ en physique.
+  chapitre: premiere/maths/exponentielle
+
+# --- Probabilités conditionnelles ---
+
+- id: probabilite
+  terme: Probabilité d’un événement
+  symbole: 'P(A)'
+  categorie: maths
+  classe: premiere
+  aliases: [probabilité, événement, événement contraire, univers, issue]
+  definition: >-
+    Nombre entre $0$ et $1$ qui mesure la chance qu’un événement $A$ se réalise. Pour
+    l’événement contraire $\overline{A}$ : $P(\overline{A}) = 1 - P(A)$. Ne pas confondre
+    avec le poids $P$ en physique.
+  chapitre: premiere/maths/probabilites-conditionnelles
+
+- id: proba-cond
+  terme: Probabilité conditionnelle
+  symbole: 'P_A(B)'
+  categorie: maths
+  classe: premiere
+  aliases: [P_A(B), sachant que, arbre pondéré, probabilités totales, probabilités composées]
+  definition: >-
+    Probabilité de $B$ **sachant que** $A$ est réalisé. Sur un arbre pondéré, ce sont les
+    nombres de la deuxième série de branches ; la probabilité d’un chemin est le produit des
+    probabilités de ses branches.
+  formule: 'P_A(B) = \dfrac{P(A \cap B)}{P(A)} \qquad P(A \cap B) = P(A) \times P_A(B)'
+  chapitre: premiere/maths/probabilites-conditionnelles
+
+- id: independants
+  terme: Événements indépendants
+  categorie: maths
+  classe: premiere
+  aliases: [indépendance, événements indépendants]
+  definition: >-
+    Deux événements sont indépendants quand savoir que l’un est réalisé ne change pas la
+    probabilité de l’autre.
+  formule: 'P(A \cap B) = P(A) \times P(B)'
+  chapitre: premiere/maths/probabilites-conditionnelles
+
+- id: incompatibles
+  terme: Événements incompatibles
+  categorie: maths
+  classe: premiere
+  aliases: [incompatibles, disjoints]
+  definition: >-
+    Deux événements qui ne peuvent pas se réaliser en même temps : $A \cap B = \varnothing$.
+    Alors $P(A \cup B) = P(A) + P(B)$. Ne pas confondre avec des événements indépendants.
+  chapitre: premiere/maths/probabilites-conditionnelles
+
+- id: partition
+  terme: Partition de l’univers
+  categorie: maths
+  classe: premiere
+  aliases: [partition, système complet]
+  definition: >-
+    Des événements forment une partition de l’univers s’ils sont incompatibles deux à deux
+    et si leur réunion est l’univers entier. C’est la situation de la formule des
+    probabilités totales.
+  formule: 'P(B) = P(A \cap B) + P(\overline{A} \cap B)'
+  chapitre: premiere/maths/probabilites-conditionnelles
+
+# --- Produit scalaire ---
+
+- id: produit-scalaire
+  terme: Produit scalaire
+  symbole: '\vec{u} \cdot \vec{v}'
+  categorie: maths
+  classe: premiere
+  aliases: [orthogonaux, orthogonalité, vecteurs orthogonaux]
+  definition: >-
+    Nombre associé à deux vecteurs. Il vaut $0$ exactement quand les vecteurs sont
+    **orthogonaux**. Dans un repère orthonormé, on multiplie les abscisses, puis les
+    ordonnées, et on additionne.
+  formule: "\\vec{u} \\cdot \\vec{v} = xx' + yy' \\qquad \\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos\\theta"
+  chapitre: premiere/maths/produit-scalaire
+
+- id: norme
+  terme: Norme d’un vecteur
+  symbole: '\|\vec{u}\|'
+  categorie: maths
+  classe: premiere
+  aliases: [norme, longueur d’un vecteur]
+  definition: >-
+    Longueur du vecteur. Dans un repère orthonormé, elle se calcule avec le théorème de
+    Pythagore.
+  formule: '\|\vec{u}\| = \sqrt{x^2 + y^2}'
+  chapitre: premiere/maths/produit-scalaire
+
+- id: colineaires
+  terme: Vecteurs colinéaires
+  categorie: maths
+  classe: premiere
+  aliases: [colinéaires, colinéarité]
+  definition: >-
+    Deux vecteurs sont colinéaires si l’un est un multiple de l’autre : $\vec{v} = k\vec{u}$.
+    Ils ont alors la même direction. Trois points $A$, $B$, $C$ sont alignés si et seulement
+    si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: vecteur-directeur
+  terme: Vecteur directeur
+  categorie: maths
+  classe: premiere
+  aliases: [vecteurs directeurs]
+  definition: >-
+    Vecteur non nul qui donne la direction d’une droite. La droite d’équation
+    $ax + by + c = 0$ a pour vecteur directeur $\vec{u}(-b\,;\,a)$.
+  chapitre: premiere/maths/produit-scalaire
+
+- id: vecteur-normal
+  terme: Vecteur normal
+  symbole: '\vec{n}'
+  categorie: maths
+  classe: premiere
+  aliases: [normal]
+  definition: >-
+    Vecteur non nul orthogonal à une droite (en Première) ou à un plan (en Terminale). La
+    droite d’équation $ax + by + c = 0$ a pour vecteur normal $\vec{n}(a\,;\,b)$.
+  chapitre: premiere/maths/produit-scalaire
+
+- id: equation-droite
+  terme: Équation cartésienne d’une droite
+  categorie: maths
+  classe: premiere
+  aliases: [équation de droite, équation cartésienne]
+  definition: >-
+    Équation de la forme $ax + by + c = 0$ vérifiée par les coordonnées des points de la
+    droite, et seulement par eux. Elle se trouve vite avec un vecteur normal $\vec{n}(a\,;\,b)$.
+  formule: 'ax + by + c = 0'
+  chapitre: premiere/maths/produit-scalaire
+
+- id: projete-orthogonal
+  terme: Projeté orthogonal
+  categorie: maths
+  classe: premiere
+  aliases: [projection orthogonale]
+  definition: >-
+    Le projeté orthogonal de $M$ sur une droite (ou un plan) est le point $H$ de cette droite
+    tel que $(MH)$ lui est perpendiculaire. C’est le point de la droite le plus proche de $M$.
+  formule: '\overrightarrow{AB} \cdot \overrightarrow{AC} = \overrightarrow{AB} \cdot \overrightarrow{AH}'
+  chapitre: premiere/maths/produit-scalaire
+
+- id: al-kashi
+  terme: Théorème d’Al-Kashi
+  categorie: maths
+  classe: premiere
+  aliases: [Al-Kashi, Pythagore généralisé]
+  definition: >-
+    Généralisation du théorème de Pythagore à un triangle quelconque : il relie les trois
+    côtés et un angle.
+  formule: 'BC^2 = AB^2 + AC^2 - 2\,AB \times AC \times \cos\widehat{A}'
+  chapitre: premiere/maths/produit-scalaire
+
+- id: repere-orthonorme
+  terme: Repère orthonormé
+  categorie: maths
+  classe: premiere
+  aliases: [orthonormé, base orthonormée]
+  definition: >-
+    Repère dont les axes sont perpendiculaires et dont les unités sont égales sur tous les
+    axes. Les formules de distance, de norme et de produit scalaire en coordonnées ne sont
+    valables que dans un tel repère.
+  chapitre: premiere/maths/produit-scalaire
+
+# --- Trigonométrie ---
+
+- id: radian
+  terme: Radian
+  symbole: '\text{rad}'
+  categorie: maths
+  classe: premiere
+  aliases: [rad, pi, π, degrés, conversion]
+  definition: >-
+    Unité d’angle liée à la longueur d’arc sur le cercle de rayon $1$. Un tour complet fait
+    $2\pi$ radians, un demi-tour $\pi$ : on convertit avec $180° = \pi$ rad.
+  chapitre: premiere/maths/trigonometrie
+
+- id: cos-sin
+  terme: Cosinus et sinus
+  symbole: '\cos x,\ \sin x'
+  categorie: maths
+  classe: premiere
+  aliases: [cosinus, sinus, cos, sin, cercle trigonométrique, fonctions trigonométriques]
+  definition: >-
+    Sur le cercle trigonométrique (rayon $1$), $\cos x$ est l’abscisse du point repéré par
+    le réel $x$ et $\sin x$ son ordonnée. Ils sont toujours compris entre $-1$ et $1$.
+  formule: '\cos^2 x + \sin^2 x = 1'
+  chapitre: premiere/maths/trigonometrie
+
+- id: parite
+  terme: Fonction paire, fonction impaire
+  categorie: maths
+  classe: premiere
+  aliases: [paire, impaire, parité]
+  definition: >-
+    Une fonction définie sur $\R$ est **paire** si $f(-x) = f(x)$ pour tout réel $x$ (courbe
+    symétrique par rapport à l’axe des ordonnées) et **impaire** si $f(-x) = -f(x)$ (courbe
+    symétrique par rapport à l’origine). Le cosinus est pair, le sinus impair.
+  chapitre: premiere/maths/trigonometrie
+
+- id: periodicite
+  terme: Fonction périodique
+  symbole: T
+  categorie: maths
+  classe: premiere
+  aliases: [périodique, période d’une fonction, périodicité]
+  definition: >-
+    Une fonction est périodique de période $T$ (avec $T > 0$) si $f(x + T) = f(x)$ pour tout
+    réel $x$ : sa courbe se répète. Cosinus et sinus sont périodiques de période $2\pi$. Ne pas confondre
+    avec la période $T$ d’une onde en physique.
+  chapitre: premiere/maths/trigonometrie
+
+# --- Automatismes ---
+
+- id: coefficient-multiplicateur
+  terme: Coefficient multiplicateur
+  categorie: maths
+  classe: premiere
+  aliases: [taux d’évolution, pourcentage d’évolution, évolution, pourcentage]
+  definition: >-
+    Augmenter de $t\ \%$ revient à multiplier par $1 + \dfrac{t}{100}$, diminuer de $t\ \%$ à
+    multiplier par $1 - \dfrac{t}{100}$. Pour des évolutions successives, on multiplie les
+    coefficients.
+  chapitre: premiere/maths/automatismes
+
+- id: identites-remarquables
+  terme: Identités remarquables
+  categorie: maths
+  classe: premiere
+  aliases: [identité remarquable, développer, factoriser]
+  definition: >-
+    Trois égalités qui servent à développer ou à factoriser rapidement.
+  formule: '(a + b)^2 = a^2 + 2ab + b^2 \qquad (a - b)^2 = a^2 - 2ab + b^2 \qquad (a + b)(a - b) = a^2 - b^2'
+  chapitre: premiere/maths/automatismes
+
+- id: fonction-affine
+  terme: Fonction affine
+  categorie: maths
+  classe: premiere
+  aliases: [coefficient directeur, ordonnée à l’origine]
+  definition: >-
+    Fonction $f(x) = mx + p$, dont la courbe est une droite de **coefficient directeur** $m$
+    et d’**ordonnée à l’origine** $p$. Elle est croissante si $m > 0$, décroissante si
+    $m < 0$.
+  formule: 'm = \dfrac{y_B - y_A}{x_B - x_A}'
+  chapitre: premiere/maths/automatismes
+
+- id: indicateurs
+  terme: Indicateurs statistiques
+  categorie: maths
+  classe: premiere
+  aliases: [moyenne, médiane, quartile, quartiles, écart interquartile, Q1, Q3]
+  definition: >-
+    La **moyenne** est la somme des valeurs divisée par leur nombre ; la **médiane** partage
+    la série rangée en deux groupes de même effectif ; les **quartiles** $Q_1$ et $Q_3$ et
+    l’**écart interquartile** $Q_3 - Q_1$ mesurent la dispersion.
+  chapitre: premiere/maths/automatismes
+
+# ============================ MATHS — TERMINALE ==============================
+
+# --- Suites et récurrence ---
+
+- id: recurrence
+  terme: Raisonnement par récurrence
+  categorie: maths
+  classe: terminale
+  aliases: [récurrence, initialisation, hérédité, hypothèse de récurrence]
+  definition: >-
+    Méthode pour démontrer qu’une propriété est vraie pour tous les entiers à partir d’un
+    rang $n_0$ : on la vérifie au rang $n_0$ (**initialisation**), puis on montre que si elle
+    est vraie à un rang $n$, elle l’est au rang $n + 1$ (**hérédité**).
+  chapitre: terminale/maths/suites
+
+- id: limite-suite
+  terme: Limite d’une suite
+  symbole: '\lim\limits_{n \to +\infty} u_n'
+  categorie: maths
+  classe: terminale
+  aliases: [suite convergente, suite divergente, convergente, divergente, converge, diverge]
+  definition: >-
+    Une suite **converge** vers un réel $\ell$ si ses termes finissent par être aussi proches
+    de $\ell$ qu’on veut. Sinon, elle **diverge** : par exemple, elle tend vers $+\infty$ ou
+    elle n’a pas de limite.
+  chapitre: terminale/maths/suites
+
+- id: majoree-minoree
+  terme: Suite majorée, minorée, bornée
+  categorie: maths
+  classe: terminale
+  aliases: [majorée, minorée, bornée, majorant, minorant]
+  definition: >-
+    Une suite est **majorée** par $M$ si $u_n \leq M$ pour tout $n$ ($M$ est un majorant),
+    **minorée** par $m$ si $u_n \geq m$ pour tout $n$, et **bornée** si elle est les deux à la
+    fois.
+  chapitre: terminale/maths/suites
+
+- id: convergence-monotone
+  terme: Théorème de convergence monotone
+  categorie: maths
+  classe: terminale
+  aliases: [convergence monotone, croissante et majorée, décroissante et minorée]
+  definition: >-
+    Toute suite **croissante et majorée** converge ; toute suite **décroissante et minorée**
+    converge. Le théorème donne l’existence de la limite, mais pas sa valeur.
+  chapitre: terminale/maths/suites
+
+- id: gendarmes
+  terme: Théorèmes de comparaison et des gendarmes
+  categorie: maths
+  classe: terminale
+  aliases: [gendarmes, théorème des gendarmes, théorème d’encadrement, théorème de comparaison, comparaison]
+  definition: >-
+    Si $u_n$ est toujours compris entre deux suites qui tendent vers la même limite $\ell$,
+    alors $u_n$ tend aussi vers $\ell$ (gendarmes). Si $u_n \geq v_n$ et
+    $v_n \to +\infty$, alors $u_n \to +\infty$ (comparaison). Ces théorèmes valent aussi pour
+    les fonctions.
+  chapitre: terminale/maths/suites
+
+- id: forme-indeterminee
+  terme: Forme indéterminée
+  categorie: maths
+  classe: terminale
+  aliases: [formes indéterminées, FI]
+  definition: >-
+    Situation où les règles sur les limites ne permettent pas de conclure directement :
+    « $\infty - \infty$ », « $0 \times \infty$ », « $\dfrac{\infty}{\infty}$ » et
+    « $\dfrac{0}{0}$ ». Il faut transformer l’expression, souvent en factorisant.
+  chapitre: terminale/maths/limites-fonctions
+
+# --- Limites et continuité ---
+
+- id: limite-fonction
+  terme: Limite d’une fonction
+  symbole: '\lim\limits_{x \to a} f(x)'
+  categorie: maths
+  classe: terminale
+  aliases: [limite, limite à droite, limite à gauche, tend vers]
+  definition: >-
+    Valeur dont $f(x)$ s’approche quand $x$ s’approche de $a$ (un réel, $+\infty$ ou
+    $-\infty$). La limite peut être un réel ou l’infini ; parfois elle n’existe pas.
+  chapitre: terminale/maths/limites-fonctions
+
+- id: asymptote
+  terme: Asymptote
+  categorie: maths
+  classe: terminale
+  aliases: [asymptote horizontale, asymptote verticale]
+  definition: >-
+    Droite dont la courbe se rapproche indéfiniment. Si $f(x) \to \ell$ en $+\infty$, la
+    droite $y = \ell$ est asymptote **horizontale** ; si $f(x) \to \pm\infty$ quand
+    $x \to a$, la droite $x = a$ est asymptote **verticale**.
+  chapitre: terminale/maths/limites-fonctions
+
+- id: croissances-comparees
+  terme: Croissances comparées
+  categorie: maths
+  classe: terminale
+  aliases: [croissance comparée]
+  definition: >-
+    En l’infini, l’exponentielle l’emporte sur toute puissance de $x$, et toute puissance de
+    $x$ l’emporte sur le logarithme. Ces limites lèvent des formes indéterminées.
+  formule: '\lim_{x \to +\infty} \dfrac{\mathrm{e}^x}{x^n} = +\infty \qquad \lim_{x \to +\infty} \dfrac{\ln x}{x} = 0'
+  chapitre: terminale/maths/limites-fonctions
+
+- id: continuite
+  terme: Continuité
+  categorie: maths
+  classe: terminale
+  aliases: [continue, fonction continue]
+  definition: >-
+    Une fonction est continue sur un intervalle si sa courbe se trace « sans lever le
+    crayon » : en chaque point $a$, $\lim\limits_{x \to a} f(x) = f(a)$. Toute fonction
+    dérivable est continue.
+  chapitre: terminale/maths/continuite
+
+- id: tvi
+  terme: Théorème des valeurs intermédiaires
+  categorie: maths
+  classe: terminale
+  aliases: [TVI, valeurs intermédiaires, corollaire du TVI, balayage, dichotomie]
+  definition: >-
+    Si $f$ est continue sur $\interff{a}{b}$, tout réel $k$ compris entre $f(a)$ et $f(b)$
+    est atteint au moins une fois. Si de plus $f$ est strictement monotone, l’équation
+    $f(x) = k$ a une **unique** solution (corollaire).
+  chapitre: terminale/maths/continuite
+
+# --- Dérivation et convexité ---
+
+- id: fonction-composee
+  terme: Fonction composée
+  symbole: 'v \circ u'
+  categorie: maths
+  classe: terminale
+  aliases: [composée, composition, dérivée d’une composée]
+  definition: >-
+    La composée $v \circ u$ applique d’abord $u$, puis $v$ : $(v \circ u)(x) = v(u(x))$. On
+    la dérive en multipliant par $u'$ (sans l’oublier !).
+  formule: "(v \\circ u)' = u' \\times (v' \\circ u)"
+  chapitre: terminale/maths/derivation-convexite
+
+- id: derivee-seconde
+  terme: Dérivée seconde
+  symbole: "f''"
+  categorie: maths
+  classe: terminale
+  aliases: [f seconde, deux fois dérivable]
+  definition: >-
+    Dérivée de la dérivée : $f'' = (f')'$. Son signe donne la convexité de $f$.
+  chapitre: terminale/maths/derivation-convexite
+
+- id: convexite
+  terme: Fonction convexe, fonction concave
+  categorie: maths
+  classe: terminale
+  aliases: [convexe, concave, convexité, corde]
+  definition: >-
+    Une fonction est **convexe** si sa courbe est au-dessus de ses tangentes (et en dessous
+    de ses cordes), **concave** dans le cas contraire. Une fonction deux fois dérivable est
+    convexe là où $f'' \geq 0$, concave là où $f'' \leq 0$.
+  chapitre: terminale/maths/derivation-convexite
+
+- id: point-inflexion
+  terme: Point d’inflexion
+  categorie: maths
+  classe: terminale
+  aliases: [inflexion]
+  definition: >-
+    Point où la courbe change de convexité : elle y traverse sa tangente. Il correspond à un
+    changement de signe de $f''$.
+  chapitre: terminale/maths/derivation-convexite
+
+# --- Logarithme ---
+
+- id: ln
+  terme: Logarithme népérien
+  symbole: '\ln'
+  categorie: maths
+  classe: terminale
+  aliases: [logarithme, logarithme népérien, ln x]
+  definition: >-
+    Fonction réciproque de l’exponentielle, définie seulement pour $x > 0$ : $\ln a$ est le
+    nombre dont l’exponentielle vaut $a$. Elle transforme les produits en sommes.
+  formule: '\ln(ab) = \ln a + \ln b \qquad \ln(\mathrm{e}^x) = x'
+  chapitre: terminale/maths/logarithme
+
+- id: logarithme-decimal
+  terme: Logarithme décimal
+  symbole: '\log'
+  categorie: maths
+  classe: terminale
+  aliases: [log]
+  definition: >-
+    Fonction $\log x = \dfrac{\ln x}{\ln 10}$, telle que $\log(10^n) = n$. Elle est utilisée
+    en physique et en chimie (échelles de mesure). Ne pas confondre avec $\ln$.
+  formule: '\log x = \dfrac{\ln x}{\ln 10}'
+  chapitre: terminale/maths/logarithme
+
+# --- Fonctions sinus et cosinus ---
+
+- id: derivees-sin-cos
+  terme: Dérivées de sinus et cosinus
+  categorie: maths
+  classe: terminale
+  aliases: [dérivée de sinus, dérivée de cosinus, dérivée de sin, dérivée de cos, sin(u), cos(u)]
+  definition: >-
+    $\sin$ et $\cos$ sont dérivables sur $\R$. Pour une fonction $u$ dérivable :
+    $\big(\sin(u)\big)' = u'\cos(u)$ et $\big(\cos(u)\big)' = -u'\sin(u)$. Attention au
+    signe moins devant le sinus.
+  formule: '\sin''(x) = \cos x \qquad \cos''(x) = -\sin x'
+  chapitre: terminale/maths/sinus-cosinus
+
+- id: equation-trigo
+  terme: Équations cos x = cos a et sin x = sin a
+  categorie: maths
+  classe: terminale
+  aliases: [équation trigonométrique, équations trigonométriques, cos x = cos a, sin x = sin a]
+  definition: >-
+    Les solutions se répètent tous les $2\pi$ (avec $k \in \Z$). Pour le sinus :
+    $\sin x = \sin a \iff x = a + 2k\pi$ ou $x = \pi - a + 2k\pi$.
+  formule: '\cos x = \cos a \iff x = a + 2k\pi \text{ ou } x = -a + 2k\pi'
+  chapitre: terminale/maths/sinus-cosinus
+
+# --- Primitives et équations différentielles ---
+
+- id: primitive
+  terme: Primitive
+  symbole: F
+  categorie: maths
+  classe: terminale
+  aliases: [primitives, primitive d’une fonction]
+  definition: >-
+    Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : $F' = f$. Deux
+    primitives diffèrent d’une constante. Ne pas confondre $F$ avec le foyer objet ou un
+    facteur de dilution.
+  formule: "F' = f"
+  chapitre: terminale/maths/primitives-equations-differentielles
+
+- id: constante-integration
+  terme: Constante d’une primitive
+  symbole: C
+  categorie: maths
+  classe: terminale
+  aliases: [constante d’intégration, constante C]
+  definition: >-
+    Les primitives de $f$ s’écrivent $F(x) + C$, où $C$ est un réel quelconque. Une condition
+    comme $F(x_0) = y_0$ fixe la valeur de $C$. Ne pas confondre avec une concentration ou une
+    vergence.
+  chapitre: terminale/maths/primitives-equations-differentielles
+
+- id: equation-differentielle
+  terme: Équation différentielle
+  categorie: maths
+  classe: terminale
+  aliases: [équations différentielles, solution particulière, y' = ay]
+  definition: >-
+    Équation dont l’inconnue est une **fonction** $y$, et qui fait intervenir sa dérivée
+    $y'$. Les solutions de $y' = ay$ sont les fonctions $x \mapsto C\,\mathrm{e}^{ax}$.
+  formule: "y' = ay + b \\iff y(x) = C\\,\\mathrm{e}^{ax} - \\dfrac{b}{a}"
+  chapitre: terminale/maths/primitives-equations-differentielles
+
+- id: methode-euler
+  terme: Méthode d’Euler
+  categorie: maths
+  classe: terminale
+  aliases: [Euler, pas]
+  definition: >-
+    Méthode pour approcher pas à pas la solution d’une équation différentielle : avec un pas
+    $h$ petit, on remplace la courbe par ses tangentes successives.
+  formule: "x_{k+1} = x_k + h \\qquad y_{k+1} = y_k + h \\times y'(x_k)"
+  chapitre: terminale/maths/primitives-equations-differentielles
+
+# --- Calcul intégral ---
+
+- id: integrale
+  terme: Intégrale
+  symbole: '\int_a^b f(x)\,\mathrm{d}x'
+  categorie: maths
+  classe: terminale
+  aliases: [intégrale, aire sous la courbe, bornes]
+  definition: >-
+    Pour $f$ continue et positive, aire du domaine compris entre la courbe, l’axe des
+    abscisses et les droites $x = a$ et $x = b$. On la calcule avec une primitive $F$ de $f$.
+  formule: '\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)'
+  chapitre: terminale/maths/calcul-integral
+
+- id: unite-aire
+  terme: Unité d’aire
+  symbole: '\text{u.a.}'
+  categorie: maths
+  classe: terminale
+  aliases: [u.a., ua]
+  definition: >-
+    Aire du rectangle formé par les unités des deux axes du repère. Si $OI = 2$ cm et
+    $OJ = 3$ cm, alors $1$ u.a. $= 6$ cm².
+  chapitre: terminale/maths/calcul-integral
+
+- id: valeur-moyenne
+  terme: Valeur moyenne d’une fonction
+  symbole: '\mu'
+  categorie: maths
+  classe: terminale
+  aliases: [valeur moyenne]
+  definition: >-
+    Hauteur du rectangle de base $\interff{a}{b}$ qui a la même aire que le domaine sous la
+    courbe : c’est la « moyenne continue » de $f$ sur l’intervalle.
+  formule: '\mu = \dfrac{1}{b - a} \int_a^b f(x)\,\mathrm{d}x'
+  chapitre: terminale/maths/calcul-integral
+
+- id: integration-parties
+  terme: Intégration par parties
+  categorie: maths
+  classe: terminale
+  aliases: [IPP]
+  definition: >-
+    Formule pour intégrer un produit : on dérive un facteur ($u$, qui se simplifie en le
+    dérivant) et on intègre l’autre ($v'$).
+  formule: "\\int_a^b u\\,v' = \\Big[u\\,v\\Big]_a^b - \\int_a^b u'\\,v"
+  chapitre: terminale/maths/calcul-integral
+
+- id: chasles-integrale
+  terme: Relation de Chasles pour les intégrales
+  categorie: maths
+  classe: terminale
+  aliases: [Chasles intégrale]
+  definition: >-
+    On peut découper l’intervalle d’intégration en deux et additionner les intégrales.
+  formule: '\int_a^c f = \int_a^b f + \int_b^c f'
+  chapitre: terminale/maths/calcul-integral
+
+# --- Géométrie dans l’espace ---
+
+- id: chasles-vecteurs
+  terme: Relation de Chasles pour les vecteurs
+  categorie: maths
+  classe: terminale
+  aliases: [relation de Chasles, Chasles]
+  definition: >-
+    Pour tous points $A$, $B$, $C$, on peut « passer par » un point intermédiaire. Elle sert
+    à décomposer un vecteur.
+  formule: '\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}'
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: combinaison-lineaire
+  terme: Combinaison linéaire
+  categorie: maths
+  classe: terminale
+  aliases: [combinaisons linéaires]
+  definition: >-
+    Vecteur de la forme $a\vec{u} + b\vec{v} + c\vec{w}$, où $a$, $b$, $c$ sont des réels.
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: coplanaires
+  terme: Vecteurs ou points coplanaires
+  categorie: maths
+  classe: terminale
+  aliases: [coplanaires, coplanarité, non coplanaires]
+  definition: >-
+    Des points sont coplanaires s’ils sont dans un même plan. Si $\vec{u}$ et $\vec{v}$ ne
+    sont pas colinéaires, $\vec{u}$, $\vec{v}$, $\vec{w}$ sont coplanaires si et seulement si
+    $\vec{w} = a\vec{u} + b\vec{v}$.
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: base-repere-espace
+  terme: Base et repère de l’espace
+  symbole: '(O\,;\,\vec{\imath},\vec{\jmath},\vec{k})'
+  categorie: maths
+  classe: terminale
+  aliases: [base, repère de l’espace, coordonnées dans l’espace, cote]
+  definition: >-
+    Une **base** est formée de trois vecteurs non coplanaires ; avec une origine $O$, on
+    obtient un **repère**. Tout point a alors trois coordonnées : abscisse, ordonnée et
+    **cote**.
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: representation-parametrique
+  terme: Représentation paramétrique d’une droite
+  categorie: maths
+  classe: terminale
+  aliases: [représentation paramétrique, paramètre, équations paramétriques]
+  definition: >-
+    Système qui donne les coordonnées des points d’une droite de l’espace en fonction d’un
+    réel $t$ (le paramètre). On y lit un point (pour $t = 0$) et un vecteur directeur (les
+    coefficients de $t$).
+  formule: '\begin{cases} x = x_A + a\,t \\ y = y_A + b\,t \\ z = z_A + c\,t \end{cases}'
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: positions-droites
+  terme: Droites sécantes, parallèles, non coplanaires
+  categorie: maths
+  classe: terminale
+  aliases: [droites sécantes, droites parallèles, droites non coplanaires, positions relatives, sécantes]
+  definition: >-
+    Deux droites de l’espace sont soit coplanaires (sécantes ou parallèles), soit **non
+    coplanaires** : elles ne se coupent pas sans être parallèles.
+  chapitre: terminale/maths/vecteurs-droites-plans-espace
+
+- id: orthogonales-perpendiculaires
+  terme: Droites orthogonales, droites perpendiculaires
+  categorie: maths
+  classe: terminale
+  aliases: [orthogonales, perpendiculaires, droite orthogonale à un plan]
+  definition: >-
+    Deux droites sont **orthogonales** si leurs vecteurs directeurs sont orthogonaux ; elles
+    sont **perpendiculaires** si, en plus, elles se coupent. Dans l’espace, deux droites
+    orthogonales ne se coupent pas forcément.
+  chapitre: terminale/maths/orthogonalite-espace
+
+- id: equation-plan
+  terme: Équation cartésienne d’un plan
+  categorie: maths
+  classe: terminale
+  aliases: [équation d’un plan, plan]
+  definition: >-
+    Dans un repère orthonormé, un plan de vecteur normal $\vec{n}(a\,;\,b\,;\,c)$ a une
+    équation de la forme ci-dessous ; on trouve $d$ avec un point du plan.
+  formule: 'ax + by + cz + d = 0'
+  chapitre: terminale/maths/orthogonalite-espace
+
+# --- Dénombrement ---
+
+- id: cardinal
+  terme: Cardinal d’un ensemble
+  symbole: '\mathrm{Card}(E)'
+  categorie: maths
+  classe: terminale
+  aliases: [cardinal, Card]
+  definition: >-
+    Nombre d’éléments d’un ensemble fini.
+  formule: '\mathrm{Card}(A \cup B) = \mathrm{Card}(A) + \mathrm{Card}(B) \text{ si } A \cap B = \varnothing'
+  chapitre: terminale/maths/denombrement
+
+- id: principe-multiplicatif
+  terme: Principes additif et multiplicatif
+  categorie: maths
+  classe: terminale
+  aliases: [principe multiplicatif, principe additif]
+  definition: >-
+    Pour des cas **disjoints** (« ou »), on additionne les nombres de possibilités. Pour des
+    choix **successifs** (« puis »), on les multiplie.
+  chapitre: terminale/maths/denombrement
+
+- id: produit-cartesien
+  terme: Produit cartésien
+  symbole: 'E \times F'
+  categorie: maths
+  classe: terminale
+  aliases: [couple, couples]
+  definition: >-
+    Ensemble des couples $(x\,;\,y)$ avec $x \in E$ et $y \in F$. Son cardinal est le produit
+    des cardinaux.
+  chapitre: terminale/maths/denombrement
+
+- id: k-uplet
+  terme: k-uplet
+  categorie: maths
+  classe: terminale
+  aliases: [k-uplets, k-liste, liste ordonnée, n-uplet]
+  definition: >-
+    Liste **ordonnée** de $k$ éléments d’un ensemble, avec répétitions possibles (un code,
+    un mot). Pour un ensemble à $n$ éléments, il y en a $n^k$.
+  formule: 'n^k'
+  chapitre: terminale/maths/denombrement
+
+- id: arrangement
+  terme: Arrangement
+  categorie: maths
+  classe: terminale
+  aliases: [arrangements, k-uplet d’éléments distincts]
+  definition: >-
+    Liste ordonnée de $k$ éléments **distincts** choisis parmi $n$ (un podium). On choisit le
+    premier ($n$ choix), puis le deuxième ($n - 1$ choix), etc.
+  formule: 'n(n - 1)\cdots(n - k + 1) = \dfrac{n!}{(n - k)!}'
+  chapitre: terminale/maths/denombrement
+
+- id: permutation
+  terme: Permutation
+  categorie: maths
+  classe: terminale
+  aliases: [permutations, anagramme]
+  definition: >-
+    Façon de ranger tous les éléments d’un ensemble dans un ordre. Pour $n$ éléments, il y
+    en a $n!$.
+  formule: 'n! = 1 \times 2 \times \cdots \times n'
+  chapitre: terminale/maths/denombrement
+
+- id: coef-binomial
+  terme: Combinaison et coefficient binomial
+  symbole: '\dbinom{n}{k}'
+  categorie: maths
+  classe: terminale
+  aliases: [coefficient binomial, k parmi n, combinaison, factorielle, n!]
+  definition: >-
+    $\dbinom{n}{k}$, qui se lit « $k$ parmi $n$ », est le nombre de façons de choisir $k$
+    éléments parmi $n$, **sans tenir compte de l’ordre**. La factorielle vaut
+    $n! = 1 \times 2 \times \cdots \times n$, avec $0! = 1$.
+  formule: '\dbinom{n}{k} = \dfrac{n!}{k!\,(n - k)!}'
+  chapitre: terminale/maths/denombrement
+
+- id: triangle-pascal
+  terme: Triangle et relation de Pascal
+  categorie: maths
+  classe: terminale
+  aliases: [triangle de Pascal, relation de Pascal]
+  definition: >-
+    Tableau des coefficients binomiaux où chaque nombre est la somme des deux nombres situés
+    au-dessus de lui. La somme de la ligne $n$ vaut $2^n$.
+  formule: '\dbinom{n - 1}{k - 1} + \dbinom{n - 1}{k} = \dbinom{n}{k}'
+  chapitre: terminale/maths/denombrement
+
+- id: parties-ensemble
+  terme: Parties d’un ensemble
+  categorie: maths
+  classe: terminale
+  aliases: [partie, parties, sous-ensemble]
+  definition: >-
+    Une partie de $E$ est un ensemble formé d’éléments de $E$ (éventuellement aucun ou tous).
+    Un ensemble à $n$ éléments a $2^n$ parties.
+  chapitre: terminale/maths/denombrement
+
+# --- Probabilités ---
+
+- id: variable-aleatoire
+  terme: Variable aléatoire
+  symbole: X
+  categorie: maths
+  classe: terminale
+  aliases: [loi de probabilité, loi de X]
+  definition: >-
+    Nombre qui dépend du hasard (un gain, un nombre de succès…). Sa **loi de probabilité**
+    donne chaque valeur possible avec sa probabilité ; la somme des probabilités vaut $1$.
+  chapitre: terminale/maths/loi-binomiale
+
+- id: esperance
+  terme: Espérance, variance, écart-type
+  symbole: 'E(X),\ V(X),\ \sigma(X)'
+  categorie: maths
+  classe: terminale
+  aliases: [espérance, variance, écart-type, écart type, E(X), V(X), sigma, σ]
+  definition: >-
+    L’**espérance** est la valeur moyenne qu’on obtiendrait en répétant l’expérience un très
+    grand nombre de fois ; la **variance** et l’**écart-type** mesurent la dispersion autour
+    d’elle. Ne pas confondre $E$ avec une énergie, ni $V$ avec un volume.
+  formule: 'E(X) = \sum p_i\,x_i \qquad V(X) = \sum p_i\,(x_i - E(X))^2 \qquad \sigma(X) = \sqrt{V(X)}'
+  chapitre: terminale/maths/loi-binomiale
+
+- id: loi-bernoulli
+  terme: Épreuve et loi de Bernoulli
+  categorie: maths
+  classe: terminale
+  aliases: [épreuve de Bernoulli, loi de Bernoulli, succès, échec]
+  definition: >-
+    Une épreuve de Bernoulli n’a que deux issues : le **succès**, de probabilité $p$, et
+    l’**échec**. La variable qui vaut $1$ en cas de succès et $0$ sinon suit la loi de
+    Bernoulli de paramètre $p$.
+  formule: 'E(X) = p \qquad V(X) = p(1 - p)'
+  chapitre: terminale/maths/loi-binomiale
+
+- id: binomiale
+  terme: Loi binomiale
+  symbole: '\mathcal{B}(n\,;\,p)'
+  categorie: maths
+  classe: terminale
+  aliases: [binomiale, schéma de Bernoulli]
+  definition: >-
+    Loi du nombre de succès dans $n$ répétitions **identiques et indépendantes** d’une
+    épreuve de Bernoulli de paramètre $p$. Ici, $n$ est un nombre de répétitions, pas une
+    quantité de matière.
+  formule: 'P(X = k) = \dbinom{n}{k} p^k (1 - p)^{n - k} \qquad E(X) = np'
+  chapitre: terminale/maths/loi-binomiale
+
+- id: intervalle-fluctuation
+  terme: Intervalle de fluctuation
+  categorie: maths
+  classe: terminale
+  aliases: [fluctuation, prise de décision]
+  definition: >-
+    Intervalle qui contient le nombre de succès avec une probabilité d’au moins $0,95$ (par
+    exemple), si l’hypothèse faite sur $p$ est vraie. Si la valeur observée en sort, on
+    rejette l’hypothèse.
+  chapitre: terminale/maths/loi-binomiale
+
+- id: variables-independantes
+  terme: Variables aléatoires indépendantes
+  categorie: maths
+  classe: terminale
+  aliases: [indépendance de variables aléatoires, linéarité de l’espérance]
+  definition: >-
+    Deux variables sont indépendantes quand elles sont liées à des épreuves indépendantes.
+    L’espérance d’une somme est toujours la somme des espérances ; pour la **variance**,
+    c’est vrai seulement si les variables sont indépendantes.
+  formule: 'E(X + Y) = E(X) + E(Y) \qquad V(X + Y) = V(X) + V(Y)'
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+- id: echantillon
+  terme: Échantillon et moyenne d’un échantillon
+  symbole: 'M_n'
+  categorie: maths
+  classe: terminale
+  aliases: [échantillon, moyenne d’un échantillon, M_n, S_n]
+  definition: >-
+    Un échantillon de taille $n$ est formé de $n$ variables indépendantes de même loi que
+    $X$. Leur moyenne $M_n$ a la même espérance que $X$, mais un écart-type divisé par
+    $\sqrt{n}$.
+  formule: 'E(M_n) = E(X) \qquad V(M_n) = \dfrac{V(X)}{n}'
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+- id: bienayme-tchebychev
+  terme: Inégalité de Bienaymé-Tchebychev
+  categorie: maths
+  classe: terminale
+  aliases: [Bienaymé-Tchebychev, Tchebychev]
+  definition: >-
+    Majore la probabilité qu’une variable s’écarte d’au moins $\delta$ de son espérance
+    $\mu$, quelle que soit sa loi. C’est une majoration, souvent grossière, pas une valeur
+    approchée.
+  formule: 'P\big(|X - \mu| \geq \delta\big) \leq \dfrac{V(X)}{\delta^2}'
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+- id: inegalite-concentration
+  terme: Inégalité de concentration
+  categorie: maths
+  classe: terminale
+  aliases: [concentration d’un échantillon]
+  definition: >-
+    Inégalité de Bienaymé-Tchebychev appliquée à la moyenne $M_n$ d’un échantillon. Elle sert
+    à choisir une taille d’échantillon pour une précision donnée.
+  formule: 'P\big(|M_n - \mu| \geq \delta\big) \leq \dfrac{V(X)}{n\,\delta^2}'
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+- id: loi-grands-nombres
+  terme: Loi des grands nombres
+  categorie: maths
+  classe: terminale
+  aliases: [loi faible des grands nombres, grands nombres]
+  definition: >-
+    Quand on répète une expérience un grand nombre de fois, la moyenne des résultats se
+    rapproche de l’espérance avec une probabilité aussi proche de $1$ qu’on veut.
+  formule: '\lim_{n \to +\infty} P\big(|M_n - \mu| \geq \delta\big) = 0'
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+# =============================== NOTATIONS ===================================
+
+- id: R-ensemble
+  terme: Ensembles de nombres
+  symbole: '\N,\ \Z,\ \Q,\ \R'
+  categorie: logique
+  classe: premiere
+  aliases: [réels, ensemble des réels, ℝ, entiers naturels, ℕ, entiers relatifs, ℤ, rationnels, ℚ]
+  definition: >-
+    $\N$ : entiers naturels ($0$, $1$, $2$…) ; $\Z$ : entiers relatifs ; $\Q$ : fractions
+    d’entiers ; $\R$ : tous les nombres de la droite numérique. Chaque ensemble est contenu
+    dans le suivant. Ne pas confondre $\R$ avec une résistance $R$.
+
+- id: intervalle
+  terme: Intervalle
+  symbole: '\interff{a}{b}'
+  categorie: logique
+  classe: premiere
+  aliases: [intervalle ouvert, intervalle fermé, crochet, borne]
+  definition: >-
+    Ensemble des réels compris entre deux bornes, séparées par un point-virgule. Un crochet
+    tourné vers l’intérieur inclut la borne, tourné vers l’extérieur il l’exclut ; $+\infty$
+    et $-\infty$ sont toujours exclus. Exemple : $x \in \interof{2}{5}$ signifie
+    $2 < x \leq 5$.
+
+- id: infini
+  terme: Infini
+  symbole: '+\infty,\ -\infty'
+  categorie: logique
+  classe: premiere
+  aliases: [plus l’infini, moins l’infini, ∞]
+  definition: >-
+    Les symboles $+\infty$ et $-\infty$ ne sont pas des nombres : « tend vers $+\infty$ »
+    veut dire « devient plus grand que n’importe quel nombre ».
+  chapitre: terminale/maths/suites
+
+- id: valeur-absolue
+  terme: Valeur absolue
+  symbole: '|x|'
+  categorie: logique
+  classe: premiere
+  aliases: [distance entre deux nombres]
+  definition: >-
+    Le nombre $x$ sans son signe : $|3| = |-3| = 3$. $|x - a|$ est la distance entre $x$ et
+    $a$ sur la droite numérique.
+  chapitre: terminale/maths/sommes-variables-aleatoires
+
+- id: symbole-somme
+  terme: Symbole somme
+  symbole: '\sum'
+  categorie: logique
+  classe: premiere
+  aliases: [sigma majuscule, somme]
+  definition: >-
+    $\displaystyle\sum_{k=0}^{n} a_k$ se lit « somme des $a_k$ pour $k$ allant de $0$ à $n$ »
+    et vaut $a_0 + a_1 + \cdots + a_n$.
+  chapitre: terminale/maths/denombrement
+
+- id: appartient
+  terme: Symboles des ensembles
+  symbole: '\in,\ \notin,\ \subset,\ \cup,\ \cap,\ \varnothing'
+  categorie: logique
+  classe: premiere
+  aliases: [appartient, ∈, ∉, inclus, union, réunion, intersection, ∪, ∩, ensemble vide, ∅]
+  definition: >-
+    $x \in E$ : $x$ appartient à $E$. $A \cap B$ (intersection) : les éléments qui sont dans
+    $A$ **et** dans $B$ ; $A \cup B$ (réunion) : ceux qui sont dans $A$ **ou** dans $B$.
+    $A \subset B$ : $A$ est contenu dans $B$ ; $\varnothing$ est l’ensemble vide.
+
+- id: quantificateurs
+  terme: Quantificateurs
+  symbole: '\forall,\ \exists'
+  categorie: logique
+  classe: premiere
+  aliases: [pour tout, il existe, quel que soit, ∀, ∃, quantificateur]
+  definition: >-
+    $\forall$ se lit « pour tout » (« quel que soit ») et $\exists$ « il existe ». Par exemple,
+    $\forall n \in \N,\ u_n > 0$ veut dire que tous les termes de la suite sont strictement
+    positifs.
+
+- id: implication
+  terme: Implication et équivalence
+  symbole: '\Rightarrow,\ \iff'
+  categorie: logique
+  classe: premiere
+  aliases: [implication, équivalence, si et seulement si, ⇒, ⇔, condition nécessaire, condition suffisante]
+  definition: >-
+    $A \Rightarrow B$ : si $A$ est vrai, alors $B$ est vrai (mais pas forcément l’inverse).
+    $A \iff B$ : $A$ et $B$ sont vrais en même temps (« si et seulement si »).
+
+- id: inegalites
+  terme: Inégalités
+  symbole: '<,\ \leq,\ >,\ \geq'
+  categorie: logique
+  classe: premiere
+  aliases: [inégalité, supérieur ou égal, inférieur ou égal, strictement, ≥, ≤]
+  definition: >-
+    $<$ et $>$ sont **strictes** (l’égalité est exclue) ; $\leq$ et $\geq$ incluent
+    l’égalité. Quand on multiplie ou divise par un nombre **négatif**, le sens de l’inégalité
+    change.

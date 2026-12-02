@@ -260,6 +260,30 @@ p {
   }
 }
 
+/* Téléphone : logo, Annales, Glossaire et recherche tiennent sur une ligne dès 360 px ;
+   en dessous, la navigation passe à la ligne au lieu de déborder. */
+@media (max-width: 34rem) {
+  .entete-interieur {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .logo {
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+
+  .entete-nav {
+    gap: 0.15rem;
+    margin-left: auto;
+  }
+
+  .entete-nav a {
+    padding: 0.4rem 0.45rem;
+    font-size: 0.95rem;
+  }
+}
+
 .pied {
   margin-top: 4rem;
   border-top: 1px solid var(--bord);

@@ -1,0 +1,196 @@
+---
+// /glossaire : toutes les entrées de src/data/glossaire.yaml, par ordre alphabétique du terme,
+// avec une ancre par entrée (/glossaire/#M), une recherche instantanée (terme, symbole,
+// alias, définition) et des filtres par catégorie et par classe. Sans JavaScript, la liste
+// complète reste lisible (la barre de recherche n'apparaît qu'avec le script).
+import '../styles/glossaire.css';
+import Base from '../layouts/Base.astro';
+import Fil from '../components/Fil.astro';
+import {
+  NOMS_CATEGORIES,
+  NOMS_CLASSES,
+  glossaireTrie,
+  rendreMorceaux,
+  texteRecherche,
+  type Categorie,
+  type ClasseGlossaire,
+} from '../lib/glossaire';
+import { normaliser } from '../lib/glossaire-valider.mjs';
+
+const entrees = await Promise.all(
+  glossaireTrie().map(async (e) => ({ ...e, rendu: await rendreMorceaux(e), texte: texteRecherche(e) })),
+);
+
+// Groupes par première lettre (sans accent) : A, B, C…
+const lettreDe = (terme: string) => {
+  const l = normaliser(terme).charAt(0).toUpperCase();
+  return /[A-Z]/.test(l) ? l : '#';
+};
+const groupes: { lettre: string; entrees: typeof entrees }[] = [];
+for (const e of entrees) {
+  const lettre = lettreDe(e.terme);
+  const dernier = groupes.at(-1);
+  if (dernier?.lettre === lettre) dernier.entrees.push(e);
+  else groupes.push({ lettre, entrees: [e] });
+}
+
+const categories = Object.entries(NOMS_CATEGORIES) as [Categorie, string][];
+const classes = Object.entries(NOMS_CLASSES) as [ClasseGlossaire, string][];
+---
+
+<Base
+  titre="Glossaire"
+  description="Les mots, symboles et unités des cours de maths et de physique-chimie : définition courte, formule et chapitre où les retrouver."
+>
+  <Fil elements={[{ nom: 'Glossaire' }]} />
+  <section class="intro">
+    <p class="surtitre">Maths · Physique-chimie · Notations</p>
+    <h1>Glossaire</h1>
+    <p class="chapeau">
+      Une définition courte pour chaque mot, symbole ou unité du site, avec sa formule et le
+      chapitre où il est expliqué. Dans les cours, sélectionne un mot pour voir sa définition.
+    </p>
+  </section>
+
+  <section data-pagefind-body aria-label="Entrées du glossaire">
+    <div hidden data-pagefind-ignore>
+      <span data-pagefind-meta="title">Glossaire</span>
+      <span data-pagefind-meta="chapitre">Glossaire</span>
+      <span data-pagefind-meta="onglet">Définitions</span>
+    </div>
+
+    <div class="gl-outils" data-gl-outils hidden data-pagefind-ignore>
+      <label for="gl-recherche">Chercher un mot, un symbole ou une unité</label>
+      <input
+        id="gl-recherche"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Exemple : masse molaire, Δ, vergence"
+      />
+      <div class="gl-filtres" role="group" aria-label="Filtrer par catégorie" data-gl-filtre="categorie">
+        <span class="gl-filtres-nom" aria-hidden="true">Catégorie</span>
+        <button type="button" data-valeur="" aria-pressed="true">Toutes</button>
+        {categories.map(([valeur, nom]) => <button type="button" data-valeur={valeur} aria-pressed="false">{nom}</button>)}
+      </div>
+      <div class="gl-filtres" role="group" aria-label="Filtrer par classe" data-gl-filtre="classe">
+        <span class="gl-filtres-nom" aria-hidden="true">Classe</span>
+        <button type="button" data-valeur="" aria-pressed="true">Toutes</button>
+        {classes.map(([valeur, nom]) => <button type="button" data-valeur={valeur} aria-pressed="false">{nom}</button>)}
+      </div>
+      <p class="gl-compte" aria-live="polite" data-gl-compte>{entrees.length} entrées</p>
+    </div>
+
+    <nav aria-label="Lettres" data-pagefind-ignore>
+      <ul class="gl-lettres">
+        {
+          groupes.map((g) => (
+            <li>
+              <a href={`#lettre-${g.lettre}`} data-gl-lettre={g.lettre}>
+                {g.lettre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      groupes.map((g) => (
+        <section class="gl-groupe" aria-labelledby={`lettre-${g.lettre}`} data-gl-groupe={g.lettre}>
+          <h2 id={`lettre-${g.lettre}`} data-pagefind-ignore>
+            {g.lettre}
+          </h2>
+          {g.entrees.map((e) => (
+            <article
+              class="gl-entree"
+              data-gl-entree
+              data-categorie={e.categorie}
+              data-classe={e.classe ?? ''}
+              data-texte={e.texte}
+            >
+              <h3 id={e.id}>
+                <a href={`#${e.id}`}>{e.terme}</a>
+                {e.rendu.symbole && <span class="gl-symbole" set:html={e.rendu.symbole} />}
+              </h3>
+              <p class="gl-etiquettes" data-pagefind-ignore>
+                <span>{NOMS_CATEGORIES[e.categorie]}</span>
+                {e.classe && <span class="gl-etiquette-classe">{NOMS_CLASSES[e.classe]}</span>}
+              </p>
+              {e.rendu.unite && (
+                <p class="gl-unite">
+                  Unité : <Fragment set:html={e.rendu.unite} />
+                </p>
+              )}
+              <p class="gl-definition" set:html={e.rendu.definition} />
+              {e.rendu.formule && <div class="gl-formule" set:html={e.rendu.formule} />}
+              {e.rendu.lien && (
+                <a class="gl-lien" href={e.rendu.lien.url} data-pagefind-ignore>
+                  Voir le chapitre « {e.rendu.lien.titre} »
+                </a>
+              )}
+            </article>
+          ))}
+        </section>
+      ))
+    }
+    <p class="gl-aucun" data-gl-aucun hidden>
+      Aucune entrée ne correspond. Essaie un autre mot, ou retire un filtre.
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { normaliser } from '../lib/glossaire-valider.mjs';
+
+  const outils = document.querySelector<HTMLElement>('[data-gl-outils]');
+  const champ = document.querySelector<HTMLInputElement>('#gl-recherche');
+  const compte = document.querySelector<HTMLElement>('[data-gl-compte]');
+  const aucun = document.querySelector<HTMLElement>('[data-gl-aucun]');
+  const entrees = [...document.querySelectorAll<HTMLElement>('[data-gl-entree]')];
+  const groupes = [...document.querySelectorAll<HTMLElement>('[data-gl-groupe]')];
+  const filtres: Record<string, string> = { categorie: '', classe: '' };
+
+  function appliquer() {
+    const mots = normaliser(champ?.value ?? '').split(' ').filter(Boolean);
+    let visibles = 0;
+    for (const e of entrees) {
+      const texte = e.dataset.texte ?? '';
+      const ok =
+        (!filtres.categorie || e.dataset.categorie === filtres.categorie) &&
+        (!filtres.classe || e.dataset.classe === filtres.classe) &&
+        mots.every((m) => texte.includes(m));
+      e.hidden = !ok;
+      if (ok) visibles += 1;
+    }
+    for (const g of groupes) {
+      const vide = !g.querySelector('[data-gl-entree]:not([hidden])');
+      g.hidden = vide;
+      const lien = document.querySelector<HTMLElement>(`[data-gl-lettre="${g.dataset.glGroupe}"]`);
+      lien?.parentElement?.toggleAttribute('hidden', vide);
+    }
+    if (compte) compte.textContent = visibles === entrees.length ? `${visibles} entrées` : `${visibles} entrée${visibles > 1 ? 's' : ''} sur ${entrees.length}`;
+    if (aucun) aucun.hidden = visibles > 0;
+  }
+
+  if (outils && champ) {
+    outils.hidden = false;
+    champ.addEventListener('input', appliquer);
+    for (const groupe of outils.querySelectorAll<HTMLElement>('[data-gl-filtre]')) {
+      const nom = groupe.dataset.glFiltre!;
+      groupe.addEventListener('click', (ev) => {
+        const bouton = (ev.target as Element).closest<HTMLButtonElement>('button[data-valeur]');
+        if (!bouton) return;
+        filtres[nom] = bouton.dataset.valeur ?? '';
+        for (const b of groupe.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === bouton));
+        appliquer();
+      });
+    }
+    // Recherche passée dans l'adresse (?q=…) : utile pour partager une recherche.
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      champ.value = q;
+      appliquer();
+    }
+  }
+</script>

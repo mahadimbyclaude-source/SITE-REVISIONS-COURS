@@ -82,8 +82,10 @@ for (const url of liste) {
     expect(brut, `LaTeX brut visible : « ${texte.slice(Math.max(0, (brut?.index ?? 0) - 40), (brut?.index ?? 0) + 40)} »`).toBeNull();
 
     // 3. Chaque formule a un rendu visuel non vide, avec les polices KaTeX.
+    //    Les bulles du glossaire, fermées par défaut, sont vérifiées dans glossaire.spec.ts.
     const vides = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.katex-html')]
+        .filter((el) => !el.closest('.terme-bulle'))
         .filter((el) => el.getBoundingClientRect().width === 0)
         .map((el) => el.closest('.katex')?.querySelector('annotation')?.textContent ?? '?'),
     );
@@ -91,6 +93,7 @@ for (const url of liste) {
     // Les flèches et accents dessinés en SVG (\vec, \overrightarrow, \widehat…) sont visibles.
     const svgVides = await page.evaluate(() =>
       [...document.querySelectorAll<SVGElement>('.katex-html svg')]
+        .filter((el) => !el.closest('.terme-bulle'))
         .filter((el) => el.getBoundingClientRect().width === 0)
         .map((el) => el.closest('.katex')?.querySelector('annotation')?.textContent ?? '?'),
     );

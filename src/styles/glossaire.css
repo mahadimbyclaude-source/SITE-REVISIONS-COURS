@@ -1,0 +1,391 @@
+/* ==========================================================================
+   Glossaire : mots <Terme>, bulles de définition, puce « Définition ? », page /glossaire.
+   Le site est volontairement clair (voir global.css) : les bulles le sont aussi, même si
+   le système est en mode sombre.
+   ========================================================================== */
+
+/* --- Mot du glossaire dans le texte ------------------------------------- */
+
+/* Sans JavaScript, le bouton se fond dans le texte. */
+.terme-declencheur {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: text;
+}
+
+.terme[data-actif] .terme-declencheur {
+  cursor: help;
+  text-decoration: underline dotted var(--bleu-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  border-radius: 3px;
+}
+
+.terme[data-actif] .terme-declencheur:hover,
+.terme:has(.terme-bulle[data-ouverte]) .terme-declencheur {
+  background: var(--jaune-100);
+  text-decoration-color: var(--jaune-500);
+}
+
+.terme-declencheur:focus-visible {
+  outline: 3px solid var(--jaune-500);
+  outline-offset: 2px;
+}
+
+/* --- Bulle --------------------------------------------------------------- */
+
+.terme-bulle {
+  display: none;
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 0.9rem 0.8rem;
+  background: #fff;
+  color: var(--texte);
+  border: 1px solid var(--bleu-200);
+  border-top: 4px solid var(--jaune-400);
+  border-radius: var(--rayon);
+  box-shadow: 0 10px 30px rgb(11 31 58 / 0.18), 0 2px 6px rgb(11 31 58 / 0.08);
+  font-family: var(--police);
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: auto;
+}
+
+.terme-bulle[data-ouverte] {
+  display: block;
+}
+
+.gl-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.gl-terme {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--bleu-900);
+}
+
+.gl-symbole {
+  color: var(--bleu-700);
+  font-size: 1.05rem;
+}
+
+.gl-unite {
+  display: block;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.gl-definition {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.gl-formule {
+  /* Fond des ombres de défilement des formules (voir .katex-display dans global.css). */
+  --fond-local: var(--bleu-50);
+  display: block;
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--bleu-50);
+  border: 1px solid var(--bleu-100);
+  border-radius: var(--rayon-petit);
+  font-size: 1.2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.gl-formule .katex-display {
+  margin: 0;
+}
+
+.terme-bulle .gl-lien {
+  display: block;
+  width: fit-content;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.terme-bulle .gl-lien-glossaire {
+  margin-top: 0.15rem;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+/* Plusieurs entrées pour une même sélection */
+.gl-choix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.gl-choix button {
+  font: inherit;
+  text-align: left;
+  color: var(--bleu-800);
+  background: var(--bleu-50);
+  border: 1px solid var(--bleu-200);
+  border-radius: var(--rayon-petit);
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.gl-choix button:hover {
+  background: var(--jaune-100);
+  border-color: var(--jaune-400);
+}
+
+/* --- Puce « Définition ? » (sélection de texte) -------------------------- */
+
+.gl-puce {
+  position: fixed;
+  z-index: 59;
+  top: 0;
+  left: 0;
+  font: inherit;
+  font-family: var(--police);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bleu-900);
+  background: var(--jaune-400);
+  border: 1px solid var(--jaune-500);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  box-shadow: 0 4px 14px rgb(11 31 58 / 0.2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gl-puce:hover {
+  background: var(--jaune-300);
+}
+
+.gl-puce:focus-visible {
+  outline: 3px solid var(--bleu-700);
+  outline-offset: 2px;
+}
+
+@media print {
+  .terme-bulle,
+  .gl-puce {
+    display: none !important;
+  }
+
+  .terme[data-actif] .terme-declencheur {
+    text-decoration: none;
+  }
+}
+
+/* --- Page /glossaire ------------------------------------------------------ */
+
+.gl-outils {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 0;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bord);
+}
+
+.gl-outils label {
+  font-weight: 700;
+  color: var(--bleu-900);
+}
+
+.gl-outils input[type='search'] {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--bleu-200);
+  border-radius: var(--rayon-petit);
+  background: #fff;
+  color: var(--texte);
+}
+
+.gl-outils input[type='search']:focus {
+  outline: none;
+  border-color: var(--bleu-600);
+  box-shadow: 0 0 0 3px var(--jaune-300);
+}
+
+.gl-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.gl-filtres-nom {
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  margin-right: 0.2rem;
+}
+
+.gl-filtres button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--bleu-200);
+  background: #fff;
+  color: var(--bleu-800);
+  cursor: pointer;
+}
+
+.gl-filtres button:hover {
+  background: var(--bleu-50);
+}
+
+.gl-filtres button[aria-pressed='true'] {
+  background: var(--bleu-900);
+  border-color: var(--bleu-900);
+  color: #fff;
+}
+
+.gl-compte {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.gl-lettres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gl-lettres a {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: var(--rayon-petit);
+  background: var(--bleu-50);
+  color: var(--bleu-800);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gl-lettres a:hover {
+  background: var(--jaune-100);
+}
+
+.gl-groupe h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.4rem;
+  color: var(--bleu-900);
+  border-bottom: 2px solid var(--jaune-400);
+  padding-bottom: 0.2rem;
+}
+
+.gl-entree {
+  padding: 0.85rem 1rem;
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: #fff;
+}
+
+.gl-entree h3 {
+  scroll-margin-top: 1rem;
+}
+
+.gl-entree:has(h3:target) {
+  border-color: var(--jaune-500);
+  box-shadow: 0 0 0 3px var(--jaune-200);
+}
+
+.gl-entree h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.gl-entree h3 a {
+  color: var(--bleu-900);
+  text-decoration: none;
+}
+
+.gl-entree h3 a:hover {
+  text-decoration: underline;
+}
+
+.gl-entree .gl-symbole {
+  font-weight: 400;
+}
+
+.gl-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0 0.4rem;
+}
+
+.gl-etiquettes span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bleu-100);
+  color: var(--bleu-800);
+}
+
+.gl-etiquettes .gl-etiquette-classe {
+  background: var(--jaune-100);
+  color: var(--jaune-texte);
+}
+
+.gl-entree .gl-definition {
+  margin: 0;
+}
+
+.gl-entree .gl-formule {
+  max-width: 100%;
+}
+
+.gl-entree .gl-lien {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.gl-aucun {
+  padding: 1rem;
+  border-radius: var(--rayon);
+  background: var(--fond-doux);
+  color: var(--texte-doux);
+}

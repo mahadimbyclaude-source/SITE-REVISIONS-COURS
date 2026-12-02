@@ -1,0 +1,27 @@
+---
+// Mot du glossaire dans un cours ou une fiche (MDX) :
+//   <Terme id="M">masse molaire</Terme>   affiche « masse molaire »
+//   <Terme id="M" />                      affiche le terme de l'entrée (« Masse molaire »)
+// Au survol, au focus ou au toucher, une bulle montre le terme, le symbole, l'unité, la
+// définition, la formule et le lien vers le chapitre (contenu rendu au build, KaTeX compris).
+// Sans JavaScript, le mot s'affiche comme le reste du texte et la bulle reste cachée.
+// Un id inconnu fait échouer le build (voir src/data/glossaire.yaml).
+//
+// Aucun espace ni retour à la ligne autour du <span> : le mot doit coller à la ponctuation
+// qui le suit (« c’est la masse molaire. »).
+import '../styles/glossaire.css';
+import { getTerme, idBulle, rendreBulle } from '../lib/glossaire';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entree = getTerme(id);
+const html = await rendreBulle(entree);
+const idDeLaBulle = idBulle(id);
+const avecTexte = Astro.slots.has('default');
+---
+<script>
+  import { activerTermes } from '../lib/glossaire-bulle';
+  activerTermes();
+</script><span class="terme" data-terme={id}><button type="button" class="terme-declencheur" aria-describedby={idDeLaBulle}>{avecTexte ? <slot /> : entree.terme}</button><span class="terme-bulle" role="tooltip" id={idDeLaBulle} data-pagefind-ignore set:html={html} /></span>

@@ -11,6 +11,8 @@ import Bloc from '../../../../components/Bloc.astro';
 import Exercice from '../../../../components/Exercice.astro';
 import Fil from '../../../../components/Fil.astro';
 import Icone from '../../../../components/Icone.astro';
+import SelectionGlossaire from '../../../../components/SelectionGlossaire.astro';
+import Terme from '../../../../components/Terme.astro';
 import TriExercices from '../../../../components/TriExercices.astro';
 import {
   ONGLETS,
@@ -150,7 +152,7 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
             </details>
           )}
           <article class="prose">
-            <Contenu components={{ Bloc }} />
+            <Contenu components={{ Bloc, Terme }} />
           </article>
         </>
       )
@@ -160,7 +162,7 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
       onglet.id === 'fiche' &&
         (Contenu ? (
           <article class="prose">
-            <Contenu components={{ Bloc }} />
+            <Contenu components={{ Bloc, Terme }} />
           </article>
         ) : (
           <p class="vide">La fiche de révision de ce chapitre est en préparation.</p>
@@ -256,4 +258,6 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
       )
     }
   </nav>
+
+  <SelectionGlossaire />
 </Base>
