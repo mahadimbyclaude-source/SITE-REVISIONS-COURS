@@ -16,5 +16,9 @@ archives/
 # environnement
 .env
 .env.*
+.dev.vars*
+
+# état local de wrangler (npm run dev:pages)
+.wrangler/
 .DS_Store
 Thumbs.db

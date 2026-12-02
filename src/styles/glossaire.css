@@ -192,6 +192,46 @@
   outline-offset: 2px;
 }
 
+/* « Demander à l'IA » pendant une demande */
+.gl-puce[aria-disabled='true'],
+.gl-puce[aria-disabled='true']:hover {
+  background: var(--jaune-400);
+  cursor: progress;
+  opacity: 0.65;
+}
+
+/* --- Réponse de l'assistant IA (texte brut) ------------------------------- */
+
+.gl-ia-question {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.2rem;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.gl-ia-reponse {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.gl-ia-erreur {
+  color: var(--texte-doux);
+}
+
+.gl-ia-note {
+  display: block;
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--bleu-100);
+  color: var(--texte-doux);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
 @media print {
   .terme-bulle,
   .gl-puce {

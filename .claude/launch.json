@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "preview", "--port", "4321"],
       "port": 4321
+    },
+    {
+      "name": "pages",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set WRANGLER_SEND_METRICS=false&& npx wrangler pages dev dist --port 8788 --compatibility-date=2026-04-01"],
+      "port": 8788
     }
   ]
 }

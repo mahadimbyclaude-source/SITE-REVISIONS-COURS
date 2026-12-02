@@ -1,4 +1,5 @@
-// Sélection de texte → « Définition ? » (pages de chapitre, voir SelectionGlossaire.astro).
+// Sélection de texte → « Définition ? » ou « Demander à l'IA » (pages de chapitre, voir
+// SelectionGlossaire.astro).
 //
 // Quand le texte sélectionné dans le contenu correspond à un terme, un symbole ou un alias du
 // glossaire (sans tenir compte des majuscules ni des accents), une petite puce « Définition ? »
@@ -6,7 +7,13 @@
 // correspondent (« n », « F »…), la bulle propose d'abord la liste.
 // L'index des clés est inclus dans la page (généré au build). Le contenu des bulles vient de
 // /glossaire.json (fichier statique du site, généré au build), chargé seulement quand une
-// puce apparaît : aucun service extérieur. Rien ne s'affiche si rien ne correspond.
+// puce apparaît.
+//
+// Le glossaire répond toujours en premier. Si rien ne correspond, la puce devient « Demander à
+// l'IA » : un clic envoie la sélection (300 caractères au plus) et le titre du chapitre à la
+// route /api/expliquer du site (functions/api/expliquer.js, Workers AI). La réponse est affichée
+// en texte brut. Une seule demande à la fois, avec une pause de 3 s entre deux demandes. Si la
+// route n'existe pas (astro dev) ou échoue, seule la bulle affiche un message d'erreur.
 import { fermerBulle, bulleOuverte, ouvrirBulle } from './glossaire-bulle';
 import { normaliser, texteSymbole } from './glossaire-valider.mjs';
 
@@ -23,6 +30,13 @@ const DELAI = 250;
 const IGNORER =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog, .terme-bulle, .gl-puce, [data-glossaire-ignorer]';
 
+// Assistant IA
+const LONGUEUR_MAX_IA = 300;
+const PAUSE_IA = 3000;
+const DELAI_MAX_IA = 20000;
+const INDISPONIBLE = 'L’assistant est indisponible pour le moment.';
+const NOTE_IA = 'Réponse générée par une IA, à vérifier dans le cours.';
+
 let contenus: Promise<Record<string, string> | null> | undefined;
 function chargerContenus() {
   contenus ??= fetch('/glossaire.json')
@@ -33,6 +47,26 @@ function chargerContenus() {
 
 const echapper = (texte: string) =>
   texte.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+const pause = (ms: number) => new Promise((fin) => window.setTimeout(fin, ms));
+
+/** Élément <span class="…"> contenant du texte brut (jamais interprété comme du HTML). */
+function span(classe: string, texte = ''): HTMLSpanElement {
+  const el = document.createElement('span');
+  el.className = classe;
+  el.textContent = texte;
+  return el;
+}
+
+/** Deux plages qui couvrent exactement le même texte. */
+function memePlage(a: Range | null, b: Range | null): boolean {
+  if (!a || !b) return false;
+  try {
+    return a.compareBoundaryPoints(Range.START_TO_START, b) === 0 && a.compareBoundaryPoints(Range.END_TO_END, b) === 0;
+  } catch {
+    return false; // plages dans des documents différents
+  }
+}
 
 /** Texte d'une plage : chaque formule KaTeX entière est remplacée par son code LaTeX. */
 function texteDeLaPlage(plage: Range): string {
@@ -58,6 +92,7 @@ export function activerSelection() {
   } catch {
     return;
   }
+  const titreChapitre = donnees.dataset.chapitre || document.title;
 
   const puce = document.createElement('button');
   puce.type = 'button';
@@ -73,11 +108,20 @@ export function activerSelection() {
   document.body.append(puce, bulle);
 
   let ids: string[] = [];
+  /** « glossaire » : la puce ouvre une définition ; « ia » : elle interroge l'assistant. */
+  let mode: 'glossaire' | 'ia' = 'glossaire';
+  let question = '';
   /** Sélection qui a fait apparaître la puce, et celle à côté de laquelle la bulle s'ouvre. */
   let plage: Range | null = null;
   let plageBulle: Range | null = null;
   let minuteur: number | undefined;
   let boutonEnfonce = false;
+  /** Numéro du contenu affiché dans la bulle : une réponse arrivée trop tard n'écrase rien. */
+  let affichage = 0;
+  let iaEnCours = false;
+  /** Heure (Date.now) à partir de laquelle une nouvelle demande peut partir. */
+  let iaProchaine = 0;
+  const reponsesIA = new Map<string, string>();
 
   /** Entrées correspondant à un texte : d'abord celles du chapitre ouvert, puis les symboles de même casse. */
   function chercher(texte: string): string[] {
@@ -117,6 +161,12 @@ export function activerSelection() {
     puce.style.top = `${Math.round(Math.max(8, haut))}px`;
   }
 
+  /** Puce « Demander à l'IA » désactivée pendant une demande (elle garde le focus). */
+  function majPuce() {
+    if (mode === 'ia' && iaEnCours) puce.setAttribute('aria-disabled', 'true');
+    else puce.removeAttribute('aria-disabled');
+  }
+
   function cacherPuce() {
     puce.hidden = true;
     ids = [];
@@ -131,13 +181,26 @@ export function activerSelection() {
     const el = conteneur instanceof Element ? conteneur : conteneur.parentElement;
     const actif = document.activeElement;
     if (!el || !zone!.contains(el) || el.closest(IGNORER) || actif?.closest('input, textarea, [contenteditable]')) return cacherPuce();
-    const trouves = chercher(texteDeLaPlage(r));
-    if (!trouves.length) return cacherPuce();
-    ids = trouves;
+    const texte = texteDeLaPlage(r);
+    const trouves = chercher(texte);
+    if (trouves.length) {
+      mode = 'glossaire';
+      ids = trouves;
+      puce.textContent = 'Définition ?';
+      void chargerContenus();
+    } else {
+      // Rien dans le glossaire : on propose l'assistant (sélection courte, avec au moins une lettre ou un chiffre).
+      const brut = texte.replace(/\s+/g, ' ').trim();
+      if (!brut || brut.length > LONGUEUR_MAX_IA || !/[\p{L}\p{N}]/u.test(brut)) return cacherPuce();
+      mode = 'ia';
+      ids = [];
+      question = brut;
+      puce.textContent = 'Demander à l’IA';
+    }
     plage = r.cloneRange();
+    majPuce();
     puce.hidden = false;
     placerPuce();
-    void chargerContenus();
   }
 
   function planifier() {
@@ -147,9 +210,11 @@ export function activerSelection() {
   }
 
   async function afficher(id: string) {
+    const jeton = ++affichage;
     const titre = index.termes[id] ?? id;
     bulle.innerHTML = `<span class="gl-entete"><span class="gl-terme">${echapper(titre)}</span></span><span class="gl-definition">Chargement…</span>`;
     const tous = await chargerContenus();
+    if (jeton !== affichage) return;
     bulle.innerHTML =
       tous?.[id] ??
       `<span class="gl-entete"><span class="gl-terme">${echapper(titre)}</span></span><a class="gl-lien" href="/glossaire/#${encodeURIComponent(id)}">Voir la définition dans le glossaire</a>`;
@@ -162,6 +227,7 @@ export function activerSelection() {
   }
 
   function afficherListe(liste: string[]) {
+    affichage += 1;
     bulle.innerHTML =
       `<span class="gl-entete"><span class="gl-terme">Plusieurs définitions</span></span>` +
       `<span class="gl-choix">${liste
@@ -170,15 +236,78 @@ export function activerSelection() {
     ouvrir();
   }
 
+  /** Réponse de l'assistant pour une sélection, ou null si elle n'a pas pu être obtenue. */
+  async function interrogerIA(texte: string): Promise<string | null> {
+    const attente = iaProchaine - Date.now();
+    if (attente > 0) await pause(attente);
+    const controle = new AbortController();
+    const delai = window.setTimeout(() => controle.abort(), DELAI_MAX_IA);
+    try {
+      const r = await fetch('/api/expliquer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texte, chapitre: titreChapitre }),
+        signal: controle.signal,
+      });
+      // 403, 404 (pas de route, par exemple avec astro dev), 429, 500… : message d'erreur.
+      if (!r.ok) return null;
+      const donnees = await r.json();
+      const reponse = typeof donnees?.reponse === 'string' ? donnees.reponse.trim() : '';
+      return reponse || null;
+    } catch {
+      return null; // réseau coupé, délai dépassé, réponse illisible
+    } finally {
+      window.clearTimeout(delai);
+    }
+  }
+
+  /** Bulle de l'assistant : la question, puis « Réflexion en cours… », remplacé par la réponse. */
+  async function demanderIA(texte: string) {
+    const jeton = ++affichage;
+    bulle.replaceChildren();
+    const entete = span('gl-entete');
+    entete.append(span('gl-terme', 'Explication de l’IA'));
+    const zoneReponse = span('gl-definition gl-ia-reponse');
+    // Lue par les lecteurs d'écran quand la réponse remplace « Réflexion en cours… ».
+    zoneReponse.setAttribute('aria-live', 'polite');
+    bulle.append(entete, span('gl-ia-question', `« ${texte} »`), zoneReponse);
+
+    const cle = `${titreChapitre}\n${texte}`;
+    let reponse = reponsesIA.get(cle) ?? null;
+    const dejaConnue = reponse !== null;
+    if (!dejaConnue) {
+      zoneReponse.textContent = 'Réflexion en cours…';
+      ouvrir();
+      iaEnCours = true;
+      majPuce();
+      reponse = await interrogerIA(texte);
+      iaEnCours = false;
+      iaProchaine = Date.now() + PAUSE_IA;
+      majPuce();
+      if (reponse) reponsesIA.set(cle, reponse);
+      // Entre-temps, la bulle a affiché autre chose : on n'écrase rien.
+      if (jeton !== affichage) return;
+    }
+    zoneReponse.textContent = reponse ?? INDISPONIBLE;
+    zoneReponse.classList.toggle('gl-ia-erreur', !reponse);
+    if (reponse) bulle.append(span('gl-ia-note', NOTE_IA));
+    // Bulle refermée pendant la demande : elle ne se rouvre pas toute seule.
+    if (dejaConnue || bulleOuverte()?.bulle === bulle) ouvrir();
+  }
+
   // Le bouton ne doit pas effacer la sélection en prenant le focus (souris).
   puce.addEventListener('mousedown', (e) => e.preventDefault());
   puce.addEventListener('click', () => {
-    if (bulleOuverte()?.bulle === bulle) {
+    // Demande en cours : les clics suivants sont ignorés (une seule requête à la fois).
+    if (puce.getAttribute('aria-disabled') === 'true') return;
+    // Second clic pour la même sélection : on referme ; pour une autre sélection, on l'affiche.
+    if (bulleOuverte()?.bulle === bulle && memePlage(plage, plageBulle)) {
       fermerBulle();
       return;
     }
     plageBulle = plage;
-    if (ids.length === 1) void afficher(ids[0]);
+    if (mode === 'ia') void demanderIA(question);
+    else if (ids.length === 1) void afficher(ids[0]);
     else if (ids.length > 1) afficherListe(ids);
   });
   bulle.addEventListener('click', (e) => {

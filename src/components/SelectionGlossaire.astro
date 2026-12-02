@@ -1,13 +1,21 @@
 ---
-// « Définition ? » quand on sélectionne un mot du glossaire (voir src/lib/glossaire-selection.ts).
-// Index des termes, symboles et alias généré au build et inclus dans la page.
+// « Définition ? » quand on sélectionne un mot du glossaire, « Demander à l'IA » sinon
+// (voir src/lib/glossaire-selection.ts).
+// Index des termes, symboles et alias généré au build et inclus dans la page ; le titre du
+// chapitre accompagne les questions envoyées à l'assistant.
 import '../styles/glossaire.css';
 import { indexSelection } from '../lib/glossaire';
+
+interface Props {
+  /** Titre du chapitre de la page. */
+  chapitre?: string;
+}
+const { chapitre } = Astro.props;
 
 const json = JSON.stringify(indexSelection()).replace(/</g, '\\u003c');
 ---
 
-<script is:inline type="application/json" id="glossaire-index" set:html={json}></script>
+<script is:inline type="application/json" id="glossaire-index" data-chapitre={chapitre} set:html={json}></script>
 
 <script>
   import { activerSelection } from '../lib/glossaire-selection';
