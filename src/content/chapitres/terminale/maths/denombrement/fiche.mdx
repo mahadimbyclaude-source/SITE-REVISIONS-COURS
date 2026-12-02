@@ -1,0 +1,73 @@
+---
+titre: Fiche — Combinatoire et dénombrement
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Principe additif | ensembles disjoints : $\mathrm{Card}(A \cup B) = \mathrm{Card}(A) + \mathrm{Card}(B)$ |
+| Principe multiplicatif | choix successifs : $n_1 \times n_2 \times \dots \times n_k$ possibilités |
+| $k$-uplets de $E$ ($n$ éléments) | $n^k$ (ordre, répétitions possibles) |
+| Parties de $E$ | $2^n$ |
+| Arrangements | $\dfrac{n!}{(n - k)!} = n(n - 1)\cdots(n - k + 1)$ (ordre, sans répétition) |
+| Permutations | $n!$ |
+| Combinaisons | $\dbinom{n}{k} = \dfrac{n!}{k!\,(n - k)!}$ (sans ordre, sans répétition) |
+
+## Quel modèle ?
+
+| Situation | Modèle | Nombre |
+| --- | --- | --- |
+| Tirages successifs **avec** remise, code, mot | $k$-uplets | $n^k$ |
+| Tirages successifs **sans** remise, podium, classement | arrangements | $\dfrac{n!}{(n - k)!}$ |
+| Ranger $n$ objets, anagrammes (lettres distinctes) | permutations | $n!$ |
+| Tirages simultanés, comité, main de cartes | combinaisons | $\dbinom{n}{k}$ |
+
+## Coefficients binomiaux
+
+| Propriété | Formule |
+| --- | --- |
+| Valeurs particulières | $\dbinom{n}{0} = \dbinom{n}{n} = 1$, $\dbinom{n}{1} = n$, $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$ |
+| Symétrie | $\dbinom{n}{k} = \dbinom{n}{n - k}$ |
+| Relation de Pascal | $\dbinom{n - 1}{k - 1} + \dbinom{n - 1}{k} = \dbinom{n}{k}$ |
+| Somme d’une ligne | $\displaystyle\sum_{k=0}^{n} \binom{n}{k} = 2^n$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Dénombrer une situation">
+
+1. Décrire précisément un résultat (une liste ordonnée ? un ensemble ?).
+2. Se demander si l’ordre compte et si les répétitions sont permises.
+3. Découper en cas disjoints (on additionne) ou en étapes successives (on multiplie).
+
+</Bloc>
+
+<Bloc type="methode" titre="« Au moins un »">
+
+Passer par le complémentaire : nombre de « au moins un » = total − nombre de « aucun ». Exemple : mains de $5$ cartes parmi $32$ avec au moins un as : $\dbinom{32}{5} - \dbinom{28}{5}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="« Exactement » avec plusieurs catégories">
+
+On choisit séparément dans chaque catégorie et on multiplie. Exemple : exactement $2$ as dans une main de $5$ cartes parmi $32$ : $\dbinom{4}{2} \times \dbinom{28}{3}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Démontrer une égalité par le dénombrement">
+
+Compter un même ensemble de deux façons (relation de Pascal, somme $2^n$, $k\dbinom{n}{k} = n\dbinom{n - 1}{k - 1}$ en choisissant un comité et son président…).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Utiliser une combinaison alors que l’ordre compte (podium, code), ou l’inverse (comité, main de cartes).
+- Compter deux fois les mêmes objets en ajoutant un ordre artificiel : choisir « un premier, puis un second » membre d’un binôme donne $n(n - 1)$, alors qu’il y a $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$ binômes.
+- Additionner au lieu de multiplier : « et puis » (étapes successives) se multiplie, « ou » (cas disjoints) s’additionne.
+- Oublier que $0! = 1$, ou que l’ensemble vide est une partie.
+- Pour « au moins », oublier des cas en faisant un calcul direct : le complémentaire est plus sûr.
+
+</Bloc>

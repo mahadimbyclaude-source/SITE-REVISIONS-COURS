@@ -1,0 +1,314 @@
+---
+titre: Combinatoire et dénombrement
+ordre: 11
+description: Principes additif et multiplicatif, k-uplets, nombre de parties d’un ensemble, arrangements et permutations, factorielle, combinaisons et coefficients binomiaux, symétrie, relation et triangle de Pascal.
+---
+
+import SchemaArbreMenus from '../../../../../components/schemas/denombrement/ArbreMenus.astro';
+import SchemaQuadrillage from '../../../../../components/schemas/denombrement/Quadrillage.astro';
+
+{/*
+  Chapitre Combinatoire et dénombrement (Terminale, spécialité maths).
+  Plan : cardinal, principe additif, principe multiplicatif (produit cartésien), k-uplets (n^k),
+  parties d'un ensemble (2^n, démontré), arrangements et permutations (démontré), factorielle,
+  combinaisons (démontré), propriétés des coefficients binomiaux : symétrie, relation de Pascal
+  (démonstration combinatoire), triangle de Pascal, somme égale à 2^n (démontré).
+  Fil conducteur : se demander si l'ordre compte et si les répétitions sont permises.
+*/}
+
+## Compter avec méthode
+
+Dénombrer, c’est compter les éléments d’un ensemble fini sans les énumérer un par un. On note $\mathrm{Card}(E)$ le **cardinal** d’un ensemble fini $E$, c’est-à-dire son nombre d’éléments.
+
+<Bloc type="propriete" titre="Principe additif">
+
+Si $A$ et $B$ sont deux ensembles finis **disjoints** (sans élément commun), alors
+
+$$
+\mathrm{Card}(A \cup B) = \mathrm{Card}(A) + \mathrm{Card}(B).
+$$
+
+Plus généralement, si un ensemble est partagé en plusieurs parties disjointes, son cardinal est la somme des cardinaux des parties.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un mot de passe est formé de $3$ ou de $4$ chiffres. Il y a $10^3 = 1\,000$ mots de passe de $3$ chiffres et $10^4 = 10\,000$ de $4$ chiffres (on le justifie plus bas). Les deux cas sont disjoints : il y a $11\,000$ mots de passe.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Si $A$ et $B$ ne sont pas disjoints, on compte deux fois les éléments de $A \cap B$ : $\mathrm{Card}(A \cup B) = \mathrm{Card}(A) + \mathrm{Card}(B) - \mathrm{Card}(A \cap B)$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Produit cartésien">
+
+Le **produit cartésien** $E \times F$ est l’ensemble des couples $(x\,;\,y)$ avec $x \in E$ et $y \in F$. Plus généralement, $E_1 \times E_2 \times \dots \times E_k$ est l’ensemble des $k$-uplets $(x_1\,;\,x_2\,;\,\dots\,;\,x_k)$ avec $x_i \in E_i$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Principe multiplicatif">
+
+Si $E$ et $F$ sont finis, $\mathrm{Card}(E \times F) = \mathrm{Card}(E) \times \mathrm{Card}(F)$. Plus généralement :
+
+$$
+\mathrm{Card}(E_1 \times \dots \times E_k) = \mathrm{Card}(E_1) \times \dots \times \mathrm{Card}(E_k).
+$$
+
+Concrètement : si l’on fait une succession de choix, avec $n_1$ possibilités pour le premier, puis $n_2$ pour le deuxième (quel que soit le premier choix), etc., le nombre total de possibilités est $n_1 \times n_2 \times \dots \times n_k$.
+
+</Bloc>
+
+<SchemaArbreMenus />
+
+<Bloc type="remarque">
+
+Pourquoi multiplier ? Pour chacune des $n_1$ premières possibilités, on recommence les mêmes $n_2$ choix : on additionne $n_1$ fois le nombre $n_2$, ce qui fait $n_1 \times n_2$. Sur un arbre, chaque branche se divise en autant de sous-branches.
+
+</Bloc>
+
+## Les k-uplets
+
+<Bloc type="definition" titre="k-uplet">
+
+Soit $E$ un ensemble à $n$ éléments et $k$ un entier naturel non nul. Un **$k$-uplet** (ou $k$-liste) d’éléments de $E$ est une suite ordonnée $(x_1\,;\,\dots\,;\,x_k)$ de $k$ éléments de $E$, **non nécessairement distincts**. C’est un élément de $E^k = E \times \dots \times E$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Nombre de k-uplets">
+
+Le nombre de $k$-uplets d’un ensemble à $n$ éléments est $n^k$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par le principe multiplicatif : $\mathrm{Card}(E^k) = \mathrm{Card}(E) \times \dots \times \mathrm{Card}(E) = n^k$. On a $n$ choix pour chacune des $k$ positions, indépendamment des autres.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Un code de carte bancaire est un $4$-uplet de chiffres : il y en a $10^4 = 10\,000$.
+- On lance un dé $4$ fois et on note les résultats dans l’ordre : il y a $6^4 = 1\,296$ résultats possibles.
+- Il y a $26^3 = 17\,576$ « mots » de trois lettres, qu’ils aient un sens ou non.
+
+</Bloc>
+
+## Parties d’un ensemble
+
+<Bloc type="propriete" titre="Nombre de parties">
+
+Un ensemble à $n$ éléments possède $2^n$ parties (en comptant l’ensemble vide et l’ensemble lui-même).
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Notons $E = \{e_1\,;\,\dots\,;\,e_n\}$. À chaque partie $A$ de $E$, on associe le $n$-uplet $(x_1\,;\,\dots\,;\,x_n)$ où $x_i = 1$ si $e_i \in A$ et $x_i = 0$ sinon. Chaque partie donne un seul $n$-uplet de $\{0\,;\,1\}$, et chaque $n$-uplet de $\{0\,;\,1\}$ correspond à une seule partie : il y a donc autant de parties que de $n$-uplets de $\{0\,;\,1\}$, c’est-à-dire $2^n$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une pizzeria propose $5$ ingrédients à ajouter sur une base. Une pizza correspond à une partie de l’ensemble des ingrédients : il y a $2^5 = 32$ pizzas possibles (dont la base nature, qui correspond à la partie vide).
+
+</Bloc>
+
+## Arrangements et permutations
+
+<Bloc type="definition" titre="Factorielle">
+
+Pour tout entier naturel $n \geq 1$, on note $n! = 1 \times 2 \times \dots \times n$ (« factorielle $n$ »), et on pose $0! = 1$. Ainsi $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$, et $(n + 1)! = (n + 1) \times n!$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="k-uplets d’éléments distincts">
+
+Soit $E$ un ensemble à $n$ éléments et $k$ un entier avec $1 \leq k \leq n$. Le nombre de $k$-uplets d’éléments **distincts** de $E$ (on dit aussi **arrangements**) est
+
+$$
+n \times (n - 1) \times \dots \times (n - k + 1) = \frac{n!}{(n - k)!}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On choisit les éléments dans l’ordre : $n$ possibilités pour le premier, puis $n - 1$ pour le deuxième (il doit être différent du premier), …, puis $n - k + 1$ pour le $k$-ième (il reste $n - (k - 1)$ éléments non encore choisis). Le principe multiplicatif donne le produit $n(n - 1)\cdots(n - k + 1)$.
+
+En multipliant et en divisant par $(n - k)! = (n - k) \times \dots \times 1$, on complète le produit jusqu’à $1$ : on obtient $\dfrac{n!}{(n - k)!}$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Permutation">
+
+Une **permutation** d’un ensemble $E$ à $n$ éléments est un $n$-uplet d’éléments distincts de $E$ : c’est une façon de ranger tous les éléments de $E$ dans un ordre. Il y en a $n!$ (cas $k = n$ ci-dessus, avec $0! = 1$).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $10$ coureurs disputent une course. Le nombre de podiums possibles (or, argent, bronze) est $10 \times 9 \times 8 = 720$.
+- Le nombre d’anagrammes du mot MATHS (mots formés avec ses cinq lettres, toutes distinctes) est $5! = 120$.
+- Il y a $52! \approx 8,07 \times 10^{67}$ façons de mélanger un jeu de $52$ cartes : bien plus que le nombre d’atomes de la Terre.
+
+</Bloc>
+
+## Combinaisons
+
+<Bloc type="definition" titre="Combinaison">
+
+Soit $E$ un ensemble à $n$ éléments et $k$ un entier avec $0 \leq k \leq n$. Une **combinaison** de $k$ éléments de $E$ est une **partie** de $E$ à $k$ éléments : l’ordre ne compte pas, et il n’y a pas de répétition. Leur nombre est noté $\dbinom{n}{k}$, qui se lit « $k$ parmi $n$ » : c’est un **coefficient binomial**.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Calcul des coefficients binomiaux">
+
+$$
+\binom{n}{k} = \frac{n!}{k!\,(n - k)!} = \frac{n \times (n - 1) \times \dots \times (n - k + 1)}{k!}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On compte de deux façons les $k$-uplets d’éléments distincts de $E$. D’une part, il y en a $\dfrac{n!}{(n - k)!}$. D’autre part, pour en fabriquer un, on peut choisir d’abord la partie formée de ses $k$ éléments ($\dbinom{n}{k}$ possibilités), puis l’ordre dans lequel on les range ($k!$ possibilités). Donc
+
+$$
+\frac{n!}{(n - k)!} = \binom{n}{k} \times k!, \qquad \text{donc} \qquad \binom{n}{k} = \frac{n!}{k!\,(n - k)!}.
+$$
+
+Autrement dit : chaque combinaison correspond à $k!$ arrangements, qui ne diffèrent que par l’ordre ; on divise donc le nombre d’arrangements par $k!$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Choisir un comité de $3$ personnes parmi $10$ : $\dbinom{10}{3} = \dfrac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120$ comités. (Il y a $720$ podiums, mais chaque comité correspond à $3! = 6$ podiums.)
+- Au loto, on coche $5$ numéros parmi $49$ : $\dbinom{49}{5} = 1\,906\,884$ grilles.
+- Une main de $5$ cartes dans un jeu de $52$ : $\dbinom{52}{5} = 2\,598\,960$ mains.
+
+</Bloc>
+
+<Bloc type="methode" titre="Choisir le bon modèle">
+
+On se pose deux questions : **l’ordre compte-t-il ?** et **les répétitions sont-elles possibles ?**
+
+| | L’ordre compte | L’ordre ne compte pas |
+| --- | --- | --- |
+| Répétitions possibles | $k$-uplets : $n^k$ | (hors programme) |
+| Pas de répétition | arrangements : $\dfrac{n!}{(n - k)!}$ | combinaisons : $\dbinom{n}{k}$ |
+
+Les tirages **successifs avec remise** donnent des $k$-uplets, les tirages **successifs sans remise** des arrangements, et les tirages **simultanés** des combinaisons.
+
+</Bloc>
+
+## Propriétés des coefficients binomiaux
+
+<Bloc type="propriete" titre="Valeurs particulières et symétrie">
+
+Pour tout entier $n \geq 1$ et tout entier $k$ avec $0 \leq k \leq n$ :
+
+$$
+\binom{n}{0} = \binom{n}{n} = 1, \qquad \binom{n}{1} = n, \qquad \binom{n}{k} = \binom{n}{n - k}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Il n’y a qu’une partie à $0$ élément (l’ensemble vide) et une seule à $n$ éléments ($E$ lui-même), et $n$ parties à un élément.
+
+Pour la symétrie : choisir les $k$ éléments qu’on garde revient à choisir les $n - k$ éléments qu’on laisse. À chaque partie à $k$ éléments correspond une seule partie à $n - k$ éléments, son complémentaire, et réciproquement. (On peut aussi le voir sur la formule, qui est symétrique en $k$ et $n - k$.)
+
+</Bloc>
+
+<Bloc type="propriete" titre="Relation de Pascal">
+
+Pour tous entiers $n \geq 2$ et $1 \leq k \leq n - 1$ :
+
+$$
+\binom{n - 1}{k - 1} + \binom{n - 1}{k} = \binom{n}{k}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $E$ un ensemble à $n$ éléments, et $a$ un élément fixé de $E$. On partage les parties à $k$ éléments de $E$ en deux groupes disjoints :
+
+- celles qui **contiennent** $a$ : il reste à choisir leurs $k - 1$ autres éléments parmi les $n - 1$ éléments différents de $a$, soit $\dbinom{n - 1}{k - 1}$ parties ;
+- celles qui **ne contiennent pas** $a$ : on choisit leurs $k$ éléments parmi les $n - 1$ autres, soit $\dbinom{n - 1}{k}$ parties.
+
+Par le principe additif, le nombre total $\dbinom{n}{k}$ est la somme des deux.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Triangle de Pascal">
+
+La relation de Pascal permet de calculer les coefficients ligne par ligne : chacun est la somme des deux coefficients situés au-dessus de lui (juste au-dessus et à sa gauche).
+
+| $n \backslash k$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $0$ | $1$ | | | | | | |
+| $1$ | $1$ | $1$ | | | | | |
+| $2$ | $1$ | $2$ | $1$ | | | | |
+| $3$ | $1$ | $3$ | $3$ | $1$ | | | |
+| $4$ | $1$ | $4$ | $6$ | $4$ | $1$ | | |
+| $5$ | $1$ | $5$ | $10$ | $10$ | $5$ | $1$ | |
+| $6$ | $1$ | $6$ | $15$ | $20$ | $15$ | $6$ | $1$ |
+
+</Bloc>
+
+<Bloc type="propriete" titre="Somme d’une ligne">
+
+Pour tout entier naturel $n$ :
+
+$$
+\binom{n}{0} + \binom{n}{1} + \dots + \binom{n}{n} = \sum_{k=0}^{n} \binom{n}{k} = 2^n.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On compte les parties d’un ensemble à $n$ éléments de deux façons. On sait qu’il y en a $2^n$. En les classant selon leur nombre d’éléments $k$ (de $0$ à $n$), on obtient des groupes disjoints de $\dbinom{n}{k}$ parties chacun ; par le principe additif, le total est $\displaystyle\sum_{k=0}^{n} \binom{n}{k}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Chemins dans un quadrillage">
+
+On va du point $A$ au point $B$ en suivant les lignes d’un quadrillage de $4$ cases sur $3$, avec des pas d’une case vers la droite ($D$) ou vers le haut ($H$).
+
+<SchemaQuadrillage />
+
+Un chemin est une suite de $7$ lettres contenant $4$ fois $D$ et $3$ fois $H$. Il est entièrement déterminé par les positions des $3$ lettres $H$ parmi les $7$ : il y a $\dbinom{7}{3} = \dfrac{7 \times 6 \times 5}{6} = 35$ chemins.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Calculer avec Python">
+
+```python
+from math import factorial
+
+def combinaison(n, k):
+    return factorial(n) // (factorial(k) * factorial(n - k))
+
+print(combinaison(49, 5))   # 1906884
+```
+
+Le module `math` propose aussi directement `comb(n, k)` et `perm(n, k)` (nombre d’arrangements).
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Ne pas confondre $\dbinom{n}{k}$ (on choisit $k$ éléments sans ordre) et $\dfrac{n!}{(n - k)!}$ (on les choisit dans un ordre).
+- « Au moins un » se compte souvent plus facilement par le **complémentaire** : total moins « aucun ».
+- Le principe multiplicatif demande que le nombre de possibilités à chaque étape ne dépende pas des choix précédents.
+
+</Bloc>

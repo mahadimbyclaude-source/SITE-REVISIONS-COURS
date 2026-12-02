@@ -1,0 +1,61 @@
+---
+// Synthèse additive (lumières colorées sur fond noir) et synthèse soustractive (filtres ou encres sur fond blanc).
+// Les superpositions sont calculées par le navigateur (modes de fusion « screen » et « multiply »).
+import Schema from '../../Schema.astro';
+
+interface Props {
+  type: 'additive' | 'soustractive';
+}
+const { type } = Astro.props;
+const additive = type === 'additive';
+
+const R = 66;
+const centres = [
+  { x: 184, y: 100 },
+  { x: 256, y: 100 },
+  { x: 220, y: 162 },
+];
+const classes = additive ? ['s-c-rouge', 's-c-vert', 's-c-bleu'] : ['s-c-cyan', 's-c-magenta', 's-c-jaune'];
+
+// Étiquettes : couleur primaire seule, puis superpositions deux à deux, puis les trois.
+const etiquettes = additive
+  ? [
+      { x: 150, y: 82, t: 'rouge' },
+      { x: 290, y: 82, t: 'vert' },
+      { x: 220, y: 205, t: 'bleu', blanc: true },
+      { x: 220, y: 70, t: 'jaune' },
+      { x: 178, y: 148, t: 'magenta' },
+      { x: 262, y: 148, t: 'cyan' },
+      { x: 220, y: 124, t: 'blanc' },
+    ]
+  : [
+      { x: 150, y: 82, t: 'cyan' },
+      { x: 290, y: 82, t: 'magenta' },
+      { x: 220, y: 205, t: 'jaune' },
+      { x: 220, y: 70, t: 'bleu', blanc: true },
+      { x: 178, y: 148, t: 'vert' },
+      { x: 262, y: 148, t: 'rouge' },
+      { x: 220, y: 124, t: 'noir', blanc: true },
+    ];
+
+const legende = additive
+  ? String.raw`**Synthèse additive** : on superpose des lumières colorées sur un écran blanc dans le noir. Rouge et vert donnent du jaune, rouge et bleu du magenta, vert et bleu du cyan, et les trois ensemble du blanc. C’est ainsi que fonctionnent les écrans.`
+  : String.raw`**Synthèse soustractive** : on superpose des filtres (ou des encres) éclairés en lumière blanche. Chacun retire une partie de la lumière : cyan et magenta laissent du bleu, cyan et jaune du vert, magenta et jaune du rouge, et les trois ensemble ne laissent rien passer (noir). C’est ainsi que fonctionnent les imprimantes.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label={additive ? 'Trois disques de lumière rouge, verte et bleue qui se chevauchent sur fond noir ; jaune, magenta, cyan aux intersections deux à deux, blanc au centre.' : 'Trois disques cyan, magenta et jaune qui se chevauchent sur fond blanc ; bleu, rouge, vert aux intersections deux à deux, noir au centre.'}>
+    <g class="s-isoler">
+      {additive && <rect x="70" y="8" width="300" height="234" rx="12" class="s-c-noir" />}
+      {!additive && <rect x="70" y="8" width="300" height="234" rx="12" fill="#ffffff" stroke="var(--bord)" />}
+      {centres.map((c, i) => <circle cx={c.x} cy={c.y} r={R} class={`${classes[i]} ${additive ? 's-ecran' : 's-multiplier'}`} />)}
+    </g>
+    {
+      etiquettes.map((e) => (
+        <text x={e.x} y={e.y} font-size="12.5" text-anchor="middle" class="s-gras" style={e.blanc ? 'fill: #fff' : 'fill: #111'}>
+          {e.t}
+        </text>
+      ))
+    }
+  </svg>
+</Schema>

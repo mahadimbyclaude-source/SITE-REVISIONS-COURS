@@ -1,0 +1,47 @@
+---
+// Chemins dans un quadrillage : 4 pas vers la droite et 3 vers le haut, dans un ordre quelconque.
+import Schema from '../../Schema.astro';
+
+const C = 50; // côté d'une case
+const O = { x: 110, y: 205 }; // point A
+const LARGEUR = 4;
+const HAUTEUR = 3;
+const pas = ['D', 'D', 'H', 'D', 'H', 'H', 'D'];
+
+// Sommets successifs du chemin coloré.
+const sommets = pas.reduce(
+  (acc, p) => {
+    const [x, y] = acc[acc.length - 1];
+    return [...acc, p === 'D' ? [x + 1, y] : [x, y + 1]];
+  },
+  [[0, 0]] as number[][],
+);
+const P = ([x, y]: number[]) => `${O.x + x * C},${O.y - y * C}`;
+
+const legende = String.raw`Un chemin de $A$ à $B$ (en suivant les lignes, vers la droite ou vers le haut) compte $7$ pas, dont $3$ vers le haut. Il est déterminé par le choix des positions de ces $3$ pas parmi les $7$ : il y a $\binom{7}{3} = 35$ chemins.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Quadrillage de 4 cases sur 3, du point A en bas à gauche au point B en haut à droite ; un chemin en escalier est colorié.">
+    {Array.from({ length: LARGEUR + 1 }, (_, i) => <line class="s-trait" x1={O.x + i * C} y1={O.y} x2={O.x + i * C} y2={O.y - HAUTEUR * C} />)}
+    {Array.from({ length: HAUTEUR + 1 }, (_, j) => <line class="s-trait" x1={O.x} y1={O.y - j * C} x2={O.x + LARGEUR * C} y2={O.y - j * C} />)}
+    <polyline class="s-courbe" points={sommets.map(P).join(' ')} stroke-width="4" />
+    {
+      pas.map((p, k) => {
+        const [x, y] = sommets[k];
+        const cx = O.x + (x + (p === 'D' ? 0.5 : 0)) * C + (p === 'H' ? -14 : 0);
+        const cy = O.y - (y + (p === 'H' ? 0.5 : 0)) * C + (p === 'D' ? 18 : 5);
+        return (
+          <text x={cx} y={cy} font-size="13" text-anchor="middle" class="s-doux">
+            {p}
+          </text>
+        );
+      })
+    }
+    <circle class="s-point" cx={O.x} cy={O.y} r="5" />
+    <circle class="s-point" cx={O.x + LARGEUR * C} cy={O.y - HAUTEUR * C} r="5" />
+    <text x={O.x - 10} y={O.y + 20} font-size="16" class="s-variable" text-anchor="end">A</text>
+    <text x={O.x + LARGEUR * C + 10} y={O.y - HAUTEUR * C - 8} font-size="16" class="s-variable">B</text>
+    <text x="220" y="240" font-size="13" text-anchor="middle" class="s-doux">D : un pas vers la droite ; H : un pas vers le haut</text>
+  </svg>
+</Schema>

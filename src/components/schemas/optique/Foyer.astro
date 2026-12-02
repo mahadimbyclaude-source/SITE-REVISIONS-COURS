@@ -1,0 +1,43 @@
+---
+// Lentille convergente : des rayons parallèles à l'axe optique convergent au foyer image F′.
+import Schema from '../../Schema.astro';
+import Banc from './Banc.astro';
+import { banc, pointe } from './banc';
+
+const xO = 220;
+const yAxe = 120;
+const k = 40;
+const f = 2.5;
+const { X, Y } = banc(xO, yAxe, k);
+const xFin = 424;
+
+const rayons = [1.6, 0.8, -1.2].map((h) => {
+  const yL = Y(h);
+  const pente = (yAxe - yL) / (X(f) - xO);
+  return { yL, yFin: yL + pente * (xFin - xO) };
+});
+
+const legende = String.raw`Une lentille convergente dévie les rayons parallèles à son axe optique : ils convergent tous en un même point de l’axe, le **foyer image** $F'$. La distance $f' = OF'$ est la **distance focale** ; le foyer objet $F$ est le symétrique de $F'$ par rapport à $O$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Trois rayons parallèles à l’axe optique traversent une lentille convergente et se croisent au foyer image F prime.">
+    <Banc xO={xO} yAxe={yAxe} k={k} f={f} demiHauteur={92} />
+    {
+      rayons.map((r) => (
+        <g>
+          <line class="s-rayon" x1="20" y1={r.yL} x2={xO} y2={r.yL} />
+          <line class="s-rayon" x1={xO} y1={r.yL} x2={xFin} y2={r.yFin} />
+          <path class="s-pointe-rayon" d={pointe(20, r.yL, xO, r.yL, 0.45)} />
+          <path class="s-pointe-rayon" d={pointe(xO, r.yL, X(f), yAxe, 0.5)} />
+        </g>
+      ))
+    }
+    <line class="s-fleche" x1={xO + 4} y1={yAxe + 36} x2={X(f) - 4} y2={yAxe + 36} stroke-width="1.4" />
+    <path class="s-pointe" d={pointe(xO, yAxe + 36, X(f), yAxe + 36, 1, 7)} />
+    <path class="s-pointe" d={pointe(X(f), yAxe + 36, xO, yAxe + 36, 1, 7)} />
+    <text x={(xO + X(f)) / 2} y={yAxe + 54} font-size="14" text-anchor="middle"><tspan class="s-variable">f</tspan>′ = <tspan class="s-variable">OF</tspan>′</text>
+    <text x="20" y={yAxe + 20} font-size="12.5" class="s-doux">axe optique</text>
+    <text x={xO + 10} y={yAxe - 98} font-size="12.5" class="s-doux">lentille convergente</text>
+  </svg>
+</Schema>

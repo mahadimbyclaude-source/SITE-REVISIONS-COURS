@@ -1,0 +1,55 @@
+---
+titre: Fiche — Sommes de variables aléatoires et loi des grands nombres
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Linéarité de l’espérance | $E(X + Y) = E(X) + E(Y)$, $E(aX + b) = aE(X) + b$ (toujours) |
+| Variance d’une somme | $V(X + Y) = V(X) + V(Y)$ **si $X$ et $Y$ sont indépendantes** |
+| Variance et constantes | $V(aX + b) = a^2V(X)$ ; $V(X - Y) = V(X) + V(Y)$ si indépendantes |
+| Loi binomiale | $X = X_1 + \dots + X_n$ (Bernoulli) : $E(X) = np$, $V(X) = np(1 - p)$ |
+| Somme d’un échantillon | $E(S_n) = nE(X)$, $V(S_n) = nV(X)$, $\sigma(S_n) = \sqrt{n}\,\sigma(X)$ |
+| Moyenne d’un échantillon | $E(M_n) = E(X)$, $V(M_n) = \dfrac{V(X)}{n}$, $\sigma(M_n) = \dfrac{\sigma(X)}{\sqrt{n}}$ |
+| Bienaymé-Tchebychev | $P\big(\lvert X - \mu\rvert \geq \delta\big) \leq \dfrac{V(X)}{\delta^2}$ |
+| Concentration | $P\big(\lvert M_n - \mu\rvert \geq \delta\big) \leq \dfrac{V(X)}{n\,\delta^2}$ |
+| Loi des grands nombres | $\lim\limits_{n \to +\infty} P\big(\lvert M_n - \mu\rvert \geq \delta\big) = 0$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Espérance d’une somme">
+
+Décomposer la variable en somme de variables simples (par exemple des indicatrices valant $1$ ou $0$), puis additionner les espérances : pas besoin de la loi de la somme.
+
+</Bloc>
+
+<Bloc type="methode" titre="Variance d’une somme">
+
+Vérifier l’**indépendance**, puis additionner les variances, en multipliant chacune par le carré de son coefficient : $V(2X - 3Y) = 4V(X) + 9V(Y)$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Majorer une probabilité d’écart">
+
+Identifier l’espérance $\mu$ et la variance $V$, choisir $\delta$, puis écrire $P\big(\lvert X - \mu\rvert \geq \delta\big) \leq \dfrac{V}{\delta^2}$. Pour un événement « hors d’un intervalle centré sur $\mu$ », c’est direct ; pour « dans l’intervalle », passer au complémentaire : $P\big(\lvert X - \mu\rvert < \delta\big) \geq 1 - \dfrac{V}{\delta^2}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Taille d’échantillon">
+
+Résoudre $\dfrac{V}{n\,\delta^2} \leq \alpha$, soit $n \geq \dfrac{V}{\alpha\,\delta^2}$. Pour une proportion inconnue, utiliser $p(1 - p) \leq \dfrac{1}{4}$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Additionner les variances de variables qui ne sont pas indépendantes : $V(2X) = 4V(X)$, pas $2V(X)$.
+- Soustraire les variances : $V(X - Y) = V(X) + V(Y)$ pour des variables indépendantes.
+- Confondre variance et écart-type dans l’inégalité de Bienaymé-Tchebychev (c’est la **variance** au numérateur).
+- Croire que l’inégalité donne une valeur approchée : ce n’est qu’une majoration, souvent grossière.
+- Oublier que l’inégalité porte sur un écart **large** ($\geq \delta$) autour de l’espérance : il faut se ramener à un intervalle centré sur $\mu$.
+
+</Bloc>

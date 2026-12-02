@@ -47,3 +47,32 @@ export function anglesAuHasard(n: number, graine = 1): number[] {
   const alea = generateur(graine);
   return Array.from({ length: n }, () => Math.round(alea() * 180));
 }
+
+/**
+ * Repère pour tracer des courbes : `origine` est la position de l'origine dans le SVG,
+ * `ux` et `uy` le nombre de pixels par unité sur chaque axe (l'axe des ordonnées monte).
+ */
+export function repere(origine: Point, ux: number, uy: number) {
+  const X = (x: number) => arrondi(origine.x + x * ux);
+  const Y = (y: number) => arrondi(origine.y - y * uy);
+  return {
+    X,
+    Y,
+    /** Chemin SVG de la courbe de `f` entre `a` et `b` (`n` segments). */
+    courbe(f: (x: number) => number, a: number, b: number, n = 80) {
+      return Array.from({ length: n + 1 }, (_, k) => {
+        const x = a + ((b - a) * k) / n;
+        return `${k === 0 ? 'M' : 'L'} ${X(x)},${Y(f(x))}`;
+      }).join(' ');
+    },
+    /** Domaine compris entre les courbes de `bas` et de `haut`, pour x entre `a` et `b` (chemin fermé). */
+    domaine(bas: (x: number) => number, haut: (x: number) => number, a: number, b: number, n = 80) {
+      const pts = (f: (x: number) => number, sens: 1 | -1) =>
+        Array.from({ length: n + 1 }, (_, k) => {
+          const x = sens === 1 ? a + ((b - a) * k) / n : b - ((b - a) * k) / n;
+          return `${X(x)},${Y(f(x))}`;
+        });
+      return `M ${[...pts(haut, 1), ...pts(bas, -1)].join(' L ')} Z`;
+    },
+  };
+}

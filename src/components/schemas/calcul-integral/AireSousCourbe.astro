@@ -1,0 +1,27 @@
+---
+// Intégrale d'une fonction positive = aire du domaine sous la courbe, entre x = a et x = b.
+import Schema from '../../Schema.astro';
+import Axes from './Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 1.3 + 0.55 * Math.sin(1.15 * x - 0.4) + 0.17 * x;
+const r = repere({ x: 40, y: 215 }, 62, 60);
+const a = 1;
+const b = 5;
+
+const legende = String.raw`Le domaine colorié est limité par la courbe $\mathcal{C}_f$, l’axe des abscisses et les droites d’équations $x = a$ et $x = b$. Son aire, en unités d’aire, est l’intégrale $\int_a^b f(x)\,\mathrm{d}x$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Courbe d’une fonction positive ; le domaine situé sous la courbe, entre les abscisses a et b, est colorié.">
+    <path class="s-aire" d={r.domaine(() => 0, f, a, b)} />
+    <line class="s-pointille" x1={r.X(a)} y1={r.Y(0)} x2={r.X(a)} y2={r.Y(f(a))} />
+    <line class="s-pointille" x1={r.X(b)} y1={r.Y(0)} x2={r.X(b)} y2={r.Y(f(b))} />
+    <Axes id="ci-aire-fleche" x1={28} x2={430} y1={228} y2={22} ox={40} oy={215} />
+    <path class="s-courbe" d={r.courbe(f, 0.15, 6.1)} />
+    <text x={r.X(a)} y="234" font-size="15" text-anchor="middle" class="s-variable">a</text>
+    <text x={r.X(b)} y="234" font-size="15" text-anchor="middle" class="s-variable">b</text>
+    <text x={r.X(3)} y={r.Y(0.75)} font-size="15" text-anchor="middle" class="s-gras">aire</text>
+    <text x={r.X(5.55)} y={r.Y(f(5.55)) - 14} font-size="16"><tspan class="s-variable">C</tspan><tspan dy="4" font-size="11" class="s-variable">f</tspan></text>
+  </svg>
+</Schema>

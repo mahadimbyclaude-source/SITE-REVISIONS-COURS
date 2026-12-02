@@ -1,0 +1,56 @@
+---
+// Le modèle de l'œil : le cristallin (lentille de vergence variable) forme l'image sur la rétine.
+// En haut : objet très éloigné, cristallin peu bombé. En bas : objet proche, cristallin plus bombé.
+import Schema from '../../Schema.astro';
+import { pointe } from './banc';
+
+const XC = 165; // cristallin
+const XR = 335; // rétine (fond de l'œil)
+const lignes = [
+  { cy: 84, epaisseur: 5, titre: 'Objet très éloigné : cristallin peu bombé', source: null as number | null },
+  { cy: 216, epaisseur: 11, titre: 'Objet proche : cristallin plus bombé', source: 48 },
+];
+const H = 22; // hauteur des rayons sur le cristallin
+
+// Contour de l'œil (ellipse) et rétine (arc du fond).
+const oeil = (cy: number) => `M ${XC - 14},${cy} A 92 50 0 1 0 ${XC - 14 + 184},${cy} A 92 50 0 1 0 ${XC - 14},${cy} Z`;
+const retine = (cy: number) => {
+  const cx = XC - 14 + 92;
+  const a = (Math.PI * 40) / 180;
+  const p = (s: number) => `${(cx + 92 * Math.cos(s * a)).toFixed(1)},${(cy + 50 * Math.sin(s * a)).toFixed(1)}`;
+  return `M ${p(-1)} A 92 50 0 0 1 ${p(1)}`;
+};
+
+const legende = String.raw`L’œil se modélise par une lentille convergente, le **cristallin**, et un écran, la **rétine**, placé à une distance fixe. Pour qu’un objet proche donne encore une image nette sur la rétine, le cristallin se bombe : sa vergence augmente. C’est l’**accommodation**.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 276" role="img" aria-label="Deux yeux schématisés. En haut, des rayons parallèles venant de loin convergent sur la rétine à travers un cristallin mince. En bas, des rayons issus d’un point proche convergent sur la rétine à travers un cristallin plus épais.">
+    {
+      lignes.map((l) => (
+        <g>
+          <text x="14" y={l.cy - 62} font-size="13" class="s-gras">{l.titre}</text>
+          <path class="s-cadre" d={oeil(l.cy)} style="fill: var(--fond-doux)" />
+          <path class="s-arete" d={retine(l.cy)} stroke-width="4" style="stroke: #c0392b" />
+          {[1, -1].map((s) => {
+            const yL = l.cy - s * H;
+            const x0 = l.source === null ? 20 : l.source;
+            const y0 = l.source === null ? yL : l.cy;
+            return (
+              <g>
+                <polyline class="s-rayon" points={`${x0},${y0} ${XC},${yL} ${XR},${l.cy}`} />
+                <path class="s-pointe-rayon" d={pointe(x0, y0, XC, yL, 0.55)} />
+              </g>
+            );
+          })}
+          <ellipse class="s-cadre" cx={XC} cy={l.cy} rx={l.epaisseur} ry="27" />
+          {l.source !== null && <circle class="s-point" cx={l.source} cy={l.cy} r="3.5" />}
+          <circle class="s-point" cx={XR} cy={l.cy} r="3.5" />
+        </g>
+      ))
+    }
+    <text x={XC} y={lignes[0].cy + 44} font-size="12.5" text-anchor="middle" class="s-doux">cristallin</text>
+    <text x={XR + 8} y={lignes[0].cy - 30} font-size="12.5" style="fill: #c0392b">rétine</text>
+    <text x={lignes[1].source! - 6} y={lignes[1].cy + 18} font-size="14" class="s-variable">A</text>
+  </svg>
+</Schema>

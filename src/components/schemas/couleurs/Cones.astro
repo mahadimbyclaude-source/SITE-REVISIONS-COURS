@@ -1,0 +1,41 @@
+---
+// Sensibilité des trois types de cônes en fonction de la longueur d'onde (modèle simplifié).
+import Schema from '../../Schema.astro';
+import Axes from '../calcul-integral/Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+// x : longueur d'onde en centaines de nm à partir de 400 nm (0 ↔ 400 nm, 3 ↔ 700 nm).
+const r = repere({ x: 50, y: 200 }, 115, 150);
+const gauss = (pic: number, largeur: number) => (lambda: number) => Math.exp(-(((lambda - pic) / largeur) ** 2) / 2);
+const cones = [
+  { nom: 'S', pic: 440, largeur: 24, classe: 's-r-bleu', texte: 's-p-bleu', etiquette: 'cônes S (« bleus »)' },
+  { nom: 'M', pic: 535, largeur: 42, classe: 's-r-vert', texte: 's-p-vert', etiquette: 'cônes M (« verts »)' },
+  { nom: 'L', pic: 565, largeur: 46, classe: 's-r-rouge', texte: 's-p-rouge', etiquette: 'cônes L (« rouges »)' },
+].map((c) => {
+  const f = gauss(c.pic, c.largeur);
+  return { ...c, d: r.courbe((x) => f(400 + 100 * x), 0, 3, 120) };
+});
+const graduations = [400, 500, 600, 700];
+
+const legende = String.raw`La rétine contient trois types de cônes, chacun sensible à une partie du spectre : les cônes S (courtes longueurs d’onde, vers $440$ nm), M (vers $535$ nm) et L (vers $565$ nm). Une lumière est perçue selon la façon dont elle stimule ces trois types de cônes : c’est la **vision trichromatique**.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Trois courbes en cloche de sensibilité des cônes, centrées vers 440, 535 et 565 nanomètres.">
+    <Axes id="coul-cones-fleche" x1={44} x2={420} y1={208} y2={30} ox={50} oy={200} />
+    {cones.map((c) => <path class={c.classe} d={c.d} stroke-width="3" />)}
+    {
+      graduations.map((g) => (
+        <g>
+          <line class="s-axe" x1={r.X((g - 400) / 100)} y1="200" x2={r.X((g - 400) / 100)} y2="206" />
+          <text x={r.X((g - 400) / 100)} y="221" font-size="12" text-anchor="middle">{g}</text>
+        </g>
+      ))
+    }
+    <text x="420" y="240" font-size="12" text-anchor="end" class="s-doux">longueur d’onde (nm)</text>
+    <text x="58" y="26" font-size="12" class="s-doux">sensibilité</text>
+    <text x={r.X(0.1)} y={r.Y(1) - 8} font-size="12.5" class={cones[0].texte} text-anchor="start">{cones[0].etiquette}</text>
+    <text x={r.X(1.25)} y={r.Y(1) - 22} font-size="12.5" class={cones[1].texte} text-anchor="middle">{cones[1].etiquette}</text>
+    <text x={r.X(1.9)} y={r.Y(1) - 8} font-size="12.5" class={cones[2].texte} text-anchor="start">{cones[2].etiquette}</text>
+  </svg>
+</Schema>

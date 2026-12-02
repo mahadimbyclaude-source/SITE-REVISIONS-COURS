@@ -1,0 +1,41 @@
+---
+// Filtres successifs : la lumière blanche traverse un filtre cyan puis un filtre magenta → il reste le bleu.
+import Schema from '../../Schema.astro';
+import { pointe } from '../optique/banc';
+
+const Y = { rouge: 92, vert: 112, bleu: 132 };
+const F1 = 150; // filtre cyan
+const F2 = 278; // filtre magenta
+const segments: [keyof typeof Y, number, number][] = [
+  ['rouge', 24, F1],
+  ['vert', 24, F1],
+  ['bleu', 24, F1],
+  ['vert', F1 + 12, F2],
+  ['bleu', F1 + 12, F2],
+  ['bleu', F2 + 12, 410],
+];
+
+const legende = String.raw`Un filtre coloré **transmet** la lumière de sa couleur et **absorbe** le reste. Le filtre cyan absorbe le rouge et laisse passer le vert et le bleu ; le filtre magenta absorbe ensuite le vert. Il ne reste que le bleu : chaque filtre « soustrait » une couleur.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Trois faisceaux rouge, vert et bleu arrivent sur un filtre cyan ; seuls le vert et le bleu le traversent ; puis un filtre magenta ne laisse passer que le bleu.">
+    {
+      segments.map(([c, a, b]) => (
+        <g>
+          <line class={`s-r-${c}`} x1={a} y1={Y[c]} x2={b - 4} y2={Y[c]} />
+          <path class={`s-p-${c}`} d={pointe(a, Y[c], b, Y[c], 1, 10)} />
+        </g>
+      ))
+    }
+    <rect x={F1} y="66" width="12" height="92" rx="2" class="s-c-cyan s-filtre" />
+    <rect x={F2} y="66" width="12" height="92" rx="2" class="s-c-magenta s-filtre" />
+    <text x="70" y="60" font-size="12.5" text-anchor="middle" class="s-doux">lumière blanche</text>
+    <text x={F1 + 6} y="182" font-size="12.5" text-anchor="middle" class="s-gras">filtre cyan</text>
+    <text x={F1 + 6} y="198" font-size="12" text-anchor="middle" class="s-doux">absorbe le rouge</text>
+    <text x={F2 + 6} y="182" font-size="12.5" text-anchor="middle" class="s-gras">filtre magenta</text>
+    <text x={F2 + 6} y="198" font-size="12" text-anchor="middle" class="s-doux">absorbe le vert</text>
+    <text x="360" y="118" font-size="13" text-anchor="middle" class="s-p-bleu s-gras">bleu</text>
+    <text x="218" y="60" font-size="12.5" text-anchor="middle" class="s-doux">vert + bleu</text>
+  </svg>
+</Schema>

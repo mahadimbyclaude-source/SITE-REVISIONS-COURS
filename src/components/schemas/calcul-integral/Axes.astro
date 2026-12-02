@@ -1,0 +1,24 @@
+---
+// Axes d'un graphique (avec flèches) : à placer dans le <svg> d'un schéma.
+interface Props {
+  /** Identifiant unique du marqueur de flèche (un par schéma). */
+  id: string;
+  x1: number;
+  x2: number;
+  y1: number;
+  y2: number;
+  /** Position de l'origine dans le SVG. */
+  ox: number;
+  oy: number;
+}
+const { id, x1, x2, y1, y2, ox, oy } = Astro.props;
+---
+
+<defs>
+  <marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0,0 L 8,4 L 0,8 Z" class="s-doux" />
+  </marker>
+</defs>
+<line class="s-axe" x1={x1} y1={oy} x2={x2} y2={oy} marker-end={`url(#${id})`} />
+<line class="s-axe" x1={ox} y1={y1} x2={ox} y2={y2} marker-end={`url(#${id})`} />
+<text x={ox - 8} y={oy + 16} font-size="13" text-anchor="end" class="s-doux">O</text>

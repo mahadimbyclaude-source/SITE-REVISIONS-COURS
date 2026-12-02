@@ -1,0 +1,70 @@
+---
+titre: Fiche — Couleurs et vision
+---
+
+import SchemaCercleChromatique from '../../../../../components/schemas/couleurs/CercleChromatique.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Domaine visible | longueurs d’onde de $400$ nm (violet) à $800$ nm (rouge) environ |
+| Lumière blanche | mélange de toutes les radiations visibles |
+| Vision | trois types de cônes (S, M, L) ; la couleur perçue dépend de leurs trois stimulations |
+| Synthèse additive | lumières : rouge + vert = jaune, rouge + bleu = magenta, vert + bleu = cyan, les trois = blanc |
+| Synthèse soustractive | filtres, encres : cyan et magenta → bleu, cyan et jaune → vert, magenta et jaune → rouge, les trois → noir |
+| Complémentaires | deux couleurs dont la somme donne du blanc : rouge et cyan, vert et magenta, bleu et jaune |
+| Filtre | transmet sa couleur, absorbe sa complémentaire |
+| Objet éclairé | couleur perçue = lumière diffusée = lumière reçue − lumière absorbée |
+| Solution | couleur complémentaire de la couleur absorbée |
+
+</div>
+
+<SchemaCercleChromatique />
+
+## Pourquoi ces règles ?
+
+- **Trois primaires** : l’œil n’a que trois types de cônes ; trois lumières (rouge, verte, bleue) qui stimulent chacune surtout un type de cônes suffisent à reproduire les stimulations de presque toutes les couleurs.
+- **Additive** : superposer des lumières additionne leurs stimulations. Rouge (cônes L) + vert (cônes M) stimule L et M comme une lumière jaune.
+- **Soustractive** : un filtre ou une encre ne crée pas de lumière, il en retire. Le cyan (vert + bleu) retire le rouge, le magenta (rouge + bleu) retire le vert : ensemble, il ne reste que le bleu.
+- **Objets** : un objet ne peut diffuser que la lumière qu’il reçoit. Sous une lumière qui ne contient pas sa couleur, il paraît noir.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Décomposer en primaires">
+
+Tout écrire avec rouge, vert et bleu : blanc = rouge + vert + bleu ; jaune = rouge + vert ; magenta = rouge + bleu ; cyan = vert + bleu. Puis additionner (lumières) ou retirer (filtres, objets).
+
+</Bloc>
+
+<Bloc type="methode" titre="Lumière transmise par des filtres successifs">
+
+Partir de la lumière incidente, puis, à chaque filtre, ne garder que les primaires qu’il transmet. Exemple : blanc → filtre jaune (garde rouge + vert) → filtre cyan (garde vert) : il reste du vert.
+
+</Bloc>
+
+<Bloc type="methode" titre="Couleur d’un objet éclairé">
+
+Ce que l’objet diffuse en lumière blanche, c’est sa couleur ; il absorbe le reste. Sous un autre éclairage, garder seulement les primaires à la fois reçues et diffusées.
+
+</Bloc>
+
+<Bloc type="methode" titre="Couleur d’une solution">
+
+Repérer le maximum du spectre d’absorption, en déduire la couleur absorbée, puis lire sa complémentaire sur le cercle chromatique.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Confondre synthèse additive (lumières) et synthèse soustractive (peintures, encres, filtres) : jaune et bleu donnent du blanc en lumière, mais pas en peinture.
+- Croire qu’un filtre colore la lumière : il ne fait qu’en retirer.
+- Oublier que la couleur d’un objet dépend de la lumière qui l’éclaire.
+- Penser qu’une couleur perçue correspond toujours à une seule longueur d’onde : le jaune d’un écran est un mélange de rouge et de vert.
+- Dire qu’une solution « a la couleur de ce qu’elle absorbe » : elle a la couleur **complémentaire**.
+
+</Bloc>

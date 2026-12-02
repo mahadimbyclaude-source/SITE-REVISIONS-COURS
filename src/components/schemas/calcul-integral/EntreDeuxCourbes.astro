@@ -1,0 +1,27 @@
+---
+// Aire entre la droite y = x et la parabole y = x² sur [0 ; 1].
+import Schema from '../../Schema.astro';
+import Axes from './Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => x * x;
+const g = (x: number) => x;
+const r = repere({ x: 120, y: 220 }, 150, 150);
+
+const legende = String.raw`Sur $\interff{0}{1}$, la droite d’équation $y = x$ est au-dessus de la parabole d’équation $y = x^2$. L’aire du domaine colorié est $\int_0^1 \left(x - x^2\right)\mathrm{d}x = \frac{1}{6}$ unité d’aire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="La droite d’équation y = x et la parabole d’équation y = x au carré ; le domaine compris entre elles, pour x entre 0 et 1, est colorié.">
+    <path class="s-aire" d={r.domaine(f, g, 0, 1)} />
+    <line class="s-pointille" x1={r.X(1)} y1={r.Y(0)} x2={r.X(1)} y2={r.Y(1)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(1)} x2={r.X(1)} y2={r.Y(1)} />
+    <Axes id="ci-deux-fleche" x1={96} x2={360} y1={236} y2={14} ox={120} oy={220} />
+    <path class="s-courbe-2" d={r.courbe(f, -0.12, 1.13)} />
+    <path class="s-courbe" d={r.courbe(g, -0.12, 1.3, 2)} />
+    <text x={r.X(1)} y={r.Y(0) + 18} font-size="14" text-anchor="middle">1</text>
+    <text x={r.X(0) - 8} y={r.Y(1) + 5} font-size="14" text-anchor="end">1</text>
+    <text x={r.X(0.55) - 10} y={r.Y(0.72)} font-size="15" text-anchor="end"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan></text>
+    <text x={r.X(1) + 14} y={r.Y(0.78)} font-size="15"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan>²</text>
+  </svg>
+</Schema>

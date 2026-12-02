@@ -1,0 +1,338 @@
+---
+titre: Lentilles minces et images
+ordre: 2
+description: Lentille mince convergente, foyers, distance focale et vergence, construction d’une image avec les rayons particuliers, relation de conjugaison et grandissement démontrés avec des triangles semblables, image réelle ou virtuelle, loupe, appareil photo et modèle de l’œil. Chaque formule est expliquée et illustrée par un schéma.
+---
+
+import SchemaFoyer from '../../../../../components/schemas/optique/Foyer.astro';
+import SchemaConstruction from '../../../../../components/schemas/optique/Construction.astro';
+import SchemaTriangles from '../../../../../components/schemas/optique/Triangles.astro';
+import SchemaLoupe from '../../../../../components/schemas/optique/Loupe.astro';
+import SchemaOeil from '../../../../../components/schemas/optique/Oeil.astro';
+
+{/*
+  Chapitre Lentilles minces et images (Première, spécialité physique-chimie).
+  Plan : à quoi sert une lentille, lentille mince convergente (foyers, distance focale,
+  vergence), les trois rayons particuliers, construction d'une image, mesures algébriques,
+  démonstration de la relation de conjugaison et du grandissement (triangles semblables),
+  utilisation des formules, les trois situations (appareil photo, projecteur, loupe),
+  modèle de l'œil et accommodation, synthèse.
+  Chaque formule est d'abord justifiée par un raisonnement, puis encadrée.
+*/}
+
+## À quoi sert une lentille ?
+
+Une loupe grossit, un appareil photo forme une image nette sur son capteur, un vidéoprojecteur projette une image géante sur un mur, et nos yeux forment une image du monde sur la rétine. Dans tous les cas, l’élément essentiel est une **lentille** : un morceau de verre (ou de matière transparente) aux faces bombées.
+
+Comment une lentille agit-elle ? En Seconde, on a vu que la lumière qui traverse la surface entre deux milieux transparents change de direction : c’est la **réfraction**. Les faces d’une lentille sont courbées de façon que les rayons soient déviés d’autant plus qu’ils passent loin du centre. Le résultat est remarquable : des rayons qui partent d’un même point se retrouvent en un même point après la lentille. C’est ce qui permet de former des **images**.
+
+## La lentille mince convergente
+
+<Bloc type="definition" titre="Lentille mince convergente">
+
+Une **lentille convergente** est plus épaisse au centre qu’au bord. Elle est dite **mince** si son épaisseur est petite devant les rayons de courbure de ses faces. On la représente par un segment terminé par deux flèches tournées vers l’extérieur.
+
+- Son **axe optique** est la droite perpendiculaire à la lentille qui passe par son centre.
+- Son **centre optique** $O$ est le point de la lentille situé sur l’axe optique.
+
+</Bloc>
+
+<Bloc type="definition" titre="Foyers et distance focale">
+
+- Des rayons qui arrivent **parallèlement à l’axe optique** convergent, après la lentille, en un point de l’axe : le **foyer image** $F'$.
+- Le **foyer objet** $F$ est le symétrique de $F'$ par rapport à $O$.
+- La **distance focale** est la distance $f' = OF'$, en mètres (ou en centimètres).
+
+</Bloc>
+
+<SchemaFoyer />
+
+<Bloc type="remarque" titre="Pourquoi parle-t-on de « foyer » ?">
+
+Les rayons du Soleil arrivent pratiquement parallèles. Une loupe les concentre en un petit point, où la chaleur est assez forte pour enflammer une feuille de papier : ce point est le foyer image (en latin, *focus* veut dire « le feu »).
+
+</Bloc>
+
+Plus une lentille est bombée, plus elle dévie les rayons, et plus ils convergent près d’elle : sa distance focale est courte. Pour mesurer la « puissance » d’une lentille, on utilise donc l’**inverse** de la distance focale : un grand nombre pour une lentille très convergente.
+
+<Bloc type="propriete" titre="Vergence">
+
+La **vergence** $C$ d’une lentille est l’inverse de sa distance focale :
+
+$$
+C = \frac{1}{f'}
+$$
+
+- $f'$ : distance focale, **en mètres** ;
+- $C$ : vergence, en **dioptries** (symbole $\delta$), avec $1\ \delta = 1\ \text{m}^{-1}$.
+
+Une lentille convergente a une vergence positive.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une loupe de distance focale $f' = 10$ cm $= 0,10$ m a une vergence $C = \dfrac{1}{0,10} = 10\ \delta$. Une lentille deux fois plus bombée, de distance focale $5$ cm, a une vergence de $20\ \delta$ : elle est deux fois plus convergente.
+
+</Bloc>
+
+<Bloc type="attention" titre="Toujours convertir en mètres">
+
+La dioptrie est l’inverse du **mètre**. Avec $f' = 25$ cm, il faut écrire $C = \dfrac{1}{0,25} = 4\ \delta$, et surtout pas $\dfrac{1}{25}$.
+
+</Bloc>
+
+## Trois rayons pour tout construire
+
+Une lentille agit sur tous les rayons qui la traversent, mais trois d’entre eux ont un trajet très simple à tracer. Ils suffisent pour construire n’importe quelle image.
+
+<Bloc type="propriete" titre="Les trois rayons particuliers">
+
+1. Un rayon qui passe par le **centre optique** $O$ n’est **pas dévié**.
+2. Un rayon qui arrive **parallèle à l’axe optique** ressort en passant par le **foyer image** $F'$.
+3. Un rayon qui passe par le **foyer objet** $F$ ressort **parallèle à l’axe optique**.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi ces trois règles ?">
+
+- **Rayon 1** : au voisinage de son centre, une lentille mince ressemble à une fine lame de verre à faces parallèles. Un rayon qui la traverse en ressort parallèle à lui-même, et le décalage est négligeable puisque la lentille est mince.
+- **Rayon 2** : c’est la définition même du foyer image.
+- **Rayon 3** : la lumière peut toujours parcourir un trajet dans les deux sens (principe du retour inverse de la lumière). Un rayon parallèle à l’axe qui arriverait par la droite ressortirait en passant par $F$ ; en parcourant ce trajet à l’envers, un rayon qui passe par $F$ ressort parallèle à l’axe.
+
+</Bloc>
+
+## Construire l’image d’un objet
+
+On s’intéresse à un objet plan $AB$, perpendiculaire à l’axe optique, avec $A$ sur l’axe. Chaque point de l’objet envoie de la lumière dans toutes les directions. La lentille fait converger les rayons issus de $B$ en un point $B'$ : c’est l’**image** de $B$. Si l’on place un écran en $B'$, on y voit un point lumineux net.
+
+<SchemaConstruction />
+
+<Bloc type="methode" titre="Construire l’image A′B′">
+
+1. Tracer l’axe optique, la lentille, et placer $O$, $F$ et $F'$ à l’échelle.
+2. Tracer l’objet $AB$ (une flèche partant de l’axe).
+3. Depuis $B$, tracer **deux** des trois rayons particuliers (le troisième sert de vérification). Leur point d’intersection est $B'$.
+4. L’image $A'$ de $A$ est sur l’axe, à la verticale de $B'$ : l’image $A'B'$ est perpendiculaire à l’axe, comme l’objet.
+
+</Bloc>
+
+<Bloc type="definition" titre="Image réelle, image virtuelle">
+
+- L’image est **réelle** si les rayons se croisent réellement en $B'$, après la lentille : on peut l’observer sur un écran.
+- L’image est **virtuelle** si ce sont seulement les **prolongements** des rayons qui se croisent (on le verra avec la loupe) : on ne peut pas la recueillir sur un écran, mais on la voit en regardant à travers la lentille.
+
+</Bloc>
+
+## Mesurer avec des signes : les mesures algébriques
+
+Sur le schéma, l’objet est à gauche de la lentille et l’image à droite ; l’objet est vers le haut et l’image vers le bas. Pour traduire ces informations dans les calculs, on donne un **signe** aux distances.
+
+<Bloc type="definition" titre="Mesure algébrique">
+
+On oriente l’axe optique dans le sens de propagation de la lumière (de gauche à droite), et l’axe vertical vers le haut. La **mesure algébrique** $\overline{OA}$ est la distance $OA$ précédée :
+
+- du signe $+$ si l’on va de $O$ vers $A$ dans le sens de l’axe ;
+- du signe $-$ sinon.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Sur le schéma de construction ($f' = 2$ cm) : l’objet est $3$ cm **avant** la lentille, donc $\overline{OA} = -3$ cm ; l’image est $6$ cm **après**, donc $\overline{OA'} = +6$ cm ; $\overline{OF'} = f' = +2$ cm et $\overline{OF} = -2$ cm. L’objet monte de $1$ cm, donc $\overline{AB} = +1$ cm ; l’image descend de $2$ cm, donc $\overline{A'B'} = -2$ cm.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Pour un objet réel placé avant la lentille, $\overline{OA}$ est toujours **négatif**. C’est l’erreur la plus fréquente dans les calculs : oublier ce signe moins.
+
+</Bloc>
+
+## Pourquoi la relation de conjugaison ?
+
+Construire l’image sur un schéma est instructif, mais peu précis. On veut une **formule** qui donne directement la position de l’image. Pour la trouver, on lit sur la construction deux paires de triangles semblables.
+
+**Première paire : le rayon qui passe par $O$.**
+
+<SchemaTriangles paire="O" />
+
+Les triangles $OAB$ et $OA'B'$ sont semblables. Le rapport des tailles est donc égal au rapport des distances à la lentille :
+
+$$
+\frac{A'B'}{AB} = \frac{OA'}{OA}.
+$$
+
+C’est déjà un résultat important : l’image est d’autant plus grande qu’elle est loin de la lentille. En mesures algébriques, $\overline{A'B'}$ et $\overline{AB}$ sont de signes contraires, et $\overline{OA'}$ et $\overline{OA}$ aussi, donc $\dfrac{\overline{A'B'}}{\overline{AB}} = \dfrac{\overline{OA'}}{\overline{OA}}$.
+
+**Deuxième paire : le rayon parallèle à l’axe.**
+
+<SchemaTriangles paire="F" />
+
+Les triangles $F'OI$ et $F'A'B'$ sont semblables, avec $OI = AB$. Donc :
+
+$$
+\frac{A'B'}{AB} = \frac{F'A'}{OF'} = \frac{OA' - OF'}{OF'}.
+$$
+
+**On égale les deux expressions du même rapport.** En mesures algébriques (on écrit $\overline{F'A'} = \overline{OA'} - \overline{OF'}$, relation de Chasles) :
+
+$$
+\frac{\overline{OA'}}{\overline{OA}} = \frac{\overline{OA'} - \overline{OF'}}{\overline{OF'}}.
+$$
+
+On divise les deux membres par $\overline{OA'}$, qui n’est pas nul :
+
+$$
+\frac{1}{\overline{OA}} = \frac{1}{\overline{OF'}} - \frac{1}{\overline{OA'}}, \qquad \text{soit} \qquad \frac{1}{\overline{OA'}} - \frac{1}{\overline{OA}} = \frac{1}{\overline{OF'}}.
+$$
+
+<Bloc type="propriete" titre="Relation de conjugaison et grandissement">
+
+Pour une lentille mince convergente de distance focale $f' = \overline{OF'}$, un objet $AB$ et son image $A'B'$ vérifient :
+
+$$
+\frac{1}{\overline{OA'}} - \frac{1}{\overline{OA}} = \frac{1}{\overline{OF'}} = C
+$$
+
+Le **grandissement** est :
+
+$$
+\gamma = \frac{\overline{A'B'}}{\overline{AB}} = \frac{\overline{OA'}}{\overline{OA}}
+$$
+
+- $\overline{OA}$, $\overline{OA'}$, $\overline{OF'}$ : mesures algébriques, dans la même unité (en mètres si l’on utilise $C$ en dioptries) ;
+- $\gamma$ : sans unité.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Ce que dit le grandissement">
+
+- Si $\gamma < 0$, l’image est **renversée** ; si $\gamma > 0$, elle est **droite** (dans le même sens que l’objet).
+- Si $|\gamma| > 1$, l’image est **plus grande** que l’objet ; si $|\gamma| < 1$, elle est **plus petite**.
+
+Dans l’exemple du schéma, $\gamma = \dfrac{6}{-3} = -2$ : l’image est renversée et deux fois plus grande.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Vérifier la formule sur un cas simple">
+
+Si l’objet est très éloigné, $\overline{OA}$ est très grand en valeur absolue, donc $\dfrac{1}{\overline{OA}}$ est presque nul. La relation donne alors $\overline{OA'} \approx \overline{OF'}$ : l’image se forme au foyer image. C’est bien la définition de $F'$, puisque les rayons venant d’un point très lointain arrivent parallèles.
+
+</Bloc>
+
+## Utiliser la relation de conjugaison
+
+<Bloc type="methode" titre="Calculer la position et la taille d’une image">
+
+1. Faire un schéma et orienter l’axe : écrire les données en mesures algébriques, **avec leur signe** ($\overline{OA} < 0$ pour un objet réel).
+2. Isoler l’inconnue : $\dfrac{1}{\overline{OA'}} = \dfrac{1}{\overline{OF'}} + \dfrac{1}{\overline{OA}}$, puis prendre l’inverse.
+3. Calculer le grandissement $\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$, puis $\overline{A'B'} = \gamma \times \overline{AB}$.
+4. Interpréter les signes : $\overline{OA'} > 0$, image réelle après la lentille ; $\overline{OA'} < 0$, image virtuelle du côté de l’objet ; $\gamma < 0$, image renversée.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une lentille de distance focale $f' = 5,0$ cm donne l’image d’un objet de $2,0$ cm de haut placé $15$ cm avant la lentille. Avec $\overline{OA} = -15$ cm :
+
+$$
+\frac{1}{\overline{OA'}} = \frac{1}{5,0} + \frac{1}{-15} = \frac{3 - 1}{15} = \frac{2}{15}, \qquad \text{donc} \qquad \overline{OA'} = 7,5\ \text{cm}.
+$$
+
+$$
+\gamma = \frac{7,5}{-15} = -0,50 \qquad \text{et} \qquad \overline{A'B'} = -0,50 \times 2,0 = -1,0\ \text{cm}.
+$$
+
+L’image est réelle ($7,5$ cm après la lentille), renversée et deux fois plus petite que l’objet.
+
+</Bloc>
+
+## Trois situations, trois instruments
+
+Selon la position de l’objet, la même lentille donne des images très différentes. La relation de conjugaison permet de les prévoir toutes.
+
+<div class="tableau-defilant">
+
+| Position de l’objet | Image | Exemple d’utilisation |
+| --- | --- | --- |
+| Très loin, ou avant le point $\overline{OA} = -2f'$ | réelle, renversée, plus petite | appareil photo, œil |
+| Entre $\overline{OA} = -2f'$ et le foyer $F$ | réelle, renversée, plus grande | vidéoprojecteur |
+| Au foyer $F$ | à l’infini (rayons parallèles) | œil qui regarde sans fatigue dans une loupe |
+| Entre $F$ et $O$ | **virtuelle**, droite, plus grande | loupe |
+
+</div>
+
+<SchemaLoupe />
+
+<Bloc type="exemple" titre="La loupe">
+
+Avec une loupe de distance focale $f' = 3,0$ cm et un objet placé $2,0$ cm avant elle ($\overline{OA} = -2,0$ cm) :
+
+$$
+\frac{1}{\overline{OA'}} = \frac{1}{3,0} - \frac{1}{2,0} = -\frac{1}{6,0}, \qquad \overline{OA'} = -6,0\ \text{cm}, \qquad \gamma = \frac{-6,0}{-2,0} = 3,0.
+$$
+
+$\overline{OA'} < 0$ : l’image est du même côté que l’objet, elle est virtuelle. $\gamma = 3,0 > 0$ : elle est droite et trois fois plus grande. C’est exactement ce que l’on voit dans une loupe.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Mise au point d’un appareil photo">
+
+Dans un appareil photo, l’objectif joue le rôle de la lentille et le capteur celui de l’écran. Pour un objet très lointain, l’image se forme au foyer ; pour un objet plus proche, elle se forme un peu plus loin. Faire la **mise au point**, c’est déplacer l’objectif par rapport au capteur pour que $\overline{OA'}$ corresponde à la position du capteur.
+
+</Bloc>
+
+## L’œil, un instrument d’optique
+
+<Bloc type="definition" titre="Modèle de l’œil (œil réduit)">
+
+On modélise l’œil par :
+
+- une **lentille convergente**, le **cristallin**, dont la vergence peut varier ;
+- un **écran**, la **rétine**, placé à une distance **fixe** du cristallin (environ $17$ mm) ;
+- un **diaphragme**, l’**iris**, dont l’ouverture (la pupille) règle la quantité de lumière.
+
+</Bloc>
+
+Contrairement à l’appareil photo, l’œil ne peut pas déplacer sa « lentille » : la distance $\overline{OA'}$ entre le cristallin et la rétine est imposée. D’après la relation de conjugaison, $\dfrac{1}{\overline{OF'}} = \dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}}$ : pour garder une image nette quand l’objet se rapproche ($\overline{OA}$ change), il faut que la **vergence** change.
+
+<SchemaOeil />
+
+<Bloc type="propriete" titre="Accommodation">
+
+Pour voir net des objets situés à différentes distances, le cristallin se déforme et sa vergence varie : c’est l’**accommodation**. Au repos, l’œil voit net les objets éloignés ; pour un objet proche, le cristallin se bombe et sa vergence augmente.
+
+</Bloc>
+
+<Bloc type="exemple" titre="De combien la vergence doit-elle changer ?">
+
+Avec une distance cristallin-rétine $\overline{OA'} = 17$ mm $= 0,017$ m :
+
+- objet très éloigné ($\dfrac{1}{\overline{OA}} \approx 0$) : $C = \dfrac{1}{0,017} \approx 59\ \delta$ ;
+- objet à $25$ cm ($\overline{OA} = -0,25$ m) : $C = \dfrac{1}{0,017} - \dfrac{1}{-0,25} \approx 59 + 4 = 63\ \delta$.
+
+Pour lire à $25$ cm, le cristallin doit gagner environ $4\ \delta$. Avec l’âge, il devient moins souple et n’y parvient plus : c’est la **presbytie**, que l’on corrige avec des lunettes convergentes.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Grandeur | Formule | Unités |
+| --- | --- | --- |
+| Vergence | $C = \dfrac{1}{f'}$ | $C$ en $\delta$, $f'$ en m |
+| Relation de conjugaison | $\dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}} = \dfrac{1}{\overline{OF'}}$ | même unité de longueur partout |
+| Grandissement | $\gamma = \dfrac{\overline{A'B'}}{\overline{AB}} = \dfrac{\overline{OA'}}{\overline{OA}}$ | sans unité |
+
+</div>
+
+<Bloc type="attention" titre="Les erreurs à éviter">
+
+- Oublier le signe : un objet réel a $\overline{OA} < 0$.
+- Calculer $\dfrac{1}{\overline{OA'}}$ et oublier de prendre l’inverse à la fin.
+- Utiliser des centimètres avec une vergence en dioptries.
+- Confondre le foyer objet $F$ (avant la lentille) et le foyer image $F'$ (après).
+
+</Bloc>

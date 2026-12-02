@@ -1,0 +1,36 @@
+---
+// Positions relatives de deux plans : parallèles, ou sécants suivant une droite.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Deux plans distincts sont soit parallèles (aucun point commun), soit sécants : leur intersection est alors une droite $\Delta$.`;
+
+// Panneau 2 : plan horizontal P et plan vertical Q qui le coupe suivant la droite (L1 L2).
+const x0 = 222;
+const L1 = { x: x0 + 52, y: 116 };
+const L2 = { x: x0 + 140, y: 92 };
+const haut = 62;
+const bas = 44;
+const pt = (p: { x: number; y: number }, dy: number) => `${p.x},${p.y + dy}`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 200" role="img" aria-label="À gauche, deux plans parallèles l’un au-dessus de l’autre. À droite, un plan horizontal et un plan vertical qui se coupent suivant une droite.">
+    <!-- Plans parallèles -->
+    <path class="s-plan" d="M 6,150 L 156,150 L 202,108 L 52,108 Z" />
+    <path class="s-plan" d="M 6,82 L 156,82 L 202,40 L 52,40 Z" fill-opacity="0.9" />
+    <text x="176" y="146" font-size="15" class="s-variable">P</text>
+    <text x="176" y="78" font-size="15" class="s-variable">Q</text>
+    <text x="104" y="188" font-size="14" text-anchor="middle">plans parallèles</text>
+
+    <!-- Plans sécants -->
+    <path class="s-aire" d={`M ${pt(L1, -haut)} L ${pt(L2, -haut)} L ${pt(L2, bas)} L ${pt(L1, bas)} Z`} fill-opacity="0.75" />
+    <path class="s-plan" d={`M ${x0 + 6},${142} L ${x0 + 166},${142} L ${x0 + 212},${74} L ${x0 + 52},${74} Z`} fill-opacity="0.85" />
+    <path class="s-aire" d={`M ${pt(L1, -haut)} L ${pt(L2, -haut)} L ${pt(L2, 0)} L ${pt(L1, 0)} Z`} />
+    <path class="s-rectangle" d={`M ${pt(L1, 0)} L ${pt(L1, -haut)} L ${pt(L2, -haut)} L ${pt(L2, 0)}`} />
+    <line class="s-courbe" x1={L1.x - 22} y1={L1.y + 6} x2={L2.x + 22} y2={L2.y - 6} />
+    <text x={x0 + 150} y="136" font-size="15" class="s-variable">P</text>
+    <text x={L2.x - 12} y={L2.y - haut + 18} font-size="15" class="s-variable" text-anchor="end">Q</text>
+    <text x={L2.x + 26} y={L2.y - 4} font-size="15">Δ</text>
+    <text x={x0 + 109} y="188" font-size="14" text-anchor="middle">plans sécants</text>
+  </svg>
+</Schema>

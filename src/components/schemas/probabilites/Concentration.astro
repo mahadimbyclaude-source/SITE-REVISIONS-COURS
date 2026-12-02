@@ -1,0 +1,71 @@
+---
+// Loi des grands nombres : loi de la fréquence de « pile » sur n lancers, pour n = 10 et n = 100.
+// En bleu, les valeurs qui s'écartent de 0,5 d'au moins 0,1.
+import Schema from '../../Schema.astro';
+
+const comb = (a: number, b: number) => {
+  let r = 1;
+  for (let i = 0; i < b; i++) r = (r * (a - i)) / (i + 1);
+  return r;
+};
+
+const LARGEUR = 180; // largeur d'un panneau (fréquence de 0 à 1)
+const BAS = 196; // ordonnée de l'axe horizontal
+const HAUT_MAX = 130; // hauteur du bâton le plus haut
+
+const panneaux = [
+  { n: 10, x0: 32, epaisseur: 9 },
+  { n: 100, x0: 238, epaisseur: 2.2 },
+].map((pa) => {
+  const lois = Array.from({ length: pa.n + 1 }, (_, k) => comb(pa.n, k) * 0.5 ** pa.n);
+  const max = Math.max(...lois);
+  const queue = lois.reduce((s, v, k) => (Math.abs(k / pa.n - 0.5) >= 0.1 - 1e-9 ? s + v : s), 0);
+  return {
+    ...pa,
+    queue: queue.toFixed(2).replace('.', ','),
+    batons: lois
+      .map((v, k) => ({
+        x: pa.x0 + (k / pa.n) * LARGEUR,
+        h: (v / max) * HAUT_MAX,
+        loin: Math.abs(k / pa.n - 0.5) >= 0.1 - 1e-9,
+      }))
+      .filter((b) => b.h > 0.4),
+  };
+});
+
+const legende = String.raw`Loi de la fréquence $F_n$ de « pile » sur $n$ lancers d’une pièce équilibrée (chaque diagramme est à sa propre échelle verticale). En bleu, les valeurs telles que $|F_n - 0,5| \geq 0,1$ : leur probabilité totale passe d’environ $0,75$ pour $n = 10$ à environ $0,06$ pour $n = 100$. La fréquence se concentre autour de $0,5$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Deux diagrammes en bâtons de la fréquence de pile, pour 10 et pour 100 lancers ; pour 100 lancers, les bâtons sont beaucoup plus resserrés autour de 0,5.">
+    {
+      panneaux.map((pa) => (
+        <g>
+          {pa.batons.map((b) => (
+            <rect
+              class={b.loin ? 's-aire-negative' : 's-aire'}
+              x={b.x - pa.epaisseur / 2}
+              y={BAS - b.h}
+              width={pa.epaisseur}
+              height={b.h}
+            />
+          ))}
+          <line class="s-axe" x1={pa.x0 - 6} y1={BAS} x2={pa.x0 + LARGEUR + 6} y2={BAS} />
+          <line class="s-pointille" x1={pa.x0 + 0.4 * LARGEUR} y1={BAS + 4} x2={pa.x0 + 0.4 * LARGEUR} y2={BAS - HAUT_MAX - 6} />
+          <line class="s-pointille" x1={pa.x0 + 0.6 * LARGEUR} y1={BAS + 4} x2={pa.x0 + 0.6 * LARGEUR} y2={BAS - HAUT_MAX - 6} />
+          {[0, 0.5, 1].map((v) => (
+            <text x={pa.x0 + v * LARGEUR} y={BAS + 18} font-size="12" text-anchor="middle" class="s-doux">
+              {String(v).replace('.', ',')}
+            </text>
+          ))}
+          <text x={pa.x0 + LARGEUR / 2} y="30" font-size="14" text-anchor="middle" class="s-gras">
+            <tspan class="s-variable">n</tspan> = {pa.n}
+          </text>
+          <text x={pa.x0 + LARGEUR / 2} y="236" font-size="12.5" text-anchor="middle">
+            bleu : probabilité ≈ {pa.queue}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

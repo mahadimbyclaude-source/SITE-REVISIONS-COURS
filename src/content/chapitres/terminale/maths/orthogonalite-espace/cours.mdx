@@ -1,0 +1,303 @@
+---
+titre: Orthogonalité et distances dans l’espace
+ordre: 10
+description: Produit scalaire de deux vecteurs de l’espace et expression dans une base orthonormée, orthogonalité de vecteurs, de droites et de plans, vecteur normal et équation cartésienne d’un plan, projeté orthogonal et distances, intersection d’une droite et d’un plan, de deux plans.
+---
+
+import SchemaVecteurNormal from '../../../../../components/schemas/espace/VecteurNormal.astro';
+import SchemaCubeDiagonale from '../../../../../components/schemas/espace/CubeDiagonale.astro';
+import SchemaProjete from '../../../../../components/schemas/espace/Projete.astro';
+
+{/*
+  Chapitre Orthogonalité et distances dans l'espace (Terminale, spécialité maths).
+  Plan : produit scalaire (défini dans un plan contenant les deux vecteurs), expression
+  dans une base orthonormée (démontré), orthogonalité de vecteurs et de droites, droite
+  orthogonale à un plan (démontré : deux droites sécantes suffisent), vecteur normal,
+  équation cartésienne d'un plan (démontré), projeté orthogonal (point le plus proche,
+  démontré), distances, intersections droite/plan et plan/plan.
+  Exemple fil rouge : le cube ABCDEFGH, repère (A ; AB, AD, AE).
+*/}
+
+## Produit scalaire dans l’espace
+
+<Bloc type="definition" titre="Produit scalaire de deux vecteurs de l’espace">
+
+Soit $\vec{u}$ et $\vec{v}$ deux vecteurs de l’espace. On les représente à partir d’un même point : $\vec{u} = \overrightarrow{AB}$ et $\vec{v} = \overrightarrow{AC}$. Les points $A$, $B$, $C$ sont toujours dans un même plan : le **produit scalaire** $\vec{u} \cdot \vec{v}$ est le produit scalaire calculé dans ce plan, comme en Première. En particulier :
+
+$$
+\vec{u} \cdot \vec{v} = \frac{1}{2}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right)
+$$
+
+et, si $\vec{u}$ et $\vec{v}$ sont non nuls et forment un angle $\theta$ :
+
+$$
+\vec{u} \cdot \vec{v} = \|\vec{u}\| \times \|\vec{v}\| \times \cos \theta.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Règles de calcul">
+
+Pour tous vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ et tout réel $k$ :
+
+- $\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}$ (symétrie) ;
+- $\vec{u} \cdot (\vec{v} + \vec{w}) = \vec{u} \cdot \vec{v} + \vec{u} \cdot \vec{w}$ et $\vec{u} \cdot (k\vec{v}) = k\,(\vec{u} \cdot \vec{v})$ (bilinéarité) ;
+- $\vec{u} \cdot \vec{u} = \|\vec{u}\|^2$ ;
+- $\|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\,\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Expression dans une base orthonormée">
+
+Dans une base orthonormée, si $\vec{u}(x\,;\,y\,;\,z)$ et $\vec{v}(x'\,;\,y'\,;\,z')$, alors
+
+$$
+\vec{u} \cdot \vec{v} = xx' + yy' + zz'.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Dans une base orthonormée, $\|\vec{u}\|^2 = x^2 + y^2 + z^2$. Le vecteur $\vec{u} + \vec{v}$ a pour coordonnées $(x + x'\,;\,y + y'\,;\,z + z')$, donc
+
+$$
+\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2 = (x + x')^2 - x^2 - x'^2 + (y + y')^2 - y^2 - y'^2 + (z + z')^2 - z^2 - z'^2.
+$$
+
+Or $(x + x')^2 - x^2 - x'^2 = 2xx'$, et de même pour $y$ et $z$. En divisant par $2$, on obtient $\vec{u} \cdot \vec{v} = xx' + yy' + zz'$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans le repère orthonormé $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ du cube $ABCDEFGH$ de côté $1$, on a $\overrightarrow{AG}(1\,;\,1\,;\,1)$ et $\overrightarrow{AC}(1\,;\,1\,;\,0)$. Donc $\overrightarrow{AG} \cdot \overrightarrow{AC} = 1 + 1 + 0 = 2$, et
+
+$$
+\cos \widehat{GAC} = \frac{\overrightarrow{AG} \cdot \overrightarrow{AC}}{AG \times AC} = \frac{2}{\sqrt{3} \times \sqrt{2}} = \frac{2}{\sqrt{6}},
+$$
+
+soit $\widehat{GAC} \approx 35,3°$ : c’est l’angle entre la grande diagonale et le sol.
+
+</Bloc>
+
+## Orthogonalité
+
+<Bloc type="definition" titre="Vecteurs et droites orthogonaux">
+
+- Deux vecteurs $\vec{u}$ et $\vec{v}$ sont **orthogonaux** si $\vec{u} \cdot \vec{v} = 0$.
+- Deux droites sont **orthogonales** si leurs vecteurs directeurs sont orthogonaux. Si, de plus, elles sont sécantes, on dit qu’elles sont **perpendiculaires**.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Dans l’espace, deux droites orthogonales ne se coupent pas forcément. Dans le cube, $(AE)$ et $(BC)$ sont orthogonales (l’une est verticale, l’autre horizontale), mais non coplanaires : elles ne sont pas perpendiculaires.
+
+</Bloc>
+
+<Bloc type="definition" titre="Droite orthogonale à un plan">
+
+Une droite $d$ est **orthogonale** à un plan $\mathcal{P}$ si elle est orthogonale à toutes les droites de $\mathcal{P}$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Deux droites suffisent">
+
+Une droite est orthogonale à un plan si et seulement si elle est orthogonale à **deux droites sécantes** de ce plan.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Si $d$ est orthogonale au plan, elle est orthogonale à toutes ses droites, donc à deux d’entre elles.
+
+Réciproquement, soit $\vec{n}$ un vecteur directeur de $d$, et $\vec{u}$, $\vec{v}$ des vecteurs directeurs de deux droites sécantes du plan, avec $\vec{n} \cdot \vec{u} = 0$ et $\vec{n} \cdot \vec{v} = 0$. Les vecteurs $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires : ils dirigent le plan, et tout vecteur $\vec{w}$ du plan s’écrit $\vec{w} = a\vec{u} + b\vec{v}$. Par bilinéarité,
+
+$$
+\vec{n} \cdot \vec{w} = a\,(\vec{n} \cdot \vec{u}) + b\,(\vec{n} \cdot \vec{v}) = 0.
+$$
+
+Donc $d$ est orthogonale à toute droite du plan.
+
+</Bloc>
+
+<SchemaVecteurNormal />
+
+<Bloc type="exemple">
+
+Dans le cube, $\overrightarrow{AG}(1\,;\,1\,;\,1)$, $\overrightarrow{BD}(-1\,;\,1\,;\,0)$ et $\overrightarrow{BE}(-1\,;\,0\,;\,1)$. On a $\overrightarrow{AG} \cdot \overrightarrow{BD} = -1 + 1 + 0 = 0$ et $\overrightarrow{AG} \cdot \overrightarrow{BE} = -1 + 0 + 1 = 0$. La droite $(AG)$ est orthogonale aux droites sécantes $(BD)$ et $(BE)$ du plan $(BDE)$ : elle est orthogonale à ce plan.
+
+</Bloc>
+
+<SchemaCubeDiagonale />
+
+## Vecteur normal et équation cartésienne d’un plan
+
+<Bloc type="definition" titre="Vecteur normal">
+
+Un vecteur **non nul** $\vec{n}$ est **normal** à un plan $\mathcal{P}$ s’il est orthogonal à tous les vecteurs de $\mathcal{P}$, c’est-à-dire s’il dirige une droite orthogonale à $\mathcal{P}$. D’après le théorème précédent, il suffit qu’il soit orthogonal à deux vecteurs directeurs de $\mathcal{P}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Plan défini par un point et un vecteur normal">
+
+Soit $A$ un point et $\vec{n}$ un vecteur non nul. Le plan passant par $A$ et de vecteur normal $\vec{n}$ est l’ensemble des points $M$ tels que
+
+$$
+\overrightarrow{AM} \cdot \vec{n} = 0.
+$$
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Équation cartésienne d’un plan">
+
+L’espace est muni d’un repère **orthonormé**.
+
+- Un plan de vecteur normal $\vec{n}(a\,;\,b\,;\,c)$ admet une équation de la forme $ax + by + cz + d = 0$, où $d$ est un réel.
+- Réciproquement, si $a$, $b$, $c$ ne sont pas tous nuls, l’ensemble des points $M(x\,;\,y\,;\,z)$ tels que $ax + by + cz + d = 0$ est un plan, de vecteur normal $\vec{n}(a\,;\,b\,;\,c)$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $\mathcal{P}$ le plan passant par $A(x_A\,;\,y_A\,;\,z_A)$ de vecteur normal $\vec{n}(a\,;\,b\,;\,c)$. Pour $M(x\,;\,y\,;\,z)$ :
+
+$$
+M \in \mathcal{P} \iff \overrightarrow{AM} \cdot \vec{n} = 0 \iff a(x - x_A) + b(y - y_A) + c(z - z_A) = 0,
+$$
+
+ce qui s’écrit $ax + by + cz + d = 0$ avec $d = -ax_A - by_A - cz_A$.
+
+Réciproquement, supposons par exemple $a \neq 0$. Le point $A\left(-\dfrac{d}{a}\,;\,0\,;\,0\right)$ vérifie l’équation. Pour tout point $M(x\,;\,y\,;\,z)$, $\overrightarrow{AM} \cdot \vec{n} = a\left(x + \dfrac{d}{a}\right) + by + cz = ax + by + cz + d$. L’ensemble étudié est donc l’ensemble des $M$ tels que $\overrightarrow{AM} \cdot \vec{n} = 0$ : c’est le plan passant par $A$ de vecteur normal $\vec{n}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Le plan passant par $A(1\,;\,2\,;\,-1)$ de vecteur normal $\vec{n}(2\,;\,-1\,;\,3)$ a pour équation $2(x - 1) - (y - 2) + 3(z + 1) = 0$, soit $2x - y + 3z + 3 = 0$.
+- Le plan d’équation $x - 4y + 2 = 0$ a pour vecteur normal $\vec{n}(1\,;\,-4\,;\,0)$.
+- Dans le cube, $\overrightarrow{AG}(1\,;\,1\,;\,1)$ est normal au plan $(BDE)$, qui a donc une équation $x + y + z + d = 0$. Comme $B(1\,;\,0\,;\,0)$ est dans ce plan, $d = -1$ : le plan $(BDE)$ a pour équation $x + y + z - 1 = 0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver une équation du plan (ABC)">
+
+1. Chercher un vecteur $\vec{n}(a\,;\,b\,;\,c)$ non nul tel que $\vec{n} \cdot \overrightarrow{AB} = 0$ et $\vec{n} \cdot \overrightarrow{AC} = 0$. On obtient deux équations à trois inconnues : on fixe une inconnue (par exemple $c = 1$, ou une valeur qui évite les fractions) et on calcule les deux autres.
+2. Écrire $ax + by + cz + d = 0$ et trouver $d$ en écrivant que $A$ vérifie l’équation.
+3. Vérifier avec $B$ et $C$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Positions de deux plans">
+
+Soit $\mathcal{P}$ et $\mathcal{P}'$ deux plans de vecteurs normaux $\vec{n}$ et $\vec{n}'$.
+
+- $\mathcal{P}$ et $\mathcal{P}'$ sont **parallèles** si et seulement si $\vec{n}$ et $\vec{n}'$ sont colinéaires.
+- Ils sont **perpendiculaires** si et seulement si $\vec{n} \cdot \vec{n}' = 0$.
+- Une droite de vecteur directeur $\vec{u}$ est orthogonale à $\mathcal{P}$ si $\vec{u}$ et $\vec{n}$ sont colinéaires, et parallèle à $\mathcal{P}$ si $\vec{u} \cdot \vec{n} = 0$.
+
+</Bloc>
+
+## Projeté orthogonal et distances
+
+<Bloc type="definition" titre="Projeté orthogonal">
+
+- Le **projeté orthogonal** d’un point $M$ sur un plan $\mathcal{P}$ est le point d’intersection $H$ de $\mathcal{P}$ et de la droite passant par $M$ orthogonale à $\mathcal{P}$.
+- Le projeté orthogonal de $M$ sur une droite $d$ est le point $H$ de $d$ tel que $(MH)$ est orthogonale à $d$ (ou $H = M$ si $M \in d$).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Le point le plus proche">
+
+Le projeté orthogonal $H$ de $M$ sur un plan (ou une droite) est le point de ce plan (ou de cette droite) le plus proche de $M$ : pour tout point $N$ du plan, $MN \geq MH$, avec égalité seulement si $N = H$.
+
+La longueur $MH$ est appelée **distance** du point $M$ au plan (ou à la droite).
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $N$ un point du plan. Le vecteur $\overrightarrow{HN}$ est dans le plan, et $\overrightarrow{MH}$ lui est orthogonal. Donc
+
+$$
+MN^2 = \|\overrightarrow{MH} + \overrightarrow{HN}\|^2 = MH^2 + 2\,\overrightarrow{MH} \cdot \overrightarrow{HN} + HN^2 = MH^2 + HN^2 \geq MH^2,
+$$
+
+avec égalité si et seulement si $HN = 0$, c’est-à-dire $N = H$. C’est le théorème de Pythagore dans le triangle $MHN$, rectangle en $H$. La démonstration est la même pour une droite.
+
+</Bloc>
+
+<SchemaProjete />
+
+<Bloc type="methode" titre="Projeté orthogonal sur un plan d’équation donnée">
+
+1. Écrire une représentation paramétrique de la droite passant par $M$ et dirigée par le vecteur normal $\vec{n}$ du plan.
+2. Remplacer $x$, $y$, $z$ dans l’équation du plan : on obtient une équation en $t$, qu’on résout.
+3. En déduire les coordonnées de $H$, puis la distance $MH$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Projetons $M(3\,;\,1\,;\,2)$ sur le plan $\mathcal{P} : x + y + z - 1 = 0$. La droite passant par $M$ dirigée par $\vec{n}(1\,;\,1\,;\,1)$ a pour représentation $x = 3 + t$, $y = 1 + t$, $z = 2 + t$. En remplaçant : $(3 + t) + (1 + t) + (2 + t) - 1 = 0$, soit $5 + 3t = 0$, et $t = -\dfrac{5}{3}$.
+
+Donc $H\left(\dfrac{4}{3}\,;\,-\dfrac{2}{3}\,;\,\dfrac{1}{3}\right)$, et $\overrightarrow{MH} = -\dfrac{5}{3}\vec{n}$, d’où $MH = \dfrac{5}{3}\|\vec{n}\| = \dfrac{5\sqrt{3}}{3} \approx 2,89$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En refaisant ce calcul avec des lettres, on obtient une formule : la distance du point $M(x_0\,;\,y_0\,;\,z_0)$ au plan d’équation $ax + by + cz + d = 0$ est
+
+$$
+\frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.
+$$
+
+Dans l’exemple : $\dfrac{|3 + 1 + 2 - 1|}{\sqrt{3}} = \dfrac{5}{\sqrt{3}} = \dfrac{5\sqrt{3}}{3}$. Cette formule n’est pas au programme : si on l’utilise, il faut savoir la démontrer.
+
+</Bloc>
+
+<Bloc type="methode" titre="Projeté orthogonal sur une droite">
+
+Le projeté $H$ est un point de la droite : il s’écrit avec le paramètre, $H(x_A + at\,;\,y_A + bt\,;\,z_A + ct)$. On trouve $t$ en écrivant $\overrightarrow{MH} \cdot \vec{u} = 0$, où $\vec{u}(a\,;\,b\,;\,c)$ est un vecteur directeur.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Projetons $M(1\,;\,2\,;\,3)$ sur la droite $(AG)$ du cube, de représentation $x = y = z = t$. Avec $H(t\,;\,t\,;\,t)$ : $\overrightarrow{MH} \cdot \overrightarrow{AG} = (t - 1) + (t - 2) + (t - 3) = 3t - 6 = 0$, donc $t = 2$ et $H(2\,;\,2\,;\,2)$. La distance de $M$ à la droite est $MH = \sqrt{1 + 0 + 1} = \sqrt{2}$.
+
+</Bloc>
+
+## Intersections
+
+<Bloc type="methode" titre="Intersection d’une droite et d’un plan">
+
+On remplace $x$, $y$, $z$ de la représentation paramétrique de la droite dans l’équation du plan. On obtient une équation du premier degré en $t$ :
+
+- une **unique solution** : la droite coupe le plan en un point (obtenu avec cette valeur de $t$) ;
+- **aucune solution** (équation du type $0t = 5$) : la droite est strictement parallèle au plan ;
+- **tout réel** est solution ($0t = 0$) : la droite est contenue dans le plan.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $d : x = 1 + 2t$, $y = -t$, $z = 3 + t$, et $\mathcal{P} : 2x - y + z - 11 = 0$. En remplaçant : $2(1 + 2t) + t + 3 + t - 11 = 0$, soit $6t - 6 = 0$, donc $t = 1$. La droite coupe le plan au point $(3\,;\,-1\,;\,4)$.
+
+Avec le plan $\mathcal{P}' : x + y - z + 4 = 0$, on obtiendrait $1 + 2t - t - 3 - t + 4 = 0$, soit $2 = 0$ : impossible. La droite est strictement parallèle à $\mathcal{P}'$ (on vérifie que $\vec{u}(2\,;\,-1\,;\,1)$ et $\vec{n}'(1\,;\,1\,;\,-1)$ sont orthogonaux).
+
+</Bloc>
+
+<Bloc type="methode" titre="Intersection de deux plans sécants">
+
+Si les vecteurs normaux ne sont pas colinéaires, les plans sont sécants suivant une droite. On résout le système des deux équations en choisissant l’une des inconnues comme paramètre (par exemple $z = t$) : on exprime les deux autres en fonction de $t$, ce qui donne une représentation paramétrique de la droite.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $\mathcal{P}_1 : x + y + z = 1$ et $\mathcal{P}_2 : x - y + 2z = 0$. En posant $z = t$ : $x + y = 1 - t$ et $x - y = -2t$. En additionnant puis en soustrayant, $x = \dfrac{1 - 3t}{2}$ et $y = \dfrac{1 + t}{2}$. La droite d’intersection passe par $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$ et a pour vecteur directeur $\left(-\dfrac{3}{2}\,;\,\dfrac{1}{2}\,;\,1\right)$, ou $(-3\,;\,1\,;\,2)$ : il est bien orthogonal aux deux vecteurs normaux.
+
+</Bloc>

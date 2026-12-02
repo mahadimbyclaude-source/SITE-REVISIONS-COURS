@@ -1,0 +1,45 @@
+---
+// Dans le cube, la grande diagonale (AG) est orthogonale au plan (BDE) et le coupe au centre de gravité K du triangle BDE.
+// La fuite va vers la gauche : avec la fuite habituelle (vers la droite), le triangle BDE paraîtrait presque aplati.
+import Schema from '../../Schema.astro';
+import { perspective, SOMMETS_CUBE, ARETES_VISIBLES_GAUCHE, ARETES_CACHEES_GAUCHE } from './perspective';
+
+const { P, chemin } = perspective({ x: 190, y: 232 }, 150, 0.5, -1);
+const S = (nom: string) => P(...SOMMETS_CUBE[nom]);
+const segment = (arete: string) => chemin([SOMMETS_CUBE[arete[0]], SOMMETS_CUBE[arete[1]]]);
+const K = P(1 / 3, 1 / 3, 1 / 3);
+const triangle = chemin([SOMMETS_CUBE.B, SOMMETS_CUBE.D, SOMMETS_CUBE.E], true);
+
+const etiquettes: [string, number, number, string][] = [
+  ['A', -8, 16, 'end'],
+  ['B', 6, 17, 'start'],
+  ['C', 8, 5, 'start'],
+  ['D', -9, 5, 'end'],
+  ['E', -9, 4, 'end'],
+  ['F', 8, 6, 'start'],
+  ['G', 8, -4, 'start'],
+  ['H', -8, -4, 'end'],
+];
+
+const legende = String.raw`La grande diagonale $(AG)$ est orthogonale aux droites $(BD)$ et $(BE)$, sécantes et contenues dans le plan $(BDE)$ : elle est donc orthogonale à ce plan. Elle le coupe au point $K$, centre de gravité du triangle équilatéral $BDE$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Cube ABCDEFGH ; le triangle BDE est colorié ; la diagonale AG traverse ce triangle en son centre K.">
+    {ARETES_CACHEES_GAUCHE.map((a) => <path class="s-arete-cachee" d={segment(a)} />)}
+    <line class="s-pointille" x1={K.x} y1={K.y} x2={S('G').x} y2={S('G').y} />
+    <path class="s-aire" d={triangle} fill-opacity="0.8" />
+    <path class="s-rectangle" d={triangle} />
+    {ARETES_VISIBLES_GAUCHE.map((a) => <path class="s-arete" d={segment(a)} />)}
+    <line class="s-courbe" x1={S('A').x} y1={S('A').y} x2={K.x} y2={K.y} />
+    <circle class="s-point" cx={K.x} cy={K.y} r="4" />
+    <text x={K.x + 9} y={K.y + 4} font-size="16" class="s-variable">K</text>
+    {
+      etiquettes.map(([nom, dx, dy, ancre]) => (
+        <text x={S(nom).x + dx} y={S(nom).y + dy} font-size="16" text-anchor={ancre} class="s-variable">
+          {nom}
+        </text>
+      ))
+    }
+  </svg>
+</Schema>

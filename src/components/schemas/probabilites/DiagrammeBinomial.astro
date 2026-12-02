@@ -1,0 +1,48 @@
+---
+// Diagramme en bâtons de la loi binomiale B(10 ; 0,3).
+import Schema from '../../Schema.astro';
+import Axes from '../calcul-integral/Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const n = 10;
+const p = 0.3;
+const comb = (a: number, b: number) => {
+  let r = 1;
+  for (let i = 0; i < b; i++) r = (r * (a - i)) / (i + 1);
+  return r;
+};
+const lois = Array.from({ length: n + 1 }, (_, k) => comb(n, k) * p ** k * (1 - p) ** (n - k));
+
+const r = repere({ x: 56, y: 214 }, 33, 600);
+const centre = (k: number) => r.X(k + 0.7);
+const LARGEUR = 20;
+const graduations = [0.1, 0.2, 0.3];
+const virgule = (v: number) => v.toFixed(1).replace('.', ',');
+
+const legende = String.raw`Loi binomiale de paramètres $n = 10$ et $p = 0,3$ : la hauteur du bâton $k$ est $P(X = k)$. Les probabilités les plus grandes sont autour de l’espérance $np = 3$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Diagramme en bâtons de la loi binomiale de paramètres 10 et 0,3 : les bâtons montent jusqu’à k égal 3, puis redescendent.">
+    {
+      graduations.map((g) => (
+        <g>
+          <line class="s-pointille" x1={r.X(0)} y1={r.Y(g)} x2={centre(n) + 16} y2={r.Y(g)} />
+          <text x={r.X(0) - 8} y={r.Y(g) + 4} font-size="12" text-anchor="end" class="s-doux">{virgule(g)}</text>
+        </g>
+      ))
+    }
+    {
+      lois.map((v, k) => (
+        <g>
+          <rect class="s-aire" x={centre(k) - LARGEUR / 2} y={r.Y(v)} width={LARGEUR} height={r.Y(0) - r.Y(v)} />
+          <rect class="s-rectangle" x={centre(k) - LARGEUR / 2} y={r.Y(v)} width={LARGEUR} height={r.Y(0) - r.Y(v)} />
+          <text x={centre(k)} y={r.Y(0) + 17} font-size="13" text-anchor="middle">{k}</text>
+        </g>
+      ))
+    }
+    <Axes id="pb-binom-fleche" x1={50} x2={430} y1={222} y2={20} ox={56} oy={214} />
+    <text x={centre(3) + LARGEUR / 2 + 5} y={r.Y(lois[3]) + 9} font-size="13" class="s-gras">← <tspan class="s-variable">k</tspan> = <tspan class="s-variable">np</tspan> = 3</text>
+    <text x="430" y={r.Y(0) + 17} font-size="13" text-anchor="end" class="s-variable">k</text>
+  </svg>
+</Schema>

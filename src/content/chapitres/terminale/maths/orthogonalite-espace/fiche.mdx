@@ -1,0 +1,76 @@
+---
+titre: Fiche — Orthogonalité et distances dans l’espace
+---
+
+## L’essentiel
+
+| Notion | À retenir (repère orthonormé) |
+| --- | --- |
+| Produit scalaire | $\vec{u} \cdot \vec{v} = xx' + yy' + zz' = \lVert\vec{u}\rVert \times \lVert\vec{v}\rVert \times \cos\theta$ |
+| Norme | $\lVert\vec{u}\rVert = \sqrt{\vec{u} \cdot \vec{u}} = \sqrt{x^2 + y^2 + z^2}$ |
+| Vecteurs orthogonaux | $\vec{u} \cdot \vec{v} = 0$ |
+| Droites orthogonales | vecteurs directeurs orthogonaux (elles peuvent ne pas se couper) |
+| Droite orthogonale à un plan | orthogonale à **deux droites sécantes** du plan |
+| Vecteur normal $\vec{n}$ | non nul, orthogonal à deux vecteurs directeurs du plan |
+| Équation cartésienne | $ax + by + cz + d = 0$, avec $\vec{n}(a\,;\,b\,;\,c)$ normal |
+| Projeté orthogonal $H$ de $M$ | point du plan (ou de la droite) le plus proche de $M$ ; distance $= MH$ |
+
+## Positions relatives avec les vecteurs normaux
+
+| Situation | Condition |
+| --- | --- |
+| Plans parallèles | $\vec{n}$ et $\vec{n}'$ colinéaires |
+| Plans perpendiculaires | $\vec{n} \cdot \vec{n}' = 0$ |
+| Droite parallèle au plan | $\vec{u} \cdot \vec{n} = 0$ |
+| Droite orthogonale au plan | $\vec{u}$ et $\vec{n}$ colinéaires |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Équation du plan passant par A, de vecteur normal n">
+
+$a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$, puis développer. Ou : écrire $ax + by + cz + d = 0$ et trouver $d$ avec les coordonnées de $A$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Équation du plan (ABC)">
+
+Chercher $\vec{n}(a\,;\,b\,;\,c)$ avec $\vec{n} \cdot \overrightarrow{AB} = 0$ et $\vec{n} \cdot \overrightarrow{AC} = 0$ (fixer une coordonnée, calculer les deux autres), puis $d$ avec $A$. Vérifier avec $B$ et $C$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Intersection droite-plan">
+
+Remplacer $x$, $y$, $z$ de la représentation paramétrique dans l’équation du plan, résoudre en $t$. Une solution : un point ; aucune : parallèles ; tout $t$ : droite contenue dans le plan.
+
+</Bloc>
+
+<Bloc type="methode" titre="Projeté et distance à un plan">
+
+Droite passant par $M$ dirigée par $\vec{n}$, intersection avec le plan : on obtient $t$, puis $H$, puis $MH = |t| \times \lVert\vec{n}\rVert$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Projeté sur une droite">
+
+$H(x_A + at\,;\,y_A + bt\,;\,z_A + ct)$ et $\overrightarrow{MH} \cdot \vec{u} = 0$ donnent $t$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Intersection de deux plans">
+
+Normaux non colinéaires : poser $z = t$ (ou une autre inconnue), exprimer $x$ et $y$ en fonction de $t$ : c’est une représentation paramétrique de la droite d’intersection.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Utiliser $xx' + yy' + zz'$ ou une équation cartésienne dans un repère qui n’est pas orthonormé.
+- Confondre orthogonales et perpendiculaires : deux droites orthogonales de l’espace ne se coupent pas forcément.
+- Montrer qu’une droite est orthogonale à un plan avec une seule droite du plan, ou avec deux droites parallèles.
+- Lire un vecteur normal en oubliant une coordonnée nulle : $x - 4y + 2 = 0$ a pour vecteur normal $(1\,;\,-4\,;\,0)$.
+- Confondre vecteur normal (orthogonal au plan) et vecteur directeur (contenu dans le plan).
+- Oublier de vérifier l’équation trouvée avec les trois points du plan.
+
+</Bloc>

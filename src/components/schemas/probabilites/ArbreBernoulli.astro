@@ -1,0 +1,69 @@
+---
+// Schéma de Bernoulli à 3 épreuves : arbre, probabilités des branches et nombre de succès de chaque issue.
+import Schema from '../../Schema.astro';
+
+const X = [24, 124, 224, 318]; // abscisses des niveaux 0 à 3
+const ECART = 34; // écart vertical entre deux feuilles
+const Y0 = 34; // ordonnée de la première feuille
+
+interface Noeud {
+  x: number;
+  y: number;
+  succes: boolean | null; // null pour la racine
+  k: number; // nombre de succès depuis la racine
+  parent?: Noeud;
+}
+
+// Construit l'arbre niveau par niveau : un nœud du niveau n couvre 2^(3-n) feuilles.
+const niveaux: Noeud[][] = [[{ x: X[0], y: Y0 + 3.5 * ECART, succes: null, k: 0 }]];
+for (let n = 1; n <= 3; n++) {
+  const etendue = 2 ** (3 - n);
+  niveaux.push(
+    niveaux[n - 1].flatMap((p, i) =>
+      [true, false].map((s, j) => {
+        const index = 2 * i + j;
+        return { x: X[n], y: Y0 + (index * etendue + (etendue - 1) / 2) * ECART, succes: s, k: p.k + (s ? 1 : 0), parent: p };
+      }),
+    ),
+  );
+}
+const enfants = niveaux.slice(1).flat();
+const feuilles = niveaux[3];
+
+const legende = String.raw`Trois épreuves de Bernoulli indépendantes, de même paramètre $p$. Un chemin comportant $k$ succès a pour probabilité $p^k(1 - p)^{3 - k}$, et il y a $\binom{3}{k}$ tels chemins : par exemple $P(X = 2) = 3p^2(1 - p)$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 300" role="img" aria-label="Arbre à trois niveaux ; à chaque nœud, deux branches : succès S avec la probabilité p, échec avec la probabilité 1 moins p ; huit issues, avec leur nombre de succès.">
+    {enfants.map((e) => <line class="s-trait" x1={e.parent!.x + 12} y1={e.parent!.y} x2={e.x - 12} y2={e.y} />)}
+    {
+      enfants.map((e) => {
+        const mx = (e.parent!.x + e.x) / 2;
+        const my = (e.parent!.y + e.y) / 2 + (e.succes ? -7 : 15);
+        return (
+          <text x={mx} y={my} font-size="12" text-anchor="middle" class="s-doux">
+            {e.succes ? <tspan class="s-variable">p</tspan> : <tspan>1 − <tspan class="s-variable">p</tspan></tspan>}
+          </text>
+        );
+      })
+    }
+    <circle class="s-point" cx={X[0]} cy={niveaux[0][0].y} r="5" />
+    {
+      enfants.map((e) => (
+        <g>
+          <circle class="s-cadre" cx={e.x} cy={e.y} r="12" />
+          <text x={e.x} y={e.y + 5} font-size="14" text-anchor="middle" class="s-variable">S</text>
+          {!e.succes && <line class="s-arete" x1={e.x - 5} y1={e.y - 9} x2={e.x + 5} y2={e.y - 9} stroke-width="1.3" />}
+        </g>
+      ))
+    }
+    {
+      feuilles.map((f) => (
+        <text x={X[3] + 24} y={f.y + 5} font-size="13">
+          <tspan class="s-variable">k</tspan> = {f.k}
+        </text>
+      ))
+    }
+    <text x={X[3] + 24} y="16" font-size="12" class="s-doux">succès</text>
+  </svg>
+</Schema>

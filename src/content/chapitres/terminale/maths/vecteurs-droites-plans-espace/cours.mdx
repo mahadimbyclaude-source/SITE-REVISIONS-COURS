@@ -1,0 +1,349 @@
+---
+titre: Vecteurs, droites et plans de l’espace
+ordre: 9
+description: Vecteurs de l’espace et combinaisons linéaires, droites et plans définis par un point et des vecteurs, vecteurs coplanaires, bases, repères et coordonnées, positions relatives de droites et de plans, représentation paramétrique d’une droite.
+---
+
+import SchemaCube from '../../../../../components/schemas/espace/Cube.astro';
+import SchemaDroitePlan from '../../../../../components/schemas/espace/DroitePlan.astro';
+import SchemaDeuxPlans from '../../../../../components/schemas/espace/DeuxPlans.astro';
+
+{/*
+  Chapitre Vecteurs, droites et plans de l'espace (Terminale, spécialité maths).
+  Plan : vecteurs de l'espace (mêmes règles que dans le plan), combinaisons linéaires,
+  droites (point + vecteur directeur), plans (point + deux vecteurs non colinéaires),
+  vecteurs coplanaires, bases et repères (décomposition admise), calculs en coordonnées,
+  positions relatives de droites et de plans, représentation paramétrique d'une droite
+  (démontré), intersection de deux droites.
+  Exemple fil rouge : le cube ABCDEFGH.
+*/}
+
+## Vecteurs de l’espace
+
+<Bloc type="definition" titre="Vecteur de l’espace">
+
+Comme dans le plan, à deux points $A$ et $B$ de l’espace on associe le vecteur $\overrightarrow{AB}$ : c’est le déplacement (la **translation**) qui envoie $A$ sur $B$. Il est caractérisé par une direction (celle de la droite $(AB)$), un sens (de $A$ vers $B$) et une norme (la longueur $AB$).
+
+Deux vecteurs sont égaux s’ils ont même direction, même sens et même norme : $\overrightarrow{AB} = \overrightarrow{DC}$ si et seulement si $ABCD$ est un parallélogramme (éventuellement aplati).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Les règles de calcul du plan restent vraies">
+
+- **Relation de Chasles** : pour tous points $A$, $B$, $C$, $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$.
+- **Règle du parallélogramme** : $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$ si et seulement si $ABCD$ est un parallélogramme.
+- On multiplie un vecteur par un réel $k$ comme dans le plan. Deux vecteurs $\vec{u}$ et $\vec{v}$ sont **colinéaires** si l’un est un multiple de l’autre : $\vec{v} = k\vec{u}$ (ou $\vec{u} = \vec{0}$).
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Pourquoi les règles ne changent-elles pas ? Deux vecteurs (ou trois points) sont toujours dans un même plan : chaque calcul avec deux vecteurs se fait « dans un plan », où l’on connaît déjà les règles. La nouveauté de l’espace apparaît avec **trois** vecteurs, qui ne sont pas forcément dans un même plan.
+
+</Bloc>
+
+<Bloc type="definition" titre="Combinaison linéaire">
+
+Une **combinaison linéaire** des vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ est un vecteur de la forme $a\vec{u} + b\vec{v} + c\vec{w}$, où $a$, $b$, $c$ sont des réels.
+
+</Bloc>
+
+On utilisera souvent le cube $ABCDEFGH$ ci-dessous comme exemple.
+
+<SchemaCube />
+
+<Bloc type="exemple">
+
+Dans le cube, $\overrightarrow{AE} = \overrightarrow{BF} = \overrightarrow{CG} = \overrightarrow{DH}$ (les arêtes verticales). Par Chasles puis grâce à ces égalités :
+
+$$
+\overrightarrow{AG} = \overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CG} = \overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AE}.
+$$
+
+La grande diagonale $\overrightarrow{AG}$ est une combinaison linéaire des trois arêtes issues de $A$.
+
+</Bloc>
+
+## Droites de l’espace
+
+<Bloc type="definition" titre="Droite définie par un point et un vecteur">
+
+Soit $A$ un point et $\vec{u}$ un vecteur **non nul**. La droite $d$ passant par $A$ et de **vecteur directeur** $\vec{u}$ est l’ensemble des points $M$ tels que $\overrightarrow{AM}$ et $\vec{u}$ sont colinéaires, c’est-à-dire tels qu’il existe un réel $t$ avec
+
+$$
+\overrightarrow{AM} = t\,\vec{u}.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Alignement et parallélisme">
+
+- Trois points $A$, $B$, $C$ sont **alignés** si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.
+- Deux droites sont **parallèles** si et seulement si leurs vecteurs directeurs sont colinéaires.
+
+</Bloc>
+
+## Plans de l’espace
+
+<Bloc type="definition" titre="Plan défini par un point et deux vecteurs">
+
+Soit $A$ un point, et $\vec{u}$, $\vec{v}$ deux vecteurs **non colinéaires**. Le plan passant par $A$ et dirigé par $\vec{u}$ et $\vec{v}$ est l’ensemble des points $M$ tels qu’il existe deux réels $x$ et $y$ avec
+
+$$
+\overrightarrow{AM} = x\,\vec{u} + y\,\vec{v}.
+$$
+
+On dit que $\vec{u}$ et $\vec{v}$ sont des **vecteurs directeurs** du plan, et on le note $\left(A\,;\,\vec{u},\vec{v}\right)$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+- Trois points non alignés $A$, $B$, $C$ définissent un unique plan, le plan $(ABC)$ : c’est le plan $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AC}\right)$.
+- On peut voir $\left(A\,;\,\vec{u},\vec{v}\right)$ comme un repère **du plan** : le couple $(x\,;\,y)$ donne les coordonnées de $M$ dans ce repère.
+
+</Bloc>
+
+<Bloc type="definition" titre="Vecteurs coplanaires">
+
+Trois vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ sont **coplanaires** si, en les dessinant à partir d’un même point $O$ ($\vec{u} = \overrightarrow{OU}$, $\vec{v} = \overrightarrow{OV}$, $\vec{w} = \overrightarrow{OW}$), les quatre points $O$, $U$, $V$, $W$ sont dans un même plan.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Caractérisation des vecteurs coplanaires">
+
+Soit $\vec{u}$ et $\vec{v}$ deux vecteurs non colinéaires. Les vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ sont coplanaires si et seulement si $\vec{w}$ est une combinaison linéaire de $\vec{u}$ et $\vec{v}$ : il existe deux réels $a$ et $b$ tels que
+
+$$
+\vec{w} = a\,\vec{u} + b\,\vec{v}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On dessine les trois vecteurs à partir de $O$. Le plan $\mathcal{P} = \left(O\,;\,\vec{u},\vec{v}\right)$ contient $U$ et $V$. D’après la définition d’un plan, le point $W$ est dans $\mathcal{P}$ si et seulement si $\overrightarrow{OW} = a\vec{u} + b\vec{v}$ pour deux réels $a$ et $b$. Or $O$, $U$, $V$, $W$ sont coplanaires exactement quand $W \in \mathcal{P}$ (le seul plan contenant $O$, $U$, $V$, qui ne sont pas alignés).
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer que quatre points sont coplanaires">
+
+Pour montrer que $A$, $B$, $C$, $D$ sont coplanaires (avec $A$, $B$, $C$ non alignés), on montre que $\overrightarrow{AD}$ est une combinaison linéaire de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ :
+
+1. décomposer $\overrightarrow{AD}$ avec la relation de Chasles, en passant par des points connus ;
+2. ou, dans un repère, chercher $a$ et $b$ tels que $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ (voir plus bas).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans le cube, $\overrightarrow{EG} = \overrightarrow{EF} + \overrightarrow{FG} = \overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$. Donc $\overrightarrow{AC} = \overrightarrow{EG}$, et $ACGE$ est un parallélogramme (c’est même un rectangle) : les points $A$, $C$, $G$, $E$ sont coplanaires.
+
+</Bloc>
+
+## Bases et repères de l’espace
+
+<Bloc type="definition" titre="Base de l’espace">
+
+Une **base** de l’espace est un triplet $\left(\vec{\imath},\vec{\jmath},\vec{k}\right)$ de trois vecteurs **non coplanaires**.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Décomposition dans une base (admis)">
+
+Soit $\left(\vec{\imath},\vec{\jmath},\vec{k}\right)$ une base de l’espace. Tout vecteur $\vec{u}$ s’écrit de façon **unique** sous la forme
+
+$$
+\vec{u} = x\,\vec{\imath} + y\,\vec{\jmath} + z\,\vec{k}.
+$$
+
+Les réels $x$, $y$, $z$ sont les **coordonnées** de $\vec{u}$ dans cette base ; on note $\vec{u}(x\,;\,y\,;\,z)$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Repère de l’espace">
+
+Un **repère** de l’espace est un quadruplet $\left(O\,;\,\vec{\imath},\vec{\jmath},\vec{k}\right)$ formé d’un point $O$ (l’origine) et d’une base. Les coordonnées d’un point $M$ sont celles du vecteur $\overrightarrow{OM}$ : $M(x\,;\,y\,;\,z)$ signifie $\overrightarrow{OM} = x\vec{\imath} + y\vec{\jmath} + z\vec{k}$.
+
+On les appelle l’**abscisse**, l’**ordonnée** et la **cote** de $M$. Le repère est **orthonormé** si les trois vecteurs de base sont deux à deux orthogonaux et de norme $1$, comme les trois arêtes d’un cube de côté $1$ issues d’un même sommet.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Calculs en coordonnées">
+
+Soit $A(x_A\,;\,y_A\,;\,z_A)$, $B(x_B\,;\,y_B\,;\,z_B)$ deux points, et $\vec{u}(x\,;\,y\,;\,z)$, $\vec{v}(x'\,;\,y'\,;\,z')$ deux vecteurs.
+
+- $\overrightarrow{AB}\,(x_B - x_A\,;\,y_B - y_A\,;\,z_B - z_A)$.
+- Le milieu $I$ de $[AB]$ a pour coordonnées $\left(\dfrac{x_A + x_B}{2}\,;\,\dfrac{y_A + y_B}{2}\,;\,\dfrac{z_A + z_B}{2}\right)$.
+- $\vec{u} + \vec{v}\,(x + x'\,;\,y + y'\,;\,z + z')$ et $k\vec{u}\,(kx\,;\,ky\,;\,kz)$.
+- $\vec{u}$ et $\vec{v}$ sont colinéaires si et seulement si leurs coordonnées sont proportionnelles.
+- Dans un repère **orthonormé** : $\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$ et $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Les premières formules viennent de l’unicité de la décomposition. Par exemple $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA} = (x_B - x_A)\vec{\imath} + (y_B - y_A)\vec{\jmath} + (z_B - z_A)\vec{k}$.
+
+Pour la norme, on dessine $\vec{u} = \overrightarrow{OM}$ et on note $K$ le point de coordonnées $(x\,;\,y\,;\,0)$. Le triangle $OKM$ est rectangle en $K$ (le segment $[KM]$ est vertical, $[OK]$ est horizontal), donc $OM^2 = OK^2 + KM^2$. Dans le plan horizontal, $OK^2 = x^2 + y^2$ (Pythagore à nouveau), et $KM^2 = z^2$. Donc $OM^2 = x^2 + y^2 + z^2$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans le repère orthonormé $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ du cube : $A(0\,;\,0\,;\,0)$, $B(1\,;\,0\,;\,0)$, $C(1\,;\,1\,;\,0)$, $D(0\,;\,1\,;\,0)$, $E(0\,;\,0\,;\,1)$, $F(1\,;\,0\,;\,1)$, $G(1\,;\,1\,;\,1)$ et $H(0\,;\,1\,;\,1)$.
+
+- Le milieu $I$ de $[FG]$ a pour coordonnées $\left(1\,;\,\dfrac{1}{2}\,;\,1\right)$.
+- La grande diagonale mesure $AG = \sqrt{1^2 + 1^2 + 1^2} = \sqrt{3}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Tester la coplanarité avec des coordonnées">
+
+Pour savoir si $\vec{w}$ est combinaison linéaire de $\vec{u}$ et $\vec{v}$ (non colinéaires), on cherche $a$ et $b$ tels que $\vec{w} = a\vec{u} + b\vec{v}$ :
+
+1. écrire l’égalité coordonnée par coordonnée : on obtient **trois** équations à **deux** inconnues ;
+2. résoudre le système formé par deux des équations ;
+3. vérifier si la troisième équation est satisfaite : si oui, les vecteurs sont coplanaires ; sinon, ils ne le sont pas.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Les points $A$, $C$, $F$, $H$ du cube sont-ils coplanaires ? On a $\overrightarrow{AF}(1\,;\,0\,;\,1)$, $\overrightarrow{AH}(0\,;\,1\,;\,1)$ et $\overrightarrow{AC}(1\,;\,1\,;\,0)$. L’égalité $\overrightarrow{AC} = a\overrightarrow{AF} + b\overrightarrow{AH}$ s’écrit
+
+$$
+\begin{cases} 1 = a \\ 1 = b \\ 0 = a + b \end{cases}
+$$
+
+Les deux premières équations donnent $a = b = 1$, mais alors $a + b = 2 \neq 0$ : le système n’a pas de solution. Les points ne sont **pas** coplanaires : $ACFH$ est un tétraèdre (on montrera au chapitre suivant que ses six arêtes ont la même longueur $\sqrt{2}$).
+
+</Bloc>
+
+## Positions relatives de droites et de plans
+
+<Bloc type="propriete" titre="Deux droites">
+
+Deux droites de l’espace sont :
+
+- soit **coplanaires** (contenues dans un même plan) : elles sont alors **sécantes** (un seul point commun) ou **parallèles** (strictement parallèles, ou confondues) ;
+- soit **non coplanaires** : elles n’ont aucun point commun, sans être parallèles.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans le cube : $(AB)$ et $(BC)$ sont sécantes en $B$ ; $(AB)$ et $(HG)$ sont parallèles (car $\overrightarrow{HG} = \overrightarrow{AB}$) ; $(AB)$ et $(CG)$ sont non coplanaires : elles ne se coupent pas et ne sont pas parallèles.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Dans l’espace, deux droites qui ne se coupent pas ne sont **pas forcément parallèles** : elles peuvent être non coplanaires, comme $(AB)$ et $(CG)$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Une droite et un plan">
+
+Une droite $d$ et un plan $\mathcal{P}$ sont :
+
+- soit **parallèles** : $d$ est contenue dans $\mathcal{P}$, ou $d$ et $\mathcal{P}$ n’ont aucun point commun ;
+- soit **sécants** : ils ont un unique point commun.
+
+La droite $d$, de vecteur directeur $\vec{w}$, est parallèle au plan $\mathcal{P}$ dirigé par $\vec{u}$ et $\vec{v}$ si et seulement si $\vec{u}$, $\vec{v}$, $\vec{w}$ sont coplanaires, c’est-à-dire si $d$ est parallèle à une droite de $\mathcal{P}$.
+
+</Bloc>
+
+<SchemaDroitePlan />
+
+<Bloc type="propriete" titre="Deux plans">
+
+Deux plans sont :
+
+- soit **parallèles** (strictement parallèles ou confondus) : c’est le cas s’ils ont les mêmes vecteurs directeurs, ou si deux droites sécantes de l’un sont parallèles à l’autre ;
+- soit **sécants** : leur intersection est une **droite**.
+
+</Bloc>
+
+<SchemaDeuxPlans />
+
+<Bloc type="propriete" titre="Deux résultats utiles (admis)">
+
+- Si deux plans sont parallèles, tout plan qui coupe l’un coupe l’autre, et les deux droites d’intersection sont **parallèles**.
+- **Théorème du toit.** Si deux droites parallèles $d_1$ et $d_2$ sont contenues respectivement dans deux plans sécants $\mathcal{P}_1$ et $\mathcal{P}_2$, alors la droite d’intersection $\Delta$ de ces plans est parallèle à $d_1$ et à $d_2$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver l’intersection de deux plans">
+
+L’intersection de deux plans sécants est une droite : il suffit d’en trouver **deux points**, c’est-à-dire deux points appartenant à la fois aux deux plans. Si l’on n’en trouve qu’un, on cherche sa direction avec le théorème du toit ou avec deux plans parallèles.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Dans le cube, les plans $(ABF)$ (face avant) et $(DCG)$ (face arrière) sont parallèles. Le plan $(ACG)$ les coupe selon les droites $(AE)$ et $(CG)$, qui sont bien parallèles. Les plans $(ABG)$ et $(ADG)$ sont sécants : ils contiennent tous deux $A$ et $G$, donc leur intersection est la droite $(AG)$.
+
+</Bloc>
+
+## Représentation paramétrique d’une droite
+
+<Bloc type="theoreme" titre="Représentation paramétrique">
+
+L’espace est muni d’un repère. Soit $d$ la droite passant par $A(x_A\,;\,y_A\,;\,z_A)$ et de vecteur directeur $\vec{u}(a\,;\,b\,;\,c)$. Un point $M(x\,;\,y\,;\,z)$ appartient à $d$ si et seulement s’il existe un réel $t$ tel que
+
+$$
+\begin{cases} x = x_A + a\,t \\ y = y_A + b\,t \\ z = z_A + c\,t \end{cases}
+$$
+
+Ce système est une **représentation paramétrique** de $d$ ; le réel $t$ est le **paramètre**.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$M \in d$ si et seulement s’il existe un réel $t$ tel que $\overrightarrow{AM} = t\,\vec{u}$. Or $\overrightarrow{AM}$ a pour coordonnées $(x - x_A\,;\,y - y_A\,;\,z - z_A)$ et $t\vec{u}$ a pour coordonnées $(at\,;\,bt\,;\,ct)$. Deux vecteurs sont égaux si et seulement s’ils ont les mêmes coordonnées : on obtient $x - x_A = at$, $y - y_A = bt$, $z - z_A = ct$, d’où le système.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+- On peut voir $t$ comme un temps : le point $M(t)$ part de $A$ à l’instant $t = 0$ et se déplace en ligne droite avec la « vitesse » $\vec{u}$.
+- Une droite a une infinité de représentations paramétriques : on peut changer de point $A$ et remplacer $\vec{u}$ par n’importe quel vecteur colinéaire non nul.
+- On lit directement un point (pour $t = 0$) et un vecteur directeur (les coefficients de $t$).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+La droite $(AG)$ du cube passe par $A(0\,;\,0\,;\,0)$ et a pour vecteur directeur $\overrightarrow{AG}(1\,;\,1\,;\,1)$ : une représentation paramétrique est $x = t$, $y = t$, $z = t$ ($t \in \R$). Le centre du cube, $\Omega\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$, est sur cette droite (pour $t = \dfrac{1}{2}$).
+
+</Bloc>
+
+<Bloc type="methode" titre="Un point appartient-il à une droite ?">
+
+On remplace $x$, $y$, $z$ par les coordonnées du point. On tire $t$ d’une des équations, puis on vérifie que cette valeur convient dans les **deux autres**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier la position de deux droites">
+
+1. Comparer les vecteurs directeurs : s’ils sont colinéaires, les droites sont parallèles (confondues si elles ont un point commun).
+2. Sinon, chercher un point commun en résolvant le système $M(t) = M'(s)$, avec **deux paramètres différents** $t$ et $s$ : trois équations, deux inconnues. On résout avec deux équations et on vérifie la troisième.
+3. Si la troisième équation est vérifiée, les droites sont sécantes ; sinon, elles sont non coplanaires.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $d : \begin{cases} x = 1 + t \\ y = -t \\ z = 2 + t \end{cases}$ et $d' : \begin{cases} x = 2s \\ y = 3 - s \\ z = 3 + 3s \end{cases}$ ($t, s \in \R$).
+
+Les vecteurs directeurs $(1\,;\,-1\,;\,1)$ et $(2\,;\,-1\,;\,3)$ ne sont pas colinéaires. On résout $1 + t = 2s$, $-t = 3 - s$, $2 + t = 3 + 3s$. La deuxième équation donne $t = s - 3$ ; la première devient $s - 2 = 2s$, soit $s = -2$, puis $t = -5$. Troisième équation : $2 + (-5) = -3$ et $3 + 3 \times (-2) = -3$. Elle est vérifiée : les droites sont sécantes au point de coordonnées $(-4\,;\,5\,;\,-3)$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Pour chercher l’intersection de deux droites, il faut **deux paramètres différents**. Avec le même $t$, on chercherait deux points qui passent au même endroit **au même instant** : c’est une autre question (deux mobiles qui se percutent).
+
+</Bloc>

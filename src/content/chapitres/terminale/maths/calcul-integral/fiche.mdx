@@ -1,0 +1,79 @@
+---
+titre: Fiche — Calcul intégral
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Intégrale d’une fonction positive | $\displaystyle\int_a^b f(x)\,\mathrm{d}x$ = aire sous la courbe entre $x = a$ et $x = b$, en u.a. |
+| Calcul | $\displaystyle\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$, où $F$ est une primitive de $f$ |
+| Fonction « aire » | $x \mapsto \displaystyle\int_a^x f(t)\,\mathrm{d}t$ est la primitive de $f$ qui s’annule en $a$ |
+| Signe quelconque | aire au-dessus de l’axe **moins** aire en dessous |
+| Bornes échangées | $\displaystyle\int_b^a f = -\int_a^b f$ ; $\displaystyle\int_a^a f = 0$ |
+| Valeur moyenne | $\mu = \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,\mathrm{d}x$ |
+| Aire entre deux courbes | $\displaystyle\int_a^b \big(g(x) - f(x)\big)\,\mathrm{d}x$ si $f \leq g$ sur $\interff{a}{b}$ |
+
+## Propriétés
+
+| Propriété | Formule | Condition |
+| --- | --- | --- |
+| Linéarité | $\displaystyle\int_a^b (f + g) = \int_a^b f + \int_a^b g$ et $\displaystyle\int_a^b kf = k\int_a^b f$ | aucune |
+| Chasles | $\displaystyle\int_a^c f = \int_a^b f + \int_b^c f$ | aucune |
+| Positivité | $f \geq 0 \implies \displaystyle\int_a^b f \geq 0$ | $a \leq b$ |
+| Croissance | $f \leq g \implies \displaystyle\int_a^b f \leq \int_a^b g$ | $a \leq b$ |
+
+<Bloc type="theoreme" titre="Intégration par parties">
+
+$$
+\int_a^b u(x)\,v'(x)\,\mathrm{d}x = \Big[u(x)\,v(x)\Big]_a^b - \int_a^b u'(x)\,v(x)\,\mathrm{d}x.
+$$
+
+On prend pour $u$ ce qui se simplifie en dérivant (polynôme, $\ln$), pour $v'$ ce qu’on sait intégrer ($\mathrm{e}^{kx}$, $\cos$, $\sin$).
+
+</Bloc>
+
+## Méthodes express
+
+<Bloc type="methode" titre="Calculer une intégrale">
+
+Trouver une primitive $F$ (tableaux du chapitre [Primitives](/terminale/maths/primitives-equations-differentielles/)), puis calculer $F(b) - F(a)$. Exemple : $\displaystyle\int_0^1 2x\,\mathrm{e}^{x^2}\,\mathrm{d}x = \Big[\mathrm{e}^{x^2}\Big]_0^1 = \mathrm{e} - 1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une aire">
+
+Étudier le signe de la fonction (ou de la différence $g - f$), découper l’intervalle là où le signe change, et intégrer sur chaque morceau une fonction **positive**. Penser à convertir : si les unités du repère valent $2$ cm et $3$ cm, $1$ u.a. $= 6$ cm².
+
+</Bloc>
+
+<Bloc type="methode" titre="Encadrer une intégrale qu’on ne sait pas calculer">
+
+Encadrer la fonction par des fonctions simples sur l’intervalle, vérifier que $a \leq b$, puis intégrer l’encadrement. Exemple : $1 - x^2 \leq \mathrm{e}^{-x^2} \leq 1$ sur $\interff{0}{1}$ donne $\dfrac{2}{3} \leq \displaystyle\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x \leq 1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une suite d’intégrales">
+
+Pour $I_n = \displaystyle\int_a^b f_n(x)\,\mathrm{d}x$ : comparer $f_{n+1}$ et $f_n$ sur $\interff{a}{b}$ pour le sens de variation, encadrer $f_n$ pour obtenir des bornes, et utiliser une intégration par parties pour une relation entre $I_{n+1}$ et $I_n$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Méthode des rectangles">
+
+Avec $h = \dfrac{b - a}{n}$ et $x_k = a + kh$ : $h\big(f(x_0) + \dots + f(x_{n-1})\big)$ et $h\big(f(x_1) + \dots + f(x_n)\big)$ encadrent l’intégrale d’une fonction monotone, avec un écart de $h\,\big|f(b) - f(a)\big|$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Calculer $F(a) - F(b)$ au lieu de $F(b) - F(a)$.
+- Confondre intégrale et aire : si la fonction change de signe, l’intégrale n’est pas l’aire. Par exemple $\displaystyle\int_0^{2\pi} \sin x\,\mathrm{d}x = 0$, alors que l’aire vaut $4$.
+- Intégrer une inégalité avec des bornes dans le mauvais ordre.
+- Oublier d’ajuster le facteur dans la primitive : $\displaystyle\int_0^1 \mathrm{e}^{2x}\,\mathrm{d}x = \left[\dfrac{\mathrm{e}^{2x}}{2}\right]_0^1$, et non $\Big[\mathrm{e}^{2x}\Big]_0^1$.
+- Intégrer un produit en multipliant les primitives : il faut une intégration par parties (ou reconnaître une forme $u'\mathrm{e}^u$, $\dfrac{u'}{u}$…).
+- Oublier les unités : une aire en u.a. n’est pas une aire en cm².
+
+</Bloc>

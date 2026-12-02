@@ -1,0 +1,62 @@
+---
+titre: Fiche — Loi binomiale
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Espérance | $E(X) = \displaystyle\sum p_i\,x_i$ ; $E(aX + b) = aE(X) + b$ |
+| Variance | $V(X) = \displaystyle\sum p_i\big(x_i - E(X)\big)^2 = E\left(X^2\right) - E(X)^2$ ; $V(aX + b) = a^2V(X)$ |
+| Épreuves indépendantes | probabilité d’une issue = produit des probabilités (le long du chemin) |
+| Loi de Bernoulli $p$ | $P(X = 1) = p$, $P(X = 0) = 1 - p$ ; $E = p$, $V = p(1 - p)$ |
+| Schéma de Bernoulli | $n$ épreuves de Bernoulli identiques et indépendantes |
+| Loi $\mathcal{B}(n\,;\,p)$ | $X$ = nombre de succès ; $P(X = k) = \dbinom{n}{k}p^k(1 - p)^{n - k}$ |
+| Espérance, variance | $E(X) = np$, $V(X) = np(1 - p)$, $\sigma(X) = \sqrt{np(1 - p)}$ |
+
+## Calculs fréquents
+
+| On cherche | On calcule |
+| --- | --- |
+| $P(X \geq 1)$ | $1 - (1 - p)^n$ |
+| $P(X \geq k)$ | $1 - P(X \leq k - 1)$ |
+| $P(a \leq X \leq b)$ | $P(X \leq b) - P(X \leq a - 1)$ |
+| $P(X > k)$ | $1 - P(X \leq k)$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Rédiger « X suit une loi binomiale »">
+
+« On répète $n$ fois, de façon identique et indépendante, l’épreuve … qui a deux issues : le succès « … », de probabilité $p = …$, et l’échec. $X$ compte le nombre de succès, donc $X$ suit la loi binomiale $\mathcal{B}(n\,;\,p)$. »
+
+</Bloc>
+
+<Bloc type="methode" titre="Plus petit n tel que P(X ≥ 1) ≥ 0,99">
+
+Résoudre $1 - (1 - p)^n \geq 0,99$, soit $(1 - p)^n \leq 0,01$. Passer au logarithme : $n\ln(1 - p) \leq \ln 0,01$, puis diviser par $\ln(1 - p) < 0$ **en changeant le sens** de l’inégalité.
+
+</Bloc>
+
+<Bloc type="methode" titre="Seuil et intervalle de fluctuation">
+
+Tableau des $P(X \leq k)$ à la calculatrice : $a$ = plus petit $k$ avec $P(X \leq k) > 0,025$, $b$ = plus petit $k$ avec $P(X \leq k) \geq 0,975$. On rejette l’hypothèse sur $p$ si la valeur observée est hors de $\interff{a}{b}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Gain ou score affine">
+
+Si le gain s’écrit $G = aX + b$, avec $X$ binomiale : $E(G) = a\,np + b$ et $V(G) = a^2\,np(1 - p)$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Appliquer la loi binomiale à des tirages sans remise dans une petite urne (les épreuves ne sont pas indépendantes).
+- Oublier le coefficient $\dbinom{n}{k}$ : $p^k(1 - p)^{n - k}$ est la probabilité d’**un** chemin, pas de l’événement $X = k$.
+- Se tromper sur $P(X \geq k)$ : c’est $1 - P(X \leq k - 1)$, et non $1 - P(X \leq k)$.
+- Oublier de changer le sens de l’inégalité en divisant par $\ln(1 - p)$, qui est négatif.
+- Confondre la variance $np(1 - p)$ et l’écart-type $\sqrt{np(1 - p)}$.
+
+</Bloc>

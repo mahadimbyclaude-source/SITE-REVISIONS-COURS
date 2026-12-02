@@ -1,0 +1,298 @@
+---
+titre: Couleurs et vision
+ordre: 3
+description: Lumière blanche et spectre visible, vision des couleurs par les trois types de cônes, synthèse additive (écrans) et synthèse soustractive (filtres, encres), couleurs complémentaires, couleur d’un objet selon son éclairage, couleur d’une solution. Chaque règle est expliquée et illustrée par un schéma.
+---
+
+import SchemaSpectre from '../../../../../components/schemas/couleurs/Spectre.astro';
+import SchemaCones from '../../../../../components/schemas/couleurs/Cones.astro';
+import SchemaSyntheses from '../../../../../components/schemas/couleurs/Syntheses.astro';
+import SchemaCercleChromatique from '../../../../../components/schemas/couleurs/CercleChromatique.astro';
+import SchemaFiltres from '../../../../../components/schemas/couleurs/Filtres.astro';
+import SchemaCouleurObjet from '../../../../../components/schemas/couleurs/CouleurObjet.astro';
+
+{/*
+  Chapitre Couleurs et vision (Première, spécialité physique-chimie).
+  Plan : d'où vient la couleur (lumière, objet, œil), lumière blanche et spectre, cônes et
+  trichromie, synthèse additive et écrans, couleurs complémentaires, filtres et synthèse
+  soustractive, encres et imprimantes, couleur d'un objet éclairé, couleur d'une solution,
+  synthèse. Chaque règle est d'abord expliquée avec les trois types de cônes ou avec
+  la lumière absorbée, puis encadrée.
+*/}
+
+## D’où vient la couleur ?
+
+Une tomate est rouge… mais dans le noir, elle n’a pas de couleur du tout, et sous une lumière verte elle paraît noire. La couleur n’est donc pas seulement une propriété de l’objet. Elle naît de la rencontre de **trois** éléments :
+
+1. la **lumière** qui éclaire l’objet ;
+2. l’**objet**, qui renvoie une partie de cette lumière ;
+3. l’**œil** et le cerveau, qui analysent la lumière reçue.
+
+Pour comprendre les couleurs, il faut donc étudier successivement la lumière, l’œil, puis la façon dont les objets modifient la lumière.
+
+## La lumière blanche et son spectre
+
+<Bloc type="definition" titre="Radiation lumineuse et longueur d’onde">
+
+La lumière est une onde. Une lumière **monochromatique** (d’une seule « couleur ») est caractérisée par sa **longueur d’onde** $\lambda$, que l’on exprime en nanomètres ($1$ nm $= 10^{-9}$ m). L’œil humain est sensible aux radiations de longueur d’onde comprise entre $400$ nm et $800$ nm environ : c’est le **domaine visible**.
+
+</Bloc>
+
+<Bloc type="propriete" titre="La lumière blanche">
+
+La lumière blanche (celle du Soleil, d’une lampe à incandescence) est **polychromatique** : c’est un mélange de radiations de toutes les longueurs d’onde du domaine visible. Un prisme les sépare, car il ne dévie pas toutes les radiations de la même façon : on obtient le **spectre** de la lumière blanche.
+
+</Bloc>
+
+<SchemaSpectre />
+
+<Bloc type="remarque" titre="Ce que montre l’expérience de Newton">
+
+En 1666, Newton décompose la lumière du Soleil avec un prisme, puis recompose les couleurs obtenues avec un second prisme : il retrouve de la lumière blanche. Le blanc n’est donc pas une couleur « pure » : c’est un **mélange** de toutes les couleurs. Au contraire, la lumière d’un laser rouge est monochromatique : un prisme la dévie sans la décomposer.
+
+</Bloc>
+
+## Comment l’œil voit les couleurs
+
+La rétine contient deux sortes de cellules sensibles à la lumière :
+
+- les **bâtonnets**, très sensibles, qui permettent de voir quand il fait sombre, mais qui ne distinguent pas les couleurs (« la nuit, tous les chats sont gris ») ;
+- les **cônes**, moins sensibles, qui permettent la vision des couleurs en plein jour.
+
+<Bloc type="propriete" titre="Trois types de cônes">
+
+Il existe **trois types de cônes**, sensibles à trois parties différentes du spectre :
+
+- les cônes **S** (pour *short*), surtout sensibles aux courtes longueurs d’onde (le bleu) ;
+- les cônes **M** (*medium*), surtout sensibles au milieu du spectre (le vert) ;
+- les cônes **L** (*long*), surtout sensibles aux grandes longueurs d’onde (le jaune et le rouge).
+
+</Bloc>
+
+<SchemaCones />
+
+<Bloc type="propriete" titre="Le principe de la trichromie">
+
+Le cerveau ne mesure pas la longueur d’onde de la lumière. Il reçoit seulement **trois informations** : l’intensité de la stimulation des cônes S, des cônes M et des cônes L. La couleur perçue dépend uniquement de ces trois valeurs. Deux lumières qui stimulent de la même façon les trois types de cônes paraissent donc de la même couleur, même si elles sont physiquement différentes.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Deux façons de voir du jaune">
+
+- Une radiation monochromatique de longueur d’onde $580$ nm stimule fortement les cônes L et M, et presque pas les cônes S : on voit du **jaune**.
+- Un mélange de lumière **rouge** (qui stimule surtout les cônes L) et de lumière **verte** (qui stimule surtout les cônes M) produit à peu près la même stimulation : on voit **aussi du jaune**, alors qu’il n’y a aucune radiation de $580$ nm !
+
+C’est ce qui permet aux écrans de produire toutes les couleurs avec seulement trois sortes de lumières.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Le daltonisme">
+
+Chez certaines personnes, un type de cônes manque ou fonctionne mal. Par exemple, sans cônes L, une lumière rouge et une lumière verte peuvent produire des stimulations très voisines : la personne les confond. C’est une forme de daltonisme, qui touche environ $8$ % des hommes.
+
+</Bloc>
+
+## La synthèse additive
+
+Puisque l’œil possède trois types de cônes, trois lumières bien choisies suffisent pour reproduire presque toutes les couleurs : une lumière **rouge** (qui stimule surtout les cônes L), une lumière **verte** (cônes M) et une lumière **bleue** (cônes S). Ce sont les trois **couleurs primaires** de la synthèse additive.
+
+<Bloc type="propriete" titre="Règles de la synthèse additive">
+
+En superposant des lumières colorées, on **additionne** leurs effets sur les cônes :
+
+$$
+\text{rouge} + \text{vert} = \text{jaune}
+\qquad
+\text{rouge} + \text{bleu} = \text{magenta}
+\qquad
+\text{vert} + \text{bleu} = \text{cyan}
+$$
+
+$$
+\text{rouge} + \text{vert} + \text{bleu} = \text{blanc}
+$$
+
+Le jaune, le magenta et le cyan sont les **couleurs secondaires**.
+
+</Bloc>
+
+<SchemaSyntheses type="additive" />
+
+<Bloc type="remarque" titre="Pourquoi rouge et vert donnent-ils du jaune ?">
+
+Le rouge stimule les cônes L, le vert les cônes M. Ensemble, ils stimulent les cônes L et M, mais pas les cônes S. C’est exactement la stimulation que produit une radiation jaune ($580$ nm) : le cerveau « voit » du jaune. De même, les trois lumières ensemble stimulent les trois types de cônes, comme la lumière blanche.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les écrans">
+
+Un écran est formé de millions de **pixels**. Chaque pixel contient trois petites sources : une rouge, une verte, une bleue, trop petites pour être distinguées à l’œil nu. En réglant leur intensité, de $0$ (éteinte) à $255$ (intensité maximale) en informatique, on obtient toutes les couleurs :
+
+<div class="tableau-defilant">
+
+| Rouge | Vert | Bleu | Couleur perçue |
+| --- | --- | --- | --- |
+| $255$ | $255$ | $0$ | jaune |
+| $0$ | $255$ | $255$ | cyan |
+| $255$ | $255$ | $255$ | blanc |
+| $0$ | $0$ | $0$ | noir (tout est éteint) |
+| $128$ | $128$ | $128$ | gris |
+
+</div>
+
+</Bloc>
+
+<Bloc type="definition" titre="Couleurs complémentaires">
+
+Deux lumières colorées sont **complémentaires** si leur superposition donne du **blanc**. Une couleur primaire et la couleur secondaire formée des deux autres primaires sont complémentaires :
+
+$$
+\text{jaune} + \text{bleu} = (\text{rouge} + \text{vert}) + \text{bleu} = \text{blanc}.
+$$
+
+De même, le cyan est complémentaire du rouge, et le magenta du vert.
+
+</Bloc>
+
+<SchemaCercleChromatique />
+
+## Les filtres et la synthèse soustractive
+
+Un **filtre** coloré ne fabrique pas de couleur : il **retire** une partie de la lumière qui le traverse.
+
+<Bloc type="propriete" titre="Ce que fait un filtre">
+
+Un filtre coloré **transmet** les radiations de sa couleur et **absorbe** les autres. Éclairé en lumière blanche :
+
+- un filtre **rouge** ne transmet que le rouge (il absorbe le vert et le bleu) ;
+- un filtre **cyan** transmet le vert et le bleu (puisque $\text{cyan} = \text{vert} + \text{bleu}$) : il absorbe seulement le **rouge**, sa couleur complémentaire.
+
+</Bloc>
+
+<SchemaFiltres />
+
+<Bloc type="methode" titre="Prévoir la lumière transmise par des filtres">
+
+1. Écrire la lumière incidente avec les trois primaires (la lumière blanche, c’est rouge + vert + bleu).
+2. Pour chaque filtre, écrire ce qu’il transmet en primaires (par exemple, jaune = rouge + vert) et retirer tout le reste.
+3. Ce qui reste après le dernier filtre est la lumière transmise. S’il ne reste rien, on voit du noir.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Règles de la synthèse soustractive">
+
+Les trois couleurs primaires de la synthèse soustractive sont le **cyan**, le **magenta** et le **jaune**. Chacune absorbe une primaire de la synthèse additive (le cyan absorbe le rouge, le magenta le vert, le jaune le bleu). En superposant des filtres (ou des encres) éclairés en lumière blanche :
+
+$$
+\text{cyan} \text{ et } \text{magenta} \to \text{bleu}
+\qquad
+\text{cyan} \text{ et } \text{jaune} \to \text{vert}
+\qquad
+\text{magenta} \text{ et } \text{jaune} \to \text{rouge}
+$$
+
+Les trois ensemble absorbent tout : on obtient du **noir**.
+
+</Bloc>
+
+<SchemaSyntheses type="soustractive" />
+
+<Bloc type="remarque" titre="Pourquoi parle-t-on de soustraction ?">
+
+Avec le cyan et le magenta : le cyan retire le rouge (il reste vert + bleu), puis le magenta retire le vert. Il ne reste que le bleu. On part de la lumière blanche et on **enlève** des couleurs : c’est l’inverse de la synthèse additive, où l’on part du noir et on **ajoute** des lumières.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les imprimantes">
+
+Une imprimante dépose de petits points d’encres cyan, magenta et jaune sur du papier blanc. Chaque encre agit comme un filtre : la lumière traverse l’encre, se réfléchit sur le papier, et retraverse l’encre. Pour imprimer du rouge, on superpose du magenta et du jaune. On ajoute une quatrième encre, **noire** (« K » dans le sigle CMJN ou CMYK), car le mélange des trois encres donne un noir peu profond et consomme beaucoup d’encre.
+
+</Bloc>
+
+## La couleur d’un objet
+
+<Bloc type="propriete" titre="Absorption et diffusion">
+
+Un objet opaque éclairé **absorbe** une partie des radiations qu’il reçoit et **diffuse** (renvoie dans toutes les directions) les autres. La **couleur perçue** de l’objet est celle de la lumière qu’il diffuse :
+
+**lumière diffusée = lumière reçue − lumière absorbée.**
+
+</Bloc>
+
+<SchemaCouleurObjet />
+
+<Bloc type="methode" titre="Prévoir la couleur d’un objet éclairé">
+
+1. Trouver la couleur de l’objet **en lumière blanche** : c’est ce qu’il diffuse. Il absorbe le reste. Par exemple, un objet jaune diffuse le rouge et le vert, et absorbe le bleu.
+2. Écrire la lumière qui l’éclaire en primaires.
+3. Retirer ce que l’objet absorbe : ce qui reste est la couleur perçue (noir s’il ne reste rien).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un objet jaune sous différents éclairages">
+
+Un objet jaune diffuse le rouge et le vert, et absorbe le bleu.
+
+<div class="tableau-defilant">
+
+| Éclairage | Lumière reçue | Lumière diffusée | Couleur perçue |
+| --- | --- | --- | --- |
+| blanc | rouge + vert + bleu | rouge + vert | jaune |
+| rouge | rouge | rouge | rouge |
+| bleu | bleu | rien | noir |
+| cyan | vert + bleu | vert | vert |
+
+</div>
+
+</Bloc>
+
+<Bloc type="attention" titre="Un objet blanc, un objet noir">
+
+Un objet **blanc** diffuse toutes les radiations : il prend la couleur de la lumière qui l’éclaire. Un objet **noir** les absorbe toutes : il reste noir sous n’importe quel éclairage (et il chauffe davantage au soleil).
+
+</Bloc>
+
+## La couleur d’une solution
+
+Une solution colorée, comme une solution de sulfate de cuivre, se comporte comme un filtre : elle **absorbe** certaines radiations et **transmet** les autres. On le mesure avec un spectrophotomètre, qui trace son **spectre d’absorption** (l’absorption en fonction de la longueur d’onde).
+
+<Bloc type="propriete" titre="Couleur d’une solution">
+
+Une solution qui absorbe une seule couleur de la lumière blanche transmet toutes les autres : elle prend la couleur **complémentaire** de la couleur absorbée.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Le spectre d’absorption d’une solution de sulfate de cuivre présente un maximum dans le rouge (vers $800$ nm) : la solution absorbe le rouge et transmet le vert et le bleu. Elle paraît **bleu-vert** (cyan), la couleur complémentaire du rouge. À l’inverse, une solution qui absorbe surtout le bleu (vers $450$ nm) paraît jaune, comme une solution de diiode peu concentrée.
+
+</Bloc>
+
+<Bloc type="methode" titre="Couleur d’une solution à partir de son spectre">
+
+1. Repérer la longueur d’onde du maximum d’absorption et la couleur correspondante sur le spectre de la lumière blanche.
+2. La couleur perçue est la complémentaire de cette couleur : on la lit à l’opposé sur le cercle chromatique.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Situation | Règle | Exemple |
+| --- | --- | --- |
+| Lumières superposées (écran) | synthèse **additive** : on ajoute | rouge + vert = jaune |
+| Filtres, encres (impression) | synthèse **soustractive** : on retire | cyan et magenta → bleu |
+| Couleurs complémentaires | leur somme donne du blanc | jaune et bleu |
+| Objet éclairé | perçu = reçu − absorbé | objet jaune en lumière bleue → noir |
+| Solution colorée | complémentaire de la couleur absorbée | absorbe le rouge → cyan |
+
+</div>
+
+<Bloc type="attention" titre="Les erreurs à éviter">
+
+- Mélanger des peintures n’est pas de la synthèse additive : jaune et bleu donnent du blanc en lumière, mais du vert (ou un gris sombre) en peinture.
+- Croire qu’un filtre ajoute sa couleur : il ne fait que retirer de la lumière. Un filtre rouge éclairé en lumière verte ne laisse rien passer.
+- Oublier que la couleur d’un objet dépend de son éclairage.
+
+</Bloc>

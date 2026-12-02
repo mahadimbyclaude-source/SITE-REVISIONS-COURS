@@ -319,6 +319,14 @@ test.describe('recherche', () => {
     ['automatismes', 'Automatismes'],
     ['courbes représentatives', 'Variations et courbes représentatives'],
     ['volume molaire', 'La mole et la quantité de matière'],
+    ['intégration par parties', 'Calcul intégral'],
+    ['représentation paramétrique', 'Vecteurs, droites et plans de l’espace'],
+    ['vecteur normal', 'Orthogonalité et distances dans l’espace'],
+    ['triangle de Pascal', 'Combinatoire et dénombrement'],
+    ['schéma de Bernoulli', 'Loi binomiale'],
+    ['Bienaymé-Tchebychev', 'Sommes de variables aléatoires et loi des grands nombres'],
+    ['relation de conjugaison', 'Lentilles minces et images'],
+    ['synthèse soustractive', 'Couleurs et vision'],
   ]) {
     test(`la recherche « ${requete} » trouve le chapitre ${chapitre}`, async ({ page }) => {
       await chercher(page, requete);
@@ -421,4 +429,52 @@ test.describe('schémas du cours', () => {
     // Les formules des légendes sont rendues par KaTeX.
     await expect(schemas.first().locator('figcaption .katex').first()).toBeVisible();
   });
+
+  // Derniers chapitres de Terminale : graphiques, figures de l'espace, arbres et diagrammes.
+  for (const [url, nombre] of [
+    ['/terminale/maths/calcul-integral/', 4],
+    ['/terminale/maths/vecteurs-droites-plans-espace/', 3],
+    ['/terminale/maths/orthogonalite-espace/', 3],
+    ['/terminale/maths/denombrement/', 2],
+    ['/terminale/maths/loi-binomiale/', 2],
+    ['/terminale/maths/sommes-variables-aleatoires/', 1],
+  ] as const) {
+    test(`${url} : ${nombre} schéma(s) lisible(s), légendes avec formules rendues`, async ({ page }) => {
+      await page.goto(url);
+      const schemas = page.locator('figure.schema');
+      await expect(schemas).toHaveCount(nombre);
+      const largeurPage = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const schema of await schemas.all()) {
+        const boite = (await schema.locator('svg').first().boundingBox())!;
+        expect(boite.width).toBeGreaterThan(250);
+        expect(boite.x + boite.width).toBeLessThanOrEqual(largeurPage);
+        const legende = await schema.locator('figcaption').innerText();
+        expect(legende.length).toBeGreaterThan(20);
+        expect(legende).not.toMatch(LATEX_BRUT);
+        await expect(schema.locator('figcaption .katex').first()).toBeVisible();
+      }
+    });
+  }
+
+  // Physique : optique et couleurs (certaines légendes n'ont pas de formule).
+  for (const [url, nombre] of [
+    ['/premiere/physique-chimie/lentilles-et-images/', 6],
+    ['/premiere/physique-chimie/couleurs-et-vision/', 7],
+  ] as const) {
+    test(`${url} : ${nombre} schémas lisibles, sans LaTeX brut dans les légendes`, async ({ page }) => {
+      await page.goto(url);
+      const schemas = page.locator('figure.schema');
+      await expect(schemas).toHaveCount(nombre);
+      const largeurPage = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const schema of await schemas.all()) {
+        const boite = (await schema.locator('svg').first().boundingBox())!;
+        expect(boite.width).toBeGreaterThan(250);
+        expect(boite.x + boite.width).toBeLessThanOrEqual(largeurPage);
+        const legende = await schema.locator('figcaption').innerText();
+        expect(legende.length).toBeGreaterThan(20);
+        expect(legende).not.toMatch(LATEX_BRUT);
+      }
+      await expect(schemas.first().locator('figcaption .katex').first()).toBeVisible();
+    });
+  }
 });

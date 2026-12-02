@@ -1,0 +1,30 @@
+---
+// Intégrale d'une fonction de signe quelconque : aire au-dessus de l'axe moins aire en dessous.
+import Schema from '../../Schema.astro';
+import Axes from './Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 1.5 * Math.sin((Math.PI * x) / 4);
+const r = repere({ x: 40, y: 135 }, 62, 55);
+const a = 1;
+const c = 4;
+const b = 6;
+const zero = () => 0;
+
+const legende = String.raw`Ici, $\int_a^b f(x)\,\mathrm{d}x$ est égale à l’aire jaune (là où $f$ est positive) **moins** l’aire bleue (là où $f$ est négative).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Courbe d’une fonction qui change de signe : le domaine au-dessus de l’axe est en jaune, marqué plus ; le domaine en dessous est en bleu, marqué moins.">
+    <path class="s-aire" d={r.domaine(zero, f, a, c)} />
+    <path class="s-aire-negative" d={r.domaine(f, zero, c, b)} />
+    <line class="s-pointille" x1={r.X(a)} y1={r.Y(0)} x2={r.X(a)} y2={r.Y(f(a))} />
+    <Axes id="ci-signe-fleche" x1={28} x2={430} y1={240} y2={22} ox={40} oy={135} />
+    <path class="s-courbe" d={r.courbe(f, 0, 6.3)} />
+    <text x={r.X(a)} y={r.Y(0) + 19} font-size="15" text-anchor="middle" class="s-variable">a</text>
+    <text x={r.X(b)} y={r.Y(0) - 8} font-size="15" text-anchor="middle" class="s-variable">b</text>
+    <text x={r.X(2.5)} y={r.Y(0.55)} font-size="26" text-anchor="middle" class="s-gras">+</text>
+    <text x={r.X(5.1)} y={r.Y(-0.45)} font-size="26" text-anchor="middle" class="s-gras">−</text>
+    <text x={r.X(1.6)} y={r.Y(f(1.6)) - 12} font-size="16" text-anchor="end"><tspan class="s-variable">C</tspan><tspan dy="4" font-size="11" class="s-variable">f</tspan></text>
+  </svg>
+</Schema>

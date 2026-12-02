@@ -1,0 +1,41 @@
+---
+titre: Espérance et écart-type d’une loi binomiale
+type: application
+notion: Espérance et variance
+difficulte: Facile
+ordre: 7
+
+enonce: |
+  1. Une variable $X$ suit la loi $\mathcal{B}(50\,;\,0,2)$. Calculer $E(X)$, $V(X)$ et $\sigma(X)$ (au centième).
+  2. Une basketteuse réussit chaque lancer franc avec la probabilité $0,75$, indépendamment des autres. Elle tire $40$ lancers francs. On note $R$ le nombre de lancers réussis.
+     1. Quelle est la loi de $R$ ?
+     2. Combien de lancers peut-elle espérer réussir en moyenne ? Calculer l’écart-type de $R$.
+  3. Une variable $Y$ suit une loi binomiale $\mathcal{B}(n\,;\,p)$ avec $E(Y) = 12$ et $V(Y) = 8,4$. Déterminer $n$ et $p$.
+  4. Un joueur gagne $2$ € par lancer franc réussi de la basketteuse et perd $3$ € par lancer raté. Exprimer son gain $G$ en fonction de $R$, puis calculer $E(G)$.
+
+indices:
+  - |
+    $E(X) = np$, $V(X) = np(1 - p)$, $\sigma(X) = \sqrt{V(X)}$. Pour la question 3, divise $V(Y)$ par $E(Y)$ : on obtient $1 - p$.
+  - |
+    Le nombre de lancers ratés est $40 - R$, donc $G = 2R - 3(40 - R)$. Utilise ensuite $E(aR + b) = aE(R) + b$.
+
+correction: |
+  > **1. Démarche.** Application directe des formules avec $n = 50$ et $p = 0,2$.
+
+  $E(X) = 50 \times 0,2 = 10$, $V(X) = 10 \times 0,8 = 8$ et $\sigma(X) = \sqrt{8} \approx 2,83$.
+
+  > **2. Démarche.** On reconnaît un schéma de Bernoulli (lancers identiques et indépendants, succès « réussi »), puis on applique les formules.
+
+  1. $R$ compte les succès dans $40$ répétitions identiques et indépendantes d’une épreuve de Bernoulli de paramètre $0,75$ : $R$ suit $\mathcal{B}(40\,;\,0,75)$.
+  2. $E(R) = 40 \times 0,75 = 30$ lancers réussis en moyenne, et $\sigma(R) = \sqrt{40 \times 0,75 \times 0,25} = \sqrt{7,5} \approx 2,74$.
+
+  > **3. Démarche.** Deux équations, deux inconnues : $np = 12$ et $np(1 - p) = 8,4$. En divisant la seconde par la première, on élimine $n$.
+
+  $1 - p = \dfrac{8,4}{12} = 0,7$, donc $p = 0,3$, puis $n = \dfrac{12}{0,3} = 40$. La variable $Y$ suit $\mathcal{B}(40\,;\,0,3)$.
+
+  > **4. Démarche.** On écrit le gain comme une fonction affine de $R$, puis on utilise la linéarité de l’espérance.
+
+  $G = 2R - 3(40 - R) = 5R - 120$, donc $E(G) = 5E(R) - 120 = 5 \times 30 - 120 = 30$ €.
+
+  **À retenir.** Pour une loi binomiale : $E(X) = np$, $V(X) = np(1 - p)$. Le quotient $\dfrac{V(X)}{E(X)} = 1 - p$ permet de retrouver les paramètres. Un gain affine en $X$ a pour espérance $aE(X) + b$.
+---

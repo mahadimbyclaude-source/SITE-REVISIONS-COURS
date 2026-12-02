@@ -1,0 +1,272 @@
+---
+titre: Sommes de variables aléatoires et loi des grands nombres
+ordre: 13
+description: Somme de variables aléatoires, linéarité de l’espérance, variance d’une somme de variables indépendantes, espérance et variance de la loi binomiale, échantillon, moyenne d’un échantillon, inégalité de Bienaymé-Tchebychev, inégalité de concentration et loi des grands nombres.
+---
+
+import SchemaConcentration from '../../../../../components/schemas/probabilites/Concentration.astro';
+
+{/*
+  Chapitre Sommes de variables aléatoires, concentration, loi des grands nombres
+  (Terminale, spécialité maths).
+  Plan : somme de deux variables, linéarité de l'espérance (admise), variance d'une somme de
+  variables indépendantes (admise), espérance et variance de la loi binomiale (démontrées),
+  échantillon et moyenne (démontrées), inégalité de Bienaymé-Tchebychev (démontrée dans le cas
+  d'une variable finie), inégalité de concentration (démontrée), loi faible des grands nombres
+  (démontrée), applications (taille d'échantillon, simulation).
+*/}
+
+## Somme de variables aléatoires
+
+<Bloc type="definition" titre="Somme de deux variables aléatoires">
+
+Soit $X$ et $Y$ deux variables aléatoires définies sur un même univers $\Omega$. La variable $X + Y$ associe à chaque issue $\omega$ le nombre $X(\omega) + Y(\omega)$. De même, pour un réel $a$, $aX$ associe à $\omega$ le nombre $aX(\omega)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance deux dés et l’on note $X$ et $Y$ leurs résultats. La somme $S = X + Y$ prend les valeurs de $2$ à $12$. Sa loi s’obtient en comptant les $36$ couples équiprobables : par exemple, $P(S = 7) = \dfrac{6}{36} = \dfrac{1}{6}$, car $7$ s’obtient avec $(1\,;\,6)$, $(2\,;\,5)$, $(3\,;\,4)$, $(4\,;\,3)$, $(5\,;\,2)$ et $(6\,;\,1)$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Linéarité de l’espérance (admis)">
+
+Pour toutes variables aléatoires $X$ et $Y$ définies sur le même univers, et tout réel $a$ :
+
+$$
+E(X + Y) = E(X) + E(Y), \qquad E(aX) = aE(X).
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec deux dés : $E(X) = E(Y) = \dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3,5$, donc $E(S) = 3,5 + 3,5 = 7$, sans avoir besoin de la loi de $S$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+La linéarité de l’espérance est toujours vraie, même si $X$ et $Y$ ne sont pas indépendantes. En revanche, en général, $E(XY) \neq E(X)E(Y)$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Variables indépendantes">
+
+Deux variables aléatoires $X$ et $Y$ sont **indépendantes** si, pour toutes valeurs $x$ et $y$, les événements $\{X = x\}$ et $\{Y = y\}$ sont indépendants : $P(X = x \text{ et } Y = y) = P(X = x) \times P(Y = y)$. C’est le cas lorsque $X$ et $Y$ sont liées à deux épreuves indépendantes (deux dés différents, deux tirages avec remise…).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Variance d’une somme de variables indépendantes (admis)">
+
+Si $X$ et $Y$ sont **indépendantes**, alors
+
+$$
+V(X + Y) = V(X) + V(Y).
+$$
+
+Et pour tout réel $a$ (sans condition) : $V(aX) = a^2V(X)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour un dé, $E\left(X^2\right) = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$, donc $V(X) = \dfrac{91}{6} - 3,5^2 = \dfrac{35}{12}$. Les deux dés étant indépendants, $V(S) = \dfrac{35}{12} + \dfrac{35}{12} = \dfrac{35}{6}$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Sans indépendance, la formule de la variance est fausse. Par exemple, $V(X + X) = V(2X) = 4V(X)$, et non $2V(X)$.
+- $V(X - Y) = V(X) + (-1)^2V(Y) = V(X) + V(Y)$ si $X$ et $Y$ sont indépendantes : les variances s’**ajoutent** toujours.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Plusieurs variables">
+
+Ces propriétés s’étendent à $n$ variables : $E(X_1 + \dots + X_n) = E(X_1) + \dots + E(X_n)$ et, si les variables sont **indépendantes** (par exemple si chacune est liée à une épreuve différente d’une succession d’épreuves indépendantes), $V(X_1 + \dots + X_n) = V(X_1) + \dots + V(X_n)$.
+
+</Bloc>
+
+## Application à la loi binomiale
+
+<Bloc type="theoreme" titre="Espérance et variance de la loi binomiale">
+
+Si $X$ suit la loi binomiale $\mathcal{B}(n\,;\,p)$, alors $E(X) = np$ et $V(X) = np(1 - p)$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On numérote les épreuves du schéma de Bernoulli de $1$ à $n$, et l’on note $X_i$ la variable qui vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon. Chaque $X_i$ suit la loi de Bernoulli de paramètre $p$, donc $E(X_i) = p$ et $V(X_i) = p(1 - p)$.
+
+Le nombre de succès est $X = X_1 + X_2 + \dots + X_n$ (chaque succès ajoute $1$). Par linéarité de l’espérance, $E(X) = p + \dots + p = np$. Les épreuves étant indépendantes, les $X_i$ le sont, donc $V(X) = p(1 - p) + \dots + p(1 - p) = np(1 - p)$.
+
+</Bloc>
+
+## Échantillon et moyenne d’un échantillon
+
+<Bloc type="definition" titre="Échantillon">
+
+Soit $X$ une variable aléatoire. Un **échantillon de taille $n$** de la loi de $X$ est une liste $(X_1\,;\,X_2\,;\,\dots\,;\,X_n)$ de $n$ variables aléatoires **indépendantes** qui suivent toutes la même loi que $X$. On lui associe :
+
+- la **somme** $S_n = X_1 + X_2 + \dots + X_n$ ;
+- la **moyenne** $M_n = \dfrac{S_n}{n} = \dfrac{X_1 + X_2 + \dots + X_n}{n}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance $n$ fois un dé : les résultats $X_1$, …, $X_n$ forment un échantillon de la loi uniforme sur $\{1\,;\,2\,;\,3\,;\,4\,;\,5\,;\,6\}$, et $M_n$ est la moyenne des résultats obtenus.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Espérance et variance de la somme et de la moyenne">
+
+Si $(X_1\,;\,\dots\,;\,X_n)$ est un échantillon de la loi de $X$, alors
+
+$$
+E(S_n) = nE(X), \qquad V(S_n) = nV(X), \qquad \sigma(S_n) = \sqrt{n}\,\sigma(X),
+$$
+
+$$
+E(M_n) = E(X), \qquad V(M_n) = \frac{V(X)}{n}, \qquad \sigma(M_n) = \frac{\sigma(X)}{\sqrt{n}}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par linéarité, $E(S_n) = E(X_1) + \dots + E(X_n) = nE(X)$. Les $X_i$ étant indépendantes, $V(S_n) = V(X_1) + \dots + V(X_n) = nV(X)$.
+
+Ensuite, $M_n = \dfrac{1}{n}S_n$, donc $E(M_n) = \dfrac{1}{n}E(S_n) = E(X)$ et $V(M_n) = \dfrac{1}{n^2}V(S_n) = \dfrac{V(X)}{n}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+La moyenne $M_n$ a la même espérance que $X$, mais un écart-type divisé par $\sqrt{n}$ : plus l’échantillon est grand, moins la moyenne fluctue. Pour diviser l’écart-type par $10$, il faut un échantillon $100$ fois plus grand.
+
+</Bloc>
+
+## Inégalité de Bienaymé-Tchebychev
+
+<Bloc type="theoreme" titre="Inégalité de Bienaymé-Tchebychev">
+
+Soit $X$ une variable aléatoire d’espérance $\mu$ et de variance $V$. Pour tout réel $\delta > 0$ :
+
+$$
+P\big(|X - \mu| \geq \delta\big) \leq \frac{V}{\delta^2}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On fait la démonstration pour une variable prenant un nombre fini de valeurs $x_1$, …, $x_r$, avec les probabilités $p_1$, …, $p_r$. Dans la somme qui définit la variance, tous les termes sont positifs ; on ne garde que ceux pour lesquels $|x_i - \mu| \geq \delta$ :
+
+$$
+V = \sum_{i=1}^{r} p_i\,(x_i - \mu)^2 \geq \sum_{|x_i - \mu| \geq \delta} p_i\,(x_i - \mu)^2 \geq \sum_{|x_i - \mu| \geq \delta} p_i\,\delta^2.
+$$
+
+Or $\displaystyle\sum_{|x_i - \mu| \geq \delta} p_i = P\big(|X - \mu| \geq \delta\big)$. Donc $V \geq \delta^2\,P\big(|X - \mu| \geq \delta\big)$, et l’on divise par $\delta^2 > 0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+- L’inégalité dit qu’une variable de petite variance prend rarement des valeurs éloignées de son espérance.
+- Avec $\delta = k\sigma$ : $P\big(|X - \mu| \geq k\sigma\big) \leq \dfrac{1}{k^2}$. Par exemple, une variable s’écarte de son espérance d’au moins deux écarts-types avec une probabilité d’au plus $\dfrac{1}{4}$, et d’au moins trois écarts-types avec une probabilité d’au plus $\dfrac{1}{9}$.
+- L’inégalité est valable pour **toutes** les lois, ce qui la rend souvent grossière : elle donne une majoration, pas une valeur approchée.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $X$ de loi $\mathcal{B}(100\,;\,0,5)$ : $\mu = 50$ et $V = 25$. L’inégalité donne $P\big(|X - 50| \geq 10\big) \leq \dfrac{25}{100} = 0,25$. Le calcul exact donne $P(X \leq 40) + P(X \geq 60) \approx 0,057$ : la majoration est vraie, mais loin de la valeur exacte.
+
+</Bloc>
+
+## Concentration et loi des grands nombres
+
+<Bloc type="theoreme" titre="Inégalité de concentration">
+
+Soit $M_n$ la moyenne d’un échantillon de taille $n$ de la loi d’une variable $X$ d’espérance $\mu$ et de variance $V$. Pour tout réel $\delta > 0$ :
+
+$$
+P\big(|M_n - \mu| \geq \delta\big) \leq \frac{V}{n\,\delta^2}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On applique l’inégalité de Bienaymé-Tchebychev à la variable $M_n$, dont l’espérance est $\mu$ et la variance $\dfrac{V}{n}$ :
+
+$$
+P\big(|M_n - \mu| \geq \delta\big) \leq \frac{V(M_n)}{\delta^2} = \frac{V}{n\,\delta^2}.
+$$
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Loi (faible) des grands nombres">
+
+Avec les mêmes notations, pour tout réel $\delta > 0$ :
+
+$$
+\lim_{n \to +\infty} P\big(|M_n - \mu| \geq \delta\big) = 0.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+D’après l’inégalité de concentration, $0 \leq P\big(|M_n - \mu| \geq \delta\big) \leq \dfrac{V}{n\,\delta^2}$. Le majorant tend vers $0$ quand $n$ tend vers $+\infty$ ($V$ et $\delta$ sont fixés). Par le théorème des gendarmes, la probabilité tend vers $0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En mots : quand on répète une expérience un grand nombre de fois, de façon indépendante, la moyenne des résultats s’écarte de l’espérance de moins de $\delta$ avec une probabilité aussi proche de $1$ que l’on veut, quelle que soit la précision $\delta$ choisie. C’est ce qui justifie l’interprétation de l’espérance comme « moyenne à long terme », et celle de la probabilité d’un événement comme la limite de sa fréquence d’apparition.
+
+</Bloc>
+
+<SchemaConcentration />
+
+<Bloc type="methode" titre="Déterminer une taille d’échantillon">
+
+Pour que la moyenne $M_n$ soit à moins de $\delta$ de $\mu$ avec une probabilité d’au moins $1 - \alpha$, il suffit que $\dfrac{V}{n\,\delta^2} \leq \alpha$, c’est-à-dire
+
+$$
+n \geq \frac{V}{\alpha\,\delta^2}.
+$$
+
+Si la variance est inconnue, on la majore : pour une variable de Bernoulli, $p(1 - p) \leq \dfrac{1}{4}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On veut estimer la proportion $p$ de « pile » d’une pièce par la fréquence $F_n$ observée sur $n$ lancers, avec une erreur inférieure à $0,05$ dans au moins $90$ % des cas. $F_n$ est la moyenne d’un échantillon de la loi de Bernoulli de paramètre $p$, de variance $p(1 - p) \leq \dfrac{1}{4}$. Il suffit que $\dfrac{1}{4n \times 0,05^2} \leq 0,1$, soit $n \geq \dfrac{1}{4 \times 0,0025 \times 0,1} = 1\,000$ lancers.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Simulation avec Python">
+
+```python
+from random import randint
+
+def moyenne_des(n):
+    total = 0
+    for i in range(n):
+        total = total + randint(1, 6)
+    return total / n
+
+for n in [10, 100, 10000]:
+    print(n, moyenne_des(n))
+```
+
+Plus $n$ est grand, plus les moyennes obtenues sont proches de $3,5$ : avec $10\,000$ lancers, l’écart-type de $M_n$ vaut $\sqrt{\dfrac{35}{12 \times 10\,000}} \approx 0,017$.
+
+</Bloc>

@@ -1,0 +1,48 @@
+---
+// Le cube ABCDEFGH, avec les vecteurs AB, AD, AE mis en évidence (base de l'espace).
+import Schema from '../../Schema.astro';
+import { perspective, SOMMETS_CUBE, ARETES_VISIBLES, ARETES_CACHEES } from './perspective';
+
+const { P } = perspective({ x: 135, y: 232 }, 150);
+const S = (nom: string) => P(...SOMMETS_CUBE[nom]);
+const segment = (arete: string) => {
+  const [a, b] = [S(arete[0]), S(arete[1])];
+  return `M ${a.x},${a.y} L ${b.x},${b.y}`;
+};
+
+// Position des étiquettes : décalage (dx, dy) et ancrage.
+const etiquettes: [string, number, number, string][] = [
+  ['A', -8, 16, 'end'],
+  ['B', 6, 17, 'start'],
+  ['C', 9, 12, 'start'],
+  ['D', -9, -5, 'end'],
+  ['E', -9, 4, 'end'],
+  ['F', 8, 16, 'start'],
+  ['G', 8, -4, 'start'],
+  ['H', -8, -6, 'end'],
+];
+
+const vecteurs = ['AB', 'AD', 'AE'];
+
+const legende = String.raw`Le cube $ABCDEFGH$, arêtes cachées en pointillés. Les vecteurs $\overrightarrow{AB}$, $\overrightarrow{AD}$ et $\overrightarrow{AE}$ (en couleur) ne sont pas coplanaires : ils forment une base de l’espace, et $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ est un repère orthonormé.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Cube ABCDEFGH en perspective cavalière ; les arêtes AD, DC et DH sont cachées ; les vecteurs AB, AD et AE partant de A sont en couleur.">
+    <defs>
+      <marker id="esp-cube-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 10,5 L 0,10 Z" class="s-pointe" />
+      </marker>
+    </defs>
+    {ARETES_CACHEES.map((a) => <path class="s-arete-cachee" d={segment(a)} />)}
+    {ARETES_VISIBLES.map((a) => <path class="s-arete" d={segment(a)} />)}
+    {vecteurs.map((v) => <path class="s-fleche" d={segment(v)} stroke-width="3.5" marker-end="url(#esp-cube-fleche)" />)}
+    {
+      etiquettes.map(([nom, dx, dy, ancre]) => (
+        <text x={S(nom).x + dx} y={S(nom).y + dy} font-size="16" text-anchor={ancre} class="s-variable">
+          {nom}
+        </text>
+      ))
+    }
+  </svg>
+</Schema>

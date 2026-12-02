@@ -1,0 +1,76 @@
+---
+titre: Fiche — Lentilles minces et images
+---
+
+import SchemaConstruction from '../../../../../components/schemas/optique/Construction.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Foyer image $F'$ | point où convergent les rayons arrivant parallèles à l’axe |
+| Distance focale | $f' = \overline{OF'}$ ; le foyer objet $F$ est le symétrique de $F'$ par rapport à $O$ |
+| Vergence | $C = \dfrac{1}{f'}$, en dioptries ($\delta$) avec $f'$ en mètres |
+| Conjugaison | $\dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}} = \dfrac{1}{\overline{OF'}}$ |
+| Grandissement | $\gamma = \dfrac{\overline{A'B'}}{\overline{AB}} = \dfrac{\overline{OA'}}{\overline{OA}}$ |
+| Signes | objet réel : $\overline{OA} < 0$ ; image réelle : $\overline{OA'} > 0$ ; $\gamma < 0$ : image renversée |
+| Œil | cristallin (lentille de vergence variable) + rétine (écran fixe) ; accommodation |
+
+</div>
+
+<SchemaConstruction />
+
+## Pourquoi ces formules ?
+
+- **Vergence** : une lentille plus convergente fait converger les rayons plus près d’elle ; l’inverse de $f'$ mesure donc sa « puissance ».
+- **Grandissement** : les triangles $OAB$ et $OA'B'$ sont semblables (rayon passant par $O$), d’où $\dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$.
+- **Conjugaison** : les triangles $F'OI$ et $F'A'B'$ sont semblables, d’où une seconde expression du même rapport, $\dfrac{F'A'}{OF'}$. En égalant les deux expressions et en divisant par $\overline{OA'}$, on obtient la relation de conjugaison.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Position et taille de l’image">
+
+Écrire $\overline{OA}$ avec son signe, calculer $\dfrac{1}{\overline{OA'}} = \dfrac{1}{f'} + \dfrac{1}{\overline{OA}}$, **prendre l’inverse**, puis $\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$ et $\overline{A'B'} = \gamma\,\overline{AB}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Position de l’objet">
+
+Pour obtenir une image en un endroit donné (sur un écran) : $\dfrac{1}{\overline{OA}} = \dfrac{1}{\overline{OA'}} - \dfrac{1}{f'}$, puis prendre l’inverse.
+
+</Bloc>
+
+<Bloc type="methode" titre="Distance focale à partir d’une mesure">
+
+Mesurer $\overline{OA}$ et $\overline{OA'}$ sur un banc d’optique, puis $\dfrac{1}{f'} = \dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}}$. Avec plusieurs mesures, tracer $\dfrac{1}{\overline{OA'}}$ en fonction de $\dfrac{1}{\overline{OA}}$ : on obtient une droite de pente $1$ et d’ordonnée à l’origine $C$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Construire une image">
+
+Depuis $B$ : rayon par $O$ (non dévié) et rayon parallèle à l’axe (ressort par $F'$) ; le rayon par $F$ (ressort parallèle) sert de vérification. Si les rayons divergent après la lentille, prolonger les rayons émergents vers l’arrière : l’image est virtuelle.
+
+</Bloc>
+
+## Valeurs et ordres de grandeur
+
+| Situation | Valeur |
+| --- | --- |
+| Distance cristallin-rétine (œil réduit) | environ $17$ mm |
+| Vergence de l’œil au repos | environ $59\ \delta$ |
+| Loupe courante | $f'$ de $2$ à $10$ cm, soit $C$ de $10$ à $50\ \delta$ |
+| Objectif « standard » d’appareil photo | $f' = 50$ mm |
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Écrire $\overline{OA} = 15$ cm pour un objet placé $15$ cm avant la lentille : c’est $-15$ cm.
+- Oublier d’inverser le résultat : $\dfrac{1}{\overline{OA'}} = \dfrac{2}{15}$ donne $\overline{OA'} = 7,5$ cm, pas $0,133$ cm.
+- Calculer une vergence avec $f'$ en centimètres.
+- Croire qu’une image virtuelle n’existe pas : on la voit en regardant à travers la lentille, mais on ne peut pas la recueillir sur un écran.
+- Penser que l’œil accommode en déplaçant le cristallin : c’est sa **vergence** qui change, la distance cristallin-rétine reste fixe.
+
+</Bloc>

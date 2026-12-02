@@ -1,0 +1,27 @@
+---
+// Projeté orthogonal H d'un point M sur un plan : c'est le point du plan le plus proche de M.
+import Schema from '../../Schema.astro';
+
+const M = { x: 200, y: 36 };
+const H = { x: 200, y: 160 };
+const N = { x: 318, y: 176 };
+
+const legende = String.raw`$H$ est le projeté orthogonal de $M$ sur le plan $\mathcal{P}$ : la droite $(MH)$ est orthogonale au plan. Pour tout autre point $N$ du plan, le triangle $MHN$ est rectangle en $H$, donc $MN > MH$ : la distance de $M$ au plan est $MH$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un point M au-dessus d’un plan, son projeté orthogonal H dans le plan, et un autre point N du plan relié à M.">
+    <path class="s-plan" d="M 30,206 L 310,206 L 410,110 L 130,110 Z" />
+    <path class="s-rectangle" d={`M ${H.x},${H.y - 14} L ${H.x + 13},${H.y - 12} L ${H.x + 13},${H.y + 2}`} />
+    <line class="s-pointille" x1={H.x} y1={H.y} x2={N.x} y2={N.y} />
+    <line class="s-trait" x1={M.x} y1={M.y} x2={N.x} y2={N.y} stroke-width="1.8" />
+    <line class="s-courbe" x1={M.x} y1={M.y} x2={H.x} y2={H.y} />
+    <circle class="s-point" cx={M.x} cy={M.y} r="4" />
+    <circle class="s-point" cx={H.x} cy={H.y} r="4" />
+    <circle class="s-point" cx={N.x} cy={N.y} r="4" />
+    <text x={M.x - 10} y={M.y + 6} font-size="16" class="s-variable" text-anchor="end">M</text>
+    <text x={H.x - 10} y={H.y + 16} font-size="16" class="s-variable" text-anchor="end">H</text>
+    <text x={N.x + 10} y={N.y + 6} font-size="16" class="s-variable">N</text>
+    <text x="370" y="132" font-size="16" class="s-variable">P</text>
+  </svg>
+</Schema>

@@ -1,0 +1,57 @@
+---
+// Couleur d'un objet : il diffuse certaines radiations et absorbe les autres.
+// À gauche : tomate (diffuse le rouge) en lumière blanche → rouge. À droite : en lumière verte → noire.
+import Schema from '../../Schema.astro';
+import { pointe } from '../optique/banc';
+
+const panneaux = [
+  { x0: 0, titre: 'Éclairée en lumière blanche', incidentes: ['rouge', 'vert', 'bleu'], objet: '#e2241b', percue: 'rouge' },
+  { x0: 222, titre: 'Éclairée en lumière verte', incidentes: ['vert'], objet: '#1d1d1d', percue: 'noire' },
+];
+const decalages: Record<string, number> = { rouge: -12, vert: 0, bleu: 12 };
+
+const legende = String.raw`Un objet éclairé **absorbe** certaines radiations et **diffuse** les autres : sa couleur est celle de la lumière qu’il diffuse. Une tomate diffuse surtout le rouge. En lumière blanche, elle paraît rouge ; en lumière verte, elle absorbe tout et paraît noire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="À gauche, une tomate éclairée en lumière blanche absorbe le vert et le bleu et renvoie le rouge. À droite, la même tomate éclairée en vert absorbe cette lumière et paraît noire.">
+    {
+      panneaux.map((p) => {
+        const cx = p.x0 + 110;
+        const cy = 168;
+        return (
+          <g>
+            <text x={cx} y="22" font-size="13" text-anchor="middle" class="s-gras">{p.titre}</text>
+            {p.incidentes.map((c) => {
+              const d = decalages[c];
+              const [x1, y1, x2, y2] = [p.x0 + 26 + d, 46, cx - 24 + d * 0.6, cy - 34];
+              return (
+                <g>
+                  <line class={`s-r-${c}`} x1={x1} y1={y1} x2={x2} y2={y2} />
+                  <path class={`s-p-${c}`} d={pointe(x1, y1, x2, y2, 1, 11)} />
+                </g>
+              );
+            })}
+            {p.percue === 'rouge' && (
+              <g>
+                <line class="s-r-rouge" x1={cx + 24} y1={cy - 34} x2={p.x0 + 196} y2="52" />
+                <path class="s-p-rouge" d={pointe(cx + 24, cy - 34, p.x0 + 196, 52, 1, 11)} />
+                <text x={p.x0 + 200} y="72" font-size="12" class="s-p-rouge">diffusé</text>
+              </g>
+            )}
+            <circle cx={cx} cy={cy} r="34" fill={p.objet} />
+            <path d={`M ${cx - 6},${cy - 33} q 6,-12 14,-10`} fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" />
+            <text x={cx - 40} y={cy - 12} font-size="12" text-anchor="end" class="s-doux">
+              {p.percue === 'rouge' ? 'vert et bleu' : 'vert'}
+            </text>
+            <text x={cx - 40} y={cy + 3} font-size="12" text-anchor="end" class="s-doux">absorbés</text>
+            <text x={cx} y="226" font-size="13" text-anchor="middle">
+              elle paraît <tspan class="s-gras">{p.percue}</tspan>
+            </text>
+          </g>
+        );
+      })
+    }
+    <line class="s-pointille" x1="220" y1="10" x2="220" y2="232" />
+  </svg>
+</Schema>

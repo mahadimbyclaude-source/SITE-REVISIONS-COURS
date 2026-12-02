@@ -1,0 +1,48 @@
+---
+// Principe multiplicatif : 2 entrées puis 3 plats pour chacune → 6 menus.
+import Schema from '../../Schema.astro';
+
+const entrees = [
+  { nom: 'Salade', y: 88 },
+  { nom: 'Soupe', y: 202 },
+];
+const plats = ['Poisson', 'Pâtes', 'Omelette'];
+const ECART = 38;
+const racine = { x: 24, y: 145 };
+const X1 = 140; // centre des cases « entrée »
+const X2 = 282; // centre des cases « plat »
+
+const feuilles = entrees.flatMap((e, i) =>
+  plats.map((p, j) => ({ parent: e.y, nom: p, y: e.y + (j - 1) * ECART, numero: i * 3 + j + 1 })),
+);
+
+const legende = String.raw`Pour chacune des $2$ entrées, on a le choix entre $3$ plats : l’arbre a $2 \times 3 = 6$ branches, une par menu. C’est le principe multiplicatif.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 262" role="img" aria-label="Arbre de choix : deux entrées, salade ou soupe, puis pour chacune trois plats, poisson, pâtes ou omelette ; six menus au total.">
+    <text x={X1} y="22" font-size="14" text-anchor="middle" class="s-doux s-gras">Entrée</text>
+    <text x={X2} y="22" font-size="14" text-anchor="middle" class="s-doux s-gras">Plat</text>
+    <text x="400" y="22" font-size="14" text-anchor="middle" class="s-doux s-gras">Menu</text>
+    {entrees.map((e) => <line class="s-trait" x1={racine.x} y1={racine.y} x2={X1 - 38} y2={e.y} />)}
+    {feuilles.map((f) => <line class="s-trait" x1={X1 + 38} y1={f.parent} x2={X2 - 44} y2={f.y} />)}
+    <circle class="s-point" cx={racine.x} cy={racine.y} r="5" />
+    {
+      entrees.map((e) => (
+        <g>
+          <rect class="s-cadre" x={X1 - 38} y={e.y - 14} width="76" height="28" rx="6" />
+          <text x={X1} y={e.y + 5} font-size="14" text-anchor="middle">{e.nom}</text>
+        </g>
+      ))
+    }
+    {
+      feuilles.map((f) => (
+        <g>
+          <rect class="s-cadre" x={X2 - 44} y={f.y - 13} width="88" height="26" rx="6" />
+          <text x={X2} y={f.y + 5} font-size="14" text-anchor="middle">{f.nom}</text>
+          <text x="400" y={f.y + 5} font-size="14" text-anchor="middle" class="s-gras">{f.numero}</text>
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

@@ -1,0 +1,263 @@
+---
+titre: Loi binomiale
+ordre: 12
+description: Rappels sur les variables aléatoires (loi, espérance, variance), succession d’épreuves indépendantes, épreuve et loi de Bernoulli, schéma de Bernoulli, loi binomiale, espérance et variance, calculs avec la calculatrice et Python, intervalle de fluctuation.
+---
+
+import SchemaArbreBernoulli from '../../../../../components/schemas/probabilites/ArbreBernoulli.astro';
+import SchemaDiagrammeBinomial from '../../../../../components/schemas/probabilites/DiagrammeBinomial.astro';
+
+{/*
+  Chapitre Loi binomiale (Terminale, spécialité maths).
+  Plan : rappels (variable aléatoire, loi, espérance, variance, écart-type, E(aX+b), V(aX+b)),
+  succession d'épreuves indépendantes (probabilité produit), loi de Bernoulli (E et V démontrés),
+  schéma de Bernoulli, loi binomiale (formule démontrée avec l'arbre et les combinaisons),
+  espérance et variance (admises ici, démontrées au chapitre suivant), représentation,
+  calculs (calculatrice, Python), intervalle de fluctuation et prise de décision.
+*/}
+
+## Rappels sur les variables aléatoires
+
+<Bloc type="definition" titre="Variable aléatoire et loi">
+
+On considère une expérience aléatoire dont l’ensemble des issues, l’**univers** $\Omega$, est fini. Une **variable aléatoire** $X$ associe un nombre réel à chaque issue. Si $X$ prend les valeurs $x_1$, …, $x_r$, donner la **loi** de $X$, c’est donner les probabilités $p_i = P(X = x_i)$, avec $p_1 + \dots + p_r = 1$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Espérance, variance, écart-type">
+
+$$
+E(X) = \sum_{i=1}^{r} p_i\,x_i, \qquad V(X) = \sum_{i=1}^{r} p_i\big(x_i - E(X)\big)^2, \qquad \sigma(X) = \sqrt{V(X)}.
+$$
+
+L’espérance est la valeur moyenne de $X$ si l’on répète l’expérience un très grand nombre de fois. La variance et l’écart-type mesurent la **dispersion** des valeurs autour de l’espérance.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Formules utiles">
+
+- Formule de König-Huygens : $V(X) = E\left(X^2\right) - E(X)^2$, où $E\left(X^2\right) = \displaystyle\sum_{i=1}^{r} p_i\,x_i^2$.
+- Pour tous réels $a$ et $b$ : $E(aX + b) = aE(X) + b$, $V(aX + b) = a^2V(X)$ et $\sigma(aX + b) = |a|\,\sigma(X)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance un dé équilibré. On gagne $3$ € si l’on obtient $6$, et l’on perd $1$ € sinon. Le gain $G$ vaut $3$ avec la probabilité $\dfrac{1}{6}$ et $-1$ avec la probabilité $\dfrac{5}{6}$ :
+
+$$
+E(G) = 3 \times \frac{1}{6} - 1 \times \frac{5}{6} = -\frac{1}{3}, \qquad E\left(G^2\right) = 9 \times \frac{1}{6} + 1 \times \frac{5}{6} = \frac{7}{3}.
+$$
+
+Donc $V(G) = \dfrac{7}{3} - \dfrac{1}{9} = \dfrac{20}{9}$ et $\sigma(G) = \dfrac{\sqrt{20}}{3} \approx 1,49$. En moyenne, on perd environ $0,33$ € par partie.
+
+</Bloc>
+
+## Succession d’épreuves indépendantes
+
+<Bloc type="definition" titre="Épreuves indépendantes">
+
+On répète plusieurs expériences aléatoires (des **épreuves**) de telle sorte que le résultat de l’une n’influence pas les autres : on dit qu’elles sont **indépendantes**. Une issue de la succession de $n$ épreuves est un $n$-uplet $(r_1\,;\,\dots\,;\,r_n)$ formé des résultats de chaque épreuve.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Probabilité d’une issue">
+
+Pour une succession d’épreuves indépendantes, la probabilité de l’issue $(r_1\,;\,\dots\,;\,r_n)$ est le produit des probabilités de chacun des résultats :
+
+$$
+P\big((r_1\,;\,\dots\,;\,r_n)\big) = P(r_1) \times P(r_2) \times \dots \times P(r_n).
+$$
+
+Sur un arbre pondéré, c’est le produit des probabilités le long du chemin.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance une pièce équilibrée, puis un dé équilibré. La probabilité d’obtenir « pile, puis $6$ » est $\dfrac{1}{2} \times \dfrac{1}{6} = \dfrac{1}{12}$.
+
+</Bloc>
+
+## Épreuve et loi de Bernoulli
+
+<Bloc type="definition" titre="Épreuve de Bernoulli">
+
+Une **épreuve de Bernoulli** est une expérience aléatoire qui n’a que deux issues : le **succès**, noté $S$, de probabilité $p$, et l’**échec**, noté $\overline{S}$, de probabilité $1 - p$. Le réel $p \in \interff{0}{1}$ est le **paramètre** de l’épreuve.
+
+La variable aléatoire $X$ qui vaut $1$ en cas de succès et $0$ en cas d’échec suit la **loi de Bernoulli** de paramètre $p$ : $P(X = 1) = p$ et $P(X = 0) = 1 - p$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Espérance et variance d’une loi de Bernoulli">
+
+Si $X$ suit la loi de Bernoulli de paramètre $p$, alors $E(X) = p$ et $V(X) = p(1 - p)$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$E(X) = 1 \times p + 0 \times (1 - p) = p$. Comme $X^2 = X$ (car $0^2 = 0$ et $1^2 = 1$), $E\left(X^2\right) = p$, donc $V(X) = p - p^2 = p(1 - p)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Lancer un dé et considérer comme succès « obtenir $6$ » est une épreuve de Bernoulli de paramètre $\dfrac{1}{6}$. Tirer une carte dans un jeu de $32$ et appeler succès « obtenir un cœur » en est une de paramètre $\dfrac{1}{4}$.
+
+</Bloc>
+
+## Schéma de Bernoulli et loi binomiale
+
+<Bloc type="definition" titre="Schéma de Bernoulli">
+
+Un **schéma de Bernoulli** de paramètres $n$ et $p$ est la répétition de $n$ épreuves de Bernoulli **identiques** (même paramètre $p$) et **indépendantes**.
+
+</Bloc>
+
+<Bloc type="definition" titre="Loi binomiale">
+
+La variable aléatoire $X$ égale au **nombre de succès** dans un schéma de Bernoulli de paramètres $n$ et $p$ suit la **loi binomiale** de paramètres $n$ et $p$, notée $\mathcal{B}(n\,;\,p)$. Elle prend les valeurs $0$, $1$, …, $n$.
+
+</Bloc>
+
+<SchemaArbreBernoulli />
+
+<Bloc type="theoreme" titre="Probabilités de la loi binomiale">
+
+Si $X$ suit la loi $\mathcal{B}(n\,;\,p)$, alors pour tout entier $k$ compris entre $0$ et $n$ :
+
+$$
+P(X = k) = \binom{n}{k}\,p^k\,(1 - p)^{n - k}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Une issue du schéma est une suite de $n$ résultats $S$ ou $\overline{S}$ (un chemin de l’arbre). L’événement $\{X = k\}$ est formé des issues qui comportent exactement $k$ succès et $n - k$ échecs.
+
+- Les épreuves étant indépendantes, chacune de ces issues a pour probabilité $p^k(1 - p)^{n - k}$ (produit de $k$ facteurs $p$ et de $n - k$ facteurs $1 - p$).
+- Une telle issue est déterminée par les positions des $k$ succès parmi les $n$ épreuves : il y en a $\dbinom{n}{k}$.
+
+En additionnant les probabilités de ces issues, toutes égales : $P(X = k) = \dbinom{n}{k}p^k(1 - p)^{n - k}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance $5$ fois un dé équilibré et l’on compte le nombre $X$ de $6$ obtenus. Les lancers sont identiques et indépendants, et chacun est une épreuve de Bernoulli de paramètre $\dfrac{1}{6}$ : $X$ suit la loi $\mathcal{B}\left(5\,;\,\dfrac{1}{6}\right)$. La probabilité d’obtenir exactement deux $6$ est
+
+$$
+P(X = 2) = \binom{5}{2}\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^3 = 10 \times \frac{125}{7\,776} = \frac{1\,250}{7\,776} \approx 0,161.
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Justifier qu’une variable suit une loi binomiale">
+
+Il faut identifier, dans l’ordre :
+
+1. une **épreuve à deux issues** (préciser ce qu’on appelle succès) et sa probabilité de succès $p$ ;
+2. sa **répétition** $n$ fois, de façon **identique et indépendante** ;
+3. la variable $X$ comme le **nombre de succès**.
+
+On conclut : $X$ suit la loi binomiale $\mathcal{B}(n\,;\,p)$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Un tirage **sans remise** dans une petite urne n’est pas un schéma de Bernoulli : la composition de l’urne change, donc les épreuves ne sont ni identiques ni indépendantes. Quand on tire peu d’éléments dans une très grande population (un sondage, un contrôle sur une grosse production), on assimile souvent le tirage à un tirage avec remise : l’énoncé le précise.
+
+</Bloc>
+
+## Espérance, variance et allure de la loi
+
+<Bloc type="propriete" titre="Espérance et variance de la loi binomiale">
+
+Si $X$ suit la loi $\mathcal{B}(n\,;\,p)$, alors
+
+$$
+E(X) = np, \qquad V(X) = np(1 - p), \qquad \sigma(X) = \sqrt{np(1 - p)}.
+$$
+
+Ces formules seront démontrées dans le chapitre [Sommes de variables aléatoires](/terminale/maths/sommes-variables-aleatoires/), en écrivant $X$ comme une somme de $n$ variables de Bernoulli.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+$E(X) = np$ est très naturel : si l’on lance $600$ fois un dé, on s’attend à obtenir en moyenne $600 \times \dfrac{1}{6} = 100$ fois le $6$.
+
+</Bloc>
+
+<SchemaDiagrammeBinomial />
+
+<Bloc type="remarque">
+
+Le diagramme d’une loi binomiale « monte » puis « redescend » : les valeurs les plus probables sont proches de $np$. Quand $p = 0,5$, il est symétrique, car $P(X = k) = P(X = n - k)$. L’écart-type $\sqrt{np(1 - p)}$ mesure la largeur de la « bosse ».
+
+</Bloc>
+
+## Calculer avec une loi binomiale
+
+<Bloc type="methode" titre="Probabilités cumulées">
+
+- $P(X \leq k)$ s’obtient directement avec la calculatrice (fonction de répartition binomiale) ou en additionnant les $P(X = i)$ pour $i$ de $0$ à $k$.
+- $P(X \geq k) = 1 - P(X \leq k - 1)$.
+- $P(a \leq X \leq b) = P(X \leq b) - P(X \leq a - 1)$.
+- $P(X \geq 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $X$ suivant $\mathcal{B}(20\,;\,0,3)$, la calculatrice donne $P(X \leq 5) \approx 0,416$ et $P(X \leq 7) \approx 0,772$. Donc $P(X \geq 8) = 1 - P(X \leq 7) \approx 0,228$ et $P(6 \leq X \leq 7) = P(X \leq 7) - P(X \leq 5) \approx 0,356$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Avec Python">
+
+```python
+from math import comb
+
+def proba(n, p, k):
+    """P(X = k) pour X de loi binomiale B(n ; p)."""
+    return comb(n, k) * p**k * (1 - p)**(n - k)
+
+def repartition(n, p, k):
+    """P(X <= k)."""
+    return sum(proba(n, p, i) for i in range(k + 1))
+
+print(repartition(20, 0.3, 5))   # 0.4163...
+```
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver un seuil">
+
+Pour trouver le plus petit entier $k$ tel que $P(X \leq k) \geq 0,95$ (par exemple), on calcule les probabilités cumulées $P(X \leq 0)$, $P(X \leq 1)$, … avec la calculatrice (tableau de valeurs) ou avec une boucle Python, jusqu’à dépasser le seuil.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Intervalle de fluctuation">
+
+Soit $X$ une variable de loi $\mathcal{B}(n\,;\,p)$. On note $a$ le plus petit entier tel que $P(X \leq a) > 0,025$ et $b$ le plus petit entier tel que $P(X \leq b) \geq 0,975$. Alors $P(a \leq X \leq b) \geq 0,95$ : l’intervalle $\interff{a}{b}$ est un **intervalle de fluctuation** au seuil de $95$ % du nombre de succès.
+
+</Bloc>
+
+<Bloc type="methode" titre="Prendre une décision">
+
+On fait une hypothèse sur $p$ (par exemple « la pièce est équilibrée », $p = 0,5$), et l’on observe le nombre de succès sur un échantillon de taille $n$.
+
+- Si le nombre observé est dans l’intervalle de fluctuation, on ne remet pas en cause l’hypothèse.
+- Sinon, on la rejette, avec un risque d’environ $5$ % de se tromper.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On lance $100$ fois une pièce et l’on obtient $35$ fois pile. Si la pièce était équilibrée, le nombre de piles $X$ suivrait $\mathcal{B}(100\,;\,0,5)$. La calculatrice donne $P(X \leq 39) \approx 0,018$ et $P(X \leq 40) \approx 0,028$, donc $a = 40$ ; de même $P(X \leq 59) \approx 0,972$ et $P(X \leq 60) \approx 0,982$, donc $b = 60$. Comme $35 \notin \interff{40}{60}$, on rejette l’hypothèse : la pièce semble truquée.
+
+</Bloc>

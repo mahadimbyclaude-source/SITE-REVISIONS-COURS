@@ -1,0 +1,48 @@
+---
+// Cercle chromatique simplifié : deux couleurs diamétralement opposées sont complémentaires.
+import Schema from '../../Schema.astro';
+
+const C = { x: 220, y: 122 };
+const R = 92;
+const r0 = 50;
+const couleurs = [
+  { nom: 'rouge', fond: '#ff0000' },
+  { nom: 'jaune', fond: '#ffff00' },
+  { nom: 'vert', fond: '#00e000' },
+  { nom: 'cyan', fond: '#00ffff' },
+  { nom: 'bleu', fond: '#0000ff' },
+  { nom: 'magenta', fond: '#ff00ff' },
+];
+const rad = (deg: number) => (Math.PI * deg) / 180;
+// Secteur numéro i, centré sur l'angle -90 + 60 i (le rouge en haut), parcouru dans le sens des aiguilles.
+const point = (deg: number, rayon: number) => [C.x + rayon * Math.cos(rad(deg)), C.y + rayon * Math.sin(rad(deg))].map((v) => v.toFixed(1)).join(',');
+const secteur = (i: number) => {
+  const a = -90 + 60 * i - 30;
+  const b = a + 60;
+  return `M ${point(a, r0)} L ${point(a, R)} A ${R} ${R} 0 0 1 ${point(b, R)} L ${point(b, r0)} A ${r0} ${r0} 0 0 0 ${point(a, r0)} Z`;
+};
+const etiquette = (i: number) => {
+  const a = rad(-90 + 60 * i);
+  return { x: C.x + (R + 22) * Math.cos(a), y: C.y + (R + 22) * Math.sin(a) + 5 };
+};
+
+const legende = String.raw`Sur ce cercle, deux couleurs diamétralement opposées sont **complémentaires** : en synthèse additive, leur mélange donne du blanc (rouge et cyan, vert et magenta, bleu et jaune). Chaque couleur secondaire est entre les deux primaires qui la composent.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Couronne divisée en six secteurs : rouge, jaune, vert, cyan, bleu, magenta ; des doubles flèches relient les couleurs opposées.">
+    {couleurs.map((c, i) => <path d={secteur(i)} fill={c.fond} stroke="#fff" stroke-width="2" />)}
+    {
+      couleurs.map((c, i) => {
+        const e = etiquette(i);
+        return (
+          <text x={e.x} y={e.y} font-size="13" text-anchor="middle" class="s-gras">
+            {c.nom}
+          </text>
+        );
+      })
+    }
+    <text x={C.x} y={C.y - 3} font-size="11" text-anchor="middle" class="s-doux">opposées =</text>
+    <text x={C.x} y={C.y + 12} font-size="11" text-anchor="middle" class="s-doux">complémentaires</text>
+  </svg>
+</Schema>

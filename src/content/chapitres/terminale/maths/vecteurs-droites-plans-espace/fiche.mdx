@@ -1,0 +1,86 @@
+---
+titre: Fiche — Vecteurs, droites et plans de l’espace
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Droite $(A\,;\,\vec{u})$ | $M \in d \iff \overrightarrow{AM} = t\,\vec{u}$ ; $\vec{u} \neq \vec{0}$ est un vecteur directeur |
+| Plan $\left(A\,;\,\vec{u},\vec{v}\right)$ | $M \in \mathcal{P} \iff \overrightarrow{AM} = x\,\vec{u} + y\,\vec{v}$, avec $\vec{u}$, $\vec{v}$ non colinéaires |
+| Vecteurs coplanaires | $\vec{w} = a\,\vec{u} + b\,\vec{v}$ (si $\vec{u}$, $\vec{v}$ non colinéaires) |
+| Base | trois vecteurs non coplanaires ; tout vecteur s’écrit de façon unique $x\vec{\imath} + y\vec{\jmath} + z\vec{k}$ |
+| Alignement | $A$, $B$, $C$ alignés $\iff \overrightarrow{AB}$ et $\overrightarrow{AC}$ colinéaires |
+| Coplanarité | $A$, $B$, $C$, $D$ coplanaires $\iff \overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ |
+
+## Coordonnées
+
+| Objet | Formule |
+| --- | --- |
+| Vecteur $\overrightarrow{AB}$ | $(x_B - x_A\,;\,y_B - y_A\,;\,z_B - z_A)$ |
+| Milieu de $[AB]$ | $\left(\dfrac{x_A + x_B}{2}\,;\,\dfrac{y_A + y_B}{2}\,;\,\dfrac{z_A + z_B}{2}\right)$ |
+| Colinéarité | coordonnées proportionnelles |
+| Norme (repère orthonormé) | $\lVert\vec{u}\rVert = \sqrt{x^2 + y^2 + z^2}$ |
+| Distance (repère orthonormé) | $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$ |
+
+## Positions relatives
+
+| Objets | Cas possibles |
+| --- | --- |
+| Deux droites | coplanaires (sécantes ou parallèles) ou **non coplanaires** |
+| Droite et plan | droite incluse, strictement parallèle, ou sécante en un point |
+| Deux plans | parallèles (strictement ou confondus) ou sécants suivant une droite |
+
+<Bloc type="theoreme" titre="Représentation paramétrique d’une droite">
+
+La droite passant par $A(x_A\,;\,y_A\,;\,z_A)$, de vecteur directeur $\vec{u}(a\,;\,b\,;\,c)$ :
+
+$$
+\begin{cases} x = x_A + a\,t \\ y = y_A + b\,t \\ z = z_A + c\,t \end{cases} \qquad t \in \R.
+$$
+
+</Bloc>
+
+## Méthodes express
+
+<Bloc type="methode" titre="Décomposer un vecteur">
+
+Relation de Chasles en passant par des points connus, et égalités de vecteurs lues sur la figure (faces parallélogrammes). Dans le cube : $\overrightarrow{AG} = \overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AE}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Coplanarité en coordonnées">
+
+Écrire $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ coordonnée par coordonnée : trois équations, deux inconnues. Résoudre avec deux équations, **vérifier la troisième**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Point sur une droite paramétrée">
+
+Tirer $t$ d’une équation, puis vérifier les deux autres avec cette même valeur.
+
+</Bloc>
+
+<Bloc type="methode" titre="Position de deux droites paramétrées">
+
+Vecteurs directeurs colinéaires ? Parallèles. Sinon, résoudre $M(t) = M'(s)$ avec deux paramètres différents : solution unique (sécantes) ou aucune solution (non coplanaires).
+
+</Bloc>
+
+<Bloc type="methode" titre="Droite parallèle à un plan">
+
+Montrer que le vecteur directeur de la droite est une combinaison linéaire de deux vecteurs directeurs du plan.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Croire que deux droites sans point commun sont parallèles : dans l’espace, elles peuvent être non coplanaires.
+- Utiliser le même paramètre pour deux droites différentes.
+- Conclure à la coplanarité sans vérifier la **troisième** équation.
+- Écrire « $\vec{u}$, $\vec{v}$, $\vec{w}$ coplanaires » avec $\vec{u}$ et $\vec{v}$ colinéaires : la caractérisation $\vec{w} = a\vec{u} + b\vec{v}$ demande deux vecteurs non colinéaires.
+- Utiliser la formule de la distance dans un repère qui n’est pas orthonormé.
+
+</Bloc>

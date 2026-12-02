@@ -1,0 +1,41 @@
+---
+// Méthode des rectangles pour une fonction croissante : encadrement de l'aire sous la courbe.
+import Schema from '../../Schema.astro';
+import Axes from './Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 0.45 + 0.105 * x * x;
+const r = repere({ x: 40, y: 215 }, 66, 55);
+const a = 1;
+const b = 5;
+const n = 8;
+const h = (b - a) / n;
+const xs = Array.from({ length: n }, (_, k) => a + k * h);
+
+const legende = String.raw`La fonction est croissante : les rectangles coloriés, de hauteur $f(x_k)$, sont sous la courbe, et les rectangles en pointillés, de hauteur $f(x_{k+1})$, la dépassent. La somme de leurs aires encadre $\int_a^b f(x)\,\mathrm{d}x$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Huit rectangles sous la courbe d’une fonction croissante et huit rectangles qui la dépassent, entre les abscisses a et b.">
+    {
+      xs.map((x) => (
+        <rect class="s-pointille" x={r.X(x)} y={r.Y(f(x + h))} width={r.X(x + h) - r.X(x)} height={r.Y(0) - r.Y(f(x + h))} />
+      ))
+    }
+    {
+      xs.map((x) => (
+        <rect class="s-aire" x={r.X(x)} y={r.Y(f(x))} width={r.X(x + h) - r.X(x)} height={r.Y(0) - r.Y(f(x))} />
+      ))
+    }
+    {
+      xs.map((x) => (
+        <rect class="s-rectangle" x={r.X(x)} y={r.Y(f(x))} width={r.X(x + h) - r.X(x)} height={r.Y(0) - r.Y(f(x))} />
+      ))
+    }
+    <Axes id="ci-rect-fleche" x1={28} x2={430} y1={228} y2={22} ox={40} oy={215} />
+    <path class="s-courbe" d={r.courbe(f, 0, 5.4)} />
+    <text x={r.X(a)} y="234" font-size="15" text-anchor="middle" class="s-variable">a</text>
+    <text x={r.X(b)} y="234" font-size="15" text-anchor="middle" class="s-variable">b</text>
+    <text x={r.X(5.45) + 6} y={r.Y(f(5.45)) + 6} font-size="16"><tspan class="s-variable">C</tspan><tspan dy="4" font-size="11" class="s-variable">f</tspan></text>
+  </svg>
+</Schema>

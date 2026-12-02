@@ -1,0 +1,40 @@
+---
+// Banc d'optique à placer dans le <svg> d'un schéma : axe optique, lentille convergente,
+// centre optique O et foyers F et F′.
+interface Props {
+  xO: number;
+  yAxe: number;
+  /** Pixels par centimètre. */
+  k: number;
+  /** Distance focale en cm. */
+  f: number;
+  /** Demi-hauteur de la lentille, en pixels. */
+  demiHauteur: number;
+  x1?: number;
+  x2?: number;
+  /** Afficher les foyers (par défaut : oui). */
+  foyers?: boolean;
+}
+const { xO, yAxe, k, f, demiHauteur, x1 = 14, x2 = 426, foyers = true } = Astro.props;
+const haut = yAxe - demiHauteur;
+const bas = yAxe + demiHauteur;
+const xF = xO - f * k;
+const xFp = xO + f * k;
+---
+
+<line class="s-axe" x1={x1} y1={yAxe} x2={x2} y2={yAxe} />
+<line class="s-lentille" x1={xO} y1={haut + 4} x2={xO} y2={bas - 4} />
+<path class="s-pointe-objet" d={`M ${xO},${haut - 4} L ${xO - 7},${haut + 9} L ${xO + 7},${haut + 9} Z`} style="fill: var(--bleu-800)" />
+<path class="s-pointe-objet" d={`M ${xO},${bas + 4} L ${xO - 7},${bas - 9} L ${xO + 7},${bas - 9} Z`} style="fill: var(--bleu-800)" />
+<circle class="s-point" cx={xO} cy={yAxe} r="2.5" />
+<text x={xO + 6} y={yAxe + 17} font-size="14" class="s-variable">O</text>
+{
+  foyers && (
+    <g>
+      <line class="s-axe" x1={xF} y1={yAxe - 5} x2={xF} y2={yAxe + 5} />
+      <line class="s-axe" x1={xFp} y1={yAxe - 5} x2={xFp} y2={yAxe + 5} />
+      <text x={xF} y={yAxe + 19} font-size="14" text-anchor="middle" class="s-variable">F</text>
+      <text x={xFp} y={yAxe + 19} font-size="14" text-anchor="middle" class="s-variable">F′</text>
+    </g>
+  )
+}

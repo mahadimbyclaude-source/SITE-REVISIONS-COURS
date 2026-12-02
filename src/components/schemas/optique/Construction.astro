@@ -1,0 +1,54 @@
+---
+// Construction de l'image A′B′ d'un objet AB avec les trois rayons particuliers.
+// Données : f′ = 2 cm, OA = −3 cm, AB = 1 cm, d'où OA′ = 6 cm et A′B′ = −2 cm.
+import Schema from '../../Schema.astro';
+import Banc from './Banc.astro';
+import { banc, conjugue, pointe } from './banc';
+
+const xO = 170;
+const yAxe = 112;
+const k = 30;
+const f = 2;
+const oa = -3;
+const ab = 1;
+const oaP = conjugue(oa, f); // 6
+const abP = (ab * oaP) / oa; // −2
+const { X, Y } = banc(xO, yAxe, k);
+const A = { x: X(oa), y: yAxe };
+const B = { x: X(oa), y: Y(ab) };
+const Ap = { x: X(oaP), y: yAxe };
+const Bp = { x: X(oaP), y: Y(abP) };
+const xFin = 424;
+
+// Prolongement d'une droite passant par (x1, y1) et (x2, y2) jusqu'à l'abscisse xFin.
+const prolonge = (x1: number, y1: number, x2: number, y2: number) => y2 + ((y2 - y1) / (x2 - x1)) * (xFin - x2);
+
+const legende = String.raw`Pour construire l’image du point $B$, on trace deux des trois rayons particuliers : ① celui qui passe par $O$ n’est pas dévié ; ② celui qui arrive parallèle à l’axe ressort en passant par $F'$ ; ③ celui qui passe par $F$ ressort parallèle à l’axe. Ils se croisent en $B'$ : l’image $A'B'$ est réelle et renversée.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 232" role="img" aria-label="Objet AB à gauche d’une lentille convergente ; trois rayons issus de B se croisent en B prime, à droite de la lentille ; l’image A prime B prime est renversée.">
+    <Banc xO={xO} yAxe={yAxe} k={k} f={f} demiHauteur={92} />
+    <!-- ① par O -->
+    <line class="s-rayon" x1={B.x} y1={B.y} x2={xFin} y2={prolonge(B.x, B.y, xO, yAxe)} />
+    <path class="s-pointe-rayon" d={pointe(B.x, B.y, xO, yAxe, 0.5)} />
+    <!-- ② parallèle puis par F′ -->
+    <polyline class="s-rayon" points={`${B.x},${B.y} ${xO},${B.y} ${xFin},${prolonge(xO, B.y, X(f), yAxe)}`} />
+    <path class="s-pointe-rayon" d={pointe(B.x, B.y, xO, B.y, 0.5)} />
+    <!-- ③ par F puis parallèle -->
+    <polyline class="s-rayon" points={`${B.x},${B.y} ${xO},${Bp.y} ${xFin},${Bp.y}`} />
+    <path class="s-pointe-rayon" d={pointe(xO, Bp.y, Bp.x, Bp.y, 0.5)} />
+    <!-- objet et image -->
+    <line class="s-objet" x1={A.x} y1={A.y} x2={B.x} y2={B.y + 6} />
+    <path class="s-pointe-objet" d={pointe(A.x, A.y, B.x, B.y, 1, 11)} />
+    <line class="s-image" x1={Ap.x} y1={Ap.y} x2={Bp.x} y2={Bp.y - 6} />
+    <path class="s-pointe-image" d={pointe(Ap.x, Ap.y, Bp.x, Bp.y, 1, 11)} />
+    <text x={A.x} y={yAxe + 18} font-size="14" text-anchor="middle" class="s-variable">A</text>
+    <text x={B.x - 8} y={B.y + 2} font-size="14" text-anchor="end" class="s-variable">B</text>
+    <text x={Ap.x} y={yAxe - 8} font-size="14" text-anchor="middle" class="s-variable">A′</text>
+    <text x={Bp.x + 8} y={Bp.y + 18} font-size="14" class="s-variable">B′</text>
+    <text x="128" y={B.y - 6} font-size="13" text-anchor="middle" class="s-orange">②</text>
+    <text x="207" y="141" font-size="13" text-anchor="middle" class="s-orange">①</text>
+    <text x="262" y="166" font-size="13" text-anchor="middle" class="s-orange">③</text>
+  </svg>
+</Schema>
