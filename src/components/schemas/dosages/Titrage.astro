@@ -1,0 +1,70 @@
+---
+// Montage d'un titrage colorimétrique : burette graduée (solution titrante),
+// erlenmeyer (solution titrée), agitateur magnétique.
+import Schema from '../../Schema.astro';
+
+const bx = 150; // axe de la burette
+const haut = 22;
+const robinet = 176;
+const niveau = 46;
+const graduations = Array.from({ length: 13 }, (_, i) => 52 + i * 10);
+
+// Erlenmeyer
+const col = 206;
+const epaule = 232;
+const fond = 292;
+const demiCol = 11;
+const demiBase = 58;
+const erlen =
+  `M ${bx - demiCol},${col} L ${bx - demiCol},${epaule} L ${bx - demiBase},${fond - 8} ` +
+  `Q ${bx - demiBase - 2},${fond} ${bx - demiBase + 8},${fond} L ${bx + demiBase - 8},${fond} ` +
+  `Q ${bx + demiBase + 2},${fond} ${bx + demiBase},${fond - 8} L ${bx + demiCol},${epaule} L ${bx + demiCol},${col}`;
+const surface = 256;
+const largeurSurface = demiCol + ((demiBase - demiCol) * (surface - epaule)) / (fond - 8 - epaule);
+const liquide =
+  `M ${bx - largeurSurface},${surface} L ${bx - demiBase + 1},${fond - 8} Q ${bx - demiBase},${fond - 1} ${bx - demiBase + 8},${fond - 1} ` +
+  `L ${bx + demiBase - 8},${fond - 1} Q ${bx + demiBase},${fond - 1} ${bx + demiBase - 1},${fond - 8} L ${bx + largeurSurface},${surface} Z`;
+
+const legende = String.raw`Montage d’un titrage : la solution titrante, de concentration connue, est versée à la burette dans un volume connu de solution titrée, homogénéisée par l’agitateur. On lit sur la burette le volume versé à l’équivalence, $V_\mathrm{E}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 330" role="img" aria-label="Une potence tient une burette graduée remplie de solution violette d’ions permanganate. Sous la burette, un erlenmeyer contient la solution titrée et un barreau aimanté ; il est posé sur un agitateur magnétique.">
+    <!-- Potence -->
+    <rect x="52" y="300" width="130" height="10" rx="2" fill="#9aa3ad"></rect>
+    <rect x="62" y="12" width="6" height="290" fill="#9aa3ad"></rect>
+    <rect x="66" y="96" width={bx - 66 - 9} height="5" fill="#9aa3ad"></rect>
+
+    <!-- Burette -->
+    <rect x={bx - 7} y={niveau} width="14" height={robinet - niveau} fill="#8a3fb8"></rect>
+    <rect class="s-verre" x={bx - 7} y={haut} width="14" height={robinet - haut} fill="none"></rect>
+    {graduations.map((g, i) => (
+      <line class="s-axe" x1={bx - 7} y1={g} x2={bx - (i % 5 === 0 ? 0 : 3)} y2={g} />
+    ))}
+    <rect x={bx - 12} y={robinet} width="24" height="7" rx="2" fill="#5f666e"></rect>
+    <path class="s-verre" d={`M ${bx - 3},${robinet + 7} L ${bx - 2},${robinet + 22} L ${bx + 2},${robinet + 22} L ${bx + 3},${robinet + 7}`}></path>
+    <circle cx={bx} cy={robinet + 28} r="2.5" fill="#8a3fb8"></circle>
+
+    <!-- Erlenmeyer et agitateur -->
+    <rect x={bx - 72} y="294" width="144" height="26" rx="4" fill="#cfd5db" stroke="#7d868f" stroke-width="1"></rect>
+    <circle cx={bx + 52} cy="307" r="5" fill="#7d868f"></circle>
+    <path d={liquide} fill="#e6efe1"></path>
+    <rect x={bx - 12} y={fond - 8} width="24" height="5" rx="2.5" fill="#f4f4f4" stroke="#555" stroke-width="1"></rect>
+    <path class="s-verre" d={erlen}></path>
+
+    <!-- Légendes -->
+    <line class="s-pointille" x1={bx + 12} y1="90" x2="232" y2="90"></line>
+    <text x="238" y="86" font-size="13" class="s-gras">burette graduée</text>
+    <text x="238" y="102" font-size="12.5">solution titrante</text>
+    <text x="238" y="117" font-size="12.5" class="s-doux">concentration connue</text>
+
+    <line class="s-pointille" x1={bx + 40} y1="272" x2="232" y2="236"></line>
+    <text x="238" y="226" font-size="13" class="s-gras">erlenmeyer</text>
+    <text x="238" y="242" font-size="12.5">solution titrée</text>
+    <text x="238" y="257" font-size="12.5" class="s-doux">volume connu (pipette jaugée)</text>
+
+    <line class="s-pointille" x1={bx + 72} y1="307" x2="232" y2="307"></line>
+    <text x="238" y="304" font-size="13" class="s-gras">agitateur magnétique</text>
+    <text x="238" y="320" font-size="12.5" class="s-doux">et barreau aimanté</text>
+  </svg>
+</Schema>

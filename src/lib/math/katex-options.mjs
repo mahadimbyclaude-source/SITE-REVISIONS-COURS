@@ -13,6 +13,9 @@ export const katexMacros = {
   '\\interoo': '\\mathopen{]}#1\\,;\\,#2\\mathclose{[}',
   '\\interof': '\\mathopen{]}#1\\,;\\,#2\\mathclose{]}',
   '\\interfo': '\\mathopen{[}#1\\,;\\,#2\\mathclose{[}',
+  // Couple oxydant/réducteur (chimie) : \couple{Cu^{2+}}{Cu}  →  Cu²⁺/Cu.
+  // La barre oblique n'est pas une fraction : la macro évite qu'elle soit signalée.
+  '\\couple': '\\mathrm{#1}/\\mathrm{#2}',
 };
 
 export const katexOptions = {

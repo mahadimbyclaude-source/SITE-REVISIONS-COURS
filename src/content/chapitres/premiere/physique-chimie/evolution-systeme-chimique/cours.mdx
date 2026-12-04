@@ -1,0 +1,288 @@
+---
+titre: Évolution d’un système chimique
+ordre: 2
+description: Système chimique et transformation, équation de réaction ajustée, avancement, tableau d’avancement, avancement maximal et réactif limitant, mélange stœchiométrique, composition de l’état final. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaParticules from '../../../../../components/schemas/evolution/Particules.astro';
+import SchemaQuantites from '../../../../../components/schemas/evolution/Quantites.astro';
+
+{/*
+  Chapitre Évolution d'un système chimique (Première, spécialité physique-chimie).
+  Plan : système et transformation, équation de réaction, avancement, tableau d'avancement,
+  avancement maximal et réactif limitant, mélange stœchiométrique, état final, synthèse.
+  Fil rouge : 2 H2 + O2 → 2 H2O avec 5 mol de H2 et 2 mol de O2 (les deux schémas).
+*/}
+
+## Système chimique et transformation
+
+Dans le chapitre sur la mole, on a appris à compter les entités d’un système. Il reste à comprendre comment ces quantités **changent** quand une transformation chimique a lieu, et surtout à prévoir **quand elle s’arrête**.
+
+<Bloc type="definition" titre="Système, état initial, état final">
+
+Un **système chimique** est l’ensemble des espèces chimiques que l’on étudie (par exemple le contenu d’un bécher). On le décrit par sa **composition** : la nature et la quantité de matière de chaque espèce, ainsi que la température et la pression.
+
+- L’**état initial** est la composition du système avant la transformation.
+- L’**état final** est sa composition quand il n’évolue plus.
+
+</Bloc>
+
+<Bloc type="definition" titre="Réactifs, produits, espèces spectatrices">
+
+Lors d’une **transformation chimique**, des espèces sont consommées : ce sont les **réactifs**. D’autres apparaissent : ce sont les **produits**. Les espèces présentes qui ne participent pas à la transformation sont dites **spectatrices** (souvent des ions, comme $\mathrm{Na^+}$ ou $\mathrm{Cl^-}$, ou le solvant).
+
+</Bloc>
+
+## L’équation de réaction
+
+Une transformation chimique est modélisée par une **réaction chimique**, que l’on écrit avec une **équation de réaction** : les réactifs à gauche, les produits à droite, séparés par une flèche.
+
+<Bloc type="definition" titre="Coefficients stœchiométriques">
+
+Les nombres placés devant les formules sont les **coefficients stœchiométriques**. Ils indiquent dans quelles proportions les espèces réagissent et se forment. Dans
+
+$$
+2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}
+$$
+
+deux molécules de dihydrogène réagissent avec une molécule de dioxygène pour former deux molécules d’eau. On ne les écrit pas quand ils valent $1$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conservation des éléments et des charges">
+
+Au cours d’une réaction chimique, les atomes ne sont ni créés ni détruits : ils changent seulement de partenaires. Une équation est **ajustée** quand, de chaque côté de la flèche, on trouve :
+
+- le **même nombre d’atomes de chaque élément** ;
+- la **même charge électrique totale**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Ajuster une équation de réaction">
+
+1. Écrire les formules des réactifs et des produits, **sans jamais les modifier**.
+2. Choisir un élément qui n’apparaît que dans une espèce de chaque côté, et égaliser son nombre d’atomes avec un coefficient.
+3. Passer aux autres éléments, en gardant pour la fin $\mathrm{H}$ et $\mathrm{O}$ (ou l’élément présent seul, comme $\mathrm{O_2}$).
+4. Vérifier les charges, puis vérifier tout l’ajustement en comptant chaque élément.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Combustion du méthane">
+
+On part de $\mathrm{CH_4} + \mathrm{O_2} \to \mathrm{CO_2} + \mathrm{H_2O}$.
+
+- Carbone : un atome de chaque côté, c’est déjà juste.
+- Hydrogène : $4$ à gauche, il faut $2\,\mathrm{H_2O}$ à droite.
+- Oxygène : à droite, $2 + 2 = 4$ atomes ; il faut donc $2\,\mathrm{O_2}$ à gauche.
+
+$$
+\mathrm{CH_4} + 2\,\mathrm{O_2} \to \mathrm{CO_2} + 2\,\mathrm{H_2O}
+$$
+
+Vérification : $1$ C, $4$ H et $4$ O de chaque côté.
+
+</Bloc>
+
+<Bloc type="attention" titre="Coefficient ou indice ?">
+
+Un coefficient multiplie toute l’entité : $2\,\mathrm{H_2O}$, ce sont deux molécules d’eau, soit $4$ atomes H et $2$ atomes O. Un indice fait partie de la formule : changer $\mathrm{H_2O}$ en $\mathrm{H_2O_2}$, ce n’est plus ajuster, c’est remplacer l’eau par de l’eau oxygénée.
+
+</Bloc>
+
+## L’avancement d’une réaction
+
+Avec $2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}$, chaque fois que la réaction « se produit une fois », deux molécules de $\mathrm{H_2}$ et une molécule de $\mathrm{O_2}$ disparaissent, et deux molécules d’eau apparaissent. Pour compter en moles, on introduit une seule grandeur qui suit toute la transformation.
+
+<Bloc type="definition" titre="Avancement">
+
+L’**<Terme id="avancement">avancement</Terme>** $x$ d’une réaction, en moles, est le nombre de fois que la réaction s’est produite, compté en moles. À l’état initial, $x = 0$. Quand l’avancement vaut $x$ :
+
+- un réactif de coefficient $a$ a perdu $a\,x$ moles ;
+- un produit de coefficient $c$ a gagné $c\,x$ moles.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les quantités en fonction de l’avancement">
+
+On mélange $5$ mol de $\mathrm{H_2}$ et $2$ mol de $\mathrm{O_2}$. Pour un avancement $x$ :
+
+$$
+n(\mathrm{H_2}) = 5 - 2x
+\qquad
+n(\mathrm{O_2}) = 2 - x
+\qquad
+n(\mathrm{H_2O}) = 2x.
+$$
+
+Pour $x = 1$ mol : il reste $3$ mol de $\mathrm{H_2}$ et $1$ mol de $\mathrm{O_2}$, et il s’est formé $2$ mol d’eau.
+
+</Bloc>
+
+## Le tableau d’avancement
+
+Le **tableau d’avancement** rassemble toutes ces expressions. Il permet de décrire le système à n’importe quel moment de la transformation.
+
+<Bloc type="methode" titre="Construire un tableau d’avancement">
+
+1. Écrire l’équation ajustée en haut du tableau.
+2. Ligne « état initial » : avancement $0$ et quantités initiales $n_\mathrm{i}$ de chaque espèce.
+3. Ligne « en cours » : avancement $x$ ; pour chaque réactif, $n_\mathrm{i} - a\,x$ ; pour chaque produit, $n_\mathrm{i} + c\,x$.
+4. Ligne « état final » : remplacer $x$ par l’avancement final $x_\mathrm{f}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Tableau pour 2 H₂ + O₂ → 2 H₂O">
+
+<div class="tableau-defilant">
+
+| État | Avancement (mol) | $n(\mathrm{H_2})$ (mol) | $n(\mathrm{O_2})$ (mol) | $n(\mathrm{H_2O})$ (mol) |
+| --- | --- | --- | --- | --- |
+| Initial | $0$ | $5$ | $2$ | $0$ |
+| En cours | $x$ | $5 - 2x$ | $2 - x$ | $2x$ |
+| Final | $x_\mathrm{f}$ | $5 - 2x_\mathrm{f}$ | $2 - x_\mathrm{f}$ | $2x_\mathrm{f}$ |
+
+</div>
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi un seul nombre suffit">
+
+Les coefficients stœchiométriques fixent les proportions : dès que l’on sait combien de dioxygène a réagi, on sait combien de dihydrogène a réagi et combien d’eau s’est formée. Une seule grandeur, l’avancement, décrit donc l’état de tout le système.
+
+</Bloc>
+
+## Avancement maximal et réactif limitant
+
+Une quantité de matière ne peut pas être négative. La réaction s’arrête donc au plus tard quand un réactif est entièrement consommé.
+
+<Bloc type="definition" titre="Avancement maximal et réactif limitant">
+
+L’**avancement maximal** $x_{\max}$ est la plus grande valeur de l’avancement pour laquelle aucune quantité de réactif n’est négative. Le réactif qui est entièrement consommé en premier est le **<Terme id="reactif-limitant">réactif limitant</Terme>** ; les autres réactifs sont **en excès**.
+
+</Bloc>
+
+<SchemaParticules />
+
+<Bloc type="methode" titre="Trouver l’avancement maximal">
+
+1. Pour chaque réactif, chercher la valeur de $x$ qui annule sa quantité : $n_\mathrm{i} - a\,x = 0$, soit $x = \dfrac{n_\mathrm{i}}{a}$.
+2. L’avancement maximal est la **plus petite** de ces valeurs.
+3. Le réactif correspondant est le réactif limitant.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Retour au mélange de 5 mol de H₂ et 2 mol de O₂">
+
+- Si le dihydrogène était limitant : $5 - 2x = 0$, soit $x = 2,5$ mol.
+- Si le dioxygène était limitant : $2 - x = 0$, soit $x = 2$ mol.
+
+La plus petite valeur est $x_{\max} = 2$ mol : le dioxygène est le réactif limitant. À l’état final, il reste $5 - 2 \times 2 = 1$ mol de $\mathrm{H_2}$, il n’y a plus de $\mathrm{O_2}$, et il s’est formé $2 \times 2 = 4$ mol d’eau.
+
+</Bloc>
+
+<SchemaQuantites />
+
+<Bloc type="attention" titre="Ne pas comparer les quantités initiales">
+
+Ici, il y a plus de dihydrogène ($5$ mol) que de dioxygène ($2$ mol), et c’est bien le dioxygène qui limite. Mais ce n’est pas toujours le réactif le moins abondant : avec $3$ mol de $\mathrm{H_2}$ et $2$ mol de $\mathrm{O_2}$, on trouve $\dfrac{3}{2} = 1,5$ mol pour $\mathrm{H_2}$ et $2$ mol pour $\mathrm{O_2}$ : le dihydrogène devient limitant, alors qu’il est plus abondant. Il faut toujours comparer les rapports $\dfrac{n_\mathrm{i}}{a}$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Avancement final, transformation totale">
+
+L’**avancement final** $x_\mathrm{f}$ est l’avancement quand le système n’évolue plus. Une transformation est **totale** si elle s’arrête parce que le réactif limitant est épuisé : alors $x_\mathrm{f} = x_{\max}$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Toutes les transformations ne sont pas totales">
+
+Certaines transformations s’arrêtent alors que tous les réactifs sont encore présents : on a alors $x_\mathrm{f} < x_{\max}$. C’est le cas de la synthèse de l’ammoniac ou de nombreuses réactions en solution. On les étudiera en Terminale. Dans ce chapitre, sauf indication contraire, les transformations sont totales.
+
+</Bloc>
+
+## Le mélange stœchiométrique
+
+<Bloc type="definition" titre="Mélange stœchiométrique">
+
+Un mélange de réactifs est **stœchiométrique** si les réactifs sont introduits dans les proportions de l’équation : ils sont alors **tous** entièrement consommés en même temps. Pour une réaction $a\,\mathrm{A} + b\,\mathrm{B} \to \ldots$, cela s’écrit :
+
+$$
+\frac{n_\mathrm{i}(\mathrm{A})}{a} = \frac{n_\mathrm{i}(\mathrm{B})}{b}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour brûler complètement $0,50$ mol de méthane selon $\mathrm{CH_4} + 2\,\mathrm{O_2} \to \mathrm{CO_2} + 2\,\mathrm{H_2O}$ sans qu’il reste de dioxygène, il faut :
+
+$$
+\frac{n_\mathrm{i}(\mathrm{O_2})}{2} = \frac{0,50}{1}
+\quad\text{donc}\quad
+n_\mathrm{i}(\mathrm{O_2}) = 1,0\ \text{mol}.
+$$
+
+</Bloc>
+
+## Déterminer la composition de l’état final
+
+Dans la pratique, on ne connaît pas directement les quantités de matière : on mesure des masses, des volumes ou des concentrations. Les relations du chapitre sur la mole permettent de passer de ces mesures aux quantités de matière, et inversement.
+
+<Bloc type="methode" titre="Prévoir l’état final d’une transformation totale">
+
+1. Écrire l’équation ajustée.
+2. Calculer les quantités initiales : $n = \dfrac{m}{M}$ pour un solide, $n = \dfrac{V}{V_\mathrm{m}}$ pour un gaz, $n = C \times V$ pour une espèce en solution.
+3. Trouver $x_{\max}$ et le réactif limitant.
+4. Calculer chaque quantité finale avec la ligne « état final » du tableau, puis revenir aux masses ou aux volumes si on le demande.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Du zinc dans de l’acide chlorhydrique">
+
+On plonge $m = 0,654$ g de zinc $\mathrm{Zn}$ dans $V = 20,0$ mL d’acide chlorhydrique contenant des ions $\mathrm{H^+}$ à la concentration $C = 0,500$ mol·L⁻¹. La réaction est
+
+$$
+\mathrm{Zn} + 2\,\mathrm{H^+} \to \mathrm{Zn^{2+}} + \mathrm{H_2}.
+$$
+
+Quantités initiales, avec $M(\mathrm{Zn}) = 65,4$ g·mol⁻¹ :
+
+$$
+n_\mathrm{i}(\mathrm{Zn}) = \frac{0,654}{65,4} = 1,00 \times 10^{-2}\ \text{mol}
+\qquad
+n_\mathrm{i}(\mathrm{H^+}) = 0,500 \times 0,0200 = 1,00 \times 10^{-2}\ \text{mol}.
+$$
+
+Rapports : $\dfrac{1,00 \times 10^{-2}}{1}$ pour le zinc, $\dfrac{1,00 \times 10^{-2}}{2} = 5,00 \times 10^{-3}$ pour les ions $\mathrm{H^+}$. Donc $x_{\max} = 5,00 \times 10^{-3}$ mol et les ions $\mathrm{H^+}$ sont limitants.
+
+État final : il reste $1,00 \times 10^{-2} - 5,00 \times 10^{-3} = 5,00 \times 10^{-3}$ mol de zinc (soit $0,327$ g), et il s’est formé $5,00 \times 10^{-3}$ mol de $\mathrm{H_2}$, soit, avec $V_\mathrm{m} = 24,0$ L·mol⁻¹ :
+
+$$
+V(\mathrm{H_2}) = n \times V_\mathrm{m} = 5,00 \times 10^{-3} \times 24,0 = 0,120\ \text{L} = 120\ \text{mL}.
+$$
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Équation ajustée | même nombre d’atomes de chaque élément et même charge de chaque côté |
+| Avancement $x$ | un réactif de coefficient $a$ perd $a\,x$ moles, un produit de coefficient $c$ gagne $c\,x$ moles |
+| Avancement maximal | la plus petite des valeurs $\dfrac{n_\mathrm{i}}{a}$ des réactifs |
+| Réactif limitant | celui qui donne cette plus petite valeur ; il est entièrement consommé |
+| Transformation totale | $x_\mathrm{f} = x_{\max}$ |
+| Mélange stœchiométrique | $\dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{n_\mathrm{i}(\mathrm{B})}{b}$ : tous les réactifs disparaissent |
+
+</div>
+
+<Bloc type="attention" titre="Les erreurs à éviter">
+
+- Oublier les coefficients dans le tableau : avec $2\,\mathrm{H_2}$, c’est $5 - 2x$, pas $5 - x$.
+- Désigner comme limitant le réactif le moins abondant, sans diviser par les coefficients.
+- Mélanger les unités : calculer toutes les quantités en moles, avec les volumes en litres.
+- Écrire une quantité finale négative : c’est le signe que l’avancement maximal est faux.
+
+</Bloc>

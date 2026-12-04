@@ -1,0 +1,268 @@
+---
+titre: Déterminer une concentration (dosages)
+ordre: 4
+description: Absorbance et spectre d’absorption, loi de Beer-Lambert, dosage par étalonnage, titrage colorimétrique avec une réaction d’oxydo-réduction, équivalence et changement de réactif limitant. Chaque méthode est expliquée pas à pas et illustrée par un schéma.
+---
+
+import SchemaAbsorption from '../../../../../components/schemas/dosages/Absorption.astro';
+import SchemaEtalonnage from '../../../../../components/schemas/dosages/Etalonnage.astro';
+import SchemaTitrage from '../../../../../components/schemas/dosages/Titrage.astro';
+import SchemaEquivalence from '../../../../../components/schemas/dosages/Equivalence.astro';
+
+{/*
+  Chapitre Dosages (Première, spécialité physique-chimie).
+  Plan : pourquoi doser, couleur et absorbance, loi de Beer-Lambert, dosage par étalonnage,
+  titrage colorimétrique (réaction support, équivalence, relation à l'équivalence),
+  comparaison des deux méthodes, synthèse.
+*/}
+
+## Pourquoi doser ?
+
+Quelle quantité de colorant contient un sirop ? Combien de fer apporte un comprimé contre l’anémie ? L’eau d’une piscine est-elle assez chlorée ? Pour répondre, il faut **doser** une espèce chimique, c’est-à-dire déterminer sa concentration (ou sa quantité de matière) dans une solution.
+
+On dispose de deux grandes familles de méthodes :
+
+- le **dosage par étalonnage** : on mesure une grandeur physique (ici l’absorbance) qui dépend de la concentration, et on la compare à celle de solutions de concentrations connues. La solution n’est pas transformée ;
+- le **titrage** : on fait réagir l’espèce à doser avec une autre espèce, de concentration connue. La solution dosée est consommée.
+
+## Couleur et absorbance
+
+Une solution colorée se comporte comme un filtre : elle **absorbe** certaines radiations de la lumière blanche et **transmet** les autres. Sa couleur est celle de la lumière transmise, c’est-à-dire la couleur **complémentaire** de la couleur absorbée (voir le chapitre sur les couleurs).
+
+<Bloc type="definition" titre="Absorbance">
+
+Un spectrophotomètre envoie à travers une cuve contenant la solution une radiation de longueur d’onde $\lambda$ choisie, et mesure la part de lumière absorbée. Il affiche l’<Terme id="absorbance">absorbance</Terme> $A$ :
+
+- $A$ est un nombre **sans unité**, positif ou nul ;
+- $A = 0$ si la solution n’absorbe pas du tout cette radiation ;
+- plus la solution absorbe, plus $A$ est grande.
+
+</Bloc>
+
+<Bloc type="definition" titre="Spectre d’absorption">
+
+Le **spectre d’absorption** d’une solution est la courbe de l’absorbance $A$ en fonction de la longueur d’onde $\lambda$. La longueur d’onde où l’absorbance est la plus grande est notée $\lambda_{\max}$.
+
+</Bloc>
+
+<SchemaAbsorption />
+
+<Bloc type="methode" titre="Prévoir la couleur d’une solution à partir de son spectre">
+
+1. Repérer $\lambda_{\max}$ et la couleur des radiations correspondantes : c’est la couleur la plus absorbée.
+2. La solution prend la couleur complémentaire, lue à l’opposé sur le cercle chromatique.
+
+Exemples : une solution qui absorbe vers $630$ nm (orangé-rouge) paraît bleue ; une solution qui absorbe vers $450$ nm (bleu) paraît jaune-orangé ; une solution qui absorbe vers $530$ nm (vert) paraît magenta.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi mesurer à λmax ?">
+
+C’est à $\lambda_{\max}$ que l’absorbance varie le plus quand la concentration change : la mesure y est la plus **sensible** et la plus précise. Pour un dosage, on règle donc le spectrophotomètre sur $\lambda_{\max}$, et on garde la même longueur d’onde pour toutes les mesures.
+
+</Bloc>
+
+## La loi de Beer-Lambert
+
+Plus une solution colorée est concentrée, plus sa couleur est intense : elle absorbe davantage. Pour des solutions diluées, ce lien est même très simple.
+
+<Bloc type="propriete" titre="Loi de Beer-Lambert">
+
+Pour une solution **diluée** d’une espèce colorée, à une longueur d’onde donnée, l’absorbance est **proportionnelle** à la concentration $C$ de cette espèce :
+
+$$
+A = k \times C
+$$
+
+Le coefficient $k$ dépend de l’espèce, de la longueur d’onde, du solvant, de la température et de l’épaisseur de solution traversée. Si $C$ est en mol·L⁻¹, $k$ est en L·mol⁻¹, car $A$ n’a pas d’unité.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi une proportionnalité ?">
+
+Dans une solution diluée, chaque entité colorée absorbe la lumière indépendamment des autres. Si l’on double la concentration, la lumière rencontre deux fois plus d’entités sur son trajet, et l’absorbance double. Pour la même raison, doubler l’épaisseur de la cuve double l’absorbance : c’est pourquoi on écrit parfois $A = \varepsilon \times \ell \times C$, où $\ell$ est l’épaisseur traversée et $\varepsilon$ un coefficient propre à l’espèce et à la longueur d’onde.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les limites de la loi">
+
+- Elle n’est valable que pour des solutions **assez diluées** : au-delà d’une certaine concentration, les points ne sont plus alignés. On dilue alors la solution avant la mesure.
+- Elle concerne **une** espèce absorbante. Si plusieurs espèces absorbent à la même longueur d’onde, leurs absorbances s’ajoutent.
+- Avant les mesures, on « fait le blanc » : on règle le zéro de l’appareil avec une cuve remplie de solvant, pour ne pas compter l’absorption de la cuve et du solvant.
+
+</Bloc>
+
+## Le dosage par étalonnage
+
+Le principe est de comparer la solution inconnue à une **gamme de solutions étalons**, de concentrations connues, préparées par dilution d’une solution mère.
+
+<Bloc type="methode" titre="Doser une espèce colorée par étalonnage">
+
+1. Préparer plusieurs solutions étalons de concentrations connues, par dilution d’une solution mère ($C_0 \times V_0 = C_1 \times V_1$).
+2. Régler le spectrophotomètre sur $\lambda_{\max}$ et faire le blanc avec le solvant.
+3. Mesurer l’absorbance de chaque étalon et tracer la courbe d’étalonnage $A = f(C)$.
+4. Vérifier que les points sont alignés sur une droite passant par l’origine, et déterminer son coefficient directeur $k$.
+5. Mesurer l’absorbance $A$ de la solution inconnue, dans les mêmes conditions.
+6. En déduire sa concentration, graphiquement ou par le calcul : $C = \dfrac{A}{k}$. Si la solution a été diluée avant la mesure, multiplier par le facteur de dilution.
+
+</Bloc>
+
+<SchemaEtalonnage />
+
+<Bloc type="exemple" titre="Le colorant bleu d’un sirop">
+
+Un sirop contient un colorant bleu (E133). On prépare des étalons de $2$ à $10$ µmol·L⁻¹ ; à $\lambda_{\max} = 630$ nm, la droite d’étalonnage a pour équation $A = 0,065 \times C$ (avec $C$ en µmol·L⁻¹).
+
+Le sirop est trop coloré pour être mesuré directement : on le dilue $10$ fois. La solution diluée a une absorbance $A = 0,45$.
+
+$$
+C_\text{diluée} = \frac{A}{k} = \frac{0,45}{0,065} \approx 6,9\ \mu\text{mol·L}^{-1}
+\qquad
+C_\text{sirop} = 10 \times 6,9 = 69\ \mu\text{mol·L}^{-1}.
+$$
+
+Avec $M = 793$ g·mol⁻¹, la concentration en masse vaut $C_\mathrm{m} = 69 \times 10^{-6} \times 793 \approx 5,5 \times 10^{-2}$ g·L⁻¹, soit $55$ mg par litre de sirop.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi diluer la solution inconnue ?">
+
+La concentration lue n’est fiable que si l’absorbance mesurée se situe **dans le domaine des étalons** : on ne prolonge pas la droite au-delà, car la loi de Beer-Lambert peut ne plus s’appliquer. Une solution trop absorbante est donc diluée d’un facteur connu avant la mesure.
+
+</Bloc>
+
+## Le titrage colorimétrique
+
+Un titrage utilise une **réaction chimique** entre l’espèce à doser et une espèce de concentration connue. En Première, la réaction support est une réaction d’oxydo-réduction, et l’on repère la fin du titrage par un changement de couleur.
+
+<Bloc type="definition" titre="Titrage">
+
+**Titrer** une espèce A (le réactif **titré**), c’est déterminer sa quantité de matière dans un volume connu $V_\mathrm{A}$ de solution, en la faisant réagir avec une espèce B (le réactif **titrant**) apportée par une solution de concentration connue $C_\mathrm{B}$.
+
+La réaction support du titrage doit être **rapide**, **totale** et **unique** (aucune autre réaction ne consomme A ou B).
+
+</Bloc>
+
+<SchemaTitrage />
+
+Au début, on verse la solution titrante goutte à goutte : chaque goutte de réactif B est entièrement consommée par le réactif A, en excès. B est alors le **réactif limitant**. Au bout d’un certain volume versé, tout le réactif A a disparu : la goutte suivante de B n’est plus consommée. Le réactif limitant a changé.
+
+<Bloc type="definition" titre="Équivalence">
+
+L’**équivalence** du titrage est atteinte quand les réactifs titré et titrant ont été introduits dans les **proportions stœchiométriques**. À l’équivalence, il y a **changement de réactif limitant** :
+
+- avant l’équivalence, le réactif titrant est limitant ;
+- après l’équivalence, le réactif titré est épuisé : le titrant versé s’accumule.
+
+Le volume de solution titrante versé à l’équivalence est noté $V_\mathrm{E}$.
+
+</Bloc>
+
+<SchemaEquivalence />
+
+<Bloc type="propriete" titre="Relation à l’équivalence">
+
+Pour une réaction support d’équation $a\,\mathrm{A} + b\,\mathrm{B} \to \ldots$, à l’équivalence :
+
+$$
+\frac{n_\mathrm{i}(\mathrm{A})}{a} = \frac{n_\mathrm{E}(\mathrm{B})}{b}
+\qquad \text{soit} \qquad
+\frac{C_\mathrm{A} \times V_\mathrm{A}}{a} = \frac{C_\mathrm{B} \times V_\mathrm{E}}{b}
+$$
+
+où $n_\mathrm{E}(\mathrm{B}) = C_\mathrm{B} \times V_\mathrm{E}$ est la quantité de réactif titrant versée à l’équivalence.
+
+</Bloc>
+
+<Bloc type="demonstration" titre="D’où vient cette relation ?">
+
+À l’équivalence, l’avancement vaut $x_\mathrm{E}$ et les deux réactifs sont épuisés en même temps. D’après le tableau d’avancement :
+
+$$
+n_\mathrm{i}(\mathrm{A}) - a\,x_\mathrm{E} = 0
+\qquad \text{et} \qquad
+n_\mathrm{E}(\mathrm{B}) - b\,x_\mathrm{E} = 0.
+$$
+
+Donc $x_\mathrm{E} = \dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{n_\mathrm{E}(\mathrm{B})}{b}$ : c’est la condition d’un mélange stœchiométrique.
+
+</Bloc>
+
+<Bloc type="methode" titre="Exploiter un titrage">
+
+1. Écrire l’équation de la réaction support et repérer les coefficients $a$ (titré) et $b$ (titrant).
+2. Calculer la quantité de titrant versée à l’équivalence : $n_\mathrm{E}(\mathrm{B}) = C_\mathrm{B} \times V_\mathrm{E}$.
+3. En déduire la quantité de titré : $n_\mathrm{i}(\mathrm{A}) = \dfrac{a}{b} \times n_\mathrm{E}(\mathrm{B})$.
+4. Calculer la concentration : $C_\mathrm{A} = \dfrac{n_\mathrm{i}(\mathrm{A})}{V_\mathrm{A}}$, en convertissant les volumes en litres.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Titrer des ions fer(II) par les ions permanganate">
+
+On prélève $V_\mathrm{A} = 10,0$ mL d’une solution d’ions $\mathrm{Fe^{2+}}$, acidifiée. On la titre par une solution de permanganate de potassium de concentration $C_\mathrm{B} = 2,00 \times 10^{-2}$ mol·L⁻¹. La teinte rose persiste à partir de $V_\mathrm{E} = 12,4$ mL. L’équation de la réaction support est :
+
+$$
+\mathrm{MnO_4^-} + 5\,\mathrm{Fe^{2+}} + 8\,\mathrm{H^+} \to \mathrm{Mn^{2+}} + 5\,\mathrm{Fe^{3+}} + 4\,\mathrm{H_2O}
+$$
+
+Ici $a = 5$ (pour $\mathrm{Fe^{2+}}$) et $b = 1$ (pour $\mathrm{MnO_4^-}$).
+
+$$
+n_\mathrm{E}(\mathrm{MnO_4^-}) = 2,00 \times 10^{-2} \times 12,4 \times 10^{-3} = 2,48 \times 10^{-4}\ \text{mol}
+$$
+
+$$
+n_\mathrm{i}(\mathrm{Fe^{2+}}) = 5 \times 2,48 \times 10^{-4} = 1,24 \times 10^{-3}\ \text{mol}
+\qquad
+C_\mathrm{A} = \frac{1,24 \times 10^{-3}}{10,0 \times 10^{-3}} = 0,124\ \text{mol·L}^{-1}.
+$$
+
+Il faut **cinq** ions fer(II) pour un ion permanganate : sans le coefficient $5$, on trouverait une concentration cinq fois trop petite.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Repérer précisément l’équivalence">
+
+- On fait d’abord un **titrage rapide** (millilitre par millilitre) pour encadrer $V_\mathrm{E}$, puis un **titrage précis**, goutte à goutte à l’approche de l’équivalence.
+- Le repérage est facile quand une seule espèce est colorée : le permanganate (violet) ou le diiode (jaune-brun). Pour le diiode, on ajoute de l’empois d’amidon, qui le colore en bleu foncé : la disparition de cette couleur est très nette.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Écrire $C_\mathrm{A} \times V_\mathrm{A} = C_\mathrm{B} \times V_\mathrm{E}$ sans tenir compte des coefficients : ce n’est juste que si $a = b$.
+- Confondre $V_\mathrm{A}$ (volume de solution titrée, prélevé à la pipette) et $V_\mathrm{E}$ (volume de titrant lu sur la burette).
+- Oublier qu’avant l’équivalence c’est le **titrant** qui est limitant, pas le titré.
+- Mélanger millilitres et litres dans un même calcul.
+
+</Bloc>
+
+## Étalonnage ou titrage ?
+
+<div class="tableau-defilant">
+
+| | Dosage par étalonnage | Titrage |
+| --- | --- | --- |
+| Principe | mesure physique (absorbance) comparée à des étalons | réaction chimique avec un réactif de concentration connue |
+| Solution dosée | conservée | consommée |
+| Condition | espèce colorée, solution diluée (loi de Beer-Lambert) | réaction rapide, totale, unique ; équivalence repérable |
+| Résultat | $C = \dfrac{A}{k}$ | $\dfrac{C_\mathrm{A} \times V_\mathrm{A}}{a} = \dfrac{C_\mathrm{B} \times V_\mathrm{E}}{b}$ |
+
+</div>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Absorbance $A$ | sans unité ; mesure la part de lumière absorbée à une longueur d’onde donnée |
+| Spectre d’absorption | $A$ en fonction de $\lambda$ ; on travaille à $\lambda_{\max}$ |
+| Couleur d’une solution | complémentaire de la couleur la plus absorbée |
+| Loi de Beer-Lambert | $A = k \times C$ pour une solution diluée |
+| Étalonnage | gamme d’étalons, droite $A = f(C)$, lecture de $C$ pour la solution inconnue |
+| Titrage | titrant de concentration connue dans la burette, titré dans l’erlenmeyer |
+| Équivalence | proportions stœchiométriques ; changement de réactif limitant ; volume $V_\mathrm{E}$ |
+| Relation à l’équivalence | $\dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{C_\mathrm{B} \times V_\mathrm{E}}{b}$ |
+
+</div>

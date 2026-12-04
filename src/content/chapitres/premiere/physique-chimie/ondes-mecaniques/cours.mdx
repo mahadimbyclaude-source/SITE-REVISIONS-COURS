@@ -1,0 +1,177 @@
+---
+titre: Ondes mécaniques
+ordre: 14
+description: Onde mécanique progressive, ondes transversales et longitudinales, célérité et retard, localisation d’une source, ondes périodiques et sinusoïdales, période, fréquence, longueur d’onde et relation λ = vT. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaPerturbation from '../../../../../components/schemas/ondes/Perturbation.astro';
+import SchemaTypes from '../../../../../components/schemas/ondes/TypesOndes.astro';
+import SchemaRetard from '../../../../../components/schemas/ondes/Retard.astro';
+import SchemaSinus from '../../../../../components/schemas/ondes/Sinusoidale.astro';
+
+## L’onde mécanique progressive
+
+<Bloc type="definition" titre="Onde mécanique progressive">
+
+Une **onde mécanique progressive** est la propagation d’une perturbation dans un **milieu matériel**, de proche en proche, **sans transport de matière** mais avec **transport d’énergie**.
+
+Exemples : une bosse le long d’une corde, les vagues à la surface de l’eau, le son dans l’air, les ondes sismiques dans le sol.
+
+</Bloc>
+
+<SchemaPerturbation />
+
+<Bloc type="remarque" titre="Un modèle pour comprendre la propagation">
+
+On peut se représenter le milieu comme une chaîne de petites masses reliées par des ressorts. Quand une masse est déplacée, elle entraîne sa voisine, qui entraîne la suivante, et ainsi de suite : la perturbation avance, mais chaque masse revient à sa position de repos. C’est pourquoi une onde mécanique a besoin d’un milieu matériel : le son ne se propage pas dans le vide.
+
+</Bloc>
+
+<Bloc type="definition" titre="Onde transversale, onde longitudinale">
+
+- Une onde est **transversale** si la perturbation est perpendiculaire à la direction de propagation (corde, vagues).
+- Une onde est **longitudinale** si la perturbation est parallèle à la direction de propagation (ressort comprimé, son).
+
+</Bloc>
+
+<SchemaTypes />
+
+## Célérité et retard
+
+<Bloc type="definition" titre="Célérité d’une onde">
+
+La **célérité** $v$ d’une onde est la vitesse de propagation de la perturbation. Si la perturbation parcourt la distance $d$ pendant la durée $\Delta t$ :
+
+$$
+v = \frac{d}{\Delta t}
+$$
+
+avec $v$ en m·s⁻¹, $d$ en m et $\Delta t$ en s. La célérité dépend du **milieu** de propagation.
+
+</Bloc>
+
+<div class="tableau-defilant">
+
+| Onde et milieu | Célérité approximative |
+| --- | --- |
+| son dans l’air (à $20$ °C) | $340$ m·s⁻¹ |
+| son dans l’eau | $1\,500$ m·s⁻¹ |
+| son dans l’acier | $5\,900$ m·s⁻¹ |
+| ondes sismiques P (croûte terrestre) | $6$ km·s⁻¹ |
+| ondes sismiques S (croûte terrestre) | $3,5$ km·s⁻¹ |
+
+</div>
+
+<Bloc type="propriete" titre="Le retard">
+
+Un point M′ situé à la distance $d$ d’un point M, plus loin de la source, reproduit le mouvement de M avec un **retard**
+
+$$
+\tau = \frac{d}{v}
+$$
+
+</Bloc>
+
+<SchemaRetard />
+
+<Bloc type="exemple" titre="La distance d’un orage">
+
+On voit l’éclair presque instantanément (la lumière va $10^{6}$ fois plus vite que le son), et on entend le tonnerre $3,0$ s plus tard. L’orage est donc à une distance
+
+$$
+d = v\,\Delta t = 340 \times 3,0 \approx 1,0 \times 10^{3}\ \text{m}
+$$
+
+D’où la règle pratique : environ $3$ secondes par kilomètre.
+
+</Bloc>
+
+<Bloc type="methode" titre="Localiser une source à l’aide de deux ondes">
+
+Un séisme émet des ondes P ($6,0$ km·s⁻¹) et des ondes S ($3,5$ km·s⁻¹). Une station située à la distance $d$ les reçoit avec un décalage $\Delta t = \dfrac{d}{v_\mathrm{S}} - \dfrac{d}{v_\mathrm{P}}$. Pour $\Delta t = 20$ s :
+
+$$
+d = \frac{\Delta t}{\dfrac{1}{v_\mathrm{S}} - \dfrac{1}{v_\mathrm{P}}} = \frac{20}{\dfrac{1}{3,5} - \dfrac{1}{6,0}} \approx 1,7 \times 10^{2}\ \text{km}
+$$
+
+Avec trois stations, on trace trois cercles dont l’intersection donne l’épicentre.
+
+</Bloc>
+
+## Ondes périodiques
+
+<Bloc type="definition" titre="Onde périodique, période et fréquence">
+
+Si la source répète la même perturbation à intervalles de temps réguliers, l’onde est **périodique**. Chaque point du milieu répète alors le même mouvement : la durée d’un motif est la **période** $T$ (en s), et la <Terme id="f-T">fréquence</Terme> est le nombre de motifs par seconde :
+
+$$
+f = \frac{1}{T}
+$$
+
+en hertz (Hz). Une onde **sinusoïdale** est une onde périodique dont la perturbation varie comme une fonction sinus.
+
+</Bloc>
+
+<Bloc type="definition" titre="Longueur d’onde">
+
+À un instant donné, le motif de l’onde se répète aussi dans l’espace. La <Terme id="lambda">longueur d’onde</Terme> $\lambda$ (en m) est la plus petite distance entre deux points du milieu qui vibrent **en phase** (par exemple deux crêtes successives).
+
+</Bloc>
+
+<SchemaSinus />
+
+<Bloc type="propriete" titre="Relation entre longueur d’onde, période et célérité">
+
+Pendant une période $T$, la perturbation avance d’une longueur d’onde $\lambda$ :
+
+$$
+\lambda = v\,T = \frac{v}{f}
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Deux ondes périodiques">
+
+- **Un son** : le la du diapason a une fréquence de $440$ Hz. Dans l’air, $\lambda = \dfrac{340}{440} \approx 0,77$ m.
+- **La houle** : une bouée monte et descend avec une période de $8,0$ s, et les crêtes sont distantes de $100$ m. La célérité vaut $v = \dfrac{\lambda}{T} = \dfrac{100}{8,0} = 12,5$ m·s⁻¹, soit $45$ km·h⁻¹.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire λ et T sur des graphiques">
+
+- Sur une représentation **spatiale** (en fonction de $x$), on mesure la longueur de plusieurs motifs et on divise par leur nombre : on obtient $\lambda$.
+- Sur une représentation **temporelle** (en fonction de $t$), on fait de même pour obtenir $T$.
+- Mesurer plusieurs motifs réduit l’erreur relative de lecture.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Ce qui dépend de la source, ce qui dépend du milieu">
+
+La fréquence est imposée par la **source** ; la célérité dépend du **milieu**. Quand une onde passe d’un milieu à un autre (du son passant de l’air à l’eau), sa fréquence ne change pas, mais sa célérité, et donc sa longueur d’onde, changent.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Croire que la matière avance avec l’onde : chaque point oscille sur place.
+- Confondre la vitesse de déplacement d’un point du milieu et la célérité de l’onde.
+- Confondre période (une durée, lue sur un graphique en fonction du temps) et longueur d’onde (une distance, lue sur un graphique en fonction de la position).
+- Oublier de convertir les ms et les km avant d’utiliser $v = \dfrac{d}{\Delta t}$.
+- Croire que la célérité du son dépend de sa fréquence : dans l’air, tous les sons vont à la même vitesse.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Onde mécanique progressive | perturbation qui se propage dans un milieu matériel, sans transport de matière |
+| Transversale, longitudinale | perturbation perpendiculaire ou parallèle à la propagation |
+| Célérité | $v = \dfrac{d}{\Delta t}$, dépend du milieu |
+| Retard | $\tau = \dfrac{d}{v}$ |
+| Période, fréquence | $f = \dfrac{1}{T}$ |
+| Longueur d’onde | $\lambda = v\,T = \dfrac{v}{f}$ |
+
+</div>

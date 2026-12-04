@@ -1,0 +1,48 @@
+---
+// Trois écritures de l'éthanol : formule brute, formule développée, formule semi-développée.
+import Schema from '../../Schema.astro';
+
+const r = 10;
+const lien = (x1: number, y1: number, x2: number, y2: number) => {
+  const l = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / l;
+  const uy = (y2 - y1) / l;
+  return { x1: x1 + ux * r, y1: y1 + uy * r, x2: x2 - ux * r, y2: y2 - uy * r };
+};
+
+// Formule développée de l'éthanol, centrée vers x = 220.
+const pas = 40;
+const yc = 96;
+const atomes = [
+  { s: 'H', x: 140, y: yc },
+  { s: 'C', x: 180, y: yc },
+  { s: 'C', x: 220, y: yc },
+  { s: 'O', x: 260, y: yc },
+  { s: 'H', x: 300, y: yc },
+  { s: 'H', x: 180, y: yc - pas },
+  { s: 'H', x: 180, y: yc + pas },
+  { s: 'H', x: 220, y: yc - pas },
+  { s: 'H', x: 220, y: yc + pas },
+];
+const liaisons = [
+  [0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [1, 6], [2, 7], [2, 8],
+].map(([a, b]) => lien(atomes[a].x, atomes[a].y, atomes[b].x, atomes[b].y));
+
+const legende = String.raw`Trois écritures de l’éthanol. La formule brute $\mathrm{C_2H_6O}$ ne donne que la nature et le nombre des atomes. La formule développée montre toutes les liaisons. La formule semi-développée $\mathrm{CH_3{-}CH_2{-}OH}$ ne montre que les liaisons qui ne concernent pas l’hydrogène : elle est plus compacte et garde l’enchaînement des atomes.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 200" role="img" aria-label="L’éthanol écrit de trois façons : formule brute C₂H₆O ; formule développée avec toutes les liaisons H–C, C–C, C–O et O–H ; formule semi-développée CH₃–CH₂–OH.">
+    <text x="50" y="30" font-size="13" text-anchor="middle" class="s-gras">brute</text>
+    <text x="50" y="102" font-size="20" text-anchor="middle">C₂H₆O</text>
+
+    <text x="220" y="30" font-size="13" text-anchor="middle" class="s-gras">développée</text>
+    {liaisons.map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    {atomes.map((a) => <text x={a.x} y={a.y + 7} font-size="18" text-anchor="middle" class={a.s === 'H' ? '' : 's-gras'}>{a.s}</text>)}
+
+    <text x="380" y="30" font-size="13" text-anchor="middle" class="s-gras">semi-développée</text>
+    <text x="380" y="102" font-size="17" text-anchor="middle">CH₃–CH₂–OH</text>
+
+    <text x="220" y="184" font-size="12.5" text-anchor="middle" class="s-doux">même molécule, de moins en moins d’information de droite à gauche</text>
+  </svg>
+</Schema>

@@ -1,0 +1,55 @@
+---
+titre: Fiche — Interactions fondamentales et champs
+---
+
+import SchemaCondensateur from '../../../../../components/schemas/champs/Condensateur.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Charge élémentaire | $e = 1,6 \times 10^{-19}$ C ; $q = N e$ |
+| Électrisation | transfert d’électrons (frottement, contact) ; influence : séparation des charges |
+| Loi de Coulomb | $F = k\,\dfrac{\lvert q_\mathrm{A}\,q_\mathrm{B}\rvert}{d^2}$, $k = 9,0 \times 10^{9}$ N·m²·C⁻² |
+| Gravitation | $F = G\,\dfrac{m_\mathrm{A}\,m_\mathrm{B}}{d^2}$, $G = 6,67 \times 10^{-11}$ N·m²·kg⁻² |
+| Force et champ | $\vec{F} = q\,\vec{E}$ ; $\vec{F} = m\,\vec{\mathcal{G}}$ |
+| Champ d’une charge | $E = k\,\dfrac{\lvert Q\rvert}{d^2}$, radial, sortant si $Q > 0$ |
+| Condensateur plan | $E = \dfrac{U}{d}$, uniforme, de + vers − |
+| Champ d’un astre | $\mathcal{G} = G\,\dfrac{M}{d^2}$, vers le centre ; au sol $g \approx 9,81$ N·kg⁻¹ |
+
+</div>
+
+<SchemaCondensateur />
+
+## Pourquoi ces règles ?
+
+- **Inverse du carré** : l’effet d’une charge ou d’une masse se répartit sur des sphères de plus en plus grandes, dont l’aire croît comme $d^2$.
+- **Atome contre galaxie** : l’interaction électrostatique est immensément plus forte, mais les charges se compensent dans la matière neutre ; la gravitation, toujours attractive, s’accumule.
+- **Champ** : il décrit l’effet de la source en chaque point, quel que soit l’objet que l’on y place.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Calculer une force">
+
+Convertir les distances en mètres, choisir la bonne loi, élever $d$ au carré, puis préciser direction, sens (attraction ou répulsion) et valeur.
+
+</Bloc>
+
+<Bloc type="methode" titre="Force dans un champ">
+
+$F = \lvert q \rvert E$ ou $F = m\mathcal{G}$ ; même sens que le champ pour une charge positive ou une masse, sens opposé pour une charge négative.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Distance au centre de l’astre, pas altitude.
+- Puissances de $10$ : $(5,3 \times 10^{-11})^2 = 28 \times 10^{-22}$, et non $28 \times 10^{-121}$.
+- Électron : force opposée au champ.
+- Masse et poids : la masse ne change pas, le poids si.
+
+</Bloc>

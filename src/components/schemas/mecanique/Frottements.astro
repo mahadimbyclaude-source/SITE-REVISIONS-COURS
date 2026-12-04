@@ -1,0 +1,64 @@
+---
+// Diagrammes en barres des énergies d'un skateur dans une rampe, sans puis avec frottements.
+import Schema from '../../Schema.astro';
+
+const base = 180;
+const k = 1.2; // px par pourcent
+const groupes = [
+  {
+    titre: 'sans frottement',
+    x0: 40,
+    barres: [
+      { nom: 'A', epp: 100, ec: 0, perdu: 0 },
+      { nom: 'B', epp: 0, ec: 100, perdu: 0 },
+      { nom: 'C', epp: 100, ec: 0, perdu: 0 },
+    ],
+  },
+  {
+    titre: 'avec frottements',
+    x0: 250,
+    barres: [
+      { nom: 'A', epp: 100, ec: 0, perdu: 0 },
+      { nom: 'B', epp: 0, ec: 85, perdu: 15 },
+      { nom: 'C', epp: 70, ec: 0, perdu: 30 },
+    ],
+  },
+];
+const largeur = 34;
+const pas = 54;
+
+const legende = String.raw`Énergies d’un skateur qui part sans vitesse du haut A d’une rampe, passe au point bas B et remonte de l’autre côté jusqu’en C (en % de l’énergie de départ). **Sans frottement**, l’énergie potentielle (bleu) se convertit en énergie cinétique (jaune) et inversement : l’énergie mécanique se conserve, et le skateur remonte à la même hauteur. **Avec frottements**, une partie de l’énergie mécanique est dissipée sous forme thermique (gris) : $\Delta E_\mathrm{m} = W(\vec{f}) < 0$, et le skateur remonte moins haut.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Deux diagrammes en barres. Sans frottement : en A, toute l’énergie est potentielle ; en B, toute l’énergie est cinétique ; en C, toute l’énergie est de nouveau potentielle, la hauteur totale des barres restant la même. Avec frottements : en A, toute l’énergie est potentielle ; en B, 85 % sont cinétiques et 15 % dissipés ; en C, 70 % sont potentiels et 30 % dissipés.">
+    {groupes.map((gr) => (
+      <g>
+        <text x={gr.x0 + pas + largeur / 2} y="30" font-size="12.5" text-anchor="middle" class="s-gras">{gr.titre}</text>
+        <line class="s-axe" x1={gr.x0 - 10} y1={base} x2={gr.x0 + 2 * pas + largeur + 10} y2={base}></line>
+        {gr.barres.map((b, i) => {
+          const x = gr.x0 + i * pas;
+          const hEpp = b.epp * k;
+          const hEc = b.ec * k;
+          const hPerdu = b.perdu * k;
+          return (
+            <g>
+              <rect class="s-aire-negative" x={x} y={base - hEpp} width={largeur} height={hEpp}></rect>
+              <rect class="s-aire" x={x} y={base - hEpp - hEc} width={largeur} height={hEc}></rect>
+              <rect x={x} y={base - hEpp - hEc - hPerdu} width={largeur} height={hPerdu} fill="#cfd3d8"></rect>
+              <text x={x + largeur / 2} y={base + 18} font-size="13" text-anchor="middle" class="s-variable">{b.nom}</text>
+            </g>
+          );
+        })}
+      </g>
+    ))}
+    <line class="s-pointille" x1="30" y1={base - 100 * k} x2="420" y2={base - 100 * k}></line>
+    <!-- Légende des couleurs -->
+    <rect class="s-aire-negative" x="40" y="208" width="14" height="12"></rect>
+    <text x="60" y="218" font-size="12">potentielle</text>
+    <rect class="s-aire" x="150" y="208" width="14" height="12"></rect>
+    <text x="170" y="218" font-size="12">cinétique</text>
+    <rect x="254" y="208" width="14" height="12" fill="#cfd3d8"></rect>
+    <text x="274" y="218" font-size="12">dissipée (thermique)</text>
+  </svg>
+</Schema>

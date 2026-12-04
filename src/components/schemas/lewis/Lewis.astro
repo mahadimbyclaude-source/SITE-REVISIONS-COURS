@@ -1,0 +1,90 @@
+---
+// Schémas de Lewis de quatre molécules : H2O, NH3, CH4, CO2.
+// Un trait entre deux atomes = doublet liant ; un trait collé à un atome = doublet non liant.
+import Schema from '../../Schema.astro';
+
+const r = 12; // demi-encombrement d'un symbole
+const segment = (x1: number, y1: number, x2: number, y2: number, decalage = 0) => {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const l = Math.hypot(dx, dy);
+  const ux = dx / l;
+  const uy = dy / l;
+  const ox = -uy * decalage;
+  const oy = ux * decalage;
+  return { x1: x1 + ux * r + ox, y1: y1 + uy * r + oy, x2: x2 - ux * r + ox, y2: y2 - uy * r + oy };
+};
+// Doublet non liant : petit trait perpendiculaire à la direction (en degrés, 0 = droite, 90 = bas).
+const doublet = (x: number, y: number, angle: number) => {
+  const a = (angle * Math.PI) / 180;
+  const cx = x + Math.cos(a) * 15;
+  const cy = y + Math.sin(a) * 15;
+  const px = -Math.sin(a) * 7;
+  const py = Math.cos(a) * 7;
+  return { x1: cx - px, y1: cy - py, x2: cx + px, y2: cy + py };
+};
+
+type Atome = { s: string; x: number; y: number };
+type Liaison = { a: number; b: number; n: number };
+type Molecule = { titre: string; detail: string; atomes: Atome[]; liaisons: Liaison[]; doublets: [number, number][] };
+
+const molecules: Molecule[] = [
+  {
+    titre: 'eau',
+    detail: 'H₂O',
+    atomes: [{ s: 'H', x: 22, y: 92 }, { s: 'O', x: 60, y: 92 }, { s: 'H', x: 98, y: 92 }],
+    liaisons: [{ a: 0, b: 1, n: 1 }, { a: 1, b: 2, n: 1 }],
+    doublets: [[1, -90], [1, 90]],
+  },
+  {
+    titre: 'ammoniac',
+    detail: 'NH₃',
+    atomes: [{ s: 'H', x: 132, y: 92 }, { s: 'N', x: 170, y: 92 }, { s: 'H', x: 208, y: 92 }, { s: 'H', x: 170, y: 130 }],
+    liaisons: [{ a: 0, b: 1, n: 1 }, { a: 1, b: 2, n: 1 }, { a: 1, b: 3, n: 1 }],
+    doublets: [[1, -90]],
+  },
+  {
+    titre: 'méthane',
+    detail: 'CH₄',
+    atomes: [{ s: 'H', x: 242, y: 92 }, { s: 'C', x: 280, y: 92 }, { s: 'H', x: 318, y: 92 }, { s: 'H', x: 280, y: 54 }, { s: 'H', x: 280, y: 130 }],
+    liaisons: [{ a: 0, b: 1, n: 1 }, { a: 1, b: 2, n: 1 }, { a: 1, b: 3, n: 1 }, { a: 1, b: 4, n: 1 }],
+    doublets: [],
+  },
+  {
+    titre: 'dioxyde de carbone',
+    detail: 'CO₂',
+    atomes: [{ s: 'O', x: 352, y: 92 }, { s: 'C', x: 390, y: 92 }, { s: 'O', x: 428, y: 92 }],
+    liaisons: [{ a: 0, b: 1, n: 2 }, { a: 1, b: 2, n: 2 }],
+    doublets: [[0, -90], [0, 90], [2, -90], [2, 90]],
+  },
+];
+
+const legende = String.raw`Schémas de Lewis : chaque trait entre deux atomes représente un doublet liant (deux électrons mis en commun), chaque trait accolé à un seul atome un doublet non liant. Autour de chaque atome autre que l’hydrogène, on compte quatre doublets (règle de l’octet) ; l’hydrogène n’en a qu’un (règle du duet).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 450 196" role="img" aria-label="Schémas de Lewis. Eau : H–O–H avec deux doublets non liants sur l’oxygène. Ammoniac : azote lié à trois hydrogènes avec un doublet non liant. Méthane : carbone lié à quatre hydrogènes. Dioxyde de carbone : O=C=O avec deux doublets non liants sur chaque oxygène.">
+    {molecules.map((m) => (
+      <g>
+        {m.liaisons.map((l) => {
+          const A = m.atomes[l.a];
+          const B = m.atomes[l.b];
+          const decalages = l.n === 2 ? [-3.5, 3.5] : [0];
+          return decalages.map((d) => {
+            const s = segment(A.x, A.y, B.x, B.y, d);
+            return <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />;
+          });
+        })}
+        {m.doublets.map(([i, angle]) => {
+          const s = doublet(m.atomes[i].x, m.atomes[i].y, angle);
+          return <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />;
+        })}
+        {m.atomes.map((a) => (
+          <text x={a.x} y={a.y + 7} font-size="20" text-anchor="middle" class="s-gras">{a.s}</text>
+        ))}
+        <text x={m.atomes[1].x} y="166" font-size="13" text-anchor="middle" class="s-gras">{m.titre}</text>
+        <text x={m.atomes[1].x} y="184" font-size="12" text-anchor="middle" class="s-doux">{m.detail}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

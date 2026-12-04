@@ -1,0 +1,181 @@
+---
+titre: Fluides au repos
+ordre: 10
+description: Description macroscopique et microscopique d’un fluide, masse volumique, température et pression, forces pressantes, loi de Mariotte et loi fondamentale de la statique des fluides, avec leurs applications (plongée, altitude, tube en U). Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaMicro from '../../../../../components/schemas/fluides/Microscopique.astro';
+import SchemaForces from '../../../../../components/schemas/fluides/ForcesPressantes.astro';
+import SchemaMariotte from '../../../../../components/schemas/fluides/Mariotte.astro';
+import SchemaStatique from '../../../../../components/schemas/fluides/Statique.astro';
+
+## Deux échelles pour décrire un fluide
+
+Un **fluide** est un milieu qui peut s’écouler et prendre la forme du récipient qui le contient : c’est un **liquide** ou un **gaz**.
+
+<Bloc type="definition" titre="Échelle macroscopique, échelle microscopique">
+
+- À l’échelle **macroscopique** (la nôtre), on décrit un fluide par des grandeurs mesurables : masse volumique $\rho$, température $T$, pression $P$.
+- À l’échelle **microscopique**, le fluide est formé d’un très grand nombre de particules (molécules, atomes) en mouvement désordonné incessant, l’**agitation thermique**. Dans un gaz, elles sont très éloignées les unes des autres ; dans un liquide, elles sont au contact mais peuvent glisser les unes sur les autres.
+
+</Bloc>
+
+<SchemaMicro />
+
+<Bloc type="definition" titre="Masse volumique et température">
+
+- La **masse volumique** est la masse d’une unité de volume : $\rho = \dfrac{m}{V}$, en kg·m⁻³. Eau : $\rho = 1,0 \times 10^{3}$ kg·m⁻³ ; air au niveau du sol : $\rho \approx 1,2$ kg·m⁻³.
+- La **température** traduit l’agitation des particules : plus elle est élevée, plus les particules sont rapides. La température absolue, en kelvins (K), est liée à la température en degrés Celsius par $T = \theta + 273,15$ ; elle ne peut pas être négative, et vaut $0$ K quand l’agitation cesse.
+
+</Bloc>
+
+## La pression et les forces pressantes
+
+<Bloc type="propriete" titre="Interprétation microscopique de la pression">
+
+Les particules d’un fluide frappent sans cesse les parois qu’elles rencontrent : chaque choc exerce une petite force sur la paroi. L’ensemble de ces chocs exerce sur la paroi une force, la **force pressante**. La pression est d’autant plus grande que les chocs sont nombreux (particules plus nombreuses par unité de volume) et violents (température plus élevée).
+
+</Bloc>
+
+<Bloc type="definition" titre="Force pressante et pression">
+
+Un fluide exerce sur une surface plane d’aire $S$ une **force pressante** $\vec{F}$ :
+
+- perpendiculaire à la surface ;
+- dirigée du fluide vers la surface ;
+- de valeur $F = P \times S$, où $P$ est la **pression** du fluide.
+
+$$
+P = \frac{F}{S}
+$$
+
+avec $F$ en newtons (N), $S$ en mètres carrés (m²) et $P$ en **pascals** (Pa) : $1$ Pa $= 1$ N·m⁻².
+
+</Bloc>
+
+<SchemaForces />
+
+<Bloc type="remarque" titre="Ordres de grandeur et unités">
+
+- Pression atmosphérique au niveau de la mer : $P_\text{atm} \approx 1,013 \times 10^{5}$ Pa $= 1\,013$ hPa.
+- $1$ bar $= 10^{5}$ Pa ; $1$ hPa $= 100$ Pa.
+- Un manomètre de pneu indique souvent la pression **relative**, c’est-à-dire l’écart avec la pression atmosphérique : « $2,0$ bar » correspond à une pression absolue d’environ $3,0$ bar.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La force de l’air sur une fenêtre">
+
+Une vitre de $1,2$ m sur $0,80$ m a une aire $S = 0,96$ m². L’air extérieur la presse avec une force $F = P_\text{atm} \times S \approx 1,013 \times 10^{5} \times 0,96 \approx 9,7 \times 10^{4}$ N, l’équivalent du poids d’une masse de près de $10$ tonnes ! La vitre ne cède pas, car l’air intérieur exerce une force égale et opposée.
+
+</Bloc>
+
+## La loi de Mariotte
+
+<Bloc type="propriete" titre="Loi de Mariotte">
+
+Pour une quantité de gaz donnée, à **température constante**, le produit de la pression par le volume reste constant :
+
+$$
+P \times V = \text{constante}
+\qquad\text{soit}\qquad
+P_1\,V_1 = P_2\,V_2
+$$
+
+Cette loi est bien vérifiée pour les gaz à faible pression.
+
+</Bloc>
+
+<SchemaMariotte />
+
+<Bloc type="exemple" titre="Comprimer l’air d’une seringue">
+
+Une seringue bouchée contient $V_1 = 60$ mL d’air à $P_1 = 1,0 \times 10^{5}$ Pa. On enfonce le piston lentement (la température ne varie pas) jusqu’à $V_2 = 20$ mL. Alors
+
+$$
+P_2 = \frac{P_1\,V_1}{V_2} = \frac{1,0 \times 10^{5} \times 60}{20} = 3,0 \times 10^{5}\ \text{Pa}
+$$
+
+Le volume a été divisé par $3$ : la pression a été multipliée par $3$. Les volumes peuvent rester en mL, puisqu’ils apparaissent au numérateur et au dénominateur.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Interprétation microscopique">
+
+Quand on divise le volume par $2$, les particules, en même nombre et à la même vitesse moyenne (température constante), sont deux fois plus nombreuses par unité de volume : elles frappent les parois deux fois plus souvent, et la pression double.
+
+</Bloc>
+
+## La loi fondamentale de la statique des fluides
+
+<Bloc type="propriete" titre="Loi fondamentale de la statique des fluides">
+
+Dans un fluide incompressible au repos, de masse volumique $\rho$, la différence de pression entre deux points A et B s’écrit, avec un axe $z$ vertical **orienté vers le haut** :
+
+$$
+P_\mathrm{B} - P_\mathrm{A} = \rho\,g\,(z_\mathrm{A} - z_\mathrm{B})
+$$
+
+avec les pressions en Pa, $\rho$ en kg·m⁻³, $g = 9,81$ N·kg⁻¹ et les altitudes en m.
+
+</Bloc>
+
+<SchemaStatique />
+
+<Bloc type="propriete" titre="Conséquences">
+
+- Si B est plus bas que A d’une hauteur $h$, alors $P_\mathrm{B} = P_\mathrm{A} + \rho\,g\,h$ : la pression **augmente avec la profondeur**.
+- Deux points d’un même liquide situés à la **même altitude** sont à la **même pression**, quelle que soit la forme du récipient (principe des vases communicants).
+- Dans un gaz, $\rho$ est environ $1\,000$ fois plus faible que dans un liquide : sur quelques mètres, la pression y est pratiquement uniforme.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La pression sous l’eau">
+
+À la surface d’un lac, la pression vaut $P_\text{atm} = 1,013 \times 10^{5}$ Pa. À $10$ m de profondeur :
+
+$$
+P = P_\text{atm} + \rho\,g\,h = 1,013 \times 10^{5} + 1,0 \times 10^{3} \times 9,81 \times 10 \approx 1,99 \times 10^{5}\ \text{Pa}
+$$
+
+La pression a presque doublé : dans l’eau, elle augmente d’environ $1$ bar tous les $10$ mètres.
+
+</Bloc>
+
+<Bloc type="methode" titre="Appliquer la loi de la statique des fluides">
+
+1. Choisir deux points A et B **dans le même fluide** au repos, dont l’un a une pression connue (souvent un point de la surface libre, à $P_\text{atm}$).
+2. Orienter l’axe $z$ vers le haut et repérer les altitudes, ou la différence de hauteur $h$.
+3. Le point le plus bas a la pression la plus grande : $P_\text{bas} = P_\text{haut} + \rho\,g\,h$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Mariotte et statique : la bulle qui remonte">
+
+Un plongeur à $20$ m de profondeur expire une bulle de $10$ mL, à la pression $P_1 \approx 1,0 \times 10^{5} + 1,0 \times 10^{3} \times 9,81 \times 20 \approx 3,0 \times 10^{5}$ Pa. En arrivant à la surface ($P_2 \approx 1,0 \times 10^{5}$ Pa), à température constante, son volume devient $V_2 = \dfrac{P_1\,V_1}{P_2} \approx 30$ mL : il a triplé. C’est pourquoi un plongeur ne doit jamais remonter en bloquant sa respiration : l’air de ses poumons se dilaterait dangereusement.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Oublier la pression atmosphérique au-dessus de la surface libre : à la profondeur $h$, $P = P_\text{atm} + \rho g h$, et non $\rho g h$ seulement.
+- Se tromper de signe : avec $z$ vers le haut, c’est le point le plus **bas** qui a la plus grande pression.
+- Appliquer la loi de Mariotte alors que la température varie, ou à une quantité de gaz qui change (fuite).
+- Oublier de convertir les aires en m² ($1$ cm² $= 10^{-4}$ m²).
+- Confondre pression relative (manomètre de pneu) et pression absolue.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Échelles | macroscopique : $\rho$, $T$, $P$ ; microscopique : particules en agitation |
+| Pression | due aux chocs des particules ; $P = \dfrac{F}{S}$, en Pa |
+| Force pressante | perpendiculaire à la surface, du fluide vers la surface, $F = P\,S$ |
+| Loi de Mariotte | $P\,V = \text{constante}$ (quantité de gaz et température fixées) |
+| Statique des fluides | $P_\mathrm{B} - P_\mathrm{A} = \rho\,g\,(z_\mathrm{A} - z_\mathrm{B})$, axe $z$ vers le haut |
+| Sous l’eau | environ $+1$ bar tous les $10$ m |
+
+</div>

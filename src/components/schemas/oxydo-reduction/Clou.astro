@@ -1,0 +1,49 @@
+---
+// Un clou en fer dans une solution de sulfate de cuivre : au début la solution est bleue ;
+// après quelques heures, le clou est couvert de cuivre et la solution a pâli (ions Fe2+).
+import Schema from '../../Schema.astro';
+
+const haut = 64; // bord du bécher
+const bas = 190;
+const largeur = 120;
+const rayon = 10;
+const niveau = 96;
+
+const becher = (x: number) =>
+  `M ${x - 6},${haut - 2} L ${x},${haut + 4} L ${x},${bas - rayon} Q ${x},${bas} ${x + rayon},${bas} ` +
+  `L ${x + largeur - rayon},${bas} Q ${x + largeur},${bas} ${x + largeur},${bas - rayon} L ${x + largeur},${haut}`;
+const solution = (x: number) =>
+  `M ${x + 1},${niveau} L ${x + 1},${bas - rayon} Q ${x + 1},${bas - 1} ${x + rayon},${bas - 1} ` +
+  `L ${x + largeur - rayon},${bas - 1} Q ${x + largeur - 1},${bas - 1} ${x + largeur - 1},${bas - rayon} L ${x + largeur - 1},${niveau} Z`;
+
+const avant = 50;
+const apres = 270;
+const clou = (x: number) => x + largeur / 2;
+
+const legende = String.raw`Le fer réduit les ions cuivre $\mathrm{Cu^{2+}}$, responsables de la couleur bleue : du cuivre rouge se dépose sur le clou, et des ions $\mathrm{Fe^{2+}}$, vert très pâle, passent en solution. La couleur bleue disparaît peu à peu.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 256" role="img" aria-label="Au début, un clou en fer gris plonge dans une solution bleue de sulfate de cuivre. Après quelques heures, la partie immergée du clou est couverte de cuivre rouge et la solution est presque incolore.">
+    <text x={avant + largeur / 2} y="20" font-size="14" text-anchor="middle" class="s-gras">Au début</text>
+    <text x={apres + largeur / 2} y="20" font-size="14" text-anchor="middle" class="s-gras">Quelques heures après</text>
+
+    <!-- Avant -->
+    <path d={solution(avant)} fill="#6fa8e8"></path>
+    <rect x={clou(avant) - 5} y="38" width="10" height="132" fill="#8d959e" stroke="#5f666e" stroke-width="1"></rect>
+    <rect x={clou(avant) - 13} y="32" width="26" height="7" rx="2" fill="#8d959e" stroke="#5f666e" stroke-width="1"></rect>
+    <path class="s-verre" d={becher(avant)}></path>
+
+    <!-- Après -->
+    <path d={solution(apres)} fill="#dcebe2"></path>
+    <rect x={clou(apres) - 5} y="38" width="10" height="132" fill="#8d959e" stroke="#5f666e" stroke-width="1"></rect>
+    <rect x={clou(apres) - 13} y="32" width="26" height="7" rx="2" fill="#8d959e" stroke="#5f666e" stroke-width="1"></rect>
+    <rect x={clou(apres) - 7} y={niveau} width="14" height={170 - niveau + 2} rx="3" fill="#c0612a" stroke="#8a4219" stroke-width="1"></rect>
+    <path class="s-verre" d={becher(apres)}></path>
+
+    <text x={avant + largeur / 2} y="212" font-size="13" text-anchor="middle">clou en fer, solution bleue</text>
+    <text x={avant + largeur / 2} y="230" font-size="13" text-anchor="middle" class="s-doux">ions Cu²⁺</text>
+    <text x={apres + largeur / 2} y="212" font-size="13" text-anchor="middle">dépôt de cuivre, solution pâle</text>
+    <text x={apres + largeur / 2} y="230" font-size="13" text-anchor="middle" class="s-doux">ions Fe²⁺</text>
+  </svg>
+</Schema>

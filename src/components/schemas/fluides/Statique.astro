@@ -1,0 +1,44 @@
+---
+// Loi fondamentale de la statique des fluides : deux points A et B d'un liquide, axe z vertical vers le haut.
+import Schema from '../../Schema.astro';
+
+const surface = 50;
+const zA = 100;
+const zB = 190;
+const legende = String.raw`Dans un liquide au repos, la pression ne dépend que de la profondeur : $P_\mathrm{B} - P_\mathrm{A} = \rho\,g\,(z_\mathrm{A} - z_\mathrm{B})$, avec l’axe $z$ orienté vers le haut. Plus B est bas, plus la pression y est grande. Deux points à la même altitude, comme B et B′, sont à la même pression.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 236" role="img" aria-label="Récipient rempli de liquide, avec un axe vertical z orienté vers le haut. Le point A est près de la surface, à l’altitude zA ; le point B est plus bas, à l’altitude zB ; le point B′ est à la même altitude que B. La différence d’altitude est notée h.">
+    <defs>
+      <marker id="flu-statique-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="flu-statique-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect x="70" y={surface} width="240" height={226 - surface} fill="#cfe3f7"></rect>
+    <path class="s-verre" d={`M 70,30 L 70,226 L 310,226 L 310,30`} fill="none" stroke-width="3"></path>
+    <line x1="70" y1={surface} x2="310" y2={surface} stroke="#3a7bd5" stroke-width="1.5"></line>
+    <text x="318" y={surface + 4} font-size="12" class="s-doux">surface libre</text>
+    <!-- Axe z -->
+    <line class="s-axe" x1="40" y1="222" x2="40" y2="22" marker-end="url(#flu-statique-axe)"></line>
+    <text x="30" y="24" font-size="13" text-anchor="end" class="s-variable">z</text>
+    <line class="s-pointille" x1="40" y1={zA} x2="150" y2={zA}></line>
+    <line class="s-pointille" x1="40" y1={zB} x2="250" y2={zB}></line>
+    <text x="34" y={zA + 4} font-size="12" text-anchor="end" class="s-variable">z<tspan font-size="9" dy="3">A</tspan></text>
+    <text x="34" y={zB + 4} font-size="12" text-anchor="end" class="s-variable">z<tspan font-size="9" dy="3">B</tspan></text>
+    <circle class="s-point" cx="150" cy={zA} r="4"></circle>
+    <text x="158" y={zA - 6} font-size="13" class="s-gras">A</text>
+    <circle class="s-point" cx="150" cy={zB} r="4"></circle>
+    <text x="158" y={zB - 6} font-size="13" class="s-gras">B</text>
+    <circle class="s-point" cx="250" cy={zB} r="4"></circle>
+    <text x="258" y={zB - 6} font-size="13" class="s-gras">B′</text>
+    <!-- Cote h -->
+    <line class="s-trait" x1="110" y1={zA} x2="110" y2={zB} marker-start="url(#flu-statique-cote)" marker-end="url(#flu-statique-cote)"></line>
+    <text x="116" y={(zA + zB) / 2 + 4} font-size="13" class="s-variable">h</text>
+    <text x="318" y={zA + 4} font-size="12.5">P<tspan font-size="9.5" dy="3">A</tspan></text>
+    <text x="318" y={zB + 4} font-size="12.5">P<tspan font-size="9.5" dy="3">B</tspan><tspan dy="-3"> = P</tspan><tspan font-size="9.5" dy="3">A</tspan><tspan dy="-3"> + ρ g h</tspan></text>
+  </svg>
+</Schema>

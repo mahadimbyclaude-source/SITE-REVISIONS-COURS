@@ -1,0 +1,64 @@
+---
+titre: Fiche — Structure des molécules organiques
+---
+
+import SchemaGroupes from '../../../../../components/schemas/organique/Groupes.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Formule brute | nature et nombre des atomes : $\mathrm{C_3H_8O}$ |
+| Formule semi-développée | toutes les liaisons sauf celles avec H : $\mathrm{CH_3{-}CH(OH){-}CH_3}$ |
+| Isomères | même formule brute, enchaînements différents |
+| Alcanes | $\mathrm{C}_n\mathrm{H}_{2n+2}$ ; méth-, éth-, prop-, but-, pent-, hex- + -ane |
+| Ramification | méthyle $\mathrm{{-}CH_3}$, éthyle $\mathrm{{-}C_2H_5}$ ; plus petits numéros |
+| Alcool | $\mathrm{{-}OH}$ → -ol avec indice : propan-2-ol |
+| Aldéhyde | $\mathrm{{-}CHO}$ (bout de chaîne) → -al : propanal |
+| Cétone | $\mathrm{{-}CO{-}}$ (dans la chaîne) → -one : butan-2-one |
+| Acide carboxylique | $\mathrm{{-}COOH}$ → acide …-oïque : acide éthanoïque |
+| IR : $\mathrm{C{=}O}$ | bande forte et fine, $1\,650$ à $1\,750$ cm⁻¹ |
+| IR : $\mathrm{O{-}H}$ | alcool : large, $3\,200$ à $3\,400$ ; acide : très large, $2\,500$ à $3\,200$ |
+
+</div>
+
+<SchemaGroupes />
+
+## Pourquoi ces règles ?
+
+- **La formule brute ne suffit pas** : des isomères ont des propriétés différentes ; c’est l’enchaînement des atomes qui compte.
+- **Plus petits numéros** : la règle garantit qu’une molécule n’a qu’un seul nom.
+- **Spectre IR** : chaque type de liaison vibre à des fréquences qui lui sont propres ; les liaisons hydrogène élargissent la bande $\mathrm{O{-}H}$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Nommer">
+
+Famille (terminaison) → chaîne la plus longue contenant le carbone du groupe → numérotation qui donne le plus petit indice au groupe → ramifications devant, par ordre de position.
+
+</Bloc>
+
+<Bloc type="methode" titre="Écrire la formule">
+
+Chaîne de $n$ carbones (préfixe) → groupe à la position indiquée → ramifications → compléter en hydrogènes pour que chaque carbone forme $4$ liaisons.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire un spectre IR">
+
+Au-dessus de $1\,500$ cm⁻¹ seulement : bande fine vers $1\,700$ ($\mathrm{C{=}O}$) ? bande large au-dessus de $3\,000$ ($\mathrm{O{-}H}$ alcool) ? bande très large jusqu’à $2\,500$ ($\mathrm{O{-}H}$ acide) ?
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Ne pas compter le carbone de $\mathrm{{-}CHO}$ ou de $\mathrm{{-}COOH}$.
+- Prendre pour chaîne principale une chaîne qui ne contient pas le groupe caractéristique.
+- Confondre aldéhyde (bout de chaîne) et cétone (milieu de chaîne).
+- Lire le nombre d’onde comme un axe croissant de gauche à droite.
+
+</Bloc>

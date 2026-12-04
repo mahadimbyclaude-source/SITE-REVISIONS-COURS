@@ -1,0 +1,57 @@
+---
+// Condensateur plan : champ électrostatique uniforme entre deux armatures, dirigé de la plaque positive vers la plaque négative.
+import Schema from '../../Schema.astro';
+
+const xG = 90; // armature positive
+const xD = 290; // armature négative
+const yH = 40;
+const yB = 200;
+const lignes = [62, 94, 126, 158, 182];
+
+const legende = String.raw`Entre les armatures d’un condensateur plan soumis à une tension $U$, le champ électrostatique est **uniforme** : même direction, même sens et même valeur $E = \dfrac{U}{d}$ en tout point. Il est perpendiculaire aux armatures et orienté de l’armature positive vers l’armature négative.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Deux plaques verticales parallèles, la gauche chargée positivement, la droite négativement, séparées d’une distance d et reliées à une tension U. Entre elles, des lignes de champ horizontales parallèles vont de la plaque positive vers la plaque négative ; un vecteur E est tracé.">
+    <defs>
+      <marker id="chp-cond-fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="chp-cond-vecteur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="chp-cond-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect x={xG - 8} y={yH} width="8" height={yB - yH} fill="#d9534f"></rect>
+    <rect x={xD} y={yH} width="8" height={yB - yH} fill="#3a7bd5"></rect>
+    {[52, 84, 116, 148, 180].map((y) => (
+      <g>
+        <text x={xG - 20} y={y + 5} font-size="15" text-anchor="middle" class="s-gras">+</text>
+        <text x={xD + 22} y={y + 5} font-size="15" text-anchor="middle" class="s-gras">−</text>
+      </g>
+    ))}
+    {lignes.map((y) => (
+      <g>
+        <line class="s-trait" x1={xG} y1={y + 4} x2={xD} y2={y + 4} stroke-width="1.2"></line>
+        <line x1={(xG + xD) / 2 - 1} y1={y + 4} x2={(xG + xD) / 2 + 1} y2={y + 4} stroke="none" marker-end="url(#chp-cond-fleche)"></line>
+      </g>
+    ))}
+    <line class="s-fleche" x1="220" y1="114" x2="270" y2="114" marker-end="url(#chp-cond-vecteur)" stroke-width="2.4"></line>
+    <text x="236" y="108" font-size="14" class="s-variable">E</text>
+    <!-- Cote d -->
+    <line class="s-trait" x1={xG} y1={yB + 18} x2={xD} y2={yB + 18} marker-start="url(#chp-cond-cote)" marker-end="url(#chp-cond-cote)"></line>
+    <text x={(xG + xD) / 2} y={yB + 36} font-size="14" text-anchor="middle" class="s-variable">d</text>
+    <!-- Générateur -->
+    <line class="s-trait" x1={xG - 4} y1={yH} x2={xG - 4} y2="18"></line>
+    <line class="s-trait" x1={xD + 4} y1={yH} x2={xD + 4} y2="18"></line>
+    <line class="s-trait" x1={xG - 4} y1="18" x2="180" y2="18"></line>
+    <line class="s-trait" x1="200" y1="18" x2={xD + 4} y2="18"></line>
+    <line class="s-trait" x1="180" y1="8" x2="180" y2="28" stroke-width="2.5"></line>
+    <line class="s-trait" x1="200" y1="12" x2="200" y2="24" stroke-width="4"></line>
+    <text x="226" y="14" font-size="13" class="s-variable">U</text>
+    <text x="340" y="112" font-size="12.5">champ uniforme</text>
+    <text x="340" y="128" font-size="12" class="s-doux">de + vers −</text>
+  </svg>
+</Schema>

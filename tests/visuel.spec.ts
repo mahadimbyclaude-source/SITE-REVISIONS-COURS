@@ -41,7 +41,8 @@ test('le site construit contient des pages', () => {
 for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
     // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
-    test.slow(/\/(exercices-application|exos-controle|exercices-personnalises)\/$/.test(url), 'nombreux exercices');
+    // Glossaire : page très longue, dont la capture pleine page prend du temps.
+    test.slow(/\/(exercices-application|exos-controle|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 
@@ -338,15 +339,15 @@ test.describe('recherche', () => {
   }
 
   test('les corrections ne sont pas indexées', async ({ page }) => {
-    // « litres » n'apparaît que dans une correction.
-    await chercher(page, 'litres');
-    expect(await textesResultats(page)).not.toContain('litres');
+    // « télescopique » n'apparaît que dans une correction.
+    await chercher(page, 'télescopique');
+    expect(await textesResultats(page)).not.toContain('télescopique');
   });
 
   test('les indices ne sont pas indexés', async ({ page }) => {
-    // « barre » n'apparaît que dans un indice.
-    await chercher(page, 'barre');
-    expect(await textesResultats(page)).not.toContain('barre');
+    // « équidistants » n'apparaît que dans un indice.
+    await chercher(page, 'équidistants');
+    expect(await textesResultats(page)).not.toContain('équidistants');
   });
 });
 

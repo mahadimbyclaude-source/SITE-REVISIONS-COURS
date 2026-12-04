@@ -1,0 +1,38 @@
+---
+// Forces pressantes exercées par un liquide sur un cube immergé : perpendiculaires aux faces, plus intenses en profondeur.
+import Schema from '../../Schema.astro';
+
+const xc = 150; // centre horizontal du cube
+const haut = 110;
+const cote = 70;
+const legende = String.raw`Forces pressantes exercées par l’eau sur un cube immergé. Chaque force est perpendiculaire à la face qu’elle presse et dirigée vers elle ; sa valeur est $F = P \times S$. La pression augmentant avec la profondeur, la force sur la face du dessous est plus grande que sur la face du dessus.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Cuve remplie d’eau contenant un cube immergé. Des flèches perpendiculaires à chaque face pressent le cube vers l’intérieur ; la flèche sous le cube est plus longue que celle sur le dessus ; les flèches latérales sont de même longueur.">
+    <defs>
+      <marker id="flu-forces-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect x="20" y="40" width="260" height="196" fill="#cfe3f7"></rect>
+    <path class="s-verre" d="M 20,24 L 20,236 L 280,236 L 280,24" fill="none" stroke-width="3"></path>
+    <line class="s-trait" x1="20" y1="40" x2="280" y2="40" stroke="#3a7bd5"></line>
+    <rect x={xc - cote / 2} y={haut} width={cote} height={cote} fill="#c9a26b" stroke="#7a5a2e" stroke-width="1.5"></rect>
+    <!-- Dessus : force vers le bas -->
+    <line class="s-fleche" x1={xc} y1={haut - 30} x2={xc} y2={haut - 2} marker-end="url(#flu-forces-fleche)" stroke-width="2.4"></line>
+    <!-- Dessous : force vers le haut, plus longue -->
+    <line class="s-fleche" x1={xc} y1={haut + cote + 46} x2={xc} y2={haut + cote + 2} marker-end="url(#flu-forces-fleche)" stroke-width="2.4"></line>
+    <!-- Côtés -->
+    <line class="s-fleche" x1={xc - cote / 2 - 38} y1={haut + cote / 2} x2={xc - cote / 2 - 2} y2={haut + cote / 2} marker-end="url(#flu-forces-fleche)" stroke-width="2.4"></line>
+    <line class="s-fleche" x1={xc + cote / 2 + 38} y1={haut + cote / 2} x2={xc + cote / 2 + 2} y2={haut + cote / 2} marker-end="url(#flu-forces-fleche)" stroke-width="2.4"></line>
+    <text x={xc + 8} y={haut - 14} font-size="12.5">F<tspan font-size="9.5" dy="3">dessus</tspan></text>
+    <text x={xc + 8} y={haut + cote + 30} font-size="12.5">F<tspan font-size="9.5" dy="3">dessous</tspan></text>
+    <text x="300" y="60" font-size="12.5" class="s-gras">surface libre</text>
+    <text x="300" y="76" font-size="12" class="s-doux">pression atmosphérique</text>
+    <text x="300" y="150" font-size="12.5" class="s-gras">forces perpendiculaires</text>
+    <text x="300" y="166" font-size="12" class="s-doux">aux faces, vers le cube</text>
+    <text x="300" y="206" font-size="12.5" class="s-gras">plus profond :</text>
+    <text x="300" y="222" font-size="12" class="s-doux">pression plus grande</text>
+  </svg>
+</Schema>

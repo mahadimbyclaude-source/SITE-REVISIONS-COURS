@@ -1,0 +1,109 @@
+---
+// Géométrie de quatre molécules en représentation de Cram :
+// trait plein = dans le plan, triangle plein = vers l'avant, triangle hachuré = vers l'arrière.
+import Schema from '../../Schema.astro';
+
+const r = 12;
+const raccourcir = (x1: number, y1: number, x2: number, y2: number) => {
+  const l = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / l;
+  const uy = (y2 - y1) / l;
+  return { x1: x1 + ux * r, y1: y1 + uy * r, x2: x2 - ux * r, y2: y2 - uy * r, ux, uy };
+};
+const plan = (x1: number, y1: number, x2: number, y2: number) => raccourcir(x1, y1, x2, y2);
+const avant = (x1: number, y1: number, x2: number, y2: number) => {
+  const s = raccourcir(x1, y1, x2, y2);
+  const px = -s.uy * 4.5;
+  const py = s.ux * 4.5;
+  return `M ${s.x1},${s.y1} L ${s.x2 + px},${s.y2 + py} L ${s.x2 - px},${s.y2 - py} Z`;
+};
+const arriere = (x1: number, y1: number, x2: number, y2: number) => {
+  const s = raccourcir(x1, y1, x2, y2);
+  const traits: { x1: number; y1: number; x2: number; y2: number }[] = [];
+  for (let i = 1; i <= 6; i++) {
+    const t = i / 6;
+    const cx = s.x1 + (s.x2 - s.x1) * t;
+    const cy = s.y1 + (s.y2 - s.y1) * t;
+    const demi = 0.8 + 3.8 * t;
+    traits.push({ x1: cx - s.uy * demi, y1: cy + s.ux * demi, x2: cx + s.uy * demi, y2: cy - s.ux * demi });
+  }
+  return traits;
+};
+const doublet = (x: number, y: number, angle: number) => {
+  const a = (angle * Math.PI) / 180;
+  const cx = x + Math.cos(a) * 15;
+  const cy = y + Math.sin(a) * 15;
+  return { x1: cx + Math.sin(a) * 7, y1: cy - Math.cos(a) * 7, x2: cx - Math.sin(a) * 7, y2: cy + Math.cos(a) * 7 };
+};
+
+// Méthane
+const C = { x: 60, y: 92 };
+const ch = [plan(C.x, C.y, 60, 44), plan(C.x, C.y, 24, 116)];
+// Ammoniac
+const N = { x: 172, y: 84 };
+const nh = plan(N.x, N.y, 138, 112);
+// Eau
+const O = { x: 285, y: 80 };
+const oh = [plan(O.x, O.y, 251, 106), plan(O.x, O.y, 319, 106)];
+
+const titres: [number, string, string][] = [
+  [60, 'tétraédrique', 'CH₄ : 109,5°'],
+  [172, 'pyramidale', 'NH₃ : 107°'],
+  [285, 'coudée', 'H₂O : 104,5°'],
+  [395, 'linéaire', 'CO₂ : 180°'],
+];
+
+const legende = String.raw`Les doublets d’électrons autour d’un atome se repoussent et s’écartent le plus possible. Quatre doublets se placent aux sommets d’un tétraèdre ; selon le nombre de doublets non liants, la molécule est tétraédrique, pyramidale ou coudée. Deux groupes de doublets (deux liaisons doubles) donnent une molécule linéaire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 450 196" role="img" aria-label="Représentations de Cram : méthane tétraédrique, ammoniac pyramidal avec un doublet non liant au sommet, eau coudée avec deux doublets non liants, dioxyde de carbone linéaire.">
+    <!-- Méthane -->
+    {ch.map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    <path d={avant(C.x, C.y, 82, 132)} fill="currentColor"></path>
+    {arriere(C.x, C.y, 102, 108).map((t) => <line class="s-trait" x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke-width="1.4" />)}
+    <text x={C.x} y={C.y + 7} font-size="20" text-anchor="middle" class="s-gras">C</text>
+    <text x="60" y="51" font-size="18" text-anchor="middle">H</text>
+    <text x="24" y="123" font-size="18" text-anchor="middle">H</text>
+    <text x="82" y="139" font-size="18" text-anchor="middle">H</text>
+    <text x="102" y="115" font-size="18" text-anchor="middle">H</text>
+
+    <!-- Ammoniac -->
+    <line class="s-trait" x1={nh.x1} y1={nh.y1} x2={nh.x2} y2={nh.y2} stroke-width="2"></line>
+    <path d={avant(N.x, N.y, 182, 126)} fill="currentColor"></path>
+    {arriere(N.x, N.y, 210, 106).map((t) => <line class="s-trait" x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke-width="1.4" />)}
+    {[doublet(N.x, N.y, -90)].map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    <text x={N.x} y={N.y + 7} font-size="20" text-anchor="middle" class="s-gras">N</text>
+    <text x="138" y="119" font-size="18" text-anchor="middle">H</text>
+    <text x="182" y="133" font-size="18" text-anchor="middle">H</text>
+    <text x="210" y="113" font-size="18" text-anchor="middle">H</text>
+
+    <!-- Eau -->
+    {oh.map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    {[doublet(O.x, O.y, -125), doublet(O.x, O.y, -55)].map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    <text x={O.x} y={O.y + 7} font-size="20" text-anchor="middle" class="s-gras">O</text>
+    <text x="251" y="113" font-size="18" text-anchor="middle">H</text>
+    <text x="319" y="113" font-size="18" text-anchor="middle">H</text>
+
+    <!-- Dioxyde de carbone -->
+    {[-3.5, 3.5].map((d) => (
+      <g>
+        <line class="s-trait" x1="369" y1={92 + d} x2="383" y2={92 + d} stroke-width="2" />
+        <line class="s-trait" x1="407" y1={92 + d} x2="421" y2={92 + d} stroke-width="2" />
+      </g>
+    ))}
+    {[doublet(357, 92, -90), doublet(357, 92, 90), doublet(433, 92, -90), doublet(433, 92, 90)].map((s) => (
+      <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />
+    ))}
+    <text x="357" y="99" font-size="20" text-anchor="middle" class="s-gras">O</text>
+    <text x="395" y="99" font-size="20" text-anchor="middle" class="s-gras">C</text>
+    <text x="433" y="99" font-size="20" text-anchor="middle" class="s-gras">O</text>
+
+    {titres.map(([x, t, d]) => (
+      <g>
+        <text x={x} y="166" font-size="13" text-anchor="middle" class="s-gras">{t}</text>
+        <text x={x} y="184" font-size="12" text-anchor="middle" class="s-doux">{d}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

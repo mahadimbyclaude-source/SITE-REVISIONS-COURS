@@ -1,0 +1,57 @@
+---
+// Caractéristique tension-courant d'une source réelle : U = E − rI (E = 4,5 V, r = 1,5 Ω), comparée à une source idéale.
+import Schema from '../../Schema.astro';
+
+const O = { x: 60, y: 200 };
+const kI = 250; // px par ampère
+const kU = 32; // px par volt
+const E = 4.5;
+const r = 1.5;
+const X = (i: number) => O.x + kI * i;
+const Y = (u: number) => O.y - kU * u;
+const mesures = [0.2, 0.4, 0.6, 0.8, 1.0];
+const ticksI = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2];
+const ticksU = [1, 2, 3, 4, 5];
+
+const legende = String.raw`Caractéristique d’une pile réelle. La tension à ses bornes diminue quand l’intensité augmente : $U = E - r\,I$. L’ordonnée à l’origine est la **force électromotrice** $E$ (tension à vide, ici $4,5$ V) ; la pente vaut $-r$, où $r$ est la **résistance interne** (ici $r = \dfrac{0,9}{0,6} = 1,5\ \Omega$). Une source idéale garderait $U = E$ quelle que soit l’intensité.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique de la tension U en volts en fonction de l’intensité I en ampères. Une droite décroissante part de 4,5 volts pour une intensité nulle et descend à 3,0 volts pour 1,0 ampère ; des points de mesure sont alignés dessus. Un triangle indique une baisse de 0,9 volt pour une hausse de 0,6 ampère. Une droite horizontale en pointillés, à 4,5 volts, représente une source idéale.">
+    <defs>
+      <marker id="ele-car-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="410" y2={O.y} marker-end="url(#ele-car-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="20" marker-end="url(#ele-car-axe)"></line>
+    <text x="398" y={O.y + 32} font-size="12.5">I (A)</text>
+    <text x={O.x + 8} y="26" font-size="12.5">U (V)</text>
+    {ticksI.map((i) => (
+      <g>
+        <line class="s-axe" x1={X(i)} y1={O.y} x2={X(i)} y2={O.y + 5}></line>
+        <text x={X(i)} y={O.y + 18} font-size="11" text-anchor="middle" class="s-doux">{i.toFixed(1).replace('.', ',')}</text>
+      </g>
+    ))}
+    {ticksU.map((u) => (
+      <g>
+        <line class="s-axe" x1={O.x - 5} y1={Y(u)} x2={O.x} y2={Y(u)}></line>
+        <text x={O.x - 10} y={Y(u) + 4} font-size="11" text-anchor="end" class="s-doux">{u}</text>
+      </g>
+    ))}
+    <!-- Source idéale -->
+    <line class="s-pointille" x1={O.x} y1={Y(E)} x2={X(1.2)} y2={Y(E)}></line>
+    <text x={X(0.62)} y={Y(E) - 8} font-size="12" class="s-doux">source idéale : U = E</text>
+    <!-- Source réelle -->
+    <line class="s-courbe" x1={O.x} y1={Y(E)} x2={X(1.2)} y2={Y(E - r * 1.2)}></line>
+    {mesures.map((i) => <circle class="s-point" cx={X(i)} cy={Y(E - r * i)} r="3.5"></circle>)}
+    <text x={X(0.7)} y={Y(E - r * 1.2) + 34} font-size="12.5">source réelle : U = E − rI</text>
+    <!-- Triangle de pente -->
+    <line class="s-trait" x1={X(0.4)} y1={Y(E - r * 0.4)} x2={X(1.0)} y2={Y(E - r * 0.4)} stroke-dasharray="4 3"></line>
+    <line class="s-trait" x1={X(1.0)} y1={Y(E - r * 0.4)} x2={X(1.0)} y2={Y(E - r * 1.0)} stroke-dasharray="4 3"></line>
+    <text x={X(0.7)} y={Y(E - r * 0.4) + 16} font-size="11.5" text-anchor="middle">ΔI = 0,6 A</text>
+    <text x={X(1.0) + 6} y={Y(E - r * 0.7) + 8} font-size="11.5">ΔU = −0,9 V</text>
+    <!-- E sur l'axe -->
+    <text x={O.x + 6} y={Y(E) + 16} font-size="13" class="s-variable">E</text>
+  </svg>
+</Schema>

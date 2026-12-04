@@ -1,0 +1,38 @@
+---
+// Onde transversale (corde) et onde longitudinale (ressort, son) : direction de la perturbation et de la propagation.
+import Schema from '../../Schema.astro';
+
+const xs = Array.from({ length: 61 }, (_, i) => 30 + i * 5);
+const corde = xs.map((x) => `${x},${(64 - 16 * Math.sin(((x - 30) / 100) * 2 * Math.PI)).toFixed(1)}`).join(' ');
+// Spires d'un ressort : positions déplacées sinusoïdalement autour de positions régulières
+const spires = Array.from({ length: 31 }, (_, i) => 30 + i * 10 + 6 * Math.sin((i / 10) * 2 * Math.PI));
+
+const legende = String.raw`**Onde transversale** : la perturbation (déplacement des points du milieu) est perpendiculaire à la direction de propagation, comme sur une corde. **Onde longitudinale** : la perturbation est parallèle à la direction de propagation, comme sur un ressort ou pour le son dans l’air, qui est une succession de compressions et de dilatations. Dans les deux cas, chaque point oscille autour de sa position de repos.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="En haut, une corde ondulée : les points de la corde se déplacent verticalement alors que l’onde se propage horizontalement, c’est une onde transversale. En bas, les spires d’un ressort, tantôt resserrées (compressions), tantôt écartées (dilatations) : les spires se déplacent horizontalement, dans la direction de propagation, c’est une onde longitudinale.">
+    <defs>
+      <marker id="ond-types-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Transversale -->
+    <text x="30" y="24" font-size="12.5" class="s-gras">onde transversale</text>
+    <polyline class="s-courbe" points={corde}></polyline>
+    <line class="s-courbe-2" x1="355" y1="44" x2="355" y2="84" marker-start="url(#ond-types-fleche)" marker-end="url(#ond-types-fleche)" stroke-width="2"></line>
+    <text x="364" y="58" font-size="11.5" class="s-doux">perturbation</text>
+    <line class="s-fleche" x1="340" y1="100" x2="420" y2="100" marker-end="url(#ond-types-fleche)" stroke-width="2.2"></line>
+    <text x="350" y="116" font-size="11.5" class="s-doux">propagation</text>
+    <!-- Longitudinale -->
+    <text x="30" y="140" font-size="12.5" class="s-gras">onde longitudinale</text>
+    {spires.map((x) => <line class="s-trait" x1={x} y1="152" x2={x} y2="188" stroke-width="2.2"></line>)}
+    <line class="s-trait" x1="30" y1="170" x2="330" y2="170" stroke-width="1"></line>
+    <text x={spires[5] - 22} y="206" font-size="11" class="s-doux">dilatation</text>
+    <text x={spires[15] - 30} y="206" font-size="11" class="s-doux">compression</text>
+    <line class="s-courbe-2" x1="345" y1="164" x2="385" y2="164" marker-start="url(#ond-types-fleche)" marker-end="url(#ond-types-fleche)" stroke-width="2"></line>
+    <text x="392" y="168" font-size="11.5" class="s-doux">pert.</text>
+    <line class="s-fleche" x1="340" y1="190" x2="420" y2="190" marker-end="url(#ond-types-fleche)" stroke-width="2.2"></line>
+    <text x="350" y="206" font-size="11.5" class="s-doux">propagation</text>
+  </svg>
+</Schema>

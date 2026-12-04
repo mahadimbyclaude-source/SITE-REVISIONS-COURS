@@ -1,0 +1,62 @@
+---
+titre: Fiche — Schémas de Lewis et géométrie des entités
+---
+
+import SchemaGeometrie from '../../../../../components/schemas/lewis/Geometrie.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Électrons de valence | H : $1$ ; C : $4$ ; N : $5$ ; O : $6$ ; Cl : $7$ |
+| Liaisons formées | H : $1$ ; C : $4$ ; N : $3$ ; O : $2$ ; Cl : $1$ |
+| Duet, octet | H : $2$ électrons ; C, N, O, Cl : $8$ électrons ($4$ doublets) |
+| Schéma de Lewis | $n$ électrons de valence → $\dfrac{n}{2}$ doublets, liants ou non liants |
+| Ion | charge $+q$ : $q$ électrons en moins ; charge $-q$ : $q$ en plus |
+| Lacune électronique | doublet manquant, représenté par un rectangle vide ($\mathrm{H^+}$, $\mathrm{BF_3}$) |
+| Géométrie | $4$ liants : tétraédrique ; $3 + 1$ : pyramidale ; $2 + 2$ : coudée ; $2$ groupes : linéaire |
+| Liaison polarisée | $\Delta\chi \geqslant 0,4$ ; $\delta^-$ sur l’atome le plus électronégatif |
+| Molécule polaire | centres des charges partielles positives et négatives distincts |
+
+</div>
+
+<SchemaGeometrie />
+
+## Pourquoi ces règles ?
+
+- **Octet** : un atome entouré de huit électrons a la même couche externe saturée qu’un gaz noble, très stable.
+- **Géométrie** : les doublets, tous chargés négativement, se repoussent et s’écartent au maximum.
+- **Polarité** : deux liaisons polarisées identiques et opposées se compensent ; il faut une géométrie dissymétrique pour qu’il reste une polarité globale.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Schéma de Lewis">
+
+Compter les électrons de valence (corriger de la charge pour un ion), diviser par $2$, placer l’atome central, tracer les liaisons selon la valence de chaque atome, compléter par des doublets non liants, vérifier le total et la règle de l’octet.
+
+</Bloc>
+
+<Bloc type="methode" titre="Géométrie">
+
+Compter les groupes de doublets autour de l’atome central (une liaison multiple compte pour un), en déduire leur disposition, puis nommer la forme d’après les seuls atomes.
+
+</Bloc>
+
+<Bloc type="methode" titre="Polarité">
+
+Repérer les liaisons polarisées ($\Delta\chi \geqslant 0,4$), placer $\delta^+$ et $\delta^-$, puis regarder si la géométrie fait coïncider les centres des charges.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier les doublets non liants ou la charge d’un ion.
+- Dire que $\mathrm{NH_3}$ est tétraédrique ou que $\mathrm{H_2O}$ est linéaire.
+- Conclure « polaire » à partir d’une seule liaison polarisée, sans regarder la géométrie ($\mathrm{CO_2}$, $\mathrm{CCl_4}$ sont apolaires).
+- Inverser $\delta^+$ et $\delta^-$.
+
+</Bloc>

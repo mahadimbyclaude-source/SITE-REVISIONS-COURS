@@ -1,0 +1,54 @@
+---
+titre: Fiche — Aspects énergétiques des phénomènes mécaniques
+---
+
+import SchemaFrottements from '../../../../../components/schemas/mecanique/Frottements.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Énergie cinétique | $E_\mathrm{c} = \dfrac{1}{2}\,m\,v^2$ (J, kg, m·s⁻¹) |
+| Travail d’une force constante | $W_{AB}(\vec{F}) = F \times AB \times \cos\alpha$ |
+| Travail du poids | $W_{AB}(\vec{P}) = m\,g\,(z_A - z_B)$ |
+| Travail d’un frottement constant | $W_{AB}(\vec{f}) = -f \times AB$ |
+| Théorème de l’énergie cinétique | $E_\mathrm{c}(B) - E_\mathrm{c}(A) = \sum W_{AB}(\vec{F})$ |
+| Énergie potentielle de pesanteur | $E_\mathrm{pp} = m\,g\,z$ |
+| Énergie mécanique | $E_\mathrm{m} = E_\mathrm{c} + E_\mathrm{pp}$ |
+| Variation de $E_\mathrm{m}$ | $\Delta E_\mathrm{m} = \sum W(\vec{F}_\text{non conservatives})$ |
+
+</div>
+
+<SchemaFrottements />
+
+## Pourquoi ces règles ?
+
+- **Travail** : seule la composante de la force le long du déplacement transfère de l’énergie, d’où le $\cos\alpha$.
+- **Poids conservatif** : ce que le poids prend en montant, il le rend en descendant ; seules les altitudes comptent.
+- **Frottements** : leur travail est toujours négatif et augmente avec la longueur du trajet ; l’énergie perdue devient thermique.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Trouver une vitesse">
+
+Sans frottement : écrire $E_\mathrm{m}(A) = E_\mathrm{m}(B)$. Avec frottements : écrire le théorème de l’énergie cinétique avec le travail de chaque force.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver une force de frottement">
+
+Calculer $\Delta E_\mathrm{m}$ entre deux points, puis $f = \dfrac{-\Delta E_\mathrm{m}}{AB}$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- $W(\vec{P}) > 0$ quand on descend, $< 0$ quand on monte.
+- Une force perpendiculaire au déplacement ne travaille pas.
+- Pas de conservation de $E_\mathrm{m}$ en présence de frottements.
+
+</Bloc>

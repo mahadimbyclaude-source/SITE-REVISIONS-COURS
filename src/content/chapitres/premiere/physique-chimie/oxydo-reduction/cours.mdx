@@ -1,0 +1,222 @@
+---
+titre: Réactions d’oxydo-réduction
+ordre: 3
+description: Oxydant, réducteur et couple oxydant/réducteur, oxydation et réduction, écriture des demi-équations électroniques, équation d’une réaction d’oxydo-réduction, oxydants et réducteurs usuels. Chaque méthode est expliquée pas à pas et illustrée par un schéma.
+---
+
+import SchemaClou from '../../../../../components/schemas/oxydo-reduction/Clou.astro';
+import SchemaTransfert from '../../../../../components/schemas/oxydo-reduction/Transfert.astro';
+
+{/*
+  Chapitre Réactions d'oxydo-réduction (Première, spécialité physique-chimie).
+  Plan : expérience du clou dans le sulfate de cuivre, oxydant/réducteur/couple, oxydation
+  et réduction, demi-équations (méthode avec H2O, H+ et e−), équation d'oxydo-réduction
+  (égaliser les électrons), oxydants et réducteurs usuels, synthèse.
+*/}
+
+## Une expérience pour commencer
+
+On plonge un clou en fer dans une solution bleue de sulfate de cuivre. Après quelques heures, le clou est recouvert d’un dépôt rouge de cuivre et la solution a presque perdu sa couleur. Un test à la soude montre que la solution contient maintenant des ions fer $\mathrm{Fe^{2+}}$ (précipité vert).
+
+<SchemaClou />
+
+Le fer s’est transformé en ions $\mathrm{Fe^{2+}}$, et les ions cuivre $\mathrm{Cu^{2+}}$ en cuivre métallique :
+
+$$
+\mathrm{Fe} + \mathrm{Cu^{2+}} \to \mathrm{Fe^{2+}} + \mathrm{Cu}.
+$$
+
+Pour passer de $\mathrm{Fe}$ à $\mathrm{Fe^{2+}}$, un atome de fer a perdu deux électrons ; pour passer de $\mathrm{Cu^{2+}}$ à $\mathrm{Cu}$, un ion cuivre en a gagné deux. Les électrons sont passés du fer aux ions cuivre : c’est une **réaction d’oxydo-réduction**.
+
+## Oxydant, réducteur, couple
+
+<Bloc type="definition" titre="Oxydant et réducteur">
+
+- Un **oxydant** est une espèce chimique capable de **capter** un ou plusieurs électrons.
+- Un **réducteur** est une espèce chimique capable de **céder** un ou plusieurs électrons.
+
+</Bloc>
+
+<Bloc type="definition" titre="Couple oxydant/réducteur et demi-équation">
+
+Un oxydant et un réducteur qui se transforment l’un en l’autre par gain ou perte d’électrons forment un **couple oxydant/réducteur**, noté $\couple{Ox}{Red}$ (l’oxydant toujours en premier). On le décrit par une **demi-équation électronique** :
+
+$$
+\mathrm{Ox} + n\,\mathrm{e^-} = \mathrm{Red}
+$$
+
+Exemples : $\couple{Cu^{2+}}{Cu}$ : $\mathrm{Cu^{2+}} + 2\,\mathrm{e^-} = \mathrm{Cu}$ ; $\couple{Fe^{2+}}{Fe}$ : $\mathrm{Fe^{2+}} + 2\,\mathrm{e^-} = \mathrm{Fe}$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi le signe « = » ?">
+
+Une demi-équation peut se lire dans les deux sens, selon le partenaire : face aux ions cuivre, le fer cède des électrons ($\mathrm{Fe} \to \mathrm{Fe^{2+}} + 2\,\mathrm{e^-}$) ; dans d’autres réactions, les ions $\mathrm{Fe^{2+}}$ captent des électrons et redonnent du fer. Le signe « = » rappelle ces deux possibilités. Dans l’équation d’une réaction, en revanche, on écrit une flèche.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Oxydation et réduction">
+
+- Une **oxydation** est une **perte** d’électrons : le réducteur est oxydé ($\mathrm{Fe} \to \mathrm{Fe^{2+}} + 2\,\mathrm{e^-}$).
+- Une **réduction** est un **gain** d’électrons : l’oxydant est réduit ($\mathrm{Cu^{2+}} + 2\,\mathrm{e^-} \to \mathrm{Cu}$).
+
+Les électrons ne peuvent pas exister seuls en solution : une oxydation s’accompagne **toujours** d’une réduction. Une réaction d’oxydo-réduction est un **transfert d’électrons** du réducteur d’un couple à l’oxydant d’un autre couple.
+
+</Bloc>
+
+<SchemaTransfert />
+
+<Bloc type="attention" titre="Un piège de vocabulaire">
+
+C’est le **réducteur** qui subit l’oxydation, et l’**oxydant** qui subit la réduction. On peut retenir : « l’oxydant oxyde son partenaire et, ce faisant, il est réduit ».
+
+</Bloc>
+
+## Écrire une demi-équation électronique
+
+Pour les couples de métaux, la demi-équation est simple. Pour d’autres couples, l’oxydant et le réducteur ne contiennent pas les mêmes atomes d’oxygène et d’hydrogène : on utilise alors l’eau et les ions $\mathrm{H^+}$ présents en solution acide.
+
+<Bloc type="methode" titre="Écrire une demi-équation en milieu acide">
+
+1. Écrire l’oxydant à gauche, le réducteur à droite, séparés par « = ».
+2. Ajuster l’élément principal (autre que O et H).
+3. Ajuster l’oxygène en ajoutant des molécules d’eau $\mathrm{H_2O}$.
+4. Ajuster l’hydrogène en ajoutant des ions $\mathrm{H^+}$.
+5. Ajuster les charges en ajoutant des électrons $\mathrm{e^-}$ du côté de l’oxydant.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le couple MnO₄⁻/Mn²⁺ (ion permanganate)">
+
+1. $\mathrm{MnO_4^-} = \mathrm{Mn^{2+}}$ : le manganèse est déjà ajusté.
+2. Oxygène : $4$ atomes à gauche, on ajoute $4\,\mathrm{H_2O}$ à droite.
+3. Hydrogène : $8$ atomes à droite, on ajoute $8\,\mathrm{H^+}$ à gauche.
+4. Charges : à gauche $-1 + 8 = +7$, à droite $+2$. Il faut $5$ électrons à gauche.
+
+$$
+\mathrm{MnO_4^-} + 8\,\mathrm{H^+} + 5\,\mathrm{e^-} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="D’autres demi-équations utiles">
+
+- $\couple{I_2}{I^-}$ : $\mathrm{I_2} + 2\,\mathrm{e^-} = 2\,\mathrm{I^-}$
+- $\couple{H^+}{H_2}$ : $2\,\mathrm{H^+} + 2\,\mathrm{e^-} = \mathrm{H_2}$
+- $\couple{Fe^{3+}}{Fe^{2+}}$ : $\mathrm{Fe^{3+}} + \mathrm{e^-} = \mathrm{Fe^{2+}}$
+- $\couple{S_4O_6^{2-}}{S_2O_3^{2-}}$ (ions tétrathionate et thiosulfate) : $\mathrm{S_4O_6^{2-}} + 2\,\mathrm{e^-} = 2\,\mathrm{S_2O_3^{2-}}$
+- $\couple{H_2O_2}{H_2O}$ : $\mathrm{H_2O_2} + 2\,\mathrm{H^+} + 2\,\mathrm{e^-} = 2\,\mathrm{H_2O}$
+
+</Bloc>
+
+<Bloc type="remarque" titre="Contrôler une demi-équation">
+
+Les électrons sont toujours du côté de l’**oxydant**, puisque l’oxydant capte des électrons pour devenir le réducteur. Si l’on obtient des électrons du côté du réducteur, c’est que le couple a été écrit à l’envers.
+
+</Bloc>
+
+## L’équation d’une réaction d’oxydo-réduction
+
+Une réaction d’oxydo-réduction met en jeu **deux couples** : l’oxydant $\mathrm{Ox_1}$ d’un couple réagit avec le réducteur $\mathrm{Red_2}$ de l’autre. Tous les électrons cédés par le réducteur doivent être captés par l’oxydant : aucun électron ne doit apparaître dans l’équation finale.
+
+<Bloc type="methode" titre="Écrire l’équation d’une réaction d’oxydo-réduction">
+
+1. Repérer les deux couples, et lequel apporte l’oxydant, lequel apporte le réducteur.
+2. Écrire les deux demi-équations dans le sens de la réaction : $\mathrm{Ox_1} + n_1\,\mathrm{e^-} \to \mathrm{Red_1}$ et $\mathrm{Red_2} \to \mathrm{Ox_2} + n_2\,\mathrm{e^-}$.
+3. Multiplier chaque demi-équation par un nombre entier pour que les électrons captés soient aussi nombreux que les électrons cédés.
+4. Additionner les deux demi-équations ; les électrons disparaissent. Simplifier les $\mathrm{H^+}$ et $\mathrm{H_2O}$ présents des deux côtés.
+5. Vérifier les éléments et les charges.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les ions argent et le cuivre">
+
+Couples $\couple{Ag^+}{Ag}$ et $\couple{Cu^{2+}}{Cu}$ ; les ions argent réagissent avec le cuivre.
+
+$$
+\begin{aligned}
+\mathrm{Ag^+} + \mathrm{e^-} &\to \mathrm{Ag} && (\times 2)\\
+\mathrm{Cu} &\to \mathrm{Cu^{2+}} + 2\,\mathrm{e^-} && (\times 1)
+\end{aligned}
+$$
+
+Le cuivre cède $2$ électrons, chaque ion argent n’en capte qu’un : il faut deux ions argent par atome de cuivre.
+
+$$
+2\,\mathrm{Ag^+} + \mathrm{Cu} \to 2\,\mathrm{Ag} + \mathrm{Cu^{2+}}
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les ions permanganate et les ions fer(II)">
+
+Couples $\couple{MnO_4^-}{Mn^{2+}}$ et $\couple{Fe^{3+}}{Fe^{2+}}$, en milieu acide.
+
+$$
+\begin{aligned}
+\mathrm{MnO_4^-} + 8\,\mathrm{H^+} + 5\,\mathrm{e^-} &\to \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O} && (\times 1)\\
+\mathrm{Fe^{2+}} &\to \mathrm{Fe^{3+}} + \mathrm{e^-} && (\times 5)
+\end{aligned}
+$$
+
+$$
+\mathrm{MnO_4^-} + 8\,\mathrm{H^+} + 5\,\mathrm{Fe^{2+}} \to \mathrm{Mn^{2+}} + 5\,\mathrm{Fe^{3+}} + 4\,\mathrm{H_2O}
+$$
+
+Vérification des charges : à gauche $-1 + 8 + 10 = +17$ ; à droite $+2 + 15 = +17$.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Laisser des électrons dans l’équation finale : ils doivent s’éliminer exactement.
+- Faire réagir l’oxydant d’un couple avec l’oxydant d’un autre couple : il faut toujours un oxydant **et** un réducteur.
+- Oublier de multiplier les $\mathrm{H^+}$ et les $\mathrm{H_2O}$ en même temps que le reste de la demi-équation.
+
+</Bloc>
+
+## Oxydants et réducteurs usuels
+
+<div class="tableau-defilant">
+
+| Espèce | Rôle | Couple | Où la rencontre-t-on ? |
+| --- | --- | --- | --- |
+| Métaux (fer, zinc, aluminium…) | réducteurs | $\couple{Fe^{2+}}{Fe}$, $\couple{Zn^{2+}}{Zn}$, $\couple{Al^{3+}}{Al}$ | corrosion, piles |
+| Dioxygène $\mathrm{O_2}$ | oxydant | $\couple{O_2}{H_2O}$ | respiration, rouille, combustions |
+| Dihydrogène $\mathrm{H_2}$ | réducteur | $\couple{H^+}{H_2}$ | piles à combustible |
+| Ion hypochlorite $\mathrm{ClO^-}$ | oxydant | $\couple{ClO^-}{Cl^-}$ | eau de Javel (désinfectant) |
+| Dichlore $\mathrm{Cl_2}$ | oxydant | $\couple{Cl_2}{Cl^-}$ | traitement de l’eau |
+| Ion permanganate $\mathrm{MnO_4^-}$ | oxydant | $\couple{MnO_4^-}{Mn^{2+}}$ | désinfectant, titrages |
+| Diiode $\mathrm{I_2}$ | oxydant | $\couple{I_2}{I^-}$ | antiseptique (Bétadine), titrages |
+| Acide ascorbique (vitamine C) | réducteur | $\couple{C_6H_6O_6}{C_6H_8O_6}$ | antioxydant alimentaire (E300) |
+
+</div>
+
+<Bloc type="remarque" titre="Antioxydants et désinfectants">
+
+Un **désinfectant** comme l’eau de Javel est un oxydant puissant : il arrache des électrons aux molécules des micro-organismes et les détruit. Un **antioxydant** comme la vitamine C est un réducteur : il réagit avec le dioxygène ou d’autres oxydants à la place des molécules qu’il protège. C’est pourquoi on l’ajoute aux jus de fruits, et pourquoi une pomme coupée arrosée de citron brunit moins vite.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Une même espèce, deux rôles">
+
+L’eau oxygénée $\mathrm{H_2O_2}$ est l’oxydant du couple $\couple{H_2O_2}{H_2O}$ et le réducteur du couple $\couple{O_2}{H_2O_2}$. Selon son partenaire, elle peut capter ou céder des électrons. De même, l’ion $\mathrm{Fe^{2+}}$ est l’oxydant du couple $\couple{Fe^{2+}}{Fe}$ et le réducteur du couple $\couple{Fe^{3+}}{Fe^{2+}}$.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Oxydant | capte des électrons ; il est réduit |
+| Réducteur | cède des électrons ; il est oxydé |
+| Couple $\couple{Ox}{Red}$ | $\mathrm{Ox} + n\,\mathrm{e^-} = \mathrm{Red}$, électrons du côté de l’oxydant |
+| Demi-équation en milieu acide | élément principal, puis O avec $\mathrm{H_2O}$, H avec $\mathrm{H^+}$, charges avec $\mathrm{e^-}$ |
+| Réaction d’oxydo-réduction | $\mathrm{Ox_1} + \mathrm{Red_2} \to \mathrm{Red_1} + \mathrm{Ox_2}$ : transfert d’électrons entre deux couples |
+| Équation | égaliser les électrons cédés et captés, additionner, simplifier |
+
+</div>
+
+Une réaction d’oxydo-réduction est une réaction chimique comme les autres : on peut suivre son évolution avec un tableau d’avancement et chercher son réactif limitant, comme dans le chapitre précédent.

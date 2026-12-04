@@ -1,0 +1,183 @@
+---
+titre: Mouvement d’un système et forces
+ordre: 11
+description: Vecteur vitesse, variation du vecteur vitesse, modélisation des actions par des forces, principe des actions réciproques, principe d’inertie et relation approchée entre la somme des forces et la variation du vecteur vitesse (chute libre, freinage, mouvement circulaire). Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaChrono from '../../../../../components/schemas/mouvement/Chronophoto.astro';
+import SchemaVariation from '../../../../../components/schemas/mouvement/VariationVitesse.astro';
+import SchemaBilan from '../../../../../components/schemas/mouvement/BilanForces.astro';
+import SchemaTypes from '../../../../../components/schemas/mouvement/TypesMouvement.astro';
+
+## Décrire un mouvement
+
+<Bloc type="definition" titre="Système, référentiel, trajectoire">
+
+- Le **système** est l’objet étudié ; on le modélise souvent par un **point** (son centre).
+- Le mouvement dépend de l’objet de référence par rapport auquel on l’observe : le **référentiel**. Le plus souvent, on utilise le référentiel **terrestre** (le sol).
+- La **trajectoire** est l’ensemble des positions successives occupées par le point.
+
+</Bloc>
+
+On enregistre souvent un mouvement par **chronophotographie** : les positions $M_0$, $M_1$, $M_2$… sont relevées à intervalles de temps égaux $\Delta t$.
+
+## Le vecteur vitesse
+
+<Bloc type="definition" titre="Vecteur vitesse">
+
+Entre deux positions successives $M_i$ et $M_{i+1}$, séparées d’une durée $\Delta t$, le vecteur vitesse au point $M_i$ est approché par
+
+$$
+\vec{v}_i \approx \frac{\overrightarrow{M_iM_{i+1}}}{\Delta t}
+$$
+
+Plus $\Delta t$ est petit, meilleure est l’approximation. Le vecteur vitesse a :
+
+- pour **direction** la tangente à la trajectoire en $M_i$ ;
+- pour **sens** celui du mouvement ;
+- pour **valeur** $v_i \approx \dfrac{M_iM_{i+1}}{\Delta t}$, en m·s⁻¹.
+
+</Bloc>
+
+<SchemaChrono />
+
+<Bloc type="exemple" titre="Lire une chronophotographie">
+
+Sur une chronophotographie prise avec $\Delta t = 40$ ms, deux positions successives sont distantes de $2,4$ cm sur le document ; l’échelle indique que $1$ cm sur le document représente $10$ cm en réalité. La distance réelle vaut $M_iM_{i+1} = 24$ cm $= 0,24$ m, donc
+
+$$
+v_i \approx \frac{0,24}{40 \times 10^{-3}} = 6,0\ \text{m·s}^{-1}
+$$
+
+</Bloc>
+
+<Bloc type="remarque" titre="Ce que montrent les écarts entre positions">
+
+À intervalles de temps égaux, des positions de plus en plus espacées signalent un mouvement **accéléré** ; de plus en plus resserrées, un mouvement **ralenti** ; régulièrement espacées, un mouvement **uniforme** (vitesse de valeur constante).
+
+</Bloc>
+
+## La variation du vecteur vitesse
+
+<Bloc type="definition" titre="Vecteur variation de vitesse">
+
+Entre deux instants, la variation du vecteur vitesse est
+
+$$
+\Delta\vec{v} = \vec{v}_\text{final} - \vec{v}_\text{initial}
+$$
+
+Le vecteur vitesse peut varier en **valeur** (on accélère ou on ralentit), en **direction** (on tourne), ou les deux.
+
+</Bloc>
+
+<Bloc type="methode" titre="Construire le vecteur variation de vitesse">
+
+Pour obtenir $\Delta\vec{v}_3 = \vec{v}_4 - \vec{v}_2$ au point $M_3$ :
+
+1. tracer $\vec{v}_2$ et $\vec{v}_4$ à partir d’un même point, avec la même échelle ;
+2. tracer le vecteur qui va de l’extrémité de $\vec{v}_2$ à l’extrémité de $\vec{v}_4$ : c’est $\Delta\vec{v}_3$ ;
+3. le reporter au point $M_3$, et mesurer sa longueur pour obtenir sa valeur grâce à l’échelle.
+
+</Bloc>
+
+<SchemaVariation />
+
+## Les forces
+
+<Bloc type="definition" titre="Modéliser une action par une force">
+
+L’action d’un objet sur un autre est modélisée par une **force**, représentée par un vecteur : direction, sens, valeur en newtons (N), et point d’application. Forces usuelles :
+
+- le **poids** $\vec{P} = m\,\vec{g}$, vertical, vers le bas, de valeur $P = mg$ avec $g = 9,81$ N·kg⁻¹ ;
+- la **réaction** d’un support, perpendiculaire au support en l’absence de frottement ;
+- les **forces de frottement**, opposées au mouvement (frottements du sol, résistance de l’air) ;
+- la **tension** d’un fil ou d’une corde, dirigée le long du fil.
+
+</Bloc>
+
+<SchemaBilan />
+
+<Bloc type="propriete" titre="Principe des actions réciproques">
+
+Si un objet A exerce sur un objet B une force $\vec{F}_{\mathrm{A/B}}$, alors B exerce sur A une force $\vec{F}_{\mathrm{B/A}}$ de même direction, de même valeur et de sens opposé :
+
+$$
+\vec{F}_{\mathrm{A/B}} = -\vec{F}_{\mathrm{B/A}}
+$$
+
+Ces deux forces s’exercent sur **deux objets différents** : elles ne se compensent pas.
+
+</Bloc>
+
+## Forces et variation de la vitesse
+
+<Bloc type="propriete" titre="Principe d’inertie">
+
+Dans un référentiel terrestre, si les forces qui s’exercent sur un système se compensent ($\sum\vec{F} = \vec{0}$), alors son vecteur vitesse ne varie pas : le système est **immobile** ou en **mouvement rectiligne uniforme**. Réciproquement, si le vecteur vitesse est constant, les forces se compensent.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Relation entre la somme des forces et la variation de la vitesse">
+
+Pour un système de masse $m$, sur une petite durée $\Delta t$ :
+
+$$
+\sum\vec{F} \approx m\,\frac{\Delta\vec{v}}{\Delta t}
+$$
+
+Conséquences :
+
+- $\Delta\vec{v}$ a la **même direction et le même sens** que la somme des forces ;
+- pour une même somme des forces, la variation de vitesse est d’autant plus faible que la masse est grande : la masse traduit l’**inertie** du système.
+
+</Bloc>
+
+<SchemaTypes />
+
+<Bloc type="exemple" titre="La chute libre">
+
+Un objet en **chute libre** n’est soumis qu’à son poids (frottements négligeables). Alors $m\,\dfrac{\Delta\vec{v}}{\Delta t} \approx m\,\vec{g}$, donc $\dfrac{\Delta\vec{v}}{\Delta t} \approx \vec{g}$ : la vitesse varie verticalement, vers le bas, de $9,81$ m·s⁻¹ chaque seconde, quelle que soit la masse de l’objet. C’est ce que montre la construction de $\Delta\vec{v}$ sur la chronophotographie d’une balle lancée.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un freinage">
+
+Une voiture de $1\,200$ kg roulant à $25$ m·s⁻¹ (90 km·h⁻¹) s’arrête en ligne droite en $5,0$ s. La variation de vitesse a pour valeur $\Delta v = 25$ m·s⁻¹, opposée au mouvement. La somme des forces est donc opposée au mouvement, de valeur
+
+$$
+\sum F \approx m\,\frac{\Delta v}{\Delta t} = 1\,200 \times \frac{25}{5,0} = 6,0 \times 10^{3}\ \text{N}
+$$
+
+</Bloc>
+
+<Bloc type="remarque" titre="Le mouvement circulaire uniforme">
+
+Dans un virage pris à vitesse de valeur constante, la direction de $\vec{v}$ change : $\Delta\vec{v}$ n’est pas nul, il est dirigé vers le **centre** du virage. La somme des forces est donc dirigée vers le centre : pour une voiture, c’est la force de frottement des pneus sur la route ; pour la Lune, c’est l’attraction de la Terre. Sans cette force (route verglacée), le véhicule continuerait en ligne droite, selon le principe d’inertie.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Croire qu’il faut une force pour entretenir un mouvement : un mouvement rectiligne uniforme ne demande aucune force résultante, seulement des forces qui se compensent.
+- Croire que le vecteur vitesse est constant dès que sa valeur l’est : dans un virage, sa direction change.
+- Construire $\Delta\vec{v}$ en mettant les vecteurs bout à bout au lieu de les reporter à partir d’un même point.
+- Faire se compenser les deux forces du principe des actions réciproques : elles s’appliquent à deux objets différents.
+- Oublier de convertir les km·h⁻¹ en m·s⁻¹ (diviser par $3,6$) et les ms en s.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Vecteur vitesse | $\vec{v}_i \approx \dfrac{\overrightarrow{M_iM_{i+1}}}{\Delta t}$, tangent à la trajectoire, dans le sens du mouvement |
+| Variation de vitesse | $\Delta\vec{v} = \vec{v}_\text{final} - \vec{v}_\text{initial}$, construit à partir d’un même point |
+| Actions réciproques | $\vec{F}_{\mathrm{A/B}} = -\vec{F}_{\mathrm{B/A}}$, sur deux objets différents |
+| Principe d’inertie | $\sum\vec{F} = \vec{0}$ ⟺ repos ou mouvement rectiligne uniforme |
+| Forces et vitesse | $\sum\vec{F} \approx m\,\dfrac{\Delta\vec{v}}{\Delta t}$ : $\Delta\vec{v}$ dans le sens de $\sum\vec{F}$ |
+| Chute libre | $\dfrac{\Delta\vec{v}}{\Delta t} \approx \vec{g}$, indépendamment de la masse |
+
+</div>

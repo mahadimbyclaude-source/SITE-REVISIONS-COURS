@@ -547,7 +547,7 @@
     proportionnelle à la concentration. Ne pas confondre avec le nombre de masse $A$ d’un
     noyau.
   formule: 'A = k \times C'
-  chapitre: premiere/physique-chimie/couleurs-et-vision
+  chapitre: premiere/physique-chimie/dosages
 
 # --- Notions de Première pas encore en ligne sur le site ---
 
@@ -560,6 +560,7 @@
     Nombre écrit devant chaque espèce dans l’équation de réaction. Il indique dans quelle
     proportion les espèces réagissent et sont produites. Il ne se lit pas comme un indice
     dans une formule : $2\,\mathrm{H_2}$ veut dire deux molécules de $\mathrm{H_2}$.
+  chapitre: premiere/physique-chimie/evolution-systeme-chimique
 
 - id: avancement
   terme: Avancement
@@ -572,6 +573,7 @@
     Grandeur qui suit la progression d’une réaction. À l’état initial $x = 0$. L’avancement
     maximal $x_{\max}$ est atteint quand un réactif est entièrement consommé : c’est la plus
     petite valeur de $x$ qui annule la quantité d’un réactif.
+  chapitre: premiere/physique-chimie/evolution-systeme-chimique
 
 - id: reactif-limitant
   terme: Réactif limitant
@@ -581,6 +583,7 @@
   definition: >-
     Réactif qui est entièrement consommé en premier et qui arrête la réaction. Dans un
     **mélange stœchiométrique**, tous les réactifs sont consommés en même temps.
+  chapitre: premiere/physique-chimie/evolution-systeme-chimique
 
 - id: oxydant
   terme: Oxydant et réducteur
@@ -592,6 +595,7 @@
     **perdre**. Ils forment un couple $\mathrm{Ox/Red}$, de demi-équation
     $\mathrm{Ox} + n\,\mathrm{e}^- = \mathrm{Red}$. L’oxydation est une perte d’électrons :
     le réducteur s’oxyde.
+  chapitre: premiere/physique-chimie/oxydo-reduction
 
 - id: ion
   terme: Ion, cation, anion
@@ -602,6 +606,7 @@
     Atome ou groupe d’atomes qui a gagné ou perdu des électrons, donc qui porte une charge.
     Un **cation** est positif (il a perdu des électrons), un **anion** est négatif (il en a
     gagné).
+  chapitre: premiere/physique-chimie/cohesion-et-solubilite
 
 - id: Z-A
   terme: Numéro atomique et nombre de masse
@@ -624,6 +629,7 @@
   definition: >-
     Capacité d’un atome à attirer vers lui les électrons d’une liaison. Quand deux atomes
     liés ont des électronégativités différentes, la liaison est polarisée.
+  chapitre: premiere/physique-chimie/lewis-et-geometrie
 
 - id: liaison
   terme: Liaison covalente et doublet
@@ -633,6 +639,7 @@
   definition: >-
     Une liaison covalente est un **doublet liant** : deux électrons mis en commun par deux
     atomes. Un **doublet non liant** est une paire d’électrons qui reste sur un seul atome.
+  chapitre: premiere/physique-chimie/lewis-et-geometrie
 
 - id: formules
   terme: Formules brute, développée, semi-développée
@@ -644,6 +651,7 @@
     **développée** montre toutes les liaisons ; la **semi-développée** cache les liaisons
     avec les atomes $\mathrm{H}$. Des **isomères** ont la même formule brute mais des
     structures différentes.
+  chapitre: premiere/physique-chimie/molecules-organiques
 
 - id: groupe-carac
   terme: Groupe caractéristique
@@ -654,6 +662,7 @@
     Groupe d’atomes qui donne à une molécule ses propriétés chimiques et définit sa
     famille : hydroxyle $-\mathrm{OH}$ (alcool), carbonyle $\mathrm{C{=}O}$ (aldéhyde,
     cétone), carboxyle $-\mathrm{COOH}$ (acide carboxylique).
+  chapitre: premiere/physique-chimie/molecules-organiques
 
 - id: v
   terme: Vitesse
@@ -666,6 +675,7 @@
     Distance parcourue par unité de temps. Pour passer des km·h⁻¹ aux m·s⁻¹, on divise par
     $3,6$.
   formule: 'v = \dfrac{d}{\Delta t}'
+  chapitre: premiere/physique-chimie/mouvement-et-forces
 
 - id: Dt
   terme: Durée
@@ -678,6 +688,7 @@
     Le symbole $\Delta$ se lit « variation de » : $\Delta t = t_2 - t_1$ est la durée écoulée
     entre les instants $t_1$ et $t_2$. Ne pas confondre avec le discriminant $\Delta$ d’un
     trinôme.
+  chapitre: premiere/physique-chimie/mouvement-et-forces
 
 - id: F
   terme: Force
@@ -690,6 +701,7 @@
     Action exercée sur un objet par un autre, représentée par un vecteur (direction, sens,
     valeur). L’unité est le newton : $1$ N $= 1$ kg·m·s⁻². Ne pas confondre avec le facteur
     de dilution $F$ ou le foyer objet $F$.
+  chapitre: premiere/physique-chimie/mouvement-et-forces
 
 - id: P-poids
   terme: Poids
@@ -703,6 +715,7 @@
     N·kg⁻¹. Le poids dépend du lieu, la masse non. Ne pas confondre avec une probabilité
     $P(A)$.
   formule: 'P = m \times g'
+  chapitre: premiere/physique-chimie/mouvement-et-forces
 
 - id: newton2
   terme: Deuxième loi de Newton
@@ -710,10 +723,13 @@
   classe: premiere
   aliases: [loi de Newton, principe fondamental de la dynamique, PFD, somme des forces, principe d’inertie]
   definition: >-
-    La somme des forces qui s’exercent sur un objet est égale à sa masse multipliée par son
-    vecteur accélération. Si cette somme est nulle, la vitesse ne change pas (principe
-    d’inertie).
-  formule: '\sum \vec{F} = m\,\vec{a}'
+    En Première, on relie la somme des forces qui s’exercent sur un système à la variation
+    $\Delta\vec{v}$ de son vecteur vitesse pendant une courte durée $\Delta t$ : $\Delta\vec{v}$ a la
+    direction et le sens de la somme des forces. Si cette somme est nulle, la vitesse ne change
+    pas (principe d’inertie). En Terminale, cette relation devient la deuxième loi de Newton,
+    $\sum \vec{F} = m\,\vec{a}$.
+  formule: '\sum \vec{F} \approx m\,\dfrac{\Delta \vec{v}}{\Delta t}'
+  chapitre: premiere/physique-chimie/mouvement-et-forces
 
 - id: W
   terme: Travail d’une force
@@ -727,6 +743,7 @@
     constante et un déplacement rectiligne, il vaut le produit ci-dessous : positif si la
     force aide le mouvement (moteur), négatif si elle s’y oppose (résistant).
   formule: 'W = F \times AB \times \cos\alpha'
+  chapitre: premiere/physique-chimie/energie-mecanique
 
 - id: Ec
   terme: Énergie cinétique
@@ -739,6 +756,7 @@
     Énergie due au mouvement. Elle augmente avec la masse et surtout avec la vitesse (au
     carré). Masse en kg et vitesse en m·s⁻¹ obligatoirement.
   formule: 'E_\mathrm{c} = \dfrac{1}{2}\,m\,v^2'
+  chapitre: premiere/physique-chimie/energie-mecanique
 
 - id: Epp
   terme: Énergie potentielle de pesanteur
@@ -751,6 +769,7 @@
     Énergie due à la hauteur d’un objet dans le champ de pesanteur. $z$ est l’altitude par
     rapport à une référence choisie, sur un axe orienté vers le haut.
   formule: 'E_\mathrm{pp} = m\,g\,z'
+  chapitre: premiere/physique-chimie/energie-mecanique
 
 - id: Em
   terme: Énergie mécanique
@@ -763,6 +782,7 @@
     Somme de l’énergie cinétique et de l’énergie potentielle. Elle se conserve quand les
     seules forces qui travaillent sont conservatives, comme le poids (pas de frottements).
   formule: 'E_\mathrm{m} = E_\mathrm{c} + E_\mathrm{pp}'
+  chapitre: premiere/physique-chimie/energie-mecanique
 
 - id: puissance
   terme: Puissance
@@ -776,6 +796,7 @@
     électricité, la puissance reçue par un dipôle est le produit de la tension par
     l’intensité. Ne pas confondre avec le poids $P$.
   formule: '\mathcal{P} = \dfrac{E}{\Delta t} \qquad \mathcal{P} = U \times I'
+  chapitre: premiere/physique-chimie/energie-electrique
 
 - id: U
   terme: Tension électrique
@@ -787,6 +808,7 @@
   definition: >-
     Différence de potentiel entre deux points d’un circuit. Elle se mesure avec un
     voltmètre branché en dérivation (en parallèle).
+  chapitre: premiere/physique-chimie/energie-electrique
 
 - id: I
   terme: Intensité du courant
@@ -798,6 +820,7 @@
   definition: >-
     Débit de charges électriques dans un circuit. Elle se mesure avec un ampèremètre branché
     en série ; dans un circuit en série, elle est la même partout.
+  chapitre: premiere/physique-chimie/energie-electrique
 
 - id: R
   terme: Résistance, loi d’Ohm
@@ -810,6 +833,7 @@
     Un conducteur ohmique s’oppose au passage du courant : sa tension est proportionnelle à
     l’intensité. Ne pas confondre $R$ avec l’ensemble des réels $\R$.
   formule: 'U = R \times I'
+  chapitre: premiere/physique-chimie/energie-electrique
 
 - id: e-charge
   terme: Charge élémentaire
@@ -821,6 +845,7 @@
   definition: >-
     Charge d’un proton : $e = 1,602 \times 10^{-19}$ C. L’électron a la charge opposée,
     $-e$. Ne pas confondre avec le nombre $\mathrm{e}$ de l’exponentielle.
+  chapitre: premiere/physique-chimie/energie-electrique
 
 - id: c-lumiere
   terme: Célérité de la lumière
@@ -832,6 +857,7 @@
   definition: >-
     Vitesse de la lumière dans le vide : $c = 3,00 \times 10^{8}$ m·s⁻¹. Elle est plus
     petite dans un milieu transparent. Ne pas confondre avec la concentration $C$.
+  chapitre: premiere/physique-chimie/lumiere-ondes-et-photons
 
 - id: indice
   terme: Indice de réfraction
@@ -857,6 +883,7 @@
     nombre de motifs par seconde. Elles sont inverses l’une de l’autre. Ne pas confondre avec
     la période $T$ d’une fonction en maths.
   formule: 'f = \dfrac{1}{T}'
+  chapitre: premiere/physique-chimie/ondes-mecaniques
 
 - id: photon
   terme: Énergie d’un photon
@@ -870,6 +897,124 @@
     avec $h = 6,63 \times 10^{-34}$ J·s. Ne pas confondre avec l’espérance $E(X)$ en
     probabilités.
   formule: 'E = h\,\nu = \dfrac{h\,c}{\lambda}'
+  chapitre: premiere/physique-chimie/lumiere-ondes-et-photons
+
+- id: niveaux-energie
+  terme: Niveaux d’énergie d’un atome
+  symbole: 'E_n'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [niveau d’énergie, niveaux d’énergie, état fondamental, état excité, transition, énergie quantifiée, spectre de raies]
+  unite: '\text{eV}'
+  definition: >-
+    L’énergie d’un atome est **quantifiée** : elle ne peut prendre que certaines valeurs, les
+    niveaux d’énergie. Le plus bas est l’état fondamental, les autres sont des états excités.
+    Lors d’une transition, l’atome émet ou absorbe un photon dont l’énergie est égale à
+    l’écart entre les deux niveaux, ce qui donne les raies des spectres.
+  formule: '\Delta E = E_\text{haut} - E_\text{bas} = h\,\nu'
+  chapitre: premiere/physique-chimie/lumiere-ondes-et-photons
+
+- id: celerite-onde
+  terme: Célérité d’une onde
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [célérité d’une onde, retard, onde mécanique, onde progressive]
+  unite: '\text{m·s}^{-1}'
+  definition: >-
+    Vitesse de propagation d’une perturbation dans un milieu ; elle dépend du milieu (son dans
+    l’air : $340$ m·s⁻¹). Un point situé à la distance $d$ plus loin de la source reproduit la
+    perturbation avec un retard $\tau = \dfrac{d}{v}$.
+  formule: 'v = \dfrac{d}{\Delta t}'
+  chapitre: premiere/physique-chimie/ondes-mecaniques
+
+- id: titrage
+  terme: Titrage et équivalence
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [titrage, point d’équivalence, à l’équivalence, réactif titrant, réactif titré, volume équivalent]
+  definition: >-
+    Méthode de dosage : on fait réagir l’espèce à doser (le réactif **titré**) avec un réactif
+    **titrant** de concentration connue. À l’**équivalence**, les réactifs ont été introduits
+    dans les proportions stœchiométriques et sont entièrement consommés. Pour la réaction
+    $a\,\mathrm{A} + b\,\mathrm{B} \to \ldots$, on a alors la relation ci-dessous.
+  formule: '\dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{n_\mathrm{E}(\mathrm{B})}{b}'
+  chapitre: premiere/physique-chimie/dosages
+
+- id: loi-coulomb
+  terme: Loi de Coulomb
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [interaction électrostatique, force électrostatique]
+  unite: '\text{N}'
+  definition: >-
+    Deux corps ponctuels de charges $q_\mathrm{A}$ et $q_\mathrm{B}$, distants de $d$,
+    s’attirent si leurs charges sont de signes contraires et se repoussent si elles sont de
+    même signe, avec $k = 9,0 \times 10^{9}$ N·m²·C⁻².
+  formule: 'F = k\,\dfrac{|q_\mathrm{A}\,q_\mathrm{B}|}{d^2}'
+  chapitre: premiere/physique-chimie/interactions-et-champs
+
+- id: gravitation
+  terme: Loi de la gravitation universelle
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [gravitation, attraction gravitationnelle, constante de gravitation]
+  unite: '\text{N}'
+  definition: >-
+    Deux corps de masses $m_\mathrm{A}$ et $m_\mathrm{B}$, dont les centres sont distants de
+    $d$, s’attirent toujours, avec $G = 6,67 \times 10^{-11}$ N·m²·kg⁻².
+  formule: 'F = G\,\dfrac{m_\mathrm{A}\,m_\mathrm{B}}{d^2}'
+  chapitre: premiere/physique-chimie/interactions-et-champs
+
+- id: champ
+  terme: Champ électrostatique, champ de gravitation
+  symbole: '\vec{E},\ \vec{\mathcal{G}}'
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [champ, champ électrique, champ électrostatique, champ de gravitation, champ de pesanteur, lignes de champ]
+  definition: >-
+    Un champ décrit l’action qu’un objet exercerait en chaque point de l’espace. Une charge $q$
+    placée dans un champ électrostatique $\vec{E}$ (en V·m⁻¹) subit la force
+    $\vec{F} = q\,\vec{E}$ ; une masse $m$ placée dans un champ de gravitation
+    $\vec{\mathcal{G}}$ subit la force $\vec{F} = m\,\vec{\mathcal{G}}$. Près du sol, le champ
+    de pesanteur $\vec{g}$ vaut environ $9,81$ N·kg⁻¹.
+  chapitre: premiere/physique-chimie/interactions-et-champs
+
+- id: pression
+  terme: Pression
+  symbole: P
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [pression, force pressante, pascal, Pa]
+  unite: '\text{Pa}'
+  definition: >-
+    Quotient de la valeur $F$ de la force pressante exercée par un fluide sur une surface par
+    l’aire $S$ de cette surface ($F$ en N, $S$ en m², $P$ en pascals). La pression
+    atmosphérique vaut environ $1,013 \times 10^{5}$ Pa. Ne pas confondre avec le poids $P$.
+  formule: 'P = \dfrac{F}{S}'
+  chapitre: premiere/physique-chimie/fluides-au-repos
+
+- id: statique-fluides
+  terme: Loi fondamentale de la statique des fluides
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [statique des fluides, pression dans un liquide, pression et profondeur]
+  definition: >-
+    Dans un liquide au repos de masse volumique $\rho$, la pression augmente avec la
+    profondeur. Entre deux points A et B d’altitudes $z_\mathrm{A}$ et $z_\mathrm{B}$ (axe
+    vertical orienté vers le haut) :
+  formule: 'P_\mathrm{B} - P_\mathrm{A} = \rho\,g\,(z_\mathrm{A} - z_\mathrm{B})'
+  chapitre: premiere/physique-chimie/fluides-au-repos
+
+- id: mariotte
+  terme: Loi de Mariotte
+  categorie: physique-chimie
+  classe: premiere
+  aliases: [Mariotte, loi de Boyle-Mariotte]
+  definition: >-
+    Pour une quantité donnée de gaz, à température constante, le produit de la pression par le
+    volume reste constant (gaz peu comprimé).
+  formule: 'P \times V = \text{constante}'
+  chapitre: premiere/physique-chimie/fluides-au-repos
 
 # ============================ MATHS — PREMIÈRE ===============================
 

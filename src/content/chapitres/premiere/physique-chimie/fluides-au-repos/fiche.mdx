@@ -1,0 +1,53 @@
+---
+titre: Fiche — Fluides au repos
+---
+
+import SchemaStatique from '../../../../../components/schemas/fluides/Statique.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Masse volumique | $\rho = \dfrac{m}{V}$ ; eau $1,0 \times 10^{3}$ kg·m⁻³, air $1,2$ kg·m⁻³ |
+| Température absolue | $T = \theta + 273,15$ (en K) |
+| Pression | $P = \dfrac{F}{S}$ ; $1$ bar $= 10^{5}$ Pa ; $P_\text{atm} \approx 1,013 \times 10^{5}$ Pa |
+| Force pressante | perpendiculaire à la surface, vers elle, $F = P\,S$ |
+| Loi de Mariotte | $P_1\,V_1 = P_2\,V_2$ à température constante |
+| Statique des fluides | $P_\mathrm{B} - P_\mathrm{A} = \rho\,g\,(z_\mathrm{A} - z_\mathrm{B})$, $z$ vers le haut |
+
+</div>
+
+<SchemaStatique />
+
+## Pourquoi ces règles ?
+
+- **Pression** : les particules frappent les parois ; plus de chocs, plus de pression.
+- **Mariotte** : volume divisé par $2$, particules deux fois plus serrées, deux fois plus de chocs.
+- **Statique** : un point plus profond supporte le poids d’une colonne de fluide plus haute.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Pression en profondeur">
+
+$P = P_\text{surface} + \rho\,g\,h$ ; dans l’eau, environ $+1$ bar tous les $10$ m.
+
+</Bloc>
+
+<Bloc type="methode" titre="Mariotte">
+
+Vérifier que la température et la quantité de gaz sont constantes, puis $V_2 = \dfrac{P_1\,V_1}{P_2}$ (unités identiques des deux côtés).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier $P_\text{atm}$ au-dessus de la surface libre.
+- Aires en cm² à convertir en m².
+- Pression relative (manomètre) et pression absolue.
+- Le point le plus bas a la plus grande pression.
+
+</Bloc>

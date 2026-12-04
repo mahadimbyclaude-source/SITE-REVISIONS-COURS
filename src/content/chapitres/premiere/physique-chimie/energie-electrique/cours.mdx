@@ -1,0 +1,234 @@
+---
+titre: Aspects énergétiques des phénomènes électriques
+ordre: 12
+description: Porteurs de charge et intensité du courant, tension et conventions, modèle de la source réelle de tension, puissance et énergie électriques, effet Joule, bilan de puissance et rendement d’un convertisseur. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaPorteurs from '../../../../../components/schemas/electrique/Porteurs.astro';
+import SchemaCircuit from '../../../../../components/schemas/electrique/Circuit.astro';
+import SchemaCaracteristique from '../../../../../components/schemas/electrique/Caracteristique.astro';
+import SchemaChaine from '../../../../../components/schemas/electrique/ChaineEnergie.astro';
+
+## Le courant électrique
+
+<Bloc type="definition" titre="Porteurs de charge et intensité">
+
+Un courant électrique est un **déplacement d’ensemble de porteurs de charge** : électrons libres dans un métal, ions dans une solution. La charge électrique $Q$ se mesure en coulombs (C) ; un électron porte la charge $-e$, avec $e = 1,6 \times 10^{-19}$ C.
+
+L’<Terme id="I">intensité du courant</Terme> est le débit de charge à travers une section du circuit :
+
+$$
+I = \frac{Q}{\Delta t}
+$$
+
+avec $I$ en ampères (A), $Q$ en coulombs (C) et $\Delta t$ en secondes (s) : un ampère correspond à un coulomb par seconde.
+
+</Bloc>
+
+<SchemaPorteurs />
+
+<Bloc type="exemple" titre="Compter les électrons">
+
+Une lampe est traversée par un courant de $0,50$ A pendant $2,0$ min. La charge qui l’a traversée vaut $Q = I\,\Delta t = 0,50 \times 120 = 60$ C, ce qui représente
+
+$$
+N = \frac{Q}{e} = \frac{60}{1,6 \times 10^{-19}} \approx 3,8 \times 10^{20}\ \text{électrons}
+$$
+
+</Bloc>
+
+## Tension, mesures et conventions
+
+<Bloc type="definition" titre="Tension et appareils de mesure">
+
+La <Terme id="U">tension</Terme> $U_\mathrm{AB}$ entre deux points A et B d’un circuit se mesure en volts (V), avec un **voltmètre branché en dérivation** entre A et B. L’intensité se mesure avec un **ampèremètre branché en série**.
+
+On représente une tension par une flèche ; on oriente les flèches selon deux conventions :
+
+- **convention générateur** : flèche de tension et sens du courant dans le même sens ;
+- **convention récepteur** : flèche de tension opposée au sens du courant.
+
+</Bloc>
+
+<SchemaCircuit />
+
+<Bloc type="propriete" titre="Loi d’Ohm">
+
+Pour un conducteur ohmique de <Terme id="R">résistance</Terme> $R$ (en ohms, $\Omega$), en convention récepteur :
+
+$$
+U = R\,I
+$$
+
+La tension est proportionnelle à l’intensité ; sa caractéristique $U = f(I)$ est une droite passant par l’origine.
+
+</Bloc>
+
+## La source réelle de tension
+
+Une pile ou une batterie neuve affiche une tension, par exemple $4,5$ V. Pourtant, quand elle débite un courant important, la tension à ses bornes baisse : une partie de l’énergie est perdue à l’intérieur même de la source.
+
+<Bloc type="definition" titre="Modèle d’une source réelle de tension continue">
+
+En convention générateur, la tension aux bornes d’une source réelle vérifie
+
+$$
+U = E - r\,I
+$$
+
+- $E$ est la **force électromotrice** (en V) : la tension aux bornes de la source quand elle ne débite pas ($I = 0$), appelée aussi tension à vide ;
+- $r$ est la **résistance interne** (en $\Omega$).
+
+Une source idéale aurait $r = 0$ : sa tension resterait égale à $E$ quel que soit le courant.
+
+</Bloc>
+
+<SchemaCaracteristique />
+
+<Bloc type="methode" titre="Déterminer E et r à partir de la caractéristique">
+
+1. Tracer $U$ en fonction de $I$ : les points s’alignent sur une droite décroissante.
+2. $E$ est l’**ordonnée à l’origine** (valeur de $U$ pour $I = 0$).
+3. La pente de la droite vaut $-r$ : on prend deux points éloignés et on calcule $r = -\dfrac{\Delta U}{\Delta I}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une pile en fonctionnement">
+
+Une pile de force électromotrice $E = 4,5$ V et de résistance interne $r = 1,5\ \Omega$ débite un courant de $0,40$ A :
+
+$$
+U = E - r\,I = 4,5 - 1,5 \times 0,40 = 3,9\ \text{V}
+$$
+
+</Bloc>
+
+<Bloc type="attention" titre="Le court-circuit">
+
+Si l’on relie directement les deux bornes d’une source par un fil, $U \approx 0$ et l’intensité vaut $I_\text{cc} = \dfrac{E}{r}$ : $3,0$ A pour la pile précédente, beaucoup plus pour une batterie de voiture de très faible résistance interne. La source s’échauffe fortement : c’est dangereux.
+
+</Bloc>
+
+## Puissance et énergie électriques
+
+<Bloc type="definition" titre="Puissance et énergie">
+
+La <Terme id="puissance">puissance</Terme> électrique reçue par un récepteur (ou fournie par un générateur) vaut
+
+$$
+\mathcal{P} = U\,I
+$$
+
+en watts (W), avec $U$ en V et $I$ en A. L’énergie électrique transférée pendant une durée $\Delta t$ vaut
+
+$$
+\mathcal{E} = \mathcal{P}\,\Delta t
+$$
+
+en joules (J) si $\mathcal{P}$ est en W et $\Delta t$ en s. Les fournisseurs d’électricité utilisent le **kilowattheure** : $1\ \text{kWh} = 1\,000\ \text{W} \times 3\,600\ \text{s} = 3,6 \times 10^{6}\ \text{J}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une bouilloire">
+
+Une bouilloire de $2\,000$ W fonctionne pendant $3,0$ min :
+
+$$
+\mathcal{E} = 2\,000 \times 180 = 3,6 \times 10^{5}\ \text{J} = \frac{3,6 \times 10^{5}}{3,6 \times 10^{6}}\ \text{kWh} = 0,10\ \text{kWh}
+$$
+
+</Bloc>
+
+<Bloc type="remarque" titre="Des notations à ne pas confondre">
+
+On note $\mathcal{P}$ la puissance pour ne pas la confondre avec le poids $P$, et $\mathcal{E}$ l’énergie pour ne pas la confondre avec la force électromotrice $E$.
+
+</Bloc>
+
+## L’effet Joule
+
+<Bloc type="propriete" titre="Puissance dissipée par effet Joule">
+
+Un conducteur ohmique convertit **toute** l’énergie électrique qu’il reçoit en énergie thermique : c’est l’**effet Joule**. En combinant $\mathcal{P} = U\,I$ et $U = R\,I$ :
+
+$$
+\mathcal{P}_\text{J} = R\,I^2
+$$
+
+L’effet Joule est utile dans un radiateur, une bouilloire ou un grille-pain, mais il constitue une perte dans les fils, les moteurs et les générateurs.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Pourquoi transporter l’électricité sous haute tension ?">
+
+Une ligne de résistance $R = 10\ \Omega$ transporte une puissance $\mathcal{P} = 1,0 \times 10^{6}$ W. Comme $I = \dfrac{\mathcal{P}}{U}$ :
+
+- sous $20$ kV : $I = \dfrac{1,0 \times 10^{6}}{2,0 \times 10^{4}} = 50$ A et $\mathcal{P}_\text{J} = 10 \times 50^2 = 2,5 \times 10^{4}$ W, soit $2,5$ % de la puissance transportée ;
+- sous $400$ kV : $I = 2,5$ A et $\mathcal{P}_\text{J} = 10 \times 2,5^2 \approx 63$ W seulement.
+
+Pour une même puissance, augmenter la tension diminue l’intensité, et les pertes, proportionnelles à $I^2$, chutent encore plus vite.
+
+</Bloc>
+
+## Bilan de puissance et rendement
+
+<Bloc type="propriete" titre="Bilan de puissance d’une source réelle">
+
+En multipliant $U = E - r\,I$ par $I$, on obtient
+
+$$
+U\,I = E\,I - r\,I^2
+$$
+
+- $E\,I$ est la puissance **convertie** par la source (d’origine chimique pour une pile) ;
+- $r\,I^2$ est la puissance **dissipée** par effet Joule à l’intérieur de la source ;
+- $U\,I$ est la puissance électrique **fournie** au reste du circuit.
+
+</Bloc>
+
+<Bloc type="definition" titre="Rendement d’un convertisseur">
+
+Un convertisseur (pile, moteur, lampe…) reçoit de l’énergie sous une forme et en restitue une partie sous une forme utile. Son rendement est
+
+$$
+\eta = \frac{\mathcal{P}_\text{utile}}{\mathcal{P}_\text{reçue}} = \frac{\mathcal{E}_\text{utile}}{\mathcal{E}_\text{reçue}}
+$$
+
+Sans unité, il est toujours inférieur à $1$ (ou à $100$ %) : le reste de l’énergie est dissipé, le plus souvent sous forme thermique.
+
+</Bloc>
+
+<SchemaChaine />
+
+<Bloc type="exemple" titre="Deux rendements">
+
+- **La pile précédente** : elle convertit $E\,I = 4,5 \times 0,40 = 1,8$ W, en dissipe $r\,I^2 = 1,5 \times 0,40^2 = 0,24$ W et fournit $U\,I = 3,9 \times 0,40 \approx 1,56$ W. Son rendement vaut $\eta = \dfrac{1,56}{1,8} \approx 0,87$, soit $87$ % (on remarque que $\eta = \dfrac{U}{E}$).
+- **Un moteur** alimenté sous $12$ V par un courant de $2,0$ A reçoit $24$ W et fournit une puissance mécanique de $18$ W : $\eta = \dfrac{18}{24} = 0,75$. Les $6,0$ W restants sont dissipés (effet Joule dans les bobinages, frottements).
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Brancher un ampèremètre en dérivation, ou un voltmètre en série.
+- Oublier de convertir les mA en A, les minutes et les heures en secondes.
+- Confondre puissance (en W) et énergie (en J ou en kWh) : un appareil de $2\,000$ W ne « consomme » pas $2\,000$ W par heure, il consomme $2$ kWh en une heure.
+- Croire que la tension aux bornes d’une pile est toujours égale à $E$ : elle baisse quand l’intensité augmente.
+- Écrire $\mathcal{P}_\text{J} = R\,I$ au lieu de $R\,I^2$.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Intensité | $I = \dfrac{Q}{\Delta t}$, ampèremètre en série |
+| Loi d’Ohm | $U = R\,I$ (convention récepteur) |
+| Source réelle | $U = E - r\,I$ ; $E$ tension à vide, $r$ résistance interne |
+| Puissance, énergie | $\mathcal{P} = U\,I$ ; $\mathcal{E} = \mathcal{P}\,\Delta t$ ; $1$ kWh $= 3,6 \times 10^{6}$ J |
+| Effet Joule | $\mathcal{P}_\text{J} = R\,I^2$ |
+| Bilan d’une source | $U\,I = E\,I - r\,I^2$ |
+| Rendement | $\eta = \dfrac{\mathcal{P}_\text{utile}}{\mathcal{P}_\text{reçue}} < 1$ |
+
+</div>

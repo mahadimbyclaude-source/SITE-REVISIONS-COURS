@@ -1,0 +1,33 @@
+---
+// Cristal de chlorure de sodium vu dans un plan : ions Na+ et Cl− alternés.
+import Schema from '../../Schema.astro';
+
+const pas = 44;
+const x0 = 70;
+const y0 = 34;
+const lignes = 4;
+const colonnes = 5;
+const ions: { x: number; y: number; na: boolean }[] = [];
+for (let i = 0; i < lignes; i++) {
+  for (let j = 0; j < colonnes; j++) ions.push({ x: x0 + j * pas, y: y0 + i * pas, na: (i + j) % 2 === 0 });
+}
+
+const legende = String.raw`Dans un cristal de chlorure de sodium, chaque ion $\mathrm{Na^+}$ est entouré d’ions $\mathrm{Cl^-}$, et inversement. Les attractions entre ions de charges opposées, plus proches, l’emportent sur les répulsions entre ions de même charge : c’est la cohésion du solide ionique. Le cristal est électriquement neutre : il contient autant d’ions $\mathrm{Na^+}$ que d’ions $\mathrm{Cl^-}$, d’où la formule $\mathrm{NaCl}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 200" role="img" aria-label="Réseau plan d’ions alternés : petits ions sodium Na⁺ violets et gros ions chlorure Cl⁻ verts, chaque ion étant entouré d’ions de charge opposée.">
+    {ions.map((a) => (
+      <g>
+        <circle cx={a.x} cy={a.y} r={a.na ? 11 : 18} fill={a.na ? '#9a7fd1' : '#7cc47f'} stroke={a.na ? '#6a51a3' : '#4a8f4d'} stroke-width="1.2" />
+        <text x={a.x} y={a.y + 4} font-size={a.na ? 9.5 : 11} text-anchor="middle" class="s-gras">{a.na ? 'Na⁺' : 'Cl⁻'}</text>
+      </g>
+    ))}
+    <text x="282" y="56" font-size="13" class="s-gras">attraction</text>
+    <text x="282" y="73" font-size="12.5" class="s-doux">entre ions de charges</text>
+    <text x="282" y="89" font-size="12.5" class="s-doux">opposées, voisins</text>
+    <text x="282" y="122" font-size="13" class="s-gras">répulsion</text>
+    <text x="282" y="139" font-size="12.5" class="s-doux">entre ions de même</text>
+    <text x="282" y="155" font-size="12.5" class="s-doux">charge, plus éloignés</text>
+  </svg>
+</Schema>

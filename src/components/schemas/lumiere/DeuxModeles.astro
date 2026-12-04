@@ -1,0 +1,58 @@
+---
+// Les deux modèles de la lumière : une onde de longueur d’onde λ qui se propage à la célérité c, ou un flux de photons d’énergie E = hν.
+import Schema from '../../Schema.astro';
+
+const L = 60; // longueur d’onde (px)
+const Ym = 86; // axe de l’onde
+const A = 24; // amplitude
+const sinus = Array.from({ length: 151 }, (_, i) => {
+  const xx = 26 + i * 1.2;
+  return `${xx.toFixed(1)},${(Ym - A * Math.sin((2 * Math.PI * (xx - 26)) / L)).toFixed(1)}`;
+}).join(' ');
+const crete1 = 26 + L / 4;
+const crete2 = crete1 + L;
+const photons: [number, number][] = [
+  [248, 62],
+  [290, 92],
+  [318, 70],
+  [356, 104],
+  [372, 58],
+  [270, 116],
+  [334, 124],
+  [396, 86],
+];
+
+const legende = String.raw`Deux modèles complémentaires de la lumière. **Modèle ondulatoire** : une onde électromagnétique de longueur d’onde $\lambda$ et de fréquence $\nu$, qui se propage dans le vide à la célérité $c = \lambda\,\nu$. **Modèle particulaire** : un flux de photons, particules sans masse qui se déplacent à la célérité $c$ et transportent chacune l’énergie $E = h\,\nu$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 176" role="img" aria-label="À gauche, modèle ondulatoire : une sinusoïde avec la longueur d’onde lambda marquée entre deux crêtes et une flèche de propagation à la célérité c. À droite, modèle particulaire : des petits grains, les photons, qui avancent tous vers la droite, chacun portant l’énergie h nu.">
+    <defs>
+      <marker id="lum-mod-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Modèle ondulatoire -->
+    <text x="112" y="20" font-size="12.5" text-anchor="middle" class="s-gras">modèle ondulatoire</text>
+    <line class="s-trait" x1="22" y1={Ym} x2="210" y2={Ym} stroke-width="1"></line>
+    <polyline class="s-courbe" points={sinus}></polyline>
+    <line class="s-pointille" x1={crete1} y1={Ym - A} x2={crete1} y2="44"></line>
+    <line class="s-pointille" x1={crete2} y1={Ym - A} x2={crete2} y2="44"></line>
+    <line class="s-courbe-2" x1={crete1} y1="48" x2={crete2} y2="48" stroke-width="2" marker-start="url(#lum-mod-fleche)" marker-end="url(#lum-mod-fleche)"></line>
+    <text x={(crete1 + crete2) / 2} y="42" font-size="13" text-anchor="middle" class="s-variable">λ</text>
+    <line class="s-fleche" x1="60" y1="138" x2="170" y2="138" marker-end="url(#lum-mod-fleche)"></line>
+    <text x="115" y="160" font-size="12" text-anchor="middle">propagation à la célérité <tspan class="s-variable">c</tspan></text>
+    <line class="s-pointille" x1="222" y1="30" x2="222" y2="166"></line>
+    <!-- Modèle particulaire -->
+    <text x="330" y="20" font-size="12.5" text-anchor="middle" class="s-gras">modèle particulaire</text>
+    {
+      photons.map(([px, py]) => (
+        <g>
+          <circle class="s-particule" cx={px} cy={py} r="5"></circle>
+          <line class="s-fleche" x1={px + 8} y1={py} x2={px + 24} y2={py} stroke-width="1.5" marker-end="url(#lum-mod-fleche)"></line>
+        </g>
+      ))
+    }
+    <text x="330" y="160" font-size="12" text-anchor="middle">photons d’énergie <tspan class="s-variable">E</tspan> = <tspan class="s-variable">h</tspan><tspan class="s-variable">ν</tspan></text>
+  </svg>
+</Schema>

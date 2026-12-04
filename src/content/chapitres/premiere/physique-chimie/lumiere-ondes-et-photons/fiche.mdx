@@ -1,0 +1,61 @@
+---
+titre: Fiche — Modèles ondulatoire et particulaire de la lumière
+---
+
+import SchemaNiveaux from '../../../../../components/schemas/lumiere/NiveauxEnergie.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Onde électromagnétique | se propage dans le vide à $c = 3,00 \times 10^{8}$ m·s⁻¹ |
+| Longueur d’onde | $\lambda = c\,T = \dfrac{c}{\nu}$ ; visible : de $400$ à $800$ nm |
+| Spectre électromagnétique | γ, X, UV, visible, IR, micro-ondes, radio : $\lambda$ croissante |
+| Photon | $E = h\,\nu = \dfrac{h\,c}{\lambda}$, avec $h = 6,63 \times 10^{-34}$ J·s |
+| Électronvolt | $1$ eV $= 1,60 \times 10^{-19}$ J |
+| Niveaux d’énergie | quantifiés, négatifs ; état fondamental en bas, $0$ pour l’atome ionisé |
+| Transition | $\Delta E = E_\text{haut} - E_\text{bas} = h\,\nu$ |
+| Spectres de raies | émission et absorption d’un même élément : raies aux mêmes $\lambda$ |
+
+</div>
+
+<SchemaNiveaux />
+
+## Pourquoi ces règles ?
+
+- **$\lambda = \dfrac{c}{\nu}$** : pendant une période, l’onde avance d’une longueur d’onde à la célérité $c$.
+- **Énergie quantifiée** : l’atome ne pouvant occuper que certains niveaux, il ne peut émettre ou absorber que des photons d’énergies bien précises, d’où des raies et non un spectre continu.
+- **Mêmes raies en émission et en absorption** : ce sont les mêmes écarts entre niveaux, parcourus dans un sens ou dans l’autre.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Passer de λ à E (et inversement)">
+
+$E = \dfrac{h\,c}{\lambda}$ en joules avec $\lambda$ en mètres, puis diviser par $1,60 \times 10^{-19}$ pour obtenir des eV. Dans l’autre sens : eV → J, puis $\lambda = \dfrac{h\,c}{E}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Exploiter une transition">
+
+$\Delta E = E_\text{haut} - E_\text{bas}$ (positif, en eV) → conversion en J → $\lambda = \dfrac{h\,c}{\Delta E}$ → domaine du spectre.
+
+</Bloc>
+
+<Bloc type="methode" titre="Nombre de photons par seconde">
+
+$N = \dfrac{\mathcal{P}}{E}$ : puissance de la source (W) divisée par l’énergie d’un photon (J).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- nm → m : multiplier par $10^{-9}$.
+- Ne jamais mélanger eV et J dans un même calcul.
+- Un photon n’est absorbé que si son énergie est exactement égale à un écart entre deux niveaux.
+- Plus $\lambda$ est grande, moins le photon est énergétique.
+
+</Bloc>

@@ -1,0 +1,60 @@
+---
+// Droite d'étalonnage A = k × C : cinq solutions étalons, puis lecture de la concentration
+// d'une solution inconnue d'absorbance 0,45.
+import Schema from '../../Schema.astro';
+
+const x0 = 64;
+const y0 = 218;
+const ux = 32; // pixels pour 1 µmol/L
+const uy = 250; // pixels pour une unité d'absorbance
+const X = (c: number) => x0 + c * ux;
+const Y = (a: number) => y0 - a * uy;
+const k = 0.065;
+
+const etalons = [2, 4, 6, 8, 10];
+const graduationsC = [2, 4, 6, 8, 10];
+const graduationsA = [0.2, 0.4, 0.6];
+const Ainconnue = 0.45;
+const Cinconnue = Ainconnue / k;
+const nombre = (v: number) => String(v).replace('.', ',');
+
+const legende = String.raw`On mesure l’absorbance de solutions étalons de concentrations connues : les points sont alignés sur une droite passant par l’origine (loi de Beer-Lambert). L’absorbance de la solution inconnue, ici $0,45$, se reporte sur la droite : on lit $C \approx 6,9$ µmol·L⁻¹.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 262" role="img" aria-label="Graphique de l’absorbance en fonction de la concentration : cinq points alignés sur une droite passant par l’origine. Une absorbance de 0,45 reportée sur la droite donne une concentration d’environ 6,9 micromoles par litre.">
+    <defs>
+      <marker id="dos-etalonnage-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+
+    <line class="s-axe" x1={x0} y1={y0} x2="428" y2={y0} marker-end="url(#dos-etalonnage-axe)"></line>
+    <line class="s-axe" x1={x0} y1={y0} x2={x0} y2="18" marker-end="url(#dos-etalonnage-axe)"></line>
+    <text x={x0 + 8} y="24" font-size="13" class="s-variable">A</text>
+    <text x="428" y={y0 + 36} font-size="13" text-anchor="end"><tspan class="s-variable">C</tspan> (µmol·L⁻¹)</text>
+    {graduationsC.map((g) => (
+      <g>
+        <line class="s-axe" x1={X(g)} y1={y0} x2={X(g)} y2={y0 + 5} />
+        <text x={X(g)} y={y0 + 18} font-size="12" text-anchor="middle" class="s-doux">{g}</text>
+      </g>
+    ))}
+    {graduationsA.map((g) => (
+      <g>
+        <line class="s-axe" x1={x0 - 5} y1={Y(g)} x2={x0} y2={Y(g)} />
+        <text x={x0 - 9} y={Y(g) + 4} font-size="12" text-anchor="end" class="s-doux">{nombre(g)}</text>
+      </g>
+    ))}
+    <text x={x0 - 9} y={y0 + 4} font-size="12" text-anchor="end" class="s-doux">0</text>
+
+    <line class="s-courbe" x1={X(0)} y1={Y(0)} x2={X(11)} y2={Y(11 * k)}></line>
+    {etalons.map((c) => <circle class="s-point" cx={X(c)} cy={Y(c * k)} r="4" />)}
+
+    <line class="s-pointille" x1={x0} y1={Y(Ainconnue)} x2={X(Cinconnue)} y2={Y(Ainconnue)}></line>
+    <line class="s-pointille" x1={X(Cinconnue)} y1={Y(Ainconnue)} x2={X(Cinconnue)} y2={y0}></line>
+    <circle cx={X(Cinconnue)} cy={Y(Ainconnue)} r="5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <text x={x0 + 6} y={Y(Ainconnue) - 6} font-size="12.5" class="s-gras">0,45</text>
+    <text x={X(Cinconnue) + 6} y={y0 - 8} font-size="12.5" class="s-gras">6,9</text>
+    <text x={X(9.2)} y={Y(9.2 * k) + 26} font-size="12.5" class="s-doux"><tspan class="s-variable">A</tspan> = <tspan class="s-variable">k</tspan> × <tspan class="s-variable">C</tspan></text>
+  </svg>
+</Schema>

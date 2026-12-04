@@ -1,0 +1,52 @@
+---
+// Trois mouvements, leurs vecteurs vitesse et le sens de la somme des forces.
+import Schema from '../../Schema.astro';
+
+const uniformes = [30, 62, 94, 126];
+const acceleres = [30, 40, 58, 84];
+const cx = 360;
+const cy = 108;
+const R = 52;
+const angles = [-150, -105, -60, -15].map((a) => (a * Math.PI) / 180);
+
+const legende = String.raw`Trois mouvements. **Rectiligne uniforme** : points également espacés, vitesse constante, $\Delta\vec{v} = \vec{0}$ et les forces se compensent. **Rectiligne accéléré** : points de plus en plus espacés, $\Delta\vec{v}$ et $\sum\vec{F}$ dans le sens du mouvement. **Circulaire uniforme** : la valeur de la vitesse est constante, mais sa direction change ; $\Delta\vec{v}$ et $\sum\vec{F}$ sont dirigés vers le centre.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="À gauche, en haut, des points également espacés sur une droite : mouvement rectiligne uniforme, somme des forces nulle. En dessous, des points de plus en plus espacés : mouvement accéléré, somme des forces dans le sens du mouvement. À droite, des points également espacés sur un cercle, avec des vecteurs vitesse tangents et une flèche vers le centre : mouvement circulaire uniforme, somme des forces vers le centre.">
+    <defs>
+      <marker id="mvt-types-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Rectiligne uniforme -->
+    <text x="20" y="28" font-size="12.5" class="s-gras">rectiligne uniforme</text>
+    {uniformes.map((x) => <circle class="s-point" cx={x + 10} cy="52" r="4"></circle>)}
+    <line class="s-fleche" x1="40" y1="52" x2="68" y2="52" marker-end="url(#mvt-types-fleche)"></line>
+    <line class="s-fleche" x1="136" y1="52" x2="164" y2="52" marker-end="url(#mvt-types-fleche)"></line>
+    <text x="20" y="80" font-size="12" class="s-doux">Δv = 0 : forces qui se compensent</text>
+    <!-- Rectiligne accéléré -->
+    <text x="20" y="118" font-size="12.5" class="s-gras">rectiligne accéléré</text>
+    {acceleres.map((x, i) => <circle class="s-point" cx={x + 10 + i * i * 10} cy="142" r="4"></circle>)}
+    <line class="s-fleche" x1="40" y1="142" x2="52" y2="142" marker-end="url(#mvt-types-fleche)"></line>
+    <line class="s-fleche" x1="184" y1="142" x2="226" y2="142" marker-end="url(#mvt-types-fleche)"></line>
+    <line class="s-courbe-2" x1="120" y1="164" x2="160" y2="164" marker-end="url(#mvt-types-fleche)" stroke-width="2.4"></line>
+    <text x="20" y="190" font-size="12" class="s-doux">somme des forces dans le sens du mouvement</text>
+    <!-- Circulaire uniforme -->
+    <text x={cx} y="28" font-size="12.5" text-anchor="middle" class="s-gras">circulaire uniforme</text>
+    <circle class="s-pointille" cx={cx} cy={cy} r={R} fill="none"></circle>
+    <circle class="s-point" cx={cx} cy={cy} r="2.5"></circle>
+    {angles.map((a) => {
+      const x = cx + R * Math.cos(a);
+      const y = cy + R * Math.sin(a);
+      return (
+        <g>
+          <circle class="s-point" cx={x} cy={y} r="4"></circle>
+          <line class="s-fleche" x1={x} y1={y} x2={x - 26 * Math.sin(a)} y2={y + 26 * Math.cos(a)} marker-end="url(#mvt-types-fleche)"></line>
+        </g>
+      );
+    })}
+    <line class="s-courbe-2" x1={cx + R * Math.cos(angles[2])} y1={cy + R * Math.sin(angles[2])} x2={cx + 0.35 * R * Math.cos(angles[2])} y2={cy + 0.35 * R * Math.sin(angles[2])} marker-end="url(#mvt-types-fleche)" stroke-width="2.4"></line>
+    <text x={cx} y="190" font-size="12" text-anchor="middle" class="s-doux">somme des forces vers le centre</text>
+  </svg>
+</Schema>

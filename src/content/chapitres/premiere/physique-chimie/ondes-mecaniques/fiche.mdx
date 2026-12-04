@@ -1,0 +1,52 @@
+---
+titre: Fiche — Ondes mécaniques
+---
+
+import SchemaSinus from '../../../../../components/schemas/ondes/Sinusoidale.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Onde mécanique progressive | perturbation qui se propage dans un milieu matériel ; énergie transportée, pas la matière |
+| Transversale / longitudinale | perturbation perpendiculaire / parallèle à la propagation |
+| Célérité | $v = \dfrac{d}{\Delta t}$ ; son dans l’air : $340$ m·s⁻¹ |
+| Retard | $\tau = \dfrac{d}{v}$ |
+| Fréquence | $f = \dfrac{1}{T}$ (Hz) |
+| Longueur d’onde | $\lambda = v\,T = \dfrac{v}{f}$ |
+
+</div>
+
+<SchemaSinus />
+
+## Pourquoi ces règles ?
+
+- **Sans transport de matière** : chaque point du milieu oscille autour de sa position et transmet la perturbation à son voisin.
+- **$\lambda = v\,T$** : pendant une période, la perturbation avance d’un motif, c’est-à-dire d’une longueur d’onde.
+- **Changement de milieu** : la source impose $f$, le milieu impose $v$, donc $\lambda$ s’adapte.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Trouver une distance par un retard">
+
+$d = v \times \tau$ (écho : la distance parcourue est un aller-retour, donc $d_\text{objet} = \dfrac{v\,\tau}{2}$).
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire λ ou T">
+
+Mesurer plusieurs motifs et diviser par leur nombre : sur un graphique en fonction de $x$, on obtient $\lambda$ ; en fonction de $t$, on obtient $T$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- La période se lit en fonction du temps, la longueur d’onde en fonction de la position.
+- Pour un écho, ne pas oublier de diviser la distance parcourue par $2$.
+- ms → s et km → m avant de calculer.
+
+</Bloc>

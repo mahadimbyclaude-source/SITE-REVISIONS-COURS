@@ -1,0 +1,266 @@
+---
+titre: Modèles ondulatoire et particulaire de la lumière
+ordre: 17
+description: La lumière décrite comme une onde électromagnétique (longueur d’onde, fréquence, spectre électromagnétique) puis comme un flux de photons d’énergie E = hν, l’électronvolt, les niveaux d’énergie quantifiés de l’atome, l’émission et l’absorption de lumière, les spectres de raies. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaSpectreEM from '../../../../../components/schemas/lumiere/SpectreElectromagnetique.astro';
+import SchemaModeles from '../../../../../components/schemas/lumiere/DeuxModeles.astro';
+import SchemaNiveaux from '../../../../../components/schemas/lumiere/NiveauxEnergie.astro';
+import SchemaRaies from '../../../../../components/schemas/lumiere/SpectresRaies.astro';
+
+## Le modèle ondulatoire de la lumière
+
+<Bloc type="definition" titre="La lumière, une onde électromagnétique">
+
+La lumière est une **onde électromagnétique**. Contrairement aux ondes mécaniques, elle n’a pas besoin de milieu matériel : elle se propage aussi dans le **vide**, à la <Terme id="c-lumiere">célérité</Terme>
+
+$$
+c = 3,00 \times 10^{8}\ \text{m·s}^{-1}
+$$
+
+Une radiation monochromatique est caractérisée par sa **fréquence** $\nu$ (lettre grecque « nu »), en hertz (Hz), imposée par la source, et par sa <Terme id="lambda">longueur d’onde</Terme> dans le vide $\lambda$, en mètres.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Longueur d’onde et fréquence">
+
+Comme pour toute onde périodique, la longueur d’onde est la distance parcourue par l’onde pendant une période $T = \dfrac{1}{\nu}$ :
+
+$$
+\lambda = c\,T = \frac{c}{\nu}
+$$
+
+avec $\lambda$ en m, $c$ en m·s⁻¹, $T$ en s et $\nu$ en Hz. La longueur d’onde et la fréquence varient en sens inverse : plus $\lambda$ est courte, plus $\nu$ est grande.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Calculer la fréquence d’une radiation">
+
+Une radiation orangée a une longueur d’onde dans le vide $\lambda = 600$ nm $= 6,00 \times 10^{-7}$ m.
+
+$$
+\nu = \frac{c}{\lambda} = \frac{3,00 \times 10^{8}}{6,00 \times 10^{-7}} = 5,00 \times 10^{14}\ \text{Hz}
+$$
+
+Les fréquences de la lumière visible sont gigantesques : plusieurs centaines de milliers de milliards d’oscillations par seconde.
+
+</Bloc>
+
+<Bloc type="definition" titre="Le spectre électromagnétique">
+
+La lumière visible n’est qu’une petite partie des ondes électromagnétiques. Elles sont toutes de même nature et se propagent toutes à la célérité $c$ dans le vide ; seule leur longueur d’onde (donc leur fréquence) les distingue.
+
+</Bloc>
+
+<SchemaSpectreEM />
+
+<div class="tableau-defilant">
+
+| Domaine | Longueur d’onde dans le vide | Exemples d’utilisation |
+| --- | --- | --- |
+| rayons γ | moins de $10^{-11}$ m | radioactivité, radiothérapie |
+| rayons X | de $10^{-11}$ m à $10^{-8}$ m | radiographie |
+| ultraviolet (UV) | de $10^{-8}$ m à $400$ nm | bronzage, stérilisation |
+| visible | de $400$ nm à $800$ nm | vision |
+| infrarouge (IR) | de $800$ nm à $1$ mm | caméra thermique, télécommande |
+| micro-ondes | de $1$ mm à $1$ m | four à micro-ondes, wifi, téléphonie |
+| ondes radio | plus de $1$ m | radio, télévision |
+
+</div>
+
+<Bloc type="remarque" titre="Lien avec la couleur">
+
+Dans le domaine visible, la longueur d’onde d’une radiation détermine sa couleur : environ $400$ nm pour le violet, $800$ nm pour le rouge. Le chapitre « Couleurs et vision » étudie comment l’œil perçoit ces radiations et leurs mélanges.
+
+</Bloc>
+
+## Le modèle particulaire : le photon
+
+<Bloc type="definition" titre="Le photon">
+
+Certains phénomènes, comme le fonctionnement d’une cellule photovoltaïque ou les échanges d’énergie entre la lumière et les atomes, ne s’expliquent pas avec le modèle ondulatoire. On décrit alors la lumière comme un **flux de particules** : les <Terme id="photon">photons</Terme>.
+
+Un photon est une particule **sans masse**, qui se déplace à la célérité $c$ et transporte une quantité d’énergie bien déterminée : un « grain » d’énergie lumineuse.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Énergie d’un photon">
+
+L’énergie d’un photon associé à une radiation de fréquence $\nu$ et de longueur d’onde dans le vide $\lambda$ vaut
+
+$$
+E = h\,\nu = \frac{h\,c}{\lambda}
+$$
+
+où $h = 6,63 \times 10^{-34}$ J·s est la **constante de Planck**, $E$ est en joules (J), $\nu$ en Hz et $\lambda$ en m.
+
+</Bloc>
+
+<Bloc type="definition" titre="L’électronvolt">
+
+À l’échelle de l’atome, le joule est une unité beaucoup trop grande. On utilise l’**électronvolt** (eV) :
+
+$$
+1\ \text{eV} = 1,60 \times 10^{-19}\ \text{J}
+$$
+
+Pour passer des joules aux électronvolts, on **divise** par $1,60 \times 10^{-19}$ ; pour passer des électronvolts aux joules, on **multiplie**.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Énergie d’un photon orangé">
+
+Pour la radiation de $600$ nm, de fréquence $5,00 \times 10^{14}$ Hz :
+
+$$
+E = h\,\nu = 6,63 \times 10^{-34} \times 5,00 \times 10^{14} \approx 3,32 \times 10^{-19}\ \text{J}
+$$
+
+$$
+E = \frac{3,32 \times 10^{-19}}{1,60 \times 10^{-19}} \approx 2,07\ \text{eV}
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Plus la longueur d’onde est courte, plus le photon est énergétique">
+
+L’énergie d’un photon est inversement proportionnelle à sa longueur d’onde. Les photons visibles transportent entre $1,6$ eV environ (rouge, $800$ nm) et $3,1$ eV (violet, $400$ nm). Les photons ultraviolets, plus énergétiques, peuvent endommager les cellules de la peau ; ceux des rayons X et γ sont encore bien plus énergétiques. Les photons infrarouges et radio transportent au contraire peu d’énergie.
+
+</Bloc>
+
+<SchemaModeles />
+
+<Bloc type="remarque" titre="Deux modèles complémentaires">
+
+Aucun des deux modèles ne suffit seul. Le modèle **ondulatoire** décrit bien la propagation de la lumière ; le modèle **particulaire** décrit bien ses échanges d’énergie avec la matière (émission, absorption, effet photovoltaïque). On parle de **dualité onde-particule** : la lumière n’est ni une onde classique ni une particule classique, et l’on choisit le modèle adapté au phénomène étudié.
+
+</Bloc>
+
+<Bloc type="methode" titre="Compter les photons émis par une source">
+
+Une source monochromatique de puissance lumineuse $\mathcal{P}$ émet chaque seconde $N$ photons d’énergie $E$, avec $\mathcal{P} = N \times E$. Donc
+
+$$
+N = \frac{\mathcal{P}}{E} = \frac{\mathcal{P}\,\lambda}{h\,c}
+$$
+
+Exemple : un laser rouge de puissance $1,0$ mW et de longueur d’onde $633$ nm émet des photons d’énergie $E = \dfrac{6,63 \times 10^{-34} \times 3,00 \times 10^{8}}{633 \times 10^{-9}} \approx 3,14 \times 10^{-19}$ J, soit $N = \dfrac{1,0 \times 10^{-3}}{3,14 \times 10^{-19}} \approx 3,2 \times 10^{15}$ photons par seconde.
+
+</Bloc>
+
+## Les niveaux d’énergie de l’atome
+
+<Bloc type="definition" titre="Une énergie quantifiée">
+
+L’énergie d’un atome ne peut pas prendre n’importe quelle valeur : elle ne peut prendre que certaines valeurs bien précises, appelées **niveaux d’énergie**. On dit que l’énergie de l’atome est **quantifiée**.
+
+- Le niveau d’énergie le plus bas est l’**état fondamental** : c’est l’état stable de l’atome.
+- Les niveaux supérieurs sont des **états excités**.
+- Par convention, l’énergie $0$ correspond à l’atome **ionisé** (l’électron arraché) : les niveaux d’énergie sont donc négatifs.
+
+</Bloc>
+
+<SchemaNiveaux />
+
+<Bloc type="propriete" titre="Émission et absorption d’un photon">
+
+Quand un atome passe d’un niveau d’énergie $E_\text{haut}$ à un niveau $E_\text{bas}$ ou l’inverse, il échange avec la lumière un photon dont l’énergie est égale à l’écart entre les deux niveaux :
+
+$$
+\Delta E = E_\text{haut} - E_\text{bas} = h\,\nu = \frac{h\,c}{\lambda}
+$$
+
+- **Émission** : un atome excité se désexcite vers un niveau inférieur en **émettant** un photon.
+- **Absorption** : un atome passe à un niveau supérieur en **absorbant** un photon, à condition que l’énergie du photon soit **exactement** égale à l’écart entre deux niveaux. Sinon, le photon n’est pas absorbé.
+
+</Bloc>
+
+<Bloc type="methode" titre="Exploiter un diagramme de niveaux d’énergie">
+
+1. Lire les énergies des deux niveaux concernés par la transition.
+2. Calculer l’écart $\Delta E = E_\text{haut} - E_\text{bas}$, positif, en eV.
+3. Le convertir en joules : multiplier par $1,60 \times 10^{-19}$.
+4. Calculer $\lambda = \dfrac{h\,c}{\Delta E}$ (ou $\nu = \dfrac{\Delta E}{h}$).
+5. Situer la radiation dans le spectre électromagnétique.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La raie jaune du sodium">
+
+L’atome de sodium possède un état fondamental d’énergie $-5,14$ eV et un premier état excité d’énergie $-3,03$ eV. Lors de la désexcitation :
+
+$$
+\Delta E = -3,03 - (-5,14) = 2,11\ \text{eV} = 2,11 \times 1,60 \times 10^{-19} = 3,376 \times 10^{-19}\ \text{J}
+$$
+
+$$
+\lambda = \frac{h\,c}{\Delta E} = \frac{6,63 \times 10^{-34} \times 3,00 \times 10^{8}}{3,376 \times 10^{-19}} \approx 5,89 \times 10^{-7}\ \text{m} = 589\ \text{nm}
+$$
+
+C’est la lumière jaune orangé des lampes à vapeur de sodium de l’éclairage public.
+
+</Bloc>
+
+## Spectres de raies
+
+<Bloc type="definition" titre="Spectre de raies d’émission">
+
+Un gaz à basse pression, chauffé ou soumis à une décharge électrique, émet une lumière qui ne contient que quelques radiations. Son spectre est formé de **raies colorées sur fond noir** : c’est un **spectre de raies d’émission**. Chaque raie correspond à une transition d’un niveau d’énergie vers un niveau inférieur.
+
+</Bloc>
+
+<Bloc type="definition" titre="Spectre de raies d’absorption">
+
+Quand de la lumière blanche traverse un gaz froid, les atomes absorbent les photons dont l’énergie correspond à un écart entre deux de leurs niveaux. Le spectre obtenu est le spectre continu de la lumière blanche, **barré de raies noires** : c’est un **spectre de raies d’absorption**.
+
+</Bloc>
+
+<SchemaRaies />
+
+<Bloc type="propriete" titre="La signature d’un élément chimique">
+
+- Les raies d’absorption d’un élément sont situées **aux mêmes longueurs d’onde** que ses raies d’émission, puisqu’elles correspondent aux mêmes écarts entre niveaux d’énergie.
+- Chaque élément chimique possède ses propres niveaux d’énergie, donc un ensemble de raies qui lui est propre, comme une empreinte digitale. Repérer les raies d’un spectre permet d’**identifier les éléments** présents dans le gaz.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le spectre du Soleil">
+
+La surface du Soleil, très chaude et dense, émet un spectre continu. Cette lumière traverse ensuite l’atmosphère solaire, plus froide, dont les atomes absorbent certaines radiations : le spectre du Soleil est barré de nombreuses raies noires. On y reconnaît les raies de l’hydrogène ($656$ nm, $486$ nm…), du sodium ($589$ nm), du calcium, du fer… C’est ainsi qu’on connaît la composition des étoiles. L’hélium a même été découvert dans le spectre du Soleil, en 1868, avant d’être identifié sur Terre.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Spectre continu ou spectre de raies ?">
+
+Un corps dense et chaud (filament d’une lampe, surface d’une étoile) émet un **spectre continu**, qui contient toutes les radiations. Seul un **gaz à basse pression** donne un spectre de raies.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Confondre la fréquence $\nu$ (lettre grecque « nu ») et une vitesse $v$.
+- Oublier de convertir les nanomètres en mètres : $1$ nm $= 10^{-9}$ m.
+- Mélanger les électronvolts et les joules dans un même calcul : avec $h$ en J·s, l’énergie doit être en joules.
+- Calculer un écart d’énergie négatif : on fait toujours « niveau haut moins niveau bas ».
+- Croire qu’un atome peut absorber n’importe quel photon assez énergétique : l’énergie du photon doit être exactement égale à l’écart entre deux niveaux.
+- Croire qu’une grande longueur d’onde correspond à un photon très énergétique : c’est l’inverse.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Onde électromagnétique | se propage dans le vide à $c = 3,00 \times 10^{8}$ m·s⁻¹ |
+| Longueur d’onde et fréquence | $\lambda = c\,T = \dfrac{c}{\nu}$ |
+| Domaine visible | de $400$ nm (violet) à $800$ nm (rouge) |
+| Photon | particule sans masse, d’énergie $E = h\,\nu = \dfrac{h\,c}{\lambda}$ |
+| Électronvolt | $1$ eV $= 1,60 \times 10^{-19}$ J |
+| Niveaux d’énergie | quantifiés ; état fondamental, états excités, $0$ pour l’atome ionisé |
+| Émission, absorption | $\Delta E = E_\text{haut} - E_\text{bas} = h\,\nu$ |
+| Spectres de raies | émission : raies colorées sur fond noir ; absorption : raies noires sur fond continu, aux mêmes places |
+
+</div>

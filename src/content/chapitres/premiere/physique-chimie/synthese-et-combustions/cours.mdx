@@ -1,0 +1,318 @@
+---
+titre: Synthèse organique et combustions
+ordre: 8
+description: Étapes d’un protocole de synthèse (transformation, isolement, purification, analyse), chauffage à reflux, chromatographie sur couche mince, rendement, combustions complètes et incomplètes, énergie molaire de combustion, pouvoir calorifique et énergies de liaison. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaEtapes from '../../../../../components/schemas/synthese/Etapes.astro';
+import SchemaReflux from '../../../../../components/schemas/synthese/Reflux.astro';
+import SchemaCcm from '../../../../../components/schemas/synthese/Ccm.astro';
+import SchemaEnergie from '../../../../../components/schemas/synthese/EnergieLiaisons.astro';
+
+## Pourquoi synthétiser des espèces chimiques ?
+
+Les médicaments, arômes, colorants ou matières plastiques sont souvent des espèces organiques. Certaines existent dans la nature, mais en trop faible quantité ou à un coût trop élevé ; d’autres n’y existent pas du tout. Le chimiste les **synthétise** : il les fabrique par une ou plusieurs transformations chimiques, à partir de réactifs disponibles.
+
+<Bloc type="definition" titre="Synthèse chimique">
+
+Une **synthèse** est la fabrication d’une espèce chimique, appelée **produit**, par une transformation chimique. Une espèce synthétisée identique à une espèce naturelle est dite **synthétique** ; une espèce qui n’existe pas dans la nature est dite **artificielle**.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Naturel ou synthétique : même espèce">
+
+La vanilline extraite de la gousse de vanille et la vanilline synthétisée en usine sont **la même espèce chimique** : mêmes molécules, mêmes propriétés. Seules les impuretés qui l’accompagnent peuvent différer.
+
+</Bloc>
+
+## Les étapes d’un protocole de synthèse
+
+<SchemaEtapes />
+
+### Étape 1 : la transformation
+
+On introduit les réactifs dans un ballon, souvent avec un solvant et parfois un catalyseur, puis on chauffe pour accélérer la transformation.
+
+<Bloc type="methode" titre="Le chauffage à reflux">
+
+Chauffer accélère la transformation, mais vaporise une partie des espèces. Le **chauffage à reflux** évite cette perte : les vapeurs sont refroidies dans un réfrigérant vertical, se condensent et retombent dans le ballon.
+
+- L’eau froide entre **par le bas** du réfrigérant et sort par le haut : il reste ainsi entièrement rempli d’eau.
+- Le haut du réfrigérant reste **ouvert** : un montage fermé chauffé pourrait exploser sous la pression.
+- Des grains de **pierre ponce** régularisent l’ébullition.
+
+</Bloc>
+
+<SchemaReflux />
+
+### Étape 2 : l’isolement du produit
+
+Le mélange obtenu contient le produit, mais aussi le solvant, les réactifs en excès et d’éventuels sous-produits. On en sépare le produit :
+
+- s’il est **solide**, par **filtration** (souvent sous vide, sur un filtre Büchner), après refroidissement ou ajout d’eau froide pour le faire précipiter ;
+- s’il est **liquide**, par **extraction liquide-liquide** avec un solvant où il est très soluble, puis **décantation** dans une ampoule à décanter.
+
+On obtient le **produit brut**.
+
+### Étape 3 : la purification
+
+Le produit brut contient encore des impuretés. On le purifie :
+
+- par **lavage** (avec de l’eau ou une solution adaptée) pour éliminer des espèces solubles, puis par **séchage** : pour une phase organique, on ajoute un desséchant comme le sulfate de magnésium anhydre, qui fixe l’eau ;
+- par **recristallisation** pour un solide : on le dissout à chaud dans un minimum de solvant, puis on refroidit. Le produit recristallise, alors que les impuretés, peu nombreuses, restent dissoutes ;
+- par **distillation** pour un liquide.
+
+### Étape 4 : l’analyse
+
+On vérifie qu’on a obtenu la bonne espèce, et qu’elle est pure :
+
+- **température de fusion** d’un solide, mesurée sur un banc Kofler : une espèce pure fond à une température précise, que l’on compare à la valeur des tables ; une espèce impure fond à plus basse température, et sur une plage de températures ;
+- **chromatographie sur couche mince** (CCM) ;
+- **spectre infrarouge**, qui confirme la présence des groupes caractéristiques attendus.
+
+## La chromatographie sur couche mince
+
+<Bloc type="definition" titre="Principe de la CCM">
+
+On dépose une goutte de chaque échantillon sur une ligne tracée au bas d’une plaque recouverte d’une fine couche de silice (la **phase fixe**). On plonge le bas de la plaque dans un solvant, l’**éluant** (la **phase mobile**), qui monte par capillarité. Chaque espèce est entraînée plus ou moins haut selon qu’elle est plus ou moins retenue par la silice et plus ou moins soluble dans l’éluant. Une fois l’éluant arrivé presque en haut, on marque le **front** de l’éluant, puis on **révèle** les taches (lampe ultraviolette ou diiode).
+
+</Bloc>
+
+<SchemaCcm />
+
+<Bloc type="propriete" titre="Exploiter un chromatogramme">
+
+- Dans les mêmes conditions, une espèce chimique monte toujours à la même hauteur : deux taches à la **même hauteur** correspondent à la **même espèce**.
+- Une espèce **pure** ne donne qu’**une seule tache**.
+- Le **rapport frontal** d’une espèce est
+
+$$
+R_f = \frac{d}{D}
+$$
+
+où $d$ est la distance entre la ligne de dépôt et le centre de la tache, et $D$ la distance entre la ligne de dépôt et le front de l’éluant. On a toujours $0 \leq R_f \leq 1$, et $R_f$ n’a pas d’unité.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Calculer un rapport frontal">
+
+Le front de l’éluant est à $D = 6,0$ cm de la ligne de dépôt et une tache à $d = 3,3$ cm. Alors $R_f = \dfrac{3,3}{6,0} = 0,55$. Une espèce de référence dont la tache a aussi $R_f = 0,55$, sur la même plaque, est la même espèce.
+
+</Bloc>
+
+## Le rendement d’une synthèse
+
+En pratique, on obtient toujours moins de produit que la quantité maximale prévue par l’équation de la réaction.
+
+<Bloc type="definition" titre="Rendement">
+
+Le **rendement** $\eta$ d’une synthèse est le quotient de la quantité de produit effectivement obtenue par la quantité maximale que l’on pourrait obtenir :
+
+$$
+\eta = \frac{n_\text{obtenue}}{n_\text{max}} = \frac{m_\text{obtenue}}{m_\text{max}}
+$$
+
+$n_\text{max}$ se calcule avec l’avancement maximal, c’est-à-dire à partir du réactif limitant. On a $0 \leq \eta \leq 1$ ; on l’exprime souvent en pourcentage.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer un rendement">
+
+1. Calculer les quantités initiales de réactifs ($n = \dfrac{m}{M}$, ou $m = \rho V$ pour un liquide).
+2. Trouver le réactif limitant et l’avancement maximal $x_\text{max}$.
+3. En déduire $n_\text{max}$ du produit, puis $m_\text{max} = n_\text{max} \times M$.
+4. Diviser la masse obtenue par $m_\text{max}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Synthèse de l’aspirine">
+
+On fait réagir $m = 3,0$ g d’acide salicylique ($M = 138$ g·mol⁻¹) avec un excès d’anhydride acétique. L’équation, qu’on admet, indique qu’une mole d’acide salicylique donne une mole d’aspirine ($M = 180$ g·mol⁻¹).
+
+- $n(\text{acide salicylique}) = \dfrac{3,0}{138} \approx 2,17 \times 10^{-2}$ mol ; c’est le réactif limitant.
+- $n_\text{max}(\text{aspirine}) = 2,17 \times 10^{-2}$ mol, donc $m_\text{max} \approx 2,17 \times 10^{-2} \times 180 \approx 3,9$ g.
+- On recueille $2,9$ g d’aspirine purifiée : $\eta = \dfrac{2,9}{3,9} \approx 0,74$, soit $74$ %.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi le rendement est-il inférieur à 100 % ?">
+
+- La transformation peut ne pas être totale, ou ne pas avoir eu le temps de se terminer.
+- Une partie du produit est perdue à chaque étape : produit resté sur le filtre ou dans la verrerie, resté dissous lors d’une recristallisation, etc.
+- Des réactions parasites peuvent consommer une partie des réactifs.
+
+</Bloc>
+
+## Les combustions
+
+<Bloc type="definition" titre="Combustion">
+
+Une **combustion** est une transformation chimique entre un **combustible** et un **comburant**, le plus souvent le dioxygène de l’air. Elle libère de l’énergie, sous forme de chaleur et de lumière.
+
+</Bloc>
+
+Les combustibles organiques usuels sont le gaz naturel (méthane $\mathrm{CH_4}$), le propane $\mathrm{C_3H_8}$ et le butane $\mathrm{C_4H_{10}}$, l’essence (dont l’octane $\mathrm{C_8H_{18}}$), le gazole, le fioul, l’éthanol $\mathrm{C_2H_6O}$, ou encore le bois.
+
+<Bloc type="propriete" titre="Combustion complète">
+
+La combustion **complète** d’un alcane ou d’un alcool dans le dioxygène produit uniquement du **dioxyde de carbone** et de l’**eau**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Ajuster l’équation d’une combustion complète">
+
+1. Écrire les réactifs (combustible et $\mathrm{O_2}$) et les produits ($\mathrm{CO_2}$ et $\mathrm{H_2O}$).
+2. Ajuster le **carbone** avec $\mathrm{CO_2}$, puis l’**hydrogène** avec $\mathrm{H_2O}$.
+3. Ajuster l’**oxygène** en dernier avec $\mathrm{O_2}$. Si l’on obtient un coefficient non entier, multiplier tous les coefficients par $2$.
+
+Exemples :
+
+$$
+\mathrm{CH_4 + 2\,O_2 \longrightarrow CO_2 + 2\,H_2O}
+$$
+
+$$
+\mathrm{C_2H_6O + 3\,O_2 \longrightarrow 2\,CO_2 + 3\,H_2O}
+$$
+
+$$
+\mathrm{2\,C_4H_{10} + 13\,O_2 \longrightarrow 8\,CO_2 + 10\,H_2O}
+$$
+
+Pour l’éthanol, ne pas oublier l’oxygène qu’il contient : à droite, il y a $2 \times 2 + 3 = 7$ atomes O, dont $1$ vient de l’éthanol ; il en faut donc $6$, soit $3\,\mathrm{O_2}$.
+
+</Bloc>
+
+<Bloc type="attention" titre="La combustion incomplète">
+
+Quand le dioxygène manque, la combustion est **incomplète** : il se forme aussi du **monoxyde de carbone** $\mathrm{CO}$ et du **carbone** $\mathrm{C}$ (suies, flamme jaune qui noircit les objets). Le monoxyde de carbone est un gaz incolore, inodore et **très toxique** : il empêche le sang de transporter le dioxygène. D’où l’obligation d’aérer les pièces chauffées par combustion et d’entretenir les chaudières.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Une réaction d’oxydo-réduction">
+
+Une combustion est une réaction d’oxydo-réduction : le combustible est le **réducteur**, le dioxygène est l’**oxydant**.
+
+</Bloc>
+
+## L’énergie libérée par une combustion
+
+<Bloc type="definition" titre="Énergie molaire de combustion et pouvoir calorifique">
+
+- L’**énergie molaire de combustion** $E_\text{comb}$ est l’énergie libérée par la combustion complète d’**une mole** de combustible. Elle s’exprime en J·mol⁻¹, le plus souvent en kJ·mol⁻¹.
+- Le **pouvoir calorifique** massique $PC$ est l’énergie libérée par la combustion complète d’**un kilogramme** de combustible, en J·kg⁻¹ (souvent en MJ·kg⁻¹ ou kJ·g⁻¹). Il est relié à l’énergie molaire par $PC = \dfrac{E_\text{comb}}{M}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Énergie libérée">
+
+La combustion complète d’une quantité $n$ (ou d’une masse $m$) de combustible libère l’énergie
+
+$$
+Q = n \times E_\text{comb} = m \times PC
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="L’énergie libérée par le méthane">
+
+L’énergie molaire de combustion du méthane vaut $E_\text{comb} = 802$ kJ·mol⁻¹. La combustion de $1,0$ mol de méthane libère $802$ kJ. Avec $M(\mathrm{CH_4}) = 16,0$ g·mol⁻¹, le pouvoir calorifique vaut $PC = \dfrac{802}{16,0} \approx 50$ kJ·g⁻¹, soit $50$ MJ·kg⁻¹.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Une convention de signe">
+
+Ici, $E_\text{comb}$ est compté positivement : c’est l’énergie **libérée**. Certains manuels utilisent l’énergie molaire de réaction, négative, car le système **cède** de l’énergie au milieu extérieur : pour le méthane, ils écrivent $-802$ kJ·mol⁻¹. Les deux écritures décrivent le même phénomène.
+
+</Bloc>
+
+<Bloc type="methode" titre="Estimer un pouvoir calorifique par l’expérience">
+
+On brûle une masse $m_\text{comb}$ de combustible (bougie, lampe à alcool) sous une canette contenant une masse $m_\text{eau}$ d’eau, dont la température augmente de $\Delta T$. L’énergie reçue par l’eau vaut $Q = m_\text{eau} \times c_\text{eau} \times \Delta T$, avec $c_\text{eau} = 4,18$ J·g⁻¹·°C⁻¹. On estime alors $PC \approx \dfrac{Q}{m_\text{comb}}$. La valeur obtenue est **inférieure** à la valeur des tables : une partie de l’énergie chauffe l’air et la canette, et la combustion est souvent incomplète.
+
+</Bloc>
+
+## Interprétation à l’échelle des liaisons
+
+Au cours d’une combustion, les liaisons des réactifs sont rompues, et de nouvelles liaisons se forment dans les produits.
+
+<Bloc type="definition" titre="Énergie de liaison">
+
+L’**énergie de liaison** $E_\ell$ d’une liaison A–B est l’énergie qu’il faut fournir pour rompre **une mole** de ces liaisons, les espèces étant à l’état gazeux. La même énergie est libérée lorsque la liaison se forme.
+
+</Bloc>
+
+<div class="tableau-defilant">
+
+| Liaison | $\mathrm{C{-}H}$ | $\mathrm{C{-}C}$ | $\mathrm{C{-}O}$ | $\mathrm{O{-}H}$ | $\mathrm{O{=}O}$ | $\mathrm{C{=}O}$ (dans $\mathrm{CO_2}$) |
+| --- | --- | --- | --- | --- | --- | --- |
+| $E_\ell$ (kJ·mol⁻¹) | $415$ | $348$ | $360$ | $463$ | $498$ | $804$ |
+
+</div>
+
+<Bloc type="propriete" titre="Estimer l’énergie molaire de combustion">
+
+Pour une réaction en phase gazeuse,
+
+$$
+E_\text{comb} \approx \sum E_\ell(\text{liaisons formées}) - \sum E_\ell(\text{liaisons rompues})
+$$
+
+La combustion libère de l’énergie parce que les liaisons formées dans $\mathrm{CO_2}$ et $\mathrm{H_2O}$ sont, au total, plus fortes que les liaisons rompues dans le combustible et le dioxygène.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La combustion du méthane">
+
+$\mathrm{CH_4 + 2\,O_2 \longrightarrow CO_2 + 2\,H_2O}$
+
+- Liaisons rompues : $4$ liaisons $\mathrm{C{-}H}$ et $2$ liaisons $\mathrm{O{=}O}$, soit $4 \times 415 + 2 \times 498 = 2\,656$ kJ.
+- Liaisons formées : $2$ liaisons $\mathrm{C{=}O}$ et $4$ liaisons $\mathrm{O{-}H}$, soit $2 \times 804 + 4 \times 463 = 3\,460$ kJ.
+- Bilan : $E_\text{comb} \approx 3\,460 - 2\,656 = 804$ kJ·mol⁻¹, très proche de la valeur mesurée ($802$ kJ·mol⁻¹).
+
+</Bloc>
+
+<SchemaEnergie />
+
+<Bloc type="attention" titre="Une estimation seulement">
+
+Les énergies de liaison sont des valeurs moyennes, valables à l’état gazeux. Le calcul donne une **estimation** : l’écart avec la valeur mesurée peut atteindre quelques pourcents, davantage si une espèce est liquide.
+
+</Bloc>
+
+## Combustions et enjeux de société
+
+<Bloc type="remarque" titre="Le coût en dioxyde de carbone">
+
+Toute combustion d’un combustible carboné produit du dioxyde de carbone, gaz à effet de serre. Brûler $1$ mol de méthane libère $802$ kJ et $1$ mol de $\mathrm{CO_2}$ ; brûler de l’octane libère, pour la même énergie, davantage de $\mathrm{CO_2}$. Les biocarburants (bioéthanol) libèrent eux aussi du $\mathrm{CO_2}$, mais celui-ci a été prélevé dans l’air par les plantes pendant leur croissance. Réduire la consommation de combustibles fossiles est un enjeu majeur face au changement climatique.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Calculer le rendement avec le réactif en excès au lieu du réactif limitant.
+- Oublier que $\eta$ est inférieur ou égal à $1$ : un rendement de $120$ % signale un produit encore humide ou impur.
+- Fermer le haut du réfrigérant, ou faire entrer l’eau par le haut.
+- Oublier l’oxygène contenu dans un alcool en ajustant sa combustion.
+- Confondre énergie molaire (par mole) et pouvoir calorifique (par kilogramme).
+- Inverser le calcul : c’est « formées moins rompues » qui donne l’énergie libérée.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Étapes d’une synthèse | transformation, isolement, purification, analyse |
+| Chauffage à reflux | accélère la transformation sans perte de matière |
+| CCM | même hauteur = même espèce ; une seule tache = pur ; $R_f = \dfrac{d}{D}$ |
+| Température de fusion | une espèce pure fond à une température précise, tabulée |
+| Rendement | $\eta = \dfrac{n_\text{obtenue}}{n_\text{max}}$, $n_\text{max}$ venant du réactif limitant |
+| Combustion complète | combustible + $\mathrm{O_2}$ → $\mathrm{CO_2}$ + $\mathrm{H_2O}$ |
+| Combustion incomplète | forme aussi $\mathrm{CO}$, très toxique, et des suies |
+| Énergie libérée | $Q = n \times E_\text{comb} = m \times PC$ |
+| Énergies de liaison | $E_\text{comb} \approx \sum E_\ell(\text{formées}) - \sum E_\ell(\text{rompues})$ |
+
+</div>

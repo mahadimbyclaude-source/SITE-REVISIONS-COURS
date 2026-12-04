@@ -1,0 +1,35 @@
+---
+// Construction du vecteur variation de vitesse : on reporte v2 et v4 à partir d'un même point ;
+// Δv = v4 − v2 va de l'extrémité de v2 à celle de v4. Pour une chute libre, il est vertical, vers le bas.
+import Schema from '../../Schema.astro';
+
+const O = { x: 250, y: 70 };
+const v2 = { x: 110, y: -40 }; // composantes en px
+const v4 = { x: 110, y: 40 };
+
+const legende = String.raw`Pour construire $\Delta\vec{v} = \vec{v}_4 - \vec{v}_2$, on reporte les deux vecteurs à partir d’un même point : $\Delta\vec{v}$ va de l’extrémité de $\vec{v}_2$ à celle de $\vec{v}_4$, puis on le reporte au point $M_3$. Pour une balle en chute libre, la composante horizontale de la vitesse ne change pas : $\Delta\vec{v}$ est vertical et dirigé vers le bas, comme le poids.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="À partir d’un même point, le vecteur v2, incliné vers le haut, et le vecteur v4, de même composante horizontale mais incliné vers le bas. Le vecteur delta v relie l’extrémité de v2 à celle de v4 : il est vertical et dirigé vers le bas.">
+    <defs>
+      <marker id="mvt-var-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <text x="20" y="30" font-size="12.5" class="s-gras">1. Reporter les vecteurs</text>
+    <text x="20" y="46" font-size="12" class="s-doux">depuis un même point</text>
+    <text x="20" y="130" font-size="12.5" class="s-gras">2. Relier les extrémités</text>
+    <text x="20" y="146" font-size="12" class="s-doux">de v₂ vers v₄ : c’est Δv</text>
+    <circle class="s-point" cx={O.x} cy={O.y + 30} r="3.5"></circle>
+    <line class="s-fleche" x1={O.x} y1={O.y + 30} x2={O.x + v2.x} y2={O.y + 30 + v2.y} marker-end="url(#mvt-var-fleche)" stroke-width="2.2"></line>
+    <line class="s-fleche" x1={O.x} y1={O.y + 30} x2={O.x + v4.x} y2={O.y + 30 + v4.y} marker-end="url(#mvt-var-fleche)" stroke-width="2.2"></line>
+    <line class="s-courbe-2" x1={O.x + v2.x} y1={O.y + 30 + v2.y} x2={O.x + v4.x} y2={O.y + 30 + v4.y - 4} marker-end="url(#mvt-var-fleche)" stroke-width="2.6"></line>
+    <text x={O.x + v2.x - 30} y={O.y + 30 + v2.y - 8} font-size="13" class="s-variable">v<tspan font-size="9.5" dy="3">2</tspan></text>
+    <text x={O.x + v4.x - 30} y={O.y + 30 + v4.y + 18} font-size="13" class="s-variable">v<tspan font-size="9.5" dy="3">4</tspan></text>
+    <text x={O.x + v2.x + 8} y={O.y + 34} font-size="13" class="s-variable">Δv</text>
+    <text x={O.x + v2.x + 8} y={O.y + 50} font-size="11.5" class="s-doux">vertical,</text>
+    <text x={O.x + v2.x + 8} y={O.y + 64} font-size="11.5" class="s-doux">vers le bas</text>
+    <text x="220" y="196" font-size="12" text-anchor="middle" class="s-doux">composantes horizontales égales : seule la composante verticale varie</text>
+  </svg>
+</Schema>

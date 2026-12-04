@@ -1,0 +1,78 @@
+---
+// Spectre d'absorption d'un colorant bleu (type bleu brillant E133) : maximum vers 630 nm.
+// La solution absorbe surtout l'orangé-rouge et paraît bleue (couleur complémentaire).
+import Schema from '../../Schema.astro';
+
+const x0 = 60; // abscisse de 400 nm
+const x1 = 400; // abscisse de 800 nm
+const y0 = 200; // ordonnée de A = 0
+const uy = 140; // pixels pour une unité d'absorbance
+const X = (lambda: number) => x0 + ((lambda - 400) / 400) * (x1 - x0);
+const Y = (a: number) => y0 - a * uy;
+
+const A = (l: number) => 1.0 * Math.exp(-(((l - 630) / 48) ** 2)) + 0.22 * Math.exp(-(((l - 575) / 30) ** 2)) + 0.03;
+const points: string[] = [];
+for (let l = 400; l <= 800; l += 4) points.push(`${X(l).toFixed(1)},${Y(A(l)).toFixed(1)}`);
+const courbe = 'M ' + points.join(' L ');
+
+const arrets: [number, string][] = [
+  [400, '#7a00d9'],
+  [440, '#2a00ff'],
+  [480, '#0080ff'],
+  [500, '#00d5c8'],
+  [530, '#20e020'],
+  [575, '#f2e600'],
+  [600, '#ff9a00'],
+  [640, '#ff2a00'],
+  [700, '#d00000'],
+  [800, '#5a0000'],
+];
+const graduations = [400, 500, 600, 700, 800];
+const graduationsA = [0.5, 1];
+const nombre = (v: number) => String(v).replace('.', ',');
+
+const legende = String.raw`Spectre d’absorption d’une solution de colorant bleu : l’absorbance $A$ est maximale pour $\lambda_{\max} \approx 630$ nm. La solution absorbe surtout l’orangé et le rouge ; elle transmet le reste de la lumière blanche et paraît bleue, la couleur complémentaire de celle qu’elle absorbe.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 262" role="img" aria-label="Courbe de l’absorbance en fonction de la longueur d’onde, de 400 à 800 nm : elle est presque nulle dans le violet et le bleu et passe par un maximum vers 630 nm, dans l’orangé-rouge.">
+    <defs>
+      <marker id="dos-absorption-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+      <linearGradient id="dos-absorption-spectre" x1={x0} x2={x1} y1="0" y2="0" gradientUnits="userSpaceOnUse">
+        {arrets.map(([l, c]) => <stop offset={((l - 400) / 400).toFixed(3)} stop-color={c} />)}
+      </linearGradient>
+    </defs>
+
+    <line class="s-axe" x1={x0} y1={y0} x2="424" y2={y0} marker-end="url(#dos-absorption-axe)"></line>
+    <line class="s-axe" x1={x0} y1={y0} x2={x0} y2="20" marker-end="url(#dos-absorption-axe)"></line>
+    <text x={x0 + 8} y="26" font-size="13" class="s-variable">A</text>
+    {graduationsA.map((g) => (
+      <g>
+        <line class="s-axe" x1={x0 - 5} y1={Y(g)} x2={x0} y2={Y(g)} />
+        <text x={x0 - 9} y={Y(g) + 4} font-size="12" text-anchor="end" class="s-doux">{nombre(g)}</text>
+      </g>
+    ))}
+    <text x={x0 - 9} y={y0 + 4} font-size="12" text-anchor="end" class="s-doux">0</text>
+
+    <rect x={x0} y={y0 + 6} width={x1 - x0} height="14" fill="url(#dos-absorption-spectre)" rx="2"></rect>
+    {graduations.map((g) => (
+      <g>
+        <line class="s-axe" x1={X(g)} y1={y0 + 20} x2={X(g)} y2={y0 + 26} />
+        <text x={X(g)} y={y0 + 40} font-size="12" text-anchor="middle" class="s-doux">{g}</text>
+      </g>
+    ))}
+    <text x="424" y={y0 + 56} font-size="13" text-anchor="end"><tspan class="s-variable">λ</tspan> (nm)</text>
+
+    <line class="s-pointille" x1={X(630)} y1={y0} x2={X(630)} y2={Y(1.06) - 4}></line>
+    <text x={X(630) + 6} y={Y(1.06) - 2} font-size="13" class="s-gras"><tspan class="s-variable">λ</tspan><tspan font-size="10" dy="3">max</tspan><tspan dy="-3"> ≈ 630 nm</tspan></text>
+
+    <path class="s-courbe" d={courbe} fill="none"></path>
+
+    <text x={X(470)} y={Y(0.35)} font-size="12.5" text-anchor="middle" class="s-doux">bleu peu absorbé :</text>
+    <text x={X(470)} y={Y(0.35) + 16} font-size="12.5" text-anchor="middle" class="s-doux">il est transmis</text>
+    <text x={X(735)} y={Y(0.62)} font-size="12.5" text-anchor="middle" class="s-doux">orangé-rouge</text>
+    <text x={X(735)} y={Y(0.62) + 16} font-size="12.5" text-anchor="middle" class="s-doux">très absorbé</text>
+  </svg>
+</Schema>

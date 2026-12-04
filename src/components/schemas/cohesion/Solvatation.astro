@@ -1,0 +1,55 @@
+---
+// Ions hydratés : les molécules d'eau tournent leur oxygène (δ−) vers le cation,
+// et un hydrogène (δ+) vers l'anion.
+import Schema from '../../Schema.astro';
+
+type Eau = { o: [number, number]; h1: [number, number]; h2: [number, number] };
+const rot = (u: [number, number], a: number): [number, number] => [
+  u[0] * Math.cos(a) - u[1] * Math.sin(a),
+  u[0] * Math.sin(a) + u[1] * Math.cos(a),
+];
+const autourCation = (cx: number, cy: number): Eau[] =>
+  Array.from({ length: 6 }, (_, k) => {
+    const t = (k * Math.PI) / 3 + 0.3;
+    const u: [number, number] = [Math.cos(t), Math.sin(t)];
+    const o: [number, number] = [cx + u[0] * 42, cy + u[1] * 42];
+    const a = rot(u, 0.9);
+    const b = rot(u, -0.9);
+    return { o, h1: [o[0] + a[0] * 17, o[1] + a[1] * 17], h2: [o[0] + b[0] * 17, o[1] + b[1] * 17] };
+  });
+const autourAnion = (cx: number, cy: number): Eau[] =>
+  Array.from({ length: 6 }, (_, k) => {
+    const t = (k * Math.PI) / 3 + 0.5;
+    const u: [number, number] = [Math.cos(t), Math.sin(t)];
+    const o: [number, number] = [cx + u[0] * 62, cy + u[1] * 62];
+    const versIon: [number, number] = [-u[0], -u[1]];
+    const b = rot(versIon, 1.82);
+    return { o, h1: [o[0] + versIon[0] * 17, o[1] + versIon[1] * 17], h2: [o[0] + b[0] * 17, o[1] + b[1] * 17] };
+  });
+
+const na = { x: 110, y: 106 };
+const cl = { x: 320, y: 106 };
+const eaux = [...autourCation(na.x, na.y), ...autourAnion(cl.x, cl.y)];
+
+const legende = String.raw`En solution, chaque ion s’entoure de molécules d’eau : c’est la solvatation (ici, l’hydratation). Les molécules d’eau, polaires, tournent leur oxygène $\delta^-$ vers un cation comme $\mathrm{Na^+}$, et un de leurs hydrogènes $\delta^+$ vers un anion comme $\mathrm{Cl^-}$. Ces ions hydratés sont notés $\mathrm{Na^+(aq)}$ et $\mathrm{Cl^-(aq)}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Un ion sodium entouré de six molécules d’eau qui pointent leur oxygène vers lui, et un ion chlorure entouré de six molécules d’eau qui pointent un hydrogène vers lui.">
+    {eaux.map((e) => (
+      <g>
+        <line class="s-trait" x1={e.o[0]} y1={e.o[1]} x2={e.h1[0]} y2={e.h1[1]} stroke-width="3" />
+        <line class="s-trait" x1={e.o[0]} y1={e.o[1]} x2={e.h2[0]} y2={e.h2[1]} stroke-width="3" />
+        <circle class="s-atome-h" cx={e.h1[0]} cy={e.h1[1]} r="6" />
+        <circle class="s-atome-h" cx={e.h2[0]} cy={e.h2[1]} r="6" />
+        <circle class="s-atome-o" cx={e.o[0]} cy={e.o[1]} r="10" />
+      </g>
+    ))}
+    <circle cx={na.x} cy={na.y} r="16" fill="#9a7fd1" stroke="#6a51a3" stroke-width="1.2"></circle>
+    <text x={na.x} y={na.y + 5} font-size="12" text-anchor="middle" class="s-gras">Na⁺</text>
+    <circle cx={cl.x} cy={cl.y} r="26" fill="#7cc47f" stroke="#4a8f4d" stroke-width="1.2"></circle>
+    <text x={cl.x} y={cl.y + 5} font-size="14" text-anchor="middle" class="s-gras">Cl⁻</text>
+    <text x={na.x} y="208" font-size="12.5" text-anchor="middle" class="s-doux">oxygène (δ−) vers le cation</text>
+    <text x={cl.x} y="208" font-size="12.5" text-anchor="middle" class="s-doux">hydrogène (δ+) vers l’anion</text>
+  </svg>
+</Schema>

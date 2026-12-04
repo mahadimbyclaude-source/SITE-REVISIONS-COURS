@@ -1,0 +1,65 @@
+---
+// Polarité : liaison H–Cl polarisée ; CO2 apolaire (charges partielles symétriques) ; H2O polaire.
+import Schema from '../../Schema.astro';
+
+const r = 12;
+const lien = (x1: number, y1: number, x2: number, y2: number, d = 0) => {
+  const l = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / l;
+  const uy = (y2 - y1) / l;
+  return { x1: x1 + ux * r - uy * d, y1: y1 + uy * r + ux * d, x2: x2 - ux * r - uy * d, y2: y2 - uy * r + ux * d };
+};
+
+const O = { x: 375, y: 70 };
+const H1 = { x: 337, y: 104 };
+const H2 = { x: 413, y: 104 };
+const Gplus = { x: 375, y: 104 };
+
+const legende = String.raw`Le chlore, plus électronégatif que l’hydrogène, attire vers lui le doublet de la liaison : il porte une charge partielle $\delta^-$, l’hydrogène une charge $\delta^+$. Dans $\mathrm{CO_2}$, linéaire, les deux liaisons polarisées se compensent : le centre des charges positives et celui des charges négatives sont confondus, la molécule est apolaire. Dans $\mathrm{H_2O}$, coudée, ils sont distincts : la molécule est polaire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 450 200" role="img" aria-label="H–Cl avec delta plus sur H et delta moins sur Cl. CO₂ linéaire avec delta moins sur chaque oxygène et deux delta plus sur le carbone : apolaire. H₂O coudée avec deux delta moins sur l’oxygène et delta plus sur chaque hydrogène : polaire.">
+    <!-- H–Cl -->
+    {[lien(40, 90, 104, 90)].map((s) => <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />)}
+    <text x="40" y="97" font-size="20" text-anchor="middle" class="s-gras">H</text>
+    <text x="106" y="97" font-size="20" text-anchor="middle" class="s-gras">Cl</text>
+    <text x="40" y="66" font-size="15" text-anchor="middle">δ+</text>
+    <text x="106" y="66" font-size="15" text-anchor="middle">δ−</text>
+    <text x="72" y="130" font-size="12" text-anchor="middle" class="s-doux">χ(H) = 2,20 ; χ(Cl) = 3,16</text>
+    <text x="72" y="160" font-size="13" text-anchor="middle" class="s-gras">liaison polarisée</text>
+
+    <!-- CO2 -->
+    {[-3.5, 3.5].map((d) => (
+      <g>
+        <line class="s-trait" x1="199" y1={90 + d} x2="213" y2={90 + d} stroke-width="2" />
+        <line class="s-trait" x1="237" y1={90 + d} x2="251" y2={90 + d} stroke-width="2" />
+      </g>
+    ))}
+    <text x="187" y="97" font-size="20" text-anchor="middle" class="s-gras">O</text>
+    <text x="225" y="97" font-size="20" text-anchor="middle" class="s-gras">C</text>
+    <text x="263" y="97" font-size="20" text-anchor="middle" class="s-gras">O</text>
+    <text x="187" y="66" font-size="15" text-anchor="middle">δ−</text>
+    <text x="225" y="66" font-size="15" text-anchor="middle">2δ+</text>
+    <text x="263" y="66" font-size="15" text-anchor="middle">δ−</text>
+    <circle cx="225" cy="118" r="4" class="s-point"></circle>
+    <text x="225" y="136" font-size="12" text-anchor="middle" class="s-doux">centres des charges + et − confondus</text>
+    <text x="225" y="160" font-size="13" text-anchor="middle" class="s-gras">molécule apolaire</text>
+
+    <!-- H2O -->
+    {[lien(O.x, O.y, H1.x, H1.y), lien(O.x, O.y, H2.x, H2.y)].map((s) => (
+      <line class="s-trait" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke-width="2" />
+    ))}
+    <text x={O.x} y={O.y + 7} font-size="20" text-anchor="middle" class="s-gras">O</text>
+    <text x={H1.x} y={H1.y + 7} font-size="20" text-anchor="middle" class="s-gras">H</text>
+    <text x={H2.x} y={H2.y + 7} font-size="20" text-anchor="middle" class="s-gras">H</text>
+    <text x={O.x} y={O.y - 18} font-size="15" text-anchor="middle">2δ−</text>
+    <text x={H1.x - 18} y={H1.y + 22} font-size="15" text-anchor="middle">δ+</text>
+    <text x={H2.x + 18} y={H2.y + 22} font-size="15" text-anchor="middle">δ+</text>
+    <circle cx={Gplus.x} cy={Gplus.y} r="4" class="s-point"></circle>
+    <line class="s-pointille" x1={Gplus.x} y1={Gplus.y - 6} x2={O.x} y2={O.y + 14}></line>
+    <text x={Gplus.x} y={Gplus.y + 18} font-size="11" text-anchor="middle" class="s-doux">G+</text>
+    <text x={O.x} y="136" font-size="12" text-anchor="middle" class="s-doux">centres des charges distincts</text>
+    <text x={O.x} y="160" font-size="13" text-anchor="middle" class="s-gras">molécule polaire</text>
+  </svg>
+</Schema>

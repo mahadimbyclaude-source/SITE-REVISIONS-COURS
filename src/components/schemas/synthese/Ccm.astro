@@ -1,0 +1,48 @@
+---
+// Chromatographie sur couche mince : plaque révélée avec trois dépôts (référence, produit brut, produit purifié).
+import Schema from '../../Schema.astro';
+
+const x0 = 40; // bord gauche de la plaque
+const larg = 190;
+const yDepot = 226;
+const yFront = 46;
+const depots = [
+  { x: x0 + 40, nom: 'R', taches: [130] },
+  { x: x0 + 95, nom: 'B', taches: [130, 190, 80] },
+  { x: x0 + 150, nom: 'P', taches: [130] },
+];
+const dEspece = yDepot - 130;
+const dFront = yDepot - yFront;
+
+const legende = String.raw`Chromatogramme révélé. R : espèce de référence (pure) ; B : produit brut ; P : produit purifié. Le produit brut contient l’espèce attendue (tache à la même hauteur que R) et deux impuretés ; le produit purifié ne donne plus qu’une tache : il est pur, et c’est bien l’espèce attendue. Le rapport frontal vaut $R_f = \dfrac{d}{D}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 260" role="img" aria-label="Plaque de chromatographie avec ligne de dépôt en bas et front de l’éluant en haut. Dépôt R : une tache. Dépôt B : trois taches, dont une à la hauteur de celle de R. Dépôt P : une seule tache, à la hauteur de celle de R. Les distances d (de la ligne de dépôt à la tache) et D (de la ligne de dépôt au front) sont indiquées.">
+    <defs>
+      <marker id="syn-ccm-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect x={x0} y="22" width={larg} height="226" rx="3" class="s-cadre"></rect>
+    <line class="s-trait" x1={x0 + 8} y1={yDepot} x2={x0 + larg - 8} y2={yDepot} stroke-dasharray="2 4"></line>
+    <line class="s-pointille" x1={x0} y1={yFront} x2={x0 + larg} y2={yFront}></line>
+    {depots.map((d) => (
+      <g>
+        <text x={d.x} y={yDepot + 17} font-size="13" text-anchor="middle" class="s-gras">{d.nom}</text>
+        {d.taches.map((t) => (
+          <ellipse cx={d.x} cy={t} rx="9" ry="6" fill="#7a4fb0" opacity="0.8"></ellipse>
+        ))}
+      </g>
+    ))}
+    <!-- Cotes d et D -->
+    <line class="s-trait" x1={x0 + larg + 18} y1={yDepot} x2={x0 + larg + 18} y2={130} marker-start="url(#syn-ccm-cote)" marker-end="url(#syn-ccm-cote)"></line>
+    <text x={x0 + larg + 26} y={yDepot - dEspece / 2 + 4} font-size="14" class="s-variable">d</text>
+    <line class="s-trait" x1={x0 + larg + 48} y1={yDepot} x2={x0 + larg + 48} y2={yFront} marker-start="url(#syn-ccm-cote)" marker-end="url(#syn-ccm-cote)"></line>
+    <text x={x0 + larg + 56} y={yDepot - dFront / 2 + 4} font-size="14" class="s-variable">D</text>
+    <text x={x0 + larg + 74} y={yFront + 4} font-size="12.5">front de l’éluant</text>
+    <text x={x0 + larg + 74} y={yDepot + 4} font-size="12.5">ligne de dépôt</text>
+    <text x={x0 + larg + 74} y={130} font-size="12" class="s-doux">espèce attendue</text>
+    <text x={x0 + larg + 74} y={146} font-size="12" class="s-doux">même hauteur que R</text>
+  </svg>
+</Schema>

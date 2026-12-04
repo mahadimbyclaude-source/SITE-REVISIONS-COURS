@@ -1,0 +1,48 @@
+---
+// Double périodicité d'une onde sinusoïdale : longueur d'onde (dans l'espace) et période (dans le temps).
+import Schema from '../../Schema.astro';
+
+const x0 = 60;
+const pas = 100; // longueur d'onde ou période, en px
+const pts = (base: number, dephasage: number) =>
+  Array.from({ length: 121 }, (_, i) => {
+    const x = x0 + i * 2.5;
+    return `${x},${(base - 22 * Math.sin(((x - x0) / pas) * 2 * Math.PI + dephasage)).toFixed(1)}`;
+  }).join(' ');
+const crete1 = x0 + pas / 4 - (pas * 0) / (2 * Math.PI);
+
+const legende = String.raw`Une onde sinusoïdale est doublement périodique. **Dans l’espace** (photographie de la corde à un instant donné), le motif se répète tous les $\lambda$ : c’est la **longueur d’onde**. **Dans le temps** (mouvement d’un point donné), le motif se répète toutes les $T$ secondes : c’est la **période**. Pendant une période, l’onde avance d’une longueur d’onde : $\lambda = v\,T = \dfrac{v}{f}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 260" role="img" aria-label="Deux graphiques sinusoïdaux. En haut, l’élongation de la corde en fonction de la position x, à un instant donné : la distance entre deux crêtes successives est la longueur d’onde lambda. En bas, l’élongation d’un point en fonction du temps t : la durée entre deux maximums successifs est la période T.">
+    <defs>
+      <marker id="ond-sin-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="ond-sin-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Dans l'espace -->
+    <text x="10" y="18" font-size="12.5" class="s-gras">à un instant donné</text>
+    <line class="s-axe" x1={x0} y1="78" x2="400" y2="78" marker-end="url(#ond-sin-axe)"></line>
+    <text x="404" y="92" font-size="12.5" class="s-variable">x</text>
+    <polyline class="s-courbe" points={pts(78, 0)}></polyline>
+    <line class="s-pointille" x1={crete1} y1="34" x2={crete1} y2="56"></line>
+    <line class="s-pointille" x1={crete1 + pas} y1="34" x2={crete1 + pas} y2="56"></line>
+    <line class="s-courbe-2" x1={crete1} y1="38" x2={crete1 + pas} y2="38" marker-start="url(#ond-sin-fleche)" marker-end="url(#ond-sin-fleche)" stroke-width="2"></line>
+    <text x={crete1 + pas / 2} y="32" font-size="14" text-anchor="middle" class="s-variable">λ</text>
+    <text x="300" y="120" font-size="11.5" class="s-doux">périodicité spatiale</text>
+    <!-- Dans le temps -->
+    <text x="10" y="150" font-size="12.5" class="s-gras">en un point donné</text>
+    <line class="s-axe" x1={x0} y1="210" x2="400" y2="210" marker-end="url(#ond-sin-axe)"></line>
+    <text x="404" y="224" font-size="12.5" class="s-variable">t</text>
+    <polyline class="s-courbe" points={pts(210, Math.PI / 2)}></polyline>
+    <line class="s-pointille" x1={x0} y1="166" x2={x0} y2="188"></line>
+    <line class="s-pointille" x1={x0 + pas} y1="166" x2={x0 + pas} y2="188"></line>
+    <line class="s-courbe-2" x1={x0} y1="170" x2={x0 + pas} y2="170" marker-start="url(#ond-sin-fleche)" marker-end="url(#ond-sin-fleche)" stroke-width="2"></line>
+    <text x={x0 + pas / 2} y="164" font-size="14" text-anchor="middle" class="s-variable">T</text>
+    <text x="300" y="252" font-size="11.5" class="s-doux">périodicité temporelle</text>
+  </svg>
+</Schema>

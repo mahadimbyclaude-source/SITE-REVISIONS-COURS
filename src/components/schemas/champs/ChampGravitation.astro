@@ -1,0 +1,47 @@
+---
+// Champ de gravitation créé par la Terre : vecteurs dirigés vers le centre, de valeur décroissante avec la distance ;
+// à l'échelle d'une région de petite taille, le champ de pesanteur est quasi uniforme.
+import Schema from '../../Schema.astro';
+
+const cx = 120;
+const cy = 118;
+const R = 46;
+const angles = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4 + Math.PI / 8);
+// Longueur proportionnelle à 1/d², avec 30 px à la surface
+const L = (d: number) => 30 * (R / d) ** 2;
+const distances = [R + 8, 2 * R];
+
+const legende = String.raw`Le champ de gravitation $\vec{\mathcal{G}}$ créé par la Terre est dirigé vers son centre ; sa valeur, $\mathcal{G} = G\,\dfrac{M_\mathrm{T}}{d^2}$, est divisée par $4$ quand la distance $d$ au centre double. À l’échelle d’une région de quelques kilomètres, il est pratiquement uniforme : c’est le champ de pesanteur $\vec{g}$, vertical, dirigé vers le bas, de valeur $g \approx 9,81$ N·kg⁻¹.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 236" role="img" aria-label="À gauche, la Terre entourée de vecteurs dirigés vers son centre : près de la surface ils sont longs, à une distance double ils sont quatre fois plus courts. À droite, un zoom sur une petite région du sol : vecteurs verticaux parallèles et de même longueur, le champ de pesanteur uniforme.">
+    <defs>
+      <marker id="chp-grav-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <circle cx={cx} cy={cy} r={R} fill="#4a8fd9" opacity="0.85"></circle>
+    <path d={`M ${cx - 30},${cy - 18} q 12,-14 26,-4 q 10,10 22,2 q 6,12 -8,20 q -18,6 -26,-6 z`} fill="#6bb36b"></path>
+    <circle class="s-pointille" cx={cx} cy={cy} r={2 * R} fill="none"></circle>
+    {angles.map((a) =>
+      distances.map((d) => {
+        const x1 = cx + (d + L(d)) * Math.cos(a);
+        const y1 = cy + (d + L(d)) * Math.sin(a);
+        const x2 = cx + d * Math.cos(a);
+        const y2 = cy + d * Math.sin(a);
+        return <line class="s-fleche" x1={x1} y1={y1} x2={x2} y2={y2} marker-end="url(#chp-grav-fleche)"></line>;
+      })
+    )}
+    <text x={cx} y="230" font-size="12.5" text-anchor="middle">Terre : champ dirigé vers le centre</text>
+    <text x={cx + 2 * R + 4} y={cy - 2 * R + 14} font-size="11.5" class="s-doux">d = 2 R</text>
+    <!-- Zoom : champ de pesanteur uniforme -->
+    <rect x="270" y="40" width="150" height="140" rx="6" class="s-cadre"></rect>
+    <rect x="270" y="160" width="150" height="20" fill="#9a7b4f" opacity="0.7"></rect>
+    {[296, 330, 364, 398].map((x) =>
+      [56, 104].map((y) => <line class="s-fleche" x1={x} y1={y} x2={x} y2={y + 34} marker-end="url(#chp-grav-fleche)"></line>)
+    )}
+    <text x="345" y="30" font-size="12.5" text-anchor="middle">près du sol : champ uniforme</text>
+    <text x="345" y="200" font-size="13" text-anchor="middle" class="s-variable">g ≈ 9,81 N·kg⁻¹</text>
+  </svg>
+</Schema>

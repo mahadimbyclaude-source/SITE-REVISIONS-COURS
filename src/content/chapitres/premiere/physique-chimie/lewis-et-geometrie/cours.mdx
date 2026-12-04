@@ -1,0 +1,267 @@
+---
+titre: Schémas de Lewis et géométrie des entités
+ordre: 5
+description: Électrons de valence et liaisons covalentes, schémas de Lewis de molécules et d’ions, lacune électronique, géométrie des entités, électronégativité, liaisons polarisées et molécules polaires ou apolaires. Chaque méthode est expliquée pas à pas et illustrée par un schéma.
+---
+
+import SchemaLewis from '../../../../../components/schemas/lewis/Lewis.astro';
+import SchemaGeometrie from '../../../../../components/schemas/lewis/Geometrie.astro';
+import SchemaPolarite from '../../../../../components/schemas/lewis/Polarite.astro';
+
+{/*
+  Chapitre Schémas de Lewis et géométrie (Première, spécialité physique-chimie).
+  Plan : électrons de valence et liaison covalente, méthode du schéma de Lewis (molécules
+  puis ions, lacune électronique), géométrie (répulsion des doublets), électronégativité et
+  liaisons polarisées, molécules polaires ou apolaires, synthèse.
+*/}
+
+## Pourquoi les atomes se lient-ils ?
+
+L’eau est formée de molécules $\mathrm{H_2O}$, jamais $\mathrm{H_3O}$ ni $\mathrm{HO}$. Le dioxyde de carbone est une molécule rectiligne, l’eau une molécule coudée. Ces faits, et bien d’autres propriétés des espèces chimiques (solubilité, température d’ébullition…), s’expliquent par la façon dont les **électrons externes** des atomes s’organisent.
+
+<Bloc type="definition" titre="Électrons de valence">
+
+Les **électrons de valence** d’un atome sont les électrons de sa couche externe. Pour les éléments des trois premières lignes du tableau périodique, leur nombre se lit sur la colonne : $1$ pour la colonne $1$, $2$ pour la colonne $2$, puis de $3$ à $8$ pour les colonnes $13$ à $18$.
+
+</Bloc>
+
+<div class="tableau-defilant">
+
+| Atome | $\mathrm{H}$ | $\mathrm{C}$ | $\mathrm{N}$ | $\mathrm{O}$ | $\mathrm{F}$, $\mathrm{Cl}$ |
+| --- | --- | --- | --- | --- | --- |
+| Colonne | $1$ | $14$ | $15$ | $16$ | $17$ |
+| Électrons de valence | $1$ | $4$ | $5$ | $6$ | $7$ |
+| Liaisons covalentes formées | $1$ | $4$ | $3$ | $2$ | $1$ |
+| Doublets non liants | $0$ | $0$ | $1$ | $2$ | $3$ |
+
+</div>
+
+<Bloc type="propriete" titre="Règles du duet et de l’octet">
+
+Les gaz nobles (colonne $18$) sont particulièrement stables : leur couche externe est saturée. En se liant, les autres atomes tendent à acquérir la même structure :
+
+- l’hydrogène s’entoure de **deux** électrons (un doublet) : c’est la règle du **duet** ;
+- les atomes de carbone, d’azote, d’oxygène, de chlore… s’entourent de **huit** électrons (quatre doublets) : c’est la règle de l’**octet**.
+
+</Bloc>
+
+<Bloc type="definition" titre="Liaison covalente">
+
+Une <Terme id="liaison">liaison covalente</Terme> est la mise en commun d’un **doublet** d’électrons entre deux atomes, chacun apportant en général un électron. Deux atomes peuvent partager un, deux ou trois doublets : liaison simple, double ou triple.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi l’oxygène forme-t-il deux liaisons ?">
+
+L’oxygène a $6$ électrons de valence ; il lui en manque $2$ pour atteindre l’octet. En formant deux liaisons, il « gagne » deux électrons partagés. Ses $4$ autres électrons restent groupés en $2$ doublets non liants. De même, l’azote ($5$ électrons de valence) forme $3$ liaisons et garde $1$ doublet non liant, et le carbone ($4$) forme $4$ liaisons.
+
+</Bloc>
+
+## Établir un schéma de Lewis
+
+<Bloc type="definition" titre="Schéma de Lewis">
+
+Le **schéma de Lewis** d’une entité représente tous ses électrons de valence, regroupés en doublets :
+
+- un **doublet liant** est représenté par un trait entre les deux atomes qu’il lie ;
+- un **doublet non liant** est représenté par un trait accolé au seul atome qui le porte.
+
+</Bloc>
+
+<Bloc type="methode" titre="Établir le schéma de Lewis d’une molécule">
+
+1. Compter le nombre total $n$ d’électrons de valence de la molécule, puis le nombre de doublets $\dfrac{n}{2}$.
+2. Placer les atomes : les hydrogènes à la périphérie, l’atome qui forme le plus de liaisons au centre.
+3. Relier les atomes en respectant le nombre de liaisons de chacun (H : $1$, O : $2$, N : $3$, C : $4$).
+4. Compléter avec des doublets non liants pour que chaque atome respecte l’octet (ou le duet pour H).
+5. Vérifier que le nombre total de doublets dessinés est bien $\dfrac{n}{2}$.
+
+</Bloc>
+
+<SchemaLewis />
+
+<Bloc type="exemple" titre="L’eau et le dioxyde de carbone">
+
+**Eau** $\mathrm{H_2O}$ : $n = 2 \times 1 + 6 = 8$ électrons, soit $4$ doublets. L’oxygène, au centre, forme deux liaisons avec les hydrogènes ($2$ doublets liants) et porte $2$ doublets non liants : il est entouré de $4$ doublets.
+
+**Dioxyde de carbone** $\mathrm{CO_2}$ : $n = 4 + 2 \times 6 = 16$ électrons, soit $8$ doublets. Le carbone doit former $4$ liaisons et chaque oxygène $2$ : on écrit deux **liaisons doubles** $\mathrm{O{=}C{=}O}$ ($4$ doublets liants). Les $4$ doublets restants sont non liants, $2$ sur chaque oxygène.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Liaisons multiples : N₂ et O₂">
+
+$\mathrm{N_2}$ : $10$ électrons, $5$ doublets. Chaque azote forme $3$ liaisons : une **triple liaison** entre les deux atomes, et un doublet non liant sur chacun.
+
+$\mathrm{O_2}$ : $12$ électrons, $6$ doublets. Une liaison double entre les deux oxygènes, et $2$ doublets non liants sur chacun.
+
+</Bloc>
+
+### Le cas des ions
+
+Pour un ion, on tient compte de sa charge : un ion de charge $+q$ a **perdu** $q$ électrons, un ion de charge $-q$ en a **gagné** $q$.
+
+<Bloc type="methode" titre="Établir le schéma de Lewis d’un ion">
+
+1. Compter les électrons de valence des atomes, **retrancher** la charge de l’ion (enlever $1$ électron pour une charge $+1$, en ajouter $1$ pour une charge $-1$).
+2. Construire le schéma comme pour une molécule.
+3. Repérer l’atome qui porte la charge : c’est celui qui a, dans le schéma, un électron de moins (charge $+$) ou de plus (charge $-$) qu’à l’état isolé. Pour ce décompte, chaque doublet non liant compte pour $2$ électrons et chaque doublet liant pour $1$. On entoure la charge et on la place près de cet atome.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Ions oxonium, ammonium et hydroxyde">
+
+- **Ion oxonium** $\mathrm{H_3O^+}$ : $3 + 6 - 1 = 8$ électrons, $4$ doublets. L’oxygène forme $3$ liaisons et garde $1$ doublet non liant ; il « possède » $3 + 2 = 5$ électrons au lieu de $6$ : il porte la charge $+$.
+- **Ion ammonium** $\mathrm{NH_4^+}$ : $4 + 5 - 1 = 8$ électrons, $4$ doublets, tous liants. L’azote « possède » $4$ électrons au lieu de $5$ : il porte la charge $+$.
+- **Ion hydroxyde** $\mathrm{HO^-}$ : $1 + 6 + 1 = 8$ électrons. L’oxygène forme $1$ liaison et porte $3$ doublets non liants ; il « possède » $1 + 6 = 7$ électrons au lieu de $6$ : il porte la charge $-$.
+- **Ions monoatomiques** : $\mathrm{Cl^-}$ porte $4$ doublets non liants ; $\mathrm{O^{2-}}$ aussi ($6 + 2 = 8$ électrons) ; $\mathrm{Na^+}$ a perdu son unique électron de valence et n’a plus aucun doublet sur sa couche externe.
+
+</Bloc>
+
+<Bloc type="definition" titre="Lacune électronique">
+
+Un atome qui, dans un schéma de Lewis, est entouré de moins de doublets que ne le prévoit la règle du duet ou de l’octet possède une **lacune électronique**, représentée par un petit rectangle vide. Exemples : l’ion $\mathrm{H^+}$ n’a aucun électron (une lacune) ; dans $\mathrm{BF_3}$, le bore ne forme que $3$ liaisons et n’est entouré que de $6$ électrons (une lacune).
+
+</Bloc>
+
+<Bloc type="remarque" titre="À quoi sert une lacune ?">
+
+Une lacune peut accueillir un doublet apporté par une autre entité. C’est ainsi que l’ion $\mathrm{H^+}$ se fixe sur un doublet non liant de l’eau pour former l’ion oxonium $\mathrm{H_3O^+}$, ou sur celui de l’ammoniac pour former l’ion ammonium $\mathrm{NH_4^+}$.
+
+</Bloc>
+
+## La géométrie des entités
+
+Le schéma de Lewis est plat, mais les molécules ont une forme dans l’espace. Elle se prévoit à partir des doublets qui entourent l’atome central.
+
+<Bloc type="propriete" titre="Répulsion des doublets">
+
+Les doublets (liants et non liants) qui entourent un atome portent des charges négatives : ils se **repoussent** et s’écartent le plus possible les uns des autres. Une liaison double ou triple compte comme un seul groupe de doublets.
+
+- **Quatre** groupes de doublets se placent vers les sommets d’un **tétraèdre** (angles voisins de $109,5°$).
+- **Deux** groupes se placent de part et d’autre de l’atome, dans le prolongement l’un de l’autre : la molécule est **linéaire**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Prévoir la géométrie d’une entité">
+
+1. Établir le schéma de Lewis.
+2. Compter les groupes de doublets autour de l’atome central, en distinguant liants et non liants.
+3. Nommer la géométrie d’après la position des **atomes** seulement (les doublets non liants occupent une place mais on ne les « voit » pas dans la forme) :
+
+<div class="tableau-defilant">
+
+| Autour de l’atome central | Géométrie | Exemples |
+| --- | --- | --- |
+| $4$ liants, $0$ non liant | tétraédrique | $\mathrm{CH_4}$, $\mathrm{NH_4^+}$ |
+| $3$ liants, $1$ non liant | pyramidale | $\mathrm{NH_3}$, $\mathrm{H_3O^+}$ |
+| $2$ liants, $2$ non liants | coudée | $\mathrm{H_2O}$ |
+| $2$ groupes (liaisons doubles) | linéaire | $\mathrm{CO_2}$ |
+
+</div>
+
+</Bloc>
+
+<SchemaGeometrie />
+
+<Bloc type="remarque" titre="La représentation de Cram">
+
+Pour dessiner une molécule en perspective, on utilise la **représentation de Cram** : un trait simple pour une liaison dans le plan de la feuille, un triangle plein pour une liaison dirigée vers l’avant, un triangle hachuré pour une liaison dirigée vers l’arrière.
+
+Les doublets non liants, plus encombrants, repoussent un peu plus les liaisons : l’angle passe de $109,5°$ dans $\mathrm{CH_4}$ à $107°$ dans $\mathrm{NH_3}$ et $104,5°$ dans $\mathrm{H_2O}$.
+
+</Bloc>
+
+## Électronégativité et liaisons polarisées
+
+<Bloc type="definition" titre="Électronégativité">
+
+L’<Terme id="electronegativite">électronégativité</Terme> $\chi$ d’un élément traduit son aptitude à **attirer vers lui** les électrons d’une liaison covalente. Dans le tableau périodique, elle augmente de gauche à droite sur une ligne et de bas en haut dans une colonne. Le fluor est l’élément le plus électronégatif.
+
+</Bloc>
+
+<div class="tableau-defilant">
+
+| Élément | $\mathrm{H}$ | $\mathrm{C}$ | $\mathrm{N}$ | $\mathrm{O}$ | $\mathrm{F}$ | $\mathrm{Cl}$ | $\mathrm{Na}$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $\chi$ (échelle de Pauling) | $2,20$ | $2,55$ | $3,04$ | $3,44$ | $3,98$ | $3,16$ | $0,93$ |
+
+</div>
+
+<Bloc type="propriete" titre="Liaison polarisée">
+
+Une liaison entre deux atomes A et B est **polarisée** si leurs électronégativités sont assez différentes ; on retient en général $\Delta\chi = |\chi(\mathrm{A}) - \chi(\mathrm{B})| \geqslant 0,4$. L’atome le plus électronégatif attire le doublet liant : il porte une **charge partielle négative** $\delta^-$, l’autre une **charge partielle positive** $\delta^+$.
+
+Exemples : $\mathrm{O{-}H}$ ($\Delta\chi = 1,24$) et $\mathrm{C{-}Cl}$ ($\Delta\chi = 0,61$) sont polarisées ; $\mathrm{C{-}H}$ ($\Delta\chi = 0,35$) est considérée comme non polarisée.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Du covalent à l’ionique">
+
+Plus l’écart d’électronégativité est grand, plus le doublet est attiré par l’un des atomes. Pour un écart très grand, comme entre le sodium et le chlore ($\Delta\chi = 2,23$), l’électron passe entièrement d’un atome à l’autre : il se forme des **ions** $\mathrm{Na^+}$ et $\mathrm{Cl^-}$, et le solide est **ionique**.
+
+</Bloc>
+
+## Molécules polaires et apolaires
+
+Une molécule peut contenir des liaisons polarisées et pourtant ne pas être polaire : tout dépend de sa géométrie.
+
+<Bloc type="propriete" titre="Molécule polaire">
+
+Une molécule est **polaire** si le centre géométrique de ses charges partielles positives **ne coïncide pas** avec celui de ses charges partielles négatives. Sinon, elle est **apolaire**.
+
+Il faut donc deux conditions pour qu’une molécule soit polaire : des liaisons polarisées, et une géométrie qui ne les compense pas.
+
+</Bloc>
+
+<SchemaPolarite />
+
+<Bloc type="methode" titre="Déterminer si une molécule est polaire">
+
+1. Établir le schéma de Lewis et en déduire la géométrie.
+2. Repérer les liaisons polarisées et placer les charges partielles $\delta^+$ et $\delta^-$.
+3. Chercher le centre des charges positives et celui des charges négatives : s’ils sont confondus (molécule symétrique), elle est apolaire ; sinon, elle est polaire.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Quelques molécules">
+
+- $\mathrm{HCl}$ : une seule liaison, polarisée : polaire.
+- $\mathrm{H_2O}$ (coudée) et $\mathrm{NH_3}$ (pyramidale) : liaisons polarisées, géométrie non symétrique : polaires.
+- $\mathrm{CO_2}$ (linéaire) : deux liaisons polarisées opposées, qui se compensent : apolaire.
+- $\mathrm{CH_4}$ : liaisons non polarisées : apolaire.
+- $\mathrm{CCl_4}$ (tétraédrique) : quatre liaisons polarisées identiques, disposées symétriquement : apolaire.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Une expérience qui le montre">
+
+Un filet d’eau qui coule d’une burette est attiré par une règle électrisée par frottement : les molécules d’eau, polaires, s’orientent et sont attirées. Un filet de cyclohexane, formé de molécules apolaires, n’est pas dévié. La polarité expliquera, au chapitre suivant, la cohésion des solides et la solubilité des espèces.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Oublier les doublets non liants dans le schéma de Lewis, ou les oublier dans le décompte des doublets autour de l’atome central.
+- Oublier de retrancher (ou d’ajouter) des électrons pour un ion.
+- Nommer la géométrie en comptant les doublets non liants comme des atomes : $\mathrm{NH_3}$ est pyramidale, pas tétraédrique.
+- Conclure qu’une molécule est polaire dès qu’elle contient une liaison polarisée, sans regarder sa géométrie.
+- Placer $\delta^+$ sur l’atome le plus électronégatif.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Électrons de valence | électrons de la couche externe, lus sur la colonne du tableau |
+| Duet, octet | H s’entoure de $2$ électrons, C, N, O, Cl… de $8$ |
+| Schéma de Lewis | doublets liants (traits entre atomes) et non liants (traits sur un atome) ; $\dfrac{n}{2}$ doublets au total |
+| Ion | retrancher la charge au nombre d’électrons ; placer la charge sur l’atome concerné |
+| Lacune électronique | atome à qui il manque un doublet (rectangle vide) |
+| Géométrie | doublets répartis au maximum : tétraédrique, pyramidale, coudée, linéaire |
+| Liaison polarisée | $\Delta\chi \geqslant 0,4$ ; $\delta^-$ sur l’atome le plus électronégatif |
+| Molécule polaire | centres des charges $\delta^+$ et $\delta^-$ distincts |
+
+</div>

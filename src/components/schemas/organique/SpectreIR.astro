@@ -1,0 +1,69 @@
+---
+// Spectres infrarouges simplifiés de l'éthanol (bande O–H large) et de la propanone (bande C=O fine et intense).
+import Schema from '../../Schema.astro';
+
+const x0 = 46;
+const x1 = 420;
+const X = (s: number) => x0 + ((4000 - s) / 3500) * (x1 - x0);
+type Bande = [number, number, number]; // centre (cm-1), largeur, profondeur (%)
+const courbe = (bandes: Bande[], haut: number, hauteur: number) => {
+  const T = (s: number) => 96 - bandes.reduce((t, [c, w, p]) => t + p * Math.exp(-(((s - c) / w) ** 2)), 0);
+  const pts: string[] = [];
+  for (let s = 4000; s >= 500; s -= 10) pts.push(`${X(s).toFixed(1)},${(haut + ((100 - T(s)) / 100) * hauteur).toFixed(1)}`);
+  return 'M ' + pts.join(' L ');
+};
+
+const ethanol: Bande[] = [
+  [3340, 170, 62],
+  [2970, 40, 45],
+  [2890, 30, 30],
+  [1450, 30, 22],
+  [1380, 25, 18],
+  [1090, 30, 40],
+  [1050, 25, 60],
+  [880, 20, 30],
+];
+const propanone: Bande[] = [
+  [3005, 30, 18],
+  [2920, 30, 12],
+  [1715, 28, 84],
+  [1420, 30, 35],
+  [1360, 22, 45],
+  [1220, 28, 55],
+  [530, 20, 30],
+];
+const graduations = [4000, 3000, 2000, 1500, 1000, 500];
+const p1 = 26;
+const p2 = 130;
+const h = 80;
+
+const legende = String.raw`Spectres infrarouges simplifiés (transmittance en fonction du nombre d’onde, axe gradué de droite à gauche). L’éthanol présente une large bande vers $3\,300$ cm⁻¹, caractéristique de la liaison $\mathrm{O{-}H}$ d’un alcool ; la propanone, une bande fine et intense vers $1\,715$ cm⁻¹, caractéristique de la liaison $\mathrm{C{=}O}$. Les deux présentent les bandes des liaisons $\mathrm{C{-}H}$ vers $2\,900$ cm⁻¹.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Deux spectres infrarouges. Éthanol : large bande O–H vers 3 300 cm⁻¹ et bandes C–H vers 2 900. Propanone : bande C=O intense vers 1 715 cm⁻¹ et bandes C–H vers 3 000, sans bande O–H.">
+    {[p1, p2].map((top) => (
+      <g>
+        <line class="s-axe" x1={x0} y1={top + h} x2={x1} y2={top + h} />
+        <line class="s-axe" x1={x0} y1={top} x2={x0} y2={top + h} />
+        <line class="s-pointille" x1={x0} y1={top + 0.04 * h} x2={x1} y2={top + 0.04 * h} />
+      </g>
+    ))}
+    <path class="s-courbe" d={courbe(ethanol, p1, h)} fill="none"></path>
+    <path class="s-courbe-2" d={courbe(propanone, p2, h)} fill="none"></path>
+    <text x={x1} y={p1 + 12} font-size="13" text-anchor="end" class="s-gras">éthanol</text>
+    <text x={x1} y={p2 + 12} font-size="13" text-anchor="end" class="s-gras">propanone</text>
+    <text x={X(3340)} y={p1 + h - 10} font-size="12" text-anchor="middle">O–H</text>
+    <text x={X(2900) + 18} y={p1 + 54} font-size="11.5" class="s-doux">C–H</text>
+    <text x={X(1715) + 8} y={p2 + h - 4} font-size="12">C=O</text>
+    <text x={X(2960) + 14} y={p2 + 30} font-size="11.5" class="s-doux">C–H</text>
+    {graduations.map((g) => (
+      <g>
+        <line class="s-axe" x1={X(g)} y1={p2 + h} x2={X(g)} y2={p2 + h + 5} />
+        <text x={X(g)} y={p2 + h + 18} font-size="11.5" text-anchor="middle" class="s-doux">{g}</text>
+      </g>
+    ))}
+    <text x={x1} y="246" font-size="12" text-anchor="end">nombre d’onde (cm⁻¹)</text>
+    <text x={x0 + 4} y={p1 - 6} font-size="11.5" class="s-doux">transmittance</text>
+  </svg>
+</Schema>

@@ -1,0 +1,211 @@
+---
+titre: Structure des molécules organiques
+ordre: 7
+description: Formules brute, développée et semi-développée, squelette carboné saturé, groupes caractéristiques et familles (alcools, aldéhydes, cétones, acides carboxyliques), nomenclature, identification des groupes par spectroscopie infrarouge. Chaque méthode est expliquée pas à pas et illustrée par un schéma.
+---
+
+import SchemaFormules from '../../../../../components/schemas/organique/Formules.astro';
+import SchemaGroupes from '../../../../../components/schemas/organique/Groupes.astro';
+import SchemaSpectreIR from '../../../../../components/schemas/organique/SpectreIR.astro';
+
+{/*
+  Chapitre Structure des molécules organiques (Première, spécialité physique-chimie).
+  Plan : molécules organiques et formules, squelette carboné et alcanes, groupes caractéristiques
+  et familles, nomenclature (alcanes, alcools, aldéhydes, cétones, acides), isomères,
+  spectroscopie infrarouge, synthèse.
+*/}
+
+## Qu’est-ce qu’une molécule organique ?
+
+Les sucres, les graisses, les médicaments, les plastiques, les arômes… sont formés de **molécules organiques** : des molécules construites autour d’une **chaîne d’atomes de carbone**, liés entre eux et à des atomes d’hydrogène, avec parfois des atomes d’oxygène, d’azote, de chlore…
+
+Le carbone forme $4$ liaisons, l’hydrogène $1$, l’oxygène $2$ : ces règles, vues avec les schémas de Lewis, suffisent pour construire et vérifier toutes les formules de ce chapitre.
+
+## Écrire la formule d’une molécule
+
+<Bloc type="definition" titre="Trois types de formules">
+
+- La **formule brute** indique la nature et le nombre de chaque atome : $\mathrm{C_2H_6O}$.
+- La **formule développée** représente tous les atomes et toutes les liaisons.
+- La **formule semi-développée** représente toutes les liaisons, **sauf** celles qui concernent les atomes d’hydrogène, regroupés avec l’atome qui les porte : $\mathrm{CH_3{-}CH_2{-}OH}$.
+
+</Bloc>
+
+<SchemaFormules />
+
+<Bloc type="remarque" titre="Pourquoi la formule brute ne suffit-elle pas ?">
+
+La formule $\mathrm{C_2H_6O}$ correspond à deux molécules différentes : l’éthanol $\mathrm{CH_3{-}CH_2{-}OH}$, liquide qui bout à $78$ °C, et le méthoxyméthane $\mathrm{CH_3{-}O{-}CH_3}$, gaz qui bout à $-24$ °C. Des molécules de même formule brute mais de formules semi-développées différentes sont des **isomères**. Leurs propriétés diffèrent : il faut connaître l’enchaînement des atomes, que donne la formule semi-développée.
+
+</Bloc>
+
+<Bloc type="methode" titre="Passer d’une formule semi-développée à la formule brute">
+
+Compter les atomes de chaque élément, groupe par groupe. Par exemple, $\mathrm{CH_3{-}CH(OH){-}CH_3}$ contient $3$ C, $3 + 1 + 1 + 3 = 8$ H et $1$ O : $\mathrm{C_3H_8O}$.
+
+Pour vérifier une formule semi-développée, contrôler que chaque carbone forme bien $4$ liaisons (en comptant les hydrogènes qu’il porte).
+
+</Bloc>
+
+## Le squelette carboné
+
+<Bloc type="definition" titre="Chaîne carbonée saturée">
+
+L’enchaînement des atomes de carbone forme le **squelette carboné** de la molécule. Il est :
+
+- **saturé** si les atomes de carbone ne sont liés entre eux que par des liaisons simples ;
+- **linéaire** si chaque carbone est lié à au plus deux autres carbones ;
+- **ramifié** si au moins un carbone est lié à trois ou quatre autres carbones.
+
+</Bloc>
+
+<Bloc type="definition" titre="Alcanes">
+
+Les **alcanes** sont les molécules formées uniquement de carbone et d’hydrogène, à chaîne saturée. Leur formule brute est $\mathrm{C}_n\mathrm{H}_{2n+2}$. Leur nom se termine par **-ane**, précédé d’un préfixe qui indique le nombre d’atomes de carbone de la chaîne :
+
+<div class="tableau-defilant">
+
+| Nombre de C | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Préfixe | méth- | éth- | prop- | but- | pent- | hex- |
+| Alcane | méthane $\mathrm{CH_4}$ | éthane $\mathrm{C_2H_6}$ | propane $\mathrm{C_3H_8}$ | butane $\mathrm{C_4H_{10}}$ | pentane $\mathrm{C_5H_{12}}$ | hexane $\mathrm{C_6H_{14}}$ |
+
+</div>
+
+</Bloc>
+
+<Bloc type="methode" titre="Nommer un alcane ramifié">
+
+1. Repérer la **chaîne principale** : la plus longue chaîne de carbones. Elle donne le nom de base.
+2. Repérer les **ramifications** (groupes alkyle) : $\mathrm{{-}CH_3}$ méthyle, $\mathrm{{-}CH_2{-}CH_3}$ éthyle.
+3. Numéroter la chaîne principale de façon que les ramifications portent les **plus petits numéros**.
+4. Écrire le nom : numéro, tiret, nom de la ramification sans le « e » final, puis nom de la chaîne principale. Pour deux ramifications identiques, utiliser « di » : $2,3$-diméthylbutane.
+
+Exemple : $\mathrm{CH_3{-}CH(CH_3){-}CH_2{-}CH_3}$ a une chaîne principale de $4$ carbones (butane) et un méthyle sur le carbone $2$ : c’est le **2-méthylbutane**.
+
+</Bloc>
+
+## Groupes caractéristiques et familles
+
+<Bloc type="definition" titre="Groupe caractéristique">
+
+Un <Terme id="groupe-carac">groupe caractéristique</Terme> est un groupe d’atomes contenant au moins un atome autre que C et H (souvent O), fixé sur la chaîne carbonée. Il donne à la molécule des propriétés communes à toute une **famille fonctionnelle**.
+
+</Bloc>
+
+<SchemaGroupes />
+
+<div class="tableau-defilant">
+
+| Famille | Groupe caractéristique | Écriture | Terminaison du nom |
+| --- | --- | --- | --- |
+| Alcool | hydroxyle | $\mathrm{{-}OH}$ sur un carbone saturé | -ol |
+| Aldéhyde | carbonyle en bout de chaîne | $\mathrm{{-}CHO}$ | -al |
+| Cétone | carbonyle dans la chaîne | $\mathrm{{-}CO{-}}$ (C lié à deux C) | -one |
+| Acide carboxylique | carboxyle | $\mathrm{{-}COOH}$ | acide …-oïque |
+
+</div>
+
+<Bloc type="attention" titre="Ne pas confondre">
+
+- Le groupe carboxyle $\mathrm{{-}COOH}$ contient un $\mathrm{C{=}O}$ et un $\mathrm{{-}OH}$ portés **par le même carbone** : ce n’est ni un alcool, ni une cétone, mais un acide carboxylique.
+- Dans $\mathrm{{-}CHO}$, il n’y a pas de groupe $\mathrm{{-}OH}$ : l’hydrogène est lié au carbone, et l’oxygène au carbone par une liaison double.
+
+</Bloc>
+
+## Nommer une molécule à un groupe caractéristique
+
+<Bloc type="methode" titre="Nommer une molécule à partir de sa formule semi-développée">
+
+1. Identifier le groupe caractéristique, donc la famille.
+2. Repérer la chaîne principale : la plus longue chaîne de carbones **contenant le carbone du groupe caractéristique**.
+3. La numéroter pour que le carbone du groupe caractéristique ait le **plus petit numéro**.
+4. Construire le nom : nom de l’alcane correspondant, sans le « e » final, puis indice de position et terminaison de la famille ; les ramifications se placent devant.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une molécule de chaque famille">
+
+- $\mathrm{CH_3{-}CH_2{-}CH_2{-}OH}$ : alcool, chaîne de $3$ carbones, $\mathrm{{-}OH}$ sur le carbone $1$ : **propan-1-ol**.
+- $\mathrm{CH_3{-}CH(OH){-}CH_3}$ : $\mathrm{{-}OH}$ sur le carbone $2$ : **propan-2-ol**.
+- $\mathrm{CH_3{-}CH_2{-}CHO}$ : aldéhyde à $3$ carbones : **propanal**. Le groupe $\mathrm{{-}CHO}$ est toujours en bout de chaîne (carbone $1$) : on n’écrit pas d’indice.
+- $\mathrm{CH_3{-}CO{-}CH_2{-}CH_3}$ : cétone à $4$ carbones, $\mathrm{C{=}O}$ sur le carbone $2$ : **butan-2-one**. Pour la propanone, la seule position possible est $2$ : on n’écrit pas l’indice.
+- $\mathrm{CH_3{-}CH_2{-}COOH}$ : acide à $3$ carbones (le carbone du groupe compte) : **acide propanoïque**.
+- $\mathrm{CH_3{-}CH(CH_3){-}CH_2{-}OH}$ : chaîne de $3$ carbones qui contient le carbone portant $\mathrm{{-}OH}$, numérotée à partir de ce carbone ; un méthyle sur le carbone $2$ : **2-méthylpropan-1-ol**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Écrire la formule à partir du nom">
+
+1. Le nom de base donne le nombre de carbones de la chaîne principale : les écrire en ligne et les numéroter.
+2. La terminaison et l’indice donnent le groupe caractéristique et sa position ; les préfixes donnent les ramifications.
+3. Compléter chaque carbone avec des hydrogènes pour qu’il forme $4$ liaisons.
+
+Exemple : la **pentan-3-one** a $5$ carbones et un $\mathrm{C{=}O}$ sur le carbone $3$ : $\mathrm{CH_3{-}CH_2{-}CO{-}CH_2{-}CH_3}$.
+
+</Bloc>
+
+## Identifier un groupe par spectroscopie infrarouge
+
+Les liaisons d’une molécule vibrent comme de petits ressorts. Chaque type de liaison absorbe le rayonnement infrarouge à des fréquences qui lui sont propres : le spectre infrarouge révèle donc les liaisons présentes, et par là les groupes caractéristiques.
+
+<Bloc type="definition" titre="Spectre infrarouge">
+
+Un **spectre infrarouge** (IR) représente la **transmittance** $T$ (pourcentage de rayonnement transmis) en fonction du **nombre d’onde** $\sigma = \dfrac{1}{\lambda}$, exprimé en cm⁻¹. L’axe des nombres d’onde est gradué de droite à gauche, de $4\,000$ à $500$ cm⁻¹ environ. Une absorption se traduit par une **bande** dirigée vers le bas.
+
+</Bloc>
+
+<div class="tableau-defilant">
+
+| Liaison | Nombre d’onde (cm⁻¹) | Aspect de la bande |
+| --- | --- | --- |
+| $\mathrm{O{-}H}$ d’un alcool | $3\,200$ à $3\,400$ | forte, **large** |
+| $\mathrm{O{-}H}$ d’un acide carboxylique | $2\,500$ à $3\,200$ | forte, **très large** |
+| $\mathrm{C{-}H}$ | $2\,800$ à $3\,000$ | moyenne à forte, plusieurs bandes fines |
+| $\mathrm{C{=}O}$ (aldéhyde, cétone, acide) | $1\,650$ à $1\,750$ | forte, **fine** |
+
+</div>
+
+<SchemaSpectreIR />
+
+<Bloc type="methode" titre="Exploiter un spectre infrarouge">
+
+1. Ne regarder que la zone au-dessus de $1\,500$ cm⁻¹ : en dessous (« empreinte digitale »), les bandes sont nombreuses et difficiles à attribuer.
+2. Chercher une bande forte et fine vers $1\,700$ cm⁻¹ : liaison $\mathrm{C{=}O}$.
+3. Chercher une bande large au-dessus de $3\,000$ cm⁻¹ : liaison $\mathrm{O{-}H}$ d’un alcool ; une bande très large qui descend jusqu’à $2\,500$ cm⁻¹ : $\mathrm{O{-}H}$ d’un acide.
+4. Conclure : $\mathrm{O{-}H}$ seul → alcool ; $\mathrm{C{=}O}$ seul → aldéhyde ou cétone ; $\mathrm{C{=}O}$ et $\mathrm{O{-}H}$ très large → acide carboxylique.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi la bande O–H est-elle large ?">
+
+Dans un alcool liquide, les groupes $\mathrm{{-}OH}$ sont unis par des **liaisons hydrogène**, plus ou moins fortes selon les molécules : chaque liaison $\mathrm{O{-}H}$ vibre à une fréquence un peu différente, et les bandes se superposent en une bande large. Dans un acide carboxylique, les liaisons hydrogène sont encore plus fortes, et la bande encore plus large.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Oublier de compter le carbone du groupe $\mathrm{{-}COOH}$ ou $\mathrm{{-}CHO}$ dans la chaîne principale.
+- Numéroter la chaîne à partir de la ramification au lieu du groupe caractéristique.
+- Confondre aldéhyde et cétone : regarder si le carbone du $\mathrm{C{=}O}$ est en bout de chaîne.
+- Lire un spectre infrarouge de gauche à droite comme un axe ordinaire : les grands nombres d’onde sont à gauche.
+- Conclure à la présence d’un alcool à cause d’une bande vers $3\,000$ cm⁻¹ fine : ce sont des liaisons $\mathrm{C{-}H}$.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Formules | brute (atomes), développée (toutes les liaisons), semi-développée (liaisons sauf avec H) |
+| Isomères | même formule brute, formules semi-développées différentes |
+| Alcanes | $\mathrm{C}_n\mathrm{H}_{2n+2}$, chaîne saturée, terminaison -ane |
+| Alcool | $\mathrm{{-}OH}$, -ol (propan-2-ol) |
+| Aldéhyde | $\mathrm{{-}CHO}$ en bout de chaîne, -al (propanal) |
+| Cétone | $\mathrm{{-}CO{-}}$ dans la chaîne, -one (butan-2-one) |
+| Acide carboxylique | $\mathrm{{-}COOH}$, acide …-oïque (acide propanoïque) |
+| Infrarouge | $\mathrm{C{=}O}$ fine vers $1\,700$ ; $\mathrm{O{-}H}$ large vers $3\,300$ (alcool), très large de $2\,500$ à $3\,200$ (acide) |
+
+</div>

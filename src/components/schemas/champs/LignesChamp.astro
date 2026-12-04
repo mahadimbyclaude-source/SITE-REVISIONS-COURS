@@ -1,0 +1,54 @@
+---
+// Lignes du champ électrostatique créé par une charge ponctuelle positive (radiales, sortantes)
+// et par une charge négative (radiales, entrantes), avec un vecteur champ dont la valeur diminue avec la distance.
+import Schema from '../../Schema.astro';
+
+const centres = [
+  { cx: 110, signe: '+', sortant: true },
+  { cx: 330, signe: '−', sortant: false },
+];
+const cy = 112;
+const angles = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
+const r1 = 24;
+const r2 = 92;
+const pt = (cx: number, a: number, r: number) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+
+const legende = String.raw`Lignes de champ électrostatique d’une charge ponctuelle : elles sont radiales, orientées vers l’extérieur pour une charge positive et vers la charge pour une charge négative. En chaque point, le vecteur champ $\vec{E}$ est tangent à la ligne de champ ; sa valeur diminue quand on s’éloigne de la charge.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 236" role="img" aria-label="À gauche, une charge positive d’où partent douze lignes de champ radiales orientées vers l’extérieur. À droite, une charge négative vers laquelle convergent douze lignes de champ. Sur une ligne, deux vecteurs champ sont tracés : le plus proche de la charge est le plus long.">
+    <defs>
+      <marker id="chp-lignes-fleche" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="chp-lignes-vecteur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {centres.map((c) => (
+      <g>
+        {angles.map((a) => {
+          const [x1, y1] = pt(c.cx, a, r1);
+          const [x2, y2] = pt(c.cx, a, r2);
+          const [xm, ym] = pt(c.cx, a, c.sortant ? 62 : 54);
+          const [xm2, ym2] = pt(c.cx, a, c.sortant ? 64 : 52);
+          return (
+            <g>
+              <line class="s-trait" x1={x1} y1={y1} x2={x2} y2={y2} stroke-width="1.2"></line>
+              <line x1={xm} y1={ym} x2={xm2} y2={ym2} stroke="none" marker-end="url(#chp-lignes-fleche)"></line>
+            </g>
+          );
+        })}
+        <circle cx={c.cx} cy={cy} r="15" fill={c.signe === '+' ? '#d9534f' : '#3a7bd5'}></circle>
+        <text x={c.cx} y={cy + 6} font-size="18" text-anchor="middle" fill="#fff" font-weight="700">{c.signe}</text>
+      </g>
+    ))}
+    <!-- Vecteurs champ sur une ligne horizontale de la charge positive -->
+    <line class="s-fleche" x1="140" y1="104" x2="176" y2="104" marker-end="url(#chp-lignes-vecteur)" stroke-width="2.4"></line>
+    <line class="s-fleche" x1="190" y1="104" x2="204" y2="104" marker-end="url(#chp-lignes-vecteur)" stroke-width="2.4"></line>
+    <text x="150" y="96" font-size="13" class="s-variable">E</text>
+    <text x="110" y="226" font-size="12.5" text-anchor="middle">charge positive</text>
+    <text x="330" y="226" font-size="12.5" text-anchor="middle">charge négative</text>
+  </svg>
+</Schema>

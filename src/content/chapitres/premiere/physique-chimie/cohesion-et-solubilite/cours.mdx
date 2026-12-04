@@ -1,0 +1,280 @@
+---
+titre: Cohésion, dissolution et solubilité
+ordre: 6
+description: Cohésion des solides ioniques et moléculaires, interactions de Van der Waals et liaison hydrogène, dissolution d’un solide ionique et concentration des ions, solubilité dans différents solvants, extraction liquide-liquide, savons et espèces amphiphiles. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaCristal from '../../../../../components/schemas/cohesion/Cristal.astro';
+import SchemaLiaisonH from '../../../../../components/schemas/cohesion/LiaisonHydrogene.astro';
+import SchemaSolvatation from '../../../../../components/schemas/cohesion/Solvatation.astro';
+import SchemaAmpoule from '../../../../../components/schemas/cohesion/Ampoule.astro';
+import SchemaMicelle from '../../../../../components/schemas/cohesion/Micelle.astro';
+
+{/*
+  Chapitre Cohésion, dissolution et solubilité (Première, spécialité physique-chimie).
+  Plan : cohésion des solides ioniques, interactions entre molécules (Van der Waals, liaison
+  hydrogène), dissolution d'un solide ionique (dissociation, solvatation, équation, concentrations
+  des ions), solubilité et choix d'un solvant, extraction liquide-liquide, savons, synthèse.
+*/}
+
+## Qu’est-ce qui tient un solide ?
+
+Le sel fond à $801$ °C, la glace à $0$ °C, le diiode se sublime dès qu’on le chauffe un peu. Pour faire fondre ou bouillir une espèce, il faut séparer ses entités : plus elles s’attirent, plus il faut d’énergie, et plus les températures de changement d’état sont élevées. La **cohésion** d’un solide est due aux interactions entre ses entités. Leur nature dépend de ces entités : ions ou molécules.
+
+## Les solides ioniques
+
+<Bloc type="definition" titre="Solide ionique">
+
+Un **solide ionique** (ou cristal ionique) est un empilement régulier de cations et d’anions. Il est électriquement neutre : sa formule, dite **statistique**, indique les proportions des ions qui assurent cette neutralité. Exemples : $\mathrm{NaCl}$ (ions $\mathrm{Na^+}$ et $\mathrm{Cl^-}$), $\mathrm{CaCl_2}$ (un ion $\mathrm{Ca^{2+}}$ pour deux ions $\mathrm{Cl^-}$), $\mathrm{Al_2O_3}$ (deux ions $\mathrm{Al^{3+}}$ pour trois ions $\mathrm{O^{2-}}$).
+
+</Bloc>
+
+<SchemaCristal />
+
+<Bloc type="propriete" titre="Cohésion d’un solide ionique">
+
+La cohésion d’un solide ionique est assurée par l’**interaction électrostatique** entre les ions : deux charges de signes opposés s’attirent, deux charges de même signe se repoussent, d’autant plus fort qu’elles sont proches. Dans le cristal, chaque ion est entouré d’ions de charge opposée : les attractions l’emportent.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi les solides ioniques fondent-ils si haut ?">
+
+L’interaction électrostatique entre ions est intense : il faut beaucoup d’énergie pour désorganiser le cristal. Le chlorure de sodium fond à $801$ °C, l’oxyde de magnésium $\mathrm{MgO}$ (ions $\mathrm{Mg^{2+}}$ et $\mathrm{O^{2-}}$, deux fois plus chargés) à plus de $2\,800$ °C.
+
+</Bloc>
+
+## Les interactions entre molécules
+
+Dans un solide moléculaire (glace, diiode, sucre…), les molécules sont électriquement neutres. Elles s’attirent pourtant, par des interactions plus faibles que l’interaction entre ions.
+
+<Bloc type="definition" titre="Interactions de Van der Waals">
+
+Les **interactions de Van der Waals** sont des attractions de nature électrique qui s’exercent entre **toutes** les molécules, polaires ou non, quand elles sont très proches. Elles sont d’autant plus intenses que :
+
+- les molécules sont **polaires** (leurs charges partielles s’attirent) ;
+- les molécules sont **grosses** (elles ont plus d’électrons, dont la répartition peut se déformer).
+
+</Bloc>
+
+<Bloc type="exemple" titre="La taille compte">
+
+Les dihalogènes sont des molécules apolaires de plus en plus grosses : le difluor $\mathrm{F_2}$ bout à $-188$ °C, le dichlore $\mathrm{Cl_2}$ à $-34$ °C, le dibrome $\mathrm{Br_2}$ à $59$ °C ; le diiode $\mathrm{I_2}$ est solide à température ambiante. De même, chez les alcanes, le méthane ($\mathrm{CH_4}$) bout à $-161$ °C et le butane ($\mathrm{C_4H_{10}}$) vers $0$ °C.
+
+</Bloc>
+
+<Bloc type="definition" titre="Liaison hydrogène">
+
+Une **liaison hydrogène** s’établit entre un atome d’hydrogène lié à un atome très électronégatif (O, N ou F), donc porteur d’une charge $\delta^+$, et un doublet non liant d’un atome très électronégatif (O, N ou F) d’une autre molécule. Elle est plus forte que les interactions de Van der Waals, mais beaucoup plus faible qu’une liaison covalente.
+
+</Bloc>
+
+<SchemaLiaisonH />
+
+<Bloc type="exemple" titre="L’eau, une exception qui s’explique">
+
+$\mathrm{H_2O}$ et $\mathrm{H_2S}$ ont des molécules de même forme, et celle de $\mathrm{H_2S}$ est plus grosse. Pourtant l’eau bout à $100$ °C, et $\mathrm{H_2S}$ à $-60$ °C. La différence vient des **liaisons hydrogène** : chaque molécule d’eau peut en former jusqu’à quatre avec ses voisines, alors que $\mathrm{H_2S}$ n’en forme pas (le soufre est trop peu électronégatif).
+
+</Bloc>
+
+<Bloc type="remarque" titre="La glace flotte">
+
+Dans la glace, chaque molécule d’eau est liée à quatre voisines par des liaisons hydrogène, dans une structure régulière et aérée. Quand la glace fond, cette structure s’effondre en partie et les molécules se rapprochent : l’eau liquide est plus dense que la glace, ce qui est très rare.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Comparer des températures de changement d’état">
+
+Plus les interactions entre entités sont fortes, plus les températures de fusion et d’ébullition sont élevées :
+
+$$
+\text{Van der Waals (molécules apolaires)} < \text{Van der Waals (polaires)} < \text{liaisons hydrogène} < \text{interactions entre ions}.
+$$
+
+À type d’interaction égal, la plus grosse molécule a les températures de changement d’état les plus élevées.
+
+</Bloc>
+
+## Dissoudre un solide ionique dans l’eau
+
+Le sel « disparaît » dans l’eau : les ions quittent le cristal et se dispersent dans la solution. L’eau en est capable parce que ses molécules sont **polaires**.
+
+<Bloc type="propriete" titre="Les trois étapes de la dissolution">
+
+1. **Dissociation** : les molécules d’eau, polaires, s’intercalent entre les ions et affaiblissent leurs attractions ; les ions se séparent du cristal.
+2. **Solvatation** (ou **hydratation** quand le solvant est l’eau) : chaque ion s’entoure de molécules d’eau, orientées selon sa charge.
+3. **Dispersion** : les ions hydratés se répartissent uniformément dans la solution.
+
+</Bloc>
+
+<SchemaSolvatation />
+
+<Bloc type="methode" titre="Écrire l’équation de dissolution">
+
+Écrire le solide ionique avec l’indication $(\mathrm{s})$ à gauche, les ions hydratés avec l’indication $(\mathrm{aq})$ à droite, et ajuster pour conserver les éléments et les charges.
+
+$$
+\mathrm{NaCl(s)} \to \mathrm{Na^+(aq)} + \mathrm{Cl^-(aq)}
+$$
+
+$$
+\mathrm{CaCl_2(s)} \to \mathrm{Ca^{2+}(aq)} + 2\,\mathrm{Cl^-(aq)}
+$$
+
+$$
+\mathrm{Al_2(SO_4)_3(s)} \to 2\,\mathrm{Al^{3+}(aq)} + 3\,\mathrm{SO_4^{2-}(aq)}
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Concentration des ions">
+
+On dissout une quantité $n$ de solide dans un volume $V$ de solution. La concentration **apportée** en soluté est $C = \dfrac{n}{V}$. D’après l’équation de dissolution, chaque ion a une concentration égale à $C$ multipliée par son coefficient. Pour $\mathrm{CaCl_2}$ :
+
+$$
+[\mathrm{Ca^{2+}}] = C
+\qquad
+[\mathrm{Cl^-}] = 2\,C
+$$
+
+La notation $[\mathrm{X}]$ désigne la concentration effective de l’ion $\mathrm{X}$ dans la solution.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une solution de chlorure de calcium">
+
+On dissout $m = 1,11$ g de chlorure de calcium $\mathrm{CaCl_2}$ ($M = 111$ g·mol⁻¹) dans de l’eau, pour obtenir $V = 200$ mL de solution.
+
+$$
+n = \frac{1,11}{111} = 1,00 \times 10^{-2}\ \text{mol}
+\qquad
+C = \frac{1,00 \times 10^{-2}}{0,200} = 5,00 \times 10^{-2}\ \text{mol·L}^{-1}
+$$
+
+$$
+[\mathrm{Ca^{2+}}] = 5,00 \times 10^{-2}\ \text{mol·L}^{-1}
+\qquad
+[\mathrm{Cl^-}] = 2 \times 5,00 \times 10^{-2} = 0,100\ \text{mol·L}^{-1}.
+$$
+
+La solution reste électriquement neutre : $2 \times [\mathrm{Ca^{2+}}] = [\mathrm{Cl^-}]$.
+
+</Bloc>
+
+## Solubilité et choix d’un solvant
+
+<Bloc type="definition" titre="Solubilité">
+
+La **solubilité** $s$ d’une espèce dans un solvant est la masse maximale de cette espèce que l’on peut dissoudre dans un litre de solvant, à une température donnée. Elle s’exprime en g·L⁻¹. Au-delà, la solution est **saturée** : le solide ajouté ne se dissout plus.
+
+</Bloc>
+
+<Bloc type="propriete" titre="« Qui se ressemble s’assemble »">
+
+Une espèce se dissout bien dans un solvant si les interactions entre ses entités et celles du solvant sont fortes, comparables à celles qu’elles ont entre elles :
+
+- les espèces **ioniques** et **polaires** sont en général solubles dans les solvants **polaires** (eau, éthanol) ;
+- les espèces **apolaires** sont solubles dans les solvants **apolaires** (cyclohexane, huiles) et peu solubles dans l’eau ;
+- la possibilité de former des **liaisons hydrogène** avec le solvant augmente beaucoup la solubilité (sucre, éthanol dans l’eau).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le diiode et le sel">
+
+Le diiode, apolaire, est très peu soluble dans l’eau ($0,3$ g·L⁻¹) mais bien plus soluble dans le cyclohexane, apolaire ($28$ g·L⁻¹). Le chlorure de sodium, ionique, est très soluble dans l’eau ($360$ g·L⁻¹) et pratiquement insoluble dans le cyclohexane.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Liquides miscibles ou non">
+
+Deux liquides sont **miscibles** s’ils se mélangent en toutes proportions en une seule phase (eau et éthanol, qui forment des liaisons hydrogène entre eux). Sinon, ils forment deux phases (eau et huile, eau et cyclohexane) : la moins dense surnage.
+
+</Bloc>
+
+## L’extraction liquide-liquide
+
+Pour récupérer une espèce dissoute dans l’eau (un arôme, un colorant…), on peut la faire passer dans un autre solvant où elle est plus soluble : c’est une **extraction liquide-liquide**.
+
+<Bloc type="methode" titre="Choisir un solvant extracteur">
+
+Le solvant extracteur doit :
+
+1. **ne pas être miscible** avec l’eau, pour former deux phases séparables ;
+2. dissoudre l’espèce à extraire **beaucoup mieux** que l’eau ;
+3. de préférence, être peu dangereux et facile à éliminer ensuite (température d’ébullition basse).
+
+Sa **densité** indique la position des phases : un solvant moins dense que l’eau forme la phase supérieure.
+
+</Bloc>
+
+<SchemaAmpoule />
+
+<Bloc type="methode" titre="Réaliser une extraction">
+
+1. Verser la solution aqueuse et le solvant extracteur dans l’ampoule à décanter, robinet fermé.
+2. Boucher, agiter en retournant l’ampoule, et dégazer régulièrement en ouvrant le robinet (ampoule retournée, vers le haut).
+3. Replacer l’ampoule sur son support, ôter le bouchon et laisser décanter : deux phases se forment.
+4. Ouvrir le robinet pour recueillir la phase inférieure dans un bécher, puis la phase supérieure dans un autre.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Extraire le diiode d’une eau iodée">
+
+Le diiode est $90$ fois plus soluble dans le cyclohexane que dans l’eau, et le cyclohexane n’est pas miscible avec l’eau : c’est un bon solvant extracteur. Sa densité ($0,78$) est inférieure à celle de l’eau : après agitation, la phase supérieure, violette, contient le diiode ; la phase aqueuse, en dessous, s’est presque décolorée. L’éthanol, qui dissout bien le diiode, ne convient pas : il est miscible avec l’eau.
+
+</Bloc>
+
+## Savons et espèces amphiphiles
+
+<Bloc type="definition" titre="Espèce amphiphile">
+
+Une entité **amphiphile** possède deux parties aux comportements opposés :
+
+- une partie **hydrophile** (polaire ou ionique), qui a de l’affinité pour l’eau ;
+- une partie **hydrophobe** (ou lipophile), en général une longue chaîne carbonée apolaire, qui fuit l’eau et a de l’affinité pour les graisses.
+
+</Bloc>
+
+Un savon contient des ions carboxylate de formule $\mathrm{R{-}COO^-}$, où $\mathrm{R}$ est une longue chaîne carbonée, par exemple $\mathrm{CH_3{-}(CH_2)_{16}{-}COO^-}$ (ion stéarate). Le groupe $\mathrm{{-}COO^-}$ est la tête hydrophile, la chaîne $\mathrm{R}$ la queue hydrophobe.
+
+<SchemaMicelle />
+
+<Bloc type="propriete" titre="Comment un savon lave">
+
+1. À la surface de l’eau, les ions savon se placent tête dans l’eau et queue dans l’air : ils abaissent la tension superficielle, l’eau mouille mieux les tissus (on parle de **tensioactifs**).
+2. Dans l’eau, les queues hydrophobes plongent dans les gouttes de graisse ; les têtes restent tournées vers l’eau. Il se forme des **micelles** qui emprisonnent la graisse.
+3. Les micelles, chargées négativement en surface, se repoussent et restent dispersées : elles sont entraînées par l’eau de rinçage.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Des tensioactifs partout">
+
+Les tensioactifs ne servent pas qu’à laver : ils stabilisent les **émulsions** (mayonnaise, où la lécithine du jaune d’œuf entoure les gouttes d’huile ; crèmes cosmétiques), les **mousses** (mousse à raser) et permettent de disperser des pigments dans les peintures.
+
+</Bloc>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Confondre liaison hydrogène (interaction entre molécules) et liaison covalente $\mathrm{O{-}H}$ (à l’intérieur d’une molécule).
+- Oublier les coefficients dans l’équation de dissolution, et donc dans la concentration des ions : $[\mathrm{Cl^-}] = 2\,C$ pour $\mathrm{CaCl_2}$.
+- Choisir un solvant extracteur miscible avec l’eau.
+- Placer la phase la plus dense au-dessus.
+- Dire qu’une espèce apolaire « n’a aucune interaction » : les interactions de Van der Waals existent entre toutes les molécules.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Solide ionique | empilement neutre d’ions ; cohésion par interaction électrostatique |
+| Van der Waals | entre toutes les molécules ; plus forte pour des molécules polaires et grosses |
+| Liaison hydrogène | H lié à O, N, F, attiré par un doublet non liant de O, N, F voisin |
+| Dissolution | dissociation, solvatation, dispersion ; $\mathrm{CaCl_2(s)} \to \mathrm{Ca^{2+}(aq)} + 2\,\mathrm{Cl^-(aq)}$ |
+| Concentration des ions | $C$ apportée multipliée par le coefficient de l’ion |
+| Solubilité | masse maximale dissoute par litre ; « qui se ressemble s’assemble » |
+| Extraction | solvant non miscible à l’eau, où l’espèce est plus soluble ; phase la moins dense au-dessus |
+| Amphiphile | tête hydrophile, queue hydrophobe ; micelles autour des graisses |
+
+</div>

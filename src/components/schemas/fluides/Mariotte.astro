@@ -1,0 +1,49 @@
+---
+// Loi de Mariotte : à température constante, P est inversement proportionnelle à V (hyperbole),
+// et proportionnelle à 1/V (droite passant par l'origine).
+import Schema from '../../Schema.astro';
+
+// Données : P V = 6,0 (en 10^5 Pa · 10 mL) ; V de 10 à 60 mL
+const k = 60; // P (10^5 Pa) × V (mL)
+const g1 = { x0: 40, y0: 196, w: 160, h: 160 }; // P(V)
+const g2 = { x0: 260, y0: 196, w: 160, h: 160 }; // P(1/V)
+const Pmax = 6;
+const hyper: string[] = [];
+for (let V = 10; V <= 60; V += 1) {
+  const P = k / V;
+  hyper.push(`${(g1.x0 + (V / 60) * g1.w).toFixed(1)},${(g1.y0 - (P / Pmax) * g1.h).toFixed(1)}`);
+}
+const points = [10, 15, 20, 30, 40, 60];
+
+const legende = String.raw`Loi de Mariotte pour une quantité de gaz fixée, à température constante : quand le volume est divisé par $2$, la pression double. La courbe $P$ en fonction de $V$ est une branche d’hyperbole ; la courbe $P$ en fonction de $\dfrac{1}{V}$ est une droite passant par l’origine : $P \times V = \text{constante}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 236" role="img" aria-label="Deux graphiques. À gauche, la pression en fonction du volume : une courbe décroissante (hyperbole). À droite, la pression en fonction de l’inverse du volume : une droite passant par l’origine. Les points de mesure sont alignés sur la droite.">
+    <defs>
+      <marker id="flu-mariotte-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {[g1, g2].map((g) => (
+      <g>
+        <line class="s-axe" x1={g.x0} y1={g.y0} x2={g.x0 + g.w + 12} y2={g.y0} marker-end="url(#flu-mariotte-axe)"></line>
+        <line class="s-axe" x1={g.x0} y1={g.y0} x2={g.x0} y2={g.y0 - g.h - 14} marker-end="url(#flu-mariotte-axe)"></line>
+        <text x={g.x0 - 6} y={g.y0 - g.h - 16} font-size="13" text-anchor="end" class="s-variable">P</text>
+      </g>
+    ))}
+    <path class="s-courbe" d={'M ' + hyper.join(' L ')} fill="none"></path>
+    {points.map((V) => (
+      <circle class="s-point" cx={g1.x0 + (V / 60) * g1.w} cy={g1.y0 - (k / V / Pmax) * g1.h} r="3.5"></circle>
+    ))}
+    <text x={g1.x0 + g1.w + 10} y={g1.y0 + 18} font-size="13" text-anchor="end" class="s-variable">V</text>
+    <!-- Droite P(1/V) : 1/V de 0 à 0,1 mL⁻¹ -->
+    <line class="s-courbe" x1={g2.x0} y1={g2.y0} x2={g2.x0 + g2.w} y2={g2.y0 - g2.h}></line>
+    {points.map((V) => (
+      <circle class="s-point" cx={g2.x0 + (1 / V / 0.1) * g2.w} cy={g2.y0 - (k / V / Pmax) * g2.h} r="3.5"></circle>
+    ))}
+    <text x={g2.x0 + g2.w + 10} y={g2.y0 + 18} font-size="13" text-anchor="end" class="s-variable">V⁻¹</text>
+    <text x={g1.x0 + g1.w / 2} y="230" font-size="12" text-anchor="middle" class="s-doux">hyperbole</text>
+    <text x={g2.x0 + g2.w / 2} y="230" font-size="12" text-anchor="middle" class="s-doux">droite passant par l’origine</text>
+  </svg>
+</Schema>

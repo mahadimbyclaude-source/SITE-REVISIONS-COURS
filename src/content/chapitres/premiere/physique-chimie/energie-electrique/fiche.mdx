@@ -1,0 +1,55 @@
+---
+titre: Fiche — Aspects énergétiques des phénomènes électriques
+---
+
+import SchemaCaracteristique from '../../../../../components/schemas/electrique/Caracteristique.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Intensité | $I = \dfrac{Q}{\Delta t}$ (A, C, s) ; $e = 1,6 \times 10^{-19}$ C |
+| Mesures | ampèremètre en série, voltmètre en dérivation |
+| Loi d’Ohm | $U = R\,I$ |
+| Source réelle | $U = E - r\,I$ |
+| Puissance | $\mathcal{P} = U\,I$ (W) |
+| Énergie | $\mathcal{E} = \mathcal{P}\,\Delta t$ (J) ; $1$ kWh $= 3,6 \times 10^{6}$ J |
+| Effet Joule | $\mathcal{P}_\text{J} = R\,I^2$ |
+| Bilan d’une source | $U\,I = E\,I - r\,I^2$ |
+| Rendement | $\eta = \dfrac{\mathcal{P}_\text{utile}}{\mathcal{P}_\text{reçue}}$ |
+
+</div>
+
+<SchemaCaracteristique />
+
+## Pourquoi ces formules ?
+
+- **Source réelle** : une partie de la tension est « perdue » dans la résistance interne, d’autant plus que le courant est grand.
+- **Effet Joule** : $\mathcal{P} = U\,I$ et $U = R\,I$ donnent $R\,I^2$ ; doubler l’intensité quadruple les pertes.
+- **Haute tension** : à puissance égale, une tension plus grande réduit l’intensité, donc les pertes en ligne.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Lire une caractéristique de source">
+
+$E$ = ordonnée à l’origine ; $r = -\dfrac{\Delta U}{\Delta I}$ calculé avec deux points éloignés de la droite.
+
+</Bloc>
+
+<Bloc type="methode" titre="Faire un bilan de puissance">
+
+Écrire puissance reçue $=$ puissance utile $+$ puissance dissipée, puis $\eta = \dfrac{\mathcal{P}_\text{utile}}{\mathcal{P}_\text{reçue}}$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Puissance (W) et énergie (J, kWh) ne sont pas la même grandeur.
+- mA → A, min et h → s avant de calculer en joules.
+- La tension d’une pile en fonctionnement est inférieure à $E$.
+
+</Bloc>

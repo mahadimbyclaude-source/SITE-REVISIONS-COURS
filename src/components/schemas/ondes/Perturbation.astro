@@ -1,0 +1,42 @@
+---
+// Propagation d'une perturbation le long d'une corde : deux instantanés ; le point M monte puis redescend sans avancer.
+import Schema from '../../Schema.astro';
+
+const xs = Array.from({ length: 79 }, (_, i) => 30 + i * 5);
+const bosse = (c: number, base: number) =>
+  xs.map((x) => `${x},${(base - 30 * Math.exp(-(((x - c) / 22) ** 2))).toFixed(1)}`).join(' ');
+const c1 = 120;
+const c2 = 260;
+const xM = 260;
+
+const legende = String.raw`Une perturbation (une bosse) se propage le long d’une corde. Entre les instants $t_1$ et $t_2$, elle avance de $d = v\,(t_2 - t_1)$, où $v$ est la célérité de l’onde. Le point M de la corde, lui, ne fait que monter puis redescendre quand la perturbation passe : une onde mécanique transporte de l’énergie, **sans transport de matière**.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Deux instantanés d’une corde horizontale. En haut, à l’instant t1, une bosse se trouve à gauche et le point M, plus à droite, est au repos. En bas, à l’instant t2, la bosse a avancé jusqu’au point M, qui est soulevé. Une flèche horizontale indique le sens de propagation et la distance parcourue d ; une flèche verticale indique que M se déplace verticalement.">
+    <defs>
+      <marker id="ond-pert-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Instant t1 -->
+    <text x="30" y="26" font-size="12.5">à l’instant t<tspan font-size="9.5" dy="3">1</tspan></text>
+    <polyline class="s-courbe" points={bosse(c1, 80)}></polyline>
+    <circle class="s-point" cx={xM} cy="80" r="4.5"></circle>
+    <text x={xM - 4} y="100" font-size="13" class="s-variable">M</text>
+    <!-- Instant t2 -->
+    <text x="30" y="136" font-size="12.5">à l’instant t<tspan font-size="9.5" dy="3">2</tspan></text>
+    <polyline class="s-courbe" points={bosse(c2, 190)}></polyline>
+    <circle class="s-point" cx={xM} cy="160" r="4.5"></circle>
+    <text x={xM + 10} y="152" font-size="13" class="s-variable">M</text>
+    <line class="s-courbe-2" x1={xM + 40} y1="150" x2={xM + 40} y2="186" marker-start="url(#ond-pert-fleche)" marker-end="url(#ond-pert-fleche)" stroke-width="2"></line>
+    <text x={xM + 50} y="174" font-size="12" class="s-doux">M monte puis redescend</text>
+    <!-- Distance parcourue -->
+    <line class="s-pointille" x1={c1} y1="48" x2={c1} y2="214"></line>
+    <line class="s-pointille" x1={c2} y1="120" x2={c2} y2="214"></line>
+    <line class="s-fleche" x1={c1} y1="210" x2={c2} y2="210" marker-end="url(#ond-pert-fleche)"></line>
+    <text x={(c1 + c2) / 2} y="226" font-size="13" text-anchor="middle" class="s-variable">d</text>
+    <line class="s-fleche" x1="330" y1="40" x2="410" y2="40" marker-end="url(#ond-pert-fleche)" stroke-width="2.4"></line>
+    <text x="330" y="30" font-size="12">propagation</text>
+  </svg>
+</Schema>

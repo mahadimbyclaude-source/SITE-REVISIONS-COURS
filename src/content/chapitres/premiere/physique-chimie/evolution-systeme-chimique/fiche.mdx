@@ -1,0 +1,62 @@
+---
+titre: Fiche — Évolution d’un système chimique
+---
+
+import SchemaQuantites from '../../../../../components/schemas/evolution/Quantites.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Système chimique | espèces étudiées, décrites par leur nature et leur quantité de matière |
+| Réactifs, produits | consommés ; formés. Les espèces spectatrices ne réagissent pas |
+| Équation ajustée | conservation des éléments et des charges ; on ne change jamais une formule |
+| Avancement $x$ (mol) | réactif de coefficient $a$ : $n_\mathrm{i} - a\,x$ ; produit de coefficient $c$ : $n_\mathrm{i} + c\,x$ |
+| Avancement maximal | $x_{\max}$ = plus petite valeur de $\dfrac{n_\mathrm{i}}{a}$ parmi les réactifs |
+| Réactif limitant | entièrement consommé ; les autres sont en excès |
+| Transformation totale | $x_\mathrm{f} = x_{\max}$ (sinon $x_\mathrm{f} < x_{\max}$, vu en Terminale) |
+| Mélange stœchiométrique | $\dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{n_\mathrm{i}(\mathrm{B})}{b}$ : tous les réactifs disparaissent |
+
+</div>
+
+<SchemaQuantites />
+
+## Pourquoi ces règles ?
+
+- **Conservation** : une réaction réarrange les atomes sans en créer ni en détruire ; la charge totale se conserve aussi.
+- **Un seul avancement** : les coefficients fixent les proportions, donc une seule grandeur suffit à décrire toutes les quantités.
+- **Plus petite valeur** : la réaction s’arrête dès qu’un réactif est épuisé, c’est-à-dire pour la première valeur de $x$ qui annule une quantité.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Ajuster une équation">
+
+Égaliser d’abord les éléments présents dans une seule espèce de chaque côté, garder $\mathrm{H}$, $\mathrm{O}$ et les corps simples pour la fin, vérifier les charges, puis recompter tout.
+
+</Bloc>
+
+<Bloc type="methode" titre="Réactif limitant et état final">
+
+Calculer $n_\mathrm{i}$ pour chaque réactif ($\dfrac{m}{M}$, $\dfrac{V}{V_\mathrm{m}}$ ou $C \times V$), diviser par son coefficient, garder la plus petite valeur : c’est $x_{\max}$. Remplacer $x$ par $x_{\max}$ dans la ligne « en cours » du tableau.
+
+</Bloc>
+
+<Bloc type="methode" titre="Quantité nécessaire pour un mélange stœchiométrique">
+
+Écrire $\dfrac{n_\mathrm{i}(\mathrm{A})}{a} = \dfrac{n_\mathrm{i}(\mathrm{B})}{b}$ et isoler la quantité cherchée, puis la convertir en masse ou en volume.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Comparer les quantités initiales au lieu des rapports $\dfrac{n_\mathrm{i}}{a}$.
+- Oublier un coefficient dans le tableau d’avancement.
+- Laisser un volume en millilitres dans $n = C \times V$.
+- Ajuster en modifiant un indice ($\mathrm{H_2O} \to \mathrm{H_2O_2}$) au lieu d’un coefficient.
+- Obtenir une quantité finale négative sans s’en étonner : $x_{\max}$ est alors mal choisi.
+
+</Bloc>

@@ -1,0 +1,276 @@
+---
+titre: Interactions fondamentales et champs
+ordre: 9
+description: Charge électrique et électrisation, loi de Coulomb, loi de la gravitation universelle, comparaison des interactions, notion de champ, champ électrostatique d’une charge ponctuelle et d’un condensateur plan, champ de gravitation et champ de pesanteur. Chaque notion est expliquée et illustrée par un schéma.
+---
+
+import SchemaCoulomb from '../../../../../components/schemas/champs/Coulomb.astro';
+import SchemaLignes from '../../../../../components/schemas/champs/LignesChamp.astro';
+import SchemaCondensateur from '../../../../../components/schemas/champs/Condensateur.astro';
+import SchemaGravitation from '../../../../../components/schemas/champs/ChampGravitation.astro';
+
+## Les interactions fondamentales
+
+Toutes les forces observées dans l’Univers se ramènent à **quatre interactions fondamentales** :
+
+- l’interaction **gravitationnelle**, attractive, entre objets qui ont une masse ; elle gouverne le mouvement des planètes et des galaxies ;
+- l’interaction **électromagnétique**, entre objets chargés ; elle assure la cohésion des atomes, des molécules et des solides ;
+- l’interaction **forte**, qui assure la cohésion des noyaux atomiques ;
+- l’interaction **faible**, responsable de certaines désintégrations radioactives.
+
+Les interactions forte et faible n’agissent qu’à l’intérieur du noyau. Ce chapitre étudie les deux premières.
+
+## La charge électrique
+
+<Bloc type="definition" titre="Charge électrique">
+
+La **charge électrique** $q$ est une grandeur qui peut être positive ou négative ; elle s’exprime en **coulombs** (C). Le proton porte la charge $+e$, l’électron la charge $-e$, avec la charge élémentaire
+
+$$
+e = 1,6 \times 10^{-19}\ \text{C}
+$$
+
+La charge d’un objet est toujours un multiple de $e$ : $q = N \times e$ avec $N$ entier relatif. On dit que la charge est **quantifiée**.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Charge d’un ion">
+
+L’ion sulfate $\mathrm{SO_4^{2-}}$ porte deux électrons de plus que de protons : $q = -2e = -3,2 \times 10^{-19}$ C. Un objet de charge $q = -1,0 \times 10^{-9}$ C porte un excès de $N = \dfrac{1,0 \times 10^{-9}}{1,6 \times 10^{-19}} \approx 6,3 \times 10^{9}$ électrons.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Électrisation">
+
+La matière est habituellement **neutre** : elle contient autant de charges positives que négatives. Un objet s’électrise en gagnant ou en perdant des **électrons**, les protons restant dans les noyaux :
+
+- **par frottement** : des électrons passent d’un objet à l’autre (une règle en plastique frottée sur de la laine se charge négativement, la laine positivement) ;
+- **par contact** : un objet chargé partage une partie de sa charge avec l’objet qu’il touche.
+
+La charge totale se **conserve** : ce que l’un gagne, l’autre le perd.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi un ballon frotté attire-t-il des papiers ?">
+
+Approché d’un petit morceau de papier neutre, le ballon chargé négativement repousse légèrement les électrons du papier : la face du papier tournée vers le ballon devient positive, l’autre négative. C’est l’**électrisation par influence**. La face positive, plus proche, est attirée plus fortement que la face négative n’est repoussée : le papier est attiré.
+
+</Bloc>
+
+## La loi de Coulomb
+
+<Bloc type="propriete" titre="Loi de Coulomb">
+
+Deux objets ponctuels A et B, de charges $q_\mathrm{A}$ et $q_\mathrm{B}$, séparés d’une distance $d$, exercent l’un sur l’autre des forces :
+
+- de même **direction**, la droite (AB) ;
+- de **sens** opposés : attractives si les charges sont de signes contraires, répulsives si elles sont de même signe ;
+- de même **valeur**
+
+$$
+F = k\,\frac{|q_\mathrm{A}\,q_\mathrm{B}|}{d^2}
+$$
+
+avec $F$ en newtons (N), les charges en coulombs (C), $d$ en mètres (m) et $k = 9,0 \times 10^{9}$ N·m²·C⁻².
+
+</Bloc>
+
+<SchemaCoulomb />
+
+<Bloc type="remarque" titre="Une force en inverse du carré de la distance">
+
+Si la distance double, la force est divisée par $2^2 = 4$ ; si elle est divisée par $10$, la force est multipliée par $100$. Si l’une des charges double, la force double.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Dans l’atome d’hydrogène">
+
+L’électron et le proton de l’atome d’hydrogène sont distants d’environ $d = 5,3 \times 10^{-11}$ m.
+
+$$
+F_\text{é} = k\,\frac{e^2}{d^2} = 9,0 \times 10^{9} \times \frac{(1,6 \times 10^{-19})^2}{(5,3 \times 10^{-11})^2} \approx 8,2 \times 10^{-8}\ \text{N}
+$$
+
+La force est attractive : le proton et l’électron ont des charges de signes contraires.
+
+</Bloc>
+
+## La loi de la gravitation universelle
+
+<Bloc type="propriete" titre="Loi de la gravitation universelle">
+
+Deux objets A et B à répartition sphérique de masse, de masses $m_\mathrm{A}$ et $m_\mathrm{B}$, dont les centres sont distants de $d$, exercent l’un sur l’autre des forces **attractives**, de direction (AB), de même valeur
+
+$$
+F = G\,\frac{m_\mathrm{A}\,m_\mathrm{B}}{d^2}
+$$
+
+avec les masses en kilogrammes (kg), $d$ en mètres (m) et $G = 6,67 \times 10^{-11}$ N·m²·kg⁻², la constante de gravitation universelle.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La Terre et la Lune">
+
+Avec $M_\mathrm{T} = 5,97 \times 10^{24}$ kg, $M_\mathrm{L} = 7,35 \times 10^{22}$ kg et $d = 3,84 \times 10^{8}$ m :
+
+$$
+F = 6,67 \times 10^{-11} \times \frac{5,97 \times 10^{24} \times 7,35 \times 10^{22}}{(3,84 \times 10^{8})^2} \approx 1,98 \times 10^{20}\ \text{N}
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Comparer les deux interactions">
+
+Dans l’atome d’hydrogène, la force gravitationnelle entre l’électron ($m_e = 9,11 \times 10^{-31}$ kg) et le proton ($m_p = 1,67 \times 10^{-27}$ kg) vaut
+
+$$
+F_\text{g} = G\,\frac{m_e\,m_p}{d^2} \approx 3,6 \times 10^{-47}\ \text{N}
+$$
+
+On calcule le quotient $\dfrac{F_\text{é}}{F_\text{g}} \approx \dfrac{8,2 \times 10^{-8}}{3,6 \times 10^{-47}} \approx 2 \times 10^{39}$ : à l’échelle de l’atome, l’interaction gravitationnelle est **totalement négligeable** devant l’interaction électrostatique.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi la gravitation domine-t-elle à grande échelle ?">
+
+L’interaction électrostatique peut être attractive ou répulsive. Les objets macroscopiques étant presque neutres, les forces exercées par leurs charges positives et négatives se compensent. La gravitation, toujours attractive, s’additionne au contraire pour toute la masse : elle l’emporte pour les planètes, les étoiles et les galaxies.
+
+Dans un noyau, les protons, très proches, se repoussent fortement : c’est l’**interaction forte**, plus intense encore à très courte distance, qui assure la cohésion du noyau.
+
+</Bloc>
+
+## La notion de champ
+
+<Bloc type="definition" titre="Champ">
+
+Un objet chargé (ou massif) modifie les propriétés de l’espace qui l’entoure : tout autre objet chargé (ou massif) placé en un point de cet espace subit une force. On décrit cette propriété par un **champ** : en chaque point M, un vecteur, défini indépendamment de l’objet que l’on y place.
+
+Une **ligne de champ** est une ligne tangente en chacun de ses points au vecteur champ, orientée dans le sens du champ.
+
+</Bloc>
+
+### Le champ électrostatique
+
+<Bloc type="definition" titre="Champ électrostatique">
+
+Une charge $q$ placée en un point M où règne un champ électrostatique $\vec{E}$ subit la force
+
+$$
+\vec{F} = q\,\vec{E}
+$$
+
+$E$ s’exprime en volts par mètre (V·m⁻¹), ce qui revient à des N·C⁻¹. La force a le sens de $\vec{E}$ si $q > 0$, le sens opposé si $q < 0$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Champ créé par une charge ponctuelle">
+
+Une charge ponctuelle $Q$ crée, à la distance $d$, un champ de valeur
+
+$$
+E = k\,\frac{|Q|}{d^2}
+$$
+
+Il est **radial** : dirigé vers l’extérieur si $Q > 0$, vers la charge si $Q < 0$.
+
+</Bloc>
+
+<SchemaLignes />
+
+<Bloc type="propriete" titre="Champ dans un condensateur plan">
+
+Un **condensateur plan** est formé de deux plaques conductrices parallèles, les **armatures**, séparées d’une distance $d$ et soumises à une tension $U$. Entre les armatures, le champ électrostatique est **uniforme** (même valeur, même direction et même sens en tout point) ; il est perpendiculaire aux armatures, orienté de l’armature positive vers l’armature négative, et vaut
+
+$$
+E = \frac{U}{d}
+$$
+
+avec $U$ en volts (V) et $d$ en mètres (m).
+
+</Bloc>
+
+<SchemaCondensateur />
+
+<Bloc type="exemple" titre="Un électron dans un condensateur">
+
+Pour $U = 200$ V et $d = 2,0$ cm $= 2,0 \times 10^{-2}$ m : $E = \dfrac{200}{2,0 \times 10^{-2}} = 1,0 \times 10^{4}$ V·m⁻¹. Un électron placé entre les armatures subit une force de valeur $F = eE = 1,6 \times 10^{-19} \times 1,0 \times 10^{4} = 1,6 \times 10^{-15}$ N, orientée vers l’armature positive, puisque sa charge est négative.
+
+</Bloc>
+
+### Le champ de gravitation
+
+<Bloc type="definition" titre="Champ de gravitation">
+
+Un objet de masse $m$ placé en un point où règne un champ de gravitation $\vec{\mathcal{G}}$ subit la force
+
+$$
+\vec{F} = m\,\vec{\mathcal{G}}
+$$
+
+$\mathcal{G}$ s’exprime en N·kg⁻¹. Un astre de masse $M$, à répartition sphérique de masse, crée à la distance $d$ de son centre un champ dirigé vers ce centre, de valeur
+
+$$
+\mathcal{G} = G\,\frac{M}{d^2}
+$$
+
+</Bloc>
+
+<SchemaGravitation />
+
+<Bloc type="propriete" titre="Champ de pesanteur">
+
+À la surface de la Terre, on assimile le champ de pesanteur $\vec{g}$ au champ de gravitation terrestre :
+
+$$
+g_0 = G\,\frac{M_\mathrm{T}}{R_\mathrm{T}^2} = 6,67 \times 10^{-11} \times \frac{5,97 \times 10^{24}}{(6,37 \times 10^{6})^2} \approx 9,81\ \text{N·kg}^{-1}
+$$
+
+Dans une région de quelques kilomètres, ce champ est **uniforme**. Le **poids** d’un objet de masse $m$ s’écrit alors $\vec{P} = m\,\vec{g}$, de valeur $P = mg$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="En altitude">
+
+À bord de la Station spatiale internationale, à $400$ km d’altitude, la distance au centre de la Terre vaut $d = 6,37 \times 10^{6} + 4,00 \times 10^{5} = 6,77 \times 10^{6}$ m, et $\mathcal{G} = G\,\dfrac{M_\mathrm{T}}{d^2} \approx 8,7$ N·kg⁻¹. Le champ de gravitation y est à peine plus faible qu’au sol : si les astronautes flottent, ce n’est pas parce que la gravitation a disparu, mais parce qu’ils sont en chute libre permanente autour de la Terre, comme la station.
+
+</Bloc>
+
+## Analogie entre les deux interactions
+
+<div class="tableau-defilant">
+
+| | Interaction électrostatique | Interaction gravitationnelle |
+| --- | --- | --- |
+| Concerne | les charges $q$ | les masses $m$ |
+| Force | $F = k\,\dfrac{\lvert q_\mathrm{A}\,q_\mathrm{B}\rvert}{d^2}$ | $F = G\,\dfrac{m_\mathrm{A}\,m_\mathrm{B}}{d^2}$ |
+| Sens | attractive ou répulsive | toujours attractive |
+| Champ | $\vec{F} = q\,\vec{E}$ | $\vec{F} = m\,\vec{\mathcal{G}}$ |
+| Champ d’un objet ponctuel | $E = k\,\dfrac{\lvert Q\rvert}{d^2}$ | $\mathcal{G} = G\,\dfrac{M}{d^2}$ |
+| Champ uniforme | condensateur plan, $E = \dfrac{U}{d}$ | pesanteur près du sol, $g \approx 9,81$ N·kg⁻¹ |
+
+</div>
+
+<Bloc type="attention" titre="Les erreurs fréquentes">
+
+- Oublier de convertir les distances en mètres (cm, km, pm) avant de les élever au carré.
+- Oublier d’élever la distance au carré.
+- Dans la loi de la gravitation, utiliser l’altitude au lieu de la distance au **centre** de l’astre.
+- Confondre la masse (en kg, la même partout) et le poids (une force, en N, qui dépend du champ).
+- Orienter la force sur un électron dans le sens du champ : pour une charge négative, $\vec{F}$ et $\vec{E}$ sont de sens opposés.
+
+</Bloc>
+
+## Synthèse
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Charge | $q = N e$, $e = 1,6 \times 10^{-19}$ C ; électrisation par transfert d’électrons |
+| Loi de Coulomb | $F = k\,\dfrac{\lvert q_\mathrm{A}\,q_\mathrm{B}\rvert}{d^2}$, $k = 9,0 \times 10^{9}$ N·m²·C⁻² |
+| Gravitation | $F = G\,\dfrac{m_\mathrm{A}\,m_\mathrm{B}}{d^2}$, $G = 6,67 \times 10^{-11}$ N·m²·kg⁻² |
+| Champ électrostatique | $\vec{F} = q\,\vec{E}$ ; charge ponctuelle $E = k\,\dfrac{\lvert Q\rvert}{d^2}$ ; condensateur $E = \dfrac{U}{d}$ |
+| Champ de gravitation | $\vec{F} = m\,\vec{\mathcal{G}}$ ; astre $\mathcal{G} = G\,\dfrac{M}{d^2}$ ; pesanteur $\vec{P} = m\,\vec{g}$ |
+| Lignes de champ | tangentes au champ ; radiales pour un objet ponctuel, parallèles pour un champ uniforme |
+
+</div>

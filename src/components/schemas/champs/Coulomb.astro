@@ -1,0 +1,53 @@
+---
+// Interaction électrostatique entre deux charges ponctuelles : attraction (signes contraires) et répulsion (même signe).
+import Schema from '../../Schema.astro';
+
+const xA = 150;
+const xB = 290;
+const lignes = [
+  { y: 58, qA: '+', qB: '−', titre: 'charges de signes contraires : attraction', attraction: true },
+  { y: 162, qA: '+', qB: '+', titre: 'charges de même signe : répulsion', attraction: false },
+];
+const couleur = (s: string) => (s === '+' ? '#d9534f' : '#3a7bd5');
+const L = 52; // longueur des flèches
+
+const legende = String.raw`Deux charges ponctuelles exercent l’une sur l’autre des forces de même direction (la droite qui les joint), de même valeur et de sens opposés : $\vec{F}_{\mathrm{A/B}} = -\vec{F}_{\mathrm{B/A}}$. Elles s’attirent si leurs charges sont de signes contraires et se repoussent si elles sont de même signe.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="En haut, une charge positive A et une charge négative B : chacune subit une force dirigée vers l’autre (attraction). En bas, deux charges positives : chacune subit une force dirigée à l’opposé de l’autre (répulsion). Les forces ont la même valeur.">
+    <defs>
+      <marker id="chp-coulomb-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {lignes.map((l) => (
+      <g>
+        <text x="220" y={l.y - 34} font-size="12.5" text-anchor="middle" class="s-doux">{l.titre}</text>
+        <line class="s-pointille" x1={xA} y1={l.y} x2={xB} y2={l.y}></line>
+        {l.attraction ? (
+          <g>
+            <line class="s-fleche" x1={xA + 16} y1={l.y} x2={xA + 16 + L} y2={l.y} marker-end="url(#chp-coulomb-fleche)"></line>
+            <line class="s-fleche" x1={xB - 16} y1={l.y} x2={xB - 16 - L} y2={l.y} marker-end="url(#chp-coulomb-fleche)"></line>
+            <text x={xA + 30} y={l.y - 10} font-size="13" class="s-variable">F<tspan font-size="9.5" dy="3">B/A</tspan></text>
+            <text x={xB - 62} y={l.y - 10} font-size="13" class="s-variable">F<tspan font-size="9.5" dy="3">A/B</tspan></text>
+          </g>
+        ) : (
+          <g>
+            <line class="s-fleche" x1={xA - 16} y1={l.y} x2={xA - 16 - L} y2={l.y} marker-end="url(#chp-coulomb-fleche)"></line>
+            <line class="s-fleche" x1={xB + 16} y1={l.y} x2={xB + 16 + L} y2={l.y} marker-end="url(#chp-coulomb-fleche)"></line>
+            <text x={xA - 60} y={l.y - 10} font-size="13" class="s-variable">F<tspan font-size="9.5" dy="3">B/A</tspan></text>
+            <text x={xB + 28} y={l.y - 10} font-size="13" class="s-variable">F<tspan font-size="9.5" dy="3">A/B</tspan></text>
+          </g>
+        )}
+        <circle cx={xA} cy={l.y} r="15" fill={couleur(l.qA)}></circle>
+        <text x={xA} y={l.y + 6} font-size="18" text-anchor="middle" fill="#fff" font-weight="700">{l.qA}</text>
+        <text x={xA} y={l.y + 32} font-size="12.5" text-anchor="middle">A</text>
+        <circle cx={xB} cy={l.y} r="15" fill={couleur(l.qB)}></circle>
+        <text x={xB} y={l.y + 6} font-size="18" text-anchor="middle" fill="#fff" font-weight="700">{l.qB}</text>
+        <text x={xB} y={l.y + 32} font-size="12.5" text-anchor="middle">B</text>
+      </g>
+    ))}
+    <text x="220" y={162 + 32} font-size="12.5" text-anchor="middle" class="s-doux">distance d</text>
+  </svg>
+</Schema>

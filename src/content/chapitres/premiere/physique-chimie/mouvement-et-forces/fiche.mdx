@@ -1,0 +1,52 @@
+---
+titre: Fiche — Mouvement d’un système et forces
+---
+
+import SchemaTypes from '../../../../../components/schemas/mouvement/TypesMouvement.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Vecteur vitesse | $\vec{v}_i \approx \dfrac{\overrightarrow{M_iM_{i+1}}}{\Delta t}$ ; tangent, sens du mouvement, en m·s⁻¹ |
+| Variation de vitesse | $\Delta\vec{v} = \vec{v}_\text{final} - \vec{v}_\text{initial}$ |
+| Poids | $\vec{P} = m\,\vec{g}$, $g = 9,81$ N·kg⁻¹ |
+| Actions réciproques | $\vec{F}_{\mathrm{A/B}} = -\vec{F}_{\mathrm{B/A}}$ |
+| Principe d’inertie | forces qui se compensent ⟺ $\vec{v}$ constant |
+| Forces et vitesse | $\sum\vec{F} \approx m\,\dfrac{\Delta\vec{v}}{\Delta t}$ |
+
+</div>
+
+<SchemaTypes />
+
+## Pourquoi ces règles ?
+
+- **Inertie** : un objet garde sa vitesse (valeur et direction) tant que rien ne la modifie.
+- **Somme des forces** : c’est elle qui modifie la vitesse, dans son propre sens ; plus la masse est grande, plus la modification est lente.
+- **Chute libre** : la masse se simplifie, tous les objets tombent de la même façon.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Construire Δv">
+
+Reporter $\vec{v}_\text{initial}$ et $\vec{v}_\text{final}$ depuis un même point ; $\Delta\vec{v}$ va de l’extrémité du premier à celle du second.
+
+</Bloc>
+
+<Bloc type="methode" titre="Estimer une force">
+
+$\sum F \approx m\,\dfrac{\Delta v}{\Delta t}$, avec $\Delta v$ en m·s⁻¹ et $\Delta t$ en s ; la force a le sens de $\Delta\vec{v}$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Mouvement uniforme ne veut pas dire « sans force », mais « forces qui se compensent ».
+- Dans un virage à vitesse constante, $\Delta\vec{v}$ n’est pas nul.
+- km·h⁻¹ ÷ $3,6$ = m·s⁻¹.
+
+</Bloc>

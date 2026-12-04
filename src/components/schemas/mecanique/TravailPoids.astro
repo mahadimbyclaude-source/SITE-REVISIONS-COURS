@@ -1,0 +1,38 @@
+---
+// Travail du poids entre A et B : il ne dépend que de la différence d'altitude, pas du chemin suivi.
+import Schema from '../../Schema.astro';
+
+const A = { x: 120, y: 60 };
+const B = { x: 350, y: 176 };
+
+const legende = String.raw`Le travail du poids entre A et B ne dépend que des altitudes de départ et d’arrivée, pas du chemin suivi : $W_{AB}(\vec{P}) = m\,g\,(z_A - z_B)$, avec un axe $z$ vertical orienté vers le haut. Il est positif (moteur) quand l’objet descend, négatif (résistant) quand il monte. Une force dont le travail ne dépend pas du chemin est dite **conservative**.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un axe vertical z à gauche. Un point A en hauteur, à l’altitude z A, et un point B plus bas, à l’altitude z B. Trois chemins différents relient A à B : une courbe, un chemin en pointillés et un escalier. Un vecteur poids vertical vers le bas est tracé. Le travail du poids est le même pour les trois chemins.">
+    <defs>
+      <marker id="mec-poids-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Axe z -->
+    <line class="s-axe" x1="44" y1="212" x2="44" y2="20" marker-end="url(#mec-poids-fleche)"></line>
+    <text x="52" y="28" font-size="13" class="s-variable">z</text>
+    <line class="s-pointille" x1="44" y1={A.y} x2={A.x} y2={A.y}></line>
+    <line class="s-pointille" x1="44" y1={B.y} x2={B.x} y2={B.y}></line>
+    <text x="10" y={A.y + 4} font-size="12.5" class="s-variable">z<tspan font-size="9.5" dy="3">A</tspan></text>
+    <text x="10" y={B.y + 4} font-size="12.5" class="s-variable">z<tspan font-size="9.5" dy="3">B</tspan></text>
+    <!-- Trois chemins -->
+    <path class="s-courbe" d={`M ${A.x} ${A.y} C 220 50, 250 180, ${B.x} ${B.y}`}></path>
+    <path class="s-pointille" d={`M ${A.x} ${A.y} C 110 170, 230 210, ${B.x} ${B.y}`} stroke-width="2"></path>
+    <polyline class="s-courbe-2" points={`${A.x},${A.y} 190,${A.y} 190,100 260,100 260,140 310,140 310,${B.y} ${B.x},${B.y}`} fill="none"></polyline>
+    <circle class="s-point" cx={A.x} cy={A.y} r="4.5"></circle>
+    <circle class="s-point" cx={B.x} cy={B.y} r="4.5"></circle>
+    <text x={A.x - 6} y={A.y - 12} font-size="14" class="s-variable">A</text>
+    <text x={B.x + 10} y={B.y + 4} font-size="14" class="s-variable">B</text>
+    <!-- Poids -->
+    <line class="s-fleche" x1="400" y1="40" x2="400" y2="96" marker-end="url(#mec-poids-fleche)" stroke-width="2.4"></line>
+    <text x="408" y="76" font-size="14" class="s-variable">P</text>
+    <text x="250" y="222" font-size="12" text-anchor="middle" class="s-doux">même travail du poids pour les trois chemins</text>
+  </svg>
+</Schema>

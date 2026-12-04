@@ -1,0 +1,58 @@
+---
+// Montage de chauffage à reflux : chauffe-ballon, ballon à fond rond, réfrigérant à eau.
+import Schema from '../../Schema.astro';
+
+const cx = 120;
+const yBallon = 214; // centre du ballon
+const r = 40;
+// Réfrigérant droit (double enveloppe) au-dessus du col
+const refHaut = 30;
+const refBas = 150;
+
+const legende = String.raw`Chauffage à reflux. Le chauffage accélère la transformation ; les vapeurs qui montent sont refroidies dans le réfrigérant, se condensent et retombent dans le ballon : il n’y a pas de perte de matière. L’eau froide entre par le bas du réfrigérant et ressort par le haut, pour qu’il reste rempli.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 300" role="img" aria-label="Un ballon à fond rond, contenant le mélange réactionnel et des grains de pierre ponce, est posé dans un chauffe-ballon. Un réfrigérant vertical est fixé sur le col ; l’eau froide entre en bas et sort en haut. Les vapeurs montent, se condensent et retombent dans le ballon.">
+    <defs>
+      <marker id="syn-reflux-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Chauffe-ballon -->
+    <path d={`M ${cx - 62},${yBallon + 4} Q ${cx - 62},${yBallon + 62} ${cx},${yBallon + 62} Q ${cx + 62},${yBallon + 62} ${cx + 62},${yBallon + 4} Z`} fill="#c9573a" opacity="0.85"></path>
+    <rect x={cx - 70} y={yBallon + 60} width="140" height="16" rx="3" fill="#5f666e"></rect>
+    <!-- Mélange réactionnel -->
+    <path d={`M ${cx - r + 3},${yBallon + 4} A ${r - 3} ${r - 3} 0 0 0 ${cx + r - 3},${yBallon + 4} Z`} fill="#f2c46b" opacity="0.9"></path>
+    <circle cx={cx - 12} cy={yBallon + 24} r="3" fill="#7a7f87"></circle>
+    <circle cx={cx + 6} cy={yBallon + 28} r="3.5" fill="#7a7f87"></circle>
+    <circle cx={cx + 18} cy={yBallon + 20} r="2.5" fill="#7a7f87"></circle>
+    <!-- Ballon et col -->
+    <path class="s-verre" d={`M ${cx - 8},${refBas + 8} L ${cx - 8},${yBallon - r + 4} A ${r} ${r} 0 1 0 ${cx + 8},${yBallon - r + 4} L ${cx + 8},${refBas + 8}`} fill="none"></path>
+    <!-- Réfrigérant : tube intérieur et enveloppe d'eau -->
+    <rect x={cx - 16} y={refHaut + 18} width="32" height={refBas - refHaut - 22} rx="6" fill="#cfe3f7"></rect>
+    <rect class="s-verre" x={cx - 16} y={refHaut + 18} width="32" height={refBas - refHaut - 22} rx="6" fill="none"></rect>
+    <rect class="s-verre" x={cx - 7} y={refHaut} width="14" height={refBas - refHaut + 10} fill="none"></rect>
+    <!-- Entrée et sortie d'eau -->
+    <line class="s-verre" x1={cx + 16} y1={refBas - 16} x2={cx + 44} y2={refBas - 16}></line>
+    <line class="s-verre" x1={cx + 16} y1={refHaut + 32} x2={cx + 44} y2={refHaut + 32}></line>
+    <line class="s-fleche" x1={cx + 96} y1={refBas - 16} x2={cx + 50} y2={refBas - 16} marker-end="url(#syn-reflux-fleche)"></line>
+    <line class="s-fleche" x1={cx + 50} y1={refHaut + 32} x2={cx + 96} y2={refHaut + 32} marker-end="url(#syn-reflux-fleche)"></line>
+    <text x={cx + 104} y={refBas - 12} font-size="12.5">entrée d’eau froide</text>
+    <text x={cx + 104} y={refHaut + 36} font-size="12.5">sortie d’eau</text>
+    <!-- Vapeurs qui montent et gouttes qui retombent -->
+    <line class="s-pointille" x1={cx - 2} y1={yBallon - 30} x2={cx - 2} y2={refBas - 30}></line>
+    <circle cx={cx + 3} cy={refBas - 6} r="2.2" fill="#3a7bd5"></circle>
+    <circle cx={cx + 3} cy={refBas + 18} r="2.2" fill="#3a7bd5"></circle>
+    <!-- Légendes -->
+    <line class="s-pointille" x1={cx + 30} y1={yBallon + 14} x2={cx + 104} y2={yBallon + 2}></line>
+    <text x={cx + 110} y={yBallon - 2} font-size="13" class="s-gras">mélange réactionnel</text>
+    <text x={cx + 110} y={yBallon + 14} font-size="12" class="s-doux">et pierre ponce (ébullition régulière)</text>
+    <line class="s-pointille" x1={cx + 60} y1={yBallon + 48} x2={cx + 104} y2={yBallon + 52}></line>
+    <text x={cx + 110} y={yBallon + 56} font-size="13" class="s-gras">chauffe-ballon</text>
+    <text x={cx + 104} y={refHaut + 86} font-size="13" class="s-gras">réfrigérant</text>
+    <text x={cx + 104} y={refHaut + 102} font-size="12" class="s-doux">les vapeurs s’y condensent</text>
+    <text x={cx + 104} y={refHaut + 116} font-size="12" class="s-doux">et retombent dans le ballon</text>
+    <text x={cx} y={refHaut - 8} font-size="12" text-anchor="middle" class="s-doux">ouvert</text>
+  </svg>
+</Schema>

@@ -1,0 +1,50 @@
+---
+// Chronophotographie d'une balle lancée : positions à intervalles de temps égaux et vecteurs vitesse tangents à la trajectoire.
+import Schema from '../../Schema.astro';
+
+const dt = 0.1;
+const vx = 6;
+const vy = 6;
+const g = 9.81;
+const echelle = 54; // px par mètre
+const x0 = 40;
+const y0 = 200;
+const pts = Array.from({ length: 12 }, (_, i) => {
+  const t = i * dt;
+  return { x: x0 + echelle * vx * t, y: y0 - echelle * (vy * t - 0.5 * g * t * t), i };
+});
+// Vecteur vitesse au point i estimé par (M_{i+1} - M_{i-1}) / (2 dt), dessiné à l'échelle 1 cm (≈ 4 px) pour 1 m/s
+const k = 0.12;
+const vecteur = (i: number) => {
+  const a = pts[i - 1];
+  const b = pts[i + 1];
+  return { x1: pts[i].x, y1: pts[i].y, x2: pts[i].x + (b.x - a.x) * k * 4, y2: pts[i].y + (b.y - a.y) * k * 4 };
+};
+const v2 = vecteur(2);
+const v8 = vecteur(8);
+
+const legende = String.raw`Chronophotographie d’une balle lancée : les positions $M_0$, $M_1$, $M_2$… sont enregistrées à intervalles de temps égaux $\Delta t$. Le vecteur vitesse en $M_i$ est tangent à la trajectoire, orienté dans le sens du mouvement ; on l’estime par $\vec{v}_i \approx \dfrac{\overrightarrow{M_iM_{i+1}}}{\Delta t}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Douze positions successives d’une balle, en forme d’arc de parabole : elles montent puis redescendent, plus resserrées près du sommet. Deux vecteurs vitesse sont tracés, tangents à la trajectoire : au point M2, il est incliné vers le haut ; au point M8, vers le bas.">
+    <defs>
+      <marker id="mvt-chrono-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="20" y1={y0 + 14} x2="430" y2={y0 + 14}></line>
+    {pts.map((p) => (
+      <g>
+        <circle class="s-point" cx={p.x} cy={p.y} r="4"></circle>
+        {(p.i % 2 === 0) && <text x={p.x} y={p.y + 18} font-size="11" text-anchor="middle" class="s-doux">{`M${p.i}`}</text>}
+      </g>
+    ))}
+    <line class="s-fleche" x1={v2.x1} y1={v2.y1} x2={v2.x2} y2={v2.y2} marker-end="url(#mvt-chrono-fleche)" stroke-width="2.4"></line>
+    <text x={v2.x2 - 4} y={v2.y2 - 8} font-size="13" class="s-variable">v<tspan font-size="9.5" dy="3">2</tspan></text>
+    <line class="s-fleche" x1={v8.x1} y1={v8.y1} x2={v8.x2} y2={v8.y2} marker-end="url(#mvt-chrono-fleche)" stroke-width="2.4"></line>
+    <text x={v8.x2 + 6} y={v8.y2 + 4} font-size="13" class="s-variable">v<tspan font-size="9.5" dy="3">8</tspan></text>
+    <text x="300" y="30" font-size="12.5">intervalle de temps Δt</text>
+    <text x="300" y="46" font-size="12" class="s-doux">entre deux positions</text>
+  </svg>
+</Schema>

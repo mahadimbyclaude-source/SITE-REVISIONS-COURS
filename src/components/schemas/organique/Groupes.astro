@@ -1,0 +1,33 @@
+---
+// Les quatre groupes caractéristiques de Première, avec un exemple de chaque famille.
+import Schema from '../../Schema.astro';
+
+const familles = [
+  { famille: 'alcool', groupe: 'hydroxyle', motif: '–OH', exemple: 'CH₃–CH₂–OH', nom: 'éthanol' },
+  { famille: 'aldéhyde', groupe: 'carbonyle en bout de chaîne', motif: '–CHO', exemple: 'CH₃–CHO', nom: 'éthanal' },
+  { famille: 'cétone', groupe: 'carbonyle dans la chaîne', motif: 'C=O', exemple: 'CH₃–CO–CH₃', nom: 'propanone' },
+  { famille: 'acide carboxylique', groupe: 'carboxyle', motif: '–COOH', exemple: 'CH₃–COOH', nom: 'acide éthanoïque' },
+];
+const h = 44;
+const y0 = 46;
+
+const legende = String.raw`Les quatre familles étudiées en Première et leur groupe caractéristique. Dans un aldéhyde, l’atome de carbone du groupe carbonyle est en bout de chaîne et porte un hydrogène ; dans une cétone, il est lié à deux autres atomes de carbone.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 450 230" role="img" aria-label="Tableau des familles : alcool, groupe hydroxyle –OH, exemple éthanol ; aldéhyde, groupe carbonyle en bout de chaîne –CHO, exemple éthanal ; cétone, groupe carbonyle dans la chaîne, exemple propanone ; acide carboxylique, groupe carboxyle –COOH, exemple acide éthanoïque.">
+    <text x="12" y="24" font-size="12.5" class="s-doux">famille</text>
+    <text x="150" y="24" font-size="12.5" class="s-doux">groupe</text>
+    <text x="300" y="24" font-size="12.5" class="s-doux">exemple</text>
+    {familles.map((f, i) => (
+      <g>
+        <rect x="4" y={y0 + i * h - 14} width="442" height={h - 6} rx="6" class={i % 2 === 0 ? 's-cadre' : ''} fill={i % 2 === 0 ? undefined : 'none'} />
+        <text x="12" y={y0 + i * h + 4} font-size="13.5" class="s-gras">{f.famille}</text>
+        <text x="150" y={y0 + i * h} font-size="15" class="s-gras">{f.motif}</text>
+        <text x="150" y={y0 + i * h + 16} font-size="11.5" class="s-doux">{f.groupe}</text>
+        <text x="300" y={y0 + i * h} font-size="14">{f.exemple}</text>
+        <text x="300" y={y0 + i * h + 16} font-size="11.5" class="s-doux">{f.nom}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

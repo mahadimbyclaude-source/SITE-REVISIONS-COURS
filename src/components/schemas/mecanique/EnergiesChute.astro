@@ -1,0 +1,53 @@
+---
+// Énergies d'une balle lâchée de 20 m sans frottement : Epp diminue, Ec augmente, Em reste constante.
+import Schema from '../../Schema.astro';
+
+const m = 0.5;
+const g = 9.81;
+const h = 20;
+const Em = m * g * h; // ≈ 98 J
+const O = { x: 60, y: 200 };
+const kt = 160; // px par seconde
+const kE = 1.6; // px par joule
+const X = (t: number) => O.x + kt * t;
+const Y = (e: number) => O.y - kE * e;
+const ts = Array.from({ length: 41 }, (_, i) => (i * 2) / 40);
+const ec = (t: number) => 0.5 * m * g * g * t * t;
+const courbe = (f: (t: number) => number) => ts.map((t) => `${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`).join(' ');
+const ticksT = [0.5, 1, 1.5, 2];
+const ticksE = [20, 40, 60, 80, 100];
+
+const legende = String.raw`Énergies d’une balle de $0,50$ kg lâchée sans vitesse d’une hauteur de $20$ m, l’action de l’air étant négligée. L’énergie potentielle de pesanteur $E_\mathrm{pp}$ diminue pendant la chute, l’énergie cinétique $E_\mathrm{c}$ augmente d’autant : leur somme, l’énergie mécanique $E_\mathrm{m} = E_\mathrm{c} + E_\mathrm{pp}$, reste constante (ici $98$ J).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique des énergies en joules en fonction du temps en secondes, de 0 à 2 secondes. L’énergie mécanique est une droite horizontale à environ 98 joules. L’énergie potentielle part de 98 joules et diminue jusqu’à presque zéro ; l’énergie cinétique part de zéro et augmente jusqu’à presque 98 joules. Les deux courbes se croisent au milieu, vers 1,4 seconde.">
+    <defs>
+      <marker id="mec-chute-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="412" y2={O.y} marker-end="url(#mec-chute-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="18" marker-end="url(#mec-chute-axe)"></line>
+    <text x="396" y={O.y + 32} font-size="12.5">t (s)</text>
+    <text x={O.x + 8} y="24" font-size="12.5">énergie (J)</text>
+    {ticksT.map((t) => (
+      <g>
+        <line class="s-axe" x1={X(t)} y1={O.y} x2={X(t)} y2={O.y + 5}></line>
+        <text x={X(t)} y={O.y + 18} font-size="11" text-anchor="middle" class="s-doux">{String(t).replace('.', ',')}</text>
+      </g>
+    ))}
+    {ticksE.map((e) => (
+      <g>
+        <line class="s-axe" x1={O.x - 5} y1={Y(e)} x2={O.x} y2={Y(e)}></line>
+        <text x={O.x - 9} y={Y(e) + 4} font-size="11" text-anchor="end" class="s-doux">{e}</text>
+      </g>
+    ))}
+    <line class="s-courbe" x1={X(0)} y1={Y(Em)} x2={X(2)} y2={Y(Em)} style="stroke:#c9573a"></line>
+    <polyline class="s-courbe" points={courbe((t) => Em - ec(t))}></polyline>
+    <polyline class="s-courbe-2" points={courbe(ec)}></polyline>
+    <text x={X(2) + 6} y={Y(Em) + 4} font-size="13" class="s-variable">E<tspan font-size="9.5" dy="3">m</tspan></text>
+    <text x={X(0.35)} y={Y(Em - ec(0.35)) + 20} font-size="13" class="s-variable">E<tspan font-size="9.5" dy="3">pp</tspan></text>
+    <text x={X(0.6)} y={Y(ec(0.6)) - 10} font-size="13" class="s-variable">E<tspan font-size="9.5" dy="3">c</tspan></text>
+  </svg>
+</Schema>

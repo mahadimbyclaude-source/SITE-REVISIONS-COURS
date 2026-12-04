@@ -1,0 +1,63 @@
+---
+titre: Fiche — Synthèse organique et combustions
+---
+
+import SchemaEtapes from '../../../../../components/schemas/synthese/Etapes.astro';
+
+## L’essentiel
+
+<SchemaEtapes />
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Chauffage à reflux | accélère sans perte de matière ; eau entrant par le bas, haut ouvert |
+| Isolement | filtration (solide), extraction et décantation (liquide) |
+| Purification | lavage, séchage, recristallisation, distillation |
+| Analyse | température de fusion, CCM, spectre IR |
+| CCM | même hauteur = même espèce ; une tache = pur ; $R_f = \dfrac{d}{D}$ |
+| Rendement | $\eta = \dfrac{n_\text{obtenue}}{n_\text{max}} = \dfrac{m_\text{obtenue}}{m_\text{max}}$ |
+| Combustion complète | $\mathrm{CO_2}$ et $\mathrm{H_2O}$ seulement |
+| Combustion incomplète | $\mathrm{CO}$ (toxique) et suies $\mathrm{C}$ |
+| Énergie libérée | $Q = n \times E_\text{comb} = m \times PC$ ; $PC = \dfrac{E_\text{comb}}{M}$ |
+| Énergies de liaison | $E_\text{comb} \approx \sum E_\ell(\text{formées}) - \sum E_\ell(\text{rompues})$ |
+
+</div>
+
+## Pourquoi ces règles ?
+
+- **Reflux** : on chauffe pour aller plus vite, mais on condense les vapeurs pour ne rien perdre.
+- **Rendement** : on compare à ce que l’équation permet d’obtenir au mieux, donc à partir du réactif limitant.
+- **Énergie de combustion** : les liaisons $\mathrm{C{=}O}$ et $\mathrm{O{-}H}$ formées sont plus fortes que les liaisons rompues ; la différence est libérée.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Ajuster une combustion">
+
+C avec $\mathrm{CO_2}$, puis H avec $\mathrm{H_2O}$, puis O avec $\mathrm{O_2}$ (sans oublier l’oxygène d’un alcool) ; doubler tout si un coefficient est fractionnaire.
+
+</Bloc>
+
+<Bloc type="methode" titre="Rendement">
+
+Quantités initiales → réactif limitant → $n_\text{max}$ du produit → $m_\text{max} = n_\text{max} M$ → $\eta = \dfrac{m_\text{obtenue}}{m_\text{max}}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Énergies de liaison">
+
+Dessiner les formules développées, compter les liaisons rompues (réactifs) et formées (produits), en tenant compte des coefficients, puis faire « formées moins rompues ».
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Rendement calculé avec le réactif en excès.
+- Rendement supérieur à $100$ % : produit humide ou impur.
+- Oubli de l’oxygène de l’alcool dans l’ajustement.
+- Confusion entre énergie molaire (kJ·mol⁻¹) et pouvoir calorifique (kJ·g⁻¹ ou MJ·kg⁻¹).
+
+</Bloc>

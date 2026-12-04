@@ -1,0 +1,73 @@
+---
+// Réaction 2 H2 + O2 → 2 H2O vue au niveau des molécules : 5 H2 et 2 O2 au départ,
+// 4 H2O et 1 H2 à la fin. Le dioxygène, entièrement consommé, est le réactif limitant.
+import Schema from '../../Schema.astro';
+
+type Molecule = { type: 'H2' | 'O2' | 'H2O'; x: number; y: number };
+
+const initial: Molecule[] = [
+  { type: 'H2', x: 45, y: 62 },
+  { type: 'H2', x: 120, y: 55 },
+  { type: 'H2', x: 168, y: 100 },
+  { type: 'H2', x: 52, y: 142 },
+  { type: 'H2', x: 120, y: 152 },
+  { type: 'O2', x: 92, y: 102 },
+  { type: 'O2', x: 168, y: 150 },
+];
+const final: Molecule[] = [
+  { type: 'H2O', x: 285, y: 64 },
+  { type: 'H2O', x: 380, y: 60 },
+  { type: 'H2O', x: 290, y: 140 },
+  { type: 'H2O', x: 382, y: 142 },
+  { type: 'H2', x: 336, y: 104 },
+];
+const molecules = [...initial, ...final];
+
+const legende = String.raw`Chaque molécule de dioxygène réagit avec deux molécules de dihydrogène (atomes H en blanc, atomes O en rouge). Après deux « réactions », il n’y a plus de dioxygène : la transformation s’arrête, alors qu’il reste du dihydrogène. Le dioxygène est le réactif limitant, le dihydrogène est en excès.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 248" role="img" aria-label="État initial : 5 molécules H₂ et 2 molécules O₂. État final : 4 molécules H₂O et 1 molécule H₂ restante. Le dioxygène est le réactif limitant.">
+    <defs>
+      <marker id="ev-particules-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+
+    <text x="220" y="18" font-size="15" text-anchor="middle" class="s-gras">2 H₂ + O₂ → 2 H₂O</text>
+
+    <rect class="s-cadre" x="10" y="28" width="190" height="150" rx="10"></rect>
+    <rect class="s-cadre" x="240" y="28" width="190" height="150" rx="10"></rect>
+    <line class="s-fleche" x1="206" y1="103" x2="234" y2="103" marker-end="url(#ev-particules-pointe)"></line>
+
+    {
+      molecules.map((m) =>
+        m.type === 'H2' ? (
+          <g>
+            <circle class="s-atome-h" cx={m.x - 5.5} cy={m.y} r="8" />
+            <circle class="s-atome-h" cx={m.x + 5.5} cy={m.y} r="8" />
+          </g>
+        ) : m.type === 'O2' ? (
+          <g>
+            <circle class="s-atome-o" cx={m.x - 8} cy={m.y} r="10.5" />
+            <circle class="s-atome-o" cx={m.x + 8} cy={m.y} r="10.5" />
+          </g>
+        ) : (
+          <g>
+            <circle class="s-atome-h" cx={m.x - 11} cy={m.y + 8} r="6.5" />
+            <circle class="s-atome-h" cx={m.x + 11} cy={m.y + 8} r="6.5" />
+            <circle class="s-atome-o" cx={m.x} cy={m.y} r="11" />
+          </g>
+        ),
+      )
+    }
+
+    <text x="105" y="198" font-size="14" text-anchor="middle" class="s-gras">État initial</text>
+    <text x="105" y="216" font-size="13" text-anchor="middle">5 H₂ et 2 O₂</text>
+    <text x="335" y="198" font-size="14" text-anchor="middle" class="s-gras">État final</text>
+    <text x="335" y="216" font-size="13" text-anchor="middle">4 H₂O et 1 H₂ en excès</text>
+
+    <rect class="s-accent" x="60" y="224" width="320" height="22" rx="7"></rect>
+    <text x="220" y="240" font-size="13" text-anchor="middle" class="s-gras">Plus de O₂ : c’est le réactif limitant.</text>
+  </svg>
+</Schema>

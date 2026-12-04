@@ -1,0 +1,38 @@
+---
+// Modèle microscopique d'un gaz : particules en mouvement désordonné qui frappent les parois.
+import Schema from '../../Schema.astro';
+
+// Positions et vitesses (déterministes) des particules
+const particules: [number, number, number, number][] = [
+  [60, 60, 22, 10], [110, 140, -16, 18], [150, 70, 20, -14], [80, 170, 18, 12],
+  [190, 120, -22, -6], [130, 100, 8, -22], [210, 180, -14, 16], [50, 120, -20, -8],
+  [175, 50, 12, 20], [100, 60, -10, -18], [230, 80, 18, 10], [160, 175, 20, 4],
+];
+const legende = String.raw`Modèle microscopique d’un gaz : les particules (molécules) se déplacent en tous sens et s’entrechoquent. En frappant les parois, elles exercent sur elles des forces : c’est l’origine de la pression. Plus les particules sont nombreuses par unité de volume et rapides (température élevée), plus les chocs sont fréquents et violents, plus la pression est grande.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Récipient fermé contenant une douzaine de particules, chacune avec une flèche indiquant sa vitesse, dans des directions variées. Deux particules frappent une paroi ; une flèche épaisse montre la force exercée sur la paroi, perpendiculaire à celle-ci.">
+    <defs>
+      <marker id="flu-micro-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect x="24" y="24" width="240" height="180" rx="6" class="s-verre" fill="none" stroke-width="3"></rect>
+    {particules.map(([x, y, vx, vy]) => (
+      <g>
+        <circle cx={x} cy={y} r="6.5" class="s-atome-o"></circle>
+        <line class="s-fleche" x1={x + vx * 0.3} y1={y + vy * 0.3} x2={x + vx} y2={y + vy} marker-end="url(#flu-micro-fleche)"></line>
+      </g>
+    ))}
+    <!-- Choc sur la paroi droite -->
+    <circle cx="255" cy="120" r="6.5" class="s-atome-o"></circle>
+    <line class="s-fleche" x1="270" y1="120" x2="306" y2="120" marker-end="url(#flu-micro-fleche)" stroke-width="3"></line>
+    <text x="314" y="112" font-size="13" class="s-gras">force sur la paroi</text>
+    <text x="314" y="128" font-size="12" class="s-doux">due aux chocs</text>
+    <text x="314" y="62" font-size="13" class="s-gras">particules</text>
+    <text x="314" y="78" font-size="12" class="s-doux">mouvement désordonné</text>
+    <text x="314" y="94" font-size="12" class="s-doux">(agitation thermique)</text>
+    <line class="s-pointille" x1="236" y1="80" x2="308" y2="70"></line>
+  </svg>
+</Schema>

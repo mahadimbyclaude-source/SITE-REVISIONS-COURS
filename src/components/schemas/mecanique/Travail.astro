@@ -1,0 +1,44 @@
+---
+// Travail de forces constantes pendant un déplacement rectiligne : moteur (F), nul (P et R), résistant (f).
+import Schema from '../../Schema.astro';
+
+const C = { x: 100, y: 130 }; // centre du bloc
+const a = (30 * Math.PI) / 180;
+const F = { x: C.x + 74 * Math.cos(a), y: C.y - 74 * Math.sin(a) };
+const arc = { x: C.x + 34 * Math.cos(a), y: C.y - 34 * Math.sin(a) };
+
+const legende = String.raw`Travail d’une force constante $\vec{F}$ pendant un déplacement rectiligne de A à B : $W_{AB}(\vec{F}) = \vec{F} \cdot \overrightarrow{AB} = F \times AB \times \cos\alpha$, où $\alpha$ est l’angle entre la force et le déplacement. Ici, $\vec{F}$ (avec $\alpha < 90^\circ$) a un travail **moteur** ; le poids $\vec{P}$ et la réaction $\vec{R}$, perpendiculaires au déplacement, ont un travail **nul** ; la force de frottement $\vec{f}$, opposée au déplacement, a un travail **résistant**.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un bloc posé sur un sol horizontal se déplace de A vers B, vers la droite. Une force F tire le bloc vers le haut et la droite, en faisant un angle alpha avec le déplacement : son travail est moteur. Le poids, vertical vers le bas, et la réaction, verticale vers le haut, ont un travail nul. La force de frottement, vers la gauche, a un travail résistant.">
+    <defs>
+      <marker id="mec-trav-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-trait" x1="20" y1="150" x2="420" y2="150"></line>
+    <rect class="s-cadre" x={C.x - 30} y="110" width="60" height="40" rx="3"></rect>
+    <rect class="s-pointille" x="290" y="110" width="60" height="40" rx="3"></rect>
+    <!-- Déplacement -->
+    <line class="s-courbe-2" x1={C.x} y1="208" x2="320" y2="208" marker-end="url(#mec-trav-fleche)" stroke-width="2.2"></line>
+    <text x={C.x - 4} y="224" font-size="13" class="s-variable">A</text>
+    <text x="316" y="224" font-size="13" class="s-variable">B</text>
+    <text x="210" y="200" font-size="12" text-anchor="middle" class="s-doux">déplacement</text>
+    <!-- Forces -->
+    <line class="s-fleche" x1={C.x} y1={C.y} x2={F.x} y2={F.y} marker-end="url(#mec-trav-fleche)" stroke-width="2.4"></line>
+    <text x={F.x + 6} y={F.y - 2} font-size="14" class="s-variable">F</text>
+    <text x={F.x + 20} y={F.y - 2} font-size="12" class="s-doux">travail moteur</text>
+    <line class="s-pointille" x1={C.x} y1={C.y} x2={C.x + 90} y2={C.y}></line>
+    <path class="s-trait" d={`M ${C.x + 34} ${C.y} A 34 34 0 0 0 ${arc.x} ${arc.y}`}></path>
+    <text x={C.x + 40} y={C.y - 6} font-size="13" class="s-variable">α</text>
+    <line class="s-fleche" x1={C.x} y1={C.y} x2={C.x} y2="186" marker-end="url(#mec-trav-fleche)" stroke-width="2.4"></line>
+    <text x={C.x + 8} y="184" font-size="14" class="s-variable">P</text>
+    <line class="s-fleche" x1={C.x} y1={C.y} x2={C.x} y2="76" marker-end="url(#mec-trav-fleche)" stroke-width="2.4"></line>
+    <text x={C.x + 8} y="80" font-size="14" class="s-variable">R</text>
+    <text x={C.x - 86} y="64" font-size="12" class="s-doux">P et R : travail nul</text>
+    <line class="s-fleche" x1={C.x} y1="150" x2={C.x - 58} y2="150" marker-end="url(#mec-trav-fleche)" stroke-width="2.4"></line>
+    <text x={C.x - 64} y="142" font-size="14" class="s-variable">f</text>
+    <text x="22" y="172" font-size="12" class="s-doux">travail résistant</text>
+  </svg>
+</Schema>

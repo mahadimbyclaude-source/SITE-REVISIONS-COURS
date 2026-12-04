@@ -1,0 +1,36 @@
+---
+// Extraction liquide-liquide : ampoule à décanter contenant deux phases non miscibles.
+import Schema from '../../Schema.astro';
+
+const cx = 130;
+// Contour de l'ampoule (poire) : col en haut, robinet en bas.
+const contour =
+  `M ${cx - 9},30 L ${cx - 9},48 C ${cx - 70},70 ${cx - 78},150 ${cx - 12},196 L ${cx - 4},206 L ${cx - 4},222 ` +
+  `M ${cx + 4},222 L ${cx + 4},206 L ${cx + 12},196 C ${cx + 78},150 ${cx + 70},70 ${cx + 9},48 L ${cx + 9},30`;
+// Phase supérieure (organique) et phase inférieure (aqueuse), délimitées par des courbes intérieures.
+const phaseHaute = `M ${cx - 55},96 C ${cx - 62},110 ${cx - 64},124 ${cx - 61},134 L ${cx + 61},134 C ${cx + 64},124 ${cx + 62},110 ${cx + 55},96 Z`;
+const phaseBasse = `M ${cx - 61},134 C ${cx - 58},160 ${cx - 40},184 ${cx - 12},196 L ${cx - 3},205 L ${cx + 3},205 L ${cx + 12},196 C ${cx + 40},184 ${cx + 58},160 ${cx + 61},134 Z`;
+
+const legende = String.raw`Dans une ampoule à décanter, deux liquides non miscibles forment deux phases. La phase la moins dense est au-dessus. Après agitation, l’espèce à extraire est passée en majorité dans le solvant où elle est le plus soluble ; on sépare ensuite les phases en ouvrant le robinet.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Ampoule à décanter en forme de poire, bouchée en haut et munie d’un robinet en bas. Elle contient une phase organique colorée au-dessus et une phase aqueuse incolore en dessous.">
+    <rect x={cx - 12} y="18" width="24" height="12" rx="3" fill="#5f666e"></rect>
+    <path d={phaseHaute} fill="#f2b45a" opacity="0.85"></path>
+    <path d={phaseBasse} fill="#cfe3f7"></path>
+    <path class="s-verre" d={contour} fill="none"></path>
+    <rect x={cx - 16} y="212" width="32" height="7" rx="2" fill="#5f666e"></rect>
+    <line class="s-pointille" x1={cx + 62} y1="114" x2="236" y2="104"></line>
+    <text x="242" y="96" font-size="13" class="s-gras">phase organique</text>
+    <text x="242" y="112" font-size="12.5" class="s-doux">solvant extracteur, moins dense</text>
+    <text x="242" y="127" font-size="12.5" class="s-doux">contient l’espèce extraite</text>
+    <line class="s-pointille" x1={cx + 52} y1="166" x2="236" y2="172"></line>
+    <text x="242" y="168" font-size="13" class="s-gras">phase aqueuse</text>
+    <text x="242" y="184" font-size="12.5" class="s-doux">plus dense, en dessous</text>
+    <line class="s-pointille" x1={cx + 18} y1="216" x2="236" y2="226"></line>
+    <text x="242" y="230" font-size="13" class="s-gras">robinet</text>
+    <text x="242" y="30" font-size="13" class="s-gras">bouchon</text>
+    <line class="s-pointille" x1={cx + 14} y1="24" x2="236" y2="26"></line>
+  </svg>
+</Schema>

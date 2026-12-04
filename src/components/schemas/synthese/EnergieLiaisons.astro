@@ -1,0 +1,40 @@
+---
+// Bilan énergétique de la combustion du méthane à partir des énergies de liaison.
+import Schema from '../../Schema.astro';
+
+const echelle = 0.052; // px par kJ
+const y0 = 168; // niveau des réactifs
+const yAtomes = y0 - 2656 * echelle;
+const yProduits = y0 + 804 * echelle;
+
+const legende = String.raw`Combustion du méthane : rompre les liaisons des réactifs coûte environ $2\,656$ kJ par mole de méthane ; former les liaisons des produits en libère environ $3\,460$. Le bilan est une libération d’environ $804$ kJ par mole de méthane brûlée.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Diagramme d’énergie. Niveau des réactifs, méthane et dioxygène. Une flèche montante de 2 656 kJ mène au niveau des atomes séparés (liaisons rompues). Une flèche descendante de 3 460 kJ mène au niveau des produits, dioxyde de carbone et eau, situé 804 kJ sous celui des réactifs.">
+    <defs>
+      <marker id="syn-energie-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="26" y1="222" x2="26" y2="14" marker-end="url(#syn-energie-fleche)"></line>
+    <text x="32" y="16" font-size="12" class="s-doux">énergie</text>
+    <!-- Niveaux -->
+    <line class="s-trait" x1="44" y1={y0} x2="150" y2={y0} stroke-width="3"></line>
+    <text x="97" y={y0 - 8} font-size="12.5" text-anchor="middle">CH₄ + 2 O₂</text>
+    <line class="s-trait" x1="150" y1={yAtomes} x2="290" y2={yAtomes} stroke-width="3"></line>
+    <text x="220" y={yAtomes - 8} font-size="12.5" text-anchor="middle">C + 4 H + 4 O (atomes séparés)</text>
+    <line class="s-trait" x1="290" y1={yProduits} x2="400" y2={yProduits} stroke-width="3"></line>
+    <text x="345" y={yProduits + 18} font-size="12.5" text-anchor="middle">CO₂ + 2 H₂O</text>
+    <!-- Flèches -->
+    <line class="s-fleche" x1="164" y1={y0} x2="164" y2={yAtomes + 4} marker-end="url(#syn-energie-fleche)"></line>
+    <text x="172" y={(y0 + yAtomes) / 2} font-size="12">rupture :</text>
+    <text x="172" y={(y0 + yAtomes) / 2 + 15} font-size="12" class="s-gras">+ 2 656 kJ</text>
+    <line class="s-fleche" x1="276" y1={yAtomes} x2="276" y2={yProduits - 4} marker-end="url(#syn-energie-fleche)"></line>
+    <text x="268" y={(yAtomes + yProduits) / 2} font-size="12" text-anchor="end">formation :</text>
+    <text x="268" y={(yAtomes + yProduits) / 2 + 15} font-size="12" text-anchor="end" class="s-gras">− 3 460 kJ</text>
+    <line class="s-pointille" x1="150" y1={y0} x2="420" y2={y0}></line>
+    <line class="s-fleche" x1="412" y1={y0} x2="412" y2={yProduits - 4} marker-end="url(#syn-energie-fleche)"></line>
+    <text x="406" y={y0 + 16} font-size="12" text-anchor="end" class="s-accent">libérée : 804 kJ</text>
+  </svg>
+</Schema>

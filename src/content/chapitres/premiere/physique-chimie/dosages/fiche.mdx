@@ -1,0 +1,62 @@
+---
+titre: Fiche — Déterminer une concentration (dosages)
+---
+
+import SchemaEquivalence from '../../../../../components/schemas/dosages/Equivalence.astro';
+
+## L’essentiel
+
+<div class="tableau-defilant">
+
+| Notion | À retenir |
+| --- | --- |
+| Absorbance $A$ | sans unité, positive ; d’autant plus grande que la solution absorbe |
+| Spectre d’absorption | courbe $A(\lambda)$ ; maximum en $\lambda_{\max}$ |
+| Couleur perçue | complémentaire de la couleur la plus absorbée |
+| Loi de Beer-Lambert | $A = k \times C$ (solution diluée, longueur d’onde fixée) |
+| Dosage par étalonnage | gamme d’étalons → droite $A = f(C)$ → $C = \dfrac{A}{k}$ |
+| Titrage | réaction support rapide, totale, unique ; titrant de concentration connue |
+| Équivalence | réactifs dans les proportions stœchiométriques ; changement de réactif limitant |
+| Relation à l’équivalence | $\dfrac{C_\mathrm{A} \times V_\mathrm{A}}{a} = \dfrac{C_\mathrm{B} \times V_\mathrm{E}}{b}$ |
+
+</div>
+
+<SchemaEquivalence />
+
+## Pourquoi ces règles ?
+
+- **Beer-Lambert** : dans une solution diluée, chaque entité colorée absorbe indépendamment des autres ; deux fois plus d’entités sur le trajet de la lumière, c’est une absorbance deux fois plus grande.
+- **Mesurer à $\lambda_{\max}$** : c’est là que l’absorbance varie le plus avec la concentration, donc que la mesure est la plus précise.
+- **L’équivalence** : avant, chaque goutte de titrant est consommée ; après, il n’y a plus rien pour la consommer. Le changement de couleur traduit ce changement de réactif limitant.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Dosage par étalonnage">
+
+Régler sur $\lambda_{\max}$, faire le blanc, mesurer les étalons, tracer $A = f(C)$, déterminer $k$, mesurer l’inconnue (diluée si besoin), calculer $C = \dfrac{A}{k}$, puis multiplier par le facteur de dilution.
+
+</Bloc>
+
+<Bloc type="methode" titre="Exploiter un titrage">
+
+Écrire l’équation, repérer $a$ (titré) et $b$ (titrant), calculer $n_\mathrm{E} = C_\mathrm{B} \times V_\mathrm{E}$, puis $n_\mathrm{i}(\mathrm{A}) = \dfrac{a}{b} \times n_\mathrm{E}$, enfin $C_\mathrm{A} = \dfrac{n_\mathrm{i}(\mathrm{A})}{V_\mathrm{A}}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Prévoir la couleur d’une solution">
+
+Lire $\lambda_{\max}$ sur le spectre, nommer la couleur absorbée, prendre la couleur opposée sur le cercle chromatique.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Utiliser la droite d’étalonnage en dehors du domaine des étalons.
+- Oublier le facteur de dilution de la solution inconnue.
+- Écrire $C_\mathrm{A} \times V_\mathrm{A} = C_\mathrm{B} \times V_\mathrm{E}$ alors que $a \neq b$.
+- Confondre le volume prélevé $V_\mathrm{A}$ et le volume équivalent $V_\mathrm{E}$.
+- Dire que la solution prend la couleur qu’elle absorbe.
+
+</Bloc>
