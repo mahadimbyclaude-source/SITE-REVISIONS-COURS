@@ -4,7 +4,8 @@
    ========================================================================== */
 
 :root {
-  /* Le site reste clair : formulaires lisibles même si le système est en mode sombre. */
+  /* Thème clair par défaut. Le thème sombre (plus bas) s'applique quand <html> porte
+     data-theme="dark" : choix mémorisé du visiteur, sinon réglage du système (voir Base.astro). */
   color-scheme: light;
   --bleu-900: #0b1f3a;
   --bleu-800: #12305a;
@@ -24,12 +25,87 @@
   --bord: #dbe2ec;
   --fond: #ffffff;
   --fond-doux: #f7f9fc;
+  /* Cartes, encadrés, champs de saisie, bulles. */
+  --surface: #ffffff;
+  /* Bandeau du haut, onglet actif, pastilles foncées, encart « en avant ». */
+  --entete: #0b1f3a;
+  --fond-fonce: #0b1f3a;
+  --fond-code: #0b1f3a;
+  --fond-bouton: #12305a;
+  --fond-bouton-survol: #0b1f3a;
+  /* Texte posé sur un fond jaune : toujours foncé, dans les deux thèmes. */
+  --sur-clair: #0b1f3a;
+  --danger: #9b1c22;
+  --danger-bord: #b4232a;
+  --danger-fort: #7f161b;
+  --danger-fond: #fdf0f0;
+  --ombre-defilement: rgb(11 31 58 / 0.18);
   --rayon: 12px;
   --rayon-petit: 8px;
   --ombre: 0 1px 2px rgb(11 31 58 / 0.06), 0 6px 20px rgb(11 31 58 / 0.06);
   --police: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --largeur: 50rem;
   --gouttiere: 1rem;
+}
+
+/* Thème sombre : mêmes noms de couleurs, valeurs adaptées à un fond foncé.
+   L'échelle des bleus est inversée (les « 900 » deviennent clairs pour le texte,
+   les « 50 » deviennent foncés pour les fonds) ; les jaunes d'accent restent vifs,
+   les jaunes de fond deviennent ambrés. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bleu-900: #e4ecf9;
+  --bleu-800: #c6d7f3;
+  --bleu-700: #a8c1ec;
+  --bleu-600: #8aaeea;
+  --bleu-200: #35496b;
+  --bleu-100: #22344f;
+  --bleu-50: #1a2840;
+  --jaune-300: #8a6a12;
+  --jaune-200: #5a4610;
+  --jaune-100: #3a2f10;
+  --jaune-texte: #ffd970;
+  --texte: #e3e8ef;
+  --texte-doux: #aab5c4;
+  --bord: #2c3b52;
+  --fond: #0e1622;
+  --fond-doux: #131d2c;
+  --surface: #172233;
+  --entete: #08111d;
+  --fond-fonce: #22406c;
+  --fond-code: #0a121d;
+  --fond-bouton: #2f5ca3;
+  --fond-bouton-survol: #3b6dbd;
+  --danger: #ff9a9a;
+  --danger-bord: #e06666;
+  --danger-fort: #ffc2c2;
+  --danger-fond: #3a1a1d;
+  --ombre-defilement: rgb(0 0 0 / 0.55);
+  --ombre: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+/* Les schémas gardent leur palette claire, sur un fond clair : leurs couleurs (liquides,
+   métaux, spectres…) ont été choisies pour un fond blanc. */
+:root[data-theme='dark'] .schema svg {
+  --bleu-900: #0b1f3a;
+  --bleu-800: #12305a;
+  --bleu-700: #1b4079;
+  --bleu-600: #2453a0;
+  --bleu-200: #c9d6ea;
+  --bleu-100: #e8eef8;
+  --bleu-50: #f4f7fc;
+  --jaune-300: #ffdb70;
+  --jaune-200: #ffeaa6;
+  --jaune-100: #fff6d6;
+  --jaune-texte: #5c4300;
+  --texte: #18212f;
+  --texte-doux: #4c5868;
+  --bord: #dbe2ec;
+  --fond: #ffffff;
+  --surface: #ffffff;
+  background: #f5f7fb;
+  border-radius: var(--rayon-petit);
+  padding: 0.5rem;
 }
 
 *,
@@ -138,7 +214,7 @@ p {
   top: -3rem;
   z-index: 100;
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   padding: 0.5rem 1rem;
   border-radius: var(--rayon-petit);
   font-weight: 700;
@@ -153,7 +229,7 @@ p {
    -------------------------------------------------------------------------- */
 
 .entete {
-  background: var(--bleu-900);
+  background: var(--entete);
   color: #fff;
 }
 
@@ -186,7 +262,7 @@ p {
   height: 2rem;
   border-radius: 8px;
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   font-weight: 800;
   font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
   font-size: 1.15rem;
@@ -223,7 +299,7 @@ p {
   font: inherit;
   font-size: 0.95rem;
   color: var(--bleu-900);
-  background: #fff;
+  background: var(--surface);
   border: 0;
   border-radius: 999px;
   padding: 0.4rem 0.6rem 0.4rem 0.75rem;
@@ -238,6 +314,39 @@ p {
   width: 1.1rem;
   height: 1.1rem;
   flex: none;
+}
+
+/* Bouton de bascule clair / sombre : la lune en thème clair, le soleil en thème sombre. */
+.btn-theme {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-theme:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.btn-theme svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.btn-theme .icone-soleil,
+:root[data-theme='dark'] .btn-theme .icone-lune {
+  display: none;
+}
+
+:root[data-theme='dark'] .btn-theme .icone-soleil {
+  display: block;
 }
 
 .btn-recherche kbd {
@@ -260,27 +369,41 @@ p {
   }
 }
 
-/* Téléphone : logo, Annales, Glossaire et recherche tiennent sur une ligne dès 360 px ;
+/* Téléphone : logo, Annales, Glossaire, recherche et thème tiennent sur une ligne dès 360 px ;
    en dessous, la navigation passe à la ligne au lieu de déborder. */
 @media (max-width: 34rem) {
   .entete-interieur {
     flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
+    gap: 0.25rem;
   }
 
   .logo {
-    gap: 0.45rem;
-    font-size: 1rem;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .logo-marque {
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .entete-nav {
-    gap: 0.15rem;
+    gap: 0.1rem;
     margin-left: auto;
   }
 
   .entete-nav a {
-    padding: 0.4rem 0.45rem;
-    font-size: 0.95rem;
+    padding: 0.4rem 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-recherche {
+    padding: 0.45rem;
+  }
+
+  .btn-theme {
+    width: 2rem;
+    height: 2rem;
   }
 }
 
@@ -321,7 +444,7 @@ p {
   padding: 0.5rem 1rem;
   border: 2px solid var(--jaune-500);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--bleu-900);
   font-weight: 700;
   font-size: 0.95rem;
@@ -439,7 +562,7 @@ p {
   padding: 1.25rem 1.25rem 1.1rem;
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   text-decoration: none;
   box-shadow: var(--ombre);
@@ -529,7 +652,7 @@ a.carte:hover {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 10px;
-  background: var(--bleu-900);
+  background: var(--fond-fonce);
   color: var(--jaune-400);
   font-weight: 800;
 }
@@ -567,21 +690,21 @@ a.carte:hover {
   line-height: 1.2;
   padding: 0.65rem 1.1rem;
   border-radius: 999px;
-  border: 2px solid var(--bleu-800);
-  background: var(--bleu-800);
+  border: 2px solid var(--fond-bouton);
+  background: var(--fond-bouton);
   color: #fff;
   text-decoration: none;
   cursor: pointer;
 }
 
 .bouton:hover {
-  background: var(--bleu-900);
-  border-color: var(--bleu-900);
+  background: var(--fond-bouton-survol);
+  border-color: var(--fond-bouton-survol);
   color: #fff;
 }
 
 .bouton--contour {
-  background: #fff;
+  background: var(--surface);
   color: var(--bleu-800);
 }
 
@@ -644,12 +767,12 @@ a.carte:hover {
 }
 
 .onglets a:hover {
-  background: #fff;
+  background: var(--surface);
   color: var(--bleu-900);
 }
 
 .onglets a[aria-current='page'] {
-  background: var(--bleu-900);
+  background: var(--fond-fonce);
   color: #fff;
   box-shadow: var(--ombre);
 }
@@ -707,7 +830,7 @@ a.carte:hover {
   max-width: 100%;
   font: inherit;
   color: var(--texte);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--bleu-200);
   border-radius: var(--rayon-petit);
   padding: 0.4rem 0.6rem;
@@ -754,7 +877,7 @@ a.carte:hover {
   border-radius: var(--rayon);
   padding: 0.6rem 1rem;
   margin-bottom: 1.75rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .sommaire summary {
@@ -787,7 +910,7 @@ a.carte:hover {
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--bord);
-  background: #fff;
+  background: var(--surface);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -899,7 +1022,7 @@ a.carte:hover {
   margin: 1rem 0;
   padding: 0.85rem 1rem;
   overflow-x: auto;
-  background: var(--bleu-900);
+  background: var(--fond-code);
   color: #e8eef8;
   border-radius: var(--rayon-petit);
   line-height: 1.5;
@@ -952,10 +1075,10 @@ a.carte:hover {
 .katex-display,
 .tableau-defilant {
   background:
-    linear-gradient(to right, var(--fond-local, #fff) 30%, transparent) left / 1.5rem 100% no-repeat local,
-    linear-gradient(to left, var(--fond-local, #fff) 30%, transparent) right / 1.5rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgb(11 31 58 / 0.18), transparent) left / 0.6rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgb(11 31 58 / 0.18), transparent) right / 0.6rem 100% no-repeat scroll;
+    linear-gradient(to right, var(--fond-local, var(--fond)) 30%, transparent) left / 1.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--fond-local, var(--fond)) 30%, transparent) right / 1.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--ombre-defilement), transparent) left / 0.6rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--ombre-defilement), transparent) right / 0.6rem 100% no-repeat scroll;
 }
 
 .katex-display {
@@ -964,6 +1087,18 @@ a.carte:hover {
   margin: 0.9rem 0;
   padding: 0.35rem 0.1rem;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Cartes et encadrés sur fond « surface » (différent du fond de page en thème sombre). */
+.exo,
+.bloc,
+.carte,
+.sommaire,
+.perso-ligne,
+.aide-formules,
+.terme-bulle,
+.gl-entree {
+  --fond-local: var(--surface);
 }
 
 .bloc--definition,
@@ -1003,7 +1138,7 @@ details.bloc--demonstration {
   padding: 0.9rem 1.1rem;
   border-radius: var(--rayon-petit);
   border: 1px solid var(--bord);
-  background: #fff;
+  background: var(--surface);
 }
 
 .bloc-label {
@@ -1071,7 +1206,7 @@ details.bloc--demonstration {
 
 .bloc--attention {
   border: 2px solid var(--jaune-500);
-  background: #fff;
+  background: var(--surface);
 }
 
 .bloc--attention .bloc-label {
@@ -1423,7 +1558,7 @@ details.bloc--demonstration[open] > summary {
 .exo {
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--ombre);
   overflow: hidden;
 }
@@ -1517,16 +1652,16 @@ details.bloc--demonstration[open] > summary {
 
 .badge--moyen {
   background: var(--jaune-300);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
 }
 
 .badge--difficile {
   background: var(--jaune-500);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
 }
 
 .badge--tres-difficile {
-  background: var(--bleu-900);
+  background: var(--fond-fonce);
   color: var(--jaune-400);
 }
 
@@ -1579,7 +1714,7 @@ details.bloc--demonstration[open] > summary {
   border-radius: 999px;
   border: 0;
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   cursor: pointer;
 }
 
@@ -1622,7 +1757,7 @@ details.bloc--demonstration[open] > summary {
   border-radius: 999px;
   border: 2px solid var(--bleu-800);
   color: var(--bleu-800);
-  background: #fff;
+  background: var(--surface);
 }
 
 .correction > summary::-webkit-details-marker {
@@ -1741,7 +1876,7 @@ details.bloc--demonstration[open] > summary {
   margin-bottom: 0.4rem;
   border-radius: 50%;
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   font-weight: 800;
   font-size: 0.85rem;
 }
@@ -1765,7 +1900,7 @@ details.bloc--demonstration[open] > summary {
   padding: 1.25rem 1.4rem 1.4rem;
   border-radius: var(--rayon);
   border-left: 6px solid var(--jaune-400);
-  background: var(--bleu-900);
+  background: var(--fond-fonce);
   color: #fff;
   box-shadow: var(--ombre);
 }
@@ -1788,7 +1923,7 @@ details.bloc--demonstration[open] > summary {
   padding: 0.15rem 0.65rem;
   border-radius: 999px;
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -1803,13 +1938,13 @@ details.bloc--demonstration[open] > summary {
 .encart-en-avant .bouton {
   background: var(--jaune-400);
   border-color: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
 }
 
 .encart-en-avant .bouton:hover {
   background: var(--jaune-300);
   border-color: var(--jaune-300);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
 }
 
 .encart-en-avant .bouton--contour {
@@ -1826,7 +1961,7 @@ details.bloc--demonstration[open] > summary {
 
 .etiquette--epreuve {
   background: var(--jaune-400);
-  color: var(--bleu-900);
+  color: var(--sur-clair);
 }
 
 .carte--en-avant {
@@ -1852,7 +1987,7 @@ details.bloc--demonstration[open] > summary {
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--bord);
   border-radius: var(--rayon-petit);
-  background: #fff;
+  background: var(--surface);
   color: var(--bleu-900);
   font-weight: 600;
   line-height: 1.3;
@@ -1991,15 +2126,15 @@ details.bloc--demonstration[open] > summary {
 }
 
 .bouton--danger {
-  background: #fff;
-  border-color: #b4232a;
-  color: #9b1c22;
+  background: var(--surface);
+  border-color: var(--danger-bord);
+  color: var(--danger);
 }
 
 .bouton--danger:hover {
-  background: #fdf0f0;
-  border-color: #9b1c22;
-  color: #7f161b;
+  background: var(--danger-fond);
+  border-color: var(--danger);
+  color: var(--danger-fort);
 }
 
 .bouton:disabled {
@@ -2042,7 +2177,7 @@ details.bloc--demonstration[open] > summary {
   padding: 0.75rem 0.9rem;
   border: 1px solid var(--bord);
   border-radius: var(--rayon-petit);
-  background: #fff;
+  background: var(--surface);
 }
 
 .perso-ligne-info {
@@ -2153,7 +2288,7 @@ details.bloc--demonstration[open] > summary {
   font: inherit;
   font-size: 1rem;
   color: var(--texte);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--bleu-200);
   border-radius: var(--rayon-petit);
   padding: 0.55rem 0.7rem;
@@ -2223,7 +2358,7 @@ details.bloc--demonstration[open] > summary {
 }
 
 .outil--danger {
-  color: #9b1c22;
+  color: var(--danger);
 }
 
 .liste-indices-editeur {
@@ -2312,7 +2447,7 @@ details.bloc--demonstration[open] > summary {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  background: #fff;
+  background: var(--surface);
   border-style: dashed;
 }
 
@@ -2342,7 +2477,7 @@ details.bloc--demonstration[open] > summary {
   font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
   font-variant-ligatures: none;
   font-size: 0.9em;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--bleu-100);
   border-radius: 4px;
   padding: 0.05em 0.3em;
@@ -2352,7 +2487,7 @@ details.bloc--demonstration[open] > summary {
 .aide-formules {
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  background: #fff;
+  background: var(--surface);
   padding: 0.6rem 1rem;
 }
 
@@ -2417,7 +2552,7 @@ details.bloc--demonstration[open] > summary {
   margin: 0;
   padding: 0.7rem 0.85rem;
   overflow-x: auto;
-  background: var(--bleu-900);
+  background: var(--fond-code);
   color: #e8eef8;
   border-radius: var(--rayon-petit);
   font-size: 0.82rem;

@@ -482,3 +482,60 @@ test.describe('schémas du cours', () => {
     });
   }
 });
+
+test.describe('thème sombre', () => {
+  const COURS = '/premiere/physique-chimie/lumiere-ondes-et-photons/';
+  const fondPage = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+  test('suit le système par défaut, puis le bouton du bandeau, et mémorise le choix', async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto(COURS);
+    const bouton = page.getByRole('button', { name: 'Mode sombre' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(bouton).toHaveAttribute('aria-pressed', 'false');
+    expect(await fondPage(page)).toBe('rgb(255, 255, 255)');
+
+    // Sans choix mémorisé, le thème suit le réglage du système, même en cours de visite.
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    // Le bouton bascule et le choix survit au rechargement, même contre le système.
+    await bouton.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(bouton).toHaveAttribute('aria-pressed', 'true');
+    expect(await fondPage(page)).toBe('rgb(14, 22, 34)');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: 'Mode sombre' })).toHaveAttribute('aria-pressed', 'true');
+
+    // En sombre : texte clair, schémas sur fond clair avec leur palette d'origine.
+    const couleurs = await page.evaluate(() => {
+      const svg = document.querySelector('.schema svg')!;
+      return {
+        texte: getComputedStyle(document.querySelector('.prose')!).color,
+        fondSchema: getComputedStyle(svg).backgroundColor,
+        texteSchema: getComputedStyle(svg.querySelector('text')!).fill,
+      };
+    });
+    expect(couleurs.texte).toBe('rgb(227, 232, 239)');
+    expect(couleurs.fondSchema).toBe('rgb(245, 247, 251)');
+    expect(couleurs.texteSchema).toBe('rgb(24, 33, 47)');
+    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(debordement).toBeLessThanOrEqual(0);
+    await page.screenshot({ path: `test-results/captures/${info.project.name}/theme-sombre-cours.png`, fullPage: true });
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.getByRole('button', { name: 'Mode sombre' }).click();
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+
+  test('système en sombre : la page s’ouvre directement en sombre', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await fondPage(page)).toBe('rgb(14, 22, 34)');
+  });
+});

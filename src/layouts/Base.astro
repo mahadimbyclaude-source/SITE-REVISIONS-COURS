@@ -26,6 +26,21 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1f3a" />
+    <script is:inline>
+      // Thème avant le premier affichage, pour éviter un flash clair : choix mémorisé,
+      // sinon réglage du système. Le bouton du bandeau le change (script en bas de page).
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#08111d');
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
@@ -45,6 +60,11 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
             <span class="btn-recherche-texte">Rechercher</span>
             <kbd>/</kbd>
             <span class="sr-only">Ouvrir la recherche</span>
+          </button>
+          <button type="button" class="btn-theme" data-basculer-theme aria-pressed="false" title="Mode sombre">
+            <Icone nom="lune" class="icone-lune" />
+            <Icone nom="soleil" class="icone-soleil" />
+            <span class="sr-only">Mode sombre</span>
           </button>
         </nav>
       </div>
@@ -68,5 +88,42 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
     </footer>
 
     <Recherche />
+
+    <script>
+      // Bascule clair / sombre : le choix est mémorisé ; sans choix, on suit le système.
+      const racine = document.documentElement;
+      const bouton = document.querySelector<HTMLButtonElement>('[data-basculer-theme]');
+      const couleurBandeau = document.querySelector('meta[name="theme-color"]');
+      const systemeSombre = matchMedia('(prefers-color-scheme: dark)');
+
+      function appliquer(theme: 'light' | 'dark') {
+        racine.dataset.theme = theme;
+        bouton?.setAttribute('aria-pressed', String(theme === 'dark'));
+        couleurBandeau?.setAttribute('content', theme === 'dark' ? '#08111d' : '#0b1f3a');
+      }
+
+      function choixMemorise() {
+        try {
+          const theme = localStorage.getItem('theme');
+          return theme === 'light' || theme === 'dark' ? theme : null;
+        } catch {
+          return null;
+        }
+      }
+
+      appliquer(racine.dataset.theme === 'dark' ? 'dark' : 'light');
+
+      bouton?.addEventListener('click', () => {
+        const theme = racine.dataset.theme === 'dark' ? 'light' : 'dark';
+        appliquer(theme);
+        try {
+          localStorage.setItem('theme', theme);
+        } catch {}
+      });
+
+      systemeSombre.addEventListener('change', (e) => {
+        if (!choixMemorise()) appliquer(e.matches ? 'dark' : 'light');
+      });
+    </script>
   </body>
 </html>

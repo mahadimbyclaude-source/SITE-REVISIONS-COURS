@@ -1,7 +1,6 @@
 /* ==========================================================================
    Glossaire : mots <Terme>, bulles de définition, puce « Définition ? », page /glossaire.
-   Le site est volontairement clair (voir global.css) : les bulles le sont aussi, même si
-   le système est en mode sombre.
+   Les couleurs suivent le thème clair ou sombre du site (jetons de global.css).
    ========================================================================== */
 
 /* --- Mot du glossaire dans le texte ------------------------------------- */
@@ -53,7 +52,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0.75rem 0.9rem 0.8rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--texte);
   border: 1px solid var(--bleu-200);
   border-top: 4px solid var(--jaune-400);
@@ -173,7 +172,7 @@
   font-family: var(--police);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--bleu-900);
+  color: var(--sur-clair);
   background: var(--jaune-400);
   border: 1px solid var(--jaune-500);
   border-radius: 999px;
@@ -265,7 +264,7 @@
   padding: 0.6rem 0.8rem;
   border: 2px solid var(--bleu-200);
   border-radius: var(--rayon-petit);
-  background: #fff;
+  background: var(--surface);
   color: var(--texte);
 }
 
@@ -294,7 +293,7 @@
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--bleu-200);
-  background: #fff;
+  background: var(--surface);
   color: var(--bleu-800);
   cursor: pointer;
 }
@@ -304,8 +303,8 @@
 }
 
 .gl-filtres button[aria-pressed='true'] {
-  background: var(--bleu-900);
-  border-color: var(--bleu-900);
+  background: var(--fond-fonce);
+  border-color: var(--fond-fonce);
   color: #fff;
 }
 
@@ -353,7 +352,7 @@
   margin: 0 0 0.75rem;
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  background: #fff;
+  background: var(--surface);
 }
 
 .gl-entree h3 {

@@ -1,6 +1,6 @@
 // « Mes exercices » (espace admin) : création, validation, persistance, publication en .md,
 // modification, suppression, sauvegarde et restauration, stockage bloqué, sécurité,
-// téléphone et mode sombre.
+// téléphone et thème sombre.
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { load as lireYaml } from 'js-yaml';
@@ -448,16 +448,17 @@ test.describe('stockage bloqué par le navigateur', () => {
 test.describe('mode sombre et téléphone', () => {
   test.use({ colorScheme: 'dark' });
 
-  test('l’éditeur reste clair, lisible et sans débordement', async ({ page }, info) => {
+  test('l’éditeur passe en thème sombre, reste lisible et sans débordement', async ({ page }, info) => {
     await remplirApplication(page);
     const couleurs = await page.evaluate(() => ({
       fond: getComputedStyle(document.body).backgroundColor,
       zone: getComputedStyle(document.querySelector('#champ-enonce')!).backgroundColor,
       texte: getComputedStyle(document.querySelector('#champ-enonce')!).color,
     }));
-    expect(couleurs.fond).toBe('rgb(255, 255, 255)');
-    expect(couleurs.zone).toBe('rgb(255, 255, 255)');
-    expect(couleurs.texte).not.toBe('rgb(255, 255, 255)');
+    // Fond de page, champ de saisie et texte du thème sombre (jetons de global.css).
+    expect(couleurs.fond).toBe('rgb(14, 22, 34)');
+    expect(couleurs.zone).toBe('rgb(23, 34, 51)');
+    expect(couleurs.texte).toBe('rgb(227, 232, 239)');
 
     for (const largeur of info.project.name === 'mobile' ? [375, 390] : [1280]) {
       await page.setViewportSize({ width: largeur, height: 900 });
