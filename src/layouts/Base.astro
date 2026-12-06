@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import Calculatrice from '../components/Calculatrice.astro';
 import Icone from '../components/Icone.astro';
 import LienRetour from '../components/LienRetour.astro';
 import Recherche from '../components/Recherche.astro';
@@ -88,6 +89,7 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
     </footer>
 
     <Recherche />
+    <Calculatrice />
 
     <script>
       // Bascule clair / sombre : le choix est mémorisé ; sans choix, on suit le système.

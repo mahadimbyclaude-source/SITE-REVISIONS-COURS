@@ -1,0 +1,627 @@
+---
+// Calculatrice scientifique en panneau flottant, ouverte par le bouton rond en bas à droite
+// de toutes les pages. Le panneau ne bloque pas la page : on peut lire l'énoncé en calculant.
+// Le calcul lui-même est dans src/lib/calculatrice.ts (sans eval).
+import Icone from './Icone.astro';
+
+interface Touche {
+  /** Texte affiché (HTML court : exposants en <sup>). */
+  libelle: string;
+  /** Texte inséré dans le champ. */
+  inserer?: string;
+  action?: 'effacer' | 'tout-effacer' | 'egal';
+  /** Nom lu par les lecteurs d'écran quand le libellé est un symbole. */
+  nom?: string;
+  genre: 'fonction' | 'chiffre' | 'operateur' | 'effacer' | 'egal';
+  large?: boolean;
+}
+
+const f = (libelle: string, inserer: string, nom?: string): Touche => ({ libelle, inserer, nom, genre: 'fonction' });
+const c = (chiffre: string): Touche => ({ libelle: chiffre, inserer: chiffre, genre: 'chiffre' });
+const o = (libelle: string, nom: string): Touche => ({ libelle, inserer: libelle, nom, genre: 'operateur' });
+
+const TOUCHES: Touche[] = [
+  f('sin', 'sin('), f('cos', 'cos('), f('tan', 'tan('), f('ln', 'ln('), f('log', 'log('),
+  f('sin<sup>−1</sup>', 'sin⁻¹(', 'arcsin'), f('cos<sup>−1</sup>', 'cos⁻¹(', 'arccos'), f('tan<sup>−1</sup>', 'tan⁻¹(', 'arctan'),
+  f('e<sup>x</sup>', 'e^(', 'exponentielle'), f('10<sup>x</sup>', '10^(', 'dix puissance'),
+  f('x²', '²', 'carré'), f('x<sup>y</sup>', '^', 'puissance'), f('√', '√(', 'racine carrée'), f('π', 'π', 'pi'), f('e', 'e'),
+  f('(', '(', 'parenthèse ouvrante'), f(')', ')', 'parenthèse fermante'), f('n!', '!', 'factorielle'),
+  f('×10<sup>n</sup>', '×10^', 'fois dix puissance'), f('Ans', 'Ans', 'Ans, dernier résultat'),
+  c('7'), c('8'), c('9'),
+  { libelle: '', action: 'effacer', nom: 'Effacer', genre: 'effacer' },
+  { libelle: 'AC', action: 'tout-effacer', nom: 'Tout effacer', genre: 'effacer' },
+  c('4'), c('5'), c('6'), o('×', 'multiplié par'), o('÷', 'divisé par'),
+  c('1'), c('2'), c('3'), o('+', 'plus'), o('−', 'moins'),
+  { ...c('0'), large: true }, { libelle: ',', inserer: ',', nom: 'virgule', genre: 'chiffre' },
+  { libelle: '=', action: 'egal', nom: 'égal', genre: 'egal', large: true },
+];
+---
+
+<button
+  type="button"
+  class="calc-ouvrir"
+  data-ouvrir-calculatrice
+  aria-controls="calculatrice"
+  aria-expanded="false"
+  title="Calculatrice"
+>
+  <Icone nom="calculatrice" />
+  <span class="sr-only">Calculatrice</span>
+</button>
+
+<dialog class="calc" id="calculatrice" aria-label="Calculatrice" data-pagefind-ignore="all">
+  <div class="calc-entete">
+    <span class="calc-titre"><Icone nom="calculatrice" /> Calculatrice</span>
+    <button type="button" class="calc-angle" data-angle title="Changer l’unité d’angle">DEG</button>
+    <button type="button" class="calc-icone" data-vider title="Effacer l’historique">
+      <Icone nom="corbeille" /><span class="sr-only">Effacer l’historique</span>
+    </button>
+    <button type="button" class="calc-icone" data-fermer title="Fermer (Échap)">
+      <Icone nom="croix" /><span class="sr-only">Fermer la calculatrice</span>
+    </button>
+  </div>
+
+  <ol class="calc-historique" aria-label="Calculs précédents"></ol>
+
+  <div class="calc-ecran">
+    <label class="sr-only" for="calc-champ">Calcul</label>
+    <input
+      id="calc-champ"
+      class="calc-champ"
+      type="text"
+      inputmode="none"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="0"
+    />
+    <output class="calc-apercu" for="calc-champ" aria-live="polite"></output>
+  </div>
+
+  <div class="calc-touches">
+    {
+      TOUCHES.map((t) => (
+        <button
+          type="button"
+          class:list={['calc-touche', `calc-touche--${t.genre}`, { 'calc-touche--large': t.large }]}
+          data-inserer={t.inserer}
+          data-action={t.action}
+          aria-label={t.nom}
+        >
+          {t.action === 'effacer' ? <Icone nom="effacer" /> : <span set:html={t.libelle} />}
+        </button>
+      ))
+    }
+  </div>
+</dialog>
+
+<style is:global>
+  .calc-ouvrir {
+    position: fixed;
+    z-index: 50;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border: 2px solid rgb(255 255 255 / 0.25);
+    border-radius: 999px;
+    background: var(--fond-bouton);
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(11 31 58 / 0.3);
+    cursor: pointer;
+  }
+
+  .calc-ouvrir:hover {
+    background: var(--fond-bouton-survol);
+  }
+
+  .calc-ouvrir svg {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .calc-ouvrir:focus-visible,
+  .calc button:focus-visible,
+  .calc-champ:focus-visible {
+    outline: 3px solid var(--jaune-500);
+    outline-offset: 2px;
+  }
+
+  .calc {
+    position: fixed;
+    z-index: 55;
+    inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+    box-sizing: border-box;
+    width: 20.5rem;
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    color: var(--texte);
+    box-shadow: 0 18px 50px rgb(11 31 58 / 0.3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .calc[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .calc-entete {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .calc-titre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-right: auto;
+    font-weight: 700;
+    color: var(--bleu-900);
+  }
+
+  .calc-titre svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--bleu-600);
+  }
+
+  .calc-angle,
+  .calc-icone {
+    display: inline-grid;
+    place-items: center;
+    height: 2rem;
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon-petit);
+    background: var(--fond-doux);
+    color: var(--texte-doux);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .calc-angle {
+    padding: 0 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--bleu-700);
+  }
+
+  .calc-icone {
+    width: 2rem;
+    padding: 0;
+  }
+
+  .calc-icone svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .calc-angle:hover,
+  .calc-icone:hover {
+    background: var(--bleu-50);
+    color: var(--bleu-800);
+  }
+
+  .calc-historique {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 7.5rem;
+    overflow-y: auto;
+  }
+
+  .calc-historique:empty {
+    display: none;
+  }
+
+  .calc-ligne {
+    display: grid;
+    width: 100%;
+    padding: 0.25rem 0.4rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .calc-ligne:hover {
+    background: var(--bleu-50);
+  }
+
+  .calc-ligne-calcul {
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+    overflow-wrap: anywhere;
+  }
+
+  .calc-ligne-resultat {
+    justify-self: end;
+    font-weight: 700;
+    color: var(--bleu-800);
+    overflow-wrap: anywhere;
+  }
+
+  .calc-ecran {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--bleu-200);
+    border-radius: var(--rayon-petit);
+    background: var(--fond-doux);
+  }
+
+  .calc-champ {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.1rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--texte);
+    font: inherit;
+    font-size: 1.3rem;
+    caret-color: var(--bleu-600);
+  }
+
+  .calc-champ:focus {
+    outline: 0;
+  }
+
+  .calc-apercu {
+    min-height: 1.35rem;
+    text-align: right;
+    font-size: 1rem;
+    color: var(--texte-doux);
+    overflow-wrap: anywhere;
+  }
+
+  .calc-apercu[data-erreur] {
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .calc-touches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .calc-touche {
+    display: grid;
+    place-items: center;
+    height: 2.4rem;
+    padding: 0;
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon-petit);
+    background: var(--surface);
+    color: var(--texte);
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .calc-touche:hover {
+    background: var(--bleu-50);
+  }
+
+  .calc-touche:active {
+    transform: translateY(1px);
+  }
+
+  .calc-touche sup {
+    font-size: 0.65em;
+    line-height: 0;
+  }
+
+  .calc-touche svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .calc-touche--fonction {
+    height: 2.15rem;
+    background: var(--fond-doux);
+    color: var(--bleu-800);
+    font-size: 0.9rem;
+  }
+
+  .calc-touche--chiffre {
+    font-weight: 600;
+  }
+
+  .calc-touche--operateur {
+    background: var(--bleu-50);
+    color: var(--bleu-800);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .calc-touche--effacer {
+    background: var(--danger-fond);
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .calc-touche--egal {
+    border-color: var(--fond-bouton);
+    background: var(--fond-bouton);
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .calc-touche--egal:hover {
+    background: var(--fond-bouton-survol);
+  }
+
+  .calc-touche--large {
+    grid-column: span 2;
+  }
+
+  /* Téléphone : panneau en bas de l'écran, sur toute la largeur. */
+  @media (max-width: 34rem) {
+    /* Le bouton rond ne doit pas cacher la dernière ligne du pied de page. */
+    .pied {
+      padding-bottom: 5.5rem;
+    }
+
+    .calc {
+      inset: auto 0 0 0;
+      width: 100%;
+      max-height: 100dvh;
+      padding: 0.6rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+      border-width: 1px 0 0;
+      border-radius: var(--rayon) var(--rayon) 0 0;
+      box-shadow: 0 -10px 40px rgb(11 31 58 / 0.3);
+    }
+
+    .calc-historique {
+      max-height: 4.6rem;
+    }
+
+    .calc-touche {
+      height: 2.6rem;
+    }
+
+    .calc-touche--fonction {
+      height: 2.1rem;
+    }
+  }
+
+  @media print {
+    .calc-ouvrir,
+    .calc {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { calculer, formater, type UniteAngle } from '../lib/calculatrice';
+
+  interface Ligne {
+    calcul: string;
+    resultat: string;
+  }
+
+  const CLE = 'calculatrice';
+  const MAX_LIGNES = 50;
+  // Supprimés d'un bloc par la touche d'effacement (« sin⁻¹( » plutôt que caractère par caractère).
+  const BLOCS = ['sin⁻¹(', 'cos⁻¹(', 'tan⁻¹(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', '10^(', 'e^(', '√(', '×10^', 'Ans'];
+  // Ces débuts de calcul reprennent le résultat précédent : « + 2 » donne « Ans+2 ».
+  const SUITE_DE_ANS = /^[+×÷^²!]/;
+  // Caractères tapés au clavier, remplacés par leur écriture de calculatrice.
+  const CLAVIER: Record<string, string> = { '*': '×', '/': '÷', '-': '−', '.': ',', '+': '+', '^': '^' };
+
+  const ouvrirBouton = document.querySelector<HTMLButtonElement>('[data-ouvrir-calculatrice]')!;
+  const panneau = document.getElementById('calculatrice') as HTMLDialogElement;
+  const champ = panneau.querySelector<HTMLInputElement>('.calc-champ')!;
+  const apercu = panneau.querySelector<HTMLOutputElement>('.calc-apercu')!;
+  const liste = panneau.querySelector<HTMLOListElement>('.calc-historique')!;
+  const boutonAngle = panneau.querySelector<HTMLButtonElement>('[data-angle]')!;
+
+  let historique: Ligne[] = [];
+  let ans: number | undefined;
+  let angle: UniteAngle = 'deg';
+
+  try {
+    const donnees = JSON.parse(localStorage.getItem(CLE) ?? '{}');
+    if (Array.isArray(donnees.historique)) historique = donnees.historique.slice(-MAX_LIGNES);
+    if (typeof donnees.ans === 'number') ans = donnees.ans;
+    if (donnees.angle === 'rad') angle = 'rad';
+  } catch {}
+
+  function enregistrer() {
+    try {
+      localStorage.setItem(CLE, JSON.stringify({ historique, ans, angle }));
+    } catch {}
+  }
+
+  function afficherAngle() {
+    boutonAngle.textContent = angle === 'deg' ? 'DEG' : 'RAD';
+    boutonAngle.setAttribute('aria-label', `Unité d’angle : ${angle === 'deg' ? 'degrés' : 'radians'}`);
+  }
+
+  function afficherHistorique() {
+    liste.replaceChildren(
+      ...historique.map((l) => {
+        const li = document.createElement('li');
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'calc-ligne';
+        bouton.dataset.resultat = l.resultat;
+        bouton.title = 'Reprendre ce résultat';
+        const calcul = document.createElement('span');
+        calcul.className = 'calc-ligne-calcul';
+        calcul.textContent = l.calcul;
+        const resultat = document.createElement('span');
+        resultat.className = 'calc-ligne-resultat';
+        resultat.textContent = `= ${l.resultat}`;
+        bouton.append(calcul, resultat);
+        li.append(bouton);
+        return li;
+      }),
+    );
+    liste.scrollTop = liste.scrollHeight;
+  }
+
+  function montrer(texte: string, erreur = false) {
+    apercu.textContent = texte;
+    apercu.toggleAttribute('data-erreur', erreur);
+  }
+
+  // Aperçu du résultat pendant la saisie (rien si le calcul n'est pas encore complet).
+  function majApercu() {
+    const texte = champ.value.trim();
+    const r = texte ? calculer(texte, { angle, ans }) : null;
+    montrer(r?.ok ? `= ${formater(r.valeur)}` : '');
+  }
+
+  function inserer(texte: string) {
+    const valeur = champ.value;
+    const debut = champ.selectionStart ?? valeur.length;
+    const fin = champ.selectionEnd ?? valeur.length;
+    if (valeur === '' && ans !== undefined && SUITE_DE_ANS.test(texte)) texte = 'Ans' + texte;
+    champ.value = valeur.slice(0, debut) + texte + valeur.slice(fin);
+    const position = debut + texte.length;
+    champ.setSelectionRange(position, position);
+    majApercu();
+  }
+
+  function effacer() {
+    const valeur = champ.value;
+    let debut = champ.selectionStart ?? valeur.length;
+    const fin = champ.selectionEnd ?? valeur.length;
+    if (debut === fin) {
+      const avant = valeur.slice(0, debut);
+      const bloc = BLOCS.find((b) => avant.endsWith(b));
+      debut = Math.max(0, debut - (bloc?.length ?? 1));
+    }
+    champ.value = valeur.slice(0, debut) + valeur.slice(fin);
+    champ.setSelectionRange(debut, debut);
+    majApercu();
+  }
+
+  function egal() {
+    const texte = champ.value.trim();
+    if (!texte) return;
+    const r = calculer(texte, { angle, ans });
+    if (!r.ok) {
+      montrer(r.erreur, true);
+      return;
+    }
+    ans = r.valeur;
+    historique = [...historique, { calcul: texte, resultat: formater(r.valeur) }].slice(-MAX_LIGNES);
+    enregistrer();
+    afficherHistorique();
+    champ.value = '';
+    montrer('');
+  }
+
+  function ouvrir() {
+    panneau.show();
+    ouvrirBouton.setAttribute('aria-expanded', 'true');
+    ouvrirBouton.hidden = true;
+    afficherHistorique();
+    champ.focus();
+  }
+
+  function fermer() {
+    panneau.close();
+  }
+
+  panneau.addEventListener('close', () => {
+    ouvrirBouton.setAttribute('aria-expanded', 'false');
+    ouvrirBouton.hidden = false;
+    ouvrirBouton.focus();
+  });
+
+  ouvrirBouton.addEventListener('click', ouvrir);
+  panneau.querySelector('[data-fermer]')!.addEventListener('click', fermer);
+
+  boutonAngle.addEventListener('click', () => {
+    angle = angle === 'deg' ? 'rad' : 'deg';
+    afficherAngle();
+    enregistrer();
+    majApercu();
+  });
+
+  panneau.querySelector('[data-vider]')!.addEventListener('click', () => {
+    historique = [];
+    ans = undefined;
+    enregistrer();
+    afficherHistorique();
+    majApercu();
+    champ.focus();
+  });
+
+  // Touches à l'écran : le champ garde le focus (et le curseur) quand on clique.
+  const touches = panneau.querySelector<HTMLElement>('.calc-touches')!;
+  touches.addEventListener('mousedown', (e) => e.preventDefault());
+  touches.addEventListener('click', (e) => {
+    const touche = (e.target as Element).closest<HTMLButtonElement>('.calc-touche');
+    if (!touche) return;
+    const { inserer: texte, action } = touche.dataset;
+    if (texte) inserer(texte);
+    else if (action === 'effacer') effacer();
+    else if (action === 'tout-effacer') {
+      champ.value = '';
+      montrer('');
+    } else if (action === 'egal') egal();
+  });
+
+  // Clic sur un calcul précédent : son résultat est repris dans le champ.
+  liste.addEventListener('mousedown', (e) => e.preventDefault());
+  liste.addEventListener('click', (e) => {
+    const ligne = (e.target as Element).closest<HTMLButtonElement>('.calc-ligne');
+    if (ligne?.dataset.resultat) inserer(ligne.dataset.resultat);
+  });
+
+  champ.addEventListener('input', majApercu);
+
+  champ.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      egal();
+    }
+  });
+
+  // beforeinput plutôt que keydown : marche aussi avec les touches mortes (^) et les claviers virtuels.
+  champ.addEventListener('beforeinput', (e) => {
+    if (e.inputType !== 'insertText' || !e.data) return;
+    if (e.data === '=') {
+      e.preventDefault();
+      egal();
+    } else if (e.data in CLAVIER) {
+      e.preventDefault();
+      inserer(CLAVIER[e.data]);
+    }
+  });
+
+  // Échap ferme le panneau depuis n'importe quel élément de la calculatrice.
+  panneau.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      fermer();
+    }
+  });
+
+  afficherAngle();
+</script>
