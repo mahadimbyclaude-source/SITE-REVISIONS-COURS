@@ -415,10 +415,10 @@ test.describe('tri des exercices par difficulté', () => {
 });
 
 test.describe('schémas du cours', () => {
-  test('La mole : six schémas lisibles, légendes avec formules rendues', async ({ page }) => {
+  test('La mole : neuf schémas lisibles, légendes avec formules rendues', async ({ page }) => {
     await page.goto('/premiere/physique-chimie/quantite-de-matiere/');
     const schemas = page.locator('figure.schema');
-    await expect(schemas).toHaveCount(6);
+    await expect(schemas).toHaveCount(9);
     const largeurPage = await page.evaluate(() => document.documentElement.clientWidth);
     for (const schema of await schemas.all()) {
       // Le dessin occupe une largeur lisible, sans dépasser de la page.

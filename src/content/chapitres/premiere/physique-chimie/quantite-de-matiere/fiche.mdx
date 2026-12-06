@@ -17,6 +17,9 @@ import SchemaCarrefour from '../../../../../components/schemas/quantite-de-matie
 | Gaz | même volume molaire pour tous les gaz ; $V = n \times V_\mathrm{m}$, donc $n = \dfrac{V}{V_\mathrm{m}}$ |
 | Solution | $C = \dfrac{n}{V}$ (mol·L⁻¹) et $C_\mathrm{m} = \dfrac{m}{V} = C \times M$ (g·L⁻¹) |
 | Dilution | la quantité de soluté se conserve : $C_0 \times V_0 = C_1 \times V_1$ ; $F = \dfrac{C_0}{C_1} = \dfrac{V_1}{V_0}$ |
+| Couleur | une solution a la couleur **complémentaire** de celle qu’elle absorbe le plus, repérée par $\lambda_{\max}$ sur son spectre d’absorption |
+| Absorbance | $A$, sans unité, mesurée au spectrophotomètre ; $A = 0$ si la solution n’absorbe pas la radiation |
+| Beer-Lambert | pour une solution diluée, $A = k \times C$ ($k$ en L·mol⁻¹), donc $C = \dfrac{A}{k}$ puis $n = C \times V$ |
 
 ## Le carrefour des formules
 
@@ -30,6 +33,7 @@ import SchemaCarrefour from '../../../../../components/schemas/quantite-de-matie
 - **$n = \dfrac{V}{V_\mathrm{m}}$** : dans un gaz, les molécules sont très écartées, donc seule leur quantité compte (loi d’Avogadro-Ampère) ; $1$ mol occupe $V_\mathrm{m}$, quel que soit le gaz.
 - **$C = \dfrac{n}{V}$** : la concentration est la quantité de soluté dans chaque volume de $1$ L de solution.
 - **$C_0 V_0 = C_1 V_1$** : en ajoutant de l’eau, on ne change pas la quantité de soluté, seulement le volume.
+- **$A = k \times C$** : dans une solution diluée, deux fois plus d’entités colorées sur le trajet de la lumière absorbent deux fois plus.
 
 ## Unités et valeurs utiles
 
@@ -63,6 +67,12 @@ $V_0 = \dfrac{C_1 \times V_1}{C_0} = \dfrac{V_1}{F}$ : prélever $V_0$ de soluti
 
 </Bloc>
 
+<Bloc type="methode" titre="Déterminer une quantité de matière au spectrophotomètre">
+
+Régler l’appareil sur $\lambda_{\max}$ et faire le blanc ; calculer $k = \dfrac{A_\text{étalon}}{C_\text{étalon}}$ avec une solution étalon ; mesurer $A$ dans les mêmes conditions ; calculer $C = \dfrac{A}{k}$ (multiplier par $F$ si la solution a été diluée), puis $n = C \times V$.
+
+</Bloc>
+
 ## Pièges classiques
 
 - Oublier de convertir les mL en L dans $C = \dfrac{n}{V}$ ou dans $n = C \times V$.
@@ -70,4 +80,6 @@ $V_0 = \dfrac{C_1 \times V_1}{C_0} = \dfrac{V_1}{F}$ : prélever $V_0$ de soluti
 - Prendre le volume de solvant ajouté au lieu du volume final de la solution.
 - Confondre la concentration en quantité de matière $C$ (mol·L⁻¹) et la concentration en masse $C_\mathrm{m}$ (g·L⁻¹).
 - Parler d’« une mole d’oxygène » sans préciser s’il s’agit d’atomes $\mathrm{O}$ ou de molécules $\mathrm{O_2}$.
+- Appliquer la loi de Beer-Lambert à une solution trop concentrée, dont l’absorbance dépasse celle des étalons, ou oublier de multiplier par le facteur de dilution.
+- Confondre la couleur absorbée et la couleur de la solution : une solution bleue absorbe le rouge et l’orangé.
 - Donner un résultat avec trop de chiffres significatifs, ou sans unité.

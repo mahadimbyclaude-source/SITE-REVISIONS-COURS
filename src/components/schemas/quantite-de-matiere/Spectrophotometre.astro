@@ -1,0 +1,64 @@
+---
+// Principe du spectrophotomètre : lampe, choix de la longueur d'onde, cuve d'épaisseur ℓ,
+// détecteur et affichage de l'absorbance. Le faisceau transmis est moins intense que le
+// faisceau incident (trait plus fin).
+import Schema from '../../Schema.astro';
+
+const yf = 96; // hauteur du faisceau
+const bleu = '#2f4bff'; // radiation choisie (vers 430 nm pour la tartrazine)
+const yEtiquette = yf - 14; // étiquettes au-dessus des faisceaux
+const yNom = yf + 50; // noms des appareils, sous le dessin
+
+const legende = String.raw`Principe d’un spectrophotomètre : un monochromateur ne garde, dans la lumière de la lampe, qu’une radiation de longueur d’onde $\lambda$. Cette radiation traverse une épaisseur $\ell$ de solution (souvent $1$ cm), qui en absorbe une partie. Le détecteur compare la lumière transmise à la lumière incidente, et l’appareil affiche l’absorbance $A$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 460 196" role="img" aria-label="Une lampe envoie de la lumière blanche dans un monochromateur, qui ne laisse passer qu’une radiation de longueur d’onde lambda. Le faisceau traverse une cuve de solution jaune d’épaisseur l, ressort moins intense et arrive sur un détecteur relié à un écran qui affiche A = 0,42.">
+    <defs>
+      <marker id="qdm-spectro-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+
+    {/* Lampe */}
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+      const r = (a * Math.PI) / 180;
+      return <line x1={28 + 17 * Math.cos(r)} y1={yf + 17 * Math.sin(r)} x2={28 + 23 * Math.cos(r)} y2={yf + 23 * Math.sin(r)} stroke="#e0a800" stroke-width="2" stroke-linecap="round" />;
+    })}
+    <circle class="s-accent" cx="28" cy={yf} r="12"></circle>
+    <text x="28" y={yNom} font-size="12" text-anchor="middle" class="s-doux">lampe</text>
+
+    {/* Lumière blanche */}
+    <line x1="52" y1={yf} x2="104" y2={yf} stroke="#b9c0cc" stroke-width="8"></line>
+    <text x="78" y={yEtiquette - 13} font-size="11.5" text-anchor="middle" class="s-doux">lumière</text>
+    <text x="78" y={yEtiquette} font-size="11.5" text-anchor="middle" class="s-doux">blanche</text>
+
+    {/* Monochromateur */}
+    <rect class="s-cadre" x="104" y={yf - 30} width="62" height="60" rx="6"></rect>
+    <path d={`M 121 ${yf + 14} L 135 ${yf - 16} L 149 ${yf + 14} Z`} fill="#dfe8f6" stroke="#1b4079" stroke-width="1.5"></path>
+    <text x="135" y={yNom} font-size="12" text-anchor="middle" class="s-doux">choix de <tspan class="s-variable">λ</tspan></text>
+
+    {/* Radiation incidente */}
+    <line x1="166" y1={yf} x2="226" y2={yf} stroke={bleu} stroke-width="8"></line>
+    <text x="196" y={yEtiquette} font-size="11.5" text-anchor="middle" class="s-doux">incidente</text>
+
+    {/* Cuve de solution */}
+    <rect x="227" y={yf - 26} width="42" height="58" fill="#f4cf2e" fill-opacity="0.7"></rect>
+    <path class="s-verre" d={`M 226 ${yf - 40} L 226 ${yf + 34} L 270 ${yf + 34} L 270 ${yf - 40}`}></path>
+    <line class="s-jauge" x1="226" y1={yf - 26} x2="270" y2={yf - 26}></line>
+    <line class="s-fleche" x1="228" y1={yf + 46} x2="268" y2={yf + 46} marker-start="url(#qdm-spectro-cote)" marker-end="url(#qdm-spectro-cote)"></line>
+    <text x="248" y={yf + 64} font-size="14" text-anchor="middle" class="s-variable">ℓ</text>
+    <text x="248" y={yf - 48} font-size="12" text-anchor="middle" class="s-doux">solution</text>
+
+    {/* Radiation transmise, moins intense */}
+    <line x1="270" y1={yf} x2="330" y2={yf} stroke={bleu} stroke-width="3" stroke-opacity="0.8"></line>
+    <text x="300" y={yEtiquette} font-size="11.5" text-anchor="middle" class="s-doux">transmise</text>
+
+    {/* Détecteur et affichage */}
+    <rect class="s-cadre" x="330" y={yf - 22} width="30" height="44" rx="4"></rect>
+    <text x="345" y={yNom} font-size="12" text-anchor="middle" class="s-doux">détecteur</text>
+    <line class="s-trait" x1="360" y1={yf} x2="374" y2={yf}></line>
+    <rect x="374" y={yf - 20} width="78" height="40" rx="6" fill="#0b1f3a"></rect>
+    <text x="413" y={yf + 6} font-size="15" text-anchor="middle" class="s-blanc s-gras"><tspan class="s-variable">A</tspan> = 0,42</text>
+  </svg>
+</Schema>

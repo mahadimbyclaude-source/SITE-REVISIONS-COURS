@@ -1,7 +1,7 @@
 ---
 titre: La mole et la quantité de matière
 ordre: 1
-description: Pourquoi on compte les entités chimiques par moles, constante d’Avogadro, masse molaire, quantité de matière d’un solide, d’un liquide, d’un gaz et d’une solution, dilution. Chaque formule est expliquée et illustrée par un schéma.
+description: Pourquoi on compte les entités chimiques par moles, constante d’Avogadro, masse molaire, quantité de matière d’un solide, d’un liquide, d’un gaz et d’une solution, dilution, absorbance et loi de Beer-Lambert. Chaque formule est expliquée et illustrée par un schéma.
 ---
 
 import SchemaPaquets from '../../../../../components/schemas/quantite-de-matiere/Paquets.astro';
@@ -9,13 +9,17 @@ import SchemaMasseMolaire from '../../../../../components/schemas/quantite-de-ma
 import SchemaGaz from '../../../../../components/schemas/quantite-de-matiere/Gaz.astro';
 import SchemaConcentration from '../../../../../components/schemas/quantite-de-matiere/Concentration.astro';
 import SchemaDilution from '../../../../../components/schemas/quantite-de-matiere/Dilution.astro';
+import SchemaSpectrophotometre from '../../../../../components/schemas/quantite-de-matiere/Spectrophotometre.astro';
+import SchemaSpectre from '../../../../../components/schemas/quantite-de-matiere/Spectre.astro';
+import SchemaBeerLambert from '../../../../../components/schemas/quantite-de-matiere/BeerLambert.astro';
 import SchemaCarrefour from '../../../../../components/schemas/quantite-de-matiere/Carrefour.astro';
 
 {/*
   Chapitre La mole et la quantité de matière (Première, spécialité physique-chimie).
   Plan : pourquoi compter par paquets, mole et constante d'Avogadro, masse molaire,
   n = m/M, liquides (masse volumique), gaz (volume molaire), solutions (concentration),
-  dilution, synthèse et composition d'un système initial.
+  dilution, solutions colorées (absorbance, spectre d'absorption, loi de Beer-Lambert),
+  synthèse et composition d'un système initial.
   Chaque formule est d'abord justifiée par un raisonnement, puis encadrée.
 */}
 
@@ -578,9 +582,152 @@ On prélève $10,0$ mL de solution mère à la pipette jaugée et on complète �
 
 </Bloc>
 
+## Les solutions colorées : absorbance et loi de Beer-Lambert
+
+Beaucoup d’espèces chimiques donnent des solutions colorées : les ions cuivre(II) $\mathrm{Cu^{2+}}$ en bleu, les ions permanganate $\mathrm{MnO_4^-}$ en violet, les colorants alimentaires… Et plus une solution est concentrée, plus sa couleur est intense. En mesurant la lumière qu’une solution absorbe, on peut donc retrouver sa concentration, puis la quantité de matière de l’espèce colorée, sans rien peser et sans transformer la solution. Cette méthode sert aussi à doser des espèces chimiques (voir le [chapitre sur les dosages](/premiere/physique-chimie/dosages/)).
+
+### Pourquoi une solution est-elle colorée ?
+
+La lumière blanche contient toutes les radiations visibles, de $400$ nm (violet) à $800$ nm (rouge). Une solution colorée se comporte comme un filtre : elle **absorbe** une partie de ces radiations et **transmet** les autres. L’œil ne reçoit que la lumière transmise.
+
+<Bloc type="propriete" titre="Couleur d’une solution">
+
+Une solution qui absorbe surtout une couleur de la lumière blanche prend la couleur **complémentaire** de celle qu’elle absorbe, c’est-à-dire la couleur diamétralement opposée sur le cercle chromatique : rouge et cyan, vert et magenta, bleu et jaune sont complémentaires.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Les ions cuivre(II) absorbent surtout le rouge et l’orangé : leurs solutions paraissent bleues.
+- La tartrazine, colorant des sirops de citron, absorbe surtout le bleu : ses solutions paraissent jaunes.
+
+</Bloc>
+
+### Mesurer l’absorption : le spectrophotomètre
+
+Pour passer de « plus ou moins coloré » à une mesure, on utilise un **spectrophotomètre**. Il éclaire la solution avec une seule radiation, de longueur d’onde $\lambda$ choisie, et mesure la part de lumière que la solution absorbe.
+
+<SchemaSpectrophotometre />
+
+<Bloc type="definition" titre="Absorbance">
+
+L’<Terme id="absorbance">absorbance</Terme> $A$ d’une solution, mesurée par un spectrophotomètre à une longueur d’onde $\lambda$, traduit la part de lumière absorbée par la solution :
+
+- $A$ est un nombre **sans unité**, positif ou nul ;
+- $A = 0$ si la solution n’absorbe pas du tout la radiation ;
+- plus la solution absorbe la radiation, plus $A$ est grande.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Que veut dire A = 1 ?">
+
+Pour aller plus loin : une absorbance $A = 0,30$ correspond à une solution qui absorbe environ la moitié de la lumière, $A = 1$ à une solution qui n’en laisse passer que $10\,\%$, et $A = 2$ à une solution qui n’en laisse passer que $1\,\%$. Au-delà de $A \approx 2$, il passe si peu de lumière que la mesure devient imprécise.
+
+</Bloc>
+
+<Bloc type="attention" titre="Faire le blanc">
+
+Le solvant et la cuve absorbent aussi un peu de lumière. Avant les mesures, on règle donc le zéro de l’appareil avec une cuve remplie de solvant seul : c’est « faire le blanc ». L’absorbance mesurée ensuite est celle de l’espèce colorée seule.
+
+</Bloc>
+
+### Le spectre d’absorption
+
+Une solution n’absorbe pas toutes les radiations de la même façon. Pour savoir lesquelles elle absorbe, on mesure son absorbance pour chaque longueur d’onde du visible.
+
+<Bloc type="definition" titre="Spectre d’absorption">
+
+Le **<Terme id="spectre-absorption">spectre d’absorption</Terme>** d’une solution est la courbe de son absorbance $A$ en fonction de la longueur d’onde $\lambda$. La longueur d’onde pour laquelle l’absorbance est la plus grande est notée $\lambda_{\max}$.
+
+</Bloc>
+
+<SchemaSpectre />
+
+<Bloc type="methode" titre="Exploiter un spectre d’absorption">
+
+1. Repérer $\lambda_{\max}$ et la couleur des radiations correspondantes : c’est la couleur la plus absorbée.
+2. La solution prend la couleur complémentaire, lue à l’opposé sur le cercle chromatique.
+3. Pour mesurer une concentration, régler le spectrophotomètre sur $\lambda_{\max}$ : c’est là que l’absorbance varie le plus quand la concentration change, donc que la mesure est la plus précise.
+
+</Bloc>
+
+### La loi de Beer-Lambert
+
+Raisonnons sur une solution diluée, où les entités colorées sont assez éloignées les unes des autres pour absorber la lumière indépendamment. Si l’on double la concentration, la lumière rencontre deux fois plus d’entités colorées sur son trajet dans la cuve, et l’absorbance double. Si on la triple, l’absorbance triple : l’absorbance est **proportionnelle** à la concentration.
+
+<Bloc type="propriete" titre="Loi de Beer-Lambert">
+
+Pour une solution **diluée** d’une espèce colorée, à une longueur d’onde donnée, l’absorbance $A$ est proportionnelle à la concentration $C$ de cette espèce :
+
+$$
+A = k \times C
+\qquad \text{donc} \qquad
+C = \frac{A}{k}
+$$
+
+- $A$ : absorbance, sans unité ;
+- $C$ : concentration de l’espèce colorée, en mol·L⁻¹ ;
+- $k$ : coefficient qui dépend de l’espèce, de la longueur d’onde, du solvant, de la température et de l’épaisseur de solution traversée ; il s’exprime en L·mol⁻¹.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Pourquoi k s’exprime-t-il en L·mol⁻¹ ?">
+
+$A$ n’a pas d’unité, donc $k = \dfrac{A}{C}$ a l’unité de $\dfrac{1}{C}$, c’est-à-dire $\dfrac{1}{\text{mol·L}^{-1}} = \text{L·mol}^{-1}$. L’absorbance double aussi quand on double l’épaisseur $\ell$ de solution traversée : c’est pourquoi on écrit parfois la loi $A = \varepsilon \times \ell \times C$, où $\varepsilon$ ne dépend que de l’espèce, de la longueur d’onde, du solvant et de la température.
+
+</Bloc>
+
+<SchemaBeerLambert />
+
+<Bloc type="attention" titre="Les limites de la loi">
+
+- Elle n’est valable que pour des solutions **assez diluées** : pour une solution trop concentrée, les points passent sous la droite. On dilue alors la solution d’un facteur connu avant la mesure.
+- Elle concerne **une** espèce colorée. Si plusieurs espèces absorbent à la même longueur d’onde, leurs absorbances s’ajoutent.
+- Toutes les mesures doivent être faites dans les mêmes conditions : même longueur d’onde, même cuve, même température.
+
+</Bloc>
+
+### De l’absorbance à la quantité de matière
+
+La loi de Beer-Lambert donne la concentration $C$ de l’espèce colorée. Il ne reste qu’une étape pour obtenir sa quantité de matière dans un volume $V$ de solution : $n = C \times V$.
+
+<Bloc type="methode" titre="Déterminer une quantité de matière avec un spectrophotomètre">
+
+1. Régler le spectrophotomètre sur $\lambda_{\max}$ et faire le blanc avec le solvant.
+2. Déterminer $k$ avec une ou plusieurs solutions **étalons**, de concentrations connues : $k = \dfrac{A_\text{étalon}}{C_\text{étalon}}$, ou le coefficient directeur de la droite $A = f(C)$.
+3. Mesurer l’absorbance $A$ de la solution étudiée, dans les mêmes conditions. Si elle dépasse celle des étalons, diluer la solution d’un facteur $F$ connu et recommencer.
+4. Calculer $C = \dfrac{A}{k}$, puis multiplier par $F$ si la solution a été diluée.
+5. En déduire $n = C \times V$, puis $m = n \times M$ si l’on cherche une masse.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La tartrazine d’un sirop de citron">
+
+À $430$ nm, une solution étalon de tartrazine de concentration $C_\text{é} = 2,0 \times 10^{-5}$ mol·L⁻¹ a une absorbance $A_\text{é} = 0,54$. Le sirop, trop coloré, est dilué $10$ fois : la solution diluée a une absorbance $A = 0,36$. Quelle masse de tartrazine ($M = 534,4$ g·mol⁻¹) contient une bouteille de $75,0$ cL de sirop ?
+
+$$
+k = \frac{A_\text{é}}{C_\text{é}} = \frac{0,54}{2,0 \times 10^{-5}} = 2,7 \times 10^{4}\ \text{L·mol}^{-1}
+$$
+
+$$
+C_\text{diluée} = \frac{A}{k} = \frac{0,36}{2,7 \times 10^{4}} \approx 1,3 \times 10^{-5}\ \text{mol·L}^{-1}
+\qquad \text{donc} \qquad
+C_\text{sirop} = 10 \times C_\text{diluée} \approx 1,3 \times 10^{-4}\ \text{mol·L}^{-1}
+$$
+
+$$
+n = C_\text{sirop} \times V = 1,33 \times 10^{-4} \times 0,750 \approx 1,0 \times 10^{-4}\ \text{mol}
+\qquad \text{et} \qquad
+m = n \times M = 1,0 \times 10^{-4} \times 534,4 \approx 5,3 \times 10^{-2}\ \text{g}.
+$$
+
+La bouteille contient environ $53$ mg de tartrazine.
+
+</Bloc>
+
 ## Synthèse : tout passe par la quantité de matière
 
-Toutes les formules du chapitre relient la quantité de matière $n$ à une grandeur que l’on sait mesurer : un nombre d’entités, une masse, un volume de gaz ou un volume de solution. La quantité de matière est le « carrefour » par lequel on passe pour aller de l’une à l’autre.
+Toutes les formules du chapitre relient la quantité de matière $n$ à une grandeur que l’on sait mesurer : un nombre d’entités, une masse, un volume de gaz, un volume de solution ou l’absorbance d’une solution colorée. La quantité de matière est le « carrefour » par lequel on passe pour aller de l’une à l’autre.
 
 <SchemaCarrefour />
 
@@ -593,6 +740,7 @@ Toutes les formules du chapitre relient la quantité de matière $n$ à une gran
 | le volume $V$ d’un liquide pur | $n = \dfrac{\rho \times V}{M}$ | $\rho$ en g·mL⁻¹, $V$ en mL |
 | le volume $V$ d’un gaz | $n = \dfrac{V}{V_\mathrm{m}}$ | $V$ en L, $V_\mathrm{m}$ en L·mol⁻¹ |
 | le volume $V$ d’une solution de concentration $C$ | $n = C \times V$ | $C$ en mol·L⁻¹, $V$ en L |
+| l’absorbance $A$ d’une solution colorée | $C = \dfrac{A}{k}$, puis $n = C \times V$ | $A$ sans unité, $k$ en L·mol⁻¹ |
 
 </div>
 
