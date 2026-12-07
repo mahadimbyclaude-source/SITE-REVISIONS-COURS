@@ -1,0 +1,59 @@
+---
+// Moyennes de 60 échantillons de taille 100 du gain X du jeu de dé (μ = 0,5, σ = √3,25),
+// simulées avec un générateur pseudo-aléatoire à graine (mêmes points à chaque build).
+// Bande : [μ − 2σ/√n ; μ + 2σ/√n]. En jaune, les moyennes qui sortent de la bande.
+import Schema from '../../Schema.astro';
+import { generateur, repere } from '../../../lib/schemas';
+
+const N = 60; // nombre d'échantillons
+const n = 100; // taille de chaque échantillon
+const mu = 0.5;
+const sigma = Math.sqrt(3.25);
+const demi = (2 * sigma) / Math.sqrt(n); // ≈ 0,36
+
+const alea = generateur(13);
+const gain = () => {
+  const de = 1 + Math.floor(alea() * 6);
+  return de <= 3 ? -1 : de <= 5 ? 1 : 4;
+};
+const moyennes = Array.from({ length: N }, () => {
+  let somme = 0;
+  for (let i = 0; i < n; i++) somme += gain();
+  return somme / n;
+});
+const dedans = moyennes.filter((m) => Math.abs(m - mu) <= demi).length;
+const pourcentage = Math.round((100 * dedans) / N);
+
+const r = repere({ x: 52, y: 214 }, 6, 180); // ordonnées de 0 à 1
+const graduations = [0, 0.25, 0.5, 0.75, 1];
+const virgule = (v: number) => String(v).replace('.', ',');
+
+const legende = String.raw`Moyennes $m$ de $${N}$ échantillons de taille $n = ${n}$ du gain $X$ du jeu de dé, simulés à l’ordinateur. Elles se regroupent autour de l’espérance $\mu = 0,5$. La bande contient les moyennes telles que $|m - \mu| \leq \dfrac{2\sigma}{10} \approx 0,36$ (ici $10$ est la racine carrée de $n$), soit les valeurs de $0,14$ à $0,86$ environ : elle en contient $${dedans}$ sur $${N}$, soit $${pourcentage}\,\%$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label={`Nuage de ${N} points : les moyennes des échantillons, entre 0,1 et 0,9 environ, regroupées autour de 0,5. Une bande horizontale de 0,14 à 0,86 en contient ${dedans}.`}>
+    <rect class="s-plan" x={r.X(0)} y={r.Y(mu + demi)} width={r.X(N + 1) - r.X(0)} height={r.Y(mu - demi) - r.Y(mu + demi)}></rect>
+    {graduations.map((g) => (
+      <g>
+        <line class="s-axe" x1={r.X(0) - 5} y1={r.Y(g)} x2={r.X(0)} y2={r.Y(g)} />
+        <text x={r.X(0) - 9} y={r.Y(g) + 4} font-size="12" text-anchor="end" class="s-doux">{virgule(g)}</text>
+      </g>
+    ))}
+    <line class="s-axe" x1={r.X(0)} y1={r.Y(0)} x2={r.X(N + 2)} y2={r.Y(0)}></line>
+    <line class="s-axe" x1={r.X(0)} y1={r.Y(0)} x2={r.X(0)} y2={r.Y(1.08)}></line>
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(mu)} x2={r.X(N + 1)} y2={r.Y(mu)}></line>
+    <text x={r.X(N + 1) + 4} y={r.Y(mu) + 4} font-size="13" class="s-variable">μ</text>
+
+    {moyennes.map((m, i) =>
+      Math.abs(m - mu) <= demi ? (
+        <circle class="s-point" cx={r.X(i + 1)} cy={r.Y(m)} r="2.6" />
+      ) : (
+        <circle class="s-accent" cx={r.X(i + 1)} cy={r.Y(m)} r="3.6" />
+      ),
+    )}
+
+    <text x={r.X(0) + 6} y={r.Y(1.08) + 4} font-size="13" class="s-variable">m</text>
+    <text x={r.X(N + 2)} y={r.Y(0) + 20} font-size="12" text-anchor="end" class="s-doux">numéro de l’échantillon</text>
+  </svg>
+</Schema>

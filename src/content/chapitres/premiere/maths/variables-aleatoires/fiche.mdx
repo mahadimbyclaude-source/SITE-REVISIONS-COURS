@@ -1,0 +1,66 @@
+---
+titre: Fiche — Variables aléatoires réelles
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Variable aléatoire | fonction qui associe un nombre réel à chaque issue de l’univers |
+| Loi de probabilité | tableau des valeurs $x_i$ et des probabilités $p_i = P(X = x_i)$, avec $p_1 + \dots + p_n = 1$ |
+| Inégalités | $P(X \leq a)$ = somme des $p_i$ pour $x_i \leq a$ ; $P(X > a) = 1 - P(X \leq a)$ |
+| Espérance | $E(X) = \displaystyle\sum_{i=1}^{n} p_i\,x_i$ : valeur moyenne sur un grand nombre de répétitions |
+| Jeu équitable | gain algébrique d’espérance nulle : $E(G) = 0$ |
+| Variance | $V(X) = \displaystyle\sum_{i=1}^{n} p_i\big(x_i - E(X)\big)^2 = E\left(X^2\right) - E(X)^2$ |
+| Écart-type | $\sigma(X) = \sqrt{V(X)}$, dans l’unité de $X$ : il mesure la dispersion |
+| Transformation affine | $E(aX + b) = aE(X) + b$, $V(aX + b) = a^2V(X)$, $\sigma(aX + b) = \lvert a\rvert\,\sigma(X)$ |
+| Moyenne d’un échantillon | pour environ $95\,\%$ des échantillons de taille $n$ : $\lvert m - \mu\rvert \leq \dfrac{2\sigma}{\sqrt{n}}$ |
+
+## Pourquoi ces formules ?
+
+- **Espérance** : sur $N$ répétitions, la valeur $x_i$ apparaît environ $p_i N$ fois ; la moyenne des résultats est donc proche de $\dfrac{p_1 N x_1 + \dots + p_n N x_n}{N} = p_1 x_1 + \dots + p_n x_n$.
+- **Variance** : c’est la moyenne des carrés des écarts à l’espérance ; on prend les carrés pour que les écarts positifs et négatifs ne se compensent pas.
+- **Écart-type** : la racine carrée ramène la variance dans l’unité de $X$.
+- **König-Huygens** : on développe $(x_i - \mu)^2 = x_i^2 - 2\mu x_i + \mu^2$ et l’on utilise $\sum p_i\,x_i = \mu$ et $\sum p_i = 1$.
+- **Transformation affine** : ajouter $b$ décale toutes les valeurs (et l’espérance) sans changer les écarts ; multiplier par $a$ multiplie les écarts par $a$, donc leurs carrés par $a^2$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Déterminer une loi">
+
+Lister toutes les valeurs de $X$ (arbre, tableau à double entrée), calculer chaque $P(X = x_i)$, présenter le tableau et vérifier que la somme des probabilités vaut $1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer espérance, variance et écart-type">
+
+Calculer $E(X) = \sum p_i\,x_i$, puis $E\left(X^2\right) = \sum p_i\,x_i^2$, puis $V(X) = E\left(X^2\right) - E(X)^2$ et $\sigma(X) = \sqrt{V(X)}$. Contrôler avec la calculatrice : valeurs dans une liste, probabilités comme effectifs, lire $\overline{x}$ et $\sigma_x$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Rendre un jeu équitable">
+
+Gain algébrique = somme reçue $-$ mise. Écrire la loi du gain en fonction de l’inconnue, calculer son espérance et résoudre $E(G) = 0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Comparer deux variables aléatoires">
+
+Comparer d’abord les espérances (laquelle rapporte le plus en moyenne ?), puis les écarts-types (laquelle est la plus risquée, la plus dispersée ?).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier une valeur de $X$ : la somme des probabilités ne vaut alors pas $1$.
+- Confondre gain et somme reçue : il faut retirer la mise.
+- Traduire « au moins » par $>$ au lieu de $\geq$, ou « perdre au plus $1$ € » par $X \leq -1$ au lieu de $X \geq -1$.
+- Croire que $E(X)$ est une valeur que $X$ peut prendre.
+- Calculer $E(X)^2$ au lieu de $E\left(X^2\right)$, ou élever les probabilités au carré.
+- Donner la variance quand on demande l’écart-type.
+- Écrire $V(aX + b) = aV(X) + b$ : la constante disparaît et le coefficient est au carré.
+- Utiliser $s_x$ au lieu de $\sigma_x$ sur la calculatrice.
+
+</Bloc>

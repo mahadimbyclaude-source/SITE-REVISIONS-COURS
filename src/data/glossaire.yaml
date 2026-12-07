@@ -2029,25 +2029,25 @@
   terme: Variable aléatoire
   symbole: X
   categorie: maths
-  classe: terminale
+  classe: premiere
   aliases: [loi de probabilité, loi de X]
   definition: >-
     Nombre qui dépend du hasard (un gain, un nombre de succès…). Sa **loi de probabilité**
     donne chaque valeur possible avec sa probabilité ; la somme des probabilités vaut $1$.
-  chapitre: terminale/maths/loi-binomiale
+  chapitre: premiere/maths/variables-aleatoires
 
 - id: esperance
   terme: Espérance, variance, écart-type
   symbole: 'E(X),\ V(X),\ \sigma(X)'
   categorie: maths
-  classe: terminale
+  classe: premiere
   aliases: [espérance, variance, écart-type, écart type, E(X), V(X), sigma, σ]
   definition: >-
     L’**espérance** est la valeur moyenne qu’on obtiendrait en répétant l’expérience un très
     grand nombre de fois ; la **variance** et l’**écart-type** mesurent la dispersion autour
     d’elle. Ne pas confondre $E$ avec une énergie, ni $V$ avec un volume.
   formule: 'E(X) = \sum p_i\,x_i \qquad V(X) = \sum p_i\,(x_i - E(X))^2 \qquad \sigma(X) = \sqrt{V(X)}'
-  chapitre: terminale/maths/loi-binomiale
+  chapitre: premiere/maths/variables-aleatoires
 
 - id: loi-bernoulli
   terme: Épreuve et loi de Bernoulli

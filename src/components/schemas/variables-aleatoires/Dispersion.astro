@@ -1,0 +1,63 @@
+---
+// Deux variables aléatoires de même espérance 10 mais de dispersions différentes :
+// X prend 8, 10, 12 et Y prend 4, 10, 16, avec les probabilités 1/4, 1/2, 1/4.
+// Sous chaque diagramme, l'intervalle [E − σ ; E + σ].
+import Schema from '../../Schema.astro';
+
+const LARGEUR = 180; // largeur d'un panneau (valeurs de 2 à 18)
+const BAS = 176; // ordonnée de l'axe horizontal
+const UY = 190; // pixels pour une probabilité de 1
+const EPAISSEUR = 14;
+const probas = [1 / 4, 1 / 2, 1 / 4];
+
+const panneaux = [
+  { nom: 'X', x0: 30, valeurs: [8, 10, 12], sigma: Math.SQRT2, sigmaTexte: '1,41' },
+  { nom: 'Y', x0: 238, valeurs: [4, 10, 16], sigma: 3 * Math.SQRT2, sigmaTexte: '4,24' },
+].map((pa) => ({ ...pa, X: (v: number) => pa.x0 + ((v - 2) / 16) * LARGEUR }));
+const graduations = [2, 6, 10, 14, 18];
+
+const legende = String.raw`Deux variables aléatoires de même espérance $10$, avec les probabilités $\dfrac{1}{4}$, $\dfrac{1}{2}$ et $\dfrac{1}{4}$. Les valeurs de $Y$ sont plus éloignées de $10$ que celles de $X$ : son écart-type est trois fois plus grand. Sous chaque diagramme, l’intervalle allant de $E - \sigma$ à $E + \sigma$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Deux diagrammes en bâtons centrés sur 10. Pour X, les bâtons sont en 8, 10 et 12, avec un écart-type d’environ 1,41. Pour Y, ils sont en 4, 10 et 16, avec un écart-type d’environ 4,24.">
+    <defs>
+      <marker id="va-dispersion-pointe" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+    {panneaux.map((pa) => (
+      <g>
+        <text x={pa.X(10)} y="24" font-size="14" text-anchor="middle" class="s-gras">
+          <tspan class="s-variable">{pa.nom}</tspan> : espérance 10
+        </text>
+        <line class="s-pointille" x1={pa.X(10)} y1={BAS} x2={pa.X(10)} y2="34" />
+        {pa.valeurs.map((v, i) => (
+          <g>
+            <rect class="s-aire" x={pa.X(v) - EPAISSEUR / 2} y={BAS - probas[i] * UY} width={EPAISSEUR} height={probas[i] * UY} />
+            <rect class="s-rectangle" x={pa.X(v) - EPAISSEUR / 2} y={BAS - probas[i] * UY} width={EPAISSEUR} height={probas[i] * UY} />
+          </g>
+        ))}
+        <line class="s-axe" x1={pa.x0 - 6} y1={BAS} x2={pa.x0 + LARGEUR + 6} y2={BAS} />
+        {graduations.map((g) => (
+          <g>
+            <line class="s-axe" x1={pa.X(g)} y1={BAS} x2={pa.X(g)} y2={BAS + 5} />
+            <text x={pa.X(g)} y={BAS + 19} font-size="12" text-anchor="middle" class="s-doux">{g}</text>
+          </g>
+        ))}
+        <line
+          class="s-fleche"
+          x1={pa.X(10 - pa.sigma)}
+          y1={BAS + 34}
+          x2={pa.X(10 + pa.sigma)}
+          y2={BAS + 34}
+          marker-start="url(#va-dispersion-pointe)"
+          marker-end="url(#va-dispersion-pointe)"
+        />
+        <text x={pa.X(10)} y={BAS + 56} font-size="13" text-anchor="middle">
+          <tspan class="s-variable">σ</tspan>(<tspan class="s-variable">{pa.nom}</tspan>) ≈ {pa.sigmaTexte}
+        </text>
+      </g>
+    ))}
+  </svg>
+</Schema>

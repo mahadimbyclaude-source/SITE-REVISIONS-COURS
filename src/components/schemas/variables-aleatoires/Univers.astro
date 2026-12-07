@@ -1,0 +1,60 @@
+---
+// Une variable aléatoire est une fonction : chaque issue du lancer d'un dé (à gauche)
+// reçoit un nombre réel, le gain X du jeu (à droite) : 1, 2, 3 → −1 ; 4, 5 → 1 ; 6 → 4.
+import Schema from '../../Schema.astro';
+
+const XF = 74; // centre des faces du dé
+const XV = 330; // axe des valeurs de X
+const yFace = (k: number) => 48 + (6 - k) * 35; // le 6 en haut, le 1 en bas
+const yValeur = (v: number) => 195 - (v + 1) * 30; // 4 → 45, 1 → 135, −1 → 195
+const image = (k: number) => (k <= 3 ? -1 : k <= 5 ? 1 : 4);
+const valeurs = [
+  { v: 4, texte: '4', issues: '1 issue' },
+  { v: 1, texte: '1', issues: '2 issues' },
+  { v: -1, texte: '−1', issues: '3 issues' },
+];
+
+const legende = String.raw`Le gain $X$ du jeu de dé est une fonction définie sur l’univers $\Omega = \{1\,;\,2\,;\,3\,;\,4\,;\,5\,;\,6\}$ : chaque issue reçoit un nombre réel. L’événement $\{X = -1\}$ est formé des issues $1$, $2$ et $3$, donc $P(X = -1) = \dfrac{3}{6} = \dfrac{1}{2}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 262" role="img" aria-label="À gauche, les six faces d’un dé dans l’univers oméga. Des flèches envoient les faces 1, 2 et 3 sur la valeur moins 1, les faces 4 et 5 sur la valeur 1, et la face 6 sur la valeur 4, placées sur un axe à droite.">
+    <defs>
+      <marker id="va-univers-pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+
+    <text x={XF} y="20" font-size="13" text-anchor="middle" class="s-doux s-gras">issues</text>
+    <text x={XV} y="20" font-size="13" text-anchor="middle" class="s-doux s-gras">valeurs de <tspan class="s-variable">X</tspan></text>
+
+    {/* Univers */}
+    <rect class="s-plan" x={XF - 40} y="28" width="80" height="222" rx="36"></rect>
+    <text x={XF - 50} y="44" font-size="16" text-anchor="end" class="s-variable">Ω</text>
+
+    {/* Flèches issue → valeur */}
+    {[1, 2, 3, 4, 5, 6].map((k) => (
+      <line class="s-fleche" x1={XF + 20} y1={yFace(k)} x2={XV - 8} y2={yValeur(image(k))} marker-end="url(#va-univers-pointe)" />
+    ))}
+    <text x="200" y="68" font-size="16" text-anchor="middle" class="s-variable s-gras">X</text>
+
+    {/* Faces du dé */}
+    {[1, 2, 3, 4, 5, 6].map((k) => (
+      <g>
+        <rect class="s-cadre" x={XF - 14} y={yFace(k) - 14} width="28" height="28" rx="5" />
+        <text x={XF} y={yFace(k) + 5} font-size="14" text-anchor="middle" class="s-gras">{k}</text>
+      </g>
+    ))}
+
+    {/* Axe des réels */}
+    <line class="s-axe" x1={XV} y1="32" x2={XV} y2="232"></line>
+    {valeurs.map((val) => (
+      <g>
+        <circle class="s-point" cx={XV} cy={yValeur(val.v)} r="4.5" />
+        <text x={XV + 12} y={yValeur(val.v) + 5} font-size="14" class="s-gras">{val.texte}</text>
+        <text x={XV + 40} y={yValeur(val.v) + 5} font-size="12" class="s-doux">{val.issues}</text>
+      </g>
+    ))}
+    <text x={XV} y="250" font-size="14" text-anchor="middle" class="s-doux">ℝ</text>
+  </svg>
+</Schema>

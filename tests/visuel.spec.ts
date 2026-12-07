@@ -320,6 +320,7 @@ test.describe('recherche', () => {
     ['produit scalaire', 'Produit scalaire'],
     ['trigonométrie', 'Trigonométrie'],
     ['probabilités conditionnelles', 'Probabilités conditionnelles'],
+    ['jeu équitable', 'Variables aléatoires réelles'],
     ['automatismes', 'Automatismes'],
     ['courbes représentatives', 'Variations et courbes représentatives'],
     ['volume molaire', 'La mole et la quantité de matière'],
@@ -434,8 +435,9 @@ test.describe('schémas du cours', () => {
     await expect(schemas.first().locator('figcaption .katex').first()).toBeVisible();
   });
 
-  // Derniers chapitres de Terminale : graphiques, figures de l'espace, arbres et diagrammes.
+  // Derniers chapitres de maths : graphiques, figures de l'espace, arbres et diagrammes.
   for (const [url, nombre] of [
+    ['/premiere/maths/variables-aleatoires/', 4],
     ['/terminale/maths/calcul-integral/', 4],
     ['/terminale/maths/vecteurs-droites-plans-espace/', 3],
     ['/terminale/maths/orthogonalite-espace/', 3],
