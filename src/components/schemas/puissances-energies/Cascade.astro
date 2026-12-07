@@ -1,0 +1,60 @@
+---
+// Rendement global d'une chaîne de trois composants en série : 1 000 W entrent, puis
+// variateur (0,95), moteur (0,80) et réducteur (0,90). La puissance utile de chaque
+// composant est la puissance absorbée du suivant ; 684 W sortent.
+import Schema from '../../Schema.astro';
+
+const ECHELLE = 0.06; // pixels par watt
+const Y = 82; // haut des flèches
+const L = 70; // largeur d'un composant
+const composants = [
+  { nom: 'variateur', eta: 0.95, x: 62 },
+  { nom: 'moteur', eta: 0.8, x: 172 },
+  { nom: 'réducteur', eta: 0.9, x: 282 },
+];
+let p = 1000;
+const etapes = composants.map((c) => {
+  const entree = p;
+  p = Math.round(entree * c.eta);
+  return { ...c, entree, sortie: p, pertes: entree - p };
+});
+const virgule = (v: number) => v.toFixed(2).replace('.', ',');
+const watts = (v: number) => (v >= 1000 ? `${Math.floor(v / 1000)} ${String(v % 1000).padStart(3, '0')}` : String(v));
+
+// Bandes entre les composants : [x début, x fin, puissance]
+const bandes: [number, number, number][] = [
+  [12, composants[0].x, etapes[0].entree],
+  [composants[0].x + L, composants[1].x, etapes[0].sortie],
+  [composants[1].x + L, composants[2].x, etapes[1].sortie],
+  [composants[2].x + L, 404, etapes[2].sortie],
+];
+
+const legende = String.raw`Trois composants en série : la puissance utile de l’un est la puissance absorbée du suivant. Le rendement global est le produit des rendements, $\eta = 0,95 \times 0,80 \times 0,90 = 0,684$ : sur $1\,000$ W absorbés, $684$ W arrivent en sortie et $316$ W sont perdus.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Une flèche de 1000 watts traverse successivement un variateur, un moteur et un réducteur, en s’amincissant : 950, puis 760, puis 684 watts. Sous chaque composant, une flèche de pertes : 50, 190 et 76 watts.">
+    {bandes.map(([x1, x2, pw]) => (
+      <g>
+        <rect class="s-aire-negative" x={x1} y={Y} width={x2 - x1} height={pw * ECHELLE} />
+        <text x={(x1 + x2) / 2} y={Y - 26} font-size="12.5" text-anchor="middle" class="s-gras">{watts(pw)} W</text>
+      </g>
+    ))}
+    <path class="s-aire-negative" d={`M 404 ${Y - 7} L 428 ${Y + (etapes[2].sortie * ECHELLE) / 2} L 404 ${Y + etapes[2].sortie * ECHELLE + 7} Z`}></path>
+
+    {etapes.map((e) => {
+      const largeur = Math.max(3, e.pertes * ECHELLE);
+      const xp = e.x + L / 2 - largeur / 2;
+      return (
+        <g>
+          <rect class="s-aire" x={xp} y={Y + 80} width={largeur} height="34" />
+          <path class="s-aire" d={`M ${xp - 6} ${Y + 114} L ${xp + largeur / 2} ${Y + 130} L ${xp + largeur + 6} ${Y + 114} Z`} />
+          <text x={e.x + L / 2} y={Y + 148} font-size="12" text-anchor="middle" class="s-doux">pertes {e.pertes} W</text>
+          <rect class="s-cadre" x={e.x} y={Y - 14} width={L} height="94" rx="7" />
+          <text x={e.x + L / 2} y={Y + 22} font-size="12.5" text-anchor="middle" class="s-gras">{e.nom}</text>
+          <text x={e.x + L / 2} y={Y + 44} font-size="12.5" text-anchor="middle"><tspan class="s-variable">η</tspan> = {virgule(e.eta)}</text>
+        </g>
+      );
+    })}
+  </svg>
+</Schema>

@@ -53,6 +53,7 @@ export interface Matiere {
 export const MATIERES: Matiere[] = [
   { slug: 'maths', nom: 'Mathématiques', court: 'Maths' },
   { slug: 'physique-chimie', nom: 'Physique-chimie', court: 'Physique-chimie' },
+  { slug: 'sciences-ingenieur', nom: 'Sciences de l’ingénieur', court: 'SI' },
 ];
 
 export type OngletId = 'cours' | 'fiche' | 'application' | 'controle';

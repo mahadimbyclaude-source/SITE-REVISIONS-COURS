@@ -1,0 +1,67 @@
+---
+titre: Fiche — Puissances et énergies
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Énergie et puissance | $E = P \times \Delta t$ ; $E$ en J, $P$ en W, $\Delta t$ en s |
+| Wattheure | $1$ Wh $= 3\,600$ J ; $1$ kWh $= 3,6 \times 10^{6}$ J ; $E$ en Wh si $\Delta t$ en h |
+| Puissance variable | énergie = aire sous la courbe $P(t)$ ; $P_\text{moy} = \dfrac{E}{\Delta t}$ |
+| Translation | $P = F \times v$ (N, m·s⁻¹) ; pour soulever à vitesse constante : $P = m\,g\,v$ |
+| Rotation | $P = C \times \omega$ (N·m, rad·s⁻¹), avec $\omega = \dfrac{2\pi N}{60}$, $N$ en tr/min |
+| Électrique | $P = U \times I$ (V, A) |
+| Hydraulique | $P = p \times q_v$ (Pa, m³·s⁻¹) |
+| Chaîne de puissance | alimenter, distribuer (ordres de la chaîne d’information), convertir, transmettre |
+| Rendement | $\eta = \dfrac{P_u}{P_a}$, pertes $P_p = P_a - P_u$ |
+| Rendement global | $\eta_\text{global} = \eta_1 \times \eta_2 \times \dots \times \eta_n$ |
+| Batterie | $E = U \times Q$ (Wh, avec $Q$ en Ah) ; autonomie $\Delta t = \dfrac{E}{P}$ |
+
+## Pourquoi ces formules ?
+
+- **$E = P \times \Delta t$** : la puissance est l’énergie transférée chaque seconde ; en $\Delta t$ secondes, on transfère $\Delta t$ fois plus.
+- **Le wattheure** : une heure dure $3\,600$ s, donc $1$ W pendant $1$ h donne $3\,600$ J.
+- **$\omega = \dfrac{2\pi N}{60}$** : un tour vaut $2\pi$ radians et une minute $60$ secondes.
+- **Le rendement global** : en multipliant les rendements, les puissances intermédiaires se simplifient, $\dfrac{P_1}{P_0} \times \dfrac{P_2}{P_1} = \dfrac{P_2}{P_0}$.
+- **$E = U \times Q$** : la batterie débite la charge $Q$ sous la tension $U$ ; en Ah et en V, le produit est directement en Wh.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Calculer une puissance">
+
+Repérer le domaine (translation, rotation, électrique, hydraulique), identifier l’effort et le flux, **convertir en unités SI**, puis multiplier.
+
+</Bloc>
+
+<Bloc type="methode" titre="Analyser une chaîne de puissance">
+
+Ranger chaque composant dans une fonction (alimenter, distribuer, convertir, transmettre), puis écrire sur chaque liaison la forme d’énergie et le couple effort-flux qui la caractérise.
+
+</Bloc>
+
+<Bloc type="methode" titre="Remonter une chaîne">
+
+Calculer le rendement global (produit des rendements), puis $P_a = \dfrac{P_u}{\eta_\text{global}}$. Les pertes valent $P_a - P_u$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une autonomie">
+
+$E = U \times Q$ en Wh, puis $\Delta t = \dfrac{E}{P}$ en h, avec $P$ la puissance prélevée **sur la batterie** (donc en tenant compte des rendements). Multiplier par la vitesse pour obtenir une distance.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Confondre kW (puissance) et kWh (énergie).
+- Mélanger les unités : heures avec des joules, tr/min ou km/h dans une formule.
+- Additionner des rendements au lieu de les multiplier.
+- Oublier que la puissance utile d’un composant est la puissance absorbée du suivant.
+- Calculer une autonomie avec la puissance utile au lieu de la puissance prélevée sur la batterie.
+- Oublier de convertir des mAh en Ah, des L/min en m³·s⁻¹ ou des bars en pascals.
+- Croire qu’un réducteur augmente la puissance : il augmente le couple en diminuant la vitesse.
+
+</Bloc>

@@ -173,7 +173,7 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await expect(page.locator('header [data-ouvrir-recherche]')).toBeVisible();
   });
 
-  test('Première : choix de la matière, deux cartes de même taille', async ({ page }) => {
+  test('Première : choix de la matière, trois cartes de même taille', async ({ page }) => {
     await page.goto('/');
     await page.locator('main a.carte', { hasText: 'Première' }).click();
 
@@ -185,18 +185,23 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await expect(page.getByText('Autres matières')).toHaveCount(0);
 
     const cartes = page.locator('main .grille-cartes .carte');
-    await expect(cartes).toHaveCount(2);
+    await expect(cartes).toHaveCount(3);
     const maths = cartes.filter({ hasText: 'Mathématiques' });
     await expect(maths).toHaveAttribute('href', '/premiere/maths/');
     await expect(maths).toContainText(/\d+ chapitres? en ligne/);
     const physique = cartes.filter({ hasText: 'Physique-chimie' });
     await expect(physique).toHaveAttribute('href', '/premiere/physique-chimie/');
     await expect(physique).toContainText(/\d+ chapitres? en ligne/);
+    const si = cartes.filter({ hasText: 'Sciences de l’ingénieur' });
+    await expect(si).toHaveAttribute('href', '/premiere/sciences-ingenieur/');
+    await expect(si).toContainText(/\d+ chapitres? en ligne/);
 
     // Même taille sur ordinateur (côte à côte), même largeur sur téléphone (l'une sous l'autre).
-    const [a, b] = [await maths.boundingBox(), await physique.boundingBox()];
-    expect(Math.abs(a!.width - b!.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(a!.height - b!.height)).toBeLessThanOrEqual(1);
+    const [a, b, c] = [await maths.boundingBox(), await physique.boundingBox(), await si.boundingBox()];
+    for (const autre of [b, c]) {
+      expect(Math.abs(a!.width - autre!.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(a!.height - autre!.height)).toBeLessThanOrEqual(1);
+    }
   });
 
   test('Mathématiques : bandeau puis liste numérotée des chapitres', async ({ page }) => {
@@ -321,6 +326,7 @@ test.describe('recherche', () => {
     ['trigonométrie', 'Trigonométrie'],
     ['probabilités conditionnelles', 'Probabilités conditionnelles'],
     ['jeu équitable', 'Variables aléatoires réelles'],
+    ['rendement global', 'Puissances et énergies'],
     ['automatismes', 'Automatismes'],
     ['courbes représentatives', 'Variations et courbes représentatives'],
     ['volume molaire', 'La mole et la quantité de matière'],
@@ -438,6 +444,7 @@ test.describe('schémas du cours', () => {
   // Derniers chapitres de maths : graphiques, figures de l'espace, arbres et diagrammes.
   for (const [url, nombre] of [
     ['/premiere/maths/variables-aleatoires/', 4],
+    ['/premiere/sciences-ingenieur/puissances-et-energies/', 4],
     ['/terminale/maths/calcul-integral/', 4],
     ['/terminale/maths/vecteurs-droites-plans-espace/', 3],
     ['/terminale/maths/orthogonalite-espace/', 3],

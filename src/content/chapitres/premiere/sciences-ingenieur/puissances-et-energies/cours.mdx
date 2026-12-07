@@ -1,0 +1,280 @@
+---
+titre: Puissances et énergies
+ordre: 1
+description: Énergie et puissance, joule et wattheure, énergie et aire sous la courbe de puissance, grandeurs effort et flux (mécanique, électrique, hydraulique), chaîne de puissance, rendement, pertes et rendement global, batterie et autonomie.
+---
+
+import SchemaPuissanceAire from '../../../../../components/schemas/puissances-energies/PuissanceAire.astro';
+import SchemaChaine from '../../../../../components/schemas/puissances-energies/Chaine.astro';
+import SchemaBilan from '../../../../../components/schemas/puissances-energies/Bilan.astro';
+import SchemaCascade from '../../../../../components/schemas/puissances-energies/Cascade.astro';
+
+{/*
+  Chapitre Puissances et énergies (Première, spécialité sciences de l'ingénieur).
+  Plan : énergie et puissance (J, Wh, aire sous P(t)), grandeurs effort et flux
+  (translation, rotation, électrique, hydraulique ; conversions d'unités), chaîne de puissance
+  (alimenter, distribuer, convertir, transmettre), rendement et pertes, rendement global
+  (démontré), stockage (batterie, autonomie) et lien avec l'énergie potentielle.
+  Notations SI : P pour la puissance, E pour l'énergie, η pour le rendement.
+*/}
+
+Une trottinette, un portail automatique ou un ascenseur reçoivent de l’énergie, la transforment et la transmettent jusqu’à l’action voulue. Pour les concevoir et les choisir, l’ingénieur se pose deux questions : **combien** d’énergie faut-il (pour une batterie, une facture) et **à quel rythme** faut-il la fournir (pour choisir un moteur) ? La première concerne l’énergie, la seconde la puissance.
+
+## Énergie et puissance
+
+<Bloc type="definition" titre="Énergie">
+
+L’**énergie** $E$ d’un système mesure sa capacité à produire un effet : mettre en mouvement, soulever, chauffer, éclairer… Elle s’exprime en **joules** (J). Elle existe sous plusieurs formes : électrique, mécanique (énergie cinétique, énergie potentielle), thermique, chimique, lumineuse.
+
+L’énergie ne se crée pas et ne disparaît pas : elle se **transforme** d’une forme à une autre et se **transfère** d’un système à un autre.
+
+</Bloc>
+
+<Bloc type="definition" titre="Puissance">
+
+La **puissance** $P$ est l’énergie transférée (ou convertie) par unité de temps. Elle s’exprime en **watts** (W) : $1\ \text{W} = 1\ \text{J·s}^{-1}$. Pour une puissance constante pendant une durée $\Delta t$ :
+
+$$
+E = P \times \Delta t \qquad \text{avec } E \text{ en J, } P \text{ en W et } \Delta t \text{ en s.}
+$$
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En physique-chimie, on note souvent la puissance $\mathcal{P}$ et l’énergie $\mathcal{E}$. En sciences de l’ingénieur, on écrit simplement $P$ et $E$ ; les indices précisent de quelle puissance il s’agit ($P_a$ absorbée, $P_u$ utile…).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Le wattheure">
+
+Pour l’électricité, on utilise le **wattheure** (Wh) : c’est l’énergie transférée par une puissance de $1$ W pendant $1$ h.
+
+$$
+1\ \text{Wh} = 1\ \text{W} \times 3\,600\ \text{s} = 3\,600\ \text{J}, \qquad 1\ \text{kWh} = 1\,000\ \text{Wh} = 3,6 \times 10^{6}\ \text{J}.
+$$
+
+Avec $P$ en W et $\Delta t$ en **heures**, $E = P \times \Delta t$ est en Wh.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un radiateur de $2\,000$ W fonctionne pendant $3$ h : $E = 2\,000 \times 3 = 6\,000$ Wh $= 6$ kWh, soit $6 \times 3,6 \times 10^{6} = 2,16 \times 10^{7}$ J. Avec un prix de $0,25$ € par kWh, cela coûte $6 \times 0,25 = 1,50$ €.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Le **kW** est une unité de puissance, le **kWh** une unité d’énergie. Un appareil de $2$ kW qui fonctionne $3$ h consomme $6$ kWh.
+- Pour calculer en joules, la durée doit être en secondes ; pour calculer en wattheures, elle doit être en heures.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Puissance variable : l’énergie est une aire">
+
+Quand la puissance varie au cours du temps, l’énergie transférée entre deux instants est l’**aire sous la courbe** de $P$ en fonction de $t$. Si la puissance est constante par paliers, c’est la somme des produits $P_i \times \Delta t_i$.
+
+La **puissance moyenne** sur une durée $\Delta t$ est $P_\text{moy} = \dfrac{E}{\Delta t}$.
+
+</Bloc>
+
+<SchemaPuissanceAire />
+
+<Bloc type="exemple">
+
+Pour la montée d’ascenseur ci-dessus, d’une durée totale de $16$ s :
+
+$$
+E = 10 \times 2 + 6 \times 12 + 4 \times 2 = 20 + 72 + 8 = 100\ \text{kJ}, \qquad P_\text{moy} = \frac{100}{16} = 6,25\ \text{kW}.
+$$
+
+Le moteur doit pouvoir fournir $10$ kW au démarrage, alors que la puissance moyenne n’est que de $6,25$ kW : pour **choisir le moteur**, c’est la puissance maximale qui compte ; pour **la facture**, c’est l’énergie.
+
+</Bloc>
+
+## Grandeurs effort et flux
+
+<Bloc type="definition" titre="Effort et flux">
+
+Dans chaque domaine de la physique, la puissance transmise par une liaison est le produit de deux grandeurs : un **effort** (ce qui « pousse ») et un **flux** (ce qui « circule »).
+
+$$
+P = \text{effort} \times \text{flux}
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Effort et flux dans les principaux domaines">
+
+| Domaine | Effort | Flux | Puissance |
+| --- | --- | --- | --- |
+| Mécanique, translation | force $F$ (N) | vitesse $v$ (m·s⁻¹) | $P = F \times v$ |
+| Mécanique, rotation | couple $C$ (N·m) | vitesse angulaire $\omega$ (rad·s⁻¹) | $P = C \times \omega$ |
+| Électrique | tension $U$ (V) | intensité $I$ (A) | $P = U \times I$ |
+| Hydraulique | pression $p$ (Pa) | débit volumique $q_v$ (m³·s⁻¹) | $P = p \times q_v$ |
+
+Avec toutes les grandeurs en unités SI, la puissance est en watts.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+$P = F \times v$ suppose que la force est dans la direction et le sens du mouvement. Pour soulever une charge de masse $m$ à vitesse constante, la force à exercer est égale au poids : $F = m\,g$, donc $P = m\,g\,v$ (avec $g = 9,81$ N·kg⁻¹).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un treuil">
+
+Un treuil soulève une charge de $200$ kg à la vitesse constante de $0,5$ m·s⁻¹. Il exerce une force $F = m\,g = 200 \times 9,81 = 1\,962$ N et fournit la puissance $P = F \times v = 1\,962 \times 0,5 = 981$ W, soit environ $1$ kW.
+
+</Bloc>
+
+<Bloc type="methode" titre="Convertir une vitesse de rotation">
+
+Les fiches techniques donnent la vitesse de rotation $N$ en **tours par minute** (tr/min). Un tour vaut $2\pi$ radians et une minute $60$ secondes, donc
+
+$$
+\omega = \frac{2\pi N}{60} \qquad (\omega \text{ en rad·s}^{-1},\ N \text{ en tr/min}).
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un moteur électrique">
+
+Un moteur fournit un couple $C = 2,4$ N·m à $N = 1\,500$ tr/min. Sa vitesse angulaire est $\omega = \dfrac{2\pi \times 1\,500}{60} = 50\pi \approx 157,1$ rad·s⁻¹, et sa puissance mécanique est $P = C \times \omega = 2,4 \times 157,1 \approx 377$ W.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une pompe">
+
+Une pompe débite $q_v = 2$ L·s⁻¹ $= 2 \times 10^{-3}$ m³·s⁻¹ sous une pression $p = 3$ bar $= 3 \times 10^{5}$ Pa. Elle fournit au fluide la puissance $P = p \times q_v = 3 \times 10^{5} \times 2 \times 10^{-3} = 600$ W.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Avant tout calcul, tout convertir en unités SI : km/h en m·s⁻¹ (diviser par $3,6$), tr/min en rad·s⁻¹, bar en Pa ($1$ bar $= 10^{5}$ Pa), litres en m³ ($1$ L $= 10^{-3}$ m³), minutes et heures en secondes.
+
+</Bloc>
+
+## La chaîne de puissance
+
+<Bloc type="definition" titre="Chaîne de puissance">
+
+Dans un système automatisé, la **chaîne de puissance** achemine l’énergie jusqu’à l’action. Elle assure quatre fonctions :
+
+- **alimenter** : fournir l’énergie (réseau électrique, batterie, panneau solaire), éventuellement en l’adaptant (transformateur, chargeur) ;
+- **distribuer** : doser l’énergie envoyée au convertisseur, selon les **ordres** de la chaîne d’information (interrupteur, relais, variateur de vitesse, distributeur hydraulique) ;
+- **convertir** : changer la forme de l’énergie (moteur électrique : électrique vers mécanique ; vérin : hydraulique vers mécanique) ;
+- **transmettre** : adapter et transmettre l’énergie mécanique jusqu’à l’effecteur (réducteur, engrenages, poulies et courroie, pignon et chaîne, système vis-écrou).
+
+L’effecteur (roue, bras, pince…) agit alors sur la matière d’œuvre.
+
+</Bloc>
+
+<SchemaChaine />
+
+<Bloc type="remarque">
+
+Un moteur électrique tourne vite (plusieurs milliers de tr/min) avec un petit couple, alors qu’une roue ou un portail doivent souvent tourner lentement avec un grand couple. Le **réducteur** fait cette adaptation : il divise la vitesse et multiplie le couple, la puissance restant presque la même ($P = C \times \omega$).
+
+</Bloc>
+
+## Rendement et pertes
+
+<Bloc type="definition" titre="Rendement">
+
+Un composant reçoit une **puissance absorbée** $P_a$ et restitue une **puissance utile** $P_u$. La différence est la **puissance perdue** $P_p = P_a - P_u$, le plus souvent dissipée en chaleur (effet Joule, frottements). Le **rendement** du composant est
+
+$$
+\eta = \frac{P_u}{P_a} = \frac{E_u}{E_a}.
+$$
+
+C’est un nombre sans unité, compris entre $0$ et $1$ (souvent donné en pourcentage). En pratique, il est toujours strictement inférieur à $1$.
+
+</Bloc>
+
+<SchemaBilan />
+
+<Bloc type="exemple">
+
+Un moteur alimenté sous $U = 24$ V absorbe $I = 20$ A : $P_a = U \times I = 480$ W. Il fournit le couple $2,4$ N·m à $1\,500$ tr/min, soit $P_u \approx 377$ W (calcul plus haut). Son rendement est $\eta = \dfrac{377}{480} \approx 0,79$, soit $79\,\%$, et il perd $P_p = 480 - 377 = 103$ W en chaleur.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Rendement global d’une chaîne">
+
+Quand plusieurs composants sont placés en série, la puissance utile de chacun est la puissance absorbée du suivant. Le **rendement global** est le **produit** des rendements :
+
+$$
+\eta_\text{global} = \eta_1 \times \eta_2 \times \dots \times \eta_n.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour trois composants : le premier absorbe $P_0$ et fournit $P_1$, le deuxième fournit $P_2$, le troisième fournit $P_3$. Alors
+
+$$
+\eta_1 \times \eta_2 \times \eta_3 = \frac{P_1}{P_0} \times \frac{P_2}{P_1} \times \frac{P_3}{P_2} = \frac{P_3}{P_0} = \eta_\text{global}.
+$$
+
+</Bloc>
+
+<SchemaCascade />
+
+<Bloc type="attention">
+
+- On **multiplie** les rendements, on ne les additionne jamais.
+- Le rendement global est plus petit que chacun des rendements : une chaîne est pénalisée par tous ses composants, et surtout par le moins bon.
+
+</Bloc>
+
+<Bloc type="methode" titre="Dimensionner l’alimentation">
+
+On part de la puissance utile nécessaire en bout de chaîne, puis on « remonte » la chaîne : $P_a = \dfrac{P_u}{\eta_\text{global}}$. Pour obtenir $684$ W en sortie de la chaîne ci-dessus, il faut fournir $\dfrac{684}{0,684} = 1\,000$ W en entrée.
+
+</Bloc>
+
+## Stocker l’énergie : batterie et autonomie
+
+<Bloc type="definition" titre="Capacité et énergie d’une batterie">
+
+La **capacité** $Q$ d’une batterie est la charge électrique qu’elle peut débiter ; elle s’exprime en **ampères-heures** (Ah). Une batterie de tension $U$ et de capacité $Q$ stocke l’énergie
+
+$$
+E = U \times Q \qquad (E \text{ en Wh si } U \text{ en V et } Q \text{ en Ah}).
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Autonomie">
+
+Si le système prélève une puissance moyenne $P$ sur la batterie, son **autonomie** est
+
+$$
+\Delta t = \frac{E}{P} \qquad (\Delta t \text{ en h si } E \text{ en Wh et } P \text{ en W}).
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une trottinette a une batterie de $36$ V et $10$ Ah : $E = 36 \times 10 = 360$ Wh. Si le moteur prélève en moyenne $250$ W sur la batterie, l’autonomie est $\Delta t = \dfrac{360}{250} = 1,44$ h, soit environ $1$ h $26$ min. À $20$ km/h, cela représente $1,44 \times 20 \approx 29$ km.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Une capacité en mAh se convertit en Ah en divisant par $1\,000$ : $5\,000$ mAh $= 5$ Ah.
+- Pour préserver une batterie, on évite de la décharger complètement : si l’on ne doit utiliser que $80\,\%$ de son énergie, l’autonomie est multipliée par $0,8$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Énergies mécaniques">
+
+On retrouve les énergies vues en physique-chimie. Un objet de masse $m$ qui roule à la vitesse $v$ a une énergie cinétique $E_c = \dfrac{1}{2}\,m\,v^2$. Un objet soulevé d’une hauteur $h$ gagne l’énergie potentielle de pesanteur $E_{pp} = m\,g\,h$. Si la montée dure $\Delta t$ à vitesse constante $v = \dfrac{h}{\Delta t}$, la puissance utile est $P = \dfrac{m\,g\,h}{\Delta t} = m\,g\,v$ : on retrouve $P = F \times v$ avec $F = m\,g$.
+
+</Bloc>

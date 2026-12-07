@@ -1,0 +1,52 @@
+---
+// Puissance absorbée par le moteur d'un ascenseur pendant une montée : démarrage (10 kW
+// pendant 2 s), montée à vitesse constante (6 kW pendant 12 s), arrêt (4 kW pendant 2 s).
+// L'énergie de chaque phase est l'aire du rectangle correspondant.
+import Schema from '../../Schema.astro';
+import Axes from '../calcul-integral/Axes.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 52, y: 214 }, 20, 14); // t en s, P en kW
+const phases = [
+  { t0: 0, t1: 2, p: 10, nom: 'démarrage', energie: '20 kJ' },
+  { t0: 2, t1: 14, p: 6, nom: 'vitesse constante', energie: '72 kJ' },
+  { t0: 14, t1: 16, p: 4, nom: 'arrêt', energie: '8 kJ' },
+];
+const graduationsT = [2, 4, 6, 8, 10, 12, 14, 16];
+const graduationsP = [2, 4, 6, 8, 10];
+
+const legende = String.raw`Puissance absorbée par le moteur d’un ascenseur pendant une montée. L’énergie de chaque phase est l’aire d’un rectangle, $P \times \Delta t$ : au total $E = 20 + 72 + 8 = 100$ kJ, soit environ $27,8$ Wh. Plus la courbe est haute ou longue, plus l’énergie est grande.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Graphique de la puissance en fonction du temps, en trois paliers : 10 kilowatts de 0 à 2 secondes, 6 kilowatts de 2 à 14 secondes, 4 kilowatts de 14 à 16 secondes. Les rectangles sous la courbe ont pour aires 20, 72 et 8 kilojoules.">
+    {phases.map((ph) => (
+      <g>
+        <rect class="s-aire" x={r.X(ph.t0)} y={r.Y(ph.p)} width={r.X(ph.t1) - r.X(ph.t0)} height={r.Y(0) - r.Y(ph.p)} />
+        <rect class="s-rectangle" x={r.X(ph.t0)} y={r.Y(ph.p)} width={r.X(ph.t1) - r.X(ph.t0)} height={r.Y(0) - r.Y(ph.p)} />
+        <text x={(r.X(ph.t0) + r.X(ph.t1)) / 2} y={(r.Y(ph.p) + r.Y(0)) / 2 + 5} font-size="13" text-anchor="middle" class="s-gras">{ph.energie}</text>
+        {ph.t0 === 0 ? (
+          // Premier palier : nom à droite du rectangle, pour ne pas chevaucher l'axe.
+          <text x={r.X(ph.t1) + 6} y={r.Y(ph.p) + 12} font-size="11.5" class="s-doux">{ph.nom}</text>
+        ) : (
+          <text x={(r.X(ph.t0) + r.X(ph.t1)) / 2} y={r.Y(ph.p) - 7} font-size="11.5" text-anchor="middle" class="s-doux">{ph.nom}</text>
+        )}
+      </g>
+    ))}
+    {graduationsT.map((g) => (
+      <g>
+        <line class="s-axe" x1={r.X(g)} y1={r.Y(0)} x2={r.X(g)} y2={r.Y(0) + 4} />
+        <text x={r.X(g)} y={r.Y(0) + 17} font-size="12" text-anchor="middle" class="s-doux">{g}</text>
+      </g>
+    ))}
+    {graduationsP.map((g) => (
+      <g>
+        <line class="s-axe" x1={r.X(0) - 4} y1={r.Y(g)} x2={r.X(0)} y2={r.Y(g)} />
+        <text x={r.X(0) - 8} y={r.Y(g) + 4} font-size="12" text-anchor="end" class="s-doux">{g}</text>
+      </g>
+    ))}
+    <Axes id="pe-aire-fleche" x1={46} x2={430} y1={220} y2={22} ox={52} oy={214} />
+    <text x={r.X(0) + 8} y="30" font-size="13"><tspan class="s-variable">P</tspan> (kW)</text>
+    <text x="430" y={r.Y(0) - 8} font-size="13" text-anchor="end"><tspan class="s-variable">t</tspan> (s)</text>
+  </svg>
+</Schema>

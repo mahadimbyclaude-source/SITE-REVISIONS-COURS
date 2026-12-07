@@ -1,0 +1,67 @@
+---
+// Chaîne de puissance d'une trottinette électrique : alimenter (batterie), distribuer (variateur),
+// convertir (moteur), transmettre (réducteur et roue). Sous chaque liaison, la forme d'énergie
+// et le couple effort-flux qui la caractérise.
+import Schema from '../../Schema.astro';
+
+const L = 84; // largeur d'un bloc
+const ECART = 28;
+const Y = 56; // haut des blocs
+const H = 62;
+const blocs = [
+  { fonction: 'ALIMENTER', lignes: ['batterie'] },
+  { fonction: 'DISTRIBUER', lignes: ['variateur'] },
+  { fonction: 'CONVERTIR', lignes: ['moteur'] },
+  { fonction: 'TRANSMETTRE', lignes: ['réducteur', 'et roue'] },
+].map((b, i) => ({ ...b, x: 10 + i * (L + ECART) }));
+const liaisons = [
+  { haut: 'électrique', bas: '(U, I)' },
+  { haut: 'électrique', bas: 'modulée (U, I)' },
+  { haut: 'mécanique', bas: 'rotation (C, ω)' },
+].map((l, i) => ({ ...l, x: blocs[i].x + L + ECART / 2 }));
+const yFleche = Y + 34;
+const sortie = blocs[3].x + L / 2;
+
+const legende = String.raw`Chaîne de puissance d’une trottinette électrique. L’énergie électrique de la batterie est dosée par le variateur, selon les ordres de la chaîne d’information (poignée d’accélérateur), puis convertie en énergie mécanique par le moteur et transmise à la roue. Chaque liaison transporte une puissance $P = \text{effort} \times \text{flux}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Quatre blocs reliés par des flèches : alimenter (batterie), distribuer (variateur), convertir (moteur), transmettre (réducteur et roue). Les ordres de la chaîne d’information arrivent sur le variateur. Entre les blocs : énergie électrique, énergie électrique modulée, énergie mécanique de rotation. En sortie, la trottinette se déplace.">
+    <defs>
+      <marker id="pe-chaine-pointe" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+        <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
+      </marker>
+    </defs>
+
+    {/* Ordres de la chaîne d'information */}
+    <text x={blocs[1].x + L / 2} y="20" font-size="11.5" text-anchor="middle" class="s-doux">ordres (chaîne d’information)</text>
+    <line class="s-pointille" x1={blocs[1].x + L / 2} y1="27" x2={blocs[1].x + L / 2} y2={Y - 3} marker-end="url(#pe-chaine-pointe)"></line>
+
+    {/* Flèches de puissance entre les blocs */}
+    {liaisons.map((l) => (
+      <g>
+        <line class="s-fleche" x1={l.x - ECART / 2 + 1} y1={yFleche} x2={l.x + ECART / 2 - 4} y2={yFleche} stroke-width="4" marker-end="url(#pe-chaine-pointe)" />
+        <line class="s-pointille" x1={l.x} y1={yFleche + 6} x2={l.x} y2={Y + H + 16} />
+        <text x={l.x} y={Y + H + 31} font-size="11.5" text-anchor="middle">{l.haut}</text>
+        <text x={l.x} y={Y + H + 46} font-size="11.5" text-anchor="middle" class="s-doux">{l.bas}</text>
+      </g>
+    ))}
+
+    {/* Blocs */}
+    {blocs.map((b) => (
+      <g>
+        <rect class="s-cadre" x={b.x} y={Y} width={L} height={H} rx="7" />
+        <text x={b.x + L / 2} y={Y + 18} font-size="10.5" text-anchor="middle" class="s-gras s-doux">{b.fonction}</text>
+        {b.lignes.map((ligne, j) => (
+          <text x={b.x + L / 2} y={Y + 38 + j * 15} font-size="13" text-anchor="middle">{ligne}</text>
+        ))}
+      </g>
+    ))}
+
+    {/* Action sur la trottinette */}
+    <line class="s-fleche" x1={sortie} y1={Y + H + 2} x2={sortie} y2={Y + H + 54} stroke-width="4" marker-end="url(#pe-chaine-pointe)"></line>
+    <text x={sortie} y={Y + H + 76} font-size="12" text-anchor="middle" class="s-gras">déplacer</text>
+    <text x={sortie} y={Y + H + 91} font-size="12" text-anchor="middle" class="s-gras">la trottinette</text>
+    <text x={sortie} y={Y + H + 106} font-size="11.5" text-anchor="middle" class="s-doux">(F, v)</text>
+  </svg>
+</Schema>
