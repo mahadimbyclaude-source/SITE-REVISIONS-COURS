@@ -1,0 +1,49 @@
+---
+// Produit scalaire et projeté orthogonal : AB · AC = AB · AH, positif ou négatif selon le sens de AH.
+import Schema from '../../Schema.astro';
+import { arc } from '../../../lib/schemas';
+
+const panneaux = [
+  { A: { x: 32, y: 165 }, B: { x: 200, y: 165 }, C: { x: 132, y: 55 }, ligne: [14, 214], bilan: 'positif' },
+  { A: { x: 330, y: 165 }, B: { x: 425, y: 165 }, C: { x: 270, y: 60 }, ligne: [236, 434], bilan: 'négatif' },
+].map((p) => {
+  const H = { x: p.C.x, y: p.A.y };
+  const angle = Math.atan2(p.A.y - p.C.y, p.C.x - p.A.x);
+  const cote = H.x < p.A.x ? 1 : -1; // l'équerre est tournée vers A
+  return { ...p, H, angle, cote };
+});
+
+const legende = String.raw`$H$ est le projeté orthogonal de $C$ sur la droite $(AB)$ et $\overrightarrow{AB} \cdot \overrightarrow{AC} = \overrightarrow{AB} \cdot \overrightarrow{AH}$. À gauche, $\overrightarrow{AH}$ et $\overrightarrow{AB}$ ont le même sens : le produit scalaire vaut $AB \times AH$, il est positif. À droite, ils sont de sens contraires : il vaut $-AB \times AH$, il est négatif.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 215" role="img" aria-label="Deux figures. À gauche, l’angle en A est aigu : le projeté H de C sur la droite (AB) est du même côté que B. À droite, l’angle en A est obtus : H est de l’autre côté de A.">
+    <defs>
+      <marker id="ps-projete-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-point" />
+      </marker>
+    </defs>
+    {
+      panneaux.map(({ A, B, C, H, ligne, bilan, angle, cote }) => (
+        <g>
+          <line class="s-pointille" x1={ligne[0]} y1={A.y} x2={ligne[1]} y2={A.y} />
+          <line class="s-tangente" x1={A.x} y1={A.y} x2={H.x} y2={H.y} stroke-width="7" stroke-linecap="round" />
+          <line class="s-pointille" x1={C.x} y1={C.y} x2={H.x} y2={H.y} />
+          <path class="s-rectangle" d={`M ${H.x + 9 * cote},${H.y} L ${H.x + 9 * cote},${H.y - 9} L ${H.x},${H.y - 9}`} />
+          <path class="s-rectangle" d={arc(A.x, A.y, 20, 0, angle)} />
+          <line class="s-vecteur" x1={A.x} y1={A.y} x2={B.x - 2} y2={B.y} marker-end="url(#ps-projete-pointe)" />
+          <line class="s-vecteur" x1={A.x} y1={A.y} x2={C.x} y2={C.y} marker-end="url(#ps-projete-pointe)" />
+          <circle class="s-point" cx={A.x} cy={A.y} r="3.5" />
+          <circle class="s-point" cx={H.x} cy={H.y} r="3.5" />
+          <g font-size="15" class="s-variable">
+            <text x={A.x} y={A.y + 20} text-anchor="middle">A</text>
+            <text x={B.x - 4} y={B.y + 20} text-anchor="middle">B</text>
+            <text x={C.x} y={C.y - 9} text-anchor="middle">C</text>
+            <text x={H.x} y={H.y + 20} text-anchor="middle">H</text>
+          </g>
+          <text x={(ligne[0] + ligne[1]) / 2} y="208" font-size="13" text-anchor="middle" class="s-doux">produit scalaire {bilan}</text>
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

@@ -1,0 +1,27 @@
+---
+// Deux suites géométriques : u0 = 1, q = 1,5 (croissante) et v0 = 6, q = 0,5 (décroissante).
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 45, y: 212 }, 62, 24);
+const rangs = [0, 1, 2, 3, 4, 5];
+const u = (n: number) => 1.5 ** n;
+const v = (n: number) => 6 * 0.5 ** n;
+
+const legende = String.raw`Deux suites géométriques. Avec $u_0 = 1$ et $q = 1{,}5$, chaque terme est multiplié par $1{,}5$ : la suite croît, de plus en plus vite. Avec $v_0 = 6$ et $q = 0{,}5$, chaque terme est divisé par $2$ : la suite décroît et ses termes se rapprochent de $0$. Contrairement au cas arithmétique, les points ne sont pas alignés.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Deux suites de points : la première part de 1 et monte de plus en plus vite ; la seconde part de 6 et descend en se rapprochant de l’axe des abscisses.">
+    <Repere id="su-geom-fleche" r={r} x={[-0.4, 6.1]} y={[-0.4, 8.4]} grille nombresX={[1, 2, 3, 4, 5]} nombresY={[1, 2, 3, 4, 5, 6, 7, 8]} />
+    {rangs.map((n) => <circle class="s-point" cx={r.X(n)} cy={r.Y(u(n))} r="4.5" />)}
+    {rangs.map((n) => <circle class="s-accent" cx={r.X(n)} cy={r.Y(v(n))} r="4.5" />)}
+    <text x={r.X(5) - 10} y={r.Y(u(5)) + 5} font-size="14" text-anchor="end">
+      <tspan class="s-variable">u<tspan dy="4" font-size="10">n</tspan></tspan><tspan dy="-4"> : </tspan><tspan class="s-variable">q</tspan> = 1,5
+    </text>
+    <text x={r.X(3.25)} y={r.Y(1.1)} font-size="14">
+      <tspan class="s-variable">v<tspan dy="4" font-size="10">n</tspan></tspan><tspan dy="-4"> : </tspan><tspan class="s-variable">q</tspan> = 0,5
+    </text>
+  </svg>
+</Schema>

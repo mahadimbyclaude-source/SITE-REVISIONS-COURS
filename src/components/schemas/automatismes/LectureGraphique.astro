@@ -1,0 +1,36 @@
+---
+// Lecture graphique : image de 4 (f(4) = 1) et antécédents de 2,5 (1 et 3).
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => -0.5 * (x - 2) ** 2 + 3;
+const r = repere({ x: 55, y: 200 }, 55, 45);
+
+const legende = String.raw`L’image de $4$ se lit en montant de l’abscisse $4$ jusqu’à la courbe, puis en allant vers l’axe des ordonnées : $f(4) = 1$. Les antécédents de $2{,}5$ se lisent dans l’autre sens : la droite d’équation $y = 2{,}5$ coupe la courbe aux points d’abscisses $1$ et $3$, donc $f(1) = f(3) = 2{,}5$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Courbe en forme de colline dans un repère quadrillé. Un chemin fléché part de l’abscisse 4, monte jusqu’à la courbe puis rejoint l’axe des ordonnées en 1. Un autre part de l’ordonnée 2,5, rencontre la courbe en deux points et redescend vers les abscisses 1 et 3.">
+    <defs>
+      <marker id="au-lecture-image" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe-tangente" />
+      </marker>
+      <marker id="au-lecture-antecedent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe" />
+      </marker>
+    </defs>
+    <Repere id="au-lecture-fleche" r={r} x={[-0.6, 5.3]} y={[-0.7, 3.8]} grille pasY={0.5} nombresX={[1, 2, 3, 4]} nombresY={[1, 2, 2.5, 3]} />
+    <path class="s-courbe" d={r.courbeDans(f, -0.5, 4.7, -0.6, 3.6)} />
+    <path class="s-tangente" d={`M ${r.X(4)},${r.Y(0)} L ${r.X(4)},${r.Y(1)} L ${r.X(0) + 2},${r.Y(1)}`} stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#au-lecture-image)" />
+    <path class="s-fleche" d={`M ${r.X(0)},${r.Y(2.5)} L ${r.X(3)},${r.Y(2.5)}`} stroke-dasharray="6 3" />
+    <path class="s-fleche" d={`M ${r.X(1)},${r.Y(2.5)} L ${r.X(1)},${r.Y(0) - 2}`} stroke-dasharray="6 3" marker-end="url(#au-lecture-antecedent)" />
+    <path class="s-fleche" d={`M ${r.X(3)},${r.Y(2.5)} L ${r.X(3)},${r.Y(0) - 2}`} stroke-dasharray="6 3" marker-end="url(#au-lecture-antecedent)" />
+    <circle class="s-point" cx={r.X(4)} cy={r.Y(1)} r="4" />
+    <circle class="s-point" cx={r.X(1)} cy={r.Y(2.5)} r="4" />
+    <circle class="s-point" cx={r.X(3)} cy={r.Y(2.5)} r="4" />
+    <text x={r.X(4) + 8} y={r.Y(1.5)} font-size="13">image de 4</text>
+    <text x={r.X(3.3)} y={r.Y(3.15)} font-size="13">antécédents de 2,5</text>
+    <text x={r.X(2)} y={r.Y(3) - 10} font-size="14" text-anchor="middle"><tspan class="s-variable">C<tspan dy="4" font-size="10">f</tspan></tspan></text>
+  </svg>
+</Schema>

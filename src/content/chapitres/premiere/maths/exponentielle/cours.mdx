@@ -4,6 +4,9 @@ ordre: 6
 description: Définition de la fonction exponentielle, propriétés algébriques, dérivée de l’exponentielle d’une fonction affine, variations, équations, inéquations et lien avec les suites géométriques.
 ---
 
+import SchemaCourbeExp from '../../../../../components/schemas/exponentielle/CourbeExp.astro';
+import SchemaSuitesExp from '../../../../../components/schemas/exponentielle/SuitesExp.astro';
+
 {/*
   Chapitre Fonction exponentielle (Première, spécialité maths).
   Plan : définition, propriétés algébriques, variations et signe, dérivée de exp(ax+b), équations et inéquations, suites géométriques.
@@ -105,6 +108,8 @@ Comme $\mathrm{e}^0 = 1$ et que $\exp$ est croissante : $\mathrm{e}^x > 1$ équi
 
 </Bloc>
 
+<SchemaCourbeExp />
+
 ## Dérivée de $x \mapsto \mathrm{e}^{ax + b}$
 
 <Bloc type="propriete" titre="Dérivée de exp(ax+b)">
@@ -169,6 +174,8 @@ $u_{n+1} = \mathrm{e}^{a(n+1)} = \mathrm{e}^{an + a} = \mathrm{e}^{an} \times \m
 La suite $(\mathrm{e}^{an})$ est croissante si $a > 0$ (raison $\mathrm{e}^a > 1$) et décroissante si $a < 0$ (raison $0 < \mathrm{e}^a < 1$).
 
 </Bloc>
+
+<SchemaSuitesExp />
 
 ## Lien avec le second degré
 

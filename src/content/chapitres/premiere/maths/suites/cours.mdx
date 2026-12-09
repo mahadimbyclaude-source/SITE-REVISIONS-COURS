@@ -4,6 +4,9 @@ ordre: 3
 description: Suites définies par une formule ou par récurrence, sens de variation, suites arithmétiques et géométriques, sommes de termes.
 ---
 
+import SchemaArithmetique from '../../../../../components/schemas/suites/Arithmetique.astro';
+import SchemaGeometrique from '../../../../../components/schemas/suites/Geometrique.astro';
+
 {/*
   Chapitre Suites (Première, spécialité maths).
   Plan : généralités, sens de variation, suites arithmétiques, suites géométriques, sommes, seuil et algorithme.
@@ -162,6 +165,8 @@ Les points de coordonnées $(n\,;\,u_n)$ sont alignés sur la droite d’équati
 
 </Bloc>
 
+<SchemaArithmetique />
+
 ## Suites géométriques
 
 <Bloc type="definition" titre="Suite géométrique">
@@ -226,6 +231,8 @@ Soit $(u_n)$ une suite géométrique de raison $q$ et de premier terme $u_0$.
 | $q < 0$ | non monotone | non monotone |
 
 </Bloc>
+
+<SchemaGeometrique />
 
 <Bloc type="remarque">
 

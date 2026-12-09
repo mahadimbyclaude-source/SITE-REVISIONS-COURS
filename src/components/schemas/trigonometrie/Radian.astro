@@ -1,0 +1,36 @@
+---
+// Le radian : sur un cercle de rayon 1, un angle de 1 rad intercepte un arc de longueur 1.
+import Schema from '../../Schema.astro';
+import { arc, surCercle } from '../../../lib/schemas';
+
+const O = { x: 140, y: 120 };
+const R = 92;
+const I = surCercle(O.x, O.y, R, 0);
+const M = surCercle(O.x, O.y, R, 1);
+const milieuArc = surCercle(O.x, O.y, R + 16, 0.5);
+const etiquetteAngle = surCercle(O.x, O.y, 40, 0.5);
+
+const legende = String.raw`Sur un cercle de rayon $1$, l’angle au centre qui intercepte un arc de longueur $1$ (la longueur du rayon reportée sur le cercle) mesure $1$ radian, soit environ $57{,}3^\circ$. Le demi-cercle a pour longueur $\pi$ : l’angle plat mesure $\pi$ radians, c’est-à-dire $180^\circ$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 235" role="img" aria-label="Cercle de centre O et de rayon 1. Un arc de longueur 1, égale au rayon, est mis en évidence ; l’angle au centre correspondant mesure 1 radian.">
+    <circle class="s-arete" cx={O.x} cy={O.y} r={R} fill="none" />
+    <path class="s-aire" d={`M ${O.x},${O.y} L ${I.x},${I.y} ${arc(O.x, O.y, R, 0, 1).replace(/^M [^A]+/, '')} Z`} />
+    <path class="s-tangente" d={arc(O.x, O.y, R, 0, 1)} stroke-width="5" stroke-linecap="round" />
+    <line class="s-courbe" x1={O.x} y1={O.y} x2={I.x} y2={I.y} />
+    <line class="s-courbe" x1={O.x} y1={O.y} x2={M.x} y2={M.y} />
+    <path class="s-rectangle" d={arc(O.x, O.y, 26, 0, 1)} />
+    <circle class="s-point" cx={O.x} cy={O.y} r="3.5" />
+    <text x={O.x - 8} y={O.y + 5} font-size="15" text-anchor="end" class="s-variable">O</text>
+    <text x={(O.x + I.x) / 2} y={O.y + 18} font-size="15" text-anchor="middle" class="s-gras">1</text>
+    <text x={(O.x + M.x) / 2 - 9} y={(O.y + M.y) / 2} font-size="15" text-anchor="middle" class="s-gras">1</text>
+    <text x={milieuArc.x + 4} y={milieuArc.y + 4} font-size="14" class="s-gras">longueur 1</text>
+    <text x={etiquetteAngle.x + 2} y={etiquetteAngle.y + 5} font-size="12">1 rad</text>
+    <g font-size="15">
+      <text x="282" y="112"><tspan class="s-variable">π</tspan> rad = 180°</text>
+      <text x="282" y="144">1 rad ≈ 57,3°</text>
+      <text x="282" y="176">ℓ = <tspan class="s-variable">R</tspan> × <tspan class="s-variable">α</tspan></text>
+    </g>
+  </svg>
+</Schema>

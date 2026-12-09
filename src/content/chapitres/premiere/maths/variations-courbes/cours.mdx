@@ -4,6 +4,9 @@ ordre: 4
 description: Lien entre signe de la dérivée et variations, tableau de variations, extremums, nombre de solutions d'une équation et problèmes d'optimisation.
 ---
 
+import SchemaExtremums from '../../../../../components/schemas/variations-courbes/Extremums.astro';
+import SchemaSolutions from '../../../../../components/schemas/variations-courbes/Solutions.astro';
+
 {/*
   Chapitre Variations et courbes (Première, spécialité maths).
   Plan : dérivée et variations, tableau de variations, extremums, nombre de solutions, optimisation.
@@ -62,6 +65,8 @@ f & & \nearrow & 2 & \searrow & -2 & \nearrow &
 $$
 
 </Bloc>
+
+<SchemaExtremums />
 
 <Bloc type="attention">
 
@@ -137,6 +142,8 @@ Si $f$ est **continue et strictement monotone** sur un intervalle $[a\,;\,b]$, a
 Avec le tableau de $f(x) = x^3 - 3x^2 + 2$ ci-dessus, l'équation $f(x) = 0$ a trois solutions : une dans $\interof{-\infty}{0}$ (où $f$ passe de « très négatif » à $2$), une dans $\interff{0}{2}$ (où $f$ passe de $2$ à $-2$) et une dans $\interfo{2}{+\infty}$ (où $f$ passe de $-2$ à « très grand »).
 
 </Bloc>
+
+<SchemaSolutions />
 
 ## Optimisation
 

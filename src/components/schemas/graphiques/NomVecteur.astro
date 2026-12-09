@@ -1,0 +1,19 @@
+---
+// Nom d'un vecteur dans un dessin SVG : lettre(s) en italique surmontée(s) d'une petite flèche.
+//   <NomVecteur x={120} y={40} nom="n" />   (x : centre du nom, y : ligne de base)
+interface Props {
+  x: number;
+  y: number;
+  nom: string;
+  taille?: number;
+}
+const { x, y, nom, taille = 15 } = Astro.props;
+const demi = Math.max(4, nom.length * taille * 0.3);
+const h = y - taille * 0.85;
+---
+
+<g>
+  <text x={x} y={y} font-size={taille} text-anchor="middle" class="s-variable">{nom}</text>
+  <line class="s-barre" x1={x - demi} y1={h} x2={x + demi} y2={h} />
+  <path class="s-point" d={`M ${x + demi + 1},${h} L ${x + demi - 3.5},${h - 2.5} L ${x + demi - 3.5},${h + 2.5} Z`} />
+</g>

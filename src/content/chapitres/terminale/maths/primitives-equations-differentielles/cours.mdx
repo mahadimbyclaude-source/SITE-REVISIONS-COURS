@@ -4,6 +4,10 @@ ordre: 7
 description: Équations différentielles, primitives d’une fonction continue, primitives usuelles et formes composées, équations y' = ay, y' = ay + b et y' = ay + f, modélisation et méthode d’Euler.
 ---
 
+import SchemaSolutionsYaY from '../../../../../components/schemas/primitives-equations-differentielles/SolutionsYaY.astro';
+import SchemaRefroidissement from '../../../../../components/schemas/primitives-equations-differentielles/Refroidissement.astro';
+import SchemaEuler from '../../../../../components/schemas/primitives-equations-differentielles/Euler.astro';
+
 {/*
   Chapitre Primitives et équations différentielles (Terminale, spécialité maths).
   Plan : notion d’équation différentielle, primitives (définition, existence admise,
@@ -174,6 +178,7 @@ Enfin, $y(x_0) = y_0$ impose $C\mathrm{e}^{ax_0} = y_0$, soit $C = y_0\,\mathrm{
 Résolvons $y' = -0,5y$ avec $y(0) = 3$. Les solutions sont $x \mapsto C\mathrm{e}^{-0,5x}$, et $y(0) = C = 3$ : la solution cherchée est $x \mapsto 3\,\mathrm{e}^{-0,5x}$.
 
 </Bloc>
+<SchemaSolutionsYaY />
 
 <Bloc type="remarque">
 
@@ -212,6 +217,7 @@ Les solutions sont $t \mapsto C\mathrm{e}^{-0,1t} + 20$, et $\theta(0) = C + 20 
 Le café atteint $40$ °C quand $70\,\mathrm{e}^{-0,1t} = 20$, soit $t = 10\ln(3,5) \approx 12,5$ minutes. Et $\lim\limits_{t \to +\infty} \theta(t) = 20$ : il finit à la température de la pièce.
 
 </Bloc>
+<SchemaRefroidissement />
 
 ## L’équation $y^{\prime} = ay + f$
 
@@ -282,3 +288,4 @@ def euler(n):
 `euler(100)` renvoie environ `2.7048`, et `euler(10000)` environ `2.7181` : plus le pas est petit, meilleure est l’approximation de $\mathrm{e} \approx 2,7183$.
 
 </Bloc>
+<SchemaEuler />

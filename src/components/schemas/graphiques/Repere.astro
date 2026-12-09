@@ -1,0 +1,88 @@
+---
+// Repère d'un graphique de fonction, à placer dans le <svg> d'un schéma avant les courbes :
+// quadrillage léger (facultatif), axes fléchés, graduations et nombres.
+//   const r = repere({ x: 60, y: 200 }, 40, 40);
+//   <Repere id="sd-fleche" r={r} x={[-1, 6]} y={[-2, 4]} grille nombresX={[1, 2]} nombresY={[1]} />
+import { nombre, type repere } from '../../../lib/schemas';
+
+interface Props {
+  /** Identifiant du marqueur de flèche, unique sur la page. */
+  id: string;
+  r: ReturnType<typeof repere>;
+  /** Étendue de chaque axe, en unités : [début ; bout de la flèche]. */
+  x: [number, number];
+  y: [number, number];
+  /** Quadrillage aux graduations. */
+  grille?: boolean;
+  /** Écart entre deux graduations, en unités (0 : aucune graduation). */
+  pasX?: number;
+  pasY?: number;
+  /** Abscisses et ordonnées dont le nombre est écrit le long de l'axe. */
+  nombresX?: number[];
+  nombresY?: number[];
+  /** Nom de l'origine (chaîne vide : pas de nom). */
+  origine?: string;
+  /** Noms des axes, écrits près des flèches. */
+  nomX?: string;
+  nomY?: string;
+}
+const {
+  id,
+  r,
+  x,
+  y,
+  grille = false,
+  pasX = 1,
+  pasY = pasX,
+  nombresX = [],
+  nombresY = [],
+  origine = 'O',
+  nomX,
+  nomY,
+} = Astro.props;
+
+/** Multiples non nuls de `pas` strictement compris entre `debut` et `fin`. */
+function graduations(debut: number, fin: number, pas: number) {
+  const valeurs: number[] = [];
+  if (pas <= 0) return valeurs;
+  for (let k = Math.ceil(debut / pas + 1e-9); k * pas < fin - 1e-9; k++) {
+    if (k !== 0) valeurs.push(Math.round(k * pas * 1e6) / 1e6);
+  }
+  return valeurs;
+}
+const gx = graduations(x[0], x[1], pasX);
+const gy = graduations(y[0], y[1], pasY);
+const ox = r.X(0);
+const oy = r.Y(0);
+---
+
+<defs>
+  <marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0,0 L 8,4 L 0,8 Z" class="s-doux" />
+  </marker>
+</defs>
+{
+  grille && (
+    <g class="s-grille">
+      {gx.map((v) => (
+        <line x1={r.X(v)} y1={r.Y(y[0])} x2={r.X(v)} y2={r.Y(y[1])} />
+      ))}
+      {gy.map((v) => (
+        <line x1={r.X(x[0])} y1={r.Y(v)} x2={r.X(x[1])} y2={r.Y(v)} />
+      ))}
+    </g>
+  )
+}
+<line class="s-axe" x1={r.X(x[0])} y1={oy} x2={r.X(x[1])} y2={oy} marker-end={`url(#${id})`} />
+<line class="s-axe" x1={ox} y1={r.Y(y[0])} x2={ox} y2={r.Y(y[1])} marker-end={`url(#${id})`} />
+<g class="s-axe">
+  {gx.map((v) => <line x1={r.X(v)} y1={oy - 3} x2={r.X(v)} y2={oy + 3} />)}
+  {gy.map((v) => <line x1={ox - 3} y1={r.Y(v)} x2={ox + 3} y2={r.Y(v)} />)}
+</g>
+<g font-size="12" class="s-doux">
+  {nombresX.map((v) => <text x={r.X(v)} y={oy + 15} text-anchor="middle">{nombre(v)}</text>)}
+  {nombresY.map((v) => <text x={ox - 6} y={r.Y(v) + 4} text-anchor="end">{nombre(v)}</text>)}
+  {origine && <text x={ox - 6} y={oy + 15} text-anchor="end">{origine}</text>}
+</g>
+{nomX && <text x={r.X(x[1]) - 2} y={oy - 8} font-size="14" text-anchor="end" class="s-variable">{nomX}</text>}
+{nomY && <text x={ox + 8} y={r.Y(y[1]) + 10} font-size="14" class="s-variable">{nomY}</text>}

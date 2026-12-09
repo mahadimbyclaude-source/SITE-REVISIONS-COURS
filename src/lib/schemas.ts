@@ -28,6 +28,12 @@ export function generateur(graine: number) {
 
 const arrondi = (v: number) => Math.round(v * 10) / 10;
 
+/** Nombre écrit à la française dans un dessin : virgule décimale et vrai signe moins. */
+export const nombre = (v: number) =>
+  String(Math.round(v * 1000) / 1000)
+    .replace('.', ',')
+    .replace('-', '−');
+
 /** `n` points dans la zone, deux points étant toujours distants d'au moins `ecart`. */
 export function pointsAuHasard(n: number, zone: Zone, ecart: number, graine = 1): Point[] {
   const alea = generateur(graine);
@@ -74,5 +80,73 @@ export function repere(origine: Point, ux: number, uy: number) {
         });
       return `M ${[...pts(haut, 1), ...pts(bas, -1)].join(' L ')} Z`;
     },
+    /**
+     * Courbe de `f` entre `a` et `b`, limitée à la bande ymin ≤ y ≤ ymax : la courbe s'arrête
+     * exactement au bord de la bande (asymptote, croissance rapide) et reprend si elle y revient.
+     */
+    courbeDans(f: (x: number) => number, a: number, b: number, ymin: number, ymax: number, n = 240) {
+      const dedans = (x: number) => {
+        const y = f(x);
+        return Number.isFinite(y) && y >= ymin && y <= ymax;
+      };
+      // Entre un point dans la bande (p) et un point hors de la bande (q) : dichotomie vers le bord.
+      const bord = (p: number, q: number) => {
+        for (let i = 0; i < 40; i++) {
+          const m = (p + q) / 2;
+          if (dedans(m)) p = m;
+          else q = m;
+        }
+        return p;
+      };
+      const point = (x: number) => `${X(x)},${Y(f(x))}`;
+      const morceaux: string[][] = [];
+      let courant: string[] = [];
+      let xPrec = a;
+      if (dedans(a)) courant.push(point(a));
+      for (let k = 1; k <= n; k++) {
+        const x = a + ((b - a) * k) / n;
+        if (dedans(x) && !dedans(xPrec)) courant = [point(bord(x, xPrec))];
+        if (!dedans(x) && dedans(xPrec)) {
+          courant.push(point(bord(xPrec, x)));
+          morceaux.push(courant);
+          courant = [];
+        }
+        if (dedans(x)) courant.push(point(x));
+        xPrec = x;
+      }
+      morceaux.push(courant);
+      return morceaux
+        .filter((m) => m.length > 1)
+        .map((m) => `M ${m.join(' L ')}`)
+        .join(' ');
+    },
+    /** Droite passant par (x0 ; y0), de coefficient directeur m, coupée au cadre [xmin ; xmax] × [ymin ; ymax]. */
+    droite(x0: number, y0: number, m: number, [xmin, xmax]: number[], [ymin, ymax]: number[]) {
+      let debut = xmin;
+      let fin = xmax;
+      if (m !== 0) {
+        const xa = x0 + (ymin - y0) / m;
+        const xb = x0 + (ymax - y0) / m;
+        debut = Math.max(debut, Math.min(xa, xb));
+        fin = Math.min(fin, Math.max(xa, xb));
+      }
+      const y = (x: number) => y0 + m * (x - x0);
+      return `M ${X(debut)},${Y(y(debut))} L ${X(fin)},${Y(y(fin))}`;
+    },
   };
+}
+
+/** Point du cercle de centre (cx ; cy) et de rayon R repéré par l'angle t (en radians, sens direct). */
+export function surCercle(cx: number, cy: number, R: number, t: number): Point {
+  return { x: arrondi(cx + R * Math.cos(t)), y: arrondi(cy - R * Math.sin(t)) };
+}
+
+/** Chemin SVG de l'arc de ce cercle allant de l'angle t1 à l'angle t2 (sens direct si t2 > t1). */
+export function arc(cx: number, cy: number, R: number, t1: number, t2: number) {
+  const a = surCercle(cx, cy, R, t1);
+  const b = surCercle(cx, cy, R, t2);
+  const grandArc = Math.abs(t2 - t1) > Math.PI ? 1 : 0;
+  // L'axe des ordonnées du SVG descend : le sens direct correspond à sweep-flag = 0.
+  const sens = t2 > t1 ? 0 : 1;
+  return `M ${a.x},${a.y} A ${R},${R} 0 ${grandArc} ${sens} ${b.x},${b.y}`;
 }

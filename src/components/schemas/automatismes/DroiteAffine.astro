@@ -1,0 +1,41 @@
+---
+// Droite y = 2x − 1 : ordonnée à l'origine p = −1, coefficient directeur m = 4 / 2 = 2 lu entre A et B.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import Fraction from '../graphiques/Fraction.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 100, y: 184 }, 27, 27);
+
+const legende = String.raw`La droite d’équation $y = 2x - 1$ coupe l’axe des ordonnées au point d’ordonnée $p = -1$. De $A(1\,;\,1)$ à $B(3\,;\,5)$, on avance de $2$ et on monte de $4$ : le coefficient directeur vaut $m = \dfrac{4}{2} = 2$. Comme $m > 0$, la fonction est croissante.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Droite dans un repère quadrillé, passant par A(1 ; 1) et B(3 ; 5) et coupant l’axe des ordonnées en moins 1. Un triangle montre qu’entre A et B on avance de 2 et on monte de 4.">
+    <Repere id="au-droite-fleche" r={r} x={[-1.6, 4.6]} y={[-1.9, 6.4]} grille nombresX={[1, 2, 3, 4]} nombresY={[1, 2, 3, 4, 5]} />
+    <path class="s-courbe" d={r.droite(0, -1, 2, [-1.5, 4.5], [-1.85, 6.2])} />
+    <line class="s-tangente" x1={r.X(1)} y1={r.Y(1)} x2={r.X(3)} y2={r.Y(1)} stroke-width="2.5" />
+    <line class="s-tangente" x1={r.X(3)} y1={r.Y(1)} x2={r.X(3)} y2={r.Y(5)} stroke-width="2.5" />
+    <text x={r.X(2)} y={r.Y(1) + 16} font-size="14" text-anchor="middle" class="s-gras">2</text>
+    <text x={r.X(3) + 7} y={r.Y(3) + 5} font-size="14" class="s-gras">4</text>
+    <circle class="s-point" cx={r.X(1)} cy={r.Y(1)} r="4" />
+    <circle class="s-point" cx={r.X(3)} cy={r.Y(5)} r="4" />
+    <circle class="s-accent" cx={r.X(0)} cy={r.Y(-1)} r="5" />
+    <text x={r.X(1) - 7} y={r.Y(1) - 6} font-size="15" text-anchor="end" class="s-variable">A</text>
+    <text x={r.X(3) - 8} y={r.Y(5) - 4} font-size="15" text-anchor="end" class="s-variable">B</text>
+    <text x={r.X(0) + 9} y={r.Y(-1) + 5} font-size="13"><tspan class="s-variable">p</tspan> = −1</text>
+    <g font-size="15">
+      <text x="262" y="70"><tspan class="s-variable">y</tspan> = 2<tspan class="s-variable">x</tspan> − 1</text>
+      <text x="262" y="122" class="s-variable">m</text>
+      <text x="277" y="122">=</text>
+      <Fraction x={322} y={117} taille={14} largeur={66}>
+        <Fragment slot="haut"><tspan class="s-variable">y</tspan><tspan dy="3" font-size="10" class="s-variable">B</tspan><tspan dy="-3"> − </tspan><tspan class="s-variable">y</tspan><tspan dy="3" font-size="10" class="s-variable">A</tspan></Fragment>
+        <Fragment slot="bas"><tspan class="s-variable">x</tspan><tspan dy="3" font-size="10" class="s-variable">B</tspan><tspan dy="-3"> − </tspan><tspan class="s-variable">x</tspan><tspan dy="3" font-size="10" class="s-variable">A</tspan></Fragment>
+      </Fraction>
+      <text x="362" y="122">=</text>
+      <Fraction x={385} y={117} haut="4" bas="2" taille={14} />
+      <text x="398" y="122">= 2</text>
+      <text x="262" y="174"><tspan class="s-variable">p</tspan> = −1</text>
+    </g>
+  </svg>
+</Schema>

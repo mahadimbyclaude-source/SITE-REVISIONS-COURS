@@ -4,6 +4,10 @@ ordre: 4
 description: Fonctions composées et leur dérivée, dérivée seconde, fonctions convexes et concaves, position par rapport aux tangentes, points d’inflexion et inégalités de convexité.
 ---
 
+import SchemaCordes from '../../../../../components/schemas/derivation-convexite/Cordes.astro';
+import SchemaPointInflexion from '../../../../../components/schemas/derivation-convexite/PointInflexion.astro';
+import SchemaInegaliteExp from '../../../../../components/schemas/derivation-convexite/InegaliteExp.astro';
+
 {/*
   Chapitre Dérivation et convexité (Terminale, spécialité maths).
   Plan : composée de deux fonctions, dérivée d’une composée (formules u^n, 1/u, racine de u, e^u),
@@ -168,6 +172,7 @@ Soit $f$ une fonction définie sur un intervalle $I$, et $\mathcal{C}$ sa courbe
 Une fonction convexe a une courbe « en creux », comme une vallée : c’est le cas de la fonction carré. Une fonction concave a une courbe « en bosse », comme une colline : c’est le cas de la fonction racine carrée. Une fonction $f$ est concave sur $I$ si et seulement si $-f$ est convexe sur $I$. Une fonction affine est à la fois convexe et concave : sa courbe est confondue avec ses cordes.
 
 </Bloc>
+<SchemaCordes />
 
 <Bloc type="propriete" titre="Inégalité du milieu">
 
@@ -284,6 +289,7 @@ $$
 qui est négatif pour $x \leq 1$ (courbe sous la tangente, $f$ concave) et positif pour $x \geq 1$ (courbe au-dessus, $f$ convexe).
 
 </Bloc>
+<SchemaPointInflexion />
 
 <Bloc type="attention" titre="$f''(a) = 0$ ne suffit pas">
 
@@ -320,6 +326,7 @@ Dans le [chapitre sur les limites](/terminale/maths/limites-fonctions/#fonctions
 Sur $\interff{0}{1}$, la corde qui joint les points $(0\,;\,1)$ et $(1\,;\,\mathrm{e})$ a pour équation $y = 1 + (\mathrm{e} - 1)x$, et la courbe est en dessous. On obtient l’encadrement $1 + x \leq \mathrm{e}^x \leq 1 + (\mathrm{e} - 1)x$ pour tout $x \in \interff{0}{1}$.
 
 </Bloc>
+<SchemaInegaliteExp />
 
 <Bloc type="exemple">
 

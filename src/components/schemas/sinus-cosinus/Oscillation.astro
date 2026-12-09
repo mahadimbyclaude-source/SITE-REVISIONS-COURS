@@ -1,0 +1,43 @@
+---
+// Oscillation x(t) = A cos(ωt + φ) : amplitude A et période T = 2π/ω.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import Fraction from '../graphiques/Fraction.astro';
+import { repere } from '../../../lib/schemas';
+
+const A = 1.6;
+const omega = 2;
+const phi = -0.6;
+const x = (t: number) => A * Math.cos(omega * t + phi);
+const r = repere({ x: 42, y: 124 }, 52, 44);
+const t1 = -phi / omega;
+const t2 = t1 + (2 * Math.PI) / omega;
+const milieu = (r.X(t1) + r.X(t2)) / 2;
+
+const legende = String.raw`Courbe de $x(t) = A\cos(\omega t + \varphi)$ : elle oscille entre $-A$ et $A$, où $A$ est l’amplitude, et deux maximums successifs sont séparés d’une période $T = \frac{2\pi}{\omega}$. La vitesse $x'(t)$ est maximale, en valeur absolue, quand la courbe coupe l’axe des abscisses, à la position d’équilibre.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 235" role="img" aria-label="Courbe sinusoïdale comprise entre les droites horizontales d’ordonnées moins A et A. Une flèche verticale montre l’amplitude A ; une flèche horizontale entre deux sommets successifs montre la période T.">
+    <defs>
+      <marker id="sc-oscillation-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-point" />
+      </marker>
+    </defs>
+    <Repere id="sc-oscillation-fleche" r={r} x={[-0.3, 7.3]} y={[-2.3, 2.45]} pasX={0} pasY={0} nomX="t" nomY="x" />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(A)} x2={r.X(7)} y2={r.Y(A)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(-A)} x2={r.X(7)} y2={r.Y(-A)} />
+    <path class="s-courbe" d={r.courbe(x, 0, 7, 200)} />
+    <line class="s-vecteur" x1={r.X(t1)} y1={r.Y(1.95)} x2={r.X(t2)} y2={r.Y(1.95)} marker-start="url(#sc-oscillation-pointe)" marker-end="url(#sc-oscillation-pointe)" stroke-width="1.6" />
+    <line class="s-pointille" x1={r.X(t1)} y1={r.Y(A)} x2={r.X(t1)} y2={r.Y(2.1)} />
+    <line class="s-pointille" x1={r.X(t2)} y1={r.Y(A)} x2={r.X(t2)} y2={r.Y(2.1)} />
+    <line class="s-tangente" x1={r.X(t2)} y1={r.Y(0)} x2={r.X(t2)} y2={r.Y(A) + 5} stroke-width="2.5" marker-end="url(#sc-oscillation-pointe)" />
+    <text x={milieu + 1} y={r.Y(1.95) - 12} font-size="14" text-anchor="end"><tspan class="s-variable">T</tspan> =</text>
+    <Fraction x={milieu + 16} y={r.Y(1.95) - 16} haut="2π" bas="ω" taille={12} />
+    <g font-size="14">
+      <text x={r.X(t2) + 8} y={r.Y(A / 2) + 5} class="s-variable s-gras">A</text>
+      <text x={r.X(0) - 6} y={r.Y(A) + 5} text-anchor="end" class="s-variable">A</text>
+      <text x={r.X(0) - 6} y={r.Y(-A) + 5} text-anchor="end">−<tspan class="s-variable">A</tspan></text>
+    </g>
+  </svg>
+</Schema>

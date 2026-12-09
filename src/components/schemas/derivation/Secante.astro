@@ -1,0 +1,34 @@
+---
+// Taux de variation entre a et a + h = coefficient directeur de la sécante (AM).
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 0.22 * (x - 0.6) ** 2 + 0.7;
+const r = repere({ x: 40, y: 205 }, 62, 42);
+const a = 1.8;
+const h = 2.5;
+const pente = (f(a + h) - f(a)) / h;
+
+const legende = String.raw`Entre $A(a\,;\,f(a))$ et $M(a + h\,;\,f(a + h))$, on avance de $h$ et on monte de $f(a + h) - f(a)$. Le taux de variation $\dfrac{f(a + h) - f(a)}{h}$ est donc le coefficient directeur de la sécante $(AM)$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe d’une fonction avec deux points A et M ; la droite (AM) est tracée. Un triangle en pointillés montre l’écart horizontal h et l’écart vertical f(a + h) moins f(a) entre A et M.">
+    <Repere id="dv-secante-fleche" r={r} x={[-0.3, 6.3]} y={[-0.3, 4.9]} pasX={0} />
+    <path class="s-tangente" d={r.droite(a, f(a), pente, [0.4, 6], [0.05, 4.7])} />
+    <path class="s-courbe" d={r.courbeDans(f, 0, 6, 0, 4.7)} />
+    <line class="s-pointille" x1={r.X(a)} y1={r.Y(0)} x2={r.X(a)} y2={r.Y(f(a))} />
+    <line class="s-pointille" x1={r.X(a + h)} y1={r.Y(0)} x2={r.X(a + h)} y2={r.Y(f(a))} />
+    <line class="s-rectangle" x1={r.X(a)} y1={r.Y(f(a))} x2={r.X(a + h)} y2={r.Y(f(a))} stroke-dasharray="5 3" />
+    <line class="s-rectangle" x1={r.X(a + h)} y1={r.Y(f(a))} x2={r.X(a + h)} y2={r.Y(f(a + h))} stroke-dasharray="5 3" />
+    <circle class="s-point" cx={r.X(a)} cy={r.Y(f(a))} r="4" />
+    <circle class="s-point" cx={r.X(a + h)} cy={r.Y(f(a + h))} r="4" />
+    <text x={r.X(a) - 6} y={r.Y(f(a)) - 9} font-size="15" text-anchor="end" class="s-variable">A</text>
+    <text x={r.X(a + h) - 10} y={r.Y(f(a + h)) - 4} font-size="15" text-anchor="end" class="s-variable">M</text>
+    <text x={r.X(a)} y={r.Y(0) + 16} font-size="14" text-anchor="middle" class="s-variable">a</text>
+    <text x={r.X(a + h)} y={r.Y(0) + 16} font-size="14" text-anchor="middle"><tspan class="s-variable">a</tspan> + <tspan class="s-variable">h</tspan></text>
+    <text x={r.X(a + h / 2)} y={r.Y(f(a)) + 17} font-size="14" text-anchor="middle" class="s-variable">h</text>
+    <text x={r.X(a + h) + 8} y={r.Y((f(a) + f(a + h)) / 2) + 5} font-size="13"><tspan class="s-variable">f</tspan>(<tspan class="s-variable">a</tspan> + <tspan class="s-variable">h</tspan>) − <tspan class="s-variable">f</tspan>(<tspan class="s-variable">a</tspan>)</text>
+  </svg>
+</Schema>

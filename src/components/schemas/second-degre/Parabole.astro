@@ -1,0 +1,39 @@
+---
+// Parabole tournée vers le haut (a > 0) ou vers le bas (a < 0) : sommet S(α ; β) et axe de symétrie.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const alpha = 2.6;
+const panneaux = [
+  { titre: 'a > 0', r: repere({ x: 36, y: 200 }, 32, 32), beta: 0.9, a: 0.5, id: 'sd-parabole-1' },
+  { titre: 'a < 0', r: repere({ x: 250, y: 200 }, 32, 32), beta: 4.3, a: -0.5, id: 'sd-parabole-2' },
+].map((p) => ({ ...p, f: (x: number) => p.a * (x - alpha) ** 2 + p.beta }));
+
+const legende = String.raw`La courbe d’une fonction polynôme du second degré est une parabole de sommet $S(\alpha\,;\,\beta)$, symétrique par rapport à la droite d’équation $x = \alpha$. Si $a > 0$, elle est tournée vers le haut et $\beta$ est le minimum de $f$ ; si $a < 0$, elle est tournée vers le bas et $\beta$ est le maximum.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 225" role="img" aria-label="Deux paraboles : à gauche, tournée vers le haut avec son sommet S en bas ; à droite, tournée vers le bas avec son sommet S en haut. Chacune est symétrique par rapport à la droite verticale d’équation x = alpha passant par S.">
+    {
+      panneaux.map(({ titre, r, beta, f, id, a }) => (
+        <g>
+          <Repere id={id} r={r} x={[-0.4, 5.6]} y={[-0.4, 5.4]} pasX={0} />
+          <line class="s-pointille" x1={r.X(alpha)} y1={r.Y(-0.25)} x2={r.X(alpha)} y2={r.Y(5.2)} />
+          <line class="s-pointille" x1={r.X(0)} y1={r.Y(beta)} x2={r.X(alpha)} y2={r.Y(beta)} />
+          <path class="s-courbe" d={r.courbe(f, 0.1, 5.1)} />
+          <circle class="s-point" cx={r.X(alpha)} cy={r.Y(beta)} r="4" />
+          <text x={r.X(alpha) + 9} y={r.Y(beta) + (a > 0 ? 17 : -9)} font-size="15" class="s-variable">S</text>
+          <text x={r.X(alpha)} y={r.Y(0) + 15} font-size="14" text-anchor="middle" class="s-variable">α</text>
+          <text x={r.X(0) - 6} y={r.Y(beta) + 5} font-size="14" text-anchor="end" class="s-variable">β</text>
+          <text x={r.X(alpha) + 6} y={r.Y(5.05)} font-size="13">
+            <tspan class="s-variable">x</tspan> = <tspan class="s-variable">α</tspan>
+          </text>
+          <text x={r.X(4.6)} y={r.Y(a > 0 ? 1.2 : 4.6)} font-size="14" text-anchor="middle" class="s-gras">
+            <tspan class="s-variable">a</tspan> {titre.slice(1)}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

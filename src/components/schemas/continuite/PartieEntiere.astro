@@ -1,0 +1,26 @@
+---
+// Fonction partie entière : courbe en escalier, avec un saut en chaque entier.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 160, y: 140 }, 55, 35);
+const marches = [-2, -1, 0, 1, 2, 3];
+
+const legende = String.raw`La courbe de la fonction partie entière est un escalier : sur chaque intervalle $\interfo{n}{n+1}$, $E(x) = n$. En chaque entier, elle fait un saut (point plein : valeur prise ; point creux : valeur exclue). On ne peut pas la tracer sans lever le crayon : la fonction n’est pas continue en ces points.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe en escalier de la fonction partie entière : des segments horizontaux de longueur 1, chacun commençant par un point plein et finissant par un point creux, une marche plus haut à chaque entier.">
+    <Repere id="co-entiere-fleche" r={r} x={[-2.3, 4.5]} y={[-2.6, 3.7]} grille nombresX={[-2, -1, 1, 2, 3, 4]} nombresY={[-2, -1, 1, 2, 3]} />
+    {
+      marches.map((n) => (
+        <g>
+          <line class="s-courbe" x1={r.X(n)} y1={r.Y(n)} x2={r.X(n + 1) - 5} y2={r.Y(n)} />
+          <circle class="s-point" cx={r.X(n)} cy={r.Y(n)} r="4.5" />
+          <circle class="s-point-creux" cx={r.X(n + 1)} cy={r.Y(n)} r="4.5" />
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

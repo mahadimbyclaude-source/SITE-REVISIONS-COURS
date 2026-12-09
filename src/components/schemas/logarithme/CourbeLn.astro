@@ -1,0 +1,26 @@
+---
+// Courbe de ln : points (1 ; 0) et (e ; 1), asymptote verticale x = 0, tangente y = x − 1 en 1.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const e = Math.E;
+const r = repere({ x: 32, y: 122 }, 46, 38);
+
+const legende = String.raw`La courbe de $\ln$ passe par les points $(1\,;\,0)$ et $(\mathrm{e}\,;\,1)$. Elle plonge vers $-\infty$ le long de l’axe des ordonnées (asymptote verticale) et monte de plus en plus lentement. La fonction est concave : sa courbe est sous sa tangente au point d’abscisse $1$, d’équation $y = x - 1$, d’où $\ln x \leq x - 1$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Courbe du logarithme népérien : elle part du bas le long de l’axe des ordonnées, coupe l’axe des abscisses en 1, passe par le point (e ; 1) puis monte lentement. Sa tangente au point (1 ; 0) est au-dessus de la courbe.">
+    <Repere id="lo-courbe-fleche" r={r} x={[-0.5, 8.7]} y={[-3.1, 3]} nombresX={[1, 2, 3, 4, 5, 6, 7, 8]} nombresY={[-2, -1, 1, 2]} />
+    <line class="s-pointille" x1={r.X(e)} y1={r.Y(0)} x2={r.X(e)} y2={r.Y(1)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(1)} x2={r.X(e)} y2={r.Y(1)} />
+    <path class="s-tangente" d={r.droite(1, 0, 1, [0, 8.5], [-1.2, 2.85])} stroke-width="2.5" />
+    <path class="s-courbe" d={r.courbeDans(Math.log, 0.001, 8.5, -3, 3)} />
+    <circle class="s-point" cx={r.X(1)} cy={r.Y(0)} r="4" />
+    <circle class="s-point" cx={r.X(e)} cy={r.Y(1)} r="4" />
+    <text x={r.X(e) + 4} y={r.Y(0) + 28} font-size="14" text-anchor="middle">e</text>
+    <text x={r.X(8.4)} y={r.Y(Math.log(8.4)) + 20} font-size="14" text-anchor="end"><tspan class="s-variable">y</tspan> = ln <tspan class="s-variable">x</tspan></text>
+    <text x={r.X(3.85) + 8} y={r.Y(2.85) + 6} font-size="14"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan> − 1</text>
+  </svg>
+</Schema>

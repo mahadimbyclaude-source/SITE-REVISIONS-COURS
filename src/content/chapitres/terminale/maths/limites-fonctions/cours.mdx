@@ -4,6 +4,9 @@ ordre: 2
 description: Limites en l’infini et en un réel, asymptotes, limites des fonctions de référence et de l’exponentielle, opérations, composition, comparaison et croissances comparées.
 ---
 
+import SchemaAsymptoteHorizontale from '../../../../../components/schemas/limites-fonctions/AsymptoteHorizontale.astro';
+import SchemaAsymptoteVerticale from '../../../../../components/schemas/limites-fonctions/AsymptoteVerticale.astro';
+
 {/*
   Chapitre Limites de fonctions (Terminale, spécialité maths).
   Plan : limite en l'infini, limite en un réel, fonctions de référence, opérations,
@@ -37,6 +40,7 @@ $\lim\limits_{x \to +\infty} \dfrac{1}{x} = 0$ et $\lim\limits_{x \to -\infty} \
 Pour $f(x) = 3 + \dfrac{1}{x}$, on a $\lim\limits_{x \to +\infty} f(x) = 3$ : la droite d’équation $y = 3$ est asymptote horizontale en $+\infty$.
 
 </Bloc>
+<SchemaAsymptoteHorizontale />
 
 <Bloc type="attention">
 
@@ -67,6 +71,7 @@ $\lim\limits_{x \to 0^+} \dfrac{1}{x} = +\infty$ et $\lim\limits_{x \to 0^-} \df
 $\lim\limits_{x \to 0} \dfrac{1}{x^2} = +\infty$, des deux côtés.
 
 </Bloc>
+<SchemaAsymptoteVerticale />
 
 <Bloc type="remarque">
 

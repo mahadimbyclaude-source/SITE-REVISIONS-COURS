@@ -1,0 +1,22 @@
+---
+// Solutions de y' = −0,5y : courbes de x ↦ C e^(−0,5x) ; celle qui passe par (0 ; 3) correspond à C = 3.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 117, y: 140 }, 48, 21);
+const constantes = [-3, -1.5, 1.5, 4.5];
+const solution = (C: number) => (x: number) => C * Math.exp(-0.5 * x);
+
+const legende = String.raw`Quelques solutions de l’équation $y' = -0{,}5y$ : les courbes des fonctions $x \mapsto C\,\mathrm{e}^{-0{,}5x}$ pour plusieurs valeurs de $C$ (pour $C = 0$, c’est l’axe des abscisses). Par chaque point passe une seule de ces courbes : celle qui passe par $(0\,;\,3)$, en gras, est la solution telle que $y(0) = 3$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Famille de courbes exponentielles décroissantes au-dessus de l’axe des abscisses et croissantes en dessous, toutes se rapprochant de l’axe vers la droite. Celle qui passe par le point (0 ; 3) est en gras.">
+    <Repere id="ed-solutions-fleche" r={r} x={[-1.9, 6.4]} y={[-4.7, 6.3]} nombresX={[-1, 1, 2, 3, 4, 5, 6]} nombresY={[]} />
+    {constantes.map((C) => <path class="s-courbe-fine" d={r.courbeDans(solution(C), -1.7, 6.2, -4.5, 6.1)} />)}
+    <path class="s-courbe" d={r.courbeDans(solution(3), -1.7, 6.2, -4.5, 6.1)} />
+    <circle class="s-point" cx={r.X(0)} cy={r.Y(3)} r="4.5" />
+    <text x={r.X(0) - 8} y={r.Y(3) + 9} font-size="14" text-anchor="end">(0 ; 3)</text>
+  </svg>
+</Schema>

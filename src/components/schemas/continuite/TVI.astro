@@ -1,0 +1,81 @@
+---
+// Théorème des valeurs intermédiaires : au moins une solution de f(x) = k pour f continue ;
+// une seule si f est de plus strictement monotone.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const a = 0.3;
+const b = 4;
+const k = 1.6;
+/** Abscisses où f coupe la droite y = k, par balayage puis dichotomie. */
+function solutions(f: (x: number) => number) {
+  const xs: number[] = [];
+  const n = 400;
+  for (let i = 0; i < n; i++) {
+    let p = a + ((b - a) * i) / n;
+    let q = a + ((b - a) * (i + 1)) / n;
+    if ((f(p) - k) * (f(q) - k) > 0) continue;
+    for (let j = 0; j < 40; j++) {
+      const m = (p + q) / 2;
+      if ((f(p) - k) * (f(m) - k) <= 0) q = m;
+      else p = m;
+    }
+    xs.push(p);
+  }
+  return xs;
+}
+const panneaux = [
+  {
+    id: 'co-tvi-fleche-1',
+    titre: ['f continue'],
+    r: repere({ x: 40, y: 190 }, 40, 48),
+    f: (x: number) => 0.5 + 0.5 * x + 0.9 * Math.sin(2.5 * (x - 0.3)),
+  },
+  {
+    id: 'co-tvi-fleche-2',
+    titre: ['f continue et', 'strictement croissante'],
+    r: repere({ x: 262, y: 190 }, 40, 48),
+    f: (x: number) => 0.6 + 2.2 / (1 + Math.exp(-1.8 * (x - 2.1))),
+  },
+].map((p) => ({ ...p, c: solutions(p.f) }));
+
+const legende = String.raw`À gauche, $f$ est continue sur $\interff{a}{b}$ : toute valeur $k$ comprise entre $f(a)$ et $f(b)$ est atteinte au moins une fois, ici trois fois, en $c_1$, $c_2$ et $c_3$. À droite, $f$ est de plus strictement croissante : la valeur $k$ est atteinte une seule fois, et l’équation $f(x) = k$ a une unique solution $c$ dans $\interff{a}{b}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 225" role="img" aria-label="Deux courbes continues allant d’un point bas en a à un point haut en b. À gauche, la courbe ondule et coupe trois fois la droite horizontale y = k ; à droite, la courbe monte toujours et la coupe une seule fois.">
+    {
+      panneaux.map(({ id, titre, r, f, c }) => (
+        <g>
+          <Repere id={id} r={r} x={[-0.25, 4.4]} y={[-0.3, 3.3]} pasX={0} pasY={0} />
+          <line class="s-tangente" x1={r.X(-0.1)} y1={r.Y(k)} x2={r.X(4.3)} y2={r.Y(k)} stroke-dasharray="7 4" />
+          <line class="s-pointille" x1={r.X(a)} y1={r.Y(0)} x2={r.X(a)} y2={r.Y(f(a))} />
+          <line class="s-pointille" x1={r.X(b)} y1={r.Y(0)} x2={r.X(b)} y2={r.Y(f(b))} />
+          <line class="s-pointille" x1={r.X(0)} y1={r.Y(f(a))} x2={r.X(a)} y2={r.Y(f(a))} />
+          <line class="s-pointille" x1={r.X(0)} y1={r.Y(f(b))} x2={r.X(b)} y2={r.Y(f(b))} />
+          {c.map((x) => <line class="s-pointille" x1={r.X(x)} y1={r.Y(0)} x2={r.X(x)} y2={r.Y(k)} />)}
+          <path class="s-courbe" d={r.courbe(f, a, b, 120)} />
+          {c.map((x) => <circle class="s-point" cx={r.X(x)} cy={r.Y(k)} r="4" />)}
+          <g font-size="13" text-anchor="middle" class="s-variable">
+            <text x={r.X(a)} y={r.Y(0) + 15}>a</text>
+            <text x={r.X(b)} y={r.Y(0) + 15}>b</text>
+            {c.map((x, i) => (
+              <text x={r.X(x)} y={r.Y(0) + 15}>
+                c{c.length > 1 && <tspan dy="3" font-size="9">{i + 1}</tspan>}
+              </text>
+            ))}
+          </g>
+          <g font-size="12" text-anchor="end">
+            <text x={r.X(0) - 5} y={r.Y(f(a)) + 4}><tspan class="s-variable">f</tspan>(<tspan class="s-variable">a</tspan>)</text>
+            <text x={r.X(0) - 5} y={r.Y(k) + 4} class="s-variable">k</text>
+            <text x={r.X(0) - 5} y={r.Y(f(b)) + 4}><tspan class="s-variable">f</tspan>(<tspan class="s-variable">b</tspan>)</text>
+          </g>
+          {titre.map((ligne, i) => (
+            <text x={r.X(2.1)} y={14 + 15 * i} font-size="13" text-anchor="middle" class="s-gras">{ligne}</text>
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+</Schema>

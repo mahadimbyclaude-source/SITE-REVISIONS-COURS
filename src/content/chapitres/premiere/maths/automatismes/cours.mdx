@@ -4,6 +4,9 @@ ordre: 10
 description: Calcul numérique et littéral, pourcentages, équations, fonctions, statistiques, probabilités et algorithmique à maîtriser sans calculatrice et rapidement.
 ---
 
+import SchemaDroiteAffine from '../../../../../components/schemas/automatismes/DroiteAffine.astro';
+import SchemaLectureGraphique from '../../../../../components/schemas/automatismes/LectureGraphique.astro';
+
 {/*
   Section Automatismes (Première, spécialité maths).
   Plan : pourcentages, fractions et puissances, racines, calcul littéral, équations et inéquations, fonctions, statistiques et probabilités, suites et Python, conseils.
@@ -100,11 +103,15 @@ Une fonction affine $f(x) = mx + p$ a pour courbe une droite de **coefficient di
 
 </Bloc>
 
+<SchemaDroiteAffine />
+
 <Bloc type="methode" titre="Image et antécédent">
 
 L'**image** de $a$ est $f(a)$ : on remplace $x$ par $a$. Un **antécédent** de $b$ est une solution de $f(x) = b$ : on résout l'équation.
 
 </Bloc>
+
+<SchemaLectureGraphique />
 
 <Bloc type="methode" titre="Trinôme : réflexes">
 

@@ -85,8 +85,9 @@
 }
 
 /* Les schémas gardent leur palette claire, sur un fond clair : leurs couleurs (liquides,
-   métaux, spectres…) ont été choisies pour un fond blanc. */
-:root[data-theme='dark'] .schema svg {
+   métaux, spectres…) ont été choisies pour un fond blanc. Seul le dessin est visé (> div > svg) :
+   les petits SVG de KaTeX dans la légende (racines, flèches de vecteurs) restent intacts. */
+:root[data-theme='dark'] .schema > div > svg {
   --bleu-900: #0b1f3a;
   --bleu-800: #12305a;
   --bleu-700: #1b4079;
@@ -1235,7 +1236,8 @@ details.bloc--demonstration[open] > summary {
   margin: 1.5rem 0;
 }
 
-.schema svg {
+/* Le dessin seul : les SVG de KaTeX dans la légende (racines, flèches) gardent leur propre style. */
+.schema > div > svg {
   display: block;
   width: 100%;
   max-width: 30rem;
@@ -1387,6 +1389,54 @@ details.bloc--demonstration[open] > summary {
 
 .schema .s-point {
   fill: var(--bleu-800);
+}
+
+/* Point exclu d'une courbe (saut d'une fonction en escalier) */
+.schema .s-point-creux {
+  fill: var(--fond);
+  stroke: var(--bleu-800);
+  stroke-width: 1.6;
+}
+
+.schema .s-grille {
+  fill: none;
+  stroke: var(--bleu-100);
+  stroke-width: 1;
+}
+
+/* Barre d'une fraction écrite dans un dessin */
+.schema .s-barre {
+  stroke: var(--texte);
+  stroke-width: 1;
+}
+
+/* Tangentes, droites remarquables et vecteurs mis en avant */
+.schema .s-tangente {
+  fill: none;
+  stroke: var(--jaune-500);
+  stroke-width: 2;
+}
+
+.schema .s-pointe-tangente {
+  fill: var(--jaune-500);
+}
+
+/* Courbes d'une même famille, en retrait de la courbe principale */
+.schema .s-courbe-fine {
+  fill: none;
+  stroke: var(--bleu-600);
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+
+.schema .s-vecteur {
+  fill: none;
+  stroke: var(--bleu-800);
+  stroke-width: 2;
+}
+
+.schema .s-bande {
+  fill: var(--bleu-100);
 }
 
 /* Optique : rayons lumineux, objets et images */

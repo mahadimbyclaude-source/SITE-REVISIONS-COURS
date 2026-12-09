@@ -1,0 +1,25 @@
+---
+// Suites (e^(an)) : points d'abscisse entière des courbes de x ↦ e^(ax), pour a = 0,5 et a = −0,5.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 50, y: 212 }, 72, 25);
+const rangs = [0, 1, 2, 3, 4];
+const croissante = (x: number) => Math.exp(0.5 * x);
+const decroissante = (x: number) => Math.exp(-0.5 * x);
+
+const legende = String.raw`Les termes $u_n = \mathrm{e}^{an}$ sont les ordonnées des points d’abscisse entière de la courbe de $x \mapsto \mathrm{e}^{ax}$. Pour $a = 0{,}5$, la raison $\mathrm{e}^{0{,}5} \approx 1{,}65$ est supérieure à $1$ : la suite est croissante. Pour $a = -0{,}5$, la raison $\mathrm{e}^{-0{,}5} \approx 0{,}61$ est comprise entre $0$ et $1$ : la suite est décroissante.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Deux courbes exponentielles, l’une croissante, l’autre décroissante, avec les points d’abscisses 0, 1, 2, 3 et 4 marqués sur chacune.">
+    <Repere id="ex-suites-fleche" r={r} x={[-0.4, 5.2]} y={[-0.4, 8]} nombresX={[1, 2, 3, 4]} nombresY={[1, 2, 3, 4, 5, 6, 7]} />
+    <path class="s-courbe-fine" d={r.courbe(croissante, 0, 4.3)} />
+    <path class="s-courbe-fine" d={r.courbe(decroissante, 0, 5)} />
+    {rangs.map((n) => <circle class="s-point" cx={r.X(n)} cy={r.Y(croissante(n))} r="4.5" />)}
+    {rangs.map((n) => <circle class="s-accent" cx={r.X(n)} cy={r.Y(decroissante(n))} r="4.5" />)}
+    <text x={r.X(4) - 10} y={r.Y(croissante(4)) + 4} font-size="14" text-anchor="end"><tspan class="s-variable">a</tspan> = 0,5</text>
+    <text x={r.X(4.2)} y={r.Y(decroissante(4)) - 14} font-size="14" text-anchor="middle"><tspan class="s-variable">a</tspan> = −0,5</text>
+  </svg>
+</Schema>

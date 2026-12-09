@@ -1,0 +1,58 @@
+---
+// Cercle trigonométrique : la droite des réels, tangente en I, s'enroule sur le cercle ;
+// le point M associé à x a pour coordonnées (cos x ; sin x).
+import Schema from '../../Schema.astro';
+import { arc, surCercle } from '../../../lib/schemas';
+
+const O = { x: 125, y: 122 };
+const R = 88;
+const x = 0.8;
+const M = surCercle(O.x, O.y, R, x);
+const I = { x: O.x + R, y: O.y };
+const etiquetteArc = surCercle(O.x, O.y, R - 13, 0.22);
+
+const legende = String.raw`On enroule la droite des réels, tangente au cercle en $I$, autour du cercle trigonométrique : le réel $x$ vient se placer au point $M$, et l’arc de $I$ à $M$ a pour longueur $x$. Les coordonnées de $M$ sont $(\cos x\,;\,\sin x)$ : le cosinus se lit sur l’axe des abscisses, le sinus sur l’axe des ordonnées.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Cercle trigonométrique de centre O passant par I et J. Le point M est obtenu en enroulant la droite verticale tangente en I : l’arc de I à M a la même longueur x que le segment enroulé. Les projections de M sur les axes donnent cos x et sin x.">
+    <defs>
+      <marker id="tr-cercle-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-doux" />
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x - 108} y1={O.y} x2={O.x + 122} y2={O.y} marker-end="url(#tr-cercle-fleche)" />
+    <line class="s-axe" x1={O.x} y1={O.y + 108} x2={O.x} y2={O.y - 112} marker-end="url(#tr-cercle-fleche)" />
+    <circle class="s-arete" cx={O.x} cy={O.y} r={R} fill="none" />
+    <line class="s-axe" x1={I.x} y1={O.y + 110} x2={I.x} y2={O.y - 115} stroke-dasharray="2 3" />
+    <line class="s-axe" x1={I.x - 4} y1={O.y - R} x2={I.x + 4} y2={O.y - R} />
+    <line class="s-axe" x1={I.x - 4} y1={O.y + R} x2={I.x + 4} y2={O.y + R} />
+    <text x={I.x + 8} y={O.y - R + 4} font-size="12" class="s-doux">1</text>
+    <text x={I.x + 8} y={O.y + R + 4} font-size="12" class="s-doux">−1</text>
+    <line class="s-tangente" x1={I.x} y1={O.y} x2={I.x} y2={O.y - R * x} stroke-width="5" stroke-linecap="round" />
+    <path class="s-tangente" d={arc(O.x, O.y, R, 0, x)} stroke-width="5" stroke-linecap="round" />
+    <line class="s-pointille" x1={M.x} y1={M.y} x2={M.x} y2={O.y} />
+    <line class="s-pointille" x1={M.x} y1={M.y} x2={O.x} y2={M.y} />
+    <line class="s-courbe" x1={O.x} y1={O.y} x2={M.x} y2={O.y} stroke-width="4" />
+    <line class="s-courbe" x1={O.x} y1={O.y} x2={O.x} y2={M.y} stroke-width="4" />
+    <circle class="s-point" cx={M.x} cy={M.y} r="4.5" />
+    <circle class="s-point" cx={I.x} cy={I.y} r="3.5" />
+    <circle class="s-point" cx={I.x} cy={O.y - R * x} r="3.5" />
+    <g font-size="15" class="s-variable">
+      <text x={O.x - 7} y={O.y + 17} text-anchor="end">O</text>
+      <text x={I.x - 6} y={I.y + 17} text-anchor="end">I</text>
+      <text x={O.x - 7} y={O.y - R - 5} text-anchor="end">J</text>
+      <text x={M.x - 4} y={M.y - 10} text-anchor="end">M</text>
+      <text x={I.x + 8} y={O.y - (R * x) / 2 + 5}>x</text>
+      <text x={etiquetteArc.x - 2} y={etiquetteArc.y + 5} text-anchor="middle">x</text>
+    </g>
+    <text x={(O.x + M.x) / 2} y={O.y + 18} font-size="14" text-anchor="middle">cos <tspan class="s-variable">x</tspan></text>
+    <text x={O.x - 7} y={(O.y + M.y) / 2 + 5} font-size="14" text-anchor="end">sin <tspan class="s-variable">x</tspan></text>
+    <g font-size="15">
+      <text x="268" y="70"><tspan class="s-variable s-gras">M</tspan>(cos <tspan class="s-variable">x</tspan> ; sin <tspan class="s-variable">x</tspan>)</text>
+      <text x="268" y="112">cos <tspan class="s-variable">x</tspan> : abscisse de <tspan class="s-variable">M</tspan></text>
+      <text x="268" y="138">sin <tspan class="s-variable">x</tspan> : ordonnée de <tspan class="s-variable">M</tspan></text>
+      <text x="268" y="180">arc de <tspan class="s-variable">I</tspan> à <tspan class="s-variable">M</tspan> : longueur <tspan class="s-variable">x</tspan></text>
+    </g>
+  </svg>
+</Schema>

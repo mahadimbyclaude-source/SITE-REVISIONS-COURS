@@ -1,0 +1,25 @@
+---
+// Point d'inflexion A(1 ; 0) de la courbe de x³ − 3x² + 2 : la courbe traverse sa tangente y = −3x + 3.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => x ** 3 - 3 * x ** 2 + 2;
+const r = repere({ x: 131, y: 120 }, 70, 22);
+
+const legende = String.raw`Pour $f(x) = x^3 - 3x^2 + 2$, la courbe est concave pour $x \leq 1$, sous sa tangente en $A$, puis convexe pour $x \geq 1$, au-dessus de cette tangente. Au point $A(1\,;\,0)$, la courbe traverse sa tangente, d’équation $y = -3x + 3$ : c’est un point d’inflexion.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe en forme de S couché passant par le point A(1 ; 0). Sa tangente en A est tracée : à gauche de A la courbe est sous la tangente, à droite elle est au-dessus.">
+    <rect class="s-bande" x={r.X(-1.35)} y={r.Y(4.7)} width={r.X(1) - r.X(-1.35)} height={r.Y(-4.7) - r.Y(4.7)} opacity="0.6" />
+    <Repere id="dc-inflexion-fleche" r={r} x={[-1.4, 3.6]} y={[-4.9, 4.9]} pasY={0} nombresX={[2, 3]} />
+    <path class="s-tangente" d={r.droite(1, 0, -3, [-1.3, 3.4], [-4.6, 4.6])} stroke-width="2.5" />
+    <path class="s-courbe" d={r.courbeDans(f, -1.3, 3.3, -4.6, 4.6)} />
+    <circle class="s-point" cx={r.X(1)} cy={r.Y(0)} r="4.5" />
+    <text x={r.X(1) + 9} y={r.Y(0) - 8} font-size="15" class="s-variable">A</text>
+    <text x={r.X(-0.62)} y={r.Y(-3.9)} font-size="14" text-anchor="middle" class="s-gras">concave</text>
+    <text x={r.X(2.2)} y={r.Y(4.1)} font-size="14" text-anchor="middle" class="s-gras">convexe</text>
+    <text x={r.X(2.55)} y={r.Y(-4.1)} font-size="14"><tspan class="s-variable">y</tspan> = −3<tspan class="s-variable">x</tspan> + 3</text>
+  </svg>
+</Schema>

@@ -1,0 +1,26 @@
+---
+// Fraction écrite dans un dessin SVG : numérateur, barre et dénominateur centrés sur x,
+// la barre étant à la hauteur y. `signe` ajoute un signe moins devant la fraction.
+//   <Fraction x={120} y={40} haut="2π" bas="3" signe />
+// Pour un numérateur avec indices, passer le contenu dans des emplacements nommés :
+//   <Fraction x={120} y={40} largeur={50}><Fragment slot="haut">y<tspan …>B</tspan></Fragment>…</Fraction>
+interface Props {
+  x: number;
+  y: number;
+  haut?: string;
+  bas?: string;
+  taille?: number;
+  signe?: boolean;
+  /** Largeur de la barre (par défaut, d'après la longueur de haut et bas). */
+  largeur?: number;
+}
+const { x, y, haut = '', bas = '', taille = 12, signe = false } = Astro.props;
+const largeur = Astro.props.largeur ?? Math.round((Math.max(haut.length, bas.length) * taille * 0.6 + 3) * 10) / 10;
+---
+
+<g font-size={taille} text-anchor="middle">
+  {signe && <text x={x - largeur / 2 - 1.5} y={y + taille * 0.35} text-anchor="end">−</text>}
+  <text x={x} y={y - taille * 0.25}><slot name="haut">{haut}</slot></text>
+  <line class="s-barre" x1={x - largeur / 2} y1={y} x2={x + largeur / 2} y2={y} />
+  <text x={x} y={y + taille * 0.92}><slot name="bas">{bas}</slot></text>
+</g>

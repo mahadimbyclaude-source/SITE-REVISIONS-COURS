@@ -1,0 +1,27 @@
+---
+// Suite arithmétique u0 = 1,5, r = 0,5 : points (n ; un) alignés sur la droite y = 0,5x + 1,5.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 40, y: 212 }, 38, 28);
+const u = (n: number) => 1.5 + 0.5 * n;
+const rangs = Array.from({ length: 10 }, (_, n) => n);
+
+const legende = String.raw`Suite arithmétique de premier terme $u_0 = 1{,}5$ et de raison $r = 0{,}5$ : d’un rang au suivant, on ajoute $0{,}5$. Les points de coordonnées $(n\,;\,u_n)$ sont alignés sur la droite d’équation $y = 0{,}5x + 1{,}5$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Dix points régulièrement espacés et alignés sur une droite en pointillés : chaque point est un demi-carreau plus haut que le précédent.">
+    <Repere id="su-arith-fleche" r={r} x={[-0.5, 10.5]} y={[-0.4, 7]} grille nombresX={[1, 2, 3, 4, 5, 6, 7, 8, 9]} nombresY={[1, 2, 3, 4, 5, 6]} />
+    <path class="s-tangente" d={r.droite(0, 1.5, 0.5, [-0.3, 10.3], [0, 7])} stroke-dasharray="7 4" />
+    <line class="s-rectangle" x1={r.X(5)} y1={r.Y(u(5))} x2={r.X(6)} y2={r.Y(u(5))} stroke-width="1.6" />
+    <line class="s-rectangle" x1={r.X(6)} y1={r.Y(u(5))} x2={r.X(6)} y2={r.Y(u(6))} stroke-width="1.6" />
+    <text x={r.X(5.5)} y={r.Y(u(5)) + 15} font-size="13" text-anchor="middle">1</text>
+    <text x={r.X(6) + 6} y={r.Y((u(5) + u(6)) / 2) + 5} font-size="13">+ 0,5</text>
+    {rangs.map((n) => <circle class="s-point" cx={r.X(n)} cy={r.Y(u(n))} r="4.5" />)}
+    <text x={r.X(0) + 10} y={r.Y(u(0)) + 20} font-size="14">
+      <tspan class="s-variable">u</tspan><tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> = 1,5</tspan>
+    </text>
+  </svg>
+</Schema>

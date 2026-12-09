@@ -1,0 +1,38 @@
+---
+// Triangle ABC : côtés a, b, c opposés aux sommets A, B, C, et angle en A (théorème d'Al-Kashi).
+import Schema from '../../Schema.astro';
+import { arc } from '../../../lib/schemas';
+
+const A = { x: 40, y: 185 };
+const B = { x: 268, y: 185 };
+const C = { x: 128, y: 42 };
+const angleC = Math.atan2(A.y - C.y, C.x - A.x);
+const milieu = (P: { x: number; y: number }, Q: { x: number; y: number }) => ({ x: (P.x + Q.x) / 2, y: (P.y + Q.y) / 2 });
+const mBC = milieu(B, C);
+const mAC = milieu(A, C);
+const mAB = milieu(A, B);
+
+const legende = String.raw`Dans le triangle $ABC$, chaque côté porte le nom du sommet opposé, en minuscule : $a = BC$, $b = AC$ et $c = AB$. Connaissant $b$, $c$ et l’angle $\widehat{A}$ qu’ils forment, le théorème d’Al-Kashi donne $a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 215" role="img" aria-label="Triangle ABC. Le côté a, opposé à A, relie B et C ; le côté b relie A et C ; le côté c relie A et B. L’angle en A est marqué.">
+    <path class="s-aire" d={arc(A.x, A.y, 34, 0, angleC) + ` L ${A.x},${A.y} Z`} />
+    <path class="s-tangente" d={arc(A.x, A.y, 34, 0, angleC)} />
+    <polygon class="s-arete" points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} />
+    <line class="s-courbe" x1={B.x} y1={B.y} x2={C.x} y2={C.y} />
+    <g font-size="16" class="s-variable">
+      <text x={A.x - 6} y={A.y + 18} text-anchor="middle">A</text>
+      <text x={B.x + 6} y={B.y + 18} text-anchor="middle">B</text>
+      <text x={C.x} y={C.y - 10} text-anchor="middle">C</text>
+      <text x={mBC.x + 12} y={mBC.y - 6} class="s-gras">a</text>
+      <text x={mAC.x - 14} y={mAC.y} text-anchor="end">b</text>
+      <text x={mAB.x} y={mAB.y + 20} text-anchor="middle">c</text>
+    </g>
+    <text x={A.x + 40} y={A.y - 12} font-size="14" class="s-variable">Â</text>
+    <g font-size="16">
+      <text x="300" y="96"><tspan class="s-variable">a</tspan>² = <tspan class="s-variable">b</tspan>² + <tspan class="s-variable">c</tspan>²</text>
+      <text x="318" y="126">− 2<tspan class="s-variable">bc</tspan> cos <tspan class="s-variable">Â</tspan></text>
+    </g>
+  </svg>
+</Schema>

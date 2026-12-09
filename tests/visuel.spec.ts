@@ -451,6 +451,22 @@ test.describe('schémas du cours', () => {
     ['/terminale/maths/denombrement/', 2],
     ['/terminale/maths/loi-binomiale/', 2],
     ['/terminale/maths/sommes-variables-aleatoires/', 1],
+    // Courbes, droites, cercles et cercle trigonométrique.
+    ['/premiere/maths/automatismes/', 2],
+    ['/premiere/maths/second-degre/', 3],
+    ['/premiere/maths/derivation/', 3],
+    ['/premiere/maths/variations-courbes/', 2],
+    ['/premiere/maths/exponentielle/', 2],
+    ['/premiere/maths/suites/', 2],
+    ['/premiere/maths/produit-scalaire/', 4],
+    ['/premiere/maths/trigonometrie/', 6],
+    ['/terminale/maths/suites/', 2],
+    ['/terminale/maths/limites-fonctions/', 2],
+    ['/terminale/maths/continuite/', 2],
+    ['/terminale/maths/derivation-convexite/', 3],
+    ['/terminale/maths/logarithme/', 2],
+    ['/terminale/maths/sinus-cosinus/', 5],
+    ['/terminale/maths/primitives-equations-differentielles/', 3],
   ] as const) {
     test(`${url} : ${nombre} schéma(s) lisible(s), légendes avec formules rendues`, async ({ page }) => {
       await page.goto(url);
@@ -490,6 +506,21 @@ test.describe('schémas du cours', () => {
       await expect(schemas.first().locator('figcaption .katex').first()).toBeVisible();
     });
   }
+
+  test('les flèches de vecteurs des légendes gardent le rendu de KaTeX, même en sombre', async ({ page }) => {
+    // Les styles du dessin ne doivent pas toucher les petits SVG de KaTeX (\overrightarrow, \sqrt) :
+    // sinon ils prennent toute la largeur et le fond clair, et deviennent des pavés blancs.
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/premiere/maths/produit-scalaire/');
+    const fleche = page.locator('figure.schema figcaption .katex svg').first();
+    await expect(fleche).toBeVisible();
+    const style = await fleche.evaluate((svg) => {
+      const calcule = getComputedStyle(svg);
+      return { fond: calcule.backgroundColor, largeur: svg.getBoundingClientRect().width };
+    });
+    expect(style.fond).toBe('rgba(0, 0, 0, 0)');
+    expect(style.largeur).toBeLessThan(60);
+  });
 });
 
 test.describe('thème sombre', () => {

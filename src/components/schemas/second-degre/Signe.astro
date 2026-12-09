@@ -1,0 +1,29 @@
+---
+// Signe du trinôme x² − x − 6 lu sur sa parabole : positif hors des racines, négatif entre elles.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => x * x - x - 6;
+const r = repere({ x: 191, y: 111 }, 42, 13);
+
+const legende = String.raw`La parabole d’équation $y = x^2 - x - 6$ coupe l’axe des abscisses en $-2$ et en $3$. Elle est au-dessus de l’axe à l’extérieur des racines (le trinôme est du signe de $a = 1$) et en dessous entre elles : $x^2 - x - 6 < 0$ pour $x \in \interoo{-2}{3}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 215" role="img" aria-label="Parabole tournée vers le haut, qui coupe l’axe des abscisses en moins 2 et en 3. Elle est au-dessus de l’axe avant moins 2 et après 3 (signe plus), en dessous entre les deux (signe moins).">
+    <Repere id="sd-signe-fleche" r={r} x={[-3.7, 4.9]} y={[-7.3, 7.4]} pasY={0} nombresX={[1]} />
+    <line class="s-tangente" x1={r.X(-2)} y1={r.Y(0)} x2={r.X(3)} y2={r.Y(0)} stroke-width="4" />
+    <path class="s-courbe" d={r.courbe(f, -3.05, -2)} />
+    <path class="s-courbe" d={r.courbe(f, 3, 4.05)} />
+    <path class="s-courbe-2" d={r.courbe(f, -2, 3)} />
+    <circle class="s-point" cx={r.X(-2)} cy={r.Y(0)} r="4" />
+    <circle class="s-point" cx={r.X(3)} cy={r.Y(0)} r="4" />
+    <text x={r.X(-2) + 9} y={r.Y(0) - 7} font-size="13">−2</text>
+    <text x={r.X(3) - 9} y={r.Y(0) - 7} font-size="13" text-anchor="end">3</text>
+    <text x={r.X(-3)} y={r.Y(1.6)} font-size="22" text-anchor="middle" class="s-gras">+</text>
+    <text x={r.X(4)} y={r.Y(1.6)} font-size="22" text-anchor="middle" class="s-gras">+</text>
+    <text x={r.X(1.6)} y={r.Y(-2.6)} font-size="22" text-anchor="middle" class="s-gras">−</text>
+    <text x={r.X(0.25)} y={r.Y(6.2)} font-size="14"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan>² − <tspan class="s-variable">x</tspan> − 6</text>
+  </svg>
+</Schema>

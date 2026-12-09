@@ -1,0 +1,65 @@
+---
+// Équation sin x = sin a (deux points symétriques par rapport à l'axe des ordonnées)
+// et inéquation cos x ≥ 1/2 (arc de droite, entre −π/3 et π/3), lues sur le cercle.
+import Schema from '../../Schema.astro';
+import Fraction from '../graphiques/Fraction.astro';
+import { arc, surCercle } from '../../../lib/schemas';
+
+interface Props {
+  /** Dénominateur de l'angle a = π/d dont le sinus est cherché : 6 (sin x = 1/2) ou 3 (sin x = √3/2). */
+  sinus?: 6 | 3;
+}
+const { sinus = 6 } = Astro.props;
+const a = Math.PI / sinus;
+const R = 78;
+const C1 = { x: 110, y: 112 };
+const C2 = { x: 330, y: 112 };
+const S1 = surCercle(C1.x, C1.y, R, a);
+const S2 = surCercle(C1.x, C1.y, R, Math.PI - a);
+const P1 = surCercle(C2.x, C2.y, R, Math.PI / 3);
+const P2 = surCercle(C2.x, C2.y, R, -Math.PI / 3);
+const valeur = sinus === 6 ? { haut: '1', texte: String.raw`\frac{1}{2}` } : { haut: '√3', texte: String.raw`\frac{\sqrt{3}}{2}` };
+const autre = sinus === 6 ? { haut: '5π', bas: '6', tex: String.raw`\frac{5\pi}{6}`, a: String.raw`\frac{\pi}{6}` } : { haut: '2π', bas: '3', tex: String.raw`\frac{2\pi}{3}`, a: String.raw`\frac{\pi}{3}` };
+const fleches = ['tr-equations-fleche', sinus].join('-');
+
+const legende = String.raw`À gauche, $\sin x = ${valeur.texte}$ : la droite horizontale d’ordonnée $${valeur.texte}$ coupe le cercle en deux points, associés à $${autre.a}$ et à $\pi - ${autre.a} = ${autre.tex}$. À droite, $\cos x \geq \frac{1}{2}$ : les points d’abscisse au moins $\frac{1}{2}$ forment l’arc de droite, de $-\frac{\pi}{3}$ à $\frac{\pi}{3}$, d’où les solutions $\interff{-\frac{\pi}{3}}{\frac{\pi}{3}}$ dans $\interff{-\pi}{\pi}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Deux cercles trigonométriques. À gauche, une droite horizontale coupe le cercle en deux points symétriques par rapport à l’axe des ordonnées. À droite, une droite verticale d’abscisse un demi délimite l’arc de droite, colorié, entre moins pi sur 3 et pi sur 3.">
+    <defs>
+      <marker id={fleches} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-doux" />
+      </marker>
+    </defs>
+    {
+      [C1, C2].map((C) => (
+        <g>
+          <line class="s-axe" x1={C.x - 100} y1={C.y} x2={C.x + 102} y2={C.y} marker-end={`url(#${fleches})`} />
+          <line class="s-axe" x1={C.x} y1={C.y + 98} x2={C.x} y2={C.y - 102} marker-end={`url(#${fleches})`} />
+          <circle class="s-arete" cx={C.x} cy={C.y} r={R} fill="none" />
+        </g>
+      ))
+    }
+    <line class="s-tangente" x1={C1.x - 100} y1={S1.y} x2={C1.x + 100} y2={S1.y} stroke-dasharray="7 4" />
+    <line class="s-pointille" x1={C1.x} y1={C1.y} x2={S1.x} y2={S1.y} />
+    <line class="s-pointille" x1={C1.x} y1={C1.y} x2={S2.x} y2={S2.y} />
+    <circle class="s-point" cx={S1.x} cy={S1.y} r="4.5" />
+    <circle class="s-point" cx={S2.x} cy={S2.y} r="4.5" />
+    <Fraction x={C1.x - 14} y={S1.y + 15} haut={valeur.haut} bas="2" taille={11} />
+    <Fraction x={S1.x + 18} y={S1.y - 14} haut="π" bas={String(sinus)} taille={12} />
+    <Fraction x={S2.x - 20} y={S2.y - 14} haut={autre.haut} bas={autre.bas} taille={12} />
+    <text x={C1.x + 10} y="219" font-size="14" text-anchor="end">sin <tspan class="s-variable">x</tspan> =</text>
+    <Fraction x={C1.x + 24} y={214} haut={valeur.haut} bas="2" taille={12} />
+
+    <path class="s-tangente" d={arc(C2.x, C2.y, R, -Math.PI / 3, Math.PI / 3)} stroke-width="6" stroke-linecap="round" />
+    <line class="s-tangente" x1={P1.x} y1={C2.y - 100} x2={P1.x} y2={C2.y + 96} stroke-dasharray="7 4" />
+    <circle class="s-point" cx={P1.x} cy={P1.y} r="4.5" />
+    <circle class="s-point" cx={P2.x} cy={P2.y} r="4.5" />
+    <Fraction x={P1.x + 8} y={C2.y + 17} haut="1" bas="2" taille={11} />
+    <Fraction x={P1.x + 20} y={P1.y - 14} haut="π" bas="3" taille={12} />
+    <Fraction x={P2.x + 24} y={P2.y + 16} haut="π" bas="3" taille={12} signe />
+    <text x={C2.x + 10} y="219" font-size="14" text-anchor="end">cos <tspan class="s-variable">x</tspan> ≥</text>
+    <Fraction x={C2.x + 22} y={214} haut="1" bas="2" taille={12} />
+  </svg>
+</Schema>

@@ -1,0 +1,22 @@
+---
+// Fonction inverse : asymptote verticale x = 0 (limites infinies en 0) et asymptote horizontale y = 0.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 1 / x;
+const r = repere({ x: 220, y: 118 }, 42, 25);
+
+const legende = String.raw`La courbe de la fonction inverse monte vers $+\infty$ quand $x$ tend vers $0$ par la droite, et descend vers $-\infty$ par la gauche : la droite d’équation $x = 0$ (l’axe des ordonnées) est asymptote verticale. En $+\infty$ et en $-\infty$, elle se rapproche de l’axe des abscisses, d’équation $y = 0$, asymptote horizontale.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Hyperbole de la fonction inverse, en deux morceaux : l’un dans le quart en haut à droite, l’autre en bas à gauche. Près de l’axe des ordonnées, la courbe part vers le haut à droite et vers le bas à gauche ; loin, elle se rapproche de l’axe des abscisses.">
+    <Repere id="lf-verticale-fleche" r={r} x={[-4.9, 4.9]} y={[-4.5, 4.6]} nombresX={[2, 4]} nombresY={[2, 4]} />
+    <line class="s-tangente" x1={r.X(0)} y1={r.Y(-4.4)} x2={r.X(0)} y2={r.Y(4.4)} stroke-dasharray="7 4" />
+    <line class="s-tangente" x1={r.X(-4.8)} y1={r.Y(0)} x2={r.X(4.8)} y2={r.Y(0)} stroke-dasharray="7 4" />
+    <path class="s-courbe" d={r.courbeDans(f, -4.7, 4.7, -4.4, 4.4, 400)} />
+    <text x={r.X(0) + 18} y={r.Y(4.2)} font-size="13">→ +∞ quand <tspan class="s-variable">x</tspan> → 0<tspan dy="-5" font-size="10">+</tspan></text>
+    <text x={r.X(0) - 18} y={r.Y(-4.1) + 8} font-size="13" text-anchor="end">−∞ quand <tspan class="s-variable">x</tspan> → 0<tspan dy="-5" font-size="10">−</tspan></text>
+  </svg>
+</Schema>

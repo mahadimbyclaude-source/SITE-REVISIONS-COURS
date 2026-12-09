@@ -1,0 +1,48 @@
+---
+// Période de x ↦ cos(2x) : π, deux fois plus courte que celle de cos (2π) ; les deux fonctions sont paires.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import Fraction from '../graphiques/Fraction.astro';
+import { repere } from '../../../lib/schemas';
+
+const pi = Math.PI;
+const r = repere({ x: 220, y: 118 }, 32, 52);
+const graduations = [-4, -3, -2, -1, 1, 2, 3, 4].map((k) => ({
+  v: (k * pi) / 2,
+  signe: k < 0,
+  haut: Math.abs(k) % 2 === 0 ? `${Math.abs(k) === 2 ? '' : '2'}π` : `${Math.abs(k) === 1 ? '' : '3'}π`,
+  fraction: Math.abs(k) % 2 === 1,
+}));
+
+const legende = String.raw`La courbe de $x \mapsto \cos(2x)$, en bleu, se répète tous les $\pi$ : sa période est $\frac{2\pi}{2} = \pi$, deux fois plus courte que celle de $\cos$, en jaune, qui vaut $2\pi$. Comme celle de $\cos$, elle est symétrique par rapport à l’axe des ordonnées : la fonction $x \mapsto \cos(2x)$ est paire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 225" role="img" aria-label="Courbes de cos x et de cos 2x entre moins 2 pi et 2 pi. La courbe de cos 2x ondule deux fois plus vite : son motif se répète tous les pi, celui de cos x tous les 2 pi.">
+    <defs>
+      <marker id="sc-periode-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-point" />
+      </marker>
+      <marker id="sc-periode-pointe-jaune" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe-tangente" />
+      </marker>
+    </defs>
+    <Repere id="sc-periode-fleche" r={r} x={[-6.75, 6.75]} y={[-1.4, 1.95]} pasX={pi / 2} pasY={1} nombresY={[-1, 1]} origine="" />
+    {graduations.map(({ v }) => <line class="s-grille" x1={r.X(v)} y1={r.Y(0) + 4} x2={r.X(v)} y2={r.Y(-1) + 9} stroke-width="1.3" />)}
+    {
+      graduations.map(({ v, signe, haut, fraction }) =>
+        fraction ? (
+          <Fraction x={r.X(v) + (signe ? 4 : 0)} y={r.Y(-1) + 24} haut={haut} bas="2" taille={11} signe={signe} />
+        ) : (
+          <text x={r.X(v) + (signe ? -2 : 0)} y={r.Y(-1) + 28} font-size="12" text-anchor="middle">{signe ? '−' : ''}{haut}</text>
+        ),
+      )
+    }
+    <path class="s-courbe-2" d={r.courbe(Math.cos, -6.6, 6.6, 200)} />
+    <path class="s-courbe" d={r.courbe((x) => Math.cos(2 * x), -6.6, 6.6, 300)} />
+    <line class="s-vecteur" x1={r.X(0)} y1={r.Y(1.3)} x2={r.X(pi)} y2={r.Y(1.3)} marker-start="url(#sc-periode-pointe)" marker-end="url(#sc-periode-pointe)" stroke-width="1.6" />
+    <line class="s-tangente" x1={r.X(-2 * pi)} y1={r.Y(1.3)} x2={r.X(0)} y2={r.Y(1.3)} marker-start="url(#sc-periode-pointe-jaune)" marker-end="url(#sc-periode-pointe-jaune)" stroke-width="1.6" />
+    <text x={r.X(pi / 2)} y={r.Y(1.3) - 7} font-size="13" text-anchor="middle">période <tspan class="s-variable">π</tspan></text>
+    <text x={r.X(-pi)} y={r.Y(1.3) - 7} font-size="13" text-anchor="middle">période 2<tspan class="s-variable">π</tspan></text>
+  </svg>
+</Schema>

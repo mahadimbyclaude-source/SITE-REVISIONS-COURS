@@ -1,0 +1,74 @@
+---
+// Angles associés : symétriques du point M(x) sur le cercle trigonométrique.
+// Avec `complet`, ajoute le point associé à π/2 + x (programme de Terminale).
+import Schema from '../../Schema.astro';
+import Fraction from '../graphiques/Fraction.astro';
+import { surCercle } from '../../../lib/schemas';
+
+interface Props {
+  complet?: boolean;
+}
+const { complet = false } = Astro.props;
+
+const O = { x: 205, y: 125 };
+const R = 95;
+const x = 0.55;
+const P = (t: number) => surCercle(O.x, O.y, R, t);
+const M = P(x);
+const points = [
+  { t: -x, nom: '−x', ancre: 'start', dx: 8, dy: 14 },
+  { t: Math.PI - x, nom: 'π − x', ancre: 'end', dx: -8, dy: -4 },
+  { t: Math.PI + x, nom: 'π + x', ancre: 'end', dx: -8, dy: 14 },
+];
+const Q = P(Math.PI / 2 - x);
+const S = P(Math.PI / 2 + x);
+const diagonale = { a: surCercle(O.x, O.y, R + 22, (-3 * Math.PI) / 4), b: surCercle(O.x, O.y, R + 22, Math.PI / 4) };
+
+const legende = complet
+  ? String.raw`Les points associés à $-x$, $\pi - x$ et $\pi + x$ sont les symétriques de $M$ par rapport à l’axe des abscisses, à l’axe des ordonnées et au centre $O$. Le point associé à $\frac{\pi}{2} - x$ est le symétrique de $M$ par rapport à la droite d’équation $y = x$ : cosinus et sinus s’échangent. Celui associé à $\frac{\pi}{2} + x$ s’obtient en faisant tourner $M$ d’un quart de tour : $\cos\left(\frac{\pi}{2} + x\right) = -\sin x$ et $\sin\left(\frac{\pi}{2} + x\right) = \cos x$.`
+  : String.raw`Les points associés à $-x$, $\pi - x$ et $\pi + x$ sont les symétriques de $M$ par rapport à l’axe des abscisses, à l’axe des ordonnées et au centre $O$ : on change le signe du sinus, du cosinus, ou des deux. Le point associé à $\frac{\pi}{2} - x$ est le symétrique de $M$ par rapport à la droite d’équation $y = x$ : cosinus et sinus s’échangent.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label={`Cercle trigonométrique avec le point M associé à x et ses symétriques associés à moins x, pi moins x, pi plus x et pi sur 2 moins x${complet ? ', ainsi que le point associé à pi sur 2 plus x' : ''}.`}>
+    <defs>
+      <marker id={`tr-associes-fleche${complet ? '-2' : ''}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-doux" />
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x - 125} y1={O.y} x2={O.x + 130} y2={O.y} marker-end={`url(#tr-associes-fleche${complet ? '-2' : ''})`} />
+    <line class="s-axe" x1={O.x} y1={O.y + 118} x2={O.x} y2={O.y - 120} marker-end={`url(#tr-associes-fleche${complet ? '-2' : ''})`} />
+    <line class="s-axe" x1={diagonale.a.x} y1={diagonale.a.y} x2={diagonale.b.x} y2={diagonale.b.y} stroke-dasharray="6 4" />
+    <circle class="s-arete" cx={O.x} cy={O.y} r={R} fill="none" />
+    <g class="s-pointille">
+      <line x1={M.x} y1={M.y} x2={P(-x).x} y2={P(-x).y} />
+      <line x1={M.x} y1={M.y} x2={P(Math.PI - x).x} y2={P(Math.PI - x).y} />
+      <line x1={M.x} y1={M.y} x2={P(Math.PI + x).x} y2={P(Math.PI + x).y} />
+      <line x1={M.x} y1={M.y} x2={Q.x} y2={Q.y} />
+    </g>
+    {complet && <line class="s-rectangle" x1={O.x} y1={O.y} x2={S.x} y2={S.y} stroke-dasharray="3 3" />}
+    {complet && <line class="s-rectangle" x1={O.x} y1={O.y} x2={M.x} y2={M.y} stroke-dasharray="3 3" />}
+    {points.map(({ t }) => <circle class="s-accent" cx={P(t).x} cy={P(t).y} r="5" />)}
+    <circle class="s-accent" cx={Q.x} cy={Q.y} r="5" />
+    {complet && <circle class="s-accent" cx={S.x} cy={S.y} r="5" />}
+    <circle class="s-point" cx={M.x} cy={M.y} r="5" />
+    <text x={M.x + 9} y={M.y + 2} font-size="15"><tspan class="s-variable s-gras">M</tspan> (<tspan class="s-variable">x</tspan>)</text>
+    {
+      points.map(({ t, nom, ancre, dx, dy }) => (
+        <text x={P(t).x + dx} y={P(t).y + dy} font-size="14" text-anchor={ancre}>{nom.split('x')[0]}<tspan class="s-variable">x</tspan></text>
+      ))
+    }
+    <Fraction x={Q.x + 13} y={Q.y - 12} haut="π" bas="2" taille={12} />
+    <text x={Q.x + 22} y={Q.y - 8} font-size="14">− <tspan class="s-variable">x</tspan></text>
+    {
+      complet && (
+        <g>
+          <Fraction x={S.x - 40} y={S.y - 12} haut="π" bas="2" taille={12} />
+          <text x={S.x - 31} y={S.y - 8} font-size="14">+ <tspan class="s-variable">x</tspan></text>
+        </g>
+      )
+    }
+    <text x={diagonale.a.x - 4} y={diagonale.a.y + 12} font-size="13" text-anchor="end" class="s-doux"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan></text>
+    <text x={O.x - 7} y={O.y + 17} font-size="14" text-anchor="end" class="s-variable">O</text>
+  </svg>
+</Schema>

@@ -4,6 +4,9 @@ ordre: 3
 description: Fonctions continues, lien avec la dérivabilité, image d’une suite convergente, théorème des valeurs intermédiaires et son corollaire, résolution d’équations, dichotomie et méthode de Newton.
 ---
 
+import SchemaPartieEntiere from '../../../../../components/schemas/continuite/PartieEntiere.astro';
+import SchemaTVI from '../../../../../components/schemas/continuite/TVI.astro';
+
 {/*
   Chapitre Continuité (Terminale, spécialité maths).
   Plan : fonction continue, continuité et dérivabilité, continuité et suites (point fixe),
@@ -72,6 +75,7 @@ La **partie entière** d’un réel $x$, notée $E(x)$, est le plus grand entier
 Pour $x \in \interfo{0}{1}$, $E(x) = 0$, et $E(1) = 1$. Donc $\lim\limits_{x \to 1^-} E(x) = 0 \neq E(1)$ : la fonction partie entière n’est **pas continue en $1$**. Sa courbe est un « escalier », avec un saut en chaque entier.
 
 </Bloc>
+<SchemaPartieEntiere />
 
 <Bloc type="remarque" titre="Convention des tableaux de variations">
 
@@ -171,6 +175,7 @@ Autrement dit, l’équation $f(x) = k$ admet au moins une solution dans $\inter
 Graphiquement, la droite horizontale d’équation $y = k$ coupe au moins une fois la courbe de $f$ entre les abscisses $a$ et $b$. Le théorème donne l’**existence** d’une solution, mais ni son unicité ni sa valeur.
 
 </Bloc>
+<SchemaTVI />
 
 <Bloc type="attention" titre="La continuité est indispensable">
 

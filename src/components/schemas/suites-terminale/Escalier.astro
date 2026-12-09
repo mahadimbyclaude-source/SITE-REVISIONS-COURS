@@ -1,0 +1,46 @@
+---
+// Suite définie par u(n+1) = f(un), f(x) = x/2 + 1, u0 = 0 : construction en escalier vers ℓ = 2.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => x / 2 + 1;
+const r = repere({ x: 62, y: 222 }, 80, 80);
+const termes = [0];
+for (let k = 0; k < 6; k++) termes.push(f(termes[k]));
+// Escalier : on monte de (un ; un) à (un ; un+1) sur la courbe, puis on va sur y = x en (un+1 ; un+1).
+const chemin = [`M ${r.X(termes[0])},${r.Y(0)}`];
+for (let k = 0; k < termes.length - 1; k++) {
+  chemin.push(`L ${r.X(termes[k])},${r.Y(termes[k + 1])}`, `L ${r.X(termes[k + 1])},${r.Y(termes[k + 1])}`);
+}
+
+const legende = String.raw`Construction des termes de la suite définie par $u_0 = 0$ et $u_{n+1} = \frac{1}{2}u_n + 1$ : on monte jusqu’à la courbe de $f$ pour lire $u_{n+1} = f(u_n)$, puis on rejoint la droite d’équation $y = x$ pour reporter cette valeur sur l’axe des abscisses. Les termes s’accumulent vers $2$, abscisse du point d’intersection : c’est la solution de $f(\ell) = \ell$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="La droite y = x et la droite représentant f se coupent au point d’abscisse 2. Un chemin en escalier part de l’origine, monte jusqu’à la courbe de f puis va horizontalement jusqu’à la droite y = x, et ainsi de suite, en se rapprochant du point d’intersection.">
+    <Repere id="st-escalier-fleche" r={r} x={[-0.25, 2.75]} y={[-0.25, 2.75]} pasX={0.5} nombresY={[1, 2]} origine="" />
+    <path class="s-axe" d={r.droite(0, 0, 1, [-0.2, 2.65], [-0.2, 2.65])} stroke-dasharray="6 4" />
+    <path class="s-courbe" d={r.droite(0, 1, 0.5, [-0.2, 2.65], [-0.2, 2.65])} />
+    <path class="s-tangente" d={chemin.join(' ')} stroke-width="2" />
+    {termes.slice(1, 4).map((v) => <line class="s-pointille" x1={r.X(v)} y1={r.Y(0)} x2={r.X(v)} y2={r.Y(v)} />)}
+    {termes.slice(0, 4).map((v) => <circle class="s-point" cx={r.X(v)} cy={r.Y(0)} r="3.5" />)}
+    <circle class="s-point" cx={r.X(2)} cy={r.Y(2)} r="4.5" />
+    <g font-size="14" text-anchor="middle">
+      {
+        termes.slice(0, 4).map((v, k) => (
+          <text x={r.X(v) + (k === 0 ? 9 : 0)} y={r.Y(0) + 18} class="s-variable">
+            u<tspan dy="4" font-size="10">{k}</tspan>
+          </text>
+        ))
+      }
+    </g>
+    <text x={r.X(2) + 10} y={r.Y(2) + 18} font-size="14">ℓ = 2</text>
+    <text x={r.X(2.65) + 6} y={r.Y(2.65) + 5} font-size="14"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan></text>
+    <text x={r.X(2.65) + 6} y={r.Y(f(2.65)) + 5} font-size="14"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">f</tspan>(<tspan class="s-variable">x</tspan>)</text>
+    <g font-size="14">
+      <text x="300" y="80"><tspan class="s-variable">f</tspan>(<tspan class="s-variable">x</tspan>) = ½<tspan class="s-variable">x</tspan> + 1</text>
+      <text x="300" y="108"><tspan class="s-variable">u</tspan><tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> = 0</tspan></text>
+    </g>
+  </svg>
+</Schema>

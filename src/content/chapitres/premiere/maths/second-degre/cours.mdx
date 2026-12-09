@@ -4,6 +4,10 @@ ordre: 1
 description: Forme canonique, discriminant, racines, factorisation et signe d’un trinôme du second degré.
 ---
 
+import SchemaParabole from '../../../../../components/schemas/second-degre/Parabole.astro';
+import SchemaDiscriminant from '../../../../../components/schemas/second-degre/Discriminant.astro';
+import SchemaSigne from '../../../../../components/schemas/second-degre/Signe.astro';
+
 ## Fonction polynôme du second degré
 
 <Bloc type="definition" titre="Trinôme du second degré">
@@ -125,6 +129,8 @@ Dans un repère, la courbe d’une fonction polynôme du second degré est une *
 
 </Bloc>
 
+<SchemaParabole />
+
 ## Équation du second degré
 
 <Bloc type="definition" titre="Discriminant">
@@ -151,6 +157,8 @@ $$
 Les solutions de l’équation $ax^2 + bx + c = 0$ sont aussi appelées **racines** du trinôme.
 
 </Bloc>
+
+<SchemaDiscriminant />
 
 <Bloc type="demonstration">
 
@@ -290,3 +298,5 @@ $$
 Comme $a = 1 > 0$, le trinôme est négatif entre les racines : $S = \interoo{-2}{3}$.
 
 </Bloc>
+
+<SchemaSigne />

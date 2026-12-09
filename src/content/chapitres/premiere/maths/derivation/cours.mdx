@@ -4,6 +4,10 @@ ordre: 2
 description: Nombre dérivé, tangente, dérivées usuelles, opérations sur les dérivées et lien avec les variations.
 ---
 
+import SchemaSecante from '../../../../../components/schemas/derivation/Secante.astro';
+import SchemaVersTangente from '../../../../../components/schemas/derivation/VersTangente.astro';
+import SchemaTangente from '../../../../../components/schemas/derivation/Tangente.astro';
+
 ## Taux de variation
 
 <Bloc type="definition" titre="Taux de variation">
@@ -21,6 +25,8 @@ $$
 Graphiquement, c’est le **coefficient directeur de la sécante** passant par les points $A(a\,;\,f(a))$ et $M(a + h\,;\,f(a + h))$ de la courbe de $f$.
 
 </Bloc>
+
+<SchemaSecante />
 
 ## Nombre dérivé
 
@@ -45,6 +51,8 @@ $$
 Quand $h$ tend vers $0$, $6 + h$ tend vers $6$. Donc $f$ est dérivable en $3$ et $f'(3) = 6$.
 
 </Bloc>
+
+<SchemaVersTangente />
 
 ## Tangente à une courbe
 
@@ -77,6 +85,8 @@ $$
 Pour $f(x) = x^2$ en $a = 3$ : $f(3) = 9$ et $f'(3) = 6$. La tangente a pour équation $y = 6(x - 3) + 9$, soit $y = 6x - 9$.
 
 </Bloc>
+
+<SchemaTangente />
 
 ## Fonction dérivée et dérivées usuelles
 

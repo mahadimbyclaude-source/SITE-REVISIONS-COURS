@@ -1,0 +1,30 @@
+---
+// Tangente à la parabole y = x² au point A(3 ; 9) : coefficient directeur f'(3) = 6, équation y = 6x − 9.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => x * x;
+const t = (x: number) => 6 * x - 9;
+const r = repere({ x: 110, y: 222 }, 62, 11.5);
+
+const legende = String.raw`La tangente à la parabole d’équation $y = x^2$ au point $A(3\,;\,9)$ a pour coefficient directeur $f'(3) = 6$ : quand on avance de $1$ vers la droite, elle monte de $6$. Elle a pour équation $y = 6x - 9$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Parabole d’équation y = x au carré et sa tangente au point A de coordonnées 3 et 9. Un triangle montre qu’en avançant de 1 la tangente monte de 6.">
+    <Repere id="dv-tangente-fleche" r={r} x={[-1.5, 5.1]} y={[-1.5, 18.6]} pasY={3} nombresX={[1, 2, 3, 4]} nombresY={[3, 9, 15]} />
+    <path class="s-tangente" d={r.courbe(t, 1.3, 4.5, 1)} stroke-width="2.5" />
+    <path class="s-courbe" d={r.courbe(f, -1.4, 4.22)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(9)} x2={r.X(3)} y2={r.Y(9)} />
+    <line class="s-pointille" x1={r.X(3)} y1={r.Y(0)} x2={r.X(3)} y2={r.Y(9)} />
+    <line class="s-rectangle" x1={r.X(3)} y1={r.Y(9)} x2={r.X(4)} y2={r.Y(9)} stroke-dasharray="5 3" />
+    <line class="s-rectangle" x1={r.X(4)} y1={r.Y(9)} x2={r.X(4)} y2={r.Y(15)} stroke-dasharray="5 3" />
+    <text x={r.X(3.5)} y={r.Y(9) + 16} font-size="14" text-anchor="middle">1</text>
+    <text x={r.X(4) + 7} y={r.Y(12) + 5} font-size="14">6</text>
+    <circle class="s-point" cx={r.X(3)} cy={r.Y(9)} r="4" />
+    <text x={r.X(3) - 8} y={r.Y(9) - 8} font-size="15" text-anchor="end" class="s-variable">A</text>
+    <text x="366" y="62" font-size="13"><tspan class="s-variable">y</tspan> = 6<tspan class="s-variable">x</tspan> − 9</text>
+    <text x={r.X(-1.3)} y={r.Y(f(-1.3)) - 8} font-size="14" text-anchor="middle"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan>²</text>
+  </svg>
+</Schema>

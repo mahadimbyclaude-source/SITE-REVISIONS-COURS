@@ -4,6 +4,11 @@ ordre: 7
 description: Produit scalaire de deux vecteurs (norme, angle, coordonnées, projeté orthogonal), orthogonalité, Al-Kashi, équations de droites et de cercles.
 ---
 
+import SchemaAlKashi from '../../../../../components/schemas/produit-scalaire/AlKashi.astro';
+import SchemaProjete from '../../../../../components/schemas/produit-scalaire/Projete.astro';
+import SchemaVecteurNormal from '../../../../../components/schemas/produit-scalaire/VecteurNormal.astro';
+import SchemaCercles from '../../../../../components/schemas/produit-scalaire/Cercles.astro';
+
 {/*
   Chapitre Produit scalaire (Première, spécialité maths).
   Plan : définitions, expressions, propriétés, orthogonalité et projeté, Al-Kashi, droites et cercles.
@@ -101,6 +106,8 @@ Si $\overrightarrow{AH}$ et $\overrightarrow{AB}$ ont le même sens, le produit 
 
 </Bloc>
 
+<SchemaProjete />
+
 <Bloc type="methode" titre="Calculer un angle avec un produit scalaire">
 
 1. Calculer $\vec{u} \cdot \vec{v}$ avec les coordonnées.
@@ -120,6 +127,8 @@ a^2 = b^2 + c^2 - 2bc\cos\widehat{A}.
 $$
 
 </Bloc>
+
+<SchemaAlKashi />
 
 <Bloc type="demonstration" titre="Preuve avec le produit scalaire">
 
@@ -165,6 +174,8 @@ La droite passant par $A(2\,;\,1)$ de vecteur normal $\vec{n}(3\,;\,-2)$ : $3(x 
 
 </Bloc>
 
+<SchemaVecteurNormal />
+
 <Bloc type="propriete" titre="Cercle">
 
 Le cercle de centre $\Omega(a\,;\,b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$. Le cercle de **diamètre $[AB]$** est l'ensemble des points $M$ tels que $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0$.
@@ -176,6 +187,8 @@ Le cercle de centre $\Omega(a\,;\,b)$ et de rayon $r$ a pour équation $(x - a)^
 La tangente en $A$ est la droite passant par $A$ et de vecteur normal $\overrightarrow{\Omega A}$ (le rayon est perpendiculaire à la tangente).
 
 </Bloc>
+
+<SchemaCercles />
 
 ## Lien avec le second degré
 

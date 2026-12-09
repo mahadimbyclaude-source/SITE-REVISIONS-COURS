@@ -1,0 +1,50 @@
+---
+// Fonction convexe : courbe sous ses cordes ; fonction concave : courbe au-dessus de ses cordes.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const panneaux = [
+  {
+    id: 'dc-cordes-fleche-1',
+    titre: 'fonction convexe',
+    r: repere({ x: 28, y: 190 }, 46, 46),
+    f: (x: number) => 0.33 * (x - 2.1) ** 2 + 0.5,
+    a: 0.6,
+    b: 3.7,
+  },
+  {
+    id: 'dc-cordes-fleche-2',
+    titre: 'fonction concave',
+    r: repere({ x: 248, y: 190 }, 46, 46),
+    f: (x: number) => 1.55 * Math.sqrt(x + 0.05) + 0.1,
+    a: 0.25,
+    b: 3.4,
+  },
+];
+
+const legende = String.raw`À gauche, une fonction convexe : entre deux points $A$ et $B$ de sa courbe, la courbe est en dessous de la corde $[AB]$ (courbe « en creux »). À droite, une fonction concave : la courbe est au-dessus de ses cordes (courbe « en bosse »). Par exemple, $x \mapsto x^2$ est convexe et $x \mapsto \sqrt{x}$ est concave.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 215" role="img" aria-label="Deux courbes. À gauche, une courbe en creux : entre deux de ses points A et B, elle passe sous le segment [AB]. À droite, une courbe en bosse : elle passe au-dessus du segment [AB].">
+    {
+      panneaux.map(({ id, titre, r, f, a, b }) => {
+        const corde = (x: number) => f(a) + ((f(b) - f(a)) * (x - a)) / (b - a);
+        return (
+          <g>
+            <Repere id={id} r={r} x={[-0.25, 4.3]} y={[-0.3, 3.4]} pasX={0} pasY={0} />
+            <path class="s-aire" d={r.domaine((x) => Math.min(f(x), corde(x)), (x) => Math.max(f(x), corde(x)), a, b)} />
+            <path class="s-courbe" d={r.courbeDans(f, 0, 4.2, 0, 3.3)} />
+            <line class="s-tangente" x1={r.X(a)} y1={r.Y(f(a))} x2={r.X(b)} y2={r.Y(f(b))} stroke-width="2.5" />
+            <circle class="s-point" cx={r.X(a)} cy={r.Y(f(a))} r="4" />
+            <circle class="s-point" cx={r.X(b)} cy={r.Y(f(b))} r="4" />
+            <text x={r.X(a) - 4} y={r.Y(f(a)) - 9} font-size="15" text-anchor="end" class="s-variable">A</text>
+            <text x={r.X(b) + 6} y={r.Y(f(b)) + 16} font-size="15" class="s-variable">B</text>
+            <text x={r.X(2.1)} y="208" font-size="13" text-anchor="middle" class="s-gras">{titre}</text>
+          </g>
+        );
+      })
+    }
+  </svg>
+</Schema>

@@ -4,6 +4,9 @@ ordre: 1
 description: Raisonnement par récurrence, suites bornées, limites de suites, opérations, comparaison et encadrement, suites géométriques, convergence monotone et algorithmes de seuil.
 ---
 
+import SchemaConvergence from '../../../../../components/schemas/suites-terminale/Convergence.astro';
+import SchemaEscalier from '../../../../../components/schemas/suites-terminale/Escalier.astro';
+
 {/*
   Chapitre Suites (Terminale, spécialité maths).
   Plan : récurrence, suites bornées, limites, opérations, comparaison, suites géométriques,
@@ -157,6 +160,7 @@ Une suite qui converge vers un réel est dite **convergente**. Sinon, elle est d
 Soit $u_n = 2 + \dfrac{1}{n}$ pour $n \geq 1$. L’intervalle $\interoo{1,99}{2,01}$ contient $u_n$ dès que $\dfrac{1}{n} < 0,01$, c’est-à-dire dès que $n > 100$. On montrerait de la même façon que n’importe quel intervalle ouvert contenant $2$ contient tous les termes à partir d’un certain rang : la suite $(u_n)$ converge vers $2$.
 
 </Bloc>
+<SchemaConvergence />
 
 <Bloc type="propriete" titre="Limites de référence">
 
@@ -442,6 +446,7 @@ Montrons par récurrence que $0 \leq u_n \leq u_{n+1} \leq 2$ pour tout $n \in \
 **Conclusion.** La suite $(u_n)$ est croissante et majorée par $2$ : elle converge vers un réel $\ell$. Comme $f$ est continue, $\ell = \dfrac{1}{2}\ell + 1$, d’où $\ell = 2$.
 
 </Bloc>
+<SchemaEscalier />
 
 ## Seuils et algorithmes
 

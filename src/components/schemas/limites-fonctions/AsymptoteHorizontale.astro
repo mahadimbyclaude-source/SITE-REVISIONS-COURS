@@ -1,0 +1,26 @@
+---
+// Limite finie en +∞ : f(x) = 3 + 1/x entre dans toute bande autour de 3 dès que x est assez grand.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const f = (x: number) => 3 + 1 / x;
+const r = repere({ x: 32, y: 226 }, 30, 34);
+const ecart = 0.35;
+const rang = 1 / ecart;
+
+const legende = String.raw`Pour $f(x) = 3 + \frac{1}{x}$, la courbe se rapproche de la droite d’équation $y = 3$. Quelle que soit la largeur de la bande autour de $3$, toutes les valeurs $f(x)$ y entrent dès que $x$ est assez grand (ici, au-delà de la ligne verticale). La droite d’équation $y = 3$ est asymptote horizontale à la courbe en $+\infty$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Courbe qui descend en se rapprochant d’une droite horizontale d’équation y = 3. Une bande étroite autour de cette droite est coloriée : à partir d’une certaine abscisse, la courbe y reste.">
+    <rect class="s-bande" x={r.X(0)} y={r.Y(3 + ecart)} width={r.X(12.8) - r.X(0)} height={r.Y(3 - ecart) - r.Y(3 + ecart)} />
+    <Repere id="lf-horizontale-fleche" r={r} x={[-0.5, 13.3]} y={[-0.5, 6.4]} pasX={2} nombresX={[2, 4, 6, 8, 10, 12]} nombresY={[3]} />
+    <line class="s-tangente" x1={r.X(0)} y1={r.Y(3)} x2={r.X(13)} y2={r.Y(3)} stroke-dasharray="7 4" />
+    <line class="s-pointille" x1={r.X(rang)} y1={r.Y(0)} x2={r.X(rang)} y2={r.Y(5.2)} />
+    <path class="s-courbe" d={r.courbeDans(f, 0.05, 12.8, 0, 6.3)} />
+    <text x={r.X(rang) + 6} y={r.Y(5.2) + 4} font-size="13"><tspan class="s-variable">x</tspan> assez grand</text>
+    <text x={r.X(12.8)} y={r.Y(3) - 12} font-size="14" text-anchor="end"><tspan class="s-variable">y</tspan> = 3</text>
+    <text x={r.X(1.1)} y={r.Y(5.9)} font-size="14"><tspan class="s-variable">C<tspan dy="4" font-size="10">f</tspan></tspan></text>
+  </svg>
+</Schema>

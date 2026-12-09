@@ -1,0 +1,29 @@
+---
+// Refroidissement d'un café : θ(t) = 70 e^(−0,1t) + 20, asymptote θ = 20, passage à 40 °C vers 12,5 min.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const theta = (t: number) => 70 * Math.exp(-0.1 * t) + 20;
+const r = repere({ x: 50, y: 222 }, 7, 2.1);
+const t40 = 10 * Math.log(3.5);
+
+const legende = String.raw`La température du café, $\theta(t) = 70\,\mathrm{e}^{-0{,}1t} + 20$, part de $90$ °C et se rapproche de $20$ °C, la température de la pièce : la droite d’équation $\theta = 20$ est asymptote horizontale. Le café passe sous $40$ °C au bout d’environ $12{,}5$ minutes.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Courbe de la température du café en fonction du temps : elle part de 90 degrés et descend en se rapprochant de la droite horizontale à 20 degrés. Le passage à 40 degrés, vers 12,5 minutes, est marqué.">
+    <Repere id="ed-cafe-fleche" r={r} x={[-2, 54]} y={[-5, 100]} grille pasX={10} pasY={10} nombresX={[10, 20, 30, 40, 50]} nombresY={[20, 40, 60, 80]} />
+    <line class="s-tangente" x1={r.X(0)} y1={r.Y(20)} x2={r.X(52)} y2={r.Y(20)} stroke-dasharray="7 4" />
+    <line class="s-pointille" x1={r.X(t40)} y1={r.Y(0)} x2={r.X(t40)} y2={r.Y(40)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(40)} x2={r.X(t40)} y2={r.Y(40)} />
+    <path class="s-courbe" d={r.courbe(theta, 0, 52)} />
+    <circle class="s-point" cx={r.X(0)} cy={r.Y(90)} r="4" />
+    <circle class="s-point" cx={r.X(t40)} cy={r.Y(40)} r="4" />
+    <text x={r.X(0) + 9} y={r.Y(90) + 12} font-size="13">90 °C</text>
+    <text x={r.X(t40) + 8} y={r.Y(40) - 8} font-size="13">40 °C vers 12,5 min</text>
+    <text x={r.X(52)} y={r.Y(20) - 9} font-size="13" text-anchor="end">pièce : 20 °C</text>
+    <text x={r.X(54) - 2} y={r.Y(0) - 8} font-size="13" text-anchor="end"><tspan class="s-variable">t</tspan> (min)</text>
+    <text x={r.X(0) + 8} y={r.Y(100) + 10} font-size="13"><tspan class="s-variable">θ</tspan> (°C)</text>
+  </svg>
+</Schema>

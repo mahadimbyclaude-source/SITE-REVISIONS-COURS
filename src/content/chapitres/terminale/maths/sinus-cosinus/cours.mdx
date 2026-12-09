@@ -4,6 +4,12 @@ ordre: 6
 description: Rappels de trigonométrie, parité et périodicité, dérivées de sin(u) et cos(u), limite de sin(x) sur x en 0, variations et courbes, équations et inéquations, étude de fonctions trigonométriques et inégalités.
 ---
 
+import SchemaAnglesAssocies from '../../../../../components/schemas/trigonometrie/AnglesAssocies.astro';
+import SchemaPeriode from '../../../../../components/schemas/sinus-cosinus/Periode.astro';
+import SchemaCourbesCosSin from '../../../../../components/schemas/trigonometrie/CourbesCosSin.astro';
+import SchemaEquations from '../../../../../components/schemas/trigonometrie/Equations.astro';
+import SchemaOscillation from '../../../../../components/schemas/sinus-cosinus/Oscillation.astro';
+
 {/*
   Chapitre Fonctions sinus et cosinus (Terminale, spécialité maths).
   Plan : rappels (valeurs remarquables, angles associés), parité et périodicité, dérivées
@@ -51,6 +57,7 @@ Pour tout réel $x$ :
 | sinus | $-\sin x$ | $\sin x$ | $-\sin x$ | $\cos x$ | $\cos x$ |
 
 </Bloc>
+<SchemaAnglesAssocies complet />
 
 <Bloc type="exemple">
 
@@ -93,6 +100,7 @@ Soit $f(x) = \cos(2x)$. Pour tout réel $x$, $f(x + \pi) = \cos(2x + 2\pi) = \co
 Plus généralement, pour $\omega > 0$, les fonctions $x \mapsto \cos(\omega x)$ et $x \mapsto \sin(\omega x)$ sont périodiques de période $\dfrac{2\pi}{\omega}$.
 
 </Bloc>
+<SchemaPeriode />
 
 ## Dérivées
 
@@ -205,6 +213,7 @@ Les courbes de $\sin$ et $\cos$ sont des **sinusoïdes** : elles ondulent entre 
 Les fonctions $\sin$ et $\cos$ n’ont pas de limite en $+\infty$ ni en $-\infty$ : elles prennent sans cesse toutes les valeurs entre $-1$ et $1$.
 
 </Bloc>
+<SchemaCourbesCosSin />
 
 <Bloc type="exemple">
 
@@ -261,6 +270,7 @@ Résolvons $\sin x = \dfrac{\sqrt{3}}{2}$ sur $\interof{-\pi}{\pi}$. On a $\sin\
 Résolvons $\cos x \geq \dfrac{1}{2}$ sur $\interff{-\pi}{\pi}$. L’équation $\cos x = \dfrac{1}{2}$ a pour solutions $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$. Les points du cercle d’abscisse supérieure ou égale à $\dfrac{1}{2}$ forment l’arc de droite, entre ces deux points : l’ensemble des solutions est $\interff{-\frac{\pi}{3}}{\frac{\pi}{3}}$. On le retrouve sur le tableau de variations de $\cos$.
 
 </Bloc>
+<SchemaEquations sinus={3} />
 
 ## Étude de fonctions trigonométriques
 
@@ -330,3 +340,4 @@ $$
 où $A > 0$ est l’**amplitude**, $\omega > 0$ la **pulsation** et $\varphi$ la **phase à l’origine**. La période est $T = \dfrac{2\pi}{\omega}$. La vitesse est la dérivée $x'(t) = -A\omega\sin(\omega t + \varphi)$ : elle est maximale (en valeur absolue) quand l’objet passe par la position d’équilibre $x = 0$.
 
 </Bloc>
+<SchemaOscillation />

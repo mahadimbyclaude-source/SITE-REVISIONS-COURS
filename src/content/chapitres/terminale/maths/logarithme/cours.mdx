@@ -4,6 +4,9 @@ ordre: 5
 description: Définition du logarithme népérien à partir de l’exponentielle, propriétés algébriques, dérivée, variations, limites, croissances comparées, dérivée de ln(u) et logarithme décimal.
 ---
 
+import SchemaSymetrieExpLn from '../../../../../components/schemas/logarithme/SymetrieExpLn.astro';
+import SchemaCourbeLn from '../../../../../components/schemas/logarithme/CourbeLn.astro';
+
 {/*
   Chapitre Fonction logarithme (Terminale, spécialité maths).
   Plan : définition (réciproque de exp, via le corollaire du TVI), équations et inéquations,
@@ -54,6 +57,7 @@ Le logarithme « défait » ce que fait l’exponentielle, et inversement : on d
 Le logarithme d’un nombre **négatif ou nul** n’existe pas : $\ln(-2)$ et $\ln 0$ n’ont pas de sens.
 
 </Bloc>
+<SchemaSymetrieExpLn />
 
 <Bloc type="exemple">
 
@@ -269,6 +273,7 @@ $$
 $$
 
 </Bloc>
+<SchemaCourbeLn />
 
 ## Croissances comparées
 

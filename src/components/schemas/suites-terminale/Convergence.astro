@@ -1,0 +1,26 @@
+---
+// Convergence de un = 2 + 1/n vers 2 : à partir du rang 7, tous les termes sont dans la bande ]1,85 ; 2,15[.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 35, y: 222 }, 24.5, 64);
+const u = (n: number) => 2 + 1 / n;
+const rangs = Array.from({ length: 15 }, (_, k) => k + 1);
+const ecart = 0.15;
+const rang = 7;
+
+const legende = String.raw`Les termes de la suite $u_n = 2 + \frac{1}{n}$ se rapprochent de $2$. À partir du rang $7$, tous les termes sont dans la bande coloriée, comprise entre $1{,}85$ et $2{,}15$. Pour une bande plus étroite, il faut aller plus loin, mais les termes finissent toujours par y entrer : la suite converge vers $2$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Points représentant les termes d’une suite qui descendent vers la valeur 2. Une bande étroite autour de 2 est coloriée ; à partir du rang 7, tous les points sont dans la bande.">
+    <rect class="s-bande" x={r.X(0)} y={r.Y(2 + ecart)} width={r.X(16.3) - r.X(0)} height={r.Y(2 - ecart) - r.Y(2 + ecart)} />
+    <Repere id="st-convergence-fleche" r={r} x={[-0.5, 16.6]} y={[-0.25, 3.3]} pasX={1} nombresX={[1, 5, 7, 10, 15]} nombresY={[1, 2, 3]} />
+    <line class="s-tangente" x1={r.X(0)} y1={r.Y(2)} x2={r.X(16.3)} y2={r.Y(2)} stroke-dasharray="7 4" />
+    <line class="s-pointille" x1={r.X(rang)} y1={r.Y(0)} x2={r.X(rang)} y2={r.Y(2.75)} />
+    {rangs.map((n) => <circle class={n >= rang ? 's-accent' : 's-point'} cx={r.X(n)} cy={r.Y(u(n))} r="4.5" />)}
+    <text x={r.X(rang) + 6} y={r.Y(2.75) + 4} font-size="13">à partir du rang 7</text>
+    <text x={r.X(16.3)} y={r.Y(2) + 26} font-size="14" text-anchor="end">ℓ = 2</text>
+  </svg>
+</Schema>

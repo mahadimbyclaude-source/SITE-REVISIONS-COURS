@@ -1,0 +1,26 @@
+---
+// Courbe de l'exponentielle : au-dessus de l'axe, croissante, points (0 ; 1) et (1 ; e), tangente y = x + 1.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 249, y: 212 }, 55, 40);
+const e = Math.E;
+
+const legende = String.raw`La courbe de la fonction exponentielle reste au-dessus de l’axe des abscisses, car $\mathrm{e}^x > 0$, et elle monte : la fonction est strictement croissante. Elle passe par les points de coordonnées $(0\,;\,1)$ et $(1\,;\,\mathrm{e})$, avec $\mathrm{e} \approx 2{,}718$. Sa tangente au point d’abscisse $0$ est la droite d’équation $y = x + 1$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe de la fonction exponentielle : très proche de l’axe des abscisses à gauche, sans jamais le toucher, elle monte de plus en plus vite. Elle passe par les points (0 ; 1) et (1 ; e). Sa tangente en 0 est tracée.">
+    <Repere id="ex-courbe-fleche" r={r} x={[-4.2, 2.6]} y={[-0.6, 5.1]} nombresX={[-3, -2, -1, 1, 2]} nombresY={[1, 2, 4]} />
+    <line class="s-pointille" x1={r.X(1)} y1={r.Y(0)} x2={r.X(1)} y2={r.Y(e)} />
+    <line class="s-pointille" x1={r.X(0)} y1={r.Y(e)} x2={r.X(1)} y2={r.Y(e)} />
+    <path class="s-tangente" d={r.droite(0, 1, 1, [-4, 2.5], [-0.5, 4.9])} />
+    <path class="s-courbe" d={r.courbeDans(Math.exp, -4.1, 2.5, -1, 4.9)} />
+    <circle class="s-point" cx={r.X(0)} cy={r.Y(1)} r="4" />
+    <circle class="s-point" cx={r.X(1)} cy={r.Y(e)} r="4" />
+    <text x={r.X(0) - 6} y={r.Y(e) + 5} font-size="14" text-anchor="end" class="s-variable">e</text>
+    <text x={r.X(1.45) - 8} y={r.Y(Math.exp(1.45)) + 4} font-size="14" text-anchor="end"><tspan class="s-variable">y</tspan> = e<tspan dy="-6" font-size="10" class="s-variable">x</tspan></text>
+    <text x={r.X(2.2)} y={r.Y(3.2) + 22} font-size="14"><tspan class="s-variable">y</tspan> = <tspan class="s-variable">x</tspan> + 1</text>
+  </svg>
+</Schema>
