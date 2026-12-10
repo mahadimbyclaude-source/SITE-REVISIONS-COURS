@@ -740,7 +740,9 @@ a.carte:hover {
 
 .onglets {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* Autant de colonnes égales que d'onglets (4, ou 5 avec « Exos bordel »). */
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 0.35rem;
   padding: 0.35rem;
   margin: 0 0 1.75rem;
@@ -790,7 +792,13 @@ a.carte:hover {
 
 @media (max-width: 40rem) {
   .onglets {
+    grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Nombre impair d'onglets : le dernier prend toute la largeur. */
+  .onglets li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

@@ -42,12 +42,12 @@ for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
     // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
     // Glossaire : page très longue, dont la capture pleine page prend du temps.
-    test.slow(/\/(exercices-application|exos-controle|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
+    test.slow(/\/(exercices-application|exos-controle|exos-bordel|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 
     // 0. Avant toute action : corrections fermées, indices masqués, et un clic
-    //    sur « Indice » n'affiche qu'un seul indice. Durée affichée sur les exos type contrôle.
+    //    sur « Indice » n'affiche qu'un seul indice. Durée affichée sur les exos type contrôle et bordel.
     for (const exo of await page.locator(EXO_SITE).all()) {
       await expect(exo.locator('details.correction')).not.toHaveAttribute('open', /.*/);
       await expect(exo.locator('.correction-contenu')).toBeHidden();
@@ -58,7 +58,7 @@ for (const url of liste) {
       await premierExo.locator('.btn-indice').click();
       await expect(premierExo.locator('.indice:visible')).toHaveCount(1);
     }
-    if (url.endsWith('/exos-controle/')) {
+    if (/\/exos-(controle|bordel)\/$/.test(url)) {
       for (const exo of await page.locator(EXO_SITE).all()) {
         await expect(exo.locator('.exo-meta')).toContainText('Durée estimée');
       }
@@ -418,6 +418,69 @@ test.describe('tri des exercices par difficulté', () => {
     await expect(page.locator(EXO_SITE).first()).toHaveAttribute('id', premierChapitre!);
     await page.reload();
     await expect(menu).toHaveValue('chapitre');
+  });
+});
+
+test.describe('onglet « Exos bordel »', () => {
+  // Chapitres de Première mobilisés par les exos qui mélangent les notions du contrôle.
+  const CHAPITRES_MELANGES = ['variables-aleatoires', 'second-degre', 'derivation', 'suites'];
+
+  for (const chapitre of CHAPITRES_MELANGES) {
+    test(`${chapitre} : cinquième onglet, exercices qui mêlent ce chapitre à d’autres`, async ({ page }) => {
+      await page.goto(`/premiere/maths/${chapitre}/`);
+      const onglets = page.locator('.onglets a');
+      expect((await onglets.allInnerTexts()).map((t) => t.trim())).toEqual([
+        'Cours',
+        'Fiche de révision',
+        'Exercices d’application',
+        'Exos type contrôle',
+        'Exos bordel',
+      ]);
+      await onglets.filter({ hasText: 'Exos bordel' }).click();
+      await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/exos-bordel/$`));
+      await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Exos bordel');
+      await expect(page.locator('.onglet-intro')).toContainText('Tout mélangé');
+
+      const titreChapitre = (await page.locator('h1').innerText()).trim();
+      const exos = page.locator(EXO_SITE);
+      expect(await exos.count()).toBeGreaterThanOrEqual(4);
+      for (const exo of await exos.all()) {
+        // Au moins deux chapitres mobilisés, dont celui de la page.
+        expect(await exo.locator('.exo-mobilises a').count()).toBeGreaterThanOrEqual(2);
+        await expect(exo.locator('.exo-mobilises')).toContainText(titreChapitre);
+        // Correction au format des exos type contrôle : démarche d'abord, « À retenir » à la fin.
+        const correction = exo.locator('.correction-contenu');
+        await expect(correction.locator('blockquote').first()).toContainText('Démarche');
+        await expect(correction).toContainText('À retenir');
+      }
+    });
+  }
+
+  test('les autres chapitres gardent quatre onglets, sans page « Exos bordel »', async ({ page }) => {
+    for (const url of ['/premiere/maths/trigonometrie/', '/terminale/maths/suites/', '/premiere/physique-chimie/quantite-de-matiere/']) {
+      await page.goto(url);
+      await expect(page.locator('.onglets li')).toHaveCount(4);
+      await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
+      const reponse = await page.goto(`${url}exos-bordel/`);
+      expect(reponse?.status(), url).toBe(404);
+    }
+  });
+
+  test('cinq onglets : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
+    await page.goto('/premiere/maths/suites/exos-bordel/');
+    const boites = await page
+      .locator('.onglets li')
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), largeur: r.width })));
+    expect(boites).toHaveLength(5);
+    if (info.project.name === 'ordinateur') {
+      expect(new Set(boites.map((b) => b.y)).size).toBe(1);
+    } else {
+      // Deux colonnes, puis « Exos bordel » seul sur la dernière ligne, en pleine largeur.
+      expect(boites[4].y).toBeGreaterThan(boites[3].y);
+      expect(boites[4].largeur).toBeGreaterThan(1.8 * boites[0].largeur);
+    }
+    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(debordement).toBeLessThanOrEqual(0);
   });
 });
 

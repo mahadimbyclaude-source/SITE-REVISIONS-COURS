@@ -1,5 +1,6 @@
 // Assemble les collections en chapitres : cours + fiche + exercices.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { ONGLETS } from './catalogue';
 
 export type Exercice = CollectionEntry<'exercices'>;
 
@@ -14,6 +15,11 @@ export interface Chapitre {
   fiche?: CollectionEntry<'fiches'>;
   application: Exercice[];
   controle: Exercice[];
+  /**
+   * Exos « bordel » qui mobilisent ce chapitre, quel que soit le dossier où ils sont rangés
+   * (même classe et même matière) : onglet « Exos bordel ».
+   */
+  bordel: Exercice[];
   /** Exercices personnalisés (créés dans l'éditeur admin) : page « Exercices personnalisés ». */
   perso: Exercice[];
 }
@@ -58,6 +64,18 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
         fiche: fiches.find((f) => cleChapitre(f.id) === cle),
         application: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'application'),
         controle: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'controle'),
+        bordel: exercices
+          .filter((e) => {
+            const lieu = decouperId(e.id);
+            return (
+              e.data.type === 'bordel' &&
+              !estExercicePerso(e) &&
+              lieu.classe === classe &&
+              lieu.matiere === matiere &&
+              (lieu.chapitre === chapitre || e.data.chapitres_mobilises.includes(chapitre))
+            );
+          })
+          .sort(trierExercices),
         perso: exos.filter(estExercicePerso),
       };
     })
@@ -77,6 +95,11 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
     c.numero = n;
   }
   return chapitres;
+}
+
+/** Onglets d'un chapitre : « Exos bordel » n'apparaît que s'il a au moins un exo mélangé. */
+export function ongletsDuChapitre(chapitre: Chapitre) {
+  return ONGLETS.filter((o) => o.id !== 'bordel' || chapitre.bordel.length > 0);
 }
 
 export async function chapitresDe(classe: string, matiere?: string) {

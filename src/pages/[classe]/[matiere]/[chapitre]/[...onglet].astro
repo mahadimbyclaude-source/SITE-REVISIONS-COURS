@@ -4,6 +4,8 @@
 //   /premiere/maths/second-degre/fiche/                  Fiche de révision
 //   /premiere/maths/second-degre/exercices-application/  Exercices d'application
 //   /premiere/maths/second-degre/exos-controle/          Exos type contrôle
+//   /premiere/maths/second-degre/exos-bordel/            Exos bordel (chapitres mélangés), si le
+//                                                        chapitre est mobilisé par au moins un exo bordel
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
@@ -15,7 +17,6 @@ import SelectionGlossaire from '../../../../components/SelectionGlossaire.astro'
 import Terme from '../../../../components/Terme.astro';
 import TriExercices from '../../../../components/TriExercices.astro';
 import {
-  ONGLETS,
   classeParSlug,
   matiereParSlug,
   urlChapitre,
@@ -23,13 +24,19 @@ import {
   urlMatiere,
   type Onglet,
 } from '../../../../lib/catalogue';
-import { slugifier, tousLesChapitres, type Chapitre, type Exercice as ExerciceEntree } from '../../../../lib/contenu';
+import {
+  ongletsDuChapitre,
+  slugifier,
+  tousLesChapitres,
+  type Chapitre,
+  type Exercice as ExerciceEntree,
+} from '../../../../lib/contenu';
 import { echapperHtml, rendreMarkdownEnLigne, rendreTitreAvecFormules } from '../../../../lib/markdown';
 
 export const getStaticPaths = (async () => {
   const chapitres = await tousLesChapitres();
   return chapitres.flatMap((chapitre) =>
-    ONGLETS.map((onglet) => ({
+    ongletsDuChapitre(chapitre).map((onglet) => ({
       params: {
         classe: chapitre.classe,
         matiere: chapitre.matiere,
@@ -90,7 +97,14 @@ const numeros = new Map(groupes.flatMap((g) => g.exos).map((e, i) => [e.id, i + 
 const titrePage = onglet.id === 'cours' ? chapitre.titre : `${chapitre.titre} — ${onglet.nom}`;
 const description =
   onglet.id === 'cours' ? chapitre.description : `${onglet.nom} : ${chapitre.titre} (${matiere.nom}, ${classe.nom}).`;
-const icones = { cours: 'cours', fiche: 'fiche', application: 'application', controle: 'controle' } as const;
+const onglets = ongletsDuChapitre(chapitre);
+const icones = {
+  cours: 'cours',
+  fiche: 'fiche',
+  application: 'application',
+  controle: 'controle',
+  bordel: 'melange',
+} as const;
 ---
 
 <Base titre={titrePage} description={description}>
@@ -111,7 +125,7 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
   <nav aria-label="Onglets du chapitre">
     <ul class="onglets">
       {
-        ONGLETS.map((o) => (
+        onglets.map((o) => (
           <li>
             <a
               href={urlChapitre(chapitre.classe, chapitre.matiere, chapitre.slug, o.id)}
@@ -235,6 +249,28 @@ const icones = { cours: 'cours', fiche: 'fiche', application: 'application', con
               </div>
             </div>
           )}
+        </>
+      )
+    }
+
+    {
+      onglet.id === 'bordel' && (
+        <>
+          <div class="onglet-intro" data-pagefind-ignore>
+            <p>
+              <strong>Tout mélangé, comme le jour du contrôle.</strong> Chaque exercice croise plusieurs
+              chapitres : à toi de reconnaître, question après question, quel outil utiliser.
+            </p>
+            <p>Chronomètre-toi avec la durée estimée et rédige entièrement avant de regarder la correction.</p>
+          </div>
+          <div data-tri-racine>
+            {chapitre.bordel.length > 1 && <TriExercices />}
+            <div class="exercices">
+              {chapitre.bordel.map((exo, i) => (
+                <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
+              ))}
+            </div>
+          </div>
         </>
       )
     }

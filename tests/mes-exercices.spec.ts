@@ -178,7 +178,8 @@ test('plusieurs chapitres : chapitres utilisés dans la liste admin et dans le f
   await expect(page.locator('article.exo')).toHaveCount(0);
   for (const chapitre of ['derivation', 'second-degre']) {
     await page.goto(`/premiere/maths/${chapitre}/exos-controle/`);
-    await expect(page.locator('.onglets li')).toHaveCount(4);
+    // Quatre onglets habituels + « Exos bordel » (chapitres du contrôle), et pas d'onglet perso.
+    await expect(page.locator('.onglets li')).toHaveCount(5);
     await expect(page.locator('article.exo[data-exercice-perso]')).toHaveCount(0);
   }
   expect(erreurs).toEqual([]);
