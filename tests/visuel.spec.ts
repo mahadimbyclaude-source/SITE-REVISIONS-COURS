@@ -421,6 +421,58 @@ test.describe('tri des exercices par difficulté', () => {
   });
 });
 
+test.describe('exercices faits', () => {
+  const progression = (page: Page) => page.locator('[data-progression]');
+
+  test('cocher un exercice : carte marquée, compteur à jour, choix retenu au rechargement', async ({ page }) => {
+    await page.goto('/premiere/maths/second-degre/exos-controle/');
+    const total = await page.locator(EXO_SITE).count();
+    await expect(progression(page)).toHaveText(`0 exercice fait sur ${total}`);
+
+    const exo = page.locator(EXO_SITE).nth(1);
+    const caseFait = page.getByRole('checkbox', { name: 'Fait : Exercice 2' });
+    await expect(caseFait).not.toBeChecked();
+    await caseFait.check();
+    await expect(exo).toHaveAttribute('data-fait', '');
+    await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
+    await page.getByRole('checkbox', { name: 'Fait : Exercice 3' }).check();
+    await expect(progression(page)).toHaveText(`2 exercices faits sur ${total}`);
+
+    // Le choix est retenu d'une visite à l'autre.
+    await page.reload();
+    await expect(caseFait).toBeChecked();
+    await expect(exo).toHaveAttribute('data-fait', '');
+    await expect(progression(page)).toHaveText(`2 exercices faits sur ${total}`);
+
+    // Décocher : la carte redevient normale.
+    await caseFait.uncheck();
+    await expect(exo).not.toHaveAttribute('data-fait');
+    await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
+
+    // Le tri par difficulté déplace les cartes sans perdre les coches.
+    await page.getByLabel('Trier les exercices').selectOption('difficile');
+    await expect(page.getByRole('checkbox', { name: 'Fait : Exercice 3' })).toBeChecked();
+    await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
+  });
+
+  test('un exercice coché l’est aussi sur les autres pages où il apparaît', async ({ page }) => {
+    // Exo bordel du dossier Dérivation, qui apparaît aussi dans les « Exos bordel » du second degré.
+    await page.goto('/premiere/maths/derivation/exos-bordel/');
+    await page.locator('#bdl-02-tangentes-parabole').getByRole('checkbox').check();
+
+    await page.goto('/premiere/maths/second-degre/exos-bordel/');
+    const exo = page.locator('#bdl-02-tangentes-parabole');
+    await expect(exo).toHaveAttribute('data-fait', '');
+    await expect(exo.getByRole('checkbox')).toBeChecked();
+    const total = await page.locator(EXO_SITE).count();
+    await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
+
+    // Tout coché : le compteur le dit.
+    for (const caseFait of await page.locator(`${EXO_SITE} input[data-exo-fait]`).all()) await caseFait.check();
+    await expect(progression(page)).toHaveText(`Tous les exercices sont faits (${total} sur ${total})`);
+  });
+});
+
 test.describe('onglet « Exos bordel »', () => {
   // Chapitres de Première mobilisés par les exos qui mélangent les notions du contrôle.
   const CHAPITRES_MELANGES = ['variables-aleatoires', 'second-degre', 'derivation', 'suites'];

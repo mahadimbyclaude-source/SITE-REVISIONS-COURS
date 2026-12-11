@@ -41,6 +41,11 @@ export interface CarteExercice {
   perso?: boolean;
   /** Lien « Une erreur dans cet exercice ? » (exercices du site). */
   lienRetourHtml?: string;
+  /**
+   * Identifiant de l'exercice pour la case « Fait » (exercices du site) : le même sur toutes
+   * les pages où l'exercice apparaît. Voir src/lib/exercices-faits.ts.
+   */
+  suivi?: string;
 }
 
 export function htmlExercice(c: CarteExercice) {
@@ -60,6 +65,12 @@ export function htmlExercice(c: CarteExercice) {
               : `<strong>${echapperHtml(m.titre)}</strong>`,
           )
           .join(' + ')}</span>`
+      : '',
+    // Case « Fait », cachée tant que le script ne l'a pas activée (jamais inutilisable).
+    c.suivi
+      ? `<label class="exo-fait" hidden data-pagefind-ignore="all">` +
+        `<input type="checkbox" data-exo-fait="${echapperHtml(c.suivi)}">` +
+        `<span>Fait<span class="sr-only"> : ${echapperHtml(c.libelle)}</span></span></label>`
       : '',
   ].join('');
 

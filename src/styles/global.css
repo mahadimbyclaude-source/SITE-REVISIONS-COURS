@@ -39,6 +39,11 @@
   --danger-bord: #b4232a;
   --danger-fort: #7f161b;
   --danger-fond: #fdf0f0;
+  /* Exercices faits (case « Fait » et compteur de progression). */
+  --vert: #1f8a4c;
+  --vert-texte: #176b3a;
+  --vert-fond: #e8f6ee;
+  --vert-bord: #9cd6b3;
   --ombre-defilement: rgb(11 31 58 / 0.18);
   --rayon: 12px;
   --rayon-petit: 8px;
@@ -80,6 +85,10 @@
   --danger-bord: #e06666;
   --danger-fort: #ffc2c2;
   --danger-fond: #3a1a1d;
+  --vert: #5cc98a;
+  --vert-texte: #8fe0b0;
+  --vert-fond: #14301f;
+  --vert-bord: #2f6e48;
   --ombre-defilement: rgb(0 0 0 / 0.55);
   --ombre: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
 }
@@ -850,6 +859,46 @@ a.carte:hover {
   outline: 3px solid var(--jaune-400);
   outline-offset: 0;
   border-color: var(--bleu-600);
+}
+
+/* Compteur « 3 exercices faits sur 8 » (ProgressionExercices.astro) */
+.progression-exos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--bleu-900);
+}
+
+.progression-exos[data-complet] {
+  color: var(--vert-texte);
+}
+
+.progression-barre {
+  flex: 1 1 8rem;
+  max-width: 14rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bleu-100);
+  overflow: hidden;
+}
+
+.progression-barre > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--vert);
+  transition: width 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progression-barre > span {
+    transition: none;
+  }
 }
 
 .chapitres-voisins {
@@ -1662,6 +1711,52 @@ details.bloc--demonstration[open] > summary {
 .exo-mobilises strong {
   color: var(--bleu-900);
   font-weight: 600;
+}
+
+/* Case « Fait » (src/lib/exercices-faits.ts) : poussée à droite de la ligne d'infos. */
+.exo-fait {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.2rem 0.75rem 0.2rem 0.55rem;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.exo-fait:hover {
+  border-color: var(--vert-bord);
+}
+
+.exo-fait input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--vert);
+  cursor: pointer;
+}
+
+.exo-fait:has(input:focus-visible) {
+  outline: 3px solid var(--jaune-400);
+  outline-offset: 2px;
+}
+
+.exo[data-fait] {
+  border-color: var(--vert-bord);
+}
+
+.exo[data-fait] .exo-entete {
+  background: var(--vert-fond);
+}
+
+.exo[data-fait] .exo-fait {
+  border-color: var(--vert-bord);
+  color: var(--vert-texte);
 }
 
 .exo-corps {

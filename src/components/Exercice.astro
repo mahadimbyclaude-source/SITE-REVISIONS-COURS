@@ -66,6 +66,7 @@ const html = htmlExercice({
     icone: 'drapeau',
     texte: 'Une erreur dans cet exercice ? Signale-la',
   }),
+  suivi: exo.id,
 });
 ---
 
@@ -73,5 +74,7 @@ const html = htmlExercice({
 
 <script>
   import { activerIndices } from '../lib/indices';
+  import { activerExercicesFaits } from '../lib/exercices-faits';
   activerIndices();
+  activerExercicesFaits();
 </script>

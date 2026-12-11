@@ -13,6 +13,7 @@ import Bloc from '../../../../components/Bloc.astro';
 import Exercice from '../../../../components/Exercice.astro';
 import Fil from '../../../../components/Fil.astro';
 import Icone from '../../../../components/Icone.astro';
+import ProgressionExercices from '../../../../components/ProgressionExercices.astro';
 import SelectionGlossaire from '../../../../components/SelectionGlossaire.astro';
 import Terme from '../../../../components/Terme.astro';
 import TriExercices from '../../../../components/TriExercices.astro';
@@ -197,6 +198,7 @@ const icones = {
             <p class="vide">Les exercices d’application de ce chapitre sont en préparation.</p>
           ) : (
             <div data-tri-racine>
+              <ProgressionExercices />
               {numeros.size > 1 && <TriExercices />}
               <ul class="notions" aria-label="Notions" data-notions data-pagefind-ignore>
                 {groupes.map((g) => (
@@ -241,6 +243,7 @@ const icones = {
             <p class="vide">Les exos type contrôle de ce chapitre sont en préparation.</p>
           ) : (
             <div data-tri-racine>
+              <ProgressionExercices />
               {chapitre.controle.length > 1 && <TriExercices />}
               <div class="exercices">
                 {chapitre.controle.map((exo, i) => (
@@ -264,6 +267,7 @@ const icones = {
             <p>Chronomètre-toi avec la durée estimée et rédige entièrement avant de regarder la correction.</p>
           </div>
           <div data-tri-racine>
+            <ProgressionExercices />
             {chapitre.bordel.length > 1 && <TriExercices />}
             <div class="exercices">
               {chapitre.bordel.map((exo, i) => (
