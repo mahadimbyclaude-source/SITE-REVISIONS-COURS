@@ -20,6 +20,8 @@ export interface Chapitre {
    * (même classe et même matière) : onglet « Exos bordel ».
    */
   bordel: Exercice[];
+  /** Exos « masochiste » (très difficiles) rangés dans le dossier du chapitre : onglet « Masochiste ». */
+  masochiste: Exercice[];
   /** Exercices personnalisés (créés dans l'éditeur admin) : page « Exercices personnalisés ». */
   perso: Exercice[];
 }
@@ -76,6 +78,7 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
             );
           })
           .sort(trierExercices),
+        masochiste: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'masochiste'),
         perso: exos.filter(estExercicePerso),
       };
     })
@@ -97,9 +100,16 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
   return chapitres;
 }
 
-/** Onglets d'un chapitre : « Exos bordel » n'apparaît que s'il a au moins un exo mélangé. */
+/**
+ * Onglets d'un chapitre : « Exos bordel » n'apparaît que s'il a au moins un exo mélangé,
+ * et « Masochiste » que s'il a au moins un exo masochiste.
+ */
 export function ongletsDuChapitre(chapitre: Chapitre) {
-  return ONGLETS.filter((o) => o.id !== 'bordel' || chapitre.bordel.length > 0);
+  return ONGLETS.filter(
+    (o) =>
+      (o.id !== 'bordel' || chapitre.bordel.length > 0) &&
+      (o.id !== 'masochiste' || chapitre.masochiste.length > 0),
+  );
 }
 
 export async function chapitresDe(classe: string, matiere?: string) {

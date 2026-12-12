@@ -473,6 +473,57 @@ test.describe('exercices faits', () => {
   });
 });
 
+// Chapitres qui ont un onglet « Masochiste » (exos très difficiles), ajoutés par lots.
+const CHAPITRES_MASOCHISTES = ['second-degre', 'suites', 'probabilites-conditionnelles'];
+
+test.describe('onglet « Masochiste »', () => {
+  for (const chapitre of CHAPITRES_MASOCHISTES) {
+    test(`${chapitre} : dernier onglet, que des exercices très difficiles`, async ({ page }) => {
+      await page.goto(`/premiere/maths/${chapitre}/`);
+      const onglets = page.locator('.onglets a');
+      await expect(onglets.last()).toHaveText('Masochiste');
+      await onglets.filter({ hasText: 'Masochiste' }).click();
+      await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/masochiste/$`));
+      await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Masochiste');
+      await expect(page.locator('.onglet-intro')).toContainText('Pour ceux qui aiment souffrir');
+
+      const exos = page.locator(EXO_SITE);
+      await expect(exos.first()).toBeVisible();
+      const total = await exos.count();
+      expect(total).toBeGreaterThanOrEqual(3);
+      await expect(page.locator('[data-progression]')).toHaveText(`0 exercice fait sur ${total}`);
+      for (const exo of await exos.all()) {
+        await expect(exo).toHaveAttribute('data-difficulte', '4');
+        await expect(exo.locator('.badge').first()).toContainText('Très difficile');
+        // Correction au format des exos type contrôle : démarche d'abord, « À retenir » à la fin.
+        const correction = exo.locator('.correction-contenu');
+        await expect(correction.locator('blockquote').first()).toContainText('Démarche');
+        await expect(correction).toContainText('À retenir');
+      }
+    });
+  }
+
+  test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
+    for (const url of ['/premiere/maths/derivation/', '/premiere/maths/trigonometrie/', '/terminale/maths/suites/']) {
+      await page.goto(url);
+      await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
+      const reponse = await page.goto(`${url}masochiste/`);
+      expect(reponse?.status(), url).toBe(404);
+    }
+  });
+
+  test('six onglets : une ligne sur ordinateur, trois lignes de deux sur téléphone', async ({ page }, info) => {
+    await page.goto('/premiere/maths/suites/masochiste/');
+    const boites = await page
+      .locator('.onglets li')
+      .evaluateAll((els) => els.map((e) => ({ y: Math.round(e.getBoundingClientRect().y) })));
+    expect(boites).toHaveLength(6);
+    expect(new Set(boites.map((b) => b.y)).size).toBe(info.project.name === 'ordinateur' ? 1 : 3);
+    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(debordement).toBeLessThanOrEqual(0);
+  });
+});
+
 test.describe('onglet « Exos bordel »', () => {
   // Chapitres de Première mobilisés par les exos qui mélangent les notions du contrôle.
   const CHAPITRES_MELANGES = ['variables-aleatoires', 'second-degre', 'derivation', 'suites'];
@@ -487,6 +538,7 @@ test.describe('onglet « Exos bordel »', () => {
         'Exercices d’application',
         'Exos type contrôle',
         'Exos bordel',
+        ...(CHAPITRES_MASOCHISTES.includes(chapitre) ? ['Masochiste'] : []),
       ]);
       await onglets.filter({ hasText: 'Exos bordel' }).click();
       await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/exos-bordel/$`));
@@ -519,7 +571,7 @@ test.describe('onglet « Exos bordel »', () => {
   });
 
   test('cinq onglets : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
-    await page.goto('/premiere/maths/suites/exos-bordel/');
+    await page.goto('/premiere/maths/variables-aleatoires/exos-bordel/');
     const boites = await page
       .locator('.onglets li')
       .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), largeur: r.width })));

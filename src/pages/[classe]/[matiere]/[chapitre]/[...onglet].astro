@@ -6,6 +6,8 @@
 //   /premiere/maths/second-degre/exos-controle/          Exos type contrôle
 //   /premiere/maths/second-degre/exos-bordel/            Exos bordel (chapitres mélangés), si le
 //                                                        chapitre est mobilisé par au moins un exo bordel
+//   /premiere/maths/second-degre/masochiste/             Masochiste (exos très difficiles), si le
+//                                                        chapitre a au moins un exo masochiste
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
@@ -105,6 +107,7 @@ const icones = {
   application: 'application',
   controle: 'controle',
   bordel: 'melange',
+  masochiste: 'flamme',
 } as const;
 ---
 
@@ -271,6 +274,32 @@ const icones = {
             {chapitre.bordel.length > 1 && <TriExercices />}
             <div class="exercices">
               {chapitre.bordel.map((exo, i) => (
+                <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
+              ))}
+            </div>
+          </div>
+        </>
+      )
+    }
+
+    {
+      onglet.id === 'masochiste' && (
+        <>
+          <div class="onglet-intro" data-pagefind-ignore>
+            <p>
+              <strong>Pour ceux qui aiment souffrir.</strong> Uniquement des exercices très difficiles,
+              mais tous faisables avec le cours : chaque question se ramène à une méthode du chapitre,
+              encore faut-il la reconnaître.
+            </p>
+            <p>
+              Garde le cours ouvert si besoin, accroche-toi avant de demander un indice, et rédige
+              entièrement avant de regarder la correction.
+            </p>
+          </div>
+          <div>
+            <ProgressionExercices />
+            <div class="exercices">
+              {chapitre.masochiste.map((exo, i) => (
                 <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
               ))}
             </div>

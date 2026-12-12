@@ -4,7 +4,8 @@
 //   cours.mdx              → onglet « Cours » (son frontmatter décrit le chapitre)
 //   fiche.mdx              → onglet « Fiche de révision »
 //   exercices/<nom>.md     → un fichier par exercice ; le champ `type` choisit l'onglet
-//                            (application, controle, ou bordel pour les exos qui mélangent les chapitres)
+//                            (application, controle, bordel pour les exos qui mélangent les chapitres,
+//                            ou masochiste pour les exos très difficiles du chapitre)
 //
 // Ajouter un chapitre = créer un dossier avec ces fichiers. Rien d'autre à modifier.
 import { defineCollection, z } from 'astro:content';
@@ -81,9 +82,18 @@ const exerciceBordel = exerciceControle.extend({
     .min(2, 'Exo bordel : il mélange au moins deux chapitres (slugs dans chapitres_mobilises).'),
 });
 
+// Exo « masochiste » : comme un exo type contrôle, mais toujours « Très difficile » (faisable
+// avec le cours, à condition de bien l'utiliser). Onglet « Masochiste » du chapitre.
+const exerciceMasochiste = exerciceControle.extend({
+  type: z.literal('masochiste'),
+  difficulte: z.literal('Très difficile', {
+    errorMap: () => ({ message: 'Exo masochiste : difficulté « Très difficile » uniquement.' }),
+  }),
+});
+
 const exercices = defineCollection({
   loader: glob({ pattern: '*/*/*/exercices/*.{md,mdx}', base: BASE, generateId: idDepuisChemin }),
-  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceBordel]),
+  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceBordel, exerciceMasochiste]),
 });
 
 export const collections = { cours, fiches, exercices };

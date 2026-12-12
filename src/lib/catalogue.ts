@@ -56,7 +56,7 @@ export const MATIERES: Matiere[] = [
   { slug: 'sciences-ingenieur', nom: 'Sciences de l’ingénieur', court: 'SI' },
 ];
 
-export type OngletId = 'cours' | 'fiche' | 'application' | 'controle' | 'bordel';
+export type OngletId = 'cours' | 'fiche' | 'application' | 'controle' | 'bordel' | 'masochiste';
 
 export interface Onglet {
   id: OngletId;
@@ -72,6 +72,8 @@ export const ONGLETS: Onglet[] = [
   { id: 'controle', slug: 'exos-controle', nom: 'Exos type contrôle' },
   // Seulement sur les chapitres mobilisés par au moins un exo « bordel » (voir ongletsDuChapitre).
   { id: 'bordel', slug: 'exos-bordel', nom: 'Exos bordel' },
+  // Seulement sur les chapitres qui ont au moins un exo « masochiste » (voir ongletsDuChapitre).
+  { id: 'masochiste', slug: 'masochiste', nom: 'Masochiste' },
 ];
 
 /**

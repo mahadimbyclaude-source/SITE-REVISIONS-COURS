@@ -749,7 +749,7 @@ a.carte:hover {
 
 .onglets {
   display: grid;
-  /* Autant de colonnes égales que d'onglets (4, ou 5 avec « Exos bordel »). */
+  /* Autant de colonnes égales que d'onglets (4 à 6 avec « Exos bordel » et « Masochiste »). */
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 0.35rem;

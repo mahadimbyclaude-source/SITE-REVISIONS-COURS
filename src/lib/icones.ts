@@ -13,6 +13,9 @@ export const CHEMINS_ICONES = {
     '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/>',
   // Deux flèches qui se croisent : onglet « Exos bordel » (notions mélangées).
   melange: '<path d="M3 7h4l10 10h4"/><path d="M3 17h4L17 7h4"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>',
+  // Une flamme : onglet « Masochiste » (exos très difficiles).
+  flamme:
+    '<path d="M12 3c.6 3.4 5 5.4 5 10.5a5 5 0 0 1-10 0c0-2.6 1.3-4.4 2.6-5.7.2 2 1.1 3.2 2.4 3.2 0-3.2-1.2-5.2 0-8Z"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   externe: '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
   sablier: '<path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/>',

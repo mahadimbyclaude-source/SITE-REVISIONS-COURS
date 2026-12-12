@@ -176,10 +176,13 @@ test('plusieurs chapitres : chapitres utilisés dans la liste admin et dans le f
   // Non publié : absent de la page publique et des chapitres.
   await page.goto('/premiere/maths/exercices-personnalises/');
   await expect(page.locator('article.exo')).toHaveCount(0);
-  for (const chapitre of ['derivation', 'second-degre']) {
+  for (const [chapitre, nombreOnglets] of [
+    ['derivation', 5],
+    ['second-degre', 6],
+  ] as const) {
     await page.goto(`/premiere/maths/${chapitre}/exos-controle/`);
-    // Quatre onglets habituels + « Exos bordel » (chapitres du contrôle), et pas d'onglet perso.
-    await expect(page.locator('.onglets li')).toHaveCount(5);
+    // Quatre onglets habituels + « Exos bordel » (+ « Masochiste » au second degré), et pas d'onglet perso.
+    await expect(page.locator('.onglets li')).toHaveCount(nombreOnglets);
     await expect(page.locator('article.exo[data-exercice-perso]')).toHaveCount(0);
   }
   expect(erreurs).toEqual([]);
