@@ -474,7 +474,14 @@ test.describe('exercices faits', () => {
 });
 
 // Chapitres qui ont un onglet « Masochiste » (exos très difficiles), ajoutés par lots.
-const CHAPITRES_MASOCHISTES = ['second-degre', 'suites', 'probabilites-conditionnelles'];
+const CHAPITRES_MASOCHISTES = [
+  'second-degre',
+  'suites',
+  'probabilites-conditionnelles',
+  'derivation',
+  'variables-aleatoires',
+  'exponentielle',
+];
 
 test.describe('onglet « Masochiste »', () => {
   for (const chapitre of CHAPITRES_MASOCHISTES) {
@@ -504,7 +511,7 @@ test.describe('onglet « Masochiste »', () => {
   }
 
   test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
-    for (const url of ['/premiere/maths/derivation/', '/premiere/maths/trigonometrie/', '/terminale/maths/suites/']) {
+    for (const url of ['/premiere/maths/produit-scalaire/', '/premiere/maths/trigonometrie/', '/terminale/maths/suites/']) {
       await page.goto(url);
       await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
       const reponse = await page.goto(`${url}masochiste/`);
@@ -519,6 +526,23 @@ test.describe('onglet « Masochiste »', () => {
       .evaluateAll((els) => els.map((e) => ({ y: Math.round(e.getBoundingClientRect().y) })));
     expect(boites).toHaveLength(6);
     expect(new Set(boites.map((b) => b.y)).size).toBe(info.project.name === 'ordinateur' ? 1 : 3);
+    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(debordement).toBeLessThanOrEqual(0);
+  });
+
+  test('cinq onglets (sans « Exos bordel ») : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
+    await page.goto('/premiere/maths/exponentielle/masochiste/');
+    const boites = await page
+      .locator('.onglets li')
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), largeur: r.width })));
+    expect(boites).toHaveLength(5);
+    if (info.project.name === 'ordinateur') {
+      expect(new Set(boites.map((b) => b.y)).size).toBe(1);
+    } else {
+      // Deux colonnes, puis « Masochiste » seul sur la dernière ligne, en pleine largeur.
+      expect(boites[4].y).toBeGreaterThan(boites[3].y);
+      expect(boites[4].largeur).toBeGreaterThan(1.8 * boites[0].largeur);
+    }
     const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(debordement).toBeLessThanOrEqual(0);
   });
@@ -568,23 +592,6 @@ test.describe('onglet « Exos bordel »', () => {
       const reponse = await page.goto(`${url}exos-bordel/`);
       expect(reponse?.status(), url).toBe(404);
     }
-  });
-
-  test('cinq onglets : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
-    await page.goto('/premiere/maths/variables-aleatoires/exos-bordel/');
-    const boites = await page
-      .locator('.onglets li')
-      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), largeur: r.width })));
-    expect(boites).toHaveLength(5);
-    if (info.project.name === 'ordinateur') {
-      expect(new Set(boites.map((b) => b.y)).size).toBe(1);
-    } else {
-      // Deux colonnes, puis « Exos bordel » seul sur la dernière ligne, en pleine largeur.
-      expect(boites[4].y).toBeGreaterThan(boites[3].y);
-      expect(boites[4].largeur).toBeGreaterThan(1.8 * boites[0].largeur);
-    }
-    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(debordement).toBeLessThanOrEqual(0);
   });
 });
 

@@ -177,11 +177,11 @@ test('plusieurs chapitres : chapitres utilisés dans la liste admin et dans le f
   await page.goto('/premiere/maths/exercices-personnalises/');
   await expect(page.locator('article.exo')).toHaveCount(0);
   for (const [chapitre, nombreOnglets] of [
-    ['derivation', 5],
-    ['second-degre', 6],
+    ['derivation', 6],
+    ['probabilites-conditionnelles', 5],
   ] as const) {
     await page.goto(`/premiere/maths/${chapitre}/exos-controle/`);
-    // Quatre onglets habituels + « Exos bordel » (+ « Masochiste » au second degré), et pas d'onglet perso.
+    // Quatre onglets habituels + « Exos bordel » et/ou « Masochiste », et pas d'onglet perso.
     await expect(page.locator('.onglets li')).toHaveCount(nombreOnglets);
     await expect(page.locator('article.exo[data-exercice-perso]')).toHaveCount(0);
   }
