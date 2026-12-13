@@ -481,6 +481,9 @@ const CHAPITRES_MASOCHISTES = [
   'derivation',
   'variables-aleatoires',
   'exponentielle',
+  'trigonometrie',
+  'produit-scalaire',
+  'variations-courbes',
 ];
 
 test.describe('onglet « Masochiste »', () => {
@@ -491,6 +494,8 @@ test.describe('onglet « Masochiste »', () => {
       await expect(onglets.last()).toHaveText('Masochiste');
       await onglets.filter({ hasText: 'Masochiste' }).click();
       await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/masochiste/$`));
+      // L'URL change avant la fin du chargement : on attend la page complète avant de compter les exos.
+      await page.waitForLoadState();
       await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Masochiste');
       await expect(page.locator('.onglet-intro')).toContainText('Pour ceux qui aiment souffrir');
 
@@ -511,7 +516,7 @@ test.describe('onglet « Masochiste »', () => {
   }
 
   test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
-    for (const url of ['/premiere/maths/produit-scalaire/', '/premiere/maths/trigonometrie/', '/terminale/maths/suites/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/suites/', '/terminale/maths/logarithme/']) {
       await page.goto(url);
       await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
       const reponse = await page.goto(`${url}masochiste/`);
@@ -566,6 +571,7 @@ test.describe('onglet « Exos bordel »', () => {
       ]);
       await onglets.filter({ hasText: 'Exos bordel' }).click();
       await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/exos-bordel/$`));
+      await page.waitForLoadState();
       await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Exos bordel');
       await expect(page.locator('.onglet-intro')).toContainText('Tout mélangé');
 
@@ -585,7 +591,7 @@ test.describe('onglet « Exos bordel »', () => {
   }
 
   test('les autres chapitres gardent quatre onglets, sans page « Exos bordel »', async ({ page }) => {
-    for (const url of ['/premiere/maths/trigonometrie/', '/terminale/maths/suites/', '/premiere/physique-chimie/quantite-de-matiere/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/suites/', '/premiere/physique-chimie/quantite-de-matiere/']) {
       await page.goto(url);
       await expect(page.locator('.onglets li')).toHaveCount(4);
       await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
