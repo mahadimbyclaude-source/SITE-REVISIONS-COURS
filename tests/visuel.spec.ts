@@ -475,25 +475,28 @@ test.describe('exercices faits', () => {
 
 // Chapitres qui ont un onglet « Masochiste » (exos très difficiles), ajoutés par lots.
 const CHAPITRES_MASOCHISTES = [
-  'second-degre',
-  'suites',
-  'probabilites-conditionnelles',
-  'derivation',
-  'variables-aleatoires',
-  'exponentielle',
-  'trigonometrie',
-  'produit-scalaire',
-  'variations-courbes',
+  'premiere/maths/second-degre',
+  'premiere/maths/suites',
+  'premiere/maths/probabilites-conditionnelles',
+  'premiere/maths/derivation',
+  'premiere/maths/variables-aleatoires',
+  'premiere/maths/exponentielle',
+  'premiere/maths/trigonometrie',
+  'premiere/maths/produit-scalaire',
+  'premiere/maths/variations-courbes',
+  'terminale/maths/suites',
+  'terminale/maths/limites-fonctions',
+  'terminale/maths/continuite',
 ];
 
 test.describe('onglet « Masochiste »', () => {
   for (const chapitre of CHAPITRES_MASOCHISTES) {
     test(`${chapitre} : dernier onglet, que des exercices très difficiles`, async ({ page }) => {
-      await page.goto(`/premiere/maths/${chapitre}/`);
+      await page.goto(`/${chapitre}/`);
       const onglets = page.locator('.onglets a');
       await expect(onglets.last()).toHaveText('Masochiste');
       await onglets.filter({ hasText: 'Masochiste' }).click();
-      await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/masochiste/$`));
+      await expect(page).toHaveURL(new RegExp(`/${chapitre}/masochiste/$`));
       // L'URL change avant la fin du chargement : on attend la page complète avant de compter les exos.
       await page.waitForLoadState();
       await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Masochiste');
@@ -516,7 +519,7 @@ test.describe('onglet « Masochiste »', () => {
   }
 
   test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/suites/', '/terminale/maths/logarithme/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/derivation-convexite/', '/terminale/maths/logarithme/']) {
       await page.goto(url);
       await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
       const reponse = await page.goto(`${url}masochiste/`);
@@ -567,7 +570,7 @@ test.describe('onglet « Exos bordel »', () => {
         'Exercices d’application',
         'Exos type contrôle',
         'Exos bordel',
-        ...(CHAPITRES_MASOCHISTES.includes(chapitre) ? ['Masochiste'] : []),
+        ...(CHAPITRES_MASOCHISTES.includes(`premiere/maths/${chapitre}`) ? ['Masochiste'] : []),
       ]);
       await onglets.filter({ hasText: 'Exos bordel' }).click();
       await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/exos-bordel/$`));
@@ -591,7 +594,7 @@ test.describe('onglet « Exos bordel »', () => {
   }
 
   test('les autres chapitres gardent quatre onglets, sans page « Exos bordel »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/suites/', '/premiere/physique-chimie/quantite-de-matiere/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/logarithme/', '/premiere/physique-chimie/quantite-de-matiere/']) {
       await page.goto(url);
       await expect(page.locator('.onglets li')).toHaveCount(4);
       await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
