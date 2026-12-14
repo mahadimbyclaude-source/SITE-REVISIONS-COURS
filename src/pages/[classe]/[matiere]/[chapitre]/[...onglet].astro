@@ -158,6 +158,7 @@ const icones = {
     {
       onglet.id === 'cours' && Contenu && (
         <>
+          <BoutonPdf chapitre={chapitre} categorie="cours" />
           {sommaire.length > 2 && (
             <details class="sommaire" data-pagefind-ignore>
               <summary>Sommaire du cours</summary>

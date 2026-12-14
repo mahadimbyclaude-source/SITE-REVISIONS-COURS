@@ -1,5 +1,5 @@
-// Vérifie, à la fin de « npm run build » (donc aussi sur Cloudflare), que chaque PDF d'exercices
-// existe et correspond aux exercices et à la mise en page actuels. Sinon le build échoue :
+// Vérifie, à la fin de « npm run build » (donc aussi sur Cloudflare), que chaque PDF
+// existe et correspond au contenu (cours, exercices) et à la mise en page actuels. Sinon le build échoue :
 // « npm run pdf » régénère les PDF qui ne sont plus à jour (voir scripts/generer-pdf.mjs).
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -24,10 +24,10 @@ for (const cle of Object.keys(manifeste)) {
 
 if (problemes.length > 0) {
   console.error(
-    `✗ PDF d'exercices : ${problemes.length} problème(s). Lance « npm run pdf » pour les régénérer.\n- ` +
+    `✗ PDF : ${problemes.length} problème(s). Lance « npm run pdf » pour les régénérer.\n- ` +
       problemes.slice(0, 40).join('\n- ') +
       (problemes.length > 40 ? `\n- … et ${problemes.length - 40} autres` : ''),
   );
   process.exit(1);
 }
-console.log(`✓ PDF : ${attendus.length} PDF d'exercices à jour.`);
+console.log(`✓ PDF : ${attendus.length} PDF à jour.`);

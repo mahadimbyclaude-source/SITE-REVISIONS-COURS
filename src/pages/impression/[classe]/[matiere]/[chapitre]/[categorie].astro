@@ -1,9 +1,11 @@
 ---
-// Pages à imprimer en PDF : une par chapitre et par catégorie d'exercices non vide.
+// Pages à imprimer en PDF : le cours de chaque chapitre, et chaque catégorie d'exercices non vide.
+//   /impression/terminale/maths/logarithme/cours/
 //   /impression/terminale/maths/logarithme/application/
 // Elles n'existent que pendant la génération des PDF (scripts/generer-pdf.mjs lance le serveur
 // avec PDF_IMPRESSION=1) : le site publié ne contient que les PDF (public/pdf/).
 import type { GetStaticPaths } from 'astro';
+import CoursPdf from '../../../../../components/CoursPdf.astro';
 import FeuillePdf from '../../../../../components/FeuillePdf.astro';
 import Pdf from '../../../../../layouts/Pdf.astro';
 import { tousLesChapitres, type Chapitre } from '../../../../../lib/contenu';
@@ -14,7 +16,7 @@ export const getStaticPaths = (async () => {
   const chapitres = await tousLesChapitres();
   return chapitres.flatMap((chapitre) =>
     (Object.keys(CATEGORIES_PDF) as CategoriePdf[])
-      .filter((categorie) => chapitre[categorie].length > 0)
+      .filter((categorie) => categorie === 'cours' || chapitre[categorie].length > 0)
       .map((categorie) => ({
         params: { classe: chapitre.classe, matiere: chapitre.matiere, chapitre: chapitre.slug, categorie },
         props: { cle: `${chapitre.classe}/${chapitre.matiere}/${chapitre.slug}`, categorie },
@@ -30,5 +32,11 @@ const nom = CATEGORIES_PDF[categorie].nom;
 ---
 
 <Pdf titre={`${chapitre.titre} — ${nom}`} pied={`${chapitre.titre} · ${nom}`}>
-  <FeuillePdf chapitre={chapitre} categorie={categorie} exos={chapitre[categorie]} chapitres={voisins} />
+  {
+    categorie === 'cours' ? (
+      <CoursPdf chapitre={chapitre} />
+    ) : (
+      <FeuillePdf chapitre={chapitre} categorie={categorie} exos={chapitre[categorie]} chapitres={voisins} />
+    )
+  }
 </Pdf>

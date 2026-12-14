@@ -5,11 +5,11 @@
 import { DIFFICULTES, classeParSlug, formaterDuree, matiereParSlug } from '../lib/catalogue';
 import { nommerChapitresMobilises, type Chapitre, type Exercice } from '../lib/contenu';
 import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
-import { CATEGORIES_PDF, type CategoriePdf } from '../lib/pdf';
+import { CATEGORIES_PDF, type CategorieExos } from '../lib/pdf';
 
 interface Props {
   chapitre: Chapitre;
-  categorie: CategoriePdf;
+  categorie: CategorieExos;
   exos: Exercice[];
   /** Chapitres de la même classe et matière, pour nommer les chapitres mobilisés. */
   chapitres: Chapitre[];

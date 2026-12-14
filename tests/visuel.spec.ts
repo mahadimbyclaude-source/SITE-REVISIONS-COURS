@@ -766,8 +766,10 @@ test.describe('thème sombre', () => {
   });
 });
 
-test.describe('PDF des exercices', () => {
+test.describe('PDF des cours et des exercices', () => {
   const ONGLETS_PDF = [
+    { url: '/terminale/maths/logarithme/', pdf: '/pdf/terminale/maths/logarithme/cours.pdf' },
+    { url: '/premiere/physique-chimie/quantite-de-matiere/', pdf: '/pdf/premiere/physique-chimie/quantite-de-matiere/cours.pdf' },
     { url: '/premiere/maths/second-degre/exercices-application/', pdf: '/pdf/premiere/maths/second-degre/exercices-application.pdf' },
     { url: '/terminale/maths/logarithme/exos-controle/', pdf: '/pdf/terminale/maths/logarithme/exos-controle.pdf' },
     { url: '/terminale/maths/logarithme/masochiste/', pdf: '/pdf/terminale/maths/logarithme/masochiste.pdf' },
@@ -777,7 +779,7 @@ test.describe('PDF des exercices', () => {
   for (const { url, pdf } of ONGLETS_PDF) {
     test(`${url} : bouton « Télécharger en PDF »`, async ({ page, request }) => {
       await page.goto(url);
-      const lien = page.locator('.onglet-intro a[data-pdf]');
+      const lien = page.locator('a[data-pdf]');
       await expect(lien).toBeVisible();
       await expect(lien).toHaveText('Télécharger en PDF');
       await expect(lien).toHaveAttribute('href', pdf);
@@ -790,18 +792,24 @@ test.describe('PDF des exercices', () => {
     });
   }
 
-  test('chaque onglet d’exercices non vide propose son PDF', () => {
+  test('chaque cours et chaque onglet d’exercices non vide propose son PDF', () => {
+    const lire = (url: string) => readFileSync(path.join(DIST, url, 'index.html'), 'utf8');
+    const cours = pages().filter(
+      (p) => /^\/[^/]+\/[^/]+\/[^/]+\/$/.test(p) && lire(p).includes('aria-label="Onglets du chapitre"'),
+    );
+    expect(cours.length).toBeGreaterThan(40);
+    for (const url of cours) expect(lire(url), url).toContain('data-pdf');
     const onglets = pages().filter((p) => /\/(exercices-application|exos-controle|masochiste)\/$/.test(p));
     expect(onglets.length).toBeGreaterThan(80);
     for (const url of onglets) {
-      const html = readFileSync(path.join(DIST, url, 'index.html'), 'utf8');
+      const html = lire(url);
       if (!/<article class="exo[ "]/.test(html)) continue;
       expect(html, url).toContain('data-pdf');
     }
   });
 
-  test('pas de bouton PDF sur le cours, la fiche ni les exos bordel', async ({ page }) => {
-    for (const url of ['/premiere/maths/suites/', '/premiere/maths/suites/fiche/', '/premiere/maths/suites/exos-bordel/']) {
+  test('pas de bouton PDF sur la fiche ni les exos bordel', async ({ page }) => {
+    for (const url of ['/premiere/maths/suites/fiche/', '/premiere/maths/suites/exos-bordel/']) {
       await page.goto(url);
       await expect(page.locator('a[data-pdf]'), url).toHaveCount(0);
     }

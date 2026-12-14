@@ -6,6 +6,7 @@
 // dans le .mdx du cours. La légende peut contenir des formules ($…$) : dans un fichier .astro,
 // l'écrire avec String.raw, sinon les barres obliques inverses (\mathrm…) disparaissent.
 // Le texte écrit dans le dessin n'est pas indexé par la recherche : la légende, elle, l'est.
+import '../styles/schemas.css';
 import { rendreMarkdownEnLigne } from '../lib/markdown';
 
 interface Props {

@@ -25,6 +25,12 @@ const { titre, pied } = Astro.props;
     <script is:inline>
       // Une formule centrée plus large que la page est réduite pour tenir dans la largeur
       // (sur papier, elle ne peut pas défiler). Mesure faite une fois les polices KaTeX chargées.
+      // Démonstrations du cours dépliées ; liens internes du site rendus en texte simple
+      // (dans le PDF, ils pointeraient vers le serveur local qui a servi à l'imprimer).
+      for (const details of document.querySelectorAll('details')) details.open = true;
+      for (const lien of document.querySelectorAll('a[href]')) {
+        if (!/^https?:\/\//.test(lien.getAttribute('href')) || lien.host === location.host) lien.removeAttribute('href');
+      }
       addEventListener('load', async () => {
         await document.fonts.ready;
         for (const bloc of document.querySelectorAll('.katex-display')) {
@@ -36,6 +42,11 @@ const { titre, pied } = Astro.props;
             const taille = parseFloat(getComputedStyle(formule).fontSize);
             formule.style.fontSize = `${Math.floor(((taille * dispo * 0.98) / largeur) * 10) / 10}px`;
           }
+        }
+        // Même chose pour un tableau trop large.
+        for (const tableau of document.querySelectorAll('.pdf-texte table')) {
+          const dispo = tableau.parentElement.clientWidth;
+          if (tableau.scrollWidth > dispo) tableau.style.zoom = String(Math.floor((dispo / tableau.scrollWidth) * 100) / 100);
         }
         document.documentElement.dataset.pret = 'oui';
       });

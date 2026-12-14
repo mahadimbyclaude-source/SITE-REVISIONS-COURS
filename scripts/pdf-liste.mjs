@@ -1,10 +1,11 @@
-// Liste des PDF d'exercices attendus (un par chapitre et par catégorie non vide), avec l'empreinte
-// de tout ce qui les produit. Partagé par scripts/generer-pdf.mjs et scripts/verifier-pdf.mjs.
-// Même règles que src/lib/contenu.ts : exercices du dossier du chapitre, sans les exercices perso.
+// Liste des PDF attendus (le cours de chaque chapitre, et chaque catégorie d'exercices non vide),
+// avec l'empreinte de tout ce qui les produit. Partagé par scripts/generer-pdf.mjs et
+// scripts/verifier-pdf.mjs. Même règles que src/lib/contenu.ts : exercices du dossier du
+// chapitre, sans les exercices perso.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
@@ -13,21 +14,32 @@ export const DOSSIER_PDF = join(RACINE, 'public', 'pdf');
 export const MANIFESTE = join(RACINE, 'src', 'data', 'pdf.json');
 const CHAPITRES = join(RACINE, 'src', 'content', 'chapitres');
 
-/** Catégories et segment d'URL (le même que celui de l'onglet, voir src/lib/catalogue.ts). */
+/** Catégories et nom du fichier PDF (le même que l'onglet, voir src/lib/pdf.ts). */
 export const CATEGORIES = [
+  { id: 'cours', slug: 'cours' },
   { id: 'application', slug: 'exercices-application' },
   { id: 'controle', slug: 'exos-controle' },
   { id: 'masochiste', slug: 'masochiste' },
 ];
 
-// Mise en page : modifier un de ces fichiers régénère tous les PDF.
-const MISE_EN_PAGE = [
-  'src/components/FeuillePdf.astro',
+// Mise en page : modifier un de ces fichiers régénère les PDF concernés.
+const MISE_EN_PAGE_COMMUNE = [
   'src/layouts/Pdf.astro',
   'src/styles/pdf.css',
   'src/lib/pdf.ts',
   'src/pages/impression/[classe]/[matiere]/[chapitre]/[categorie].astro',
   'scripts/generer-pdf.mjs',
+];
+const MISE_EN_PAGE_EXERCICES = ['src/components/FeuillePdf.astro'];
+// Le cours utilise aussi les encadrés, les mots du glossaire et les schémas (dessins importés
+// par le .mdx, ajoutés à l'empreinte de chaque cours).
+const MISE_EN_PAGE_COURS = [
+  'src/components/CoursPdf.astro',
+  'src/components/Bloc.astro',
+  'src/components/Terme.astro',
+  'src/components/Schema.astro',
+  'src/styles/schemas.css',
+  'src/data/glossaire.yaml',
 ];
 
 // Fins de ligne normalisées : même empreinte sous Windows et sur le serveur de Cloudflare.
@@ -41,6 +53,20 @@ const dossiers = async (chemin) =>
         .sort()
     : [];
 
+/** Fichiers importés (chemins relatifs), récursivement : schémas d'un cours et leurs outils. */
+async function importsRelatifs(fichier, vus = new Set()) {
+  const texte = await lire(fichier);
+  for (const [, chemin] of texte.matchAll(/^import\s+(?:[\w{}\s,*]+\s+from\s+)?'(\.[^']+)';/gm)) {
+    const base = resolve(dirname(fichier), chemin);
+    const cible = ['', '.ts', '.mjs', '.js', '.astro'].map((ext) => base + ext).find((c) => existsSync(c) && !c.endsWith('.css'));
+    if (cible && !vus.has(cible)) {
+      vus.add(cible);
+      await importsRelatifs(cible, vus);
+    }
+  }
+  return vus;
+}
+
 function frontmatter(texte) {
   const m = texte.match(/^---\n([\s\S]*?)\n---/);
   return m ? (yaml.load(m[1]) ?? {}) : {};
@@ -48,9 +74,16 @@ function frontmatter(texte) {
 
 /** [{ cle, fichier, url, empreinte }] : cle = « classe/matiere/chapitre/slug-de-categorie ». */
 export async function pdfAttendus() {
-  const miseEnPage = createHash('sha256');
-  for (const f of MISE_EN_PAGE) miseEnPage.update(`${f}\n${await lire(join(RACINE, f))}\n`);
-  const empreinteMiseEnPage = miseEnPage.digest('hex');
+  const empreinteFichiers = async (fichiers) => {
+    const h = createHash('sha256');
+    for (const f of fichiers) h.update(`${f}\n${await lire(join(RACINE, f))}\n`);
+    return h.digest('hex');
+  };
+  const commune = await empreinteFichiers(MISE_EN_PAGE_COMMUNE);
+  const miseEnPage = {
+    cours: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_COURS)}`,
+    exercices: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_EXERCICES)}`,
+  };
 
   const attendus = [];
   for (const classe of await dossiers(CHAPITRES)) {
@@ -61,8 +94,9 @@ export async function pdfAttendus() {
         const dossier = join(CHAPITRES, classe, matiere, slug);
         const cours = ['cours.mdx', 'cours.md'].map((n) => join(dossier, n)).find(existsSync);
         if (!cours) continue;
-        const { titre, ordre } = frontmatter(await lire(cours));
-        chapitres.push({ slug, dossier, titre, ordre });
+        const texteCours = await lire(cours);
+        const { titre, ordre } = frontmatter(texteCours);
+        chapitres.push({ slug, dossier, titre, ordre, cours, texteCours });
       }
       chapitres.sort((a, b) => a.ordre - b.ordre);
       // Les titres des chapitres apparaissent aussi dans « Chapitres mobilisés ».
@@ -78,11 +112,18 @@ export async function pdfAttendus() {
             exos.push({ nom, texte, type: texte.match(/^type:\s*(\S+)\s*$/m)?.[1] });
           }
         }
+        // Cours : le .mdx, les schémas qu'il importe et leurs outils (repères, fractions…).
+        const coursEtSchemas = [{ nom: 'cours', texte: chapitre.texteCours }];
+        for (const fichier of [...(await importsRelatifs(chapitre.cours))].sort()) {
+          coursEtSchemas.push({ nom: relative(RACINE, fichier).replace(/\\/g, '/'), texte: await lire(fichier) });
+        }
+
         for (const categorie of CATEGORIES) {
-          const fichiers = exos.filter((e) => e.type === categorie.id);
+          const fichiers = categorie.id === 'cours' ? coursEtSchemas : exos.filter((e) => e.type === categorie.id);
           if (fichiers.length === 0) continue;
           const empreinte = createHash('sha256');
-          empreinte.update(`${empreinteMiseEnPage}\n${titres}\n${chapitre.slug}|${chapitre.titre}|${i + 1}\n`);
+          const mise = categorie.id === 'cours' ? miseEnPage.cours : miseEnPage.exercices;
+          empreinte.update(`${mise}\n${titres}\n${chapitre.slug}|${chapitre.titre}|${i + 1}\n`);
           for (const e of fichiers) empreinte.update(`${e.nom}\n${e.texte}\n`);
           const cle = `${classe}/${matiere}/${chapitre.slug}/${categorie.slug}`;
           attendus.push({

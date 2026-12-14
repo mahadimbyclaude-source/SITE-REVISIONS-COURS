@@ -1,4 +1,4 @@
-// Génère les PDF d'exercices (un par chapitre et par catégorie) dans public/pdf/ et met à jour
+// Génère les PDF des chapitres (le cours, et chaque catégorie d'exercices) dans public/pdf/ et met à jour
 // le manifeste src/data/pdf.json (empreinte et nombre de pages).
 //
 //   npm run pdf                                  refait seulement les PDF qui ne sont plus à jour
@@ -48,7 +48,7 @@ async function ecrireManifeste() {
 
 if (aFaire.length === 0) {
   await ecrireManifeste();
-  console.log(`✓ Les ${attendus.length} PDF d'exercices sont à jour.`);
+  console.log(`✓ Les ${attendus.length} PDF sont à jour.`);
   process.exit(0);
 }
 
@@ -133,6 +133,6 @@ if (echecs > 0) {
   process.exit(1);
 }
 const aJour = attendus.filter((a) => manifeste[a.cle]?.empreinte === a.empreinte && existsSync(a.fichier)).length;
-console.log(`✓ ${faits} PDF générés ; ${aJour} PDF d'exercices à jour sur ${attendus.length}.`);
+console.log(`✓ ${faits} PDF générés ; ${aJour} PDF à jour sur ${attendus.length}.`);
 // Le serveur Astro peut garder des processus ouverts : on termine explicitement.
 process.exit(0);
