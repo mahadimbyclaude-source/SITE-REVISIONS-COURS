@@ -1,0 +1,34 @@
+---
+// Pages à imprimer en PDF : une par chapitre et par catégorie d'exercices non vide.
+//   /impression/terminale/maths/logarithme/application/
+// Elles n'existent que pendant la génération des PDF (scripts/generer-pdf.mjs lance le serveur
+// avec PDF_IMPRESSION=1) : le site publié ne contient que les PDF (public/pdf/).
+import type { GetStaticPaths } from 'astro';
+import FeuillePdf from '../../../../../components/FeuillePdf.astro';
+import Pdf from '../../../../../layouts/Pdf.astro';
+import { tousLesChapitres, type Chapitre } from '../../../../../lib/contenu';
+import { CATEGORIES_PDF, type CategoriePdf } from '../../../../../lib/pdf';
+
+export const getStaticPaths = (async () => {
+  if (process.env.PDF_IMPRESSION !== '1') return [];
+  const chapitres = await tousLesChapitres();
+  return chapitres.flatMap((chapitre) =>
+    (Object.keys(CATEGORIES_PDF) as CategoriePdf[])
+      .filter((categorie) => chapitre[categorie].length > 0)
+      .map((categorie) => ({
+        params: { classe: chapitre.classe, matiere: chapitre.matiere, chapitre: chapitre.slug, categorie },
+        props: { cle: `${chapitre.classe}/${chapitre.matiere}/${chapitre.slug}`, categorie },
+      })),
+  );
+}) satisfies GetStaticPaths;
+
+const { cle, categorie } = Astro.props as { cle: string; categorie: CategoriePdf };
+const tous = await tousLesChapitres();
+const chapitre = tous.find((c) => `${c.classe}/${c.matiere}/${c.slug}` === cle) as Chapitre;
+const voisins = tous.filter((c) => c.classe === chapitre.classe && c.matiere === chapitre.matiere);
+const nom = CATEGORIES_PDF[categorie].nom;
+---
+
+<Pdf titre={`${chapitre.titre} — ${nom}`} pied={`${chapitre.titre} · ${nom}`}>
+  <FeuillePdf chapitre={chapitre} categorie={categorie} exos={chapitre[categorie]} chapitres={voisins} />
+</Pdf>

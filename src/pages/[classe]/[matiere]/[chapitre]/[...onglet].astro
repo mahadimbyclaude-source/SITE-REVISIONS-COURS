@@ -12,6 +12,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
 import Bloc from '../../../../components/Bloc.astro';
+import BoutonPdf from '../../../../components/BoutonPdf.astro';
 import Exercice from '../../../../components/Exercice.astro';
 import Fil from '../../../../components/Fil.astro';
 import Icone from '../../../../components/Icone.astro';
@@ -196,6 +197,7 @@ const icones = {
               t’entraîner sur une seule méthode du chapitre.
             </p>
             <p>Cherche d’abord seul, puis demande un indice, et seulement ensuite la correction.</p>
+            <BoutonPdf chapitre={chapitre} categorie="application" />
           </div>
           {groupes.length === 0 ? (
             <p class="vide">Les exercices d’application de ce chapitre sont en préparation.</p>
@@ -241,6 +243,7 @@ const icones = {
               chapitre et des notions des chapitres précédents.
             </p>
             <p>Chronomètre-toi avec la durée estimée et rédige entièrement avant de regarder la correction.</p>
+            <BoutonPdf chapitre={chapitre} categorie="controle" />
           </div>
           {chapitre.controle.length === 0 ? (
             <p class="vide">Les exos type contrôle de ce chapitre sont en préparation.</p>
@@ -295,6 +298,7 @@ const icones = {
               Garde le cours ouvert si besoin, accroche-toi avant de demander un indice, et rédige
               entièrement avant de regarder la correction.
             </p>
+            <BoutonPdf chapitre={chapitre} categorie="masochiste" />
           </div>
           <div>
             <ProgressionExercices />

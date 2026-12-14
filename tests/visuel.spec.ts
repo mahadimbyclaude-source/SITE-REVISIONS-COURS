@@ -3,7 +3,7 @@
 // On vérifie qu'aucune formule ne s'affiche en LaTeX brut, que KaTeX a bien rendu
 // chaque formule, que rien ne déborde horizontalement, puis on enregistre une capture
 // pleine page dans test-results/captures/ pour relecture.
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { FORMULAIRE_RETOURS } from '../src/lib/catalogue';
@@ -763,5 +763,52 @@ test.describe('thème sombre', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await fondPage(page)).toBe('rgb(14, 22, 34)');
+  });
+});
+
+test.describe('PDF des exercices', () => {
+  const ONGLETS_PDF = [
+    { url: '/premiere/maths/second-degre/exercices-application/', pdf: '/pdf/premiere/maths/second-degre/exercices-application.pdf' },
+    { url: '/terminale/maths/logarithme/exos-controle/', pdf: '/pdf/terminale/maths/logarithme/exos-controle.pdf' },
+    { url: '/terminale/maths/logarithme/masochiste/', pdf: '/pdf/terminale/maths/logarithme/masochiste.pdf' },
+    { url: '/premiere/physique-chimie/dosages/exos-controle/', pdf: '/pdf/premiere/physique-chimie/dosages/exos-controle.pdf' },
+  ];
+
+  for (const { url, pdf } of ONGLETS_PDF) {
+    test(`${url} : bouton « Télécharger en PDF »`, async ({ page, request }) => {
+      await page.goto(url);
+      const lien = page.locator('.onglet-intro a[data-pdf]');
+      await expect(lien).toBeVisible();
+      await expect(lien).toHaveText('Télécharger en PDF');
+      await expect(lien).toHaveAttribute('href', pdf);
+      await expect(lien).toHaveAttribute('download', / - .+\.pdf$/);
+      await expect(page.locator('.onglet-pdf')).toContainText(/\d+ pages à imprimer/);
+      const reponse = await request.get(pdf);
+      expect(reponse.status()).toBe(200);
+      expect(reponse.headers()['content-type']).toContain('application/pdf');
+      expect((await reponse.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+  }
+
+  test('chaque onglet d’exercices non vide propose son PDF', () => {
+    const onglets = pages().filter((p) => /\/(exercices-application|exos-controle|masochiste)\/$/.test(p));
+    expect(onglets.length).toBeGreaterThan(80);
+    for (const url of onglets) {
+      const html = readFileSync(path.join(DIST, url, 'index.html'), 'utf8');
+      if (!/<article class="exo[ "]/.test(html)) continue;
+      expect(html, url).toContain('data-pdf');
+    }
+  });
+
+  test('pas de bouton PDF sur le cours, la fiche ni les exos bordel', async ({ page }) => {
+    for (const url of ['/premiere/maths/suites/', '/premiere/maths/suites/fiche/', '/premiere/maths/suites/exos-bordel/']) {
+      await page.goto(url);
+      await expect(page.locator('a[data-pdf]'), url).toHaveCount(0);
+    }
+  });
+
+  test('les pages d’impression ne sont pas publiées', async ({ page }) => {
+    const reponse = await page.goto('/impression/terminale/maths/logarithme/masochiste/');
+    expect(reponse?.status()).toBe(404);
   });
 });

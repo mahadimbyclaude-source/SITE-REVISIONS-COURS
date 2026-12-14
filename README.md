@@ -10,9 +10,10 @@ Site statique de révisions de spécialité (lycée général) : cours, fiche de
 | --- | --- |
 | `npm install` | Installe les dépendances (Node 20.3 minimum, Node 22 conseillé) |
 | `npm run dev` | Serveur de développement sur <http://localhost:4321> (la recherche n’y fonctionne pas) |
-| `npm run build` | Construit le site dans `dist/`, crée l’index de recherche, puis vérifie toutes les formules |
+| `npm run build` | Construit le site dans `dist/`, crée l’index de recherche, puis vérifie toutes les formules et les PDF |
 | `npm run preview` | Sert le site construit, recherche comprise |
 | `npm run test:visuel` | Test visuel dans un vrai navigateur (après `npm run build`) |
+| `npm run pdf` | Régénère les PDF d’exercices qui ne sont plus à jour (à lancer après toute modification d’exercice) |
 
 ## Ajouter du contenu
 
@@ -96,10 +97,19 @@ Ces règles sont vérifiées au build : un exercice d’application « Difficile
 
 1. **`scripts/verifier-formules.mjs`** (lancé à la fin de `npm run build`, donc aussi sur Cloudflare) : parcourt chaque page de `dist/` et échoue s’il trouve une erreur KaTeX, du LaTeX brut visible (`$`, `\frac`…), une fraction écrite avec `/`, un nombre décimal avec un point, ou un indice/une correction indexé par la recherche. Un site avec une formule cassée n’est donc jamais déployé.
 2. **`tests/visuel.spec.ts`** (Playwright) : ouvre chaque page en format téléphone et ordinateur, déplie tous les indices et corrections, vérifie le rendu KaTeX, l’absence de LaTeX brut et de débordement horizontal, teste la recherche, puis enregistre des captures pleine page dans `test-results/captures/`. Sous Windows, il utilise Microsoft Edge déjà installé ; ailleurs : `PW_CHANNEL=chrome npm run test:visuel` ou `npx playwright install chromium`.
+3. **`scripts/verifier-pdf.mjs`** (aussi à la fin de `npm run build`) : échoue si un PDF d’exercices manque ou n’est plus à jour (voir *PDF des exercices*).
 
 ## Recherche
 
 Pagefind indexe uniquement le contenu des onglets de chapitre (cours, fiche, énoncés). Les **indices et corrections ne sont pas indexés**. Chaque résultat affiche le chapitre, l’onglet et un extrait dont les formules sont rendues par KaTeX. Raccourcis : `/` ou `Ctrl+K`.
+
+## PDF des exercices
+
+Chaque onglet *Exercices d’application*, *Exos type contrôle* et *Masochiste* propose un bouton **Télécharger en PDF** : un PDF A4 par chapitre et par catégorie, avec tous les énoncés puis tous les corrigés (sans les indices). Les *Exos bordel* n’ont pas de PDF.
+
+- Les PDF sont rangés dans `public/pdf/<classe>/<matière>/<chapitre>/<onglet>.pdf` et **versionnés** : le serveur de build de Cloudflare n’a pas de navigateur pour les fabriquer.
+- `npm run pdf` les génère sur l’ordinateur (Microsoft Edge sous Windows) : il lance un serveur Astro avec `PDF_IMPRESSION=1`, qui ajoute les pages `/impression/…` (mise en page : `src/components/FeuillePdf.astro`, `src/layouts/Pdf.astro`, `src/styles/pdf.css`), puis les imprime. Seuls les PDF dont les exercices ou la mise en page ont changé sont refaits (`npm run pdf -- --tout` pour tout refaire).
+- Le manifeste `src/data/pdf.json` garde l’empreinte et le nombre de pages de chaque PDF. À la fin de `npm run build`, `scripts/verifier-pdf.mjs` fait échouer le build si un PDF manque ou ne correspond plus aux exercices : **après avoir modifié un exercice, lancer `npm run pdf` avant de publier.**
 
 ## Déployer sur Cloudflare Pages
 
@@ -120,14 +130,16 @@ src/
 ├── content.config.ts         schémas des collections (cours, fiches, exercices)
 ├── content/chapitres/        tout le contenu
 ├── data/annales.ts           liens vers Éduscol et l’APMEP
+├── data/pdf.json             manifeste des PDF d’exercices (écrit par npm run pdf)
 ├── lib/
 │   ├── catalogue.ts          classes, matières, onglets
 │   ├── contenu.ts            assemblage des chapitres
 │   ├── markdown.ts           rendu Markdown + KaTeX des champs d’exercice
+│   ├── pdf.ts                PDF d’exercices : catégories et lien de téléchargement
 │   ├── extrait.ts            rendu KaTeX des extraits de recherche
 │   └── math/                 options KaTeX et plugins remark/rehype partagés
 ├── components/               Bloc, Exercice (indices + correction), Recherche…
-├── layouts/Base.astro
-├── pages/                    accueil, annales, classe, matière, onglets de chapitre
-└── styles/global.css         design (bleu foncé, accents jaunes)
+├── layouts/Base.astro        (Pdf.astro : pages à imprimer en PDF)
+├── pages/                    accueil, annales, classe, matière, onglets de chapitre, impression/ (PDF)
+└── styles/global.css         design (bleu foncé, accents jaunes) ; pdf.css pour les PDF
 ```

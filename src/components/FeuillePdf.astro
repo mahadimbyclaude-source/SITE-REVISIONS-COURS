@@ -1,0 +1,117 @@
+---
+// Une catégorie d'exercices d'un chapitre, mise en page pour un PDF A4 :
+// en-tête, tous les énoncés, puis tous les corrigés à partir d'une nouvelle page.
+// Pas d'indices : la feuille sert à chercher sur papier, le corrigé est à la fin.
+import { DIFFICULTES, classeParSlug, formaterDuree, matiereParSlug } from '../lib/catalogue';
+import { nommerChapitresMobilises, type Chapitre, type Exercice } from '../lib/contenu';
+import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
+import { CATEGORIES_PDF, type CategoriePdf } from '../lib/pdf';
+
+interface Props {
+  chapitre: Chapitre;
+  categorie: CategoriePdf;
+  exos: Exercice[];
+  /** Chapitres de la même classe et matière, pour nommer les chapitres mobilisés. */
+  chapitres: Chapitre[];
+}
+const { chapitre, categorie, exos, chapitres } = Astro.props;
+
+const classe = classeParSlug(chapitre.classe)!;
+const matiere = matiereParSlug(chapitre.matiere)!;
+const { nom, consigne } = CATEGORIES_PDF[categorie];
+
+// Exercices d'application regroupés par notion, comme sur le site ; numérotation continue.
+const groupes: { notion?: string; exos: Exercice[] }[] = [];
+for (const exo of exos) {
+  const notion = categorie === 'application' && exo.data.type === 'application' ? exo.data.notion : undefined;
+  const dernier = groupes.at(-1);
+  if (dernier && dernier.notion === notion) dernier.exos.push(exo);
+  else groupes.push({ notion, exos: [exo] });
+}
+
+let numero = 0;
+const rendus = await Promise.all(
+  groupes.map(async (g) => ({
+    notionHtml: g.notion ? await rendreMarkdownEnLigne(g.notion) : undefined,
+    exos: await Promise.all(
+      g.exos.map(async (exo) => {
+        const d = exo.data;
+        const slugs = d.type === 'controle' || d.type === 'bordel' || d.type === 'masochiste' ? d.chapitres_mobilises : [];
+        return {
+          numero: ++numero,
+          titre: await rendreMarkdownEnLigne(d.titre),
+          enonce: await rendreMarkdown(d.enonce),
+          correction: await rendreMarkdown(d.correction),
+          difficulte: d.difficulte,
+          niveau: DIFFICULTES.indexOf(d.difficulte) + 1,
+          duree: d.duree_estimee ? formaterDuree(d.duree_estimee) : undefined,
+          mobilises: nommerChapitresMobilises(slugs, chapitres).map((m) => m.titre),
+        };
+      }),
+    ),
+  })),
+);
+const tous = rendus.flatMap((g) => g.exos);
+const dureeTotale = exos.reduce((s, e) => s + (e.data.duree_estimee ?? 0), 0);
+// Les longs problèmes commencent chacun sur une nouvelle page.
+const unParPage = categorie !== 'application';
+---
+
+<div class="feuille">
+  <header class="feuille-entete">
+    <p class="feuille-surtitre">
+      Révisions Spé · {classe.nom} · {matiere.court} · Chapitre {chapitre.numero}
+    </p>
+    <h1>{chapitre.titre}</h1>
+    <p class="feuille-categorie">{nom}</p>
+    <p class="feuille-resume">
+      {tous.length} exercice{tous.length > 1 ? 's' : ''}
+      {dureeTotale > 0 && <> · durée totale estimée : {formaterDuree(dureeTotale)}</>} · corrigés à la fin du document
+    </p>
+    <p class="feuille-consigne">{consigne}</p>
+  </header>
+
+  <section class="feuille-enonces" aria-label="Énoncés">
+    {
+      rendus.map((g) => (
+        <>
+          {g.notionHtml && <h2 class="feuille-notion" set:html={g.notionHtml} />}
+          {g.exos.map((e) => (
+            <article class:list={['pdf-exo', { 'pdf-exo--nouvelle-page': unParPage && e.numero > 1 }]}>
+              <header class="pdf-exo-entete">
+                <h3>
+                  <span class="pdf-exo-numero">Exercice {e.numero}</span>
+                  <span set:html={e.titre} />
+                </h3>
+                <p class="pdf-exo-infos">
+                  <span class="pdf-jauge" aria-hidden="true">
+                    {DIFFICULTES.map((_, k) => <i class:list={{ plein: k < e.niveau }} />)}
+                  </span>
+                  {e.difficulte}
+                  {e.duree && <> · {e.duree}</>}
+                  {e.mobilises.length > 0 && <> · Chapitres mobilisés : {e.mobilises.join(', ')}</>}
+                </p>
+              </header>
+              <div class="pdf-texte" set:html={e.enonce} />
+            </article>
+          ))}
+        </>
+      ))
+    }
+  </section>
+
+  <section class="feuille-corriges" aria-label="Corrigés">
+    <h2 class="feuille-titre-corriges">Corrigés</h2>
+    {
+      tous.map((e) => (
+        <article class="pdf-corrige">
+          <h3>
+            <span class="pdf-exo-numero">Exercice {e.numero}</span>
+            <span set:html={e.titre} />
+          </h3>
+          <div class="pdf-texte" set:html={e.correction} />
+        </article>
+      ))
+    }
+  </section>
+</div>

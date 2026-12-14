@@ -1,0 +1,390 @@
+{
+  "premiere/maths/automatismes/exercices-application": {
+    "empreinte": "832f2a1ba1c1881b",
+    "pages": 8
+  },
+  "premiere/maths/automatismes/exos-controle": {
+    "empreinte": "4ccc61cf60a33023",
+    "pages": 7
+  },
+  "premiere/maths/derivation/exercices-application": {
+    "empreinte": "4e35db6b4617c913",
+    "pages": 4
+  },
+  "premiere/maths/derivation/exos-controle": {
+    "empreinte": "8151b3bc79dfdd39",
+    "pages": 5
+  },
+  "premiere/maths/derivation/masochiste": {
+    "empreinte": "a1087dce755a7e58",
+    "pages": 9
+  },
+  "premiere/maths/exponentielle/exercices-application": {
+    "empreinte": "2b018de94ebc6233",
+    "pages": 7
+  },
+  "premiere/maths/exponentielle/exos-controle": {
+    "empreinte": "15154e7de158e589",
+    "pages": 7
+  },
+  "premiere/maths/exponentielle/masochiste": {
+    "empreinte": "57476d7b2b006fcf",
+    "pages": 9
+  },
+  "premiere/maths/probabilites-conditionnelles/exercices-application": {
+    "empreinte": "7bcb83996952ee66",
+    "pages": 7
+  },
+  "premiere/maths/probabilites-conditionnelles/exos-controle": {
+    "empreinte": "67316765ae1dc4f6",
+    "pages": 17
+  },
+  "premiere/maths/probabilites-conditionnelles/masochiste": {
+    "empreinte": "21a2f5aaa182c786",
+    "pages": 9
+  },
+  "premiere/maths/produit-scalaire/exercices-application": {
+    "empreinte": "afd3ab605c5b9aaa",
+    "pages": 6
+  },
+  "premiere/maths/produit-scalaire/exos-controle": {
+    "empreinte": "9fca3c3a91a44e09",
+    "pages": 7
+  },
+  "premiere/maths/produit-scalaire/masochiste": {
+    "empreinte": "4c97dbd16335120d",
+    "pages": 7
+  },
+  "premiere/maths/second-degre/exercices-application": {
+    "empreinte": "30df839670a2a801",
+    "pages": 4
+  },
+  "premiere/maths/second-degre/exos-controle": {
+    "empreinte": "9a68da5ce5d54524",
+    "pages": 16
+  },
+  "premiere/maths/second-degre/masochiste": {
+    "empreinte": "30ff24627ec3b8cb",
+    "pages": 8
+  },
+  "premiere/maths/suites/exercices-application": {
+    "empreinte": "22c00b6ae68f0a37",
+    "pages": 17
+  },
+  "premiere/maths/suites/exos-controle": {
+    "empreinte": "1e004d89ac70cfaf",
+    "pages": 21
+  },
+  "premiere/maths/suites/masochiste": {
+    "empreinte": "d24961a36b5aa26a",
+    "pages": 9
+  },
+  "premiere/maths/trigonometrie/exercices-application": {
+    "empreinte": "b5aca88aca16f15c",
+    "pages": 7
+  },
+  "premiere/maths/trigonometrie/exos-controle": {
+    "empreinte": "a2d958f8ef4f6633",
+    "pages": 7
+  },
+  "premiere/maths/trigonometrie/masochiste": {
+    "empreinte": "629264a132057760",
+    "pages": 8
+  },
+  "premiere/maths/variables-aleatoires/exercices-application": {
+    "empreinte": "557ece410ec282a3",
+    "pages": 13
+  },
+  "premiere/maths/variables-aleatoires/exos-controle": {
+    "empreinte": "4a8c5b34c74ab401",
+    "pages": 12
+  },
+  "premiere/maths/variables-aleatoires/masochiste": {
+    "empreinte": "170b12823a670ed1",
+    "pages": 10
+  },
+  "premiere/maths/variations-courbes/exercices-application": {
+    "empreinte": "71915c1ad140a9e7",
+    "pages": 7
+  },
+  "premiere/maths/variations-courbes/exos-controle": {
+    "empreinte": "3d9af906436dfd30",
+    "pages": 7
+  },
+  "premiere/maths/variations-courbes/masochiste": {
+    "empreinte": "a5aadd8ff252b80c",
+    "pages": 9
+  },
+  "premiere/physique-chimie/cohesion-et-solubilite/exercices-application": {
+    "empreinte": "6051084365026e0f",
+    "pages": 12
+  },
+  "premiere/physique-chimie/cohesion-et-solubilite/exos-controle": {
+    "empreinte": "81d932a25bf2285c",
+    "pages": 10
+  },
+  "premiere/physique-chimie/couleurs-et-vision/exercices-application": {
+    "empreinte": "48ad9c66cde1b4b2",
+    "pages": 13
+  },
+  "premiere/physique-chimie/couleurs-et-vision/exos-controle": {
+    "empreinte": "143a4d135c4a0749",
+    "pages": 10
+  },
+  "premiere/physique-chimie/dosages/exercices-application": {
+    "empreinte": "d89e682e0dbd1646",
+    "pages": 12
+  },
+  "premiere/physique-chimie/dosages/exos-controle": {
+    "empreinte": "61cf38dfc127ef99",
+    "pages": 10
+  },
+  "premiere/physique-chimie/energie-electrique/exercices-application": {
+    "empreinte": "273cb03bfac50d79",
+    "pages": 13
+  },
+  "premiere/physique-chimie/energie-electrique/exos-controle": {
+    "empreinte": "32baaf542d37e790",
+    "pages": 11
+  },
+  "premiere/physique-chimie/energie-mecanique/exercices-application": {
+    "empreinte": "80ddfaf41d577751",
+    "pages": 13
+  },
+  "premiere/physique-chimie/energie-mecanique/exos-controle": {
+    "empreinte": "5fc9ca9e7d005a9c",
+    "pages": 11
+  },
+  "premiere/physique-chimie/evolution-systeme-chimique/exercices-application": {
+    "empreinte": "465ef8bf51687e41",
+    "pages": 12
+  },
+  "premiere/physique-chimie/evolution-systeme-chimique/exos-controle": {
+    "empreinte": "ce3d03f599ca6148",
+    "pages": 10
+  },
+  "premiere/physique-chimie/fluides-au-repos/exercices-application": {
+    "empreinte": "0d7f4cd1427a376f",
+    "pages": 12
+  },
+  "premiere/physique-chimie/fluides-au-repos/exos-controle": {
+    "empreinte": "cbadf0f9a817435b",
+    "pages": 11
+  },
+  "premiere/physique-chimie/interactions-et-champs/exercices-application": {
+    "empreinte": "8876fb68b3b28548",
+    "pages": 12
+  },
+  "premiere/physique-chimie/interactions-et-champs/exos-controle": {
+    "empreinte": "47a772b8c9d3b3c2",
+    "pages": 11
+  },
+  "premiere/physique-chimie/lentilles-et-images/exercices-application": {
+    "empreinte": "29c29822eab696bd",
+    "pages": 12
+  },
+  "premiere/physique-chimie/lentilles-et-images/exos-controle": {
+    "empreinte": "0267d1015ae2c406",
+    "pages": 10
+  },
+  "premiere/physique-chimie/lewis-et-geometrie/exercices-application": {
+    "empreinte": "fd2890cf6e54f9f9",
+    "pages": 11
+  },
+  "premiere/physique-chimie/lewis-et-geometrie/exos-controle": {
+    "empreinte": "7f1b7aa99b33bd62",
+    "pages": 10
+  },
+  "premiere/physique-chimie/lumiere-ondes-et-photons/exercices-application": {
+    "empreinte": "7e5f96943d56ddc7",
+    "pages": 13
+  },
+  "premiere/physique-chimie/lumiere-ondes-et-photons/exos-controle": {
+    "empreinte": "20d6f11ad86da77c",
+    "pages": 11
+  },
+  "premiere/physique-chimie/molecules-organiques/exercices-application": {
+    "empreinte": "4af82f3ffa70f7c3",
+    "pages": 13
+  },
+  "premiere/physique-chimie/molecules-organiques/exos-controle": {
+    "empreinte": "a300e13dc6b1d504",
+    "pages": 12
+  },
+  "premiere/physique-chimie/mouvement-et-forces/exercices-application": {
+    "empreinte": "df4692a59843afc4",
+    "pages": 14
+  },
+  "premiere/physique-chimie/mouvement-et-forces/exos-controle": {
+    "empreinte": "2b7ffec9bc815d6e",
+    "pages": 11
+  },
+  "premiere/physique-chimie/ondes-mecaniques/exercices-application": {
+    "empreinte": "1f89a7a3dc15a3a4",
+    "pages": 12
+  },
+  "premiere/physique-chimie/ondes-mecaniques/exos-controle": {
+    "empreinte": "6949e8cce6745121",
+    "pages": 10
+  },
+  "premiere/physique-chimie/oxydo-reduction/exercices-application": {
+    "empreinte": "777d3891d9e5ce90",
+    "pages": 11
+  },
+  "premiere/physique-chimie/oxydo-reduction/exos-controle": {
+    "empreinte": "002659110d8214bd",
+    "pages": 10
+  },
+  "premiere/physique-chimie/quantite-de-matiere/exercices-application": {
+    "empreinte": "0431afad219e542a",
+    "pages": 19
+  },
+  "premiere/physique-chimie/quantite-de-matiere/exos-controle": {
+    "empreinte": "d5bc9fa967921dba",
+    "pages": 14
+  },
+  "premiere/physique-chimie/synthese-et-combustions/exercices-application": {
+    "empreinte": "3f246c52c4a8a679",
+    "pages": 14
+  },
+  "premiere/physique-chimie/synthese-et-combustions/exos-controle": {
+    "empreinte": "7972369a8f12dd0f",
+    "pages": 12
+  },
+  "premiere/sciences-ingenieur/puissances-et-energies/exercices-application": {
+    "empreinte": "ba222fb7e881cdae",
+    "pages": 12
+  },
+  "premiere/sciences-ingenieur/puissances-et-energies/exos-controle": {
+    "empreinte": "fb90c99355e0c716",
+    "pages": 11
+  },
+  "terminale/maths/calcul-integral/exercices-application": {
+    "empreinte": "2d1aa652d3c07aab",
+    "pages": 16
+  },
+  "terminale/maths/calcul-integral/exos-controle": {
+    "empreinte": "0b17fa7df2780671",
+    "pages": 12
+  },
+  "terminale/maths/continuite/exercices-application": {
+    "empreinte": "e35232f749c40251",
+    "pages": 10
+  },
+  "terminale/maths/continuite/exos-controle": {
+    "empreinte": "35b1bfdb1bc15f8c",
+    "pages": 10
+  },
+  "terminale/maths/continuite/masochiste": {
+    "empreinte": "8a786ede736d070e",
+    "pages": 9
+  },
+  "terminale/maths/denombrement/exercices-application": {
+    "empreinte": "f3c5ee2f42317831",
+    "pages": 12
+  },
+  "terminale/maths/denombrement/exos-controle": {
+    "empreinte": "5d02be13748e3483",
+    "pages": 11
+  },
+  "terminale/maths/derivation-convexite/exercices-application": {
+    "empreinte": "87e7eba5f78f2d66",
+    "pages": 11
+  },
+  "terminale/maths/derivation-convexite/exos-controle": {
+    "empreinte": "53084a5fe1198f0a",
+    "pages": 10
+  },
+  "terminale/maths/derivation-convexite/masochiste": {
+    "empreinte": "f7b17bafb5af49a2",
+    "pages": 12
+  },
+  "terminale/maths/limites-fonctions/exercices-application": {
+    "empreinte": "f6e2dee6507cc461",
+    "pages": 8
+  },
+  "terminale/maths/limites-fonctions/exos-controle": {
+    "empreinte": "66e2a3c3fa37a1a0",
+    "pages": 9
+  },
+  "terminale/maths/limites-fonctions/masochiste": {
+    "empreinte": "386c66e592495800",
+    "pages": 9
+  },
+  "terminale/maths/logarithme/exercices-application": {
+    "empreinte": "c3b0639a01112093",
+    "pages": 14
+  },
+  "terminale/maths/logarithme/exos-controle": {
+    "empreinte": "42b3452064bd1436",
+    "pages": 13
+  },
+  "terminale/maths/logarithme/masochiste": {
+    "empreinte": "a7293112fedaab88",
+    "pages": 11
+  },
+  "terminale/maths/loi-binomiale/exercices-application": {
+    "empreinte": "52161e4e19da6a43",
+    "pages": 13
+  },
+  "terminale/maths/loi-binomiale/exos-controle": {
+    "empreinte": "1e50f5471875916a",
+    "pages": 10
+  },
+  "terminale/maths/orthogonalite-espace/exercices-application": {
+    "empreinte": "cc02bd72b493614f",
+    "pages": 12
+  },
+  "terminale/maths/orthogonalite-espace/exos-controle": {
+    "empreinte": "bb209a40ea309186",
+    "pages": 11
+  },
+  "terminale/maths/primitives-equations-differentielles/exercices-application": {
+    "empreinte": "885c8c730cd370ea",
+    "pages": 11
+  },
+  "terminale/maths/primitives-equations-differentielles/exos-controle": {
+    "empreinte": "5f637e2ab9a50fdf",
+    "pages": 11
+  },
+  "terminale/maths/sinus-cosinus/exercices-application": {
+    "empreinte": "894bfc95c96a27e5",
+    "pages": 13
+  },
+  "terminale/maths/sinus-cosinus/exos-controle": {
+    "empreinte": "8244b165c738fa83",
+    "pages": 12
+  },
+  "terminale/maths/sinus-cosinus/masochiste": {
+    "empreinte": "56367f76fda553e3",
+    "pages": 11
+  },
+  "terminale/maths/sommes-variables-aleatoires/exercices-application": {
+    "empreinte": "e51becf911028ff3",
+    "pages": 14
+  },
+  "terminale/maths/sommes-variables-aleatoires/exos-controle": {
+    "empreinte": "1a2dccad3800f1d2",
+    "pages": 10
+  },
+  "terminale/maths/suites/exercices-application": {
+    "empreinte": "d08eb270260d567b",
+    "pages": 10
+  },
+  "terminale/maths/suites/exos-controle": {
+    "empreinte": "ab42b031421bb5ff",
+    "pages": 10
+  },
+  "terminale/maths/suites/masochiste": {
+    "empreinte": "a3d5a47b8d1de0f2",
+    "pages": 9
+  },
+  "terminale/maths/vecteurs-droites-plans-espace/exercices-application": {
+    "empreinte": "27936d5dd1199a23",
+    "pages": 15
+  },
+  "terminale/maths/vecteurs-droites-plans-espace/exos-controle": {
+    "empreinte": "666f23d5c72641bb",
+    "pages": 12
+  }
+}

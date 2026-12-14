@@ -1,0 +1,44 @@
+---
+// Page à imprimer en PDF (scripts/generer-pdf.mjs) : pas de bandeau, de pied ni de thème sombre,
+// mise en page A4 en noir et blanc. Jamais référencée par les moteurs de recherche.
+import 'katex/dist/katex.min.css';
+import '../styles/pdf.css';
+
+interface Props {
+  titre: string;
+  /** Texte du pied de page de chaque page du PDF (lu par scripts/generer-pdf.mjs). */
+  pied: string;
+}
+const { titre, pied } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr" data-pied={pied}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{titre}</title>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      // Une formule centrée plus large que la page est réduite pour tenir dans la largeur
+      // (sur papier, elle ne peut pas défiler). Mesure faite une fois les polices KaTeX chargées.
+      addEventListener('load', async () => {
+        await document.fonts.ready;
+        for (const bloc of document.querySelectorAll('.katex-display')) {
+          const formule = bloc.querySelector(':scope > .katex');
+          if (!formule) continue;
+          const largeur = formule.scrollWidth;
+          const dispo = bloc.clientWidth;
+          if (largeur > dispo) {
+            const taille = parseFloat(getComputedStyle(formule).fontSize);
+            formule.style.fontSize = `${Math.floor(((taille * dispo * 0.98) / largeur) * 10) / 10}px`;
+          }
+        }
+        document.documentElement.dataset.pret = 'oui';
+      });
+    </script>
+  </body>
+</html>

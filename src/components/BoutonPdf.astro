@@ -1,0 +1,26 @@
+---
+// Bouton « Télécharger en PDF » d'un onglet d'exercices : tous les énoncés, puis tous les corrigés.
+// Rien n'est affiché tant que le PDF n'a pas été généré (npm run pdf, voir src/lib/pdf.ts).
+import Icone from './Icone.astro';
+import { pdfDuChapitre, type CategoriePdf } from '../lib/pdf';
+
+interface Props {
+  chapitre: { classe: string; matiere: string; slug: string; titre: string };
+  categorie: CategoriePdf;
+}
+const pdf = pdfDuChapitre(Astro.props.chapitre, Astro.props.categorie);
+---
+
+{
+  pdf && (
+    <p class="onglet-pdf">
+      <a class="bouton bouton--contour bouton--petit" href={pdf.url} download={pdf.nomFichier} data-pdf>
+        <Icone nom="telecharger" />
+        Télécharger en PDF
+      </a>
+      <span>
+        {pdf.pages} pages à imprimer : les énoncés, puis les corrigés.
+      </span>
+    </p>
+  )
+}

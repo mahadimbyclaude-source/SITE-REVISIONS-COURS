@@ -829,6 +829,21 @@ a.carte:hover {
   margin-top: 0.4rem;
 }
 
+/* Bouton « Télécharger en PDF » (onglets d'exercices) */
+.onglet-intro p.onglet-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.8rem;
+  font-size: 0.875rem;
+}
+
+.onglet-pdf svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 /* Menu « Trier les exercices » (onglets d'exercices) */
 .tri-exos {
   display: flex;
