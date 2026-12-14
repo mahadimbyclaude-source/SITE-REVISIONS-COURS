@@ -487,6 +487,9 @@ const CHAPITRES_MASOCHISTES = [
   'terminale/maths/suites',
   'terminale/maths/limites-fonctions',
   'terminale/maths/continuite',
+  'terminale/maths/derivation-convexite',
+  'terminale/maths/logarithme',
+  'terminale/maths/sinus-cosinus',
 ];
 
 test.describe('onglet « Masochiste »', () => {
@@ -519,7 +522,7 @@ test.describe('onglet « Masochiste »', () => {
   }
 
   test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/derivation-convexite/', '/terminale/maths/logarithme/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/primitives-equations-differentielles/', '/terminale/maths/calcul-integral/']) {
       await page.goto(url);
       await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
       const reponse = await page.goto(`${url}masochiste/`);
@@ -594,7 +597,7 @@ test.describe('onglet « Exos bordel »', () => {
   }
 
   test('les autres chapitres gardent quatre onglets, sans page « Exos bordel »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/logarithme/', '/premiere/physique-chimie/quantite-de-matiere/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/calcul-integral/', '/premiere/physique-chimie/quantite-de-matiere/']) {
       await page.goto(url);
       await expect(page.locator('.onglets li')).toHaveCount(4);
       await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
