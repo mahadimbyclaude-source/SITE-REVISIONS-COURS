@@ -1,0 +1,65 @@
+---
+titre: "Fiche — Nombres complexes : forme exponentielle et applications"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Définition | $\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta$, de module $1$ et d’argument $\theta$ |
+| Valeurs | $\mathrm{e}^{\mathrm{i}0} = 1$, $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}} = \mathrm{i}$, $\mathrm{e}^{\mathrm{i}\pi} = -1$, $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}} = -\mathrm{i}$ |
+| Règles | $\mathrm{e}^{\mathrm{i}\theta}\mathrm{e}^{\mathrm{i}\theta'} = \mathrm{e}^{\mathrm{i}(\theta + \theta')}$ ; $\overline{\mathrm{e}^{\mathrm{i}\theta}} = \mathrm{e}^{-\mathrm{i}\theta} = \dfrac{1}{\mathrm{e}^{\mathrm{i}\theta}}$ ; $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^n = \mathrm{e}^{\mathrm{i}n\theta}$ |
+| Forme exponentielle | $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r = \lvert z \rvert > 0$ et $\theta = \arg z$ |
+| Moivre | $(\cos\theta + \mathrm{i}\sin\theta)^n = \cos(n\theta) + \mathrm{i}\sin(n\theta)$ |
+| Euler | $\cos\theta = \dfrac{\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta}}{2}$ ; $\sin\theta = \dfrac{\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta}}{2\mathrm{i}}$ |
+| Addition | $\cos(a + b) = \cos a\cos b - \sin a\sin b$ ; $\sin(a + b) = \sin a\cos b + \cos a\sin b$ (démonstration : produit scalaire) |
+| Angle double | $\cos(2\theta) = \cos^2\theta - \sin^2\theta$ ; $\sin(2\theta) = 2\sin\theta\cos\theta$ |
+| Angle moitié | $1 + \mathrm{e}^{\mathrm{i}\theta} = 2\cos\left(\dfrac{\theta}{2}\right)\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}$ |
+| Racines $n$-ièmes de $1$ | $\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}$, $k = 0, \dots, n - 1$ ; polygone régulier ; somme nulle |
+| Translation | $z' = z + b$ |
+| Homothétie | $z' - \omega = k(z - \omega)$, $k$ réel non nul |
+| Rotation | $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Grande puissance">
+
+Forme exponentielle, puis $z^n = r^n\mathrm{e}^{\mathrm{i}n\theta}$, puis réduction de $n\theta$ modulo $2\pi$. Exemple : $(1 + \mathrm{i})^{20} = 2^{10}\mathrm{e}^{5\mathrm{i}\pi} = -1024$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Linéariser">
+
+Euler, binôme, regroupement des termes conjugués. Exemple : $\cos^3 x = \dfrac{\cos(3x) + 3\cos x}{4}$, $\;\cos^2 x = \dfrac{1 + \cos(2x)}{2}$, $\;\sin^2 x = \dfrac{1 - \cos(2x)}{2}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Exprimer cos(nθ) avec cos θ">
+
+Moivre, binôme, puis partie réelle ; remplacer $\sin^2\theta$ par $1 - \cos^2\theta$. Exemple : $\cos(3\theta) = 4\cos^3\theta - 3\cos\theta$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre zⁿ = a">
+
+$a = R\,\mathrm{e}^{\mathrm{i}\alpha}$ ; $z = R^{\frac{1}{n}}\mathrm{e}^{\mathrm{i}\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)}$, $k = 0, \dots, n - 1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Reconnaître z′ = az + b">
+
+$a = 1$ : translation. Sinon point fixe $\omega = \dfrac{b}{1 - a}$ ; $a$ réel : homothétie de rapport $a$ ; $a = \mathrm{e}^{\mathrm{i}\theta}$ : rotation d’angle $\theta$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- $-3\,\mathrm{e}^{\mathrm{i}\theta}$ n’est pas une forme exponentielle : $-3\,\mathrm{e}^{\mathrm{i}\theta} = 3\,\mathrm{e}^{\mathrm{i}(\theta + \pi)}$.
+- $\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{\mathrm{i}\theta'} \neq \mathrm{e}^{\mathrm{i}(\theta + \theta')}$ : seul le **produit** donne une somme d’angles.
+- Pour $z^n = 1$, il y a $n$ solutions, pas une seule : ne pas oublier le $\dfrac{2k\pi}{n}$.
+- Dans $\sin\theta = \dfrac{\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta}}{2\mathrm{i}}$, ne pas oublier le $\mathrm{i}$ du dénominateur.
+- Rotation : l’écriture est $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$, pas $z' = \mathrm{e}^{\mathrm{i}\theta}z$, sauf si le centre est $O$.
+
+</Bloc>

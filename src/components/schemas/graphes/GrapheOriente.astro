@@ -1,0 +1,72 @@
+---
+// Graphe orienté à 4 sommets et sa matrice d'adjacence (ordre A, B, C, D).
+// Arcs : A→B, A→C, B→C, C→A, C→D, D→B. Les arcs A→C et C→A sont courbés pour rester lisibles.
+import Schema from '../../Schema.astro';
+
+const R = 20;
+const S = {
+  A: { x: 70, y: 60 },
+  B: { x: 250, y: 60 },
+  C: { x: 70, y: 200 },
+  D: { x: 250, y: 200 },
+};
+type Nom = keyof typeof S;
+
+// Arc de P vers Q, courbé de « courbure » pixels perpendiculairement, raccourci pour s'arrêter au bord des cercles.
+function arcOriente(p: Nom, q: Nom, courbure = 0) {
+  const P = S[p];
+  const Q = S[q];
+  const mx = (P.x + Q.x) / 2;
+  const my = (P.y + Q.y) / 2;
+  const dx = Q.x - P.x;
+  const dy = Q.y - P.y;
+  const L = Math.hypot(dx, dy);
+  const cx = mx - (dy / L) * courbure;
+  const cy = my + (dx / L) * courbure;
+  const depart = (ox: number, oy: number, vx: number, vy: number) => {
+    const l = Math.hypot(vx - ox, vy - oy);
+    return { x: ox + ((vx - ox) / l) * R, y: oy + ((vy - oy) / l) * R };
+  };
+  const a = depart(P.x, P.y, cx, cy);
+  const b = depart(Q.x, Q.y, cx, cy);
+  const bFin = { x: b.x + ((cx - b.x) / Math.hypot(cx - b.x, cy - b.y)) * 3, y: b.y + ((cy - b.y) / Math.hypot(cx - b.x, cy - b.y)) * 3 };
+  return `M ${a.x.toFixed(1)},${a.y.toFixed(1)} Q ${cx.toFixed(1)},${cy.toFixed(1)} ${bFin.x.toFixed(1)},${bFin.y.toFixed(1)}`;
+}
+
+const arcs: [Nom, Nom, number][] = [
+  ['A', 'B', 0],
+  ['A', 'C', -28],
+  ['C', 'A', -28],
+  ['B', 'C', 0],
+  ['C', 'D', 0],
+  ['D', 'B', 0],
+];
+
+const legende = String.raw`Un graphe orienté d’ordre $4$. En rangeant les sommets dans l’ordre $A$, $B$, $C$, $D$, sa matrice d’adjacence est $M = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \end{pmatrix}$ : le coefficient ligne $i$, colonne $j$ vaut $1$ s’il y a un arc du $i$-ième sommet vers le $j$-ième.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 260" role="img" aria-label="Graphe orienté à quatre sommets A, B, C, D, avec des arcs de A vers B, de A vers C, de C vers A, de B vers C, de C vers D et de D vers B.">
+    <defs>
+      <marker id="gr-oriente-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe" />
+      </marker>
+    </defs>
+    {arcs.map(([p, q, c]) => (
+      <path class="s-fleche" d={arcOriente(p, q, c)} marker-end="url(#gr-oriente-pointe)" />
+    ))}
+    {(Object.keys(S) as Nom[]).map((nom) => (
+      <g>
+        <circle class="s-cadre" cx={S[nom].x} cy={S[nom].y} r={R} />
+        <text x={S[nom].x} y={S[nom].y + 6} text-anchor="middle" font-size="17" class="s-variable">{nom}</text>
+      </g>
+    ))}
+    <g font-size="14">
+      <text x="300" y="90" class="s-doux">6 arcs,</text>
+      <text x="300" y="112" class="s-doux">4 sommets.</text>
+      <text x="300" y="150" class="s-doux"><tspan class="s-variable">A</tspan> → <tspan class="s-variable">C</tspan> et <tspan class="s-variable">C</tspan> → <tspan class="s-variable">A</tspan></text>
+      <text x="300" y="172" class="s-doux">sont deux arcs</text>
+      <text x="300" y="194" class="s-doux">distincts.</text>
+    </g>
+  </svg>
+</Schema>

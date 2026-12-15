@@ -1,0 +1,63 @@
+---
+titre: Fiche — Graphes, matrices et chaînes de Markov
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Ordre, degré | nombre de sommets ; nombre d’arêtes issues d’un sommet |
+| Somme des degrés | égale au double du nombre d’arêtes |
+| Graphe complet d’ordre $n$ | $\dfrac{n(n - 1)}{2}$ arêtes |
+| Connexe | deux sommets quelconques sont reliés par une chaîne |
+| Matrice d’adjacence $M$ | $m_{ij}$ = nombre d’arêtes ou d’arcs de $i$ vers $j$ ; symétrique si non orienté |
+| Chemins | coefficient $(i, j)$ de $M^n$ = nombre de chemins de longueur $n$ de $i$ à $j$ |
+| Matrice de transition $P$ | $p_{ij}$ = probabilité de passer de $i$ à $j$ ; chaque ligne a pour somme $1$ |
+| Distribution | matrice **ligne** $\pi_n$ ; $\pi_{n+1} = \pi_nP$ et $\pi_n = \pi_0P^n$ |
+| Distribution invariante | $\pi P = \pi$ et somme des coefficients égale à $1$ |
+| Deux états | $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ : $\pi_n \to \begin{pmatrix} \frac{b}{a + b} & \frac{a}{a + b} \end{pmatrix}$ |
+| $U_{n+1} = AU_n + B$ | si $C = AC + B$ : $U_n = A^n(U_0 - C) + C$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Compter des chemins">
+
+Écrire la matrice d’adjacence $M$ (sommets dans un ordre fixé), calculer $M^n$ et lire le coefficient ligne « départ », colonne « arrivée ».
+
+</Bloc>
+
+<Bloc type="methode" titre="Traduire un énoncé en chaîne de Markov">
+
+Identifier les états, lire les probabilités de transition (« d’une étape à la suivante »), dessiner le graphe probabiliste, écrire $P$ ligne par ligne et vérifier que chaque ligne a pour somme $1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une distribution">
+
+$\pi_1 = \pi_0P$, $\pi_2 = \pi_1P$… Exemple : $\begin{pmatrix} 1 & 0 \end{pmatrix}\begin{pmatrix} 0,9 & 0,1 \\ 0,3 & 0,7 \end{pmatrix} = \begin{pmatrix} 0,9 & 0,1 \end{pmatrix}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver la distribution invariante">
+
+Résoudre $\pi P = \pi$ avec la condition « somme $= 1$ ». Exemple : $x = 3y$ et $x + y = 1$ donnent $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier U(n+1) = AU(n) + B">
+
+Trouver l’état stable $C = (I - A)^{-1}B$, poser $V_n = U_n - C$, obtenir $V_n = A^nV_0$, conclure.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Écrire la matrice de transition « en colonnes » : ici, ce sont les **lignes** qui ont pour somme $1$.
+- Écrire $P\pi_n$ au lieu de $\pi_nP$ : la distribution est une matrice ligne, multipliée **à droite** par $P$.
+- Oublier la condition de somme égale à $1$ pour la distribution invariante.
+- Confondre chaîne (non orienté) et chemin (orienté), ou compter la longueur en sommets au lieu d’arêtes.
+- Croire qu’un graphe dont tous les sommets ont un degré non nul est connexe.
+
+</Bloc>

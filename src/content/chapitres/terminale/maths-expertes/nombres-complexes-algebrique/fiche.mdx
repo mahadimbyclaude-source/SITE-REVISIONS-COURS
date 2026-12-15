@@ -1,0 +1,66 @@
+---
+titre: "Fiche — Nombres complexes : écriture algébrique"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Nombre $\mathrm{i}$ | $\mathrm{i}^2 = -1$ ; $\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$ : les puissances se répètent de $4$ en $4$ |
+| Forme algébrique | $z = a + \mathrm{i}b$ avec $a = \operatorname{Re}(z)$ et $b = \operatorname{Im}(z)$ **réels**, écriture unique |
+| Égalité | $a + \mathrm{i}b = a' + \mathrm{i}b' \iff a = a'$ et $b = b'$ |
+| Produit | $(a + \mathrm{i}b)(a' + \mathrm{i}b') = (aa' - bb') + \mathrm{i}(ab' + a'b)$ |
+| Conjugué | $\overline{a + \mathrm{i}b} = a - \mathrm{i}b$ ; $z + \overline{z} = 2\operatorname{Re}(z)$, $z - \overline{z} = 2\mathrm{i}\operatorname{Im}(z)$ |
+| Réel, imaginaire pur | $z \in \R \iff \overline{z} = z$ ; $z$ imaginaire pur $\iff \overline{z} = -z$ |
+| Conjugué et opérations | $\overline{z + z'} = \overline{z} + \overline{z'}$, $\overline{z z'} = \overline{z}\;\overline{z'}$, $\overline{z^n} = \overline{z}^{\,n}$ |
+| Module | $\lvert z \rvert = \sqrt{a^2 + b^2}$ et $z\,\overline{z} = \lvert z \rvert^2$ |
+| Module et opérations | $\lvert z z' \rvert = \lvert z \rvert\,\lvert z' \rvert$, $\left\lvert \dfrac{z}{z'} \right\rvert = \dfrac{\lvert z \rvert}{\lvert z' \rvert}$, $\lvert z^n \rvert = \lvert z \rvert^n$ |
+| Inverse | $\dfrac{1}{a + \mathrm{i}b} = \dfrac{a - \mathrm{i}b}{a^2 + b^2}$ |
+| Second degré, $\Delta < 0$ | $z_{1,2} = \dfrac{-b \pm \mathrm{i}\sqrt{-\Delta}}{2a}$, solutions conjuguées |
+| Polynômes | $P(a) = 0 \Rightarrow P(z) = (z - a)Q(z)$ ; degré $n$ : au plus $n$ racines |
+| Factorisation | $z^n - a^n = (z - a)\left(z^{n-1} + az^{n-2} + \cdots + a^{n-1}\right)$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Mettre sous forme algébrique">
+
+Produit : développer et remplacer $\mathrm{i}^2$ par $-1$. Quotient : multiplier en haut et en bas par le **conjugué du dénominateur**. Exemple : $\dfrac{2 + \mathrm{i}}{1 - 2\mathrm{i}} = \dfrac{(2 + \mathrm{i})(1 + 2\mathrm{i})}{5} = \mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Équation avec z et son conjugué">
+
+Poser $z = x + \mathrm{i}y$ ($x$, $y$ réels), mettre l’équation sous la forme $A + \mathrm{i}B = 0$, puis résoudre le système $A = 0$ et $B = 0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer qu’un nombre est réel ou imaginaire pur">
+
+Soit on calcule sa forme algébrique, soit on calcule son conjugué : $\overline{Z} = Z$ (réel) ou $\overline{Z} = -Z$ (imaginaire pur).
+
+</Bloc>
+
+<Bloc type="methode" titre="Équation du second degré à coefficients réels">
+
+Calculer $\Delta$. Si $\Delta < 0$ : $z = \dfrac{-b \pm \mathrm{i}\sqrt{-\Delta}}{2a}$. Exemple : $z^2 - 2z + 5 = 0$, $\Delta = -16$, solutions $1 \pm 2\mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Équation de degré 3">
+
+Racine évidente $a$, puis $P(z) = (z - a)(\alpha z^2 + \beta z + \gamma)$ par identification des coefficients, puis discriminant.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- $\operatorname{Im}(3 - 5\mathrm{i}) = -5$, pas $-5\mathrm{i}$ : la partie imaginaire est un réel.
+- $\lvert z + z' \rvert \neq \lvert z \rvert + \lvert z' \rvert$ en général : le module ne « passe » qu’aux produits, quotients et puissances.
+- Écrire $\sqrt{-16}$ ou $\sqrt{\Delta}$ avec $\Delta < 0$ : interdit. On écrit $-16 = (4\mathrm{i})^2$.
+- Comparer deux complexes avec $<$ : n’a pas de sens hors de $\R$.
+- Oublier que les solutions conjuguées ne valent que pour des coefficients **réels**.
+- Dans un quotient, multiplier seulement le dénominateur par son conjugué : il faut multiplier **aussi** le numérateur.
+
+</Bloc>

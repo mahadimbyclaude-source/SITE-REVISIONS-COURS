@@ -1,0 +1,43 @@
+---
+// Angle orienté (AB, AC) et rapport AC/AB lus sur le quotient (zC − zA)/(zB − zA).
+import Schema from '../../Schema.astro';
+import { arc } from '../../../lib/schemas';
+
+const A = { x: 60, y: 175 };
+const B = { x: 250, y: 150 };
+const C = { x: 150, y: 45 };
+const tB = Math.atan2(A.y - B.y, B.x - A.x);
+const tC = Math.atan2(A.y - C.y, C.x - A.x);
+
+const legende = String.raw`Pour trois points distincts $A$, $B$, $C$ d’affixes $z_A$, $z_B$, $z_C$, le quotient $Z = \dfrac{z_C - z_A}{z_B - z_A}$ contient deux informations : son module est le rapport des longueurs $\dfrac{AC}{AB}$, et son argument mesure l’angle orienté $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 215" role="img" aria-label="Triangle ABC. Les vecteurs AB et AC partent de A ; un arc orienté va de AB vers AC dans le sens direct, il représente l’angle orienté (AB, AC).">
+    <defs>
+      <marker id="nc-angle-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-point" />
+      </marker>
+      <marker id="nc-angle-arc" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe-tangente" />
+      </marker>
+    </defs>
+    <line class="s-pointille" x1={B.x} y1={B.y} x2={C.x} y2={C.y} />
+    <path class="s-tangente" d={arc(A.x, A.y, 48, tB, tC)} stroke-width="3" marker-end="url(#nc-angle-arc)" />
+    <line class="s-vecteur" x1={A.x} y1={A.y} x2={B.x - 3} y2={B.y + 0.4} marker-end="url(#nc-angle-pointe)" />
+    <line class="s-vecteur" x1={A.x} y1={A.y} x2={C.x - 1.4} y2={C.y + 1.7} marker-end="url(#nc-angle-pointe)" />
+    <circle class="s-point" cx={A.x} cy={A.y} r="3.5" />
+    <g font-size="15" class="s-variable">
+      <text x={A.x - 8} y={A.y + 16} text-anchor="end">A</text>
+      <text x={B.x + 8} y={B.y + 5}>B</text>
+      <text x={C.x} y={C.y - 10} text-anchor="middle">C</text>
+    </g>
+    <g font-size="14">
+      <text x="285" y="80">arg <tspan class="s-variable">Z</tspan> = (<tspan class="s-variable">AB</tspan>, <tspan class="s-variable">AC</tspan>)</text>
+      <text x="285" y="112">|<tspan class="s-variable">Z</tspan>| = <tspan class="s-variable">AC</tspan> ÷ <tspan class="s-variable">AB</tspan></text>
+      <text x="285" y="150" class="s-doux">sens direct :</text>
+      <text x="285" y="170" class="s-doux">inverse des aiguilles</text>
+      <text x="285" y="190" class="s-doux">d’une montre</text>
+    </g>
+  </svg>
+</Schema>

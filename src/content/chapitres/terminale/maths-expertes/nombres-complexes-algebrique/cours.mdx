@@ -1,0 +1,452 @@
+---
+titre: "Nombres complexes : écriture algébrique"
+ordre: 1
+description: L’ensemble des nombres complexes, forme algébrique, parties réelle et imaginaire, opérations, conjugué, inverse, module, équations du second degré à coefficients réels et premières équations polynomiales.
+---
+
+{/*
+  Chapitre Nombres complexes : écriture algébrique (Terminale, maths expertes).
+  Plan : l'ensemble C et la forme algébrique, opérations (puissances de i, binôme), conjugué,
+  inverse et quotient, module (point de vue algébrique), binôme démontré par récurrence, équations du second degré à coefficients
+  réels (démontré), polynômes : factorisation par z - a, au plus n racines.
+*/}
+
+## L’ensemble des nombres complexes
+
+Dans $\R$, l’équation $x^2 = -1$ n’a pas de solution, car un carré est toujours positif. Pour la résoudre, on « invente » un nombre dont le carré vaut $-1$, et on calcule avec lui comme avec les réels.
+
+<Bloc type="theoreme" titre="L’ensemble ℂ (admis)">
+
+Il existe un ensemble, noté $\C$, appelé **ensemble des nombres complexes**, qui vérifie :
+
+- $\C$ contient $\R$ ;
+- $\C$ contient un nombre noté $\mathrm{i}$ tel que $\mathrm{i}^2 = -1$ ;
+- on additionne et on multiplie dans $\C$ avec les **mêmes règles de calcul** que dans $\R$ (commutativité, associativité, distributivité, identités remarquables) ;
+- tout nombre complexe $z$ s’écrit de façon **unique** sous la forme $z = a + \mathrm{i}b$, avec $a$ et $b$ réels.
+
+</Bloc>
+
+<Bloc type="definition" titre="Forme algébrique, partie réelle, partie imaginaire">
+
+L’écriture $z = a + \mathrm{i}b$, avec $a \in \R$ et $b \in \R$, est la **forme algébrique** de $z$.
+
+- Le réel $a$ est la **partie réelle** de $z$, notée $\operatorname{Re}(z)$.
+- Le réel $b$ est la **partie imaginaire** de $z$, notée $\operatorname{Im}(z)$.
+
+Si $b = 0$, $z = a$ est un réel. Si $a = 0$, $z = \mathrm{i}b$ est un **imaginaire pur**.
+
+</Bloc>
+
+<Bloc type="attention">
+
+La partie imaginaire est un **réel** : pour $z = 3 - 5\mathrm{i}$, on a $\operatorname{Im}(z) = -5$, et non $-5\mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Égalité de deux complexes">
+
+Deux nombres complexes sont égaux si et seulement s’ils ont la même partie réelle **et** la même partie imaginaire. Pour $a$, $b$, $a'$, $b'$ réels :
+
+$$
+a + \mathrm{i}b = a' + \mathrm{i}b' \iff a = a' \text{ et } b = b'.
+$$
+
+En particulier, $a + \mathrm{i}b = 0 \iff a = 0$ et $b = 0$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+C’est l’unicité de la forme algébrique. Elle permet de transformer **une** équation entre complexes en **deux** équations entre réels, en identifiant les parties réelles et les parties imaginaires.
+
+</Bloc>
+
+## Opérations
+
+<Bloc type="propriete" titre="Somme et produit">
+
+Pour $z = a + \mathrm{i}b$ et $z' = a' + \mathrm{i}b'$ (avec $a$, $b$, $a'$, $b'$ réels) :
+
+$$
+z + z' = (a + a') + \mathrm{i}(b + b'),
+\qquad
+z z' = (aa' - bb') + \mathrm{i}(ab' + a'b).
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour la somme, on regroupe les termes. Pour le produit, on développe comme dans $\R$, puis on remplace $\mathrm{i}^2$ par $-1$ :
+
+$$
+(a + \mathrm{i}b)(a' + \mathrm{i}b') = aa' + \mathrm{i}ab' + \mathrm{i}a'b + \mathrm{i}^2 bb' = (aa' - bb') + \mathrm{i}(ab' + a'b).
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $(2 + 3\mathrm{i})(1 - \mathrm{i}) = 2 - 2\mathrm{i} + 3\mathrm{i} - 3\mathrm{i}^2 = 2 + \mathrm{i} + 3 = 5 + \mathrm{i}$.
+- $(1 + \mathrm{i})^2 = 1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$.
+- $(3 - \mathrm{i})^2 = 9 - 6\mathrm{i} + \mathrm{i}^2 = 8 - 6\mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Puissances de i">
+
+$$
+\mathrm{i}^0 = 1, \qquad \mathrm{i}^1 = \mathrm{i}, \qquad \mathrm{i}^2 = -1, \qquad \mathrm{i}^3 = -\mathrm{i}, \qquad \mathrm{i}^4 = 1.
+$$
+
+Comme $\mathrm{i}^4 = 1$, les puissances de $\mathrm{i}$ se répètent de $4$ en $4$ : pour tout entier naturel $n$, $\mathrm{i}^n$ ne dépend que du reste de la division de $n$ par $4$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$2026 = 4 \times 506 + 2$, donc $\mathrm{i}^{2026} = \left(\mathrm{i}^4\right)^{506} \times \mathrm{i}^2 = 1 \times (-1) = -1$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Formule du binôme de Newton">
+
+Pour tous nombres complexes $a$ et $b$ et tout entier naturel $n$ :
+
+$$
+(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k.
+$$
+
+Les coefficients $\dbinom{n}{k}$ se lisent dans le triangle de Pascal : pour $n = 3$, ce sont $1$, $3$, $3$, $1$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par récurrence sur $n$. Pour $n = 0$, les deux membres valent $1$.
+
+Supposons la formule vraie au rang $n$. Le produit est commutatif dans $\C$, donc on peut développer comme avec des réels :
+
+$$
+(a + b)^{n+1} = (a + b)(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n+1-k} b^k + \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k+1}.
+$$
+
+Dans la seconde somme, on pose $j = k + 1$ : elle devient $\displaystyle\sum_{j=1}^{n+1} \binom{n}{j-1} a^{n+1-j} b^j$. On regroupe les termes en $a^{n+1-k}b^k$ :
+
+- pour $1 \leq k \leq n$, le coefficient est $\dbinom{n}{k} + \dbinom{n}{k-1} = \dbinom{n+1}{k}$ (relation de Pascal, vue en spé maths) ;
+- pour $k = 0$, il reste $\dbinom{n}{0} = 1 = \dbinom{n+1}{0}$ ; pour $k = n + 1$, il reste $\dbinom{n}{n} = 1 = \dbinom{n+1}{n+1}$.
+
+Donc $(a + b)^{n+1} = \displaystyle\sum_{k=0}^{n+1} \binom{n+1}{k} a^{n+1-k} b^k$ : la formule est vraie au rang $n + 1$, donc pour tout entier naturel $n$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$$
+(1 + \mathrm{i})^3 = 1 + 3\mathrm{i} + 3\mathrm{i}^2 + \mathrm{i}^3 = 1 + 3\mathrm{i} - 3 - \mathrm{i} = -2 + 2\mathrm{i}.
+$$
+
+</Bloc>
+
+<Bloc type="attention">
+
+Il n’y a **pas d’ordre** sur $\C$ compatible avec les opérations : écrire $z \leq z'$ ou « $z$ est positif » n’a pas de sens si $z$ et $z'$ ne sont pas réels. On compare des parties réelles, des parties imaginaires ou des modules, qui sont des réels.
+
+</Bloc>
+
+## Conjugué
+
+<Bloc type="definition" titre="Conjugué">
+
+Le **conjugué** du nombre complexe $z = a + \mathrm{i}b$ (avec $a$, $b$ réels) est le nombre complexe
+
+$$
+\overline{z} = a - \mathrm{i}b.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\overline{4 + 7\mathrm{i}} = 4 - 7\mathrm{i}$, $\quad \overline{-2\mathrm{i}} = 2\mathrm{i}$, $\quad \overline{5} = 5$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conjugué, partie réelle et partie imaginaire">
+
+Pour tout $z = a + \mathrm{i}b$ (avec $a$, $b$ réels) :
+
+- $z + \overline{z} = 2a = 2\operatorname{Re}(z)$ et $z - \overline{z} = 2\mathrm{i}b = 2\mathrm{i}\operatorname{Im}(z)$ ;
+- $z\,\overline{z} = a^2 + b^2$ : c’est un **réel positif** ;
+- $z$ est réel $\iff \overline{z} = z$ ;
+- $z$ est imaginaire pur $\iff \overline{z} = -z$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Les deux premières égalités s’obtiennent en ajoutant et en retranchant $a + \mathrm{i}b$ et $a - \mathrm{i}b$. Pour le produit, on reconnaît une identité remarquable :
+
+$$
+z\,\overline{z} = (a + \mathrm{i}b)(a - \mathrm{i}b) = a^2 - (\mathrm{i}b)^2 = a^2 - \mathrm{i}^2 b^2 = a^2 + b^2.
+$$
+
+Enfin, $\overline{z} = z \iff 2\mathrm{i}b = 0 \iff b = 0$, et $\overline{z} = -z \iff 2a = 0 \iff a = 0$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conjugué et opérations">
+
+Pour tous nombres complexes $z$ et $z'$ et tout entier naturel $n$ :
+
+$$
+\overline{z + z'} = \overline{z} + \overline{z'},
+\qquad
+\overline{z z'} = \overline{z}\;\overline{z'},
+\qquad
+\overline{z^n} = \left(\overline{z}\right)^n,
+\qquad
+\overline{\overline{z}} = z.
+$$
+
+Si de plus $z' \neq 0$ : $\overline{\left(\dfrac{z}{z'}\right)} = \dfrac{\overline{z}}{\overline{z'}}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Démontrons la règle du produit, avec $z = a + \mathrm{i}b$ et $z' = a' + \mathrm{i}b'$. D’après la formule du produit :
+
+$$
+\overline{z z'} = (aa' - bb') - \mathrm{i}(ab' + a'b),
+$$
+
+$$
+\overline{z}\;\overline{z'} = (a - \mathrm{i}b)(a' - \mathrm{i}b') = aa' - \mathrm{i}ab' - \mathrm{i}a'b + \mathrm{i}^2 bb' = (aa' - bb') - \mathrm{i}(ab' + a'b).
+$$
+
+Les deux résultats sont égaux. La règle des puissances s’en déduit par récurrence sur $n$, en écrivant $z^{n+1} = z^n \times z$.
+
+Pour l’inverse, on applique la règle du produit à $z' \times \dfrac{1}{z'} = 1$ : $\overline{z'} \times \overline{\left(\dfrac{1}{z'}\right)} = \overline{1} = 1$, donc $\overline{\left(\dfrac{1}{z'}\right)} = \dfrac{1}{\overline{z'}}$. Le quotient s’en déduit en écrivant $\dfrac{z}{z'} = z \times \dfrac{1}{z'}$.
+
+</Bloc>
+
+## Inverse et quotient
+
+<Bloc type="propriete" titre="Inverse d’un complexe non nul">
+
+Tout nombre complexe $z = a + \mathrm{i}b$ non nul a un inverse :
+
+$$
+\frac{1}{z} = \frac{\overline{z}}{z\,\overline{z}} = \frac{a - \mathrm{i}b}{a^2 + b^2}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Si $z \neq 0$, alors $a$ et $b$ ne sont pas tous les deux nuls, donc $a^2 + b^2 \neq 0$. On vérifie que le nombre proposé est bien l’inverse : $z \times \dfrac{a - \mathrm{i}b}{a^2 + b^2} = \dfrac{z\,\overline{z}}{a^2 + b^2} = \dfrac{a^2 + b^2}{a^2 + b^2} = 1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Mettre un quotient sous forme algébrique">
+
+Pour écrire $\dfrac{z}{z'}$ sous la forme $a + \mathrm{i}b$, on multiplie le numérateur **et** le dénominateur par le **conjugué du dénominateur**. Le dénominateur devient le réel $a'^2 + b'^2$, et il ne reste qu’à développer le numérateur.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$$
+\frac{1}{1 + \mathrm{i}} = \frac{1 - \mathrm{i}}{(1 + \mathrm{i})(1 - \mathrm{i})} = \frac{1 - \mathrm{i}}{2} = \frac{1}{2} - \frac{1}{2}\mathrm{i}.
+$$
+
+$$
+\frac{2 + \mathrm{i}}{1 - 2\mathrm{i}} = \frac{(2 + \mathrm{i})(1 + 2\mathrm{i})}{1^2 + 2^2} = \frac{2 + 4\mathrm{i} + \mathrm{i} + 2\mathrm{i}^2}{5} = \frac{5\mathrm{i}}{5} = \mathrm{i}.
+$$
+
+</Bloc>
+
+## Module
+
+<Bloc type="definition" titre="Module">
+
+Le **module** du nombre complexe $z = a + \mathrm{i}b$ (avec $a$, $b$ réels) est le réel positif
+
+$$
+|z| = \sqrt{a^2 + b^2} = \sqrt{z\,\overline{z}}.
+$$
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Si $z = a$ est réel, $|z| = \sqrt{a^2}$ est la valeur absolue de $a$ : la notation est la même, et le module prolonge la valeur absolue. On verra au chapitre suivant que $|z|$ est une **distance** dans le plan.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Propriétés du module">
+
+Pour tous nombres complexes $z$ et $z'$ et tout entier naturel $n$ :
+
+- $|z| = 0 \iff z = 0$, et $\left|\overline{z}\right| = |z|$ ;
+- $|z z'| = |z|\,|z'|$ et $\left|z^n\right| = |z|^n$ ;
+- si $z' \neq 0$ : $\left|\dfrac{z}{z'}\right| = \dfrac{|z|}{|z'|}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Les modules sont positifs, il suffit donc de comparer leurs carrés. D’après les règles sur le conjugué :
+
+$$
+|z z'|^2 = z z' \,\overline{z z'} = z z'\,\overline{z}\;\overline{z'} = \left(z\,\overline{z}\right)\left(z'\,\overline{z'}\right) = |z|^2\,|z'|^2.
+$$
+
+Donc $|z z'| = |z|\,|z'|$. La règle des puissances s’en déduit par récurrence, et celle du quotient en appliquant le produit à $z' \times \dfrac{z}{z'} = z$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$|3 - 4\mathrm{i}| = \sqrt{9 + 16} = 5$. Sans développer : $\left|(1 + \mathrm{i})^6\right| = |1 + \mathrm{i}|^6 = \left(\sqrt{2}\right)^6 = 8$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Le module d’une somme n’est pas la somme des modules : $|1 + \mathrm{i}| = \sqrt{2}$ alors que $|1| + |\mathrm{i}| = 2$. Seuls les produits, quotients et puissances « passent » au module.
+
+</Bloc>
+
+## Équations du second degré à coefficients réels
+
+<Bloc type="theoreme" titre="Résolution dans ℂ">
+
+Soit l’équation $az^2 + bz + c = 0$, avec $a$, $b$, $c$ **réels** et $a \neq 0$, de discriminant $\Delta = b^2 - 4ac$.
+
+- Si $\Delta > 0$ : deux solutions réelles $z_1 = \dfrac{-b - \sqrt{\Delta}}{2a}$ et $z_2 = \dfrac{-b + \sqrt{\Delta}}{2a}$.
+- Si $\Delta = 0$ : une solution réelle $z_0 = -\dfrac{b}{2a}$.
+- Si $\Delta < 0$ : deux solutions complexes **conjuguées**
+
+$$
+z_1 = \frac{-b - \mathrm{i}\sqrt{-\Delta}}{2a}
+\qquad\text{et}\qquad
+z_2 = \frac{-b + \mathrm{i}\sqrt{-\Delta}}{2a}.
+$$
+
+Dans tous les cas, $az^2 + bz + c = a(z - z_1)(z - z_2)$ (avec $z_1 = z_2 = z_0$ si $\Delta = 0$).
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Comme en Première, on écrit le trinôme sous forme canonique :
+
+$$
+az^2 + bz + c = a\left[\left(z + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a^2}\right].
+$$
+
+Les cas $\Delta \geq 0$ sont ceux de Première. Si $\Delta < 0$, alors $-\Delta > 0$ et $\Delta = \mathrm{i}^2\left(\sqrt{-\Delta}\right)^2 = \left(\mathrm{i}\sqrt{-\Delta}\right)^2$. On factorise avec l’identité $A^2 - B^2 = (A - B)(A + B)$ :
+
+$$
+az^2 + bz + c = a\left(z + \frac{b}{2a} - \frac{\mathrm{i}\sqrt{-\Delta}}{2a}\right)\left(z + \frac{b}{2a} + \frac{\mathrm{i}\sqrt{-\Delta}}{2a}\right) = a(z - z_2)(z - z_1).
+$$
+
+Un produit de complexes est nul si et seulement si l’un des facteurs est nul (car $|z z'| = |z|\,|z'|$), donc les solutions sont $z_1$ et $z_2$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $z^2 - 2z + 5 = 0$. $\Delta = 4 - 20 = -16 < 0$ et $\sqrt{-\Delta} = 4$. Les solutions sont
+
+$$
+z_1 = \frac{2 - 4\mathrm{i}}{2} = 1 - 2\mathrm{i}
+\qquad\text{et}\qquad
+z_2 = 1 + 2\mathrm{i}.
+$$
+
+Vérification : $(1 + 2\mathrm{i})^2 - 2(1 + 2\mathrm{i}) + 5 = (-3 + 4\mathrm{i}) - 2 - 4\mathrm{i} + 5 = 0$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Somme et produit des racines">
+
+Avec les notations précédentes, $z_1 + z_2 = -\dfrac{b}{a}$ et $z_1 z_2 = \dfrac{c}{a}$. En particulier, si $\Delta < 0$ : $z_1 z_2 = z_1\,\overline{z_1} = |z_1|^2$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Si $\Delta < 0$, on n’écrit **jamais** $\sqrt{\Delta}$ : la racine carrée n’est définie que pour un réel positif. On écrit $\Delta = \left(\mathrm{i}\sqrt{-\Delta}\right)^2$.
+- Le théorème suppose $a$, $b$, $c$ **réels**. Pour des coefficients complexes, les solutions ne sont pas forcément conjuguées.
+
+</Bloc>
+
+## Équations polynomiales
+
+<Bloc type="propriete" titre="Factorisation de zⁿ − aⁿ">
+
+Pour tous nombres complexes $z$ et $a$ et tout entier $n \geq 1$ :
+
+$$
+z^n - a^n = (z - a)\left(z^{n-1} + a z^{n-2} + \cdots + a^{n-2} z + a^{n-1}\right) = (z - a)\sum_{k=0}^{n-1} a^k z^{n-1-k}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On développe le membre de droite : $(z - a)\displaystyle\sum_{k=0}^{n-1} a^k z^{n-1-k} = \sum_{k=0}^{n-1} a^k z^{n-k} - \sum_{k=0}^{n-1} a^{k+1} z^{n-1-k}$. Dans la seconde somme, on pose $j = k + 1$ : elle devient $\displaystyle\sum_{j=1}^{n} a^j z^{n-j}$. Les termes pour $1 \leq k \leq n - 1$ se simplifient deux à deux ; il reste le terme $k = 0$ de la première somme, $z^n$, et le terme $j = n$ de la seconde, $a^n$. Le produit vaut donc $z^n - a^n$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Racine d’un polynôme">
+
+Soit $P$ un polynôme de degré $n \geq 1$ à coefficients complexes, et $a$ un nombre complexe.
+
+- Si $P(a) = 0$, il existe un polynôme $Q$ de degré $n - 1$ tel que, pour tout $z \in \C$, $P(z) = (z - a)Q(z)$.
+- Un polynôme de degré $n$ a **au plus $n$ racines** dans $\C$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Écrivons $P(z) = \displaystyle\sum_{k=0}^{n} c_k z^k$. Comme $P(a) = 0$ :
+
+$$
+P(z) = P(z) - P(a) = \sum_{k=1}^{n} c_k\left(z^k - a^k\right).
+$$
+
+D’après la propriété précédente, chaque $z^k - a^k$ s’écrit $(z - a)$ multiplié par un polynôme de degré $k - 1$. En factorisant par $(z - a)$, on obtient $P(z) = (z - a)Q(z)$, où $Q$ est de degré $n - 1$ (son terme de plus haut degré est $c_n z^{n-1}$).
+
+Pour le nombre de racines, on raisonne par récurrence sur $n$. Un polynôme de degré $1$, $c_1 z + c_0$, a une seule racine. Si la propriété est vraie au rang $n - 1$ et si $P$, de degré $n$, a une racine $a$, alors $P(z) = (z - a)Q(z)$. Une racine $b$ de $P$ vérifie $b = a$ ou $Q(b) = 0$ ; or $Q$ a au plus $n - 1$ racines, donc $P$ en a au plus $n$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une équation polynomiale de degré 3">
+
+1. Chercher une **racine évidente** $a$ parmi les petites valeurs ($0$, $1$, $-1$, $2$, $\mathrm{i}$…), ou utiliser celle donnée par l’énoncé.
+2. Trouver $Q$ tel que $P(z) = (z - a)Q(z)$ : on écrit $Q(z) = \alpha z^2 + \beta z + \gamma$, on développe et on identifie les coefficients.
+3. Résoudre $Q(z) = 0$ avec le discriminant.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Résolvons $z^3 - 1 = 0$. La racine évidente $1$ donne, avec la factorisation de $z^n - a^n$ :
+
+$$
+z^3 - 1 = (z - 1)\left(z^2 + z + 1\right).
+$$
+
+Pour $z^2 + z + 1$, $\Delta = 1 - 4 = -3$, d’où les racines $\dfrac{-1 - \mathrm{i}\sqrt{3}}{2}$ et $\dfrac{-1 + \mathrm{i}\sqrt{3}}{2}$. L’équation $z^3 = 1$ a donc trois solutions dans $\C$ : $1$, $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\mathrm{i}$ et $-\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En Python, le nombre $\mathrm{i}$ s’écrit `1j` : par exemple `(2+3j)*(1-1j)` renvoie `(5+1j)`, et `abs(3-4j)` renvoie `5.0`. Le conjugué de `z` s’obtient avec `z.conjugate()`.
+
+</Bloc>

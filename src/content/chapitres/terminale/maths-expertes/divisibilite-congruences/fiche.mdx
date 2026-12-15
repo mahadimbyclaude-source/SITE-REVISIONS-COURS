@@ -1,0 +1,57 @@
+---
+titre: "Fiche — Arithmétique : divisibilité et congruences"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Divisibilité | $a \mid b \iff$ il existe $k \in \Z$ tel que $b = ka$ |
+| Combinaisons linéaires | $a \mid b$ et $a \mid c$ $\Rightarrow$ $a \mid bu + cv$ pour tous $u, v \in \Z$ |
+| Transitivité | $a \mid b$ et $b \mid c$ $\Rightarrow$ $a \mid c$ |
+| Division euclidienne | $a = bq + r$ avec $0 \leq r < b$ : $(q\,;\,r)$ unique |
+| Congruence | $a \equiv b\;[n] \iff n \mid a - b \iff$ même reste dans la division par $n$ |
+| Opérations | on peut **additionner**, **multiplier** et **élever à une puissance** des congruences de même module |
+| Interdit | **diviser** une congruence (exemple : $6 \equiv 0\;[6]$ mais $3 \not\equiv 0\;[6]$) |
+| Critère par $9$ ou $3$ | $N \equiv$ somme de ses chiffres $[9]$ |
+| Critère par $11$ | $N \equiv$ somme alternée de ses chiffres $[11]$ |
+| Carrés | $x^2 \equiv 0$ ou $1\;[4]$ ; $x^2 \equiv 0$, $1$ ou $4\;[8]$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="n + a divise une expression">
+
+Écrire l’expression $= (n + a) \times Q + c$ ; alors $n + a \mid c$. Tester les diviseurs de $c$, puis **vérifier** la réciproque.
+
+</Bloc>
+
+<Bloc type="methode" titre="Reste d’une grande puissance">
+
+Chercher $p$ tel que $a^p \equiv 1\;[n]$ (ou $-1$), diviser l’exposant par $p$, conclure. Exemple : $2^3 \equiv 1\;[7]$ et $100 = 3 \times 33 + 1$, donc $2^{100} \equiv 2\;[7]$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer qu’une expression est divisible par n pour tout entier">
+
+Soit par congruences (remplacer par des restes plus simples, comme $9 \equiv 2\;[7]$), soit par un tableau de congruences selon le reste de l’entier, soit par récurrence.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une congruence ax ≡ b [n]">
+
+Pour un petit $n$, tester tous les restes de $x$ dans un tableau. Si l’on trouve $a'$ tel que $aa' \equiv 1\;[n]$, multiplier par $a'$ : $x \equiv a'b\;[n]$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Le reste de la division euclidienne est positif : $-17 = 5 \times (-4) + 3$, le reste est $3$.
+- Diviser une congruence par un facteur commun est en général faux.
+- On ne mélange pas des congruences de modules différents.
+- $a \mid b$ n’est pas un nombre : ne pas écrire « $3 \mid 12 = 4$ ».
+- Dans un exercice « trouver les $n$ tels que… », la condition nécessaire ne suffit pas : il faut **vérifier** chaque candidat.
+- Ne pas confondre $a \equiv b\;[n]$ (même reste) et $a = b$.
+
+</Bloc>

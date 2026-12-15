@@ -1,0 +1,62 @@
+---
+titre: "Fiche — Arithmétique : PGCD, théorèmes de Bézout et de Gauss"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| PGCD | plus grand diviseur commun de $a$ et $b$ ; $\operatorname{PGCD}(a\,;\,b) = \operatorname{PGCD}(b\,;\,a - kb)$ |
+| Algorithme d’Euclide | $\operatorname{PGCD}(a\,;\,b) = \operatorname{PGCD}(b\,;\,r)$ ; le PGCD est le dernier reste non nul |
+| Premiers entre eux | $\operatorname{PGCD}(a\,;\,b) = 1$ |
+| Identité de Bézout | il existe $u, v \in \Z$ tels que $au + bv = \operatorname{PGCD}(a\,;\,b)$ |
+| Théorème de Bézout | $\operatorname{PGCD}(a\,;\,b) = 1 \iff$ il existe $u, v \in \Z$ tels que $au + bv = 1$ |
+| Diviseurs communs | tout diviseur commun à $a$ et $b$ divise leur PGCD |
+| Théorème de Gauss | $a \mid bc$ et $\operatorname{PGCD}(a\,;\,b) = 1$ $\Rightarrow$ $a \mid c$ |
+| Corollaire | $a \mid n$, $b \mid n$ et $\operatorname{PGCD}(a\,;\,b) = 1$ $\Rightarrow$ $ab \mid n$ |
+| Inverse modulo $n$ | si $\operatorname{PGCD}(a\,;\,n) = 1$, il existe $a'$ avec $aa' \equiv 1\;[n]$ |
+| $ax + by = c$ | solutions entières $\iff \operatorname{PGCD}(a\,;\,b) \mid c$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Calculer un PGCD">
+
+Divisions successives : $1071 = 462 \times 2 + 147$, $462 = 147 \times 3 + 21$, $147 = 21 \times 7$. Le PGCD est $21$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer que deux nombres sont premiers entre eux">
+
+Trouver une combinaison linéaire égale à $1$. Exemple : $3(2n + 1) - 2(3n + 1) = 1$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver des coefficients de Bézout">
+
+Algorithme d’Euclide, puis on remonte les égalités en exprimant chaque reste. Toujours vérifier le résultat.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre ax + by = c (avec PGCD = 1)">
+
+Solution particulière $(x_0\,;\,y_0)$ ; soustraction : $a(x - x_0) = -b(y - y_0)$ ; Gauss : $x = x_0 + bk$, $y = y_0 - ak$ ; vérification.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre ax ≡ b [n] avec a premier avec n">
+
+Trouver l’inverse $a'$ de $a$ modulo $n$ (Bézout ou essais), puis $x \equiv a'b\;[n]$. Exemple : $5 \times 7 = 35 \equiv 1\;[17]$, donc $5x \equiv 3\;[17] \iff x \equiv 21 \equiv 4\;[17]$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Appliquer le théorème de Gauss sans vérifier que les nombres sont premiers entre eux : $6 \mid 4 \times 3$ mais $6 \nmid 4$ et $6 \nmid 3$.
+- Croire que $a \mid n$ et $b \mid n$ entraînent $ab \mid n$ sans hypothèse : $4 \mid 12$ et $6 \mid 12$ mais $24 \nmid 12$.
+- Les coefficients de Bézout ne sont pas uniques : $47 \times 5 + 13 \times (-18) = 1$ mais aussi $47 \times (-8) + 13 \times 29 = 1$.
+- $au + bv = d$ n’implique $d = \operatorname{PGCD}(a\,;\,b)$ que si $d = 1$ (ou si l’on sait déjà que $d$ divise $a$ et $b$).
+- Oublier de diviser par le PGCD avant de résoudre $ax + by = c$, ou oublier la vérification finale.
+
+</Bloc>

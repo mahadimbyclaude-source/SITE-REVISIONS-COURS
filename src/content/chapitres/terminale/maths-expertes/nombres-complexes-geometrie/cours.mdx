@@ -1,0 +1,364 @@
+---
+titre: "Nombres complexes : point de vue géométrique"
+ordre: 2
+description: Plan complexe, affixe d’un point et d’un vecteur, module et distance, nombres complexes de module 1, inégalité triangulaire, argument, forme trigonométrique, argument d’un produit et d’un quotient, angles orientés et configurations du plan.
+---
+
+import SchemaPlanComplexe from '../../../../../components/schemas/nombres-complexes/PlanComplexe.astro';
+import SchemaAngleQuotient from '../../../../../components/schemas/nombres-complexes/AngleQuotient.astro';
+
+{/*
+  Chapitre Nombres complexes : point de vue géométrique (Terminale, maths expertes).
+  Plan : plan complexe (affixes de points et de vecteurs), module et distances (ensemble U des
+  complexes de module 1, inégalité triangulaire démontrée), argument, forme trigonométrique, propriétés de l'argument (produit
+  démontré avec les formules d'addition), angles orientés, alignement, orthogonalité, ensembles de points.
+*/}
+
+## Le plan complexe
+
+Dans tout le chapitre, le plan est muni d’un repère orthonormé **direct** $(O\,;\,\vec{u},\vec{v})$ : on passe de $\vec{u}$ à $\vec{v}$ par un quart de tour dans le sens inverse des aiguilles d’une montre.
+
+<Bloc type="definition" titre="Image, affixe">
+
+- À tout nombre complexe $z = a + \mathrm{i}b$ (avec $a$, $b$ réels), on associe le point $M(a\,;\,b)$, appelé **image** de $z$. On écrit $M(z)$.
+- Réciproquement, $z$ est l’**affixe** du point $M$, notée $z_M$.
+- De même, le vecteur $\vec{w}\begin{pmatrix} a \\ b \end{pmatrix}$ a pour affixe $z_{\vec{w}} = a + \mathrm{i}b$.
+
+On parle alors de **plan complexe**. Les réels sont sur l’axe des abscisses (**axe réel**), les imaginaires purs sur l’axe des ordonnées (**axe imaginaire**).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Affixes et calcul vectoriel">
+
+Pour tous points $A$ et $B$, tous vecteurs $\vec{w}$, $\vec{w}\,'$ et tout réel $k$ :
+
+- $z_{\overrightarrow{AB}} = z_B - z_A$ ;
+- $z_{\vec{w} + \vec{w}\,'} = z_{\vec{w}} + z_{\vec{w}\,'}$ et $z_{k\vec{w}} = k\,z_{\vec{w}}$ ;
+- le milieu $I$ de $[AB]$ a pour affixe $z_I = \dfrac{z_A + z_B}{2}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Ce sont les formules de coordonnées de Seconde, écrites avec les affixes. Par exemple, $\overrightarrow{AB}$ a pour coordonnées $(x_B - x_A\,;\,y_B - y_A)$, donc pour affixe $(x_B - x_A) + \mathrm{i}(y_B - y_A) = z_B - z_A$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conjugué et opposé">
+
+Les points d’affixes $z$ et $\overline{z}$ sont symétriques par rapport à l’axe réel. Les points d’affixes $z$ et $-z$ sont symétriques par rapport à l’origine $O$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $A(1 + 2\mathrm{i})$ et $B(4 - 2\mathrm{i})$. Le vecteur $\overrightarrow{AB}$ a pour affixe $3 - 4\mathrm{i}$, et le milieu de $[AB]$ a pour affixe $\dfrac{5}{2}$ : il est sur l’axe réel.
+
+$ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$, c’est-à-dire $z_B - z_A = z_C - z_D$.
+
+</Bloc>
+
+## Module et distances
+
+<Bloc type="propriete" titre="Module et distance">
+
+- Si $M$ a pour affixe $z$, alors $OM = |z|$.
+- Pour tous points $A$ et $B$ : $AB = |z_B - z_A|$.
+- La norme d’un vecteur $\vec{w}$ est le module de son affixe : $\|\vec{w}\| = |z_{\vec{w}}|$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Si $z = a + \mathrm{i}b$, le repère étant orthonormé, $OM = \sqrt{a^2 + b^2} = |z|$. Pour $AB$, on applique ce résultat au vecteur $\overrightarrow{AB}$, d’affixe $z_B - z_A$.
+
+</Bloc>
+<SchemaPlanComplexe />
+
+<Bloc type="exemple">
+
+Avec $A(1 + 2\mathrm{i})$ et $B(4 - 2\mathrm{i})$ : $AB = |3 - 4\mathrm{i}| = \sqrt{9 + 16} = 5$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Cercles et médiatrices">
+
+Soit $A$ et $B$ deux points distincts et $r > 0$.
+
+- L’ensemble des points $M(z)$ tels que $|z - z_A| = r$ est le **cercle** de centre $A$ et de rayon $r$.
+- L’ensemble des points $M(z)$ tels que $|z - z_A| = |z - z_B|$ est la **médiatrice** de $[AB]$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$|z - z_A| = AM$ et $|z - z_B| = BM$. La première condition s’écrit $AM = r$ ; la seconde $AM = BM$, qui caractérise les points situés à la même distance de $A$ et de $B$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Pour lire un cercle, il faut une écriture de la forme $|z - z_A|$. Par exemple, $|z + 2 - \mathrm{i}| = 3$ s’écrit $|z - (-2 + \mathrm{i})| = 3$ : c’est le cercle de centre le point d’affixe $-2 + \mathrm{i}$ (et non $2 - \mathrm{i}$), de rayon $3$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Nombres complexes de module 1">
+
+On note $\mathbb{U}$ l’ensemble des nombres complexes de module $1$. Leurs images sont les points du **cercle trigonométrique** (centre $O$, rayon $1$).
+
+- Si $z$ et $z'$ sont dans $\mathbb{U}$, alors $z z'$ est dans $\mathbb{U}$ : $\mathbb{U}$ est **stable par produit**.
+- Si $z$ est dans $\mathbb{U}$, alors $\dfrac{1}{z}$ est dans $\mathbb{U}$ (**stable par passage à l’inverse**), et $\dfrac{1}{z} = \overline{z}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Si $|z| = |z'| = 1$, alors $|z z'| = |z|\,|z'| = 1$ et $\left|\dfrac{1}{z}\right| = \dfrac{1}{|z|} = 1$ (règles du module, chapitre précédent ; $z \neq 0$ car $|z| = 1$). Enfin $z\,\overline{z} = |z|^2 = 1$, donc $\dfrac{1}{z} = \overline{z}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$ est dans $\mathbb{U}$, car $\dfrac{9}{25} + \dfrac{16}{25} = 1$. Son inverse est son conjugué $\dfrac{3}{5} - \dfrac{4}{5}\mathrm{i}$, et son carré $-\dfrac{7}{25} + \dfrac{24}{25}\mathrm{i}$ est encore dans $\mathbb{U}$ : $\dfrac{49 + 576}{625} = 1$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Inégalité triangulaire">
+
+Pour tous nombres complexes $z$ et $z'$ :
+
+$$
+|z + z'| \leq |z| + |z'|.
+$$
+
+Géométriquement : pour tous points $A$, $B$, $C$, on a $AC \leq AB + BC$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Les deux membres sont positifs : il suffit de comparer leurs carrés. En utilisant $|w|^2 = w\,\overline{w}$ :
+
+$$
+|z + z'|^2 = (z + z')\left(\overline{z} + \overline{z'}\right) = |z|^2 + |z'|^2 + z\,\overline{z'} + \overline{z}\,z'.
+$$
+
+Or $\overline{z}\,z'$ est le conjugué de $z\,\overline{z'}$, donc $z\,\overline{z'} + \overline{z}\,z' = 2\operatorname{Re}\left(z\,\overline{z'}\right)$. Comme la partie réelle d’un complexe est inférieure ou égale à son module, $\operatorname{Re}\left(z\,\overline{z'}\right) \leq \left|z\,\overline{z'}\right| = |z|\,|z'|$. Ainsi
+
+$$
+|z + z'|^2 \leq |z|^2 + |z'|^2 + 2|z|\,|z'| = \big(|z| + |z'|\big)^2,
+$$
+
+d’où le résultat en prenant les racines carrées.
+
+</Bloc>
+
+## Argument et forme trigonométrique
+
+<Bloc type="definition" titre="Argument">
+
+Soit $z$ un nombre complexe **non nul**, d’image $M$. On appelle **argument** de $z$ toute mesure $\theta$, en radians, de l’angle orienté $\left(\vec{u}, \overrightarrow{OM}\right)$. On note $\arg z = \theta \;[2\pi]$, ce qui signifie que les arguments de $z$ sont les réels $\theta + 2k\pi$, $k \in \Z$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Le nombre $0$ n’a **pas** d’argument : le point $O$ ne définit aucune direction.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Calcul d’un argument">
+
+Si $z = a + \mathrm{i}b$ est non nul, de module $r = |z|$, alors $\theta$ est un argument de $z$ si et seulement si
+
+$$
+\cos\theta = \frac{a}{r}
+\qquad\text{et}\qquad
+\sin\theta = \frac{b}{r}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Le point $M'$ d’affixe $\dfrac{z}{r}$ est sur le cercle trigonométrique (car $\left|\dfrac{z}{r}\right| = 1$) et sur la demi-droite $[OM)$. D’après la définition du cosinus et du sinus en Première, ses coordonnées sont $(\cos\theta\,;\,\sin\theta)$, où $\theta$ est une mesure de $\left(\vec{u}, \overrightarrow{OM}\right)$. Elles valent aussi $\left(\dfrac{a}{r}\,;\,\dfrac{b}{r}\right)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $z = 1 + \mathrm{i}$ : $r = \sqrt{2}$, $\cos\theta = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$ et $\sin\theta = \dfrac{\sqrt{2}}{2}$, donc $\arg z = \dfrac{\pi}{4}\;[2\pi]$.
+- $z = 1 - \mathrm{i}\sqrt{3}$ : $r = 2$, $\cos\theta = \dfrac{1}{2}$ et $\sin\theta = -\dfrac{\sqrt{3}}{2}$, donc $\arg z = -\dfrac{\pi}{3}\;[2\pi]$.
+- Un réel strictement positif a pour argument $0$, un réel strictement négatif $\pi$, et $3\mathrm{i}$ a pour argument $\dfrac{\pi}{2}$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Forme trigonométrique">
+
+Tout nombre complexe non nul $z$ s’écrit
+
+$$
+z = r(\cos\theta + \mathrm{i}\sin\theta),
+$$
+
+où $r = |z| > 0$ et $\theta$ est un argument de $z$. C’est une **forme trigonométrique** de $z$.
+
+Réciproquement, si $z = r(\cos\theta + \mathrm{i}\sin\theta)$ avec $r > 0$, alors $|z| = r$ et $\arg z = \theta\;[2\pi]$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Passer de la forme algébrique à la forme trigonométrique">
+
+1. Calculer le module $r = \sqrt{a^2 + b^2}$.
+2. Calculer $\dfrac{a}{r}$ et $\dfrac{b}{r}$, et reconnaître le cosinus et le sinus d’un angle remarquable.
+3. Écrire $z = r(\cos\theta + \mathrm{i}\sin\theta)$.
+
+Dans l’autre sens, on développe : $a = r\cos\theta$ et $b = r\sin\theta$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\sqrt{3} + \mathrm{i}$ a pour module $2$, et $\dfrac{\sqrt{3}}{2} = \cos\dfrac{\pi}{6}$, $\dfrac{1}{2} = \sin\dfrac{\pi}{6}$ : $\sqrt{3} + \mathrm{i} = 2\left(\cos\dfrac{\pi}{6} + \mathrm{i}\sin\dfrac{\pi}{6}\right)$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Dans une forme trigonométrique, le nombre devant la parenthèse doit être **strictement positif**, et la parenthèse doit être exactement $\cos\theta + \mathrm{i}\sin\theta$ (même angle, signe $+$). Ainsi $-2\left(\cos\dfrac{\pi}{5} + \mathrm{i}\sin\dfrac{\pi}{5}\right)$ n’est pas une forme trigonométrique : comme $-1$ a pour argument $\pi$, c’est $2\left(\cos\dfrac{6\pi}{5} + \mathrm{i}\sin\dfrac{6\pi}{5}\right)$.
+
+</Bloc>
+
+## Propriétés de l’argument
+
+<Bloc type="theoreme" titre="Argument d’un produit">
+
+Pour tous nombres complexes $z$ et $z'$ non nuls :
+
+$$
+\arg(z z') = \arg z + \arg z' \;[2\pi].
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On écrit $z = r(\cos\theta + \mathrm{i}\sin\theta)$ et $z' = r'(\cos\theta' + \mathrm{i}\sin\theta')$. En développant :
+
+$$
+z z' = r r'\big[(\cos\theta\cos\theta' - \sin\theta\sin\theta') + \mathrm{i}(\sin\theta\cos\theta' + \cos\theta\sin\theta')\big].
+$$
+
+On utilise les **formules d’addition** $\cos(\theta + \theta') = \cos\theta\cos\theta' - \sin\theta\sin\theta'$ et $\sin(\theta + \theta') = \sin\theta\cos\theta' + \cos\theta\sin\theta'$ (elles se démontrent à partir du produit scalaire : la démonstration est donnée au chapitre suivant, et elle n’utilise pas les nombres complexes). On obtient
+
+$$
+z z' = r r'\big(\cos(\theta + \theta') + \mathrm{i}\sin(\theta + \theta')\big),
+$$
+
+avec $r r' > 0$ : c’est une forme trigonométrique, donc $\arg(z z') = \theta + \theta'\;[2\pi]$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conséquences">
+
+Pour tous nombres complexes $z$ et $z'$ non nuls et tout entier naturel $n$ :
+
+$$
+\arg\left(z^n\right) = n\arg z,
+\qquad
+\arg\left(\frac{1}{z}\right) = -\arg z,
+\qquad
+\arg\left(\frac{z}{z'}\right) = \arg z - \arg z',
+$$
+
+$$
+\arg\left(\overline{z}\right) = -\arg z,
+\qquad
+\arg(-z) = \arg z + \pi,
+$$
+
+toutes ces égalités étant valables à $2\pi$ près.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+- Puissance : récurrence sur $n$, avec le théorème appliqué à $z^{n+1} = z^n \times z$.
+- Inverse : $\arg z + \arg\left(\dfrac{1}{z}\right) = \arg 1 = 0\;[2\pi]$. Quotient : $\dfrac{z}{z'} = z \times \dfrac{1}{z'}$.
+- Conjugué : $\overline{z}$ est l’image de $z$ par la symétrie d’axe réel, qui change les angles orientés en leurs opposés. Opposé : $-z = (-1) \times z$ et $\arg(-1) = \pi$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$(1 + \mathrm{i})^{10}$ a pour module $\left(\sqrt{2}\right)^{10} = 32$ et pour argument $10 \times \dfrac{\pi}{4} = \dfrac{5\pi}{2} = \dfrac{\pi}{2}\;[2\pi]$. Donc $(1 + \mathrm{i})^{10} = 32\left(\cos\dfrac{\pi}{2} + \mathrm{i}\sin\dfrac{\pi}{2}\right) = 32\mathrm{i}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Obtenir une valeur exacte de cosinus">
+
+On calcule un même produit de deux façons. Par exemple, $(1 + \mathrm{i})\left(\sqrt{3} + \mathrm{i}\right)$ a pour module $\sqrt{2} \times 2 = 2\sqrt{2}$ et pour argument $\dfrac{\pi}{4} + \dfrac{\pi}{6} = \dfrac{5\pi}{12}$. Sous forme algébrique, il vaut $\left(\sqrt{3} - 1\right) + \mathrm{i}\left(\sqrt{3} + 1\right)$. En identifiant les parties réelles :
+
+$$
+2\sqrt{2}\cos\frac{5\pi}{12} = \sqrt{3} - 1,
+\qquad\text{donc}\qquad
+\cos\frac{5\pi}{12} = \frac{\sqrt{3} - 1}{2\sqrt{2}} = \frac{\sqrt{6} - \sqrt{2}}{4}.
+$$
+
+</Bloc>
+
+## Angles et configurations
+
+<Bloc type="propriete" titre="Argument et angle orienté">
+
+- Pour deux points distincts $A$ et $B$ : $\arg(z_B - z_A) = \left(\vec{u}, \overrightarrow{AB}\right)\;[2\pi]$.
+- Pour quatre points $A \neq B$ et $C \neq D$ :
+
+$$
+\left(\overrightarrow{AB}, \overrightarrow{CD}\right) = \arg\left(\frac{z_D - z_C}{z_B - z_A}\right)\;[2\pi].
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Le premier point vient de la définition, appliquée au vecteur $\overrightarrow{AB}$, d’affixe $z_B - z_A$. Pour le second, la relation de Chasles sur les angles orientés donne $\left(\overrightarrow{AB}, \overrightarrow{CD}\right) = \left(\overrightarrow{AB}, \vec{u}\right) + \left(\vec{u}, \overrightarrow{CD}\right) = \arg(z_D - z_C) - \arg(z_B - z_A)$, qui est l’argument du quotient.
+
+</Bloc>
+<SchemaAngleQuotient />
+
+<Bloc type="propriete" titre="Alignement et orthogonalité">
+
+Soit $A$, $B$, $C$ trois points distincts et $Z = \dfrac{z_C - z_A}{z_B - z_A}$.
+
+- $A$, $B$, $C$ sont **alignés** si et seulement si $Z$ est un **réel**.
+- $(AB)$ et $(AC)$ sont **perpendiculaires** si et seulement si $Z$ est un **imaginaire pur**.
+- De plus $|Z| = \dfrac{AC}{AB}$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$Z$ est non nul. Il est réel si et seulement si son argument vaut $0$ ou $\pi$ à $2\pi$ près, c’est-à-dire si $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = 0\;[\pi]$ : les vecteurs sont colinéaires. Il est imaginaire pur si et seulement si son argument vaut $\dfrac{\pi}{2}$ ou $-\dfrac{\pi}{2}$, c’est-à-dire si l’angle est droit. Enfin $|Z| = \dfrac{|z_C - z_A|}{|z_B - z_A|} = \dfrac{AC}{AB}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Soit $A(1)$, $B(2 + 2\mathrm{i})$, $C(-1 + \mathrm{i})$. Alors
+
+$$
+Z = \frac{z_C - z_A}{z_B - z_A} = \frac{-2 + \mathrm{i}}{1 + 2\mathrm{i}} = \frac{(-2 + \mathrm{i})(1 - 2\mathrm{i})}{5} = \frac{5\mathrm{i}}{5} = \mathrm{i}.
+$$
+
+$|Z| = 1$ donc $AC = AB$, et $\arg Z = \dfrac{\pi}{2}$ donc $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \dfrac{\pi}{2}$ : le triangle $ABC$ est **rectangle isocèle en $A$**.
+
+</Bloc>
+
+<Bloc type="methode" titre="Reconnaître une configuration">
+
+1. Calculer $Z = \dfrac{z_C - z_A}{z_B - z_A}$ sous forme algébrique.
+2. Si $Z$ est réel : alignement. Si $Z$ est imaginaire pur : angle droit en $A$.
+3. Avec le module : $|Z| = 1$ signifie $AB = AC$ (triangle isocèle en $A$). Si $Z = \cos\dfrac{\pi}{3} \pm \mathrm{i}\sin\dfrac{\pi}{3}$, le triangle est **équilatéral**.
+
+</Bloc>

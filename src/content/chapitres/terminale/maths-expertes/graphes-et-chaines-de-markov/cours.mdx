@@ -1,0 +1,253 @@
+---
+titre: Graphes, matrices et chaînes de Markov
+ordre: 8
+description: Graphes orientés et non orientés, degré, chaînes et chemins, matrice d’adjacence et nombre de chemins, graphes probabilistes et chaînes de Markov, matrice de transition, distributions et distribution invariante, suites de matrices colonnes.
+---
+
+import SchemaGrapheOriente from '../../../../../components/schemas/graphes/GrapheOriente.astro';
+import SchemaGrapheProbabiliste from '../../../../../components/schemas/graphes/GrapheProbabiliste.astro';
+
+{/*
+  Chapitre Graphes, matrices et chaînes de Markov (Terminale, maths expertes).
+  Plan : vocabulaire des graphes (ordre, degré, complet, orienté, chaîne, chemin, cycle, connexe),
+  somme des degrés (démontrée), matrice d'adjacence, nombre de chemins de longueur n (démontré),
+  graphes probabilistes et chaînes de Markov, matrice de transition, distribution π_n (ligne),
+  π_{n+1} = π_n P et π_n = π_0 P^n (démontré), distribution invariante, cas à deux états,
+  suites de matrices colonnes U_{n+1} = AU_n + B.
+*/}
+
+## Graphes
+
+<Bloc type="definition" titre="Graphe non orienté">
+
+Un **graphe** (non orienté) est formé d’un ensemble fini de **sommets** et d’un ensemble d’**arêtes**, chaque arête reliant deux sommets. Deux sommets reliés par une arête sont dits **adjacents**.
+
+- L’**ordre** du graphe est son nombre de sommets.
+- Le **degré** d’un sommet est le nombre d’arêtes dont il est une extrémité.
+- Un graphe est **complet** si deux sommets distincts quelconques sont toujours adjacents.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Somme des degrés">
+
+Dans un graphe non orienté, la somme des degrés des sommets est égale au **double du nombre d’arêtes**. En particulier, elle est paire.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Chaque arête a deux extrémités : elle est comptée une fois dans le degré de chacune, donc exactement deux fois dans la somme des degrés.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un graphe complet d’ordre $n$ a tous ses sommets de degré $n - 1$. La somme des degrés vaut $n(n - 1)$, donc il a $\dfrac{n(n - 1)}{2}$ arêtes : $6$ arêtes pour $n = 4$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Chaînes, cycles, connexité">
+
+- Une **chaîne** est une suite de sommets dans laquelle deux sommets consécutifs sont adjacents. Sa **longueur** est son nombre d’arêtes.
+- Une chaîne est **fermée** si son premier et son dernier sommet sont égaux. Un **cycle** est une chaîne fermée dont les arêtes sont toutes distinctes.
+- Un graphe est **connexe** si deux sommets quelconques peuvent toujours être reliés par une chaîne.
+
+</Bloc>
+
+<Bloc type="definition" titre="Graphe orienté">
+
+Dans un **graphe orienté**, les liens entre sommets sont des **arcs**, munis d’un sens : un arc va d’un sommet (son origine) vers un sommet (son extrémité). On parle alors de **chemin** au lieu de chaîne : un chemin suit les arcs dans leur sens. Un arc peut relier un sommet à lui-même : c’est une **boucle**.
+
+</Bloc>
+
+## Matrice d’adjacence
+
+<Bloc type="definition" titre="Matrice d’adjacence">
+
+Soit un graphe d’ordre $n$ dont les sommets sont numérotés de $1$ à $n$. Sa **matrice d’adjacence** est la matrice carrée $M = \left(m_{ij}\right)$ d’ordre $n$ où $m_{ij}$ est le nombre d’arêtes (ou d’arcs) allant du sommet $i$ au sommet $j$.
+
+Pour un graphe non orienté, la matrice est **symétrique** : $m_{ij} = m_{ji}$.
+
+</Bloc>
+
+<SchemaGrapheOriente />
+
+<Bloc type="theoreme" titre="Nombre de chemins de longueur n">
+
+Soit $M$ la matrice d’adjacence d’un graphe et $n \geq 1$ un entier. Le coefficient à la ligne $i$ et à la colonne $j$ de $M^n$ est égal au **nombre de chemins** (ou de chaînes) **de longueur $n$** allant du sommet $i$ au sommet $j$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par récurrence sur $n$. Pour $n = 1$, c’est la définition de $M$.
+
+Supposons la propriété vraie au rang $n$ et notons $c_{ij}$ le coefficient de $M^n$. Un chemin de longueur $n + 1$ de $i$ à $j$ est formé d’un chemin de longueur $n$ de $i$ à un sommet $k$, suivi d’un arc de $k$ à $j$. Pour un $k$ donné, il y en a $c_{ik} \times m_{kj}$. En sommant sur tous les sommets $k$, le nombre de chemins de longueur $n + 1$ de $i$ à $j$ est
+
+$$
+c_{i1}m_{1j} + c_{i2}m_{2j} + \dots + c_{in}m_{nj},
+$$
+
+qui est exactement le coefficient ligne $i$, colonne $j$ de $M^n \times M = M^{n+1}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour le graphe orienté de la figure,
+
+$$
+M^2 = \begin{pmatrix} 1 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 2 & 1 & 0 \\ 0 & 0 & 1 & 0 \end{pmatrix}.
+$$
+
+Le coefficient ligne $3$, colonne $2$ vaut $2$ : il y a deux chemins de longueur $2$ de $C$ à $B$, à savoir $C \to A \to B$ et $C \to D \to B$.
+
+</Bloc>
+
+## Chaînes de Markov
+
+<Bloc type="definition" titre="Graphe probabiliste et chaîne de Markov">
+
+Un **graphe probabiliste** est un graphe orienté dont chaque arc est affecté d’un poids positif, de sorte que la somme des poids des arcs issus d’un même sommet vaut $1$.
+
+On considère un système qui, à chaque étape $n$, se trouve dans l’un des états $1, 2, \dots, k$. Il évolue selon une **chaîne de Markov** si la probabilité de passer de l’état $i$ à l’état $j$ ne dépend ni de $n$, ni des états occupés avant l’étape $n$. Cette probabilité $p_{ij}$ est la **probabilité de transition** de $i$ vers $j$ ; elle est le poids de l’arc de $i$ vers $j$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Matrice de transition">
+
+La **matrice de transition** de la chaîne est $P = \left(p_{ij}\right)$. Ses coefficients sont positifs et la **somme de chaque ligne vaut $1$**.
+
+</Bloc>
+
+<SchemaGrapheProbabiliste />
+
+<Bloc type="definition" titre="Distribution">
+
+On note $X_n$ l’état du système à l’étape $n$. La **distribution** à l’étape $n$ est la matrice **ligne**
+
+$$
+\pi_n = \begin{pmatrix} P(X_n = 1) & P(X_n = 2) & \cdots & P(X_n = k) \end{pmatrix},
+$$
+
+dont les coefficients sont positifs et de somme $1$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Évolution de la distribution">
+
+Pour tout entier naturel $n$ :
+
+$$
+\pi_{n+1} = \pi_n P \qquad \text{et donc} \qquad \pi_n = \pi_0 P^n.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Les événements $\{X_n = 1\}, \dots, \{X_n = k\}$ forment une partition de l’univers. D’après la formule des probabilités totales, pour tout état $j$,
+
+$$
+P(X_{n+1} = j) = \sum_{i=1}^{k} P(X_n = i) \, P_{\{X_n = i\}}(X_{n+1} = j) = \sum_{i=1}^{k} P(X_n = i) \, p_{ij},
+$$
+
+qui est le coefficient d’indice $j$ du produit $\pi_n P$. La formule $\pi_n = \pi_0 P^n$ s’en déduit par récurrence : si $\pi_n = \pi_0 P^n$, alors $\pi_{n+1} = \pi_0 P^n P = \pi_0 P^{n+1}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Le coefficient ligne $i$, colonne $j$ de $P^n$ est la probabilité de passer de l’état $i$ à l’état $j$ en $n$ étapes.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec la matrice $P$ de la figure et $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$ (départ dans l’état $A$) :
+
+$$
+\pi_1 = \pi_0 P = \begin{pmatrix} 0,9 & 0,1 \end{pmatrix}, \qquad \pi_2 = \pi_1 P = \begin{pmatrix} 0,81 + 0,03 & 0,09 + 0,07 \end{pmatrix} = \begin{pmatrix} 0,84 & 0,16 \end{pmatrix}.
+$$
+
+</Bloc>
+
+<Bloc type="definition" titre="Distribution invariante">
+
+Une distribution $\pi$ (matrice ligne à coefficients positifs de somme $1$) est **invariante**, ou **stationnaire**, si $\pi P = \pi$. Si la distribution initiale est invariante, la distribution reste la même à toutes les étapes.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver une distribution invariante">
+
+1. Poser $\pi = \begin{pmatrix} x & y & \cdots \end{pmatrix}$.
+2. Écrire le système $\pi P = \pi$ **et** la condition $x + y + \dots = 1$.
+3. Résoudre. Les équations de $\pi P = \pi$ sont redondantes : la condition de somme est indispensable.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $P = \begin{pmatrix} 0,9 & 0,1 \\ 0,3 & 0,7 \end{pmatrix}$ et $\pi = \begin{pmatrix} x & y \end{pmatrix}$ : $\pi P = \pi$ donne $0,9x + 0,3y = x$, soit $0,3y = 0,1x$, donc $x = 3y$. Avec $x + y = 1$ : $\pi = \begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Chaîne à deux états">
+
+Soit $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ avec $0 < a < 1$ et $0 < b < 1$. La chaîne admet une unique distribution invariante
+
+$$
+\pi = \begin{pmatrix} \dfrac{b}{a + b} & \dfrac{a}{a + b} \end{pmatrix},
+$$
+
+et, quelle que soit la distribution initiale $\pi_0$, la suite $(\pi_n)$ converge vers $\pi$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Notons $\pi_n = \begin{pmatrix} p_n & 1 - p_n \end{pmatrix}$. La relation $\pi_{n+1} = \pi_n P$ donne
+
+$$
+p_{n+1} = (1 - a)p_n + b(1 - p_n) = (1 - a - b)p_n + b.
+$$
+
+Le réel $\ell = \dfrac{b}{a + b}$ vérifie $\ell = (1 - a - b)\ell + b$. Par différence, $p_{n+1} - \ell = (1 - a - b)(p_n - \ell)$ : la suite $(p_n - \ell)$ est géométrique de raison $1 - a - b$. Comme $-1 < 1 - a - b < 1$, elle tend vers $0$, donc $p_n$ tend vers $\ell$, et $1 - p_n$ tend vers $1 - \ell = \dfrac{a}{a + b}$. Enfin, $\pi P = \pi$ équivaut à $p = (1 - a - b)p + b$, dont l’unique solution est $\ell$.
+
+</Bloc>
+
+## Suites de matrices colonnes
+
+<Bloc type="propriete" titre="Suites de la forme U(n+1) = AU(n) + B">
+
+Soit $A$ une matrice carrée d’ordre $k$, $B$ une matrice colonne, et $(U_n)$ la suite de matrices colonnes définie par $U_0$ et $U_{n+1} = AU_n + B$.
+
+- Si $B = 0$, alors $U_n = A^nU_0$ pour tout entier naturel $n$.
+- Si une matrice colonne $C$ vérifie $C = AC + B$, alors pour tout $n$,
+
+$$
+U_n = A^n(U_0 - C) + C.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Le premier point se démontre par récurrence comme pour une suite géométrique. Pour le second, posons $V_n = U_n - C$. En soustrayant $C = AC + B$ à $U_{n+1} = AU_n + B$, on obtient $V_{n+1} = A(U_n - C) = AV_n$. Donc $V_n = A^nV_0$, soit $U_n = A^n(U_0 - C) + C$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une suite U(n+1) = AU(n) + B">
+
+1. Chercher $C$ tel que $C = AC + B$, c’est-à-dire $(I_k - A)C = B$ : si $I_k - A$ est inversible, $C = (I_k - A)^{-1}B$.
+2. Poser $V_n = U_n - C$ et montrer que $V_{n+1} = AV_n$.
+3. Calculer $A^n$ (récurrence, ou écriture $A = PDP^{-1}$), puis $U_n = A^n(U_0 - C) + C$.
+4. Si les coefficients de $A^n$ tendent vers $0$, alors $U_n$ tend vers $C$ : $C$ est l’**état stable** du système.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour $A = \begin{pmatrix} 0,2 & 0,4 \\ 0,4 & 0,2 \end{pmatrix}$ et $B = \begin{pmatrix} 3 \\ 3 \end{pmatrix}$, la colonne $C = \begin{pmatrix} 7,5 \\ 7,5 \end{pmatrix}$ vérifie $AC + B = \begin{pmatrix} 4,5 + 3 \\ 4,5 + 3 \end{pmatrix} = C$. Donc $U_n = A^n(U_0 - C) + C$.
+
+</Bloc>

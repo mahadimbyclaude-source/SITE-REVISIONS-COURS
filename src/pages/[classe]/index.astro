@@ -5,7 +5,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import BientotDisponible from '../../components/BientotDisponible.astro';
 import Fil from '../../components/Fil.astro';
-import { CLASSES, MATIERES, urlMatiere, type Classe } from '../../lib/catalogue';
+import { CLASSES, matieresDe, urlMatiere, type Classe } from '../../lib/catalogue';
 import { chapitresDe } from '../../lib/contenu';
 
 export const getStaticPaths = (() =>
@@ -13,7 +13,7 @@ export const getStaticPaths = (() =>
 
 const { classe } = Astro.props as { classe: Classe };
 const chapitres = await chapitresDe(classe.slug);
-const matieres = MATIERES.map((m) => {
+const matieres = matieresDe(classe.slug).map((m) => {
   const n = chapitres.filter((c) => c.matiere === m.slug).length;
   return { ...m, nbChapitres: n, disponible: n > 0 };
 });

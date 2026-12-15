@@ -7,6 +7,7 @@ export const katexMacros = {
   '\\N': '\\mathbb{N}',
   '\\Z': '\\mathbb{Z}',
   '\\Q': '\\mathbb{Q}',
+  '\\C': '\\mathbb{C}',
   // Intervalles à la française : o = ouvert, f = fermé.
   // \interoo{-\infty}{-1}  →  ]-∞ ; -1[
   '\\interff': '\\mathopen{[}#1\\,;\\,#2\\mathclose{]}',

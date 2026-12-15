@@ -1,0 +1,261 @@
+---
+titre: "Arithmétique : nombres premiers"
+ordre: 6
+description: Nombres premiers, plus petit diviseur premier et crible d’Ératosthène, infinité des nombres premiers, décomposition en produit de facteurs premiers, diviseurs d’un entier, petit théorème de Fermat.
+---
+
+{/*
+  Chapitre Arithmétique : nombres premiers (Terminale, maths expertes).
+  Plan : définition, existence d'un diviseur premier et test jusqu'à la racine carrée (démontrés),
+  crible d'Ératosthène et Python, infinité des nombres premiers (démontrée), lemme d'Euclide,
+  décomposition en facteurs premiers (existence démontrée, unicité admise), diviseurs et PGCD,
+  petit théorème de Fermat (démontré) et calcul de restes.
+*/}
+
+## Nombres premiers
+
+<Bloc type="definition" titre="Nombre premier">
+
+Un entier naturel $p$ est **premier** s’il admet exactement deux diviseurs positifs : $1$ et lui-même. Un entier $n \geq 2$ qui n’est pas premier est dit **composé**.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Les nombres premiers inférieurs à $30$ sont $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$. L’entier $1$ n’est pas premier (il n’a qu’un diviseur positif), et $2$ est le seul nombre premier pair.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Existence d’un diviseur premier">
+
+Tout entier $n \geq 2$ admet au moins un diviseur premier. Plus précisément, le plus petit diviseur de $n$ strictement supérieur à $1$ est un nombre premier.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+L’ensemble des diviseurs de $n$ strictement supérieurs à $1$ n’est pas vide (il contient $n$) ; il a un plus petit élément $p$. Si $p$ n’était pas premier, il aurait un diviseur $q$ avec $1 < q < p$. Mais $q$ divise $p$, qui divise $n$, donc $q$ serait un diviseur de $n$ plus petit que $p$ : contradiction. Donc $p$ est premier.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Test de primalité">
+
+Si un entier $n \geq 2$ n’est pas premier, alors il admet un diviseur premier $p$ tel que $p^2 \leq n$.
+
+Autrement dit : si aucun nombre premier $p$ vérifiant $p \leq \sqrt{n}$ ne divise $n$, alors $n$ est premier.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Soit $p$ le plus petit diviseur de $n$ strictement supérieur à $1$ ; il est premier. Comme $n$ n’est pas premier, $n = pq$ avec $q > 1$. $q$ est un diviseur de $n$ strictement supérieur à $1$, donc $q \geq p$ par minimalité de $p$. Ainsi $n = pq \geq p \times p = p^2$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\sqrt{221} \approx 14,9$. On teste les nombres premiers $2, 3, 5, 7, 11, 13$ : $221 = 13 \times 17$, donc $221$ n’est pas premier.
+
+$\sqrt{223} \approx 14,9$ et aucun des nombres $2, 3, 5, 7, 11, 13$ ne divise $223$ : $223$ est premier.
+
+</Bloc>
+
+<Bloc type="methode" titre="Crible d’Ératosthène">
+
+Pour obtenir tous les nombres premiers jusqu’à $N$ :
+
+1. Écrire les entiers de $2$ à $N$.
+2. Entourer le premier nombre non barré $p$ (il est premier), puis barrer tous ses multiples $2p, 3p, \dots$
+3. Recommencer avec le nombre non barré suivant, tant que $p^2 \leq N$.
+
+Les nombres non barrés sont les nombres premiers jusqu’à $N$. Il y en a $25$ inférieurs à $100$ ; il suffit de cribler par $2$, $3$, $5$ et $7$, car $11^2 = 121 > 100$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+En Python, le test de primalité « jusqu’à la racine carrée » s’écrit :
+
+```python
+def est_premier(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d = d + 1
+    return True
+```
+
+On teste tous les entiers $d$ et pas seulement les premiers : c’est plus simple et le résultat est le même.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Infinité des nombres premiers">
+
+Il existe une infinité de nombres premiers.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Raisonnons par l’absurde : supposons qu’il n’y ait qu’un nombre fini de nombres premiers $p_1, p_2, \dots, p_k$. Posons $N = p_1 p_2 \cdots p_k + 1$. Comme $N \geq 2$, il admet un diviseur premier, qui est l’un des $p_i$. Alors $p_i$ divise $N$ et $p_1 p_2 \cdots p_k$, donc leur différence $1$ : c’est impossible. Il y a donc une infinité de nombres premiers.
+
+</Bloc>
+
+## Nombres premiers et divisibilité
+
+<Bloc type="propriete" titre="Premier avec un nombre premier">
+
+Soit $p$ un nombre premier et $a$ un entier. Si $p$ ne divise pas $a$, alors $p$ et $a$ sont premiers entre eux.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$\operatorname{PGCD}(a\,;\,p)$ est un diviseur positif de $p$, donc vaut $1$ ou $p$. Il ne vaut pas $p$ puisque $p$ ne divise pas $a$. Il vaut donc $1$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Lemme d’Euclide">
+
+Soit $p$ un nombre premier et $a$, $b$ deux entiers. Si $p$ divise $ab$, alors $p$ divise $a$ ou $p$ divise $b$.
+
+Plus généralement, si $p$ divise un produit de plusieurs facteurs, il divise l’un des facteurs.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Supposons que $p$ divise $ab$ mais pas $a$. D’après la propriété précédente, $p$ est premier avec $a$ ; le théorème de Gauss donne alors $p \mid b$. Le cas de plusieurs facteurs s’obtient par récurrence sur leur nombre.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Le lemme d’Euclide est faux si $p$ n’est pas premier : $6$ divise $4 \times 9 = 36$ sans diviser $4$ ni $9$.
+
+</Bloc>
+
+## Décomposition en produit de facteurs premiers
+
+<Bloc type="theoreme" titre="Décomposition en facteurs premiers">
+
+Tout entier $n \geq 2$ s’écrit comme un produit de nombres premiers :
+
+$$
+n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k},
+$$
+
+où $p_1 < p_2 < \dots < p_k$ sont des nombres premiers et $\alpha_1, \dots, \alpha_k$ des entiers naturels non nuls. Cette écriture est **unique** (unicité admise).
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Existence, par récurrence forte sur $n \geq 2$. Si $n$ est premier, $n$ est lui-même un produit d’un seul facteur premier. Sinon, $n = ab$ avec $2 \leq a < n$ et $2 \leq b < n$. Par hypothèse de récurrence, $a$ et $b$ sont des produits de nombres premiers, donc $n = ab$ aussi.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+On divise successivement par les plus petits nombres premiers possibles :
+
+$$
+360 = 2 \times 180 = 2^2 \times 90 = 2^3 \times 45 = 2^3 \times 3^2 \times 5.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Diviseurs d’un entier">
+
+Soit $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$. Les diviseurs positifs de $n$ sont exactement les entiers
+
+$$
+d = p_1^{\beta_1} \cdots p_k^{\beta_k} \quad \text{avec } 0 \leq \beta_i \leq \alpha_i \text{ pour tout } i.
+$$
+
+Le nombre de diviseurs positifs de $n$ est donc $(\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$360 = 2^3 \times 3^2 \times 5$ a $(3 + 1)(2 + 1)(1 + 1) = 24$ diviseurs positifs. $72 = 2^3 \times 3^2$ en a $4 \times 3 = 12$ : $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="PGCD et décomposition">
+
+Le PGCD de deux entiers $a, b \geq 2$ est le produit des facteurs premiers communs à leurs décompositions, chacun affecté du **plus petit** des deux exposants.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$1386 = 2 \times 3^2 \times 7 \times 11$ et $4725 = 3^3 \times 5^2 \times 7$. Les facteurs communs sont $3$ et $7$, donc $\operatorname{PGCD}(1386\,;\,4725) = 3^2 \times 7 = 63$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Un entier $n \geq 2$ est un **carré parfait** si et seulement si tous les exposants de sa décomposition sont pairs. Par exemple, $360 = 2^3 \times 3^2 \times 5$ n’est pas un carré, mais $360 \times 10 = 2^4 \times 3^2 \times 5^2 = 60^2$.
+
+</Bloc>
+
+## Petit théorème de Fermat
+
+<Bloc type="theoreme" titre="Petit théorème de Fermat">
+
+Soit $p$ un nombre premier et $a$ un entier **non divisible** par $p$. Alors
+
+$$
+a^{p-1} \equiv 1\;[p].
+$$
+
+Conséquence : pour **tout** entier $a$, $a^p \equiv a\;[p]$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Considérons les $p - 1$ entiers $a, 2a, 3a, \dots, (p - 1)a$.
+
+**Leurs restes modulo $p$ sont non nuls et deux à deux distincts.** Si $p \mid ka$ avec $1 \leq k \leq p - 1$, le lemme d’Euclide donne $p \mid k$ ou $p \mid a$, ce qui est impossible. Si $ka \equiv \ell a\;[p]$ avec $1 \leq \ell < k \leq p - 1$, alors $p \mid (k - \ell)a$, donc $p \mid k - \ell$, impossible puisque $0 < k - \ell < p$.
+
+**Ces restes sont donc exactement $1, 2, \dots, p - 1$**, dans un certain ordre. En multipliant les congruences :
+
+$$
+a \times 2a \times \cdots \times (p - 1)a \equiv 1 \times 2 \times \cdots \times (p - 1)\;[p],
+$$
+
+soit $(p - 1)! \, a^{p-1} \equiv (p - 1)!\;[p]$. Or $p$ est premier avec chacun des entiers $1, 2, \dots, p - 1$, donc avec leur produit $(p - 1)!$ (un diviseur premier commun diviserait l’un d’eux). On peut simplifier par $(p - 1)!$ : $a^{p-1} \equiv 1\;[p]$.
+
+Pour la conséquence : si $p \nmid a$, on multiplie par $a$ ; si $p \mid a$, alors $a^p \equiv 0 \equiv a\;[p]$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer le reste d’une grande puissance modulo p premier">
+
+1. Vérifier que $p$ ne divise pas $a$ : alors $a^{p-1} \equiv 1\;[p]$.
+2. Écrire la division euclidienne de l’exposant par $p - 1$ : $N = (p - 1)q + r$.
+3. Conclure : $a^N = \left(a^{p-1}\right)^q a^r \equiv a^r\;[p]$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Reste de $3^{100}$ dans la division par $7$ : $7$ est premier et ne divise pas $3$, donc $3^6 \equiv 1\;[7]$. Comme $100 = 6 \times 16 + 4$,
+
+$$
+3^{100} = \left(3^6\right)^{16} \times 3^4 \equiv 3^4 = 81 \equiv 4\;[7].
+$$
+
+</Bloc>
+
+<Bloc type="attention">
+
+La réciproque est fausse : $2^{340} \equiv 1\;[341]$ alors que $341 = 11 \times 31$ n’est pas premier. Le petit théorème de Fermat permet de prouver qu’un nombre **n’est pas** premier (si $a^{n-1} \not\equiv 1\;[n]$), pas qu’il l’est.
+
+</Bloc>

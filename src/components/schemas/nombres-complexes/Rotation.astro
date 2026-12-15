@@ -1,0 +1,43 @@
+---
+// Rotation de centre Ω et d'angle θ : M' est l'image de M, avec ΩM' = ΩM et (ΩM, ΩM') = θ.
+import Schema from '../../Schema.astro';
+import { arc, surCercle } from '../../../lib/schemas';
+
+const Om = { x: 120, y: 160 };
+const R = 110;
+const t1 = 0.25;
+const theta = 1.15;
+const M = surCercle(Om.x, Om.y, R, t1);
+const Mp = surCercle(Om.x, Om.y, R, t1 + theta);
+const etiquette = surCercle(Om.x, Om.y, 52, t1 + theta / 2);
+
+const legende = String.raw`La rotation de centre $\Omega$ et d’angle $\theta$ envoie le point $M(z)$ sur le point $M'(z')$ tel que $\Omega M' = \Omega M$ et $\left(\overrightarrow{\Omega M}, \overrightarrow{\Omega M'}\right) = \theta$. Son écriture complexe est $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$, où $\omega$ est l’affixe de $\Omega$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Un point M et son image M' par la rotation de centre Omega et d’angle thêta : les segments Omega M et Omega M' ont la même longueur, et un arc de cercle orienté va de M vers M'.">
+    <defs>
+      <marker id="nc-rotation-arc" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe-tangente" />
+      </marker>
+    </defs>
+    <path class="s-pointille" d={arc(Om.x, Om.y, R, t1, t1 + theta)} fill="none" />
+    <path class="s-tangente" d={arc(Om.x, Om.y, 40, t1, t1 + theta)} stroke-width="3" marker-end="url(#nc-rotation-arc)" />
+    <line class="s-courbe" x1={Om.x} y1={Om.y} x2={M.x} y2={M.y} />
+    <line class="s-courbe" x1={Om.x} y1={Om.y} x2={Mp.x} y2={Mp.y} />
+    <circle class="s-point" cx={Om.x} cy={Om.y} r="4" />
+    <circle class="s-point" cx={M.x} cy={M.y} r="4.5" />
+    <circle class="s-point" cx={Mp.x} cy={Mp.y} r="4.5" />
+    <g font-size="15" class="s-variable">
+      <text x={Om.x - 8} y={Om.y + 18} text-anchor="end">Ω</text>
+      <text x={M.x + 10} y={M.y + 5}>M</text>
+      <text x={Mp.x + 8} y={Mp.y - 8}>M′</text>
+      <text x={etiquette.x + 4} y={etiquette.y + 5}>θ</text>
+    </g>
+    <g font-size="14">
+      <text x="275" y="70"><tspan class="s-variable">z</tspan>′ − <tspan class="s-variable">ω</tspan> = e<tspan font-size="10" dy="-6">i<tspan class="s-variable">θ</tspan></tspan><tspan dy="6"> (<tspan class="s-variable">z</tspan> − <tspan class="s-variable">ω</tspan>)</tspan></text>
+      <text x="275" y="110" class="s-doux">même distance au centre,</text>
+      <text x="275" y="130" class="s-doux">angle θ dans le sens direct</text>
+    </g>
+  </svg>
+</Schema>

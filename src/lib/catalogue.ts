@@ -48,10 +48,13 @@ export interface Matiere {
   slug: string;
   nom: string;
   court: string;
+  /** Classes où la matière existe (toutes si absent) : les maths expertes ne sont qu'en Terminale. */
+  classes?: string[];
 }
 
 export const MATIERES: Matiere[] = [
   { slug: 'maths', nom: 'Mathématiques', court: 'Maths' },
+  { slug: 'maths-expertes', nom: 'Maths expertes', court: 'Maths expertes', classes: ['terminale'] },
   { slug: 'physique-chimie', nom: 'Physique-chimie', court: 'Physique-chimie' },
   { slug: 'sciences-ingenieur', nom: 'Sciences de l’ingénieur', court: 'SI' },
 ];
@@ -107,6 +110,11 @@ export function classeParSlug(slug: string) {
 
 export function matiereParSlug(slug: string) {
   return MATIERES.find((m) => m.slug === slug);
+}
+
+/** Matières proposées dans une classe (ex. pas de maths expertes en Première). */
+export function matieresDe(classe: string) {
+  return MATIERES.filter((m) => !m.classes || m.classes.includes(classe));
 }
 
 export function urlClasse(classe: string) {

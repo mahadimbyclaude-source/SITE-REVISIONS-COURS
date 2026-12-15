@@ -1,0 +1,63 @@
+---
+titre: "Fiche — Arithmétique : nombres premiers"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Nombre premier | exactement deux diviseurs positifs, $1$ et lui-même ; $1$ n’est pas premier |
+| Diviseur premier | tout entier $n \geq 2$ a un diviseur premier (son plus petit diviseur supérieur à $1$) |
+| Test de primalité | si aucun premier $p \leq \sqrt{n}$ ne divise $n$, alors $n$ est premier |
+| Infinité | il y a une infinité de nombres premiers (preuve : $p_1 \cdots p_k + 1$) |
+| Lemme d’Euclide | $p$ premier, $p \mid ab$ $\Rightarrow$ $p \mid a$ ou $p \mid b$ |
+| Décomposition | $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$, unique |
+| Nombre de diviseurs | $(\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)$ |
+| PGCD | facteurs communs, avec le plus petit exposant |
+| Carré parfait | tous les exposants de la décomposition sont pairs |
+| Petit théorème de Fermat | $p$ premier, $p \nmid a$ : $a^{p-1} \equiv 1\;[p]$ ; pour tout $a$ : $a^p \equiv a\;[p]$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Savoir si n est premier">
+
+Tester la divisibilité par les nombres premiers $p$ tels que $p^2 \leq n$. Exemple : pour $401$, on teste $2, 3, 5, 7, 11, 13, 17, 19$ ($23^2 = 529 > 401$) : aucun ne divise $401$, il est premier.
+
+</Bloc>
+
+<Bloc type="methode" titre="Décomposer un entier">
+
+Diviser par $2$ autant que possible, puis par $3$, $5$, $7$… Exemple : $540 = 2^2 \times 3^3 \times 5$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Compter ou lister les diviseurs">
+
+Avec $n = 2^3 \times 3^2$ : $4 \times 3 = 12$ diviseurs, de la forme $2^a 3^b$ avec $0 \leq a \leq 3$ et $0 \leq b \leq 2$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Reste de a puissance N modulo p premier">
+
+$a^{p-1} \equiv 1\;[p]$ si $p \nmid a$ ; diviser $N$ par $p - 1$. Exemple : $2^{12} \equiv 1\;[13]$ et $2026 = 12 \times 168 + 10$, donc $2^{2026} \equiv 2^{10} = 1024 \equiv 10\;[13]$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Montrer que n puissance p moins n est divisible">
+
+Utiliser $n^p \equiv n\;[p]$ pour chaque nombre premier $p$ concerné, puis le corollaire de Gauss (nombres premiers distincts, donc premiers entre eux). Exemple : $n^7 - n$ est divisible par $2$, $3$ et $7$, donc par $42$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier que $1$ n’est pas premier, ou que $2$ est premier.
+- Tester des diviseurs au-delà de $\sqrt{n}$ (inutile), ou s’arrêter avant (insuffisant).
+- Appliquer Fermat sans vérifier que $p$ est premier et que $p$ ne divise pas $a$.
+- Croire la réciproque de Fermat : $2^{340} \equiv 1\;[341]$, et pourtant $341 = 11 \times 31$.
+- Appliquer le lemme d’Euclide avec un diviseur non premier : $6 \mid 4 \times 9$, mais $6 \nmid 4$ et $6 \nmid 9$.
+- Croire que $p_1 p_2 \cdots p_k + 1$ est toujours premier : $2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30\,031 = 59 \times 509$.
+
+</Bloc>

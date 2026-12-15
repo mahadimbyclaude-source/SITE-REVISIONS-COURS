@@ -1,0 +1,247 @@
+---
+titre: "Arithmétique : divisibilité et congruences"
+ordre: 4
+description: Divisibilité dans ℤ, combinaisons linéaires, division euclidienne, congruences et compatibilité avec les opérations, restes de puissances, critères de divisibilité et algorithmes.
+---
+
+{/*
+  Chapitre Arithmétique : divisibilité et congruences (Terminale, maths expertes).
+  Plan : divisibilité dans Z (combinaisons linéaires démontrées), division euclidienne
+  (existence et unicité démontrées), congruences (compatibilité avec + et × démontrée),
+  puissances et restes, tableaux de congruences, critères de divisibilité, algorithmes en Python.
+*/}
+
+## Divisibilité dans ℤ
+
+On note $\Z$ l’ensemble des entiers relatifs : $\dots, -2, -1, 0, 1, 2, \dots$
+
+<Bloc type="definition" titre="Diviseur, multiple">
+
+Soit $a$ et $b$ deux entiers relatifs. On dit que $a$ **divise** $b$, et on note $a \mid b$, s’il existe un entier relatif $k$ tel que $b = ka$.
+
+On dit aussi que $a$ est un **diviseur** de $b$, ou que $b$ est un **multiple** de $a$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $6 \mid 42$ car $42 = 7 \times 6$, et $-6 \mid 42$ car $42 = (-7) \times (-6)$.
+- Les diviseurs positifs de $36$ sont $1, 2, 3, 4, 6, 9, 12, 18, 36$.
+- Tout entier divise $0$ (car $0 = 0 \times a$), et $1$ divise tout entier.
+
+</Bloc>
+
+<Bloc type="attention">
+
+$a \mid b$ est une **affirmation** (vraie ou fausse), pas un nombre : on n’écrit jamais $a \mid b = 3$. Ne pas confondre avec la fraction $\dfrac{b}{a}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Règles sur la divisibilité">
+
+Soit $a$, $b$, $c$ des entiers relatifs.
+
+- Si $a \mid b$ et $b \mid c$, alors $a \mid c$ (transitivité).
+- Si $a \mid b$ et $b \neq 0$, alors $|a| \leq |b|$. Un entier non nul n’a donc qu’un nombre fini de diviseurs.
+- Si $a \mid b$ et $a \mid c$, alors $a$ divise toute **combinaison linéaire** $bu + cv$, avec $u$ et $v$ entiers relatifs.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+- Si $b = ka$ et $c = k'b$, alors $c = (k'k)a$, avec $k'k \in \Z$.
+- Si $b = ka$ avec $b \neq 0$, alors $k \neq 0$, donc $|k| \geq 1$ et $|b| = |k|\,|a| \geq |a|$.
+- Si $b = ka$ et $c = k'a$, alors $bu + cv = (ku + k'v)a$, avec $ku + k'v \in \Z$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Trouver les n tels que n + a divise une expression">
+
+On écrit l’expression comme un multiple de $n + a$ plus une constante. Si $n + a$ divise l’expression, il divise la constante (par combinaison linéaire) : on teste alors les diviseurs de la constante.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Cherchons les entiers naturels $n$ tels que $n + 1 \mid n^2 + 3$. On a $n^2 + 3 = (n + 1)(n - 1) + 4$.
+
+- Si $n + 1 \mid n^2 + 3$, comme $n + 1 \mid (n + 1)(n - 1)$, il divise la différence $4$. Donc $n + 1 \in \{1, 2, 4\}$ et $n \in \{0, 1, 3\}$.
+- Réciproquement : $n = 0$ donne $1 \mid 3$, $n = 1$ donne $2 \mid 4$, $n = 3$ donne $4 \mid 12$. Les trois conviennent.
+
+</Bloc>
+
+## Division euclidienne
+
+<Bloc type="theoreme" titre="Division euclidienne">
+
+Soit $a$ un entier relatif et $b$ un entier naturel non nul. Il existe un **unique** couple d’entiers $(q\,;\,r)$ tel que
+
+$$
+a = bq + r
+\qquad\text{et}\qquad
+0 \leq r < b.
+$$
+
+$q$ est le **quotient** et $r$ le **reste** de la division euclidienne de $a$ par $b$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+**Existence.** Les multiples de $b$ découpent la droite des réels en intervalles $\interfo{qb}{(q + 1)b}$ de longueur $b$. L’entier $a$ est dans l’un d’eux : il existe un entier $q$ tel que $qb \leq a < (q + 1)b$ (c’est la partie entière de $\dfrac{a}{b}$). On pose $r = a - bq$ ; alors $0 \leq r < b$.
+
+**Unicité.** Si $a = bq + r = bq' + r'$ avec $0 \leq r < b$ et $0 \leq r' < b$, alors $b(q - q') = r' - r$. Donc $b$ divise $r' - r$, avec $-b < r' - r < b$. Le seul multiple de $b$ strictement compris entre $-b$ et $b$ est $0$ : $r = r'$, puis $q = q'$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $2027 = 13 \times 155 + 12$, avec $0 \leq 12 < 13$ : le quotient est $155$ et le reste $12$.
+- $-17 = 5 \times (-4) + 3$, avec $0 \leq 3 < 5$ : le quotient est $-4$ et le reste $3$ (et non $-2$).
+
+</Bloc>
+
+<Bloc type="attention">
+
+Le reste est toujours **positif** et **strictement inférieur** au diviseur. L’écriture $-17 = 5 \times (-3) - 2$ est juste, mais ce n’est pas la division euclidienne.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+$b$ divise $a$ si et seulement si le reste de la division euclidienne de $a$ par $b$ est nul. Tout entier s’écrit d’une seule façon $bq$, $bq + 1$, …, ou $bq + (b - 1)$ : par exemple, tout entier est de la forme $2k$ ou $2k + 1$, ou encore $3k$, $3k + 1$ ou $3k + 2$. C’est la base des **raisonnements par disjonction de cas**.
+
+</Bloc>
+
+## Congruences
+
+<Bloc type="definition" titre="Congruence modulo n">
+
+Soit $n$ un entier naturel, $n \geq 2$. Deux entiers relatifs $a$ et $b$ sont **congrus modulo $n$** si $n$ divise $a - b$. On note
+
+$$
+a \equiv b \;[n].
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Congruence et reste">
+
+$a \equiv b\;[n]$ si et seulement si $a$ et $b$ ont le même reste dans la division euclidienne par $n$. En particulier, tout entier est congru modulo $n$ à son reste, qui est l’un des entiers $0, 1, \dots, n - 1$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Écrivons $a = nq + r$ et $b = nq' + r'$ avec $0 \leq r, r' < n$. Alors $a - b = n(q - q') + (r - r')$. Si $r = r'$, $n$ divise $a - b$. Réciproquement, si $n \mid a - b$, alors $n \mid r - r'$ (combinaison linéaire), avec $-n < r - r' < n$, donc $r - r' = 0$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$38 \equiv 3\;[7]$ car $38 - 3 = 35 = 5 \times 7$. Et $-1 \equiv 6\;[7]$ : le reste de $-1$ dans la division par $7$ est $6$, car $-1 = 7 \times (-1) + 6$.
+
+</Bloc>
+
+<Bloc type="theoreme" titre="Compatibilité avec les opérations">
+
+Soit $n \geq 2$. Si $a \equiv b\;[n]$ et $c \equiv d\;[n]$, alors :
+
+- $a + c \equiv b + d\;[n]$ et $a - c \equiv b - d\;[n]$ ;
+- $ac \equiv bd\;[n]$ ;
+- pour tout entier naturel $k$, $a^k \equiv b^k\;[n]$.
+
+La congruence est aussi transitive : si $a \equiv b\;[n]$ et $b \equiv c\;[n]$, alors $a \equiv c\;[n]$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Par hypothèse, $n \mid a - b$ et $n \mid c - d$.
+
+- $(a + c) - (b + d) = (a - b) + (c - d)$ est une combinaison linéaire de multiples de $n$.
+- Pour le produit, on fait apparaître les différences connues :
+
+$$
+ac - bd = ac - bc + bc - bd = (a - b)c + b(c - d),
+$$
+
+qui est encore une combinaison linéaire de $a - b$ et $c - d$, donc un multiple de $n$.
+
+- Pour les puissances, on raisonne par récurrence sur $k$ : si $a^k \equiv b^k\;[n]$, la règle du produit appliquée à $a^k \equiv b^k$ et $a \equiv b$ donne $a^{k+1} \equiv b^{k+1}\;[n]$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+On ne peut **pas diviser** dans une congruence : $2 \times 3 \equiv 2 \times 0\;[6]$, mais $3 \not\equiv 0\;[6]$. On verra au chapitre suivant quand on a le droit de « simplifier ».
+
+</Bloc>
+
+<Bloc type="methode" titre="Reste d’une grande puissance">
+
+1. Calculer les premières puissances de $a$ modulo $n$, jusqu’à trouver une puissance $a^p \equiv 1\;[n]$ (ou $-1$).
+2. Effectuer la division euclidienne de l’exposant par $p$ : $N = pq + r$.
+3. Conclure : $a^N = \left(a^p\right)^q \times a^r \equiv 1^q \times a^r = a^r\;[n]$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Reste de $2^{100}$ dans la division par $7$. On a $2^3 = 8 \equiv 1\;[7]$, et $100 = 3 \times 33 + 1$. Donc
+
+$$
+2^{100} = \left(2^3\right)^{33} \times 2 \equiv 1^{33} \times 2 = 2\;[7].
+$$
+
+Le reste est $2$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Tableau de congruences">
+
+Pour étudier une expression en $x$ modulo $n$, on remplace $x$ par chacun des restes possibles $0, 1, \dots, n - 1$ : d’après la compatibilité, le reste de l’expression ne dépend que du reste de $x$.
+
+| $x \equiv \dots\;[4]$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $x^2 \equiv \dots\;[4]$ | $0$ | $1$ | $0$ | $1$ |
+
+Un carré est donc toujours congru à $0$ ou à $1$ modulo $4$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Critères de divisibilité par 3 et par 9">
+
+Un entier naturel est divisible par $9$ (respectivement par $3$) si et seulement si la somme de ses chiffres l’est. Plus précisément, un entier et la somme de ses chiffres ont le même reste modulo $9$.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On écrit $N = a_p 10^p + \cdots + a_1 10 + a_0$ avec ses chiffres $a_0, \dots, a_p$. Comme $10 \equiv 1\;[9]$, on a $10^k \equiv 1\;[9]$ pour tout $k$, donc $N \equiv a_p + \cdots + a_1 + a_0\;[9]$. Comme $3$ divise $9$, la même congruence est vraie modulo $3$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$123\,456\,789$ a pour somme des chiffres $45$, multiple de $9$ : ce nombre est divisible par $9$. De même, comme $10 \equiv -1\;[11]$, un entier est divisible par $11$ si et seulement si la somme alternée de ses chiffres (en partant des unités) l’est.
+
+</Bloc>
+
+## Algorithmes
+
+<Bloc type="methode" titre="Quotient, reste et congruences en Python">
+
+En Python, `a // b` donne le quotient et `a % b` le reste de la division euclidienne de `a` par `b` (pour `b > 0`, même si `a` est négatif : `-17 % 5` vaut `3`). Le test `a % n == b % n` dit si $a \equiv b\;[n]$.
+
+```python
+def reste_puissance(a, N, n):
+    r = 1
+    for k in range(N):
+        r = (r * a) % n
+    return r
+```
+
+La fonction réduit modulo $n$ à chaque étape, ce qui évite de manipuler des nombres gigantesques : `reste_puissance(2, 100, 7)` renvoie `2`. Python fournit aussi directement `pow(a, N, n)`.
+
+</Bloc>

@@ -63,7 +63,7 @@ correction: |
   $\dfrac{V(S)}{\big(nc - E(S)\big)^2} \leq 0,01 \iff \big(nc - E(S)\big)^2 \geq 100\,V(S) \iff nc - E(S) \geq 10\,\sigma(S)$. Donc
 
   $$
-  c \geq \frac{E(S) + 10\,\sigma(S)}{n} \approx \frac{2\,800\,000 + 1\,414\,779}{10\,000} \approx 421,48\ \text{€}.
+  c \geq \frac{E(S) + 10\,\sigma(S)}{n} \approx \frac{2\,800\,000 + 1\,414\,779}{10\,000} \approx 421,48 \text{ euros}.
   $$
 
   Une cotisation de $421,48$ € garantit un risque inférieur ou égal à $1$ %.

@@ -1,0 +1,66 @@
+---
+titre: "Fiche — Nombres complexes : point de vue géométrique"
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Affixes | $z_{\overrightarrow{AB}} = z_B - z_A$ ; milieu de $[AB]$ : $\dfrac{z_A + z_B}{2}$ |
+| Distances | $OM = \lvert z_M \rvert$ ; $AB = \lvert z_B - z_A \rvert$ |
+| Cercle | $\lvert z - z_A \rvert = r$ : cercle de centre $A$, de rayon $r$ |
+| Médiatrice | $\lvert z - z_A \rvert = \lvert z - z_B \rvert$ : médiatrice de $[AB]$ |
+| Inégalité triangulaire | $\lvert z + z' \rvert \leq \lvert z \rvert + \lvert z' \rvert$ |
+| Module $1$ | $\mathbb{U}$ : cercle trigonométrique, stable par produit et par inverse ; si $\lvert z \rvert = 1$, $\dfrac{1}{z} = \overline{z}$ |
+| Argument | $\theta$ tel que $\cos\theta = \dfrac{a}{r}$ et $\sin\theta = \dfrac{b}{r}$ ($z \neq 0$) |
+| Forme trigonométrique | $z = r(\cos\theta + \mathrm{i}\sin\theta)$ avec $r = \lvert z \rvert > 0$ |
+| Produit, quotient | $\arg(zz') = \arg z + \arg z'$ ; $\arg\left(\dfrac{z}{z'}\right) = \arg z - \arg z'$ |
+| Puissance, conjugué | $\arg\left(z^n\right) = n\arg z$ ; $\arg\overline{z} = -\arg z$ ; $\arg(-z) = \arg z + \pi$ |
+| Angle orienté | $\left(\overrightarrow{AB}, \overrightarrow{CD}\right) = \arg\left(\dfrac{z_D - z_C}{z_B - z_A}\right)$ |
+| Configurations | $Z = \dfrac{z_C - z_A}{z_B - z_A}$ réel : alignés ; imaginaire pur : $(AB) \perp (AC)$ ; $\lvert Z \rvert = \dfrac{AC}{AB}$ |
+
+## Arguments à connaître
+
+| $z$ | $1$ | $\mathrm{i}$ | $-1$ | $-\mathrm{i}$ | $1 + \mathrm{i}$ | $\sqrt{3} + \mathrm{i}$ | $1 + \mathrm{i}\sqrt{3}$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $\lvert z \rvert$ | $1$ | $1$ | $1$ | $1$ | $\sqrt{2}$ | $2$ | $2$ |
+| $\arg z$ | $0$ | $\dfrac{\pi}{2}$ | $\pi$ | $-\dfrac{\pi}{2}$ | $\dfrac{\pi}{4}$ | $\dfrac{\pi}{6}$ | $\dfrac{\pi}{3}$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Forme trigonométrique">
+
+Module $r$, puis $\cos\theta = \dfrac{a}{r}$ et $\sin\theta = \dfrac{b}{r}$ : on reconnaît un angle remarquable. Exemple : $-2 + 2\mathrm{i} = 2\sqrt{2}\left(\cos\dfrac{3\pi}{4} + \mathrm{i}\sin\dfrac{3\pi}{4}\right)$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Grande puissance">
+
+Passer en forme trigonométrique : $\left|z^n\right| = |z|^n$ et $\arg\left(z^n\right) = n\arg z$, puis réduire l’angle modulo $2\pi$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Ensemble de points">
+
+Faire apparaître $|z - z_A|$ : $|z - z_A| = r$ donne un cercle, $|z - z_A| = |z - z_B|$ une médiatrice. Sinon, poser $z = x + \mathrm{i}y$ et chercher une équation en $x$ et $y$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Nature d’un triangle">
+
+Calculer $Z = \dfrac{z_C - z_A}{z_B - z_A}$ : $Z = \pm\mathrm{i}$ donne un triangle rectangle isocèle en $A$ ; $|Z| = 1$ et $\arg Z = \pm\dfrac{\pi}{3}$ donnent un triangle équilatéral.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- $0$ n’a pas d’argument.
+- $-2\left(\cos\theta + \mathrm{i}\sin\theta\right)$ n’est pas une forme trigonométrique (le module doit être positif), ni $2(\cos\theta - \mathrm{i}\sin\theta)$ : c’est $2\left(\cos(-\theta) + \mathrm{i}\sin(-\theta)\right)$.
+- $|z + 2 - \mathrm{i}| = 3$ : le centre a pour affixe $-2 + \mathrm{i}$, pas $2 - \mathrm{i}$.
+- Un argument n’est défini qu’à $2\pi$ près : écrire « $[2\pi]$ » et réduire les grands angles.
+- Le cosinus seul ne suffit pas à trouver l’argument : $\cos\theta = \dfrac{1}{2}$ donne $\pm\dfrac{\pi}{3}$, c’est le signe du sinus qui tranche.
+- L’argument d’une somme n’est pas la somme des arguments.
+
+</Bloc>

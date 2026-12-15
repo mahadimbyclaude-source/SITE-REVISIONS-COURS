@@ -1,0 +1,50 @@
+---
+// Graphe probabiliste à deux états A et B (chaîne de Markov) : p(A→A) = 0,9, p(A→B) = 0,1,
+// p(B→A) = 0,3, p(B→B) = 0,7. Les poids des arcs issus d'un même sommet ont pour somme 1.
+import Schema from '../../Schema.astro';
+
+const R = 26;
+const A = { x: 140, y: 120 };
+const B = { x: 320, y: 120 };
+
+// Boucle sur un sommet, du côté indiqué (-1 : à gauche, 1 : à droite).
+function boucle(c: { x: number; y: number }, cote: number) {
+  const x1 = c.x + cote * R * Math.cos(Math.PI / 4);
+  const y1 = c.y - R * Math.sin(Math.PI / 4);
+  const x2 = c.x + cote * R * Math.cos(Math.PI / 4);
+  const y2 = c.y + R * Math.sin(Math.PI / 4) + 3;
+  const ext = c.x + cote * (R + 62);
+  return `M ${x1.toFixed(1)},${y1.toFixed(1)} C ${ext},${c.y - 55} ${ext},${c.y + 55} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+}
+
+const haut = `M ${A.x + 18},${A.y - 19} Q ${(A.x + B.x) / 2},${A.y - 75} ${B.x - 21},${B.y - 21}`;
+const bas = `M ${B.x - 18},${B.y + 19} Q ${(A.x + B.x) / 2},${B.y + 75} ${A.x + 21},${A.y + 21}`;
+
+const legende = String.raw`Graphe probabiliste à deux états. La matrice de transition est $P = \begin{pmatrix} 0,9 & 0,1 \\ 0,3 & 0,7 \end{pmatrix}$ : la ligne $i$ contient les probabilités de passer de l’état $i$ à chacun des états, et la somme de chaque ligne vaut $1$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 460 240" role="img" aria-label="Deux états A et B. De A, on reste en A avec la probabilité 0,9 et on passe en B avec la probabilité 0,1. De B, on passe en A avec la probabilité 0,3 et on reste en B avec la probabilité 0,7.">
+    <defs>
+      <marker id="gr-proba-pointe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M 0,0 L 8,4 L 0,8 Z" class="s-pointe" />
+      </marker>
+    </defs>
+    <path class="s-fleche" d={haut} marker-end="url(#gr-proba-pointe)" />
+    <path class="s-fleche" d={bas} marker-end="url(#gr-proba-pointe)" />
+    <path class="s-fleche" d={boucle(A, -1)} marker-end="url(#gr-proba-pointe)" />
+    <path class="s-fleche" d={boucle(B, 1)} marker-end="url(#gr-proba-pointe)" />
+    <circle class="s-cadre" cx={A.x} cy={A.y} r={R} />
+    <circle class="s-cadre" cx={B.x} cy={B.y} r={R} />
+    <g font-size="18" class="s-variable" text-anchor="middle">
+      <text x={A.x} y={A.y + 6}>A</text>
+      <text x={B.x} y={B.y + 6}>B</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x={(A.x + B.x) / 2} y={A.y - 52}>0,1</text>
+      <text x={(A.x + B.x) / 2} y={B.y + 64}>0,3</text>
+      <text x={A.x - R - 76} y={A.y + 5}>0,9</text>
+      <text x={B.x + R + 76} y={B.y + 5}>0,7</text>
+    </g>
+  </svg>
+</Schema>

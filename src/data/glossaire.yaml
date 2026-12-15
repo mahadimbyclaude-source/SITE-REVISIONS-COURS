@@ -2144,6 +2144,226 @@
   formule: '\lim_{n \to +\infty} P\big(|M_n - \mu| \geq \delta\big) = 0'
   chapitre: terminale/maths/sommes-variables-aleatoires
 
+# ======================= MATHS EXPERTES — TERMINALE ==========================
+
+# --- Nombres complexes ---
+
+- id: nombre-complexe
+  terme: Nombre complexe
+  symbole: '\C'
+  categorie: maths
+  classe: terminale
+  aliases: [complexe, nombres complexes, forme algébrique, partie réelle, partie imaginaire, ℂ]
+  definition: >-
+    Nombre qui s’écrit de façon unique $z = a + \mathrm{i}b$ avec $a$ et $b$ réels et
+    $\mathrm{i}^2 = -1$ (forme algébrique). $a$ est la partie réelle, $b$ la partie
+    imaginaire. L’ensemble des nombres complexes est noté $\C$.
+  formule: 'z = a + \mathrm{i}b \qquad \mathrm{i}^2 = -1'
+  chapitre: terminale/maths-expertes/nombres-complexes-algebrique
+
+- id: conjugue
+  terme: Conjugué d’un nombre complexe
+  symbole: '\overline{z}'
+  categorie: maths
+  classe: terminale
+  aliases: [conjugué, z barre]
+  definition: >-
+    Le conjugué de $z = a + \mathrm{i}b$ est $\overline{z} = a - \mathrm{i}b$. Le produit
+    $z\overline{z}$ est un réel positif : on s’en sert pour mettre un quotient sous forme
+    algébrique.
+  formule: 'z\,\overline{z} = a^2 + b^2'
+  chapitre: terminale/maths-expertes/nombres-complexes-algebrique
+
+- id: module
+  terme: Module d’un nombre complexe
+  symbole: '|z|'
+  categorie: maths
+  classe: terminale
+  aliases: [module]
+  definition: >-
+    Distance de l’origine au point d’affixe $z$. Le module d’un produit est le produit des
+    modules ; $|z_B - z_A|$ est la distance $AB$.
+  formule: '|a + \mathrm{i}b| = \sqrt{a^2 + b^2}'
+  chapitre: terminale/maths-expertes/nombres-complexes-geometrie
+
+- id: argument
+  terme: Argument d’un nombre complexe
+  symbole: '\arg(z)'
+  categorie: maths
+  classe: terminale
+  aliases: [argument, arg]
+  definition: >-
+    Pour $z \neq 0$, mesure de l’angle orienté entre l’axe des réels et le vecteur d’affixe
+    $z$, définie à $2\pi$ près. L’argument d’un produit est la somme des arguments.
+  formule: 'z = |z|(\cos\theta + \mathrm{i}\sin\theta) \qquad \theta = \arg(z)\ [2\pi]'
+  chapitre: terminale/maths-expertes/nombres-complexes-geometrie
+
+- id: forme-exponentielle
+  terme: Forme exponentielle
+  symbole: 'r\mathrm{e}^{\mathrm{i}\theta}'
+  categorie: maths
+  classe: terminale
+  aliases: [notation exponentielle, formule d’Euler, formule de Moivre]
+  definition: >-
+    Écriture $z = r\mathrm{e}^{\mathrm{i}\theta}$ d’un complexe non nul, avec $r = |z|$ et
+    $\theta$ un argument. Elle rend les produits, quotients et puissances immédiats.
+  formule: '\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta \qquad \left(\mathrm{e}^{\mathrm{i}\theta}\right)^n = \mathrm{e}^{\mathrm{i}n\theta}'
+  chapitre: terminale/maths-expertes/nombres-complexes-exponentielle
+
+- id: racines-unite
+  terme: Racines n-ièmes de l’unité
+  categorie: maths
+  classe: terminale
+  aliases: [racines de l’unité, racine n-ième de l’unité]
+  definition: >-
+    Les $n$ solutions de $z^n = 1$ dans $\C$. Leurs points images sont les sommets d’un
+    polygone régulier à $n$ côtés inscrit dans le cercle unité.
+  formule: 'z_k = \mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}, \quad k \in \{0, 1, \dots, n - 1\}'
+  chapitre: terminale/maths-expertes/nombres-complexes-exponentielle
+
+# --- Arithmétique ---
+
+- id: divisibilite
+  terme: Divisibilité
+  symbole: 'a \mid b'
+  categorie: maths
+  classe: terminale
+  aliases: [diviseur, multiple, divise]
+  definition: >-
+    L’entier $a$ divise l’entier $b$ s’il existe un entier $k$ tel que $b = ka$. Si $a$
+    divise $b$ et $c$, il divise toute combinaison $bu + cv$ à coefficients entiers.
+  chapitre: terminale/maths-expertes/divisibilite-congruences
+
+- id: congruence
+  terme: Congruence
+  symbole: 'a \equiv b\;[n]'
+  categorie: maths
+  classe: terminale
+  aliases: [congru, modulo, congruences]
+  definition: >-
+    $a$ est congru à $b$ modulo $n$ si $n$ divise $a - b$, c’est-à-dire si $a$ et $b$ ont le
+    même reste dans la division par $n$. Les congruences sont compatibles avec l’addition, la
+    multiplication et les puissances.
+  formule: 'a \equiv b\;[n] \iff n \mid a - b'
+  chapitre: terminale/maths-expertes/divisibilite-congruences
+
+- id: pgcd
+  terme: PGCD
+  symbole: '\operatorname{PGCD}(a\,;\,b)'
+  categorie: maths
+  classe: terminale
+  aliases: [plus grand commun diviseur, algorithme d’Euclide, premiers entre eux]
+  definition: >-
+    Plus grand diviseur commun à deux entiers. Il se calcule avec l’algorithme d’Euclide
+    (dernier reste non nul). Deux entiers sont **premiers entre eux** si leur PGCD vaut $1$.
+  formule: '\operatorname{PGCD}(a\,;\,b) = \operatorname{PGCD}(b\,;\,r)'
+  chapitre: terminale/maths-expertes/pgcd-bezout-gauss
+
+- id: bezout
+  terme: Théorème de Bézout
+  categorie: maths
+  classe: terminale
+  aliases: [Bézout, identité de Bézout, coefficients de Bézout]
+  definition: >-
+    Deux entiers $a$ et $b$ sont premiers entre eux si et seulement s’il existe des entiers
+    $u$ et $v$ tels que $au + bv = 1$. Les coefficients se trouvent en « remontant »
+    l’algorithme d’Euclide.
+  formule: '\operatorname{PGCD}(a\,;\,b) = 1 \iff \exists\, u, v \in \Z,\ au + bv = 1'
+  chapitre: terminale/maths-expertes/pgcd-bezout-gauss
+
+- id: gauss
+  terme: Théorème de Gauss
+  categorie: maths
+  classe: terminale
+  aliases: [Gauss, lemme de Gauss]
+  definition: >-
+    Si $a$ divise $bc$ et si $a$ est premier avec $b$, alors $a$ divise $c$. C’est l’outil
+    clé pour résoudre les équations $ax + by = c$.
+  chapitre: terminale/maths-expertes/pgcd-bezout-gauss
+
+- id: nombre-premier
+  terme: Nombre premier
+  categorie: maths
+  classe: terminale
+  aliases: [premier, nombres premiers, décomposition en facteurs premiers]
+  definition: >-
+    Entier naturel qui a exactement deux diviseurs positifs, $1$ et lui-même ($1$ n’est donc
+    pas premier). Tout entier $n \geq 2$ se décompose de façon unique en produit de nombres
+    premiers.
+  chapitre: terminale/maths-expertes/nombres-premiers
+
+- id: fermat
+  terme: Petit théorème de Fermat
+  categorie: maths
+  classe: terminale
+  aliases: [Fermat, théorème de Fermat]
+  definition: >-
+    Si $p$ est premier et ne divise pas $a$, alors $a^{p-1} \equiv 1\;[p]$. Il sert à calculer
+    des restes de grandes puissances. Sa réciproque est fausse.
+  formule: 'a^{p-1} \equiv 1\;[p] \qquad a^p \equiv a\;[p]'
+  chapitre: terminale/maths-expertes/nombres-premiers
+
+# --- Matrices et graphes ---
+
+- id: matrice
+  terme: Matrice
+  categorie: maths
+  classe: terminale
+  aliases: [matrices, produit matriciel, matrice carrée, matrice identité]
+  definition: >-
+    Tableau de nombres à $n$ lignes et $p$ colonnes. Le produit $AB$ existe si le nombre de
+    colonnes de $A$ égale le nombre de lignes de $B$ ; il n’est pas commutatif en général.
+  formule: 'AI_n = I_nA = A'
+  chapitre: terminale/maths-expertes/calcul-matriciel
+
+- id: matrice-inverse
+  terme: Matrice inverse
+  symbole: 'A^{-1}'
+  categorie: maths
+  classe: terminale
+  aliases: [inverse d’une matrice, inversible, déterminant]
+  definition: >-
+    Une matrice carrée $A$ est inversible s’il existe $B$ telle que $AB = BA = I_n$ ; on note
+    $B = A^{-1}$. Une matrice $2 \times 2$ est inversible si et seulement si son déterminant
+    $ad - bc$ est non nul.
+  formule: '\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}'
+  chapitre: terminale/maths-expertes/calcul-matriciel
+
+- id: matrice-adjacence
+  terme: Matrice d’adjacence
+  categorie: maths
+  classe: terminale
+  aliases: [graphe, sommet d’un graphe, arête, degré d’un sommet]
+  definition: >-
+    Matrice d’un graphe dont le coefficient $(i, j)$ est le nombre d’arêtes ou d’arcs du
+    sommet $i$ au sommet $j$. Le coefficient $(i, j)$ de $M^n$ compte les chemins de longueur
+    $n$ de $i$ à $j$.
+  chapitre: terminale/maths-expertes/graphes-et-chaines-de-markov
+
+- id: matrice-transition
+  terme: Matrice de transition
+  symbole: 'P'
+  categorie: maths
+  classe: terminale
+  aliases: [chaîne de Markov, graphe probabiliste, distribution]
+  definition: >-
+    Matrice d’une chaîne de Markov : $p_{ij}$ est la probabilité de passer de l’état $i$ à
+    l’état $j$, et chaque ligne a pour somme $1$. La distribution (matrice ligne) évolue par
+    $\pi_{n+1} = \pi_nP$.
+  formule: '\pi_n = \pi_0P^n'
+  chapitre: terminale/maths-expertes/graphes-et-chaines-de-markov
+
+- id: etat-stable
+  terme: Distribution invariante (état stable)
+  categorie: maths
+  classe: terminale
+  aliases: [état stable, distribution stationnaire, distribution invariante]
+  definition: >-
+    Distribution $\pi$ (coefficients positifs de somme $1$) telle que $\pi P = \pi$. Pour une
+    suite $U_{n+1} = AU_n + B$, l’état stable est la colonne $C$ telle que $C = AC + B$.
+  formule: '\pi P = \pi'
+  chapitre: terminale/maths-expertes/graphes-et-chaines-de-markov
+
 # =============================== NOTATIONS ===================================
 
 - id: R-ensemble

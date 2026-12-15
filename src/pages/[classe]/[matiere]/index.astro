@@ -10,7 +10,7 @@ import EncartEnAvant from '../../../components/EncartEnAvant.astro';
 import Icone from '../../../components/Icone.astro';
 import {
   CLASSES,
-  MATIERES,
+  matieresDe,
   miseEnAvant,
   urlChapitre,
   urlClasse,
@@ -22,7 +22,7 @@ import { chapitresDe } from '../../../lib/contenu';
 
 export const getStaticPaths = (() =>
   CLASSES.flatMap((classe) =>
-    MATIERES.map((matiere) => ({
+    matieresDe(classe.slug).map((matiere) => ({
       params: { classe: classe.slug, matiere: matiere.slug },
       props: { classe, matiere },
     })),
