@@ -1,0 +1,41 @@
+---
+// Effet Venturi : dans le rétrécissement, la vitesse augmente et la pression diminue ;
+// les tubes manométriques montrent la différence de pression.
+import Schema from '../../Schema.astro';
+
+const yc = 170;
+const demi = (x: number) => (x < 150 ? 30 : x > 290 ? 30 : x < 190 ? 30 - (16 * (x - 150)) / 40 : x > 250 ? 14 + (16 * (x - 250)) / 40 : 14);
+const haut = Array.from({ length: 39 }, (_, i) => { const x = 30 + i * 10; return `${x},${(yc - demi(x)).toFixed(1)}`; }).join(' ');
+const bas = Array.from({ length: 39 }, (_, i) => { const x = 30 + i * 10; return `${x},${(yc + demi(x)).toFixed(1)}`; }).join(' ');
+const tubes = [ { x: 90, h: 100 }, { x: 220, h: 52 } ];
+
+const legende = String.raw`Effet Venturi. Dans le rétrécissement, la vitesse du fluide augmente ; d’après la relation de Bernoulli, $p + \tfrac12\,\rho\,v^2 + \rho\,g\,z$ = constante le long d’une ligne de courant, la pression y diminue. Les tubes verticaux le montrent : le liquide y monte moins haut, la différence de hauteur $\Delta h$ mesurant $p_1 - p_2 = \rho\,g\,\Delta h$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Une conduite horizontale avec un rétrécissement au milieu. Deux tubes verticaux ouverts sont branchés sur la conduite : l’un dans la partie large, où le liquide monte haut, l’autre dans le rétrécissement, où il monte moins haut. La différence de niveau est notée delta h.">
+    <defs>
+      <marker id="ec-ve-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <polygon class="s-aire" points={`${haut} ${bas.split(' ').reverse().join(' ')}`}></polygon>
+    <polyline class="s-trait" points={haut} style="fill: none; stroke-width: 2.5px"></polyline>
+    <polyline class="s-trait" points={bas} style="fill: none; stroke-width: 2.5px"></polyline>
+    {tubes.map((t) => (
+      <g>
+        <rect class="s-aire" x={t.x - 7} y={yc - demi(t.x) - t.h} width="14" height={t.h}></rect>
+        <line class="s-trait" x1={t.x - 8} y1={yc - demi(t.x)} x2={t.x - 8} y2="18" style="stroke-width: 2px"></line>
+        <line class="s-trait" x1={t.x + 8} y1={yc - demi(t.x)} x2={t.x + 8} y2="18" style="stroke-width: 2px"></line>
+      </g>
+    ))}
+    <line class="s-pointille" x1={tubes[0].x + 10} y1={yc - 30 - 100} x2={tubes[1].x + 40} y2={yc - 30 - 100}></line>
+    <line class="s-pointille" x1={tubes[1].x + 10} y1={yc - 14 - 52} x2={tubes[1].x + 40} y2={yc - 14 - 52}></line>
+    <line class="s-trait" x1={tubes[1].x + 34} y1={yc - 130} x2={tubes[1].x + 34} y2={yc - 66}></line>
+    <text x={tubes[1].x + 40} y={yc - 94} font-size="12" class="s-variable">Δh</text>
+    <line class="s-courbe-2" x1="40" y1={yc} x2="70" y2={yc} marker-end="url(#ec-ve-p)" style="stroke-width: 2.5px"></line>
+    <text x="52" y={yc + 46} font-size="11" class="s-doux">p₁, v₁</text>
+    <line class="s-courbe-2" x1="200" y1={yc} x2="252" y2={yc} marker-end="url(#ec-ve-p)" style="stroke-width: 2.5px"></line>
+    <text x="220" y={yc + 34} font-size="11" class="s-doux">p₂ &lt; p₁, v₂ &gt; v₁</text>
+  </svg>
+</Schema>

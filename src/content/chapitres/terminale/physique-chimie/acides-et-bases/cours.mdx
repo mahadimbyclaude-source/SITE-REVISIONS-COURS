@@ -1,0 +1,158 @@
+---
+titre: Transformations acide-base
+ordre: 1
+description: Acides et bases au sens de Brønsted, couples acide-base et demi-équations, espèces amphotères, couples de l’eau, réaction acide-base par transfert d’ion hydrogène, acides carboxyliques et amines, pH et concentration en ions oxonium, acides forts, dilution et mélanges.
+---
+
+import SchemaTransfert from '../../../../../components/schemas/acide-base/TransfertH.astro';
+import SchemaEchellePH from '../../../../../components/schemas/acide-base/EchellePH.astro';
+import SchemaDilution from '../../../../../components/schemas/acide-base/DilutionAcideFort.astro';
+
+{/*
+  Chapitre Transformations acide-base (Terminale, spécialité physique-chimie).
+  Plan : acide et base de Brønsted, couples, amphotères, réaction acide-base, familles
+  (acides carboxyliques, amines), pH, acide fort, dilution et mélanges.
+  Notations : [X] concentration en quantité de matière de X, c° = 1 mol·L⁻¹.
+  La constante d'acidité et le produit ionique de l'eau sont traités au chapitre 7.
+*/}
+
+Le vinaigre, le jus de citron, les détartrants, l’eau de Javel ou les antiacides doivent leurs propriétés à des **transformations acide-base**. Ces transformations, très rapides, reposent sur l’échange d’un ion hydrogène $\mathrm{H^+}$ entre deux espèces chimiques.
+
+## Acides, bases et couples
+
+<Bloc type="definition" titre="Acide et base selon Brønsted">
+
+- Un **acide** est une espèce chimique capable de **céder** un ion hydrogène $\mathrm{H^+}$.
+- Une **base** est une espèce chimique capable de **capter** un ion hydrogène $\mathrm{H^+}$.
+
+Un acide $\mathrm{AH}$ et la base $\mathrm{A^-}$ obtenue en lui retirant un ion $\mathrm{H^+}$ forment un **couple acide-base**, noté $\couple{AH}{A^-}$, associé à la **demi-équation**
+
+$$
+\mathrm{AH} = \mathrm{A^-} + \mathrm{H^+}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Quelques couples">
+
+- Acide éthanoïque et ion éthanoate : $\couple{CH_3COOH}{CH_3COO^-}$, avec $\mathrm{CH_3COOH = CH_3COO^- + H^+}$.
+- Ion ammonium et ammoniac : $\couple{NH_4^+}{NH_3}$, avec $\mathrm{NH_4^+ = NH_3 + H^+}$.
+- Dioxyde de carbone dissous et ion hydrogénocarbonate : $\couple{CO_2,H_2O}{HCO_3^-}$.
+
+</Bloc>
+
+<Bloc type="definition" titre="Espèce amphotère et couples de l’eau">
+
+Une espèce **amphotère** est l’acide d’un couple et la base d’un autre. L’eau est amphotère :
+
+- base du couple $\couple{H_3O^+}{H_2O}$ (l’ion **oxonium** $\mathrm{H_3O^+}$) : $\mathrm{H_3O^+ = H_2O + H^+}$ ;
+- acide du couple $\couple{H_2O}{HO^-}$ (l’ion **hydroxyde** $\mathrm{HO^-}$) : $\mathrm{H_2O = HO^- + H^+}$.
+
+L’ion hydrogénocarbonate $\mathrm{HCO_3^-}$ est aussi amphotère : base du couple $\couple{CO_2,H_2O}{HCO_3^-}$ et acide du couple $\couple{HCO_3^-}{CO_3^{2-}}$.
+
+</Bloc>
+
+## La réaction acide-base
+
+<SchemaTransfert />
+
+<Bloc type="propriete" titre="Transfert d’ion hydrogène">
+
+Une **réaction acide-base** est un transfert d’ion $\mathrm{H^+}$ de l’acide $\mathrm{A_1H}$ d’un couple vers la base $\mathrm{A_2^-}$ d’un autre couple. On l’obtient en ajoutant les deux demi-équations, écrites dans le bon sens, de façon que les $\mathrm{H^+}$ disparaissent :
+
+$$
+\mathrm{A_1H} + \mathrm{A_2^-} \longrightarrow \mathrm{A_1^-} + \mathrm{A_2H}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le vinaigre et l’ammoniac">
+
+$\mathrm{CH_3COOH = CH_3COO^- + H^+}$ et $\mathrm{NH_3 + H^+ = NH_4^+}$ donnent
+
+$$
+\mathrm{CH_3COOH + NH_3 \longrightarrow CH_3COO^- + NH_4^+}.
+$$
+
+</Bloc>
+
+<Bloc type="methode" titre="Écrire l’équation d’une réaction acide-base">
+
+1. Repérer l’acide et la base qui réagissent, et leurs couples.
+2. Écrire la demi-équation de l’acide dans le sens où il cède $\mathrm{H^+}$, celle de la base dans le sens où elle le capte.
+3. Additionner : les $\mathrm{H^+}$ s’éliminent. Vérifier la conservation des éléments et des charges.
+
+</Bloc>
+
+## Deux familles : acides carboxyliques et amines
+
+<Bloc type="definition" titre="Groupes caractéristiques">
+
+- Un **acide carboxylique** possède le groupe carboxyle $\mathrm{-COOH}$ ; sa base conjuguée, l’ion **carboxylate**, possède le groupe $\mathrm{-COO^-}$. Exemple : acide méthanoïque $\mathrm{HCOOH}$, présent dans le venin des fourmis.
+- Une **amine** possède un atome d’azote lié à au moins un atome de carbone, avec un doublet non liant qui peut capter un $\mathrm{H^+}$. Exemple : la méthylamine $\mathrm{CH_3NH_2}$, base du couple $\couple{CH_3NH_3^+}{CH_3NH_2}$.
+
+</Bloc>
+
+## Le pH
+
+<Bloc type="definition" titre="pH d’une solution aqueuse">
+
+Le **pH** d’une solution diluée est défini par
+
+$$
+\mathrm{pH} = -\log\frac{[\mathrm{H_3O^+}]}{c^\circ}, \qquad \text{soit} \qquad [\mathrm{H_3O^+}] = c^\circ \times 10^{-\mathrm{pH}},
+$$
+
+où $c^\circ = 1$ mol·L⁻¹ est la concentration standard. À $25$ °C, une solution est acide si $\mathrm{pH} < 7$, neutre si $\mathrm{pH} = 7$, basique si $\mathrm{pH} > 7$.
+
+</Bloc>
+
+<SchemaEchellePH />
+
+<Bloc type="exemple">
+
+Un jus de citron de pH $2,4$ contient $[\mathrm{H_3O^+}] = 10^{-2,4} \approx 4,0 \times 10^{-3}$ mol·L⁻¹. Une solution où $[\mathrm{H_3O^+}] = 2,5 \times 10^{-9}$ mol·L⁻¹ a un pH de $-\log(2,5 \times 10^{-9}) \approx 8,6$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Quand le pH augmente de $1$, la concentration en ions oxonium est divisée par $10$. Un pH-mètre donne le pH à $0,05$ près environ : on ne garde pas plus de deux décimales, et la concentration qui s’en déduit n’a pas plus de deux chiffres significatifs.
+
+</Bloc>
+
+## Acides forts et dilutions
+
+<Bloc type="definition" titre="Acide fort">
+
+Un acide est **fort** dans l’eau si sa réaction avec l’eau est **totale** : $\mathrm{AH + H_2O \longrightarrow A^- + H_3O^+}$. C’est le cas du chlorure d’hydrogène (acide chlorhydrique $\mathrm{H_3O^+ + Cl^-}$) ou de l’acide nitrique. Pour une solution d’acide fort de concentration apportée $c$ :
+
+$$
+[\mathrm{H_3O^+}] = c, \qquad \mathrm{pH} = -\log\frac{c}{c^\circ}.
+$$
+
+De même, une **base forte** réagit totalement avec l’eau : une solution d’hydroxyde de sodium de concentration $c$ contient $[\mathrm{HO^-}] = c$.
+
+</Bloc>
+
+<SchemaDilution />
+
+<Bloc type="propriete" titre="Dilution d’un acide fort">
+
+Diluer $10$ fois une solution d’acide fort divise $[\mathrm{H_3O^+}]$ par $10$ : son pH augmente de $1$. Le pH d’une solution acide reste toutefois inférieur à $7$, même très diluée (l’eau elle-même fixe alors le pH, voir le chapitre sur la force des acides).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un mélange acide fort et base forte">
+
+On mélange $20$ mL d’acide chlorhydrique à $0,10$ mol·L⁻¹ ($2,0$ mmol de $\mathrm{H_3O^+}$) et $15$ mL de soude à $0,10$ mol·L⁻¹ ($1,5$ mmol de $\mathrm{HO^-}$). La réaction $\mathrm{H_3O^+ + HO^- \longrightarrow 2\,H_2O}$ est totale : il reste $0,5$ mmol de $\mathrm{H_3O^+}$ dans $35$ mL, soit $[\mathrm{H_3O^+}] \approx 1,4 \times 10^{-2}$ mol·L⁻¹ et $\mathrm{pH} \approx 1,8$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Les acides et bases concentrés sont corrosifs : gants, lunettes, et on verse toujours l’acide dans l’eau, jamais l’inverse.
+- Dans une demi-équation, on écrit $\mathrm{H^+}$ ; dans l’eau, l’ion hydrogène est en réalité porté par une molécule d’eau, sous forme $\mathrm{H_3O^+}$.
+- $[\mathrm{H_3O^+}] = c$ ne vaut que pour un acide **fort**.
+
+</Bloc>

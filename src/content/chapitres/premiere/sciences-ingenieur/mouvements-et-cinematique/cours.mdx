@@ -1,0 +1,273 @@
+---
+titre: Mouvements et cinématique
+ordre: 2
+description: Référentiel et trajectoire, translation et rotation, position, vitesse et accélération, mouvements uniforme et uniformément varié, distance et aire sous la courbe de vitesse, profil de vitesse en trapèze, vitesse d’un point d’un solide en rotation, transmissions (engrenages, poulies, pignon-crémaillère, vis-écrou), liaisons et schéma cinématique.
+---
+
+import SchemaProfilTrapeze from '../../../../../components/schemas/cinematique/ProfilTrapeze.astro';
+import SchemaVitesseRoue from '../../../../../components/schemas/cinematique/VitesseRoue.astro';
+import SchemaTransmissions from '../../../../../components/schemas/cinematique/Transmissions.astro';
+
+{/*
+  Chapitre Mouvements et cinématique (Première, spécialité sciences de l'ingénieur).
+  Plan : décrire un mouvement (référentiel, trajectoire, translation, rotation), translation
+  rectiligne (vitesse, accélération, mouvement uniforme, uniformément varié, distance = aire),
+  profil de vitesse en trapèze, rotation (ω, N, v = R ω), transmissions et rapport de
+  transmission, liaisons et degrés de liberté, schéma cinématique.
+  Notations SI : x, v, a ; θ, ω, N ; k rapport de transmission ; Z nombre de dents.
+*/}
+
+Un portail qui s’ouvre, un ascenseur qui monte, une imprimante 3D qui déplace sa buse : avant de choisir un moteur, l’ingénieur doit décrire précisément le mouvement voulu. À quelle vitesse ? En combien de temps ? Avec quelle accélération, pour ne pas secouer les passagers ? Et comment transformer la rotation rapide d’un moteur en un mouvement lent, ou rectiligne ? C’est l’objet de la **cinématique** : l’étude des mouvements, sans s’occuper de leurs causes.
+
+## Décrire un mouvement
+
+<Bloc type="definition" titre="Référentiel et trajectoire">
+
+Un mouvement se décrit toujours **par rapport à** un objet de référence, le **référentiel** : en général le bâti de la machine (la partie fixe) ou le sol. La **trajectoire** d’un point est l’ensemble des positions qu’il occupe au cours du temps.
+
+</Bloc>
+
+<Bloc type="definition" titre="Translation et rotation">
+
+- Un solide est en **translation** si tout segment du solide garde la même direction pendant le mouvement : tous ses points ont alors la même vitesse. La translation est **rectiligne** si les trajectoires sont des droites (tiroir, portail coulissant, cabine d’ascenseur).
+- Un solide est en **rotation autour d’un axe fixe** si ses points décrivent des cercles centrés sur cet axe (roue, arbre de moteur, porte autour de ses gonds).
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Le mouvement dépend du référentiel : la valve d’une roue de vélo décrit un cercle par rapport au cadre du vélo, mais une courbe en arches (une cycloïde) par rapport à la route.
+
+</Bloc>
+
+## Translation rectiligne
+
+<Bloc type="definition" titre="Position, vitesse, accélération">
+
+On repère la position d’un point sur un axe par son abscisse $x$ (en m).
+
+- La **vitesse moyenne** entre deux instants est $v = \dfrac{\Delta x}{\Delta t}$, en m·s⁻¹.
+- L’**accélération moyenne** est $a = \dfrac{\Delta v}{\Delta t}$, en m·s⁻² : c’est la variation de vitesse par seconde. Elle est négative quand le mouvement ralentit (on parle de décélération).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Mouvement uniforme">
+
+Si la vitesse $v$ est constante, l’accélération est nulle et la position augmente proportionnellement au temps :
+
+$$
+x(t) = x_0 + v\,t.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Mouvement uniformément varié">
+
+Si l’accélération $a$ est constante, avec une vitesse initiale $v_0$ et une position initiale $x_0$ :
+
+$$
+v(t) = v_0 + a\,t \qquad \text{et} \qquad x(t) = x_0 + v_0\,t + \frac{1}{2}\,a\,t^2.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="La distance est une aire">
+
+La distance parcourue entre deux instants est l’**aire sous la courbe** de la vitesse $v$ en fonction du temps $t$ (comme l’énergie est l’aire sous la courbe de la puissance).
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+Pour une vitesse constante, l’aire est celle d’un rectangle : $v \times t$, la distance du mouvement uniforme. Pour un démarrage arrêté ($v_0 = 0$) à accélération constante, la courbe de vitesse est une droite qui passe par l’origine : l’aire est celle d’un triangle de base $t$ et de hauteur $a\,t$, soit $\dfrac{1}{2} \times t \times a\,t = \dfrac{1}{2}\,a\,t^2$. On retrouve la formule de $x(t) - x_0$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un démarrage">
+
+Une voiture passe de $0$ à $100$ km/h en $10$ s. Avec $100$ km/h $= \dfrac{100}{3,6} \approx 27,8$ m·s⁻¹, son accélération moyenne est $a = \dfrac{27,8}{10} = 2,78$ m·s⁻². Si elle est constante, la distance parcourue est $\dfrac{1}{2} \times 2,78 \times 10^2 = 139$ m, l’aire du triangle de base $10$ s et de hauteur $27,8$ m·s⁻¹.
+
+</Bloc>
+
+<Bloc type="methode" titre="Distance d’arrêt">
+
+Pour un freinage à décélération constante $a$ (en valeur absolue) depuis la vitesse $v_0$ : la durée du freinage est $t_f = \dfrac{v_0}{a}$, et la distance de freinage est l’aire du triangle, $d_f = \dfrac{1}{2}\,v_0\,t_f = \dfrac{v_0^2}{2\,a}$. Si le conducteur ou l’automate réagit avec un retard $t_r$, on ajoute la distance $v_0\,t_r$ parcourue à vitesse constante avant le freinage.
+
+</Bloc>
+
+## Le profil de vitesse en trapèze
+
+<Bloc type="definition" titre="Loi de vitesse en trapèze">
+
+Dans la plupart des systèmes automatisés, un déplacement se fait en trois phases : une **accélération** constante jusqu’à la vitesse de croisière $v_\text{max}$, un **palier** à vitesse constante, puis une **décélération** constante jusqu’à l’arrêt. La courbe $v(t)$ a la forme d’un trapèze. Les accélérations limitées évitent les chocs, l’usure des pièces et l’inconfort des passagers.
+
+</Bloc>
+
+<SchemaProfilTrapeze />
+
+<Bloc type="exemple" titre="Un portail coulissant">
+
+Un portail accélère pendant $2$ s jusqu’à $0,25$ m·s⁻¹, roule à cette vitesse, puis s’arrête en $2$ s ; sa course est de $3$ m. Les phases d’accélération et de décélération font chacune $\dfrac{1}{2} \times 2 \times 0,25 = 0,25$ m. Il reste $3 - 2 \times 0,25 = 2,5$ m à parcourir à vitesse constante, en $\dfrac{2,5}{0,25} = 10$ s. L’ouverture dure $2 + 10 + 2 = 14$ s.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Trapèze symétrique">
+
+Si l’accélération et la décélération durent chacune $t_a$, pour une durée totale $T$, la distance parcourue est
+
+$$
+d = v_\text{max} \times (T - t_a).
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+L’aire du trapèze est celle du rectangle de base $T$ et de hauteur $v_\text{max}$, moins deux triangles de base $t_a$ et de hauteur $v_\text{max}$ : $d = v_\text{max}\,T - 2 \times \dfrac{1}{2}\,v_\text{max}\,t_a = v_\text{max}\,(T - t_a)$. Pour le portail : $0,25 \times (14 - 2) = 3$ m.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Si la course est courte, le solide n’a pas le temps d’atteindre $v_\text{max}$ : le profil devient un **triangle**. Il faut le vérifier en comparant la course à la distance nécessaire pour accélérer puis freiner.
+
+</Bloc>
+
+## Rotation autour d’un axe fixe
+
+<Bloc type="definition" titre="Angle et vitesse angulaire">
+
+La position d’un solide en rotation est repérée par un angle $\theta$, en **radians** (un tour vaut $2\pi$ rad). Sa **vitesse angulaire** est $\omega = \dfrac{\Delta\theta}{\Delta t}$, en rad·s⁻¹. Les fiches techniques donnent plutôt la **fréquence de rotation** $N$ en tours par minute :
+
+$$
+\omega = \frac{2\pi N}{60} \qquad (\omega \text{ en rad·s}^{-1},\ N \text{ en tr/min}).
+$$
+
+Le nombre de tours effectués pendant une rotation d’angle $\theta$ est $\dfrac{\theta}{2\pi}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Vitesse d’un point d’un solide en rotation">
+
+Un point situé à la distance $R$ de l’axe décrit un cercle de rayon $R$. Sa vitesse est tangente au cercle et vaut
+
+$$
+v = R \times \omega \qquad (v \text{ en m·s}^{-1},\ R \text{ en m},\ \omega \text{ en rad·s}^{-1}).
+$$
+
+</Bloc>
+
+<SchemaVitesseRoue />
+
+<Bloc type="demonstration">
+
+Pendant un tour, le point parcourt le périmètre $2\pi R$ en une durée $T$ ; sa vitesse est $v = \dfrac{2\pi R}{T}$. Pendant ce temps, l’angle varie de $2\pi$, donc $\omega = \dfrac{2\pi}{T}$. Ainsi $v = R \times \dfrac{2\pi}{T} = R\,\omega$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une roue de vélo">
+
+Un vélo roule à $18$ km/h $= 5,0$ m·s⁻¹ ; ses roues ont un rayon de $0,35$ m. Sans glissement, le point de la roue en contact avec le sol est immobile et le centre de la roue avance à $5,0$ m·s⁻¹, donc la roue tourne à $\omega = \dfrac{v}{R} = \dfrac{5,0}{0,35} \approx 14,3$ rad·s⁻¹, soit $N = \dfrac{60\,\omega}{2\pi} \approx 136$ tr/min.
+
+</Bloc>
+
+## Transmettre et transformer un mouvement
+
+<Bloc type="definition" titre="Rapport de transmission">
+
+Un mécanisme de transmission reçoit un mouvement d’entrée (souvent la rotation d’un moteur) et fournit un mouvement de sortie. Pour deux rotations, son **rapport de transmission** est
+
+$$
+k = \frac{\omega_\text{sortie}}{\omega_\text{entrée}} = \frac{N_\text{sortie}}{N_\text{entrée}}.
+$$
+
+Un **réducteur** a un rapport $k < 1$ : il ralentit la rotation (et augmente le couple, voir le chapitre « Puissances et énergies »).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Engrenages, poulies et courroie">
+
+- **Engrenage** de deux roues dentées de $Z_1$ dents (menante) et $Z_2$ dents (menée) : $k = \dfrac{Z_1}{Z_2}$. Les deux roues tournent en **sens inverses**.
+- **Poulies et courroie** de diamètres $d_1$ (menante) et $d_2$ (menée) : $k = \dfrac{d_1}{d_2}$. Les deux poulies tournent dans le **même sens**.
+- **Train** de plusieurs étages : le rapport global est le **produit** des rapports de chaque étage.
+
+</Bloc>
+
+<SchemaTransmissions />
+
+<Bloc type="demonstration">
+
+Au point de contact de deux roues dentées, les dents ne glissent pas : les deux points en contact ont la même vitesse $v = R_1\,\omega_1 = R_2\,\omega_2$, donc $\dfrac{\omega_2}{\omega_1} = \dfrac{R_1}{R_2}$. Les dents ayant la même taille sur les deux roues, le nombre de dents est proportionnel au rayon : $\dfrac{R_1}{R_2} = \dfrac{Z_1}{Z_2}$. Le même raisonnement, avec la courroie qui avance à la même vitesse sur les deux poulies, donne $k = \dfrac{d_1}{d_2}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un réducteur à deux étages">
+
+Un moteur tourne à $1\,500$ tr/min. Un premier engrenage a $Z_1 = 20$ et $Z_2 = 60$ dents, un second $Z_3 = 15$ et $Z_4 = 45$ dents. Le rapport global est $k = \dfrac{20}{60} \times \dfrac{15}{45} = \dfrac{1}{9}$, et l’arbre de sortie tourne à $\dfrac{1\,500}{9} \approx 167$ tr/min. Avec deux engrenages extérieurs, le sens de rotation est inversé deux fois : la sortie tourne dans le même sens que le moteur.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Transformer une rotation en translation">
+
+- **Pignon et crémaillère** : un pignon de rayon $R$ (diamètre $d = 2R$) tournant à $\omega$ fait avancer la crémaillère à la vitesse $v = R\,\omega$.
+- **Système vis-écrou** : à chaque tour de la vis, l’écrou avance d’un **pas** $p$. Pour une vis tournant à $N$ tr/min, l’écrou avance à $v = p \times \dfrac{N}{60}$.
+- **Tambour et câble** : un câble qui s’enroule sur un tambour de rayon $R$ avance à $v = R\,\omega$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- Un pignon de $40$ mm de diamètre tourne à $60$ tr/min : $\omega = 2\pi$ rad·s⁻¹ et la crémaillère avance à $v = 0,020 \times 2\pi \approx 0,126$ m·s⁻¹.
+- Une vis de pas $5$ mm tourne à $300$ tr/min, soit $5$ tours par seconde : l’écrou avance à $5 \times 5 = 25$ mm·s⁻¹.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Dans $v = R\,\omega$, c’est le **rayon** qui intervient, pas le diamètre.
+- Le pas d’une vis s’exprime par tour : il faut une fréquence de rotation en **tours par seconde** ($\dfrac{N}{60}$), et non une vitesse angulaire en rad·s⁻¹.
+
+</Bloc>
+
+## Liaisons et schéma cinématique
+
+<Bloc type="definition" titre="Liaison et degrés de liberté">
+
+Une **liaison** est le type de contact entre deux pièces ; elle autorise certains mouvements relatifs et en interdit d’autres. Dans l’espace, un solide libre a **six degrés de liberté** : trois translations (selon $x$, $y$, $z$) et trois rotations (autour de $x$, $y$, $z$). Une liaison supprime une partie de ces degrés de liberté.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Liaisons usuelles">
+
+| Liaison | Mouvements autorisés | Degrés de liberté | Exemple |
+| --- | --- | --- | --- |
+| Encastrement | aucun | $0$ | roue soudée sur son arbre |
+| Pivot | $1$ rotation | $1$ | porte et gonds, arbre dans des roulements |
+| Glissière | $1$ translation | $1$ | tiroir, chariot sur un rail |
+| Hélicoïdale | $1$ rotation liée à $1$ translation | $1$ | vis et écrou |
+| Pivot glissant | $1$ rotation et $1$ translation de même axe | $2$ | piston dans un cylindre |
+| Rotule | $3$ rotations | $3$ | articulation de l’épaule, attelage |
+| Appui plan | $2$ translations et $1$ rotation | $3$ | objet posé sur une table |
+
+</Bloc>
+
+<Bloc type="definition" titre="Schéma cinématique">
+
+On regroupe en **classes d’équivalence** les pièces qui n’ont aucun mouvement les unes par rapport aux autres (par exemple le bâti et tout ce qui y est vissé). Le **schéma cinématique** représente ces classes, reliées par les symboles normalisés des liaisons. Il ne montre ni les formes ni les dimensions exactes : seulement ce qui permet d’étudier les mouvements.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une perceuse">
+
+Dans une perceuse, on distingue trois classes d’équivalence : le corps (avec le stator du moteur et la poignée), le rotor du moteur (avec le pignon) et le mandrin (avec le foret et la grande roue dentée). Le rotor et le mandrin sont chacun en **liaison pivot** avec le corps ; entre eux, le contact se fait par l’engrenage.
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier une chaîne de transmission">
+
+1. Repérer le mouvement d’entrée (souvent $N$ du moteur) et le mouvement de sortie voulu.
+2. Écrire le rapport de chaque étage ($\dfrac{Z_1}{Z_2}$, $\dfrac{d_1}{d_2}$…), puis le rapport global (produit).
+3. Convertir en rad·s⁻¹ et terminer par la transformation en translation éventuelle ($v = R\,\omega$ ou $v = p \times \dfrac{N}{60}$).
+4. Vérifier l’ordre de grandeur et le sens du mouvement.
+
+</Bloc>

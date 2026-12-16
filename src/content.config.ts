@@ -4,8 +4,8 @@
 //   cours.mdx              → onglet « Cours » (son frontmatter décrit le chapitre)
 //   fiche.mdx              → onglet « Fiche de révision »
 //   exercices/<nom>.md     → un fichier par exercice ; le champ `type` choisit l'onglet
-//                            (application, controle, bordel pour les exos qui mélangent les chapitres,
-//                            ou masochiste pour les exos très difficiles du chapitre)
+//                            (application, controle, ou masochiste pour les exos très difficiles
+//                            du chapitre)
 //
 // Ajouter un chapitre = créer un dossier avec ces fichiers. Rien d'autre à modifier.
 import { defineCollection, z } from 'astro:content';
@@ -72,16 +72,6 @@ const exerciceControle = z.object({
   duree_estimee: z.number().int().positive(),
 });
 
-// Exo « bordel » : comme un exo type contrôle, mais il mélange les notions de plusieurs
-// chapitres, comme un vrai contrôle. Il est rangé dans le dossier d'un des chapitres et
-// apparaît dans l'onglet « Exos bordel » de chaque chapitre de `chapitres_mobilises`.
-const exerciceBordel = exerciceControle.extend({
-  type: z.literal('bordel'),
-  chapitres_mobilises: z
-    .array(z.string())
-    .min(2, 'Exo bordel : il mélange au moins deux chapitres (slugs dans chapitres_mobilises).'),
-});
-
 // Exo « masochiste » : comme un exo type contrôle, mais toujours « Très difficile » (faisable
 // avec le cours, à condition de bien l'utiliser). Onglet « Masochiste » du chapitre.
 const exerciceMasochiste = exerciceControle.extend({
@@ -93,7 +83,7 @@ const exerciceMasochiste = exerciceControle.extend({
 
 const exercices = defineCollection({
   loader: glob({ pattern: '*/*/*/exercices/*.{md,mdx}', base: BASE, generateId: idDepuisChemin }),
-  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceBordel, exerciceMasochiste]),
+  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceMasochiste]),
 });
 
 export const collections = { cours, fiches, exercices };

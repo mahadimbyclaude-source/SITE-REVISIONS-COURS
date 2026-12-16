@@ -1,0 +1,50 @@
+---
+// Tir dans le champ de pesanteur uniforme : vitesse initiale v0 inclinée de α, trajectoire parabolique,
+// flèche (hauteur maximale) et portée.
+import Schema from '../../Schema.astro';
+
+const O = { x: 50, y: 196 };
+const v0 = 20; const alpha = (40 * Math.PI) / 180; const g = 9.81;
+const portee = (v0 * v0 * Math.sin(2 * alpha)) / g; // ≈ 40 m
+const fleche = (v0 * v0 * Math.sin(alpha) ** 2) / (2 * g); // ≈ 8,4 m
+const k = 330 / portee; // px par mètre (même échelle sur les deux axes)
+const X = (x: number) => O.x + k * x; const Y = (y: number) => O.y - k * y;
+const traj = Array.from({ length: 61 }, (_, i) => {
+  const x = (i / 60) * portee;
+  const y = x * Math.tan(alpha) - (g * x * x) / (2 * v0 * v0 * Math.cos(alpha) ** 2);
+  return `${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
+}).join(' ');
+const L = 70;
+const v0f = { x: O.x + L * Math.cos(alpha), y: O.y - L * Math.sin(alpha) };
+
+const legende = String.raw`Mouvement dans le champ de pesanteur uniforme : l’accélération vaut $\vec g$, la vitesse horizontale reste égale à $v_0\cos\alpha$ et la trajectoire est une parabole. Au sommet, la vitesse est horizontale ; la hauteur maximale atteinte est la flèche, la distance horizontale parcourue jusqu’au retour à la hauteur de départ est la portée.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un projectile part de l’origine avec une vitesse v0 inclinée d’un angle alpha au-dessus de l’horizontale. Sa trajectoire est un arc de parabole qui monte jusqu’à un sommet, où la vitesse est horizontale, puis redescend jusqu’au sol. La hauteur du sommet est notée flèche, la distance horizontale jusqu’au point d’impact est notée portée. Une flèche verticale vers le bas représente le champ de pesanteur g.">
+    <defs>
+      <marker id="cu-tp-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#cu-tp-p)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="20" marker-end="url(#cu-tp-p)"></line>
+    <text x="425" y={O.y + 16} font-size="12" text-anchor="end" class="s-variable">x</text>
+    <text x={O.x - 12} y="28" font-size="12" class="s-variable">y</text>
+    <polyline class="s-courbe" points={traj} style="fill: none"></polyline>
+    <line class="s-courbe-2" x1={O.x} y1={O.y} x2={v0f.x} y2={v0f.y} marker-end="url(#cu-tp-p)" style="stroke-width: 2.5px"></line>
+    <text x={v0f.x - 30} y={v0f.y - 4} font-size="12" class="s-variable">v<tspan font-size="9" dy="3">0</tspan></text>
+    <path class="s-trait" d={`M${O.x + 34},${O.y} A34,34 0 0,0 ${O.x + 34 * Math.cos(alpha)},${O.y - 34 * Math.sin(alpha)}`} style="fill: none"></path>
+    <text x={O.x + 40} y={O.y - 9} font-size="12" class="s-variable">α</text>
+    {/* sommet */}
+    <circle class="s-point" cx={X(portee / 2)} cy={Y(fleche)} r="3.5"></circle>
+    <line class="s-courbe-2" x1={X(portee / 2)} y1={Y(fleche)} x2={X(portee / 2) + 44} y2={Y(fleche)} marker-end="url(#cu-tp-p)" style="stroke-width: 2px"></line>
+    <line class="s-pointille" x1={X(portee / 2)} y1={Y(fleche)} x2={X(portee / 2)} y2={O.y}></line>
+    <text x={X(portee / 2) - 6} y={(Y(fleche) + O.y) / 2} font-size="11.5" text-anchor="end" class="s-doux">flèche</text>
+    <line class="s-pointille" x1={O.x} y1={O.y + 22} x2={X(portee)} y2={O.y + 22}></line>
+    <text x={X(portee / 2)} y={O.y + 18} font-size="11.5" text-anchor="middle" class="s-doux">portée</text>
+    {/* champ g */}
+    <line class="s-fleche" x1="400" y1="40" x2="400" y2="90" marker-end="url(#cu-tp-p)" style="stroke-width: 2px"></line>
+    <text x="408" y="70" font-size="12" class="s-variable">g</text>
+  </svg>
+</Schema>

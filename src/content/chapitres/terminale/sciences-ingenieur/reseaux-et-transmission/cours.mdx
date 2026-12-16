@@ -1,0 +1,160 @@
+---
+titre: Réseaux et transmission
+ordre: 4
+description: Réseaux informatiques (topologies, commutateur, routeur), modèle en couches TCP/IP et encapsulation, adresses MAC et IPv4, masque de sous-réseau, adresse du réseau et nombre d’hôtes, débit, durée de transmission et temps de propagation, efficacité d’une trame, détection des erreurs, supports de transmission et atténuation.
+---
+
+import SchemaReseauLocal from '../../../../../components/schemas/reseaux/ReseauLocal.astro';
+import SchemaEncapsulation from '../../../../../components/schemas/reseaux/Encapsulation.astro';
+import SchemaMasque from '../../../../../components/schemas/reseaux/AdresseMasque.astro';
+
+{/*
+  Chapitre Réseaux et transmission (Terminale, spécialité sciences de l'ingénieur).
+  Plan : réseaux et équipements, modèle en couches et encapsulation, adressage IPv4 et masque,
+  débit et temps de transmission, propagation, efficacité, détection d'erreurs, supports et
+  atténuation (dB). Prolonge « Information et numérique » (Première).
+*/}
+
+Un objet connecté, une caméra de surveillance ou un robot industriel échangent des données avec d’autres appareils à travers des **réseaux**. Pour concevoir une chaîne d’information communicante, l’ingénieur doit savoir **adresser** les appareils, **dimensionner** les débits et **estimer** les délais de transmission.
+
+## Les réseaux
+
+<SchemaReseauLocal />
+
+<Bloc type="definition" titre="Réseau et équipements">
+
+Un **réseau** relie des appareils (les **hôtes**) qui échangent des données. Un réseau local (LAN) couvre un bâtiment ; Internet relie entre eux des millions de réseaux.
+
+- Le **commutateur** (switch) relie les appareils d’un même réseau local et transmet chaque trame au seul destinataire concerné.
+- Le **routeur** relie des réseaux différents (par exemple le réseau local et Internet) et choisit le chemin des paquets.
+- La **topologie** décrit la façon dont les appareils sont reliés : en étoile (autour d’un commutateur, la plus courante), en bus, en anneau, maillée (plusieurs chemins possibles, plus fiable).
+
+</Bloc>
+
+## Le modèle en couches
+
+<Bloc type="definition" titre="Couches et protocoles">
+
+La communication est découpée en **couches**, chacune rendant un service à la couche supérieure. Dans le modèle TCP/IP :
+
+| Couche | Rôle | Exemples |
+| --- | --- | --- |
+| Application | données de l’utilisateur | HTTP (web), SMTP (courriel) |
+| Transport | découpage, fiabilité, numéro de port | TCP, UDP |
+| Internet (réseau) | acheminement entre réseaux, adresse IP | IP |
+| Accès au réseau | transmission sur le support, adresse MAC | Ethernet, Wi-Fi |
+
+Un **protocole** est l’ensemble des règles d’échange d’une couche.
+
+</Bloc>
+
+<SchemaEncapsulation />
+
+<Bloc type="propriete" titre="Encapsulation">
+
+À l’émission, chaque couche ajoute aux données ses propres informations, l’**en-tête** (adresses, numéros, contrôle) : c’est l’**encapsulation**. À la réception, chaque couche retire l’en-tête qui la concerne. L’**efficacité** d’une trame est le rapport
+
+$$
+\eta = \frac{\text{nombre d’octets de données utiles}}{\text{nombre total d’octets transmis}}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour envoyer $1\,000$ octets de données, TCP ajoute $20$ octets, IP $20$ octets et Ethernet $18$ octets : $1\,058$ octets sont transmis, et $\eta = \dfrac{1\,000}{1\,058} \approx 94,5$ %. Pour $100$ octets de données, $\eta = \dfrac{100}{158} \approx 63$ % : les petits messages sont peu efficaces.
+
+</Bloc>
+
+## L’adressage
+
+<Bloc type="definition" titre="Adresse MAC et adresse IP">
+
+- L’**adresse MAC**, sur $48$ bits (notée en hexadécimal, par exemple `3C:52:82:1A:F0:07`), identifie la carte réseau ; elle sert dans le réseau local.
+- L’**adresse IPv4**, sur $32$ bits, identifie l’appareil sur le réseau ; on l’écrit en **notation décimale pointée** : quatre octets séparés par des points, par exemple `192.168.1.37`. Il existe $2^{32} \approx 4,3$ milliards d’adresses IPv4 ; l’IPv6, sur $128$ bits, en offre bien davantage.
+
+</Bloc>
+
+<Bloc type="definition" titre="Masque de sous-réseau">
+
+Une adresse IP comporte une partie **réseau** (les bits de gauche) et une partie **hôte** (les bits de droite). Le **masque** indique le nombre $n$ de bits de la partie réseau : il comporte $n$ bits à $1$ suivis de $32 - n$ bits à $0$. On note `192.168.1.37/24` une adresse avec un masque de $24$ bits, soit `255.255.255.0`.
+
+</Bloc>
+
+<SchemaMasque />
+
+<Bloc type="propriete" titre="Adresse du réseau et nombre d’hôtes">
+
+- L’**adresse du réseau** s’obtient en faisant un ET logique, bit à bit, entre l’adresse IP et le masque (on garde la partie réseau, on met la partie hôte à $0$).
+- L’**adresse de diffusion** (broadcast) a tous les bits de la partie hôte à $1$.
+- Le nombre d’adresses d’hôtes disponibles est $2^{32 - n} - 2$ (on retire l’adresse du réseau et celle de diffusion).
+
+Deux appareils communiquent directement s’ils ont la même adresse de réseau ; sinon, ils passent par un routeur.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+`172.16.5.200/26` : le masque vaut `255.255.255.192`. Le dernier octet, $200 = (1100\,1000)_2$, ET $192 = (1100\,0000)_2$ donne $(1100\,0000)_2 = 192$. Adresse du réseau : `172.16.5.192` ; diffusion : `172.16.5.255` ; $2^{6} - 2 = 62$ hôtes possibles.
+
+</Bloc>
+
+## Débit et délais
+
+<Bloc type="propriete" titre="Durée d’une transmission">
+
+Une transmission dure le temps d’**émettre** les bits, puis le temps qu’ils **se propagent** jusqu’au destinataire :
+
+$$
+t = \frac{Q}{D} + \frac{d}{v},
+$$
+
+où $Q$ est la quantité de bits émis (en-têtes compris), $D$ le débit (bit/s), $d$ la distance et $v$ la vitesse de propagation ($3 \times 10^{8}$ m/s dans l’air, environ $2 \times 10^{8}$ m/s dans une fibre ou un câble).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un fichier de $10$ Mo envoyé à $100$ Mbit/s met $\dfrac{10 \times 10^{6} \times 8}{100 \times 10^{6}} = 0,8$ s à être émis (un peu plus avec les en-têtes). Entre Paris et New York ($6\,000$ km de fibre), la propagation ajoute $\dfrac{6 \times 10^{6}}{2 \times 10^{8}} = 30$ ms : négligeable pour un gros fichier, mais pas pour un jeu en ligne.
+
+</Bloc>
+
+<Bloc type="definition" titre="Latence">
+
+La **latence** est le délai entre l’envoi d’un message et sa réception. Le temps d’aller-retour (RTT, mesuré par la commande `ping`) comprend deux propagations, les temps de traitement dans les routeurs et les files d’attente.
+
+</Bloc>
+
+## Fiabilité et supports
+
+<Bloc type="propriete" titre="Détection des erreurs">
+
+Le bruit peut modifier des bits pendant la transmission. Pour détecter les erreurs, l’émetteur ajoute des bits de contrôle calculés à partir des données :
+
+- le **bit de parité** détecte une erreur portant sur un nombre impair de bits ;
+- la **somme de contrôle** (checksum) et le **code CRC** d’Ethernet détectent la quasi-totalité des erreurs.
+
+Le récepteur refait le calcul ; en cas de désaccord, la trame est rejetée et TCP la fait réémettre.
+
+</Bloc>
+
+<Bloc type="definition" titre="Supports et atténuation">
+
+Les signaux circulent dans des câbles de cuivre (paires torsadées), des fibres optiques ou par ondes radio (Wi-Fi, 4G, 5G). Le signal s’affaiblit avec la distance : l’**atténuation**, en décibels, vaut
+
+$$
+A = 10\,\log\frac{P_e}{P_s},
+$$
+
+où $P_e$ et $P_s$ sont les puissances à l’entrée et à la sortie. Une fibre optique atténue d’environ $0,2$ dB par kilomètre : sur $80$ km, $A = 16$ dB, et il ne reste que $10^{-1,6} \approx 2,5$ % de la puissance.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Les débits sont en **bits** par seconde, les tailles de fichiers en **octets** : facteur $8$.
+- Le nombre d’hôtes est $2^{32-n} - 2$, pas $2^{32-n}$.
+- L’adresse du réseau s’obtient par un ET bit à bit, pas par une soustraction.
+- La latence ne dépend pas du débit : une liaison très rapide peut avoir une grande latence (satellite).
+
+</Bloc>

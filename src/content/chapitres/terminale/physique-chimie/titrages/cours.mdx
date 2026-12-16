@@ -1,0 +1,114 @@
+---
+titre: Analyser un système par des méthodes chimiques
+ordre: 3
+description: Titrages avec suivi pH-métrique et conductimétrique, réaction support, équivalence et relation entre quantités de matière, méthode des tangentes et de la dérivée, choix d’un indicateur coloré, interprétation d’une courbe conductimétrique.
+---
+
+import SchemaMontage from '../../../../../components/schemas/titrages/MontagePH.astro';
+import SchemaCourbePH from '../../../../../components/schemas/titrages/CourbePH.astro';
+import SchemaConducti from '../../../../../components/schemas/titrages/CourbeConductimetrique.astro';
+
+{/*
+  Chapitre Titrages (Terminale) : méthodes chimiques d'analyse.
+  Plan : rappel titrage et équivalence, suivi pH-métrique (tangentes, dérivée),
+  indicateurs colorés, suivi conductimétrique, incertitudes.
+  Exemple central : vinaigre dilué 10 fois, titré par la soude à 0,100 mol/L, V_E = 12,0 mL.
+*/}
+
+Un **titrage** détermine la quantité d’une espèce en la faisant réagir avec une autre, de concentration connue. Contrairement aux méthodes physiques, il transforme l’échantillon : c’est une méthode **destructive**, mais souvent très précise.
+
+## Titrage et équivalence
+
+<Bloc type="definition" titre="Titrage">
+
+On verse progressivement une solution **titrante** (concentration connue $c_B$) dans un volume connu $V_A$ de solution **titrée** (concentration inconnue $c_A$). La **réaction support** du titrage doit être **totale**, **rapide** et **unique**.
+
+</Bloc>
+
+<SchemaMontage />
+
+<Bloc type="propriete" titre="Équivalence">
+
+À l’**équivalence**, les réactifs ont été introduits dans les proportions stœchiométriques : le réactif limitant change. Pour une réaction $a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow \dots$, le volume versé à l’équivalence $V_E$ vérifie
+
+$$
+\frac{c_A\,V_A}{a} = \frac{c_B\,V_E}{b}.
+$$
+
+</Bloc>
+
+## Suivi pH-métrique
+
+<Bloc type="propriete" titre="Allure de la courbe">
+
+Pour un titrage acide-base, on mesure le pH après chaque ajout de solution titrante. La courbe $\mathrm{pH} = f(V)$ présente un **saut de pH** au voisinage de l’équivalence. On resserre les ajouts près du saut.
+
+</Bloc>
+
+<SchemaCourbePH />
+
+<Bloc type="methode" titre="Repérer l’équivalence">
+
+- **Méthode des tangentes** : tracer deux tangentes à la courbe, parallèles, de part et d’autre du saut ; la droite parallèle équidistante coupe la courbe au point d’équivalence $E$.
+- **Méthode de la dérivée** : tracer $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V}$ en fonction de $V$ (un tableur ou un logiciel le fait) ; l’équivalence correspond au **maximum** de la dérivée.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le degré d’acidité d’un vinaigre">
+
+On dilue un vinaigre $10$ fois, puis on titre $V_A = 10,0$ mL de solution diluée par la soude à $c_B = 0,100$ mol·L⁻¹ : $V_E = 12,0$ mL. La réaction support est $\mathrm{CH_3COOH + HO^- \longrightarrow CH_3COO^- + H_2O}$ ($a = b = 1$) :
+
+$$
+c_A = \frac{c_B\,V_E}{V_A} = \frac{0,100 \times 12,0}{10,0} = 0,120 \text{ mol·L}^{-1}.
+$$
+
+Le vinaigre a donc une concentration de $1,20$ mol·L⁻¹, soit $1,20 \times 60,0 = 72$ g·L⁻¹ d’acide éthanoïque : $7,2$ g pour $100$ mL, c’est un vinaigre « à $7$ degrés ».
+
+</Bloc>
+
+## Les indicateurs colorés
+
+<Bloc type="propriete" titre="Choisir un indicateur">
+
+Un **indicateur coloré** acide-base change de couleur dans un petit intervalle de pH, sa **zone de virage**. Pour repérer l’équivalence d’un titrage par un changement de couleur, on choisit un indicateur dont la zone de virage **contient le pH à l’équivalence** (ou se trouve dans le saut de pH).
+
+| Indicateur | Zone de virage | Couleurs (acide / basique) |
+| --- | --- | --- |
+| hélianthine | $3,1$ – $4,4$ | rouge / jaune |
+| rouge de méthyle | $4,2$ – $6,2$ | rouge / jaune |
+| bleu de bromothymol | $6,0$ – $7,6$ | jaune / bleu |
+| phénolphtaléine | $8,2$ – $10,0$ | incolore / rose |
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour le vinaigre ($\mathrm{pH}_E \approx 8,7$), on choisit la phénolphtaléine. Pour un acide fort titré par une base forte ($\mathrm{pH}_E = 7$), le bleu de bromothymol convient.
+
+</Bloc>
+
+## Suivi conductimétrique
+
+<Bloc type="methode" titre="Interpréter une courbe conductimétrique">
+
+On mesure la conductivité $\sigma$ après chaque ajout. On ajoute un grand volume d’eau au départ, pour que la dilution due aux ajouts soit négligeable : les points s’alignent alors sur des **segments de droite**, et l’équivalence est à leur **intersection**.
+
+Pour interpréter les pentes, on dresse la liste des ions présents avant et après l’équivalence, et on compare leurs conductivités molaires ioniques (l’ion $\mathrm{H_3O^+}$ et l’ion $\mathrm{HO^-}$ conduisent beaucoup mieux que les autres).
+
+</Bloc>
+
+<SchemaConducti />
+
+<Bloc type="exemple" titre="Acide chlorhydrique et soude">
+
+Avant l’équivalence, $\mathrm{H_3O^+ + HO^- \longrightarrow 2\,H_2O}$ : chaque ion $\mathrm{H_3O^+}$ ($\lambda = 35,0$ mS·m²·mol⁻¹) est remplacé par un ion $\mathrm{Na^+}$ ($\lambda = 5,01$ mS·m²·mol⁻¹) : $\sigma$ diminue. Après l’équivalence, les ions $\mathrm{Na^+}$ et $\mathrm{HO^-}$ s’accumulent : $\sigma$ augmente.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- L’équivalence est un **volume**, $V_E$ ; elle ne correspond pas à $\mathrm{pH} = 7$ en général (ici $8,7$).
+- Ajouter de l’eau dans le bécher ne change pas $V_E$ : la quantité d’espèce titrée ne change pas.
+- La précision dépend surtout de la lecture de $V_E$ : on utilise une burette graduée au $0,05$ mL près.
+
+</Bloc>

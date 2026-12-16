@@ -42,12 +42,12 @@ for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
     // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
     // Glossaire : page très longue, dont la capture pleine page prend du temps.
-    test.slow(/\/(exercices-application|exos-controle|exos-bordel|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
+    test.slow(/\/(exercices-application|exos-controle|masochiste|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 
     // 0. Avant toute action : corrections fermées, indices masqués, et un clic
-    //    sur « Indice » n'affiche qu'un seul indice. Durée affichée sur les exos type contrôle et bordel.
+    //    sur « Indice » n'affiche qu'un seul indice. Durée affichée sur les exos type contrôle.
     for (const exo of await page.locator(EXO_SITE).all()) {
       await expect(exo.locator('details.correction')).not.toHaveAttribute('open', /.*/);
       await expect(exo.locator('.correction-contenu')).toBeHidden();
@@ -58,7 +58,7 @@ for (const url of liste) {
       await premierExo.locator('.btn-indice').click();
       await expect(premierExo.locator('.indice:visible')).toHaveCount(1);
     }
-    if (/\/exos-(controle|bordel)\/$/.test(url)) {
+    if (/\/exos-controle\/$/.test(url)) {
       for (const exo of await page.locator(EXO_SITE).all()) {
         await expect(exo.locator('.exo-meta')).toContainText('Durée estimée');
       }
@@ -155,10 +155,11 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await terminale.click();
     await expect(page).toHaveURL(/\/terminale\/$/);
     await expect(page.locator('h1')).toHaveText('Terminale · Spécialité');
-    // Une matière sans chapitre reste une carte « Bientôt disponible », sans lien.
-    const physiqueTerminale = page.locator('main .grille-cartes .carte', { hasText: 'Physique-chimie' });
-    await expect(physiqueTerminale).toContainText('Bientôt disponible');
-    expect(await physiqueTerminale.evaluate((el) => el.tagName)).not.toBe('A');
+    // Toutes les matières de Terminale ont des chapitres : plus de carte « Bientôt disponible ».
+    await expect(page.locator('main .carte--bientot')).toHaveCount(0);
+    const physiqueTerminale = page.locator('main a.carte', { hasText: 'Physique-chimie' });
+    await expect(physiqueTerminale).toHaveAttribute('href', '/terminale/physique-chimie/');
+    await expect(physiqueTerminale).toContainText('17 chapitres en ligne');
     const mathsTerminale = page.locator('main a.carte', { hasText: 'Mathématiques' });
     await expect(mathsTerminale).toHaveAttribute('href', '/terminale/maths/');
     await mathsTerminale.click();
@@ -422,7 +423,7 @@ test.describe('tri des exercices par difficulté', () => {
 });
 
 test.describe('exercices faits', () => {
-  const progression = (page: Page) => page.locator('[data-progression]');
+  const progression = (page: Page) => page.locator('[data-progression] [data-progression-texte]');
 
   test('cocher un exercice : carte marquée, compteur à jour, choix retenu au rechargement', async ({ page }) => {
     await page.goto('/premiere/maths/second-degre/exos-controle/');
@@ -455,19 +456,9 @@ test.describe('exercices faits', () => {
     await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
   });
 
-  test('un exercice coché l’est aussi sur les autres pages où il apparaît', async ({ page }) => {
-    // Exo bordel du dossier Dérivation, qui apparaît aussi dans les « Exos bordel » du second degré.
-    await page.goto('/premiere/maths/derivation/exos-bordel/');
-    await page.locator('#bdl-02-tangentes-parabole').getByRole('checkbox').check();
-
-    await page.goto('/premiere/maths/second-degre/exos-bordel/');
-    const exo = page.locator('#bdl-02-tangentes-parabole');
-    await expect(exo).toHaveAttribute('data-fait', '');
-    await expect(exo.getByRole('checkbox')).toBeChecked();
+  test('tout cocher : le compteur le dit', async ({ page }) => {
+    await page.goto('/premiere/maths/derivation/exos-controle/');
     const total = await page.locator(EXO_SITE).count();
-    await expect(progression(page)).toHaveText(`1 exercice fait sur ${total}`);
-
-    // Tout coché : le compteur le dit.
     for (const caseFait of await page.locator(`${EXO_SITE} input[data-exo-fait]`).all()) await caseFait.check();
     await expect(progression(page)).toHaveText(`Tous les exercices sont faits (${total} sur ${total})`);
   });
@@ -490,6 +481,38 @@ const CHAPITRES_MASOCHISTES = [
   'terminale/maths/derivation-convexite',
   'terminale/maths/logarithme',
   'terminale/maths/sinus-cosinus',
+  'terminale/maths/primitives-equations-differentielles',
+  'terminale/maths/calcul-integral',
+  'terminale/maths/denombrement',
+  'terminale/maths/loi-binomiale',
+  'terminale/maths/sommes-variables-aleatoires',
+  'terminale/maths/vecteurs-droites-plans-espace',
+  'terminale/maths/orthogonalite-espace',
+  'terminale/maths-expertes/nombres-complexes-algebrique',
+  'terminale/maths-expertes/nombres-complexes-geometrie',
+  'terminale/maths-expertes/nombres-complexes-exponentielle',
+  'terminale/maths-expertes/divisibilite-congruences',
+  'terminale/maths-expertes/pgcd-bezout-gauss',
+  'terminale/maths-expertes/nombres-premiers',
+  'terminale/maths-expertes/calcul-matriciel',
+  'terminale/maths-expertes/graphes-et-chaines-de-markov',
+  'premiere/physique-chimie/cohesion-et-solubilite',
+  'premiere/physique-chimie/couleurs-et-vision',
+  'premiere/physique-chimie/dosages',
+  'premiere/physique-chimie/energie-electrique',
+  'premiere/physique-chimie/energie-mecanique',
+  'premiere/physique-chimie/evolution-systeme-chimique',
+  'premiere/physique-chimie/fluides-au-repos',
+  'premiere/physique-chimie/interactions-et-champs',
+  'premiere/physique-chimie/lentilles-et-images',
+  'premiere/physique-chimie/lewis-et-geometrie',
+  'premiere/physique-chimie/lumiere-ondes-et-photons',
+  'premiere/physique-chimie/molecules-organiques',
+  'premiere/physique-chimie/mouvement-et-forces',
+  'premiere/physique-chimie/ondes-mecaniques',
+  'premiere/physique-chimie/oxydo-reduction',
+  'premiere/physique-chimie/quantite-de-matiere',
+  'premiere/physique-chimie/synthese-et-combustions',
 ];
 
 test.describe('onglet « Masochiste »', () => {
@@ -509,7 +532,7 @@ test.describe('onglet « Masochiste »', () => {
       await expect(exos.first()).toBeVisible();
       const total = await exos.count();
       expect(total).toBeGreaterThanOrEqual(3);
-      await expect(page.locator('[data-progression]')).toHaveText(`0 exercice fait sur ${total}`);
+      await expect(page.locator('[data-progression] [data-progression-texte]')).toHaveText(`0 exercice fait sur ${total}`);
       for (const exo of await exos.all()) {
         await expect(exo).toHaveAttribute('data-difficulte', '4');
         await expect(exo.locator('.badge').first()).toContainText('Très difficile');
@@ -522,7 +545,7 @@ test.describe('onglet « Masochiste »', () => {
   }
 
   test('les autres chapitres n’ont pas d’onglet « Masochiste »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/primitives-equations-differentielles/', '/terminale/maths/calcul-integral/']) {
+    for (const url of ['/premiere/maths/automatismes/', '/premiere/sciences-ingenieur/puissances-et-energies/']) {
       await page.goto(url);
       await expect(page.locator('.onglets a', { hasText: 'Masochiste' })).toHaveCount(0);
       const reponse = await page.goto(`${url}masochiste/`);
@@ -530,18 +553,7 @@ test.describe('onglet « Masochiste »', () => {
     }
   });
 
-  test('six onglets : une ligne sur ordinateur, trois lignes de deux sur téléphone', async ({ page }, info) => {
-    await page.goto('/premiere/maths/suites/masochiste/');
-    const boites = await page
-      .locator('.onglets li')
-      .evaluateAll((els) => els.map((e) => ({ y: Math.round(e.getBoundingClientRect().y) })));
-    expect(boites).toHaveLength(6);
-    expect(new Set(boites.map((b) => b.y)).size).toBe(info.project.name === 'ordinateur' ? 1 : 3);
-    const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(debordement).toBeLessThanOrEqual(0);
-  });
-
-  test('cinq onglets (sans « Exos bordel ») : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
+  test('cinq onglets : une ligne sur ordinateur, le dernier sur toute la largeur sur téléphone', async ({ page }, info) => {
     await page.goto('/premiere/maths/exponentielle/masochiste/');
     const boites = await page
       .locator('.onglets li')
@@ -559,52 +571,13 @@ test.describe('onglet « Masochiste »', () => {
   });
 });
 
-test.describe('onglet « Exos bordel »', () => {
-  // Chapitres de Première mobilisés par les exos qui mélangent les notions du contrôle.
-  const CHAPITRES_MELANGES = ['variables-aleatoires', 'second-degre', 'derivation', 'suites'];
-
-  for (const chapitre of CHAPITRES_MELANGES) {
-    test(`${chapitre} : cinquième onglet, exercices qui mêlent ce chapitre à d’autres`, async ({ page }) => {
-      await page.goto(`/premiere/maths/${chapitre}/`);
-      const onglets = page.locator('.onglets a');
-      expect((await onglets.allInnerTexts()).map((t) => t.trim())).toEqual([
-        'Cours',
-        'Fiche de révision',
-        'Exercices d’application',
-        'Exos type contrôle',
-        'Exos bordel',
-        ...(CHAPITRES_MASOCHISTES.includes(`premiere/maths/${chapitre}`) ? ['Masochiste'] : []),
-      ]);
-      await onglets.filter({ hasText: 'Exos bordel' }).click();
-      await expect(page).toHaveURL(new RegExp(`/premiere/maths/${chapitre}/exos-bordel/$`));
-      await page.waitForLoadState();
-      await expect(page.locator('.onglets a[aria-current="page"]')).toHaveText('Exos bordel');
-      await expect(page.locator('.onglet-intro')).toContainText('Tout mélangé');
-
-      const titreChapitre = (await page.locator('h1').innerText()).trim();
-      const exos = page.locator(EXO_SITE);
-      expect(await exos.count()).toBeGreaterThanOrEqual(4);
-      for (const exo of await exos.all()) {
-        // Au moins deux chapitres mobilisés, dont celui de la page.
-        expect(await exo.locator('.exo-mobilises a').count()).toBeGreaterThanOrEqual(2);
-        await expect(exo.locator('.exo-mobilises')).toContainText(titreChapitre);
-        // Correction au format des exos type contrôle : démarche d'abord, « À retenir » à la fin.
-        const correction = exo.locator('.correction-contenu');
-        await expect(correction.locator('blockquote').first()).toContainText('Démarche');
-        await expect(correction).toContainText('À retenir');
-      }
-    });
+test('plus d’onglet « Exos bordel » : les anciennes pages n’existent plus', async ({ page }) => {
+  for (const chapitre of ['variables-aleatoires', 'second-degre', 'derivation', 'suites']) {
+    await page.goto(`/premiere/maths/${chapitre}/`);
+    await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
+    const reponse = await page.goto(`/premiere/maths/${chapitre}/exos-bordel/`);
+    expect(reponse?.status(), chapitre).toBe(404);
   }
-
-  test('les autres chapitres gardent quatre onglets, sans page « Exos bordel »', async ({ page }) => {
-    for (const url of ['/premiere/maths/automatismes/', '/terminale/maths/calcul-integral/', '/premiere/physique-chimie/quantite-de-matiere/']) {
-      await page.goto(url);
-      await expect(page.locator('.onglets li')).toHaveCount(4);
-      await expect(page.locator('.onglets a', { hasText: 'Exos bordel' })).toHaveCount(0);
-      const reponse = await page.goto(`${url}exos-bordel/`);
-      expect(reponse?.status(), url).toBe(404);
-    }
-  });
 });
 
 test.describe('schémas du cours', () => {
@@ -631,6 +604,33 @@ test.describe('schémas du cours', () => {
   for (const [url, nombre] of [
     ['/premiere/maths/variables-aleatoires/', 4],
     ['/premiere/sciences-ingenieur/puissances-et-energies/', 4],
+    ['/premiere/sciences-ingenieur/mouvements-et-cinematique/', 3],
+    ['/premiere/sciences-ingenieur/actions-mecaniques-et-statique/', 3],
+    ['/premiere/sciences-ingenieur/circuits-electriques/', 3],
+    ['/premiere/sciences-ingenieur/information-numerique/', 3],
+    ['/terminale/sciences-ingenieur/dynamique/', 3],
+    ['/terminale/sciences-ingenieur/resistance-des-materiaux/', 3],
+    ['/terminale/sciences-ingenieur/systemes-asservis/', 3],
+    ['/terminale/sciences-ingenieur/reseaux-et-transmission/', 3],
+    ...[
+      'acides-et-bases',
+      'methodes-physiques-d-analyse',
+      'titrages',
+      'cinetique-chimique',
+      'transformations-nucleaires',
+      'sens-d-evolution-et-piles',
+      'force-des-acides-et-des-bases',
+      'electrolyse',
+      'synthese-organique',
+      'decrire-un-mouvement',
+      'mouvement-dans-un-champ-uniforme',
+      'satellites-et-planetes',
+      'mecanique-des-fluides',
+      'thermodynamique',
+      'phenomenes-ondulatoires',
+      'lunette-et-photons',
+      'circuit-rc',
+    ].map((dossier) => [`/terminale/physique-chimie/${dossier}/`, 3] as const),
     ['/terminale/maths/calcul-integral/', 4],
     ['/terminale/maths/vecteurs-droites-plans-espace/', 3],
     ['/terminale/maths/orthogonalite-espace/', 3],
@@ -766,9 +766,11 @@ test.describe('thème sombre', () => {
   });
 });
 
-test.describe('PDF des cours et des exercices', () => {
+test.describe('PDF des cours, des fiches et des exercices', () => {
   const ONGLETS_PDF = [
     { url: '/terminale/maths/logarithme/', pdf: '/pdf/terminale/maths/logarithme/cours.pdf' },
+    { url: '/premiere/maths/suites/fiche/', pdf: '/pdf/premiere/maths/suites/fiche.pdf' },
+    { url: '/premiere/physique-chimie/dosages/fiche/', pdf: '/pdf/premiere/physique-chimie/dosages/fiche.pdf' },
     { url: '/premiere/physique-chimie/quantite-de-matiere/', pdf: '/pdf/premiere/physique-chimie/quantite-de-matiere/cours.pdf' },
     { url: '/premiere/maths/second-degre/exercices-application/', pdf: '/pdf/premiere/maths/second-degre/exercices-application.pdf' },
     { url: '/terminale/maths/logarithme/exos-controle/', pdf: '/pdf/terminale/maths/logarithme/exos-controle.pdf' },
@@ -784,7 +786,7 @@ test.describe('PDF des cours et des exercices', () => {
       await expect(lien).toHaveText('Télécharger en PDF');
       await expect(lien).toHaveAttribute('href', pdf);
       await expect(lien).toHaveAttribute('download', / - .+\.pdf$/);
-      await expect(page.locator('.onglet-pdf')).toContainText(/\d+ pages à imprimer/);
+      await expect(page.locator('.onglet-pdf')).toContainText(/\d+ pages? à imprimer/);
       const reponse = await request.get(pdf);
       expect(reponse.status()).toBe(200);
       expect(reponse.headers()['content-type']).toContain('application/pdf');
@@ -792,26 +794,22 @@ test.describe('PDF des cours et des exercices', () => {
     });
   }
 
-  test('chaque cours et chaque onglet d’exercices non vide propose son PDF', () => {
+  test('chaque cours, chaque fiche et chaque onglet d’exercices non vide propose son PDF', () => {
     const lire = (url: string) => readFileSync(path.join(DIST, url, 'index.html'), 'utf8');
     const cours = pages().filter(
       (p) => /^\/[^/]+\/[^/]+\/[^/]+\/$/.test(p) && lire(p).includes('aria-label="Onglets du chapitre"'),
     );
     expect(cours.length).toBeGreaterThan(40);
     for (const url of cours) expect(lire(url), url).toContain('data-pdf');
+    const fiches = pages().filter((p) => /\/fiche\/$/.test(p) && !p.startsWith('/mes-exercices/'));
+    expect(fiches.length).toBe(cours.length);
+    for (const url of fiches) expect(lire(url), url).toContain('data-pdf');
     const onglets = pages().filter((p) => /\/(exercices-application|exos-controle|masochiste)\/$/.test(p));
     expect(onglets.length).toBeGreaterThan(80);
     for (const url of onglets) {
       const html = lire(url);
       if (!/<article class="exo[ "]/.test(html)) continue;
       expect(html, url).toContain('data-pdf');
-    }
-  });
-
-  test('pas de bouton PDF sur la fiche ni les exos bordel', async ({ page }) => {
-    for (const url of ['/premiere/maths/suites/fiche/', '/premiere/maths/suites/exos-bordel/']) {
-      await page.goto(url);
-      await expect(page.locator('a[data-pdf]'), url).toHaveCount(0);
     }
   });
 

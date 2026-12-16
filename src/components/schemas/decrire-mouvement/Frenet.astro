@@ -1,0 +1,45 @@
+---
+// Repère de Frenet sur une trajectoire circulaire : vecteurs unitaires t (tangent) et n (vers le centre),
+// accélération décomposée en a_t et a_n = v²/R.
+import Schema from '../../Schema.astro';
+
+const C = { x: 170, y: 125 }; const R = 95;
+const th = (-35 * Math.PI) / 180; // position de M sur le cercle (angle mesuré depuis l'axe horizontal)
+const M = { x: C.x + R * Math.cos(th), y: C.y - R * Math.sin(th) };
+// sens de parcours : trigonométrique (vers le haut à droite)
+const t = { x: -Math.sin(th), y: -Math.cos(th) }; // tangente unitaire (repère écran)
+const n = { x: (C.x - M.x) / R, y: (C.y - M.y) / R };
+const L = 60;
+const at = 34; const an = 72;
+const Rp = { x: C.x + R * Math.cos((150 * Math.PI) / 180), y: C.y - R * Math.sin((150 * Math.PI) / 180) };
+const a = { x: at * t.x + an * n.x, y: at * t.y + an * n.y };
+
+const legende = String.raw`Repère de Frenet en un point $M$ d’une trajectoire circulaire de rayon $R$ : $\vec t$ est tangent à la trajectoire dans le sens du mouvement, $\vec n$ est dirigé vers le centre. L’accélération s’écrit $\vec a = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec t + \dfrac{v^2}{R}\,\vec n$ ; si le mouvement est uniforme, elle est centripète.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Un cercle de centre O et de rayon R. En un point M du cercle, en bas à droite, deux vecteurs unitaires : t, tangent au cercle, et n, dirigé vers le centre. Le vecteur accélération a part de M, entre t et n ; ses deux composantes, tangentielle et normale, sont tracées en pointillés.">
+    <defs>
+      <marker id="dm-fr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <circle class="s-courbe-fine" cx={C.x} cy={C.y} r={R} style="fill: none"></circle>
+    <circle class="s-point" cx={C.x} cy={C.y} r="3.5"></circle>
+    <text x={C.x - 14} y={C.y + 4} font-size="13" class="s-gras">O</text>
+    <line class="s-pointille" x1={C.x} y1={C.y} x2={Rp.x} y2={Rp.y}></line>
+    <text x={(C.x + Rp.x) / 2 - 2} y={(C.y + Rp.y) / 2 - 6} font-size="12" class="s-variable">R</text>
+    <circle class="s-point" cx={M.x} cy={M.y} r="4"></circle>
+    <text x={M.x + 8} y={M.y + 16} font-size="13" class="s-gras">M</text>
+    <line class="s-fleche" x1={M.x} y1={M.y} x2={M.x + L * t.x} y2={M.y + L * t.y} marker-end="url(#dm-fr-p)" style="stroke-width: 2px"></line>
+    <text x={M.x + L * t.x + 6} y={M.y + L * t.y + 4} font-size="13" class="s-variable">t</text>
+    <line class="s-fleche" x1={M.x} y1={M.y} x2={M.x + L * n.x} y2={M.y + L * n.y} marker-end="url(#dm-fr-p)" style="stroke-width: 2px"></line>
+    <text x={M.x + L * n.x - 14} y={M.y + L * n.y + 4} font-size="13" class="s-variable">n</text>
+    <line class="s-pointille" x1={M.x + at * t.x} y1={M.y + at * t.y} x2={M.x + a.x} y2={M.y + a.y}></line>
+    <line class="s-pointille" x1={M.x + an * n.x} y1={M.y + an * n.y} x2={M.x + a.x} y2={M.y + a.y}></line>
+    <line class="s-courbe-2" x1={M.x} y1={M.y} x2={M.x + a.x} y2={M.y + a.y} marker-end="url(#dm-fr-p)" style="stroke-width: 2.5px"></line>
+    <text x={M.x + a.x + 4} y={M.y + a.y - 6} font-size="13" class="s-variable">a</text>
+    <text x="300" y="40" font-size="11.5" class="s-doux">a<tspan font-size="9" dy="3">t</tspan><tspan dy="-3"> = dv/dt</tspan></text>
+    <text x="300" y="58" font-size="11.5" class="s-doux">a<tspan font-size="9" dy="3">n</tspan><tspan dy="-3"> = v²/R</tspan></text>
+  </svg>
+</Schema>

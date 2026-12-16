@@ -1,0 +1,48 @@
+---
+// Courbe de traction d'un acier : domaine élastique rectiligne (pente E), limite élastique R_e,
+// domaine plastique, résistance à la rupture R_m, puis rupture.
+import Schema from '../../Schema.astro';
+
+const O = { x: 56, y: 208 };
+const ex = 2400; // px par unité de déformation (ε jusqu'à 0,15)
+const sy = 0.36; // px par MPa
+const X = (e: number) => O.x + ex * e;
+const Y = (s: number) => O.y - sy * s;
+const pts: [number, number][] = [];
+// élastique jusqu'à ε = 0,0015 (σ = 300 MPa avec E = 200 000 MPa) : exagéré pour la lisibilité
+const eE = 0.012;
+pts.push([0, 0], [eE, 300]);
+for (let i = 1; i <= 40; i++) {
+  const e = eE + (i / 40) * (0.11 - eE);
+  const t = (e - eE) / (0.11 - eE);
+  pts.push([e, 300 + 150 * Math.sin((Math.PI / 2) * Math.min(1, t / 0.7))]);
+}
+pts.push([0.135, 400]);
+const courbe = pts.map(([e, s]) => `${X(e).toFixed(1)},${Y(s).toFixed(1)}`).join(' ');
+
+const legende = String.raw`Courbe de traction d’un acier. Dans le domaine élastique, la contrainte est proportionnelle à la déformation : la pente de la droite est le module d’Young $E$ (domaine très exagéré sur le dessin). Au-delà de la limite élastique $R_e$, les déformations deviennent permanentes ; la contrainte atteint un maximum, la résistance à la rupture $R_m$, puis l’éprouvette casse.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique de la contrainte sigma en fonction de la déformation epsilon. La courbe monte d’abord en ligne droite jusqu’à la limite élastique R e, puis s’infléchit, atteint un maximum R m et redescend un peu jusqu’à la rupture, marquée par une croix.">
+    <defs>
+      <marker id="rdm-ct-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="430" y2={O.y} marker-end="url(#rdm-ct-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#rdm-ct-axe)"></line>
+    <text x="430" y={O.y + 20} font-size="14" text-anchor="end" class="s-variable">ε</text>
+    <text x={O.x + 8} y="24" font-size="14" class="s-variable">σ</text>
+    <polyline class="s-courbe" points={courbe}></polyline>
+    <line class="s-pointille" x1={O.x} y1={Y(300)} x2={X(eE)} y2={Y(300)}></line>
+    <text x={O.x - 8} y={Y(300) + 4} font-size="13" text-anchor="end"><tspan class="s-variable">R</tspan><tspan font-size="10" dy="3" class="s-variable">e</tspan></text>
+    <line class="s-pointille" x1={O.x} y1={Y(450)} x2={X(0.0786)} y2={Y(450)}></line>
+    <text x={O.x - 8} y={Y(450) + 4} font-size="13" text-anchor="end"><tspan class="s-variable">R</tspan><tspan font-size="10" dy="3" class="s-variable">m</tspan></text>
+    <path class="s-trait" d={`M ${X(0.135) - 6} ${Y(400) - 6} L ${X(0.135) + 6} ${Y(400) + 6} M ${X(0.135) - 6} ${Y(400) + 6} L ${X(0.135) + 6} ${Y(400) - 6}`}></path>
+    <text x={X(0.135) + 4} y={Y(400) + 24} font-size="11.5" text-anchor="middle" class="s-doux">rupture</text>
+    <text x={X(0.006) + 12} y={Y(150)} font-size="13" class="s-variable">E</text>
+    <text x={X(0.006) - 2} y={O.y - 10} font-size="11" class="s-doux">élastique</text>
+    <text x={X(0.06)} y={O.y - 10} font-size="11" text-anchor="middle" class="s-doux">plastique</text>
+  </svg>
+</Schema>

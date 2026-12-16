@@ -1,0 +1,59 @@
+---
+titre: Fiche — Circuits électriques
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Intensité | $I$ en A, mesurée en série (ampèremètre) ; sort par la borne $+$ du générateur |
+| Tension | $U_{AB} = V_A - V_B$ en V, mesurée en dérivation (voltmètre) ; flèche vers $A$ |
+| Conventions | récepteur : flèche de tension opposée au courant ; générateur : même sens |
+| Loi des nœuds | $\sum I_\text{entrants} = \sum I_\text{sortants}$ |
+| Loi des mailles | $\sum \pm U = 0$ sur un chemin fermé ; même tension pour des dipôles en dérivation |
+| Loi d’Ohm | $U = R\,I$ (convention récepteur) |
+| Série | $R_\text{éq} = R_1 + R_2$ |
+| Parallèle | $\dfrac{1}{R_\text{éq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$ ; pour deux : $\dfrac{R_1\,R_2}{R_1 + R_2}$ |
+| Diviseur de tension | $U_2 = U \times \dfrac{R_2}{R_1 + R_2}$ (sortie à vide) |
+| Puissance | $P = U\,I$ ; effet Joule : $P = R\,I^2 = \dfrac{U^2}{R}$ |
+| LED | $R = \dfrac{U_\text{alim} - U_\text{LED}}{I}$ |
+| MLI | $\alpha = \dfrac{t_h}{T}$ ; $U_\text{moy} = \alpha\,U$ |
+
+## Pourquoi ces formules ?
+
+- **En série**, le même courant traverse tout : les tensions s’ajoutent, donc les résistances aussi.
+- **En parallèle**, la même tension s’applique à tout : les courants s’ajoutent, donc les inverses des résistances aussi.
+- **Le diviseur** : $I = \dfrac{U}{R_1 + R_2}$, puis $U_2 = R_2\,I$.
+- **La tension moyenne** est l’aire sous la courbe sur une période, $U \times t_h$, divisée par $T$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Résoudre un circuit">
+
+Réduire le circuit à une résistance équivalente, calculer le courant principal, puis « redescendre » : loi d’Ohm pour chaque tension, loi des mailles pour les tensions inconnues, loi des nœuds pour les courants des branches.
+
+</Bloc>
+
+<Bloc type="methode" titre="Utiliser un capteur résistif">
+
+Placer le capteur dans un diviseur de tension, calculer $U_2$ pour les valeurs extrêmes de sa résistance, puis vérifier que la plage de tension convient au microcontrôleur.
+
+</Bloc>
+
+<Bloc type="methode" titre="Régler une MLI">
+
+$U_\text{moy}$ voulue, donc $\alpha = \dfrac{U_\text{moy}}{U}$ ; avec la fréquence, $T = \dfrac{1}{f}$ et $t_h = \alpha\,T$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier de convertir les kΩ en Ω ou les mA en A (ou les garder ensemble : kΩ $\times$ mA $=$ V).
+- Appliquer la formule du diviseur alors qu’une charge prélève du courant en sortie.
+- Utiliser $\dfrac{R_1\,R_2}{R_1 + R_2}$ pour trois résistances en parallèle.
+- Se tromper de signe dans la loi des mailles.
+- Croire que la puissance Joule est proportionnelle au courant : elle varie comme $I^2$.
+
+</Bloc>

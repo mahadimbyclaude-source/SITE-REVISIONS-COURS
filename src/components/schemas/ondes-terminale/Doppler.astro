@@ -1,0 +1,35 @@
+---
+// Effet Doppler : source en mouvement, fronts d'onde resserrés vers l'avant, espacés vers l'arrière.
+import Schema from '../../Schema.astro';
+
+const yc = 110; const vs = 9; const c = 18; // déplacement de la source et rayon par période (px)
+const x0 = 170; const N = 6;
+const cercles = Array.from({ length: N }, (_, k) => ({ cx: x0 + k * vs, r: (N - k) * c }));
+const xS = x0 + N * vs;
+
+const legende = String.raw`Effet Doppler. Une source se déplace vers la droite en émettant une onde de période $T$ : chaque front d’onde est centré sur la position de la source au moment de son émission. Devant la source, les fronts sont resserrés, la longueur d’onde perçue est plus petite et la fréquence plus grande ; derrière, c’est l’inverse. Pour une vitesse $v$ faible devant la célérité $c$ de l’onde, le décalage relatif vaut $\dfrac{\lvert \Delta f \rvert}{f} \approx \dfrac{v}{c}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Des cercles représentant des fronts d’onde, dont les centres se décalent vers la droite. La source, un point, avance vers la droite. Les cercles sont serrés du côté droit, où se trouve un observateur A qui perçoit une fréquence plus élevée, et espacés du côté gauche, où un observateur B perçoit une fréquence plus faible.">
+    <defs>
+      <marker id="on-do-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {cercles.map((k) => (
+      <circle cx={k.cx} cy={yc} r={k.r} class="s-courbe-fine" style="fill: none"></circle>
+    ))}
+    <circle class="s-point" cx={xS} cy={yc} r="5"></circle>
+    <line class="s-courbe-2" x1={xS + 8} y1={yc} x2={xS + 40} y2={yc} marker-end="url(#on-do-p)" style="stroke-width: 2.5px"></line>
+    <text x={xS + 24} y={yc - 10} font-size="12" text-anchor="middle" class="s-variable">v</text>
+    <circle class="s-point-creux" cx="400" cy={yc} r="5"></circle>
+    <text x="400" y={yc + 24} font-size="12" text-anchor="middle" class="s-gras">A</text>
+    <text x="400" y={yc + 40} font-size="10.5" text-anchor="middle" class="s-doux">f perçue</text>
+    <text x="400" y={yc + 54} font-size="10.5" text-anchor="middle" class="s-doux">plus grande</text>
+    <circle class="s-point-creux" cx="30" cy={yc} r="5"></circle>
+    <text x="30" y={yc - 14} font-size="12" text-anchor="middle" class="s-gras">B</text>
+    <text x="30" y={yc + 26} font-size="10.5" text-anchor="middle" class="s-doux">f perçue</text>
+    <text x="30" y={yc + 40} font-size="10.5" text-anchor="middle" class="s-doux">plus petite</text>
+  </svg>
+</Schema>

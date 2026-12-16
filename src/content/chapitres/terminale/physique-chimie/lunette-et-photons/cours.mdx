@@ -1,0 +1,124 @@
+---
+titre: Former des images et décrire la lumière par des photons
+ordre: 16
+description: Lunette astronomique afocale, grossissement ; énergie d’un photon, flux de photons, effet photoélectrique, travail d’extraction, cellule photovoltaïque et rendement.
+---
+
+import SchemaLunette from '../../../../../components/schemas/lunette-photons/Lunette.astro';
+import SchemaPhotoelectrique from '../../../../../components/schemas/lunette-photons/Photoelectrique.astro';
+import SchemaEcFrequence from '../../../../../components/schemas/lunette-photons/EcFrequence.astro';
+
+{/*
+  Chapitre Lunette et photons (Terminale).
+  Plan : lunette afocale et grossissement ; photon, flux ; effet photoélectrique ; cellule photovoltaïque.
+*/}
+
+La lumière peut être décrite comme une onde : c’est ce modèle qu’on utilise en optique géométrique pour former des images. Mais certains phénomènes, comme l’effet photoélectrique, ne s’expliquent qu’en la décrivant comme un flux de particules, les photons.
+
+## La lunette astronomique
+
+<Bloc type="definition" titre="Lunette afocale">
+
+Une lunette astronomique est formée de deux lentilles convergentes : un **objectif** $L_1$ de grande distance focale $f'_1$ et un **oculaire** $L_2$ de petite distance focale $f'_2$. Elle est **afocale** quand le foyer image de l’objectif coïncide avec le foyer objet de l’oculaire : l’image d’un objet à l’infini est alors à l’infini, et l’œil l’observe sans fatigue.
+
+</Bloc>
+
+<SchemaLunette />
+
+<Bloc type="propriete" titre="Grossissement">
+
+L’objectif donne de l’astre une image intermédiaire $A_1B_1$ dans son plan focal ; l’oculaire en donne une image à l’infini. Si $\alpha$ est l’angle sous lequel on voit l’astre à l’œil nu et $\alpha'$ celui sous lequel on le voit dans la lunette, le grossissement est
+
+$$
+G = \frac{\alpha'}{\alpha} = \frac{f'_1}{f'_2}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Expression du grossissement">
+
+Dans les petits angles, le rayon passant par le centre de l’objectif n’est pas dévié : $\tan\alpha \approx \alpha = \dfrac{A_1B_1}{f'_1}$. L’image intermédiaire étant au foyer objet de l’oculaire, le rayon issu de $B_1$ passant par le centre de l’oculaire donne la direction de sortie : $\alpha' \approx \dfrac{A_1B_1}{f'_2}$. Le rapport donne $G = \dfrac{f'_1}{f'_2}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec un objectif de $900$ mm et un oculaire de $20$ mm, $G = 45$ : la Lune, vue à l’œil nu sous $9,0 \times 10^{-3}$ rad, apparaît sous $0,41$ rad.
+
+</Bloc>
+
+## Le photon
+
+<Bloc type="propriete" titre="Énergie d’un photon">
+
+La lumière de fréquence $\nu$ échange de l’énergie avec la matière par quanta, les **photons**, d’énergie
+
+$$
+E = h\,\nu = \frac{h\,c}{\lambda}, \qquad h = 6,63 \times 10^{-34}\ \text{J·s}.
+$$
+
+On utilise souvent l’électronvolt : $1$ eV $= 1,60 \times 10^{-19}$ J.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Flux de photons">
+
+Un faisceau monochromatique de puissance $P$ transporte $N = \dfrac{P}{h\,\nu}$ photons par seconde.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un pointeur laser rouge ($633$ nm, $1,0$ mW) émet des photons de $1,96$ eV, soit $3,2 \times 10^{15}$ photons par seconde.
+
+</Bloc>
+
+## L’effet photoélectrique
+
+<Bloc type="definition" titre="Effet photoélectrique">
+
+L’**effet photoélectrique** est l’émission d’électrons par un métal éclairé. Il ne se produit que si la fréquence de la lumière dépasse une **fréquence seuil** $\nu_0$ qui dépend du métal, quelle que soit l’intensité lumineuse.
+
+</Bloc>
+
+<SchemaPhotoelectrique />
+
+<Bloc type="propriete" titre="Interprétation d’Einstein">
+
+Un photon cède toute son énergie à un seul électron. Pour s’échapper, l’électron doit recevoir au moins le **travail d’extraction** $W$ du métal :
+
+$$
+h\,\nu = W + E_{c,\text{max}}, \qquad \nu_0 = \frac{W}{h}.
+$$
+
+Augmenter l’intensité lumineuse augmente le nombre de photons, donc le nombre d’électrons éjectés, mais pas leur énergie.
+
+</Bloc>
+
+<SchemaEcFrequence />
+
+<Bloc type="remarque">
+
+Le modèle ondulatoire prévoyait qu’une lumière assez intense éjecte des électrons quelle que soit sa fréquence : l’existence d’une fréquence seuil l’a mis en défaut. On parle de **dualité onde-particule** : la lumière se comporte comme une onde (diffraction, interférences) ou comme un flux de particules (effet photoélectrique), selon l’expérience.
+
+</Bloc>
+
+## La cellule photovoltaïque
+
+<Bloc type="propriete" titre="Cellule photovoltaïque">
+
+Dans une cellule photovoltaïque, un photon absorbé par le semi-conducteur libère un électron s’il a une énergie au moins égale à l’énergie de gap $E_g$ (environ $1,12$ eV pour le silicium) : les photons de longueur d’onde supérieure à $\dfrac{h\,c}{E_g} \approx 1,1$ µm ne sont pas exploités. Le rendement est
+
+$$
+\eta = \frac{P_\text{électrique}}{P_\text{lumineuse}}.
+$$
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Dans $E = \dfrac{h\,c}{\lambda}$, la longueur d’onde est en **mètres** ; convertir les joules en électronvolts en divisant par $1,60 \times 10^{-19}$.
+- L’énergie cinétique des électrons dépend de la **fréquence** de la lumière, pas de son intensité.
+- Le grossissement est un rapport d’**angles**, pas de tailles.
+
+</Bloc>

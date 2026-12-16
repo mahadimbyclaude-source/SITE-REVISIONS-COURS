@@ -36,7 +36,7 @@ const rendus = await Promise.all(
     exos: await Promise.all(
       g.exos.map(async (exo) => {
         const d = exo.data;
-        const slugs = d.type === 'controle' || d.type === 'bordel' || d.type === 'masochiste' ? d.chapitres_mobilises : [];
+        const slugs = d.type === 'controle' || d.type === 'masochiste' ? d.chapitres_mobilises : [];
         return {
           numero: ++numero,
           titre: await rendreMarkdownEnLigne(d.titre),

@@ -1,0 +1,113 @@
+---
+titre: Mouvement dans un champ uniforme
+ordre: 11
+description: Deuxième loi de Newton, mouvement dans le champ de pesanteur uniforme (équations horaires, trajectoire parabolique, flèche et portée), mouvement d’une particule chargée dans un champ électrique uniforme, accélérateur linéaire, aspects énergétiques.
+---
+
+import SchemaTir from '../../../../../components/schemas/champ-uniforme/TirParabolique.astro';
+import SchemaCanon from '../../../../../components/schemas/champ-uniforme/Canon.astro';
+import SchemaDeviation from '../../../../../components/schemas/champ-uniforme/Deviation.astro';
+
+{/*
+  Chapitre Mouvement dans un champ uniforme (Terminale).
+  Plan : 2e loi de Newton, champ de pesanteur, champ électrique, énergie.
+*/}
+
+Connaître les forces qui s’exercent sur un système permet de prévoir son mouvement : c’est l’objet de la deuxième loi de Newton. Dans un champ uniforme, la force est constante, et le mouvement se calcule entièrement.
+
+## La deuxième loi de Newton
+
+<Bloc type="propriete" titre="Deuxième loi de Newton">
+
+Dans un référentiel galiléen, la somme des forces extérieures appliquées à un système de masse $m$ constante est égale au produit de sa masse par l’accélération de son centre de masse :
+
+$$
+\sum \vec F_\text{ext} = m\,\vec a.
+$$
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Un référentiel galiléen est un référentiel dans lequel le principe d’inertie est vérifié. Le référentiel terrestre est considéré comme galiléen pour des mouvements de courte durée.
+
+</Bloc>
+
+## Mouvement dans le champ de pesanteur
+
+<Bloc type="propriete" titre="Chute libre">
+
+Un système en **chute libre** n’est soumis qu’à son poids $\vec P = m\,\vec g$. La deuxième loi de Newton donne $\vec a = \vec g$ : l’accélération ne dépend pas de la masse.
+
+Avec un axe $Oy$ vertical vers le haut et une vitesse initiale $\vec v_0$ inclinée de $\alpha$ :
+
+$$
+x(t) = v_0\cos\alpha\;t, \qquad y(t) = -\tfrac12\,g\,t^2 + v_0\sin\alpha\;t,
+$$
+
+et la trajectoire est une parabole : $y = -\dfrac{g}{2\,v_0^2\cos^2\alpha}\,x^2 + x\tan\alpha$.
+
+</Bloc>
+
+<SchemaTir />
+
+<Bloc type="methode" titre="Étudier un mouvement dans un champ uniforme">
+
+1. Définir le système et le référentiel (galiléen) ; faire le bilan des forces.
+2. Appliquer la deuxième loi de Newton et en déduire les coordonnées de $\vec a$.
+3. Chercher des primitives pour obtenir $\vec v(t)$, puis $\overrightarrow{OM}(t)$, en utilisant les conditions initiales.
+4. Éliminer $t$ pour obtenir l’équation de la trajectoire, ou résoudre une équation pour une date particulière.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un ballon est lancé depuis le sol à $20$ m·s⁻¹ avec $\alpha = 30$°. Au sommet, $v_y = 0$, soit $t = \dfrac{v_0\sin\alpha}{g} \approx 1,0$ s, et la flèche vaut $\dfrac{v_0^2\sin^2\alpha}{2g} \approx 5,1$ m. Il retombe au sol à la distance $\dfrac{v_0^2\sin 2\alpha}{g} \approx 35$ m.
+
+</Bloc>
+
+## Mouvement dans un champ électrique uniforme
+
+<Bloc type="propriete" titre="Force électrique">
+
+Entre les armatures d’un condensateur plan, distantes de $d$ et soumises à une tension $U$, règne un champ électrique uniforme de valeur $E = \dfrac{U}{d}$, dirigé de l’armature positive vers l’armature négative. Une particule de charge $q$ y subit la force $\vec F = q\,\vec E$ ; son poids est en général négligeable. Son accélération vaut $\vec a = \dfrac{q}{m}\,\vec E$, constante.
+
+</Bloc>
+
+<SchemaCanon />
+
+<Bloc type="propriete" titre="Accélérateur linéaire">
+
+Une particule de charge $q$, de vitesse initiale nulle, accélérée par une tension $U$, acquiert l’énergie cinétique $E_c = |q|\,U$ (théorème de l’énergie cinétique : le travail de la force électrique vaut $|q|\,U$). Pour un électron : $v = \sqrt{\dfrac{2\,e\,U}{m}}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un électron accéléré sous $2\,000$ V acquiert $E_c = 1,6 \times 10^{-19} \times 2\,000 = 3,2 \times 10^{-16}$ J, soit une vitesse de $2,7 \times 10^{7}$ m·s⁻¹ ($m_e = 9,11 \times 10^{-31}$ kg).
+
+</Bloc>
+
+<SchemaDeviation />
+
+<Bloc type="propriete" titre="Déviation">
+
+Une particule chargée qui entre avec une vitesse $\vec v_0$ perpendiculaire à $\vec E$ a, comme un projectile dans le champ de pesanteur, une trajectoire parabolique : la composante de la vitesse parallèle aux armatures reste constante, l’autre varie uniformément.
+
+</Bloc>
+
+## Aspects énergétiques
+
+<Bloc type="propriete" titre="Conservation de l’énergie mécanique">
+
+En l’absence de frottements, l’énergie mécanique $E_m = E_c + E_p$ se conserve. Dans le champ de pesanteur, $E_p = m\,g\,y$ ; d’où, entre deux points, $\tfrac12\,m\,v_B^2 - \tfrac12\,m\,v_A^2 = m\,g\,(y_A - y_B)$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- L’accélération d’un objet en chute libre est $\vec g$, quelle que soit sa masse.
+- Au sommet de la trajectoire, la vitesse n’est pas nulle : elle est horizontale.
+- Un électron, de charge négative, est dévié vers l’armature **positive**, dans le sens opposé à $\vec E$.
+
+</Bloc>

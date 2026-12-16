@@ -1,0 +1,38 @@
+---
+// Conservation du débit volumique dans une conduite qui se rétrécit : S1 v1 = S2 v2.
+import Schema from '../../Schema.astro';
+
+// Profil de la conduite : demi-hauteur 50 px à gauche, 20 px à droite, raccord progressif
+const yc = 115;
+const demi = (x: number) => (x < 170 ? 50 : x > 270 ? 20 : 50 - (30 * (1 - Math.cos((Math.PI * (x - 170)) / 100))) / 2);
+const haut = Array.from({ length: 41 }, (_, i) => { const x = 30 + i * 10; return `${x},${(yc - demi(x)).toFixed(1)}`; }).join(' ');
+const bas = Array.from({ length: 41 }, (_, i) => { const x = 30 + i * 10; return `${x},${(yc + demi(x)).toFixed(1)}`; }).join(' ');
+const ligne = (f: number) => Array.from({ length: 41 }, (_, i) => { const x = 30 + i * 10; return `${x},${(yc + f * demi(x)).toFixed(1)}`; }).join(' ');
+
+const legende = String.raw`Écoulement permanent d’un fluide incompressible dans une conduite qui se rétrécit. Le même volume traverse chaque section par seconde : le débit volumique $Q = S\,v$ se conserve, $S_1\,v_1 = S_2\,v_2$. Dans la partie étroite, les lignes de courant se resserrent et le fluide va plus vite.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Une conduite horizontale large à gauche, étroite à droite. Des lignes de courant parallèles se resserrent dans la partie étroite. À gauche, une flèche courte représente la vitesse v1 dans la section S1 ; à droite, une flèche plus longue représente la vitesse v2 dans la section S2.">
+    <defs>
+      <marker id="ec-de-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <polygon class="s-aire" points={`${haut} ${bas.split(' ').reverse().join(' ')}`}></polygon>
+    <polyline class="s-trait" points={haut} style="fill: none; stroke-width: 2.5px"></polyline>
+    <polyline class="s-trait" points={bas} style="fill: none; stroke-width: 2.5px"></polyline>
+    {[-0.6, -0.2, 0.2, 0.6].map((f) => (
+      <polyline class="s-courbe-fine" points={ligne(f)} style="fill: none; opacity: 0.6"></polyline>
+    ))}
+    <line class="s-pointille" x1="90" y1={yc - 56} x2="90" y2={yc + 56}></line>
+    <line class="s-pointille" x1="340" y1={yc - 26} x2="340" y2={yc + 26}></line>
+    <text x="90" y={yc - 62} font-size="12" text-anchor="middle" class="s-variable">S<tspan font-size="9" dy="3">1</tspan></text>
+    <text x="340" y={yc - 32} font-size="12" text-anchor="middle" class="s-variable">S<tspan font-size="9" dy="3">2</tspan></text>
+    <line class="s-courbe-2" x1="96" y1={yc} x2="130" y2={yc} marker-end="url(#ec-de-p)" style="stroke-width: 3px"></line>
+    <text x="112" y={yc + 20} font-size="12" text-anchor="middle" class="s-variable">v<tspan font-size="9" dy="3">1</tspan></text>
+    <line class="s-courbe-2" x1="346" y1={yc} x2="420" y2={yc} marker-end="url(#ec-de-p)" style="stroke-width: 3px"></line>
+    <text x="382" y={yc + 40} font-size="12" text-anchor="middle" class="s-variable">v<tspan font-size="9" dy="3">2</tspan></text>
+    <text x="220" y="214" font-size="11.5" text-anchor="middle" class="s-doux">Q = S₁ v₁ = S₂ v₂</text>
+  </svg>
+</Schema>

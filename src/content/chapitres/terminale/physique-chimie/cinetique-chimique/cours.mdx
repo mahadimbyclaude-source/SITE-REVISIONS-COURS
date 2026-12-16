@@ -1,0 +1,134 @@
+---
+titre: Cinétique chimique
+ordre: 4
+description: Transformations lentes et rapides, facteurs cinétiques, catalyse, vitesse volumique de disparition et d’apparition, temps de demi-réaction, loi de vitesse d’ordre 1, mécanisme réactionnel, actes élémentaires et formalisme des flèches courbes.
+---
+
+import SchemaFacteurs from '../../../../../components/schemas/cinetique/Facteurs.astro';
+import SchemaOrdre1 from '../../../../../components/schemas/cinetique/Ordre1.astro';
+import SchemaFleches from '../../../../../components/schemas/cinetique/FlechesCourbes.astro';
+
+{/*
+  Chapitre Cinétique chimique (Terminale).
+  Plan : lent/rapide, facteurs cinétiques, catalyse, vitesses volumiques, t1/2, ordre 1
+  ([R] = [R]0 e^(−kt), t1/2 = ln2/k), mécanisme et flèches courbes.
+  Exemple central : décomposition de H2O2, [H2O2]0 = 0,80 mol/L, t1/2 = 30 min.
+*/}
+
+La thermodynamique dit **si** une transformation peut se produire ; la **cinétique** étudie **à quelle vitesse** elle se produit. Certaines transformations sont quasi instantanées (une précipitation, une réaction acide-base), d’autres durent des minutes, des années (la rouille), voire ne se font pas à l’échelle humaine.
+
+## Facteurs cinétiques et catalyse
+
+<Bloc type="definition" titre="Transformation lente, transformation rapide">
+
+Une transformation est **rapide** si elle semble achevée dès que les réactifs sont mis en contact ; elle est **lente** si son évolution peut être suivie à l’œil ou avec les appareils de mesure courants (de quelques secondes à plusieurs jours).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Facteurs cinétiques">
+
+Un **facteur cinétique** est un paramètre qui modifie la vitesse d’une transformation :
+
+- la **température** : plus elle est élevée, plus la transformation est rapide (les entités se rencontrent plus souvent et plus violemment) ;
+- la **concentration des réactifs** : plus elle est grande, plus la transformation est rapide ;
+- la **surface de contact** pour un réactif solide (poudre plutôt que bloc).
+
+On utilise ces facteurs pour accélérer une synthèse (chauffage à reflux) ou ralentir une transformation : réfrigérateur, ou **trempe** (refroidissement brutal et dilution) pour « figer » un système avant de l’analyser.
+
+</Bloc>
+
+<SchemaFacteurs />
+
+<Bloc type="definition" titre="Catalyseur">
+
+Un **catalyseur** est une espèce qui accélère une transformation sans être consommée ; il n’apparaît pas dans l’équation de la réaction et ne modifie pas l’état final. La catalyse est :
+
+- **homogène** si le catalyseur est dans la même phase que les réactifs (ions fer(III) dans l’eau oxygénée) ;
+- **hétérogène** sinon (platine solide d’un pot catalytique) ;
+- **enzymatique** si le catalyseur est une enzyme, très efficace et très sélective (la catalase du sang décompose l’eau oxygénée).
+
+</Bloc>
+
+## Vitesses et temps de demi-réaction
+
+<Bloc type="definition" titre="Vitesses volumiques">
+
+Pour une transformation à volume constant, la **vitesse volumique de disparition** d’un réactif $\mathrm{R}$ et la **vitesse volumique d’apparition** d’un produit $\mathrm{P}$ sont
+
+$$
+v_{\mathrm{dis}}(\mathrm{R}) = -\frac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t}, \qquad v_{\mathrm{app}}(\mathrm{P}) = \frac{\mathrm{d}[\mathrm{P}]}{\mathrm{d}t},
+$$
+
+en mol·L⁻¹·s⁻¹ (ou mol·L⁻¹·min⁻¹). Graphiquement, c’est la pente (au signe près) de la **tangente** à la courbe $[\mathrm{R}] = f(t)$ ou $[\mathrm{P}] = f(t)$ à l’instant considéré. En général, la vitesse diminue au cours du temps, car les réactifs s’épuisent.
+
+</Bloc>
+
+<Bloc type="definition" titre="Temps de demi-réaction">
+
+Le **temps de demi-réaction** $t_{\frac{1}{2}}$ est la durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale. Pour une transformation totale, c’est la durée au bout de laquelle la moitié du réactif limitant a été consommée. Il donne l’ordre de grandeur de la durée de la transformation (pratiquement achevée au bout de quelques $t_{\frac{1}{2}}$).
+
+</Bloc>
+
+## Loi de vitesse d’ordre 1
+
+<Bloc type="propriete" titre="Loi de vitesse d’ordre 1">
+
+Une transformation suit une **loi de vitesse d’ordre 1** par rapport au réactif $\mathrm{R}$ si sa vitesse de disparition est proportionnelle à sa concentration :
+
+$$
+-\frac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t} = k\,[\mathrm{R}],
+$$
+
+où $k$ est la **constante de vitesse** (en s⁻¹ ou min⁻¹), qui augmente avec la température. La concentration décroît alors exponentiellement :
+
+$$
+[\mathrm{R}](t) = [\mathrm{R}]_0\,\mathrm{e}^{-k\,t}, \qquad t_{\frac{1}{2}} = \frac{\ln 2}{k}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Le temps de demi-réaction">
+
+$[\mathrm{R}](t_{\frac{1}{2}}) = \dfrac{[\mathrm{R}]_0}{2}$ donne $\mathrm{e}^{-k\,t_{\frac{1}{2}}} = \dfrac{1}{2}$, soit $k\,t_{\frac{1}{2}} = \ln 2$. Ce temps ne dépend pas de la concentration initiale : à chaque durée $t_{\frac{1}{2}}$, la concentration est divisée par $2$.
+
+</Bloc>
+
+<SchemaOrdre1 />
+
+<Bloc type="methode" titre="Vérifier une loi d’ordre 1">
+
+- Le temps de demi-réaction est le même quelle que soit la concentration de départ ; ou
+- $\ln [\mathrm{R}]$ est une fonction affine du temps, de pente $-k$ ; ou
+- la vitesse $v$ est proportionnelle à $[\mathrm{R}]$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="L’eau oxygénée">
+
+Avec $[\mathrm{H_2O_2}]_0 = 0,80$ mol·L⁻¹ et $t_{\frac{1}{2}} = 30$ min : $k = \dfrac{\ln 2}{30} \approx 2,3 \times 10^{-2}$ min⁻¹. La vitesse initiale vaut $v_0 = k\,[\mathrm{H_2O_2}]_0 \approx 1,8 \times 10^{-2}$ mol·L⁻¹·min⁻¹ ; pour consommer $90$ % du réactif, il faut $t = \dfrac{\ln 10}{k} \approx 100$ min.
+
+</Bloc>
+
+## Mécanisme réactionnel
+
+<Bloc type="definition" titre="Mécanisme, acte élémentaire">
+
+L’équation d’une réaction n’indique que le bilan. À l’échelle microscopique, la transformation se fait souvent en plusieurs étapes, les **actes élémentaires** (chocs entre entités, formation ou rupture de liaisons) ; leur succession est le **mécanisme réactionnel**. Un **intermédiaire réactionnel** est formé lors d’un acte et consommé lors d’un acte suivant ; un **catalyseur** est consommé puis régénéré.
+
+</Bloc>
+
+<SchemaFleches />
+
+<Bloc type="propriete" titre="Formalisme des flèches courbes">
+
+Dans un acte élémentaire, une **flèche courbe** représente le déplacement d’un doublet d’électrons : elle part d’un **site donneur** (doublet non liant, liaison multiple, atome porteur d’une charge négative ou partielle $\delta^-$) et pointe vers un **site accepteur** (atome porteur d’une charge positive ou partielle $\delta^+$). Les charges partielles se déduisent de l’électronégativité.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- La vitesse est une dérivée : on la lit sur une **tangente**, pas sur une corde entre deux points éloignés.
+- Un catalyseur modifie la vitesse, pas l’état final ni l’équation.
+- Une flèche courbe part toujours d’un doublet, jamais d’un atome « nu » ni d’une charge positive.
+
+</Bloc>

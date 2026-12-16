@@ -1,0 +1,148 @@
+---
+titre: Analyser un système par des méthodes physiques
+ordre: 2
+description: Spectrophotométrie et loi de Beer-Lambert, dosage par étalonnage, conductimétrie et loi de Kohlrausch, équation d’état du gaz parfait, spectroscopie infrarouge et identification des groupes caractéristiques.
+---
+
+import SchemaEtalonnage from '../../../../../components/schemas/analyse/Etalonnage.astro';
+import SchemaCellule from '../../../../../components/schemas/analyse/CelluleConductimetrique.astro';
+import SchemaIR from '../../../../../components/schemas/analyse/SpectreIR.astro';
+
+{/*
+  Chapitre Méthodes physiques d'analyse (Terminale).
+  Plan : spectrophotométrie (rappel Beer-Lambert, étalonnage), conductimétrie (Kohlrausch,
+  étalonnage), gaz parfait, spectroscopie IR.
+  Notations : A = k C (Première) ou A = ε ℓ C ; σ conductivité en S·m⁻¹, λ en S·m²·mol⁻¹,
+  concentrations en mol·m⁻³ dans Kohlrausch.
+*/}
+
+Pour connaître la composition d’un système, on peut mesurer une grandeur physique (absorbance, conductivité, pression…) qui dépend de la quantité d’une espèce, **sans la transformer**. Ces méthodes sont rapides et non destructives.
+
+## Spectrophotométrie
+
+<Bloc type="propriete" titre="Loi de Beer-Lambert">
+
+Pour une solution peu concentrée d’une espèce colorée, à une longueur d’onde donnée, l’absorbance est proportionnelle à la concentration :
+
+$$
+A = \varepsilon \, \ell \, C = k \, C,
+$$
+
+où $\ell$ est la longueur de solution traversée (en cm), $\varepsilon$ le **coefficient d’absorption molaire** (en L·mol⁻¹·cm⁻¹), qui dépend de l’espèce, de la longueur d’onde et du solvant. $A$ n’a pas d’unité.
+
+</Bloc>
+
+<Bloc type="methode" titre="Dosage par étalonnage">
+
+1. Choisir la longueur d’onde du **maximum d’absorption** de l’espèce (meilleure sensibilité).
+2. Préparer des solutions **étalons** de concentrations connues et mesurer leur absorbance.
+3. Tracer $A$ en fonction de $C$ : on obtient une droite passant par l’origine (la **courbe d’étalonnage**).
+4. Mesurer l’absorbance de la solution inconnue et lire (ou calculer) sa concentration.
+
+</Bloc>
+
+<SchemaEtalonnage />
+
+<Bloc type="attention">
+
+La loi de Beer-Lambert n’est valable que pour des solutions diluées (en pratique $A \lesssim 1,5$). Une solution trop absorbante doit être **diluée** avant la mesure ; on multiplie ensuite le résultat par le facteur de dilution.
+
+</Bloc>
+
+## Conductimétrie
+
+<Bloc type="definition" titre="Conductance et conductivité">
+
+Une solution contenant des ions conduit le courant. Entre deux plaques de surface $S$ séparées de $L$, sa **conductance** vaut $G = \dfrac{I}{U}$ (en siemens, S). Elle est proportionnelle à la **conductivité** $\sigma$ de la solution (en S·m⁻¹) :
+
+$$
+G = \sigma \, \frac{S}{L}.
+$$
+
+</Bloc>
+
+<SchemaCellule />
+
+<Bloc type="propriete" titre="Loi de Kohlrausch">
+
+Pour une solution diluée contenant les ions $X_i$, de concentrations $[X_i]$ :
+
+$$
+\sigma = \sum_i \lambda_i \, [X_i],
+$$
+
+où $\lambda_i$ est la **conductivité molaire ionique** de l’ion $X_i$ (en S·m²·mol⁻¹), et $[X_i]$ s’exprime en **mol·m⁻³** ($1$ mmol·L⁻¹ $= 1$ mol·m⁻³).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une solution de chlorure de sodium">
+
+Pour $c = 1,0 \times 10^{-2}$ mol·L⁻¹ $= 10$ mol·m⁻³, avec $\lambda(\mathrm{Na^+}) = 5,01$ mS·m²·mol⁻¹ et $\lambda(\mathrm{Cl^-}) = 7,63$ mS·m²·mol⁻¹ :
+
+$$
+\sigma = (5,01 + 7,63) \times 10 \approx 126 \text{ mS·m}^{-1} = 0,126 \text{ S·m}^{-1}.
+$$
+
+Pour un seul soluté, $\sigma$ est proportionnelle à $c$ : on peut faire un **dosage par étalonnage conductimétrique**, comme en spectrophotométrie.
+
+</Bloc>
+
+## Les gaz : l’équation d’état du gaz parfait
+
+<Bloc type="propriete" titre="Équation d’état du gaz parfait">
+
+Pour un gaz à faible pression, la pression $p$ (en Pa), le volume $V$ (en m³), la quantité de matière $n$ (en mol) et la température $T$ (en K) sont liés par
+
+$$
+p\,V = n\,R\,T, \qquad R = 8,314 \text{ J·mol}^{-1}\text{·K}^{-1}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un ballon contient $2,0$ L de dioxyde de carbone à $1,013 \times 10^{5}$ Pa et $20$ °C ($T = 293$ K) :
+
+$$
+n = \frac{p\,V}{R\,T} = \frac{1,013 \times 10^{5} \times 2,0 \times 10^{-3}}{8,314 \times 293} \approx 8,3 \times 10^{-2} \text{ mol}.
+$$
+
+</Bloc>
+
+<Bloc type="attention">
+
+Unités du système international obligatoires : $V$ en m³ ($1$ L $= 10^{-3}$ m³), $T$ en kelvins ($T = \theta + 273$), $p$ en pascals ($1$ bar $= 10^{5}$ Pa).
+
+</Bloc>
+
+## Spectroscopie infrarouge
+
+<Bloc type="definition" titre="Spectre infrarouge">
+
+Une molécule absorbe certains rayonnements infrarouges, qui font vibrer ses liaisons. Un spectre IR représente la **transmittance** (pourcentage de lumière transmise) en fonction du **nombre d’onde**, inverse de la longueur d’onde, exprimé en cm⁻¹ et gradué de droite à gauche (de $4\,000$ à $500$ cm⁻¹ environ). Chaque **bande d’absorption** pointe vers le bas.
+
+</Bloc>
+
+<SchemaIR />
+
+<Bloc type="propriete" titre="Bandes caractéristiques">
+
+| Liaison | Nombre d’onde (cm⁻¹) | Allure |
+| --- | --- | --- |
+| $\mathrm{O-H}$ d’un alcool | $3\,200$ à $3\,400$ | large et forte |
+| $\mathrm{O-H}$ d’un acide carboxylique | $2\,500$ à $3\,200$ | très large |
+| $\mathrm{N-H}$ | $3\,100$ à $3\,500$ | moyenne |
+| $\mathrm{C-H}$ | $2\,800$ à $3\,100$ | moyenne à forte |
+| $\mathrm{C=O}$ | $1\,650$ à $1\,750$ | fine et intense |
+
+Au-dessous de $1\,500$ cm⁻¹, l’**empreinte digitale** de la molécule est difficile à interpréter, mais elle permet de comparer à un spectre de référence.
+
+</Bloc>
+
+<Bloc type="methode" titre="Identifier une molécule">
+
+1. Repérer la présence (ou l’absence) d’une bande $\mathrm{C=O}$ vers $1\,700$ cm⁻¹.
+2. Repérer une bande $\mathrm{O-H}$ : large vers $3\,300$ cm⁻¹ pour un alcool, très large et décalée vers $3\,000$ cm⁻¹ pour un acide carboxylique.
+3. Conclure sur la famille : alcool, aldéhyde ou cétone, acide carboxylique, ester, amine…
+
+</Bloc>

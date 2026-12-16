@@ -1,0 +1,113 @@
+---
+titre: Décrire un mouvement
+ordre: 10
+description: Vecteurs position, vitesse et accélération, coordonnées et dérivées, mouvements rectilignes uniformes et uniformément accélérés, mouvement circulaire, repère de Frenet, exploitation d’une chronophotographie.
+---
+
+import SchemaVitesse from '../../../../../components/schemas/decrire-mouvement/VecteursVitesse.astro';
+import SchemaMRUA from '../../../../../components/schemas/decrire-mouvement/GraphesMRUA.astro';
+import SchemaFrenet from '../../../../../components/schemas/decrire-mouvement/Frenet.astro';
+
+{/*
+  Chapitre Décrire un mouvement (Terminale).
+  Plan : position, vitesse, accélération (dérivées) ; mouvements rectilignes ; mouvement circulaire et Frenet.
+*/}
+
+En Seconde et en Première, la vitesse a été estimée à partir de positions successives. En Terminale, les outils mathématiques de la dérivation permettent de définir précisément la vitesse et l’accélération à chaque instant.
+
+## Position, vitesse et accélération
+
+<Bloc type="definition" titre="Vecteur position">
+
+Dans un référentiel muni d’un repère $(O\,;\vec i,\vec j)$, la position d’un point $M$ à la date $t$ est repérée par le **vecteur position** $\overrightarrow{OM}(t) = x(t)\,\vec i + y(t)\,\vec j$. L’ensemble des positions successives forme la **trajectoire**.
+
+</Bloc>
+
+<Bloc type="definition" titre="Vecteur vitesse">
+
+Le **vecteur vitesse** est la dérivée du vecteur position par rapport au temps :
+
+$$
+\vec v(t) = \frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}, \qquad v_x = \frac{\mathrm{d}x}{\mathrm{d}t}, \quad v_y = \frac{\mathrm{d}y}{\mathrm{d}t}.
+$$
+
+Il est tangent à la trajectoire et orienté dans le sens du mouvement ; sa norme $v = \sqrt{v_x^2 + v_y^2}$ s’exprime en m·s⁻¹.
+
+</Bloc>
+
+<Bloc type="definition" titre="Vecteur accélération">
+
+Le **vecteur accélération** est la dérivée du vecteur vitesse :
+
+$$
+\vec a(t) = \frac{\mathrm{d}\vec v}{\mathrm{d}t}, \qquad a_x = \frac{\mathrm{d}v_x}{\mathrm{d}t} = \frac{\mathrm{d}^2 x}{\mathrm{d}t^2}.
+$$
+
+Il s’exprime en m·s⁻².
+
+</Bloc>
+
+<SchemaVitesse />
+
+<Bloc type="methode" titre="Exploiter une chronophotographie">
+
+Les positions $M_i$ sont séparées par une durée $\tau$.
+
+1. $\vec v_i \approx \dfrac{\overrightarrow{M_{i-1}M_{i+1}}}{2\tau}$ : on trace un vecteur parallèle à la corde $M_{i-1}M_{i+1}$.
+2. $\vec a_i \approx \dfrac{\vec v_{i+1} - \vec v_{i-1}}{2\tau}$ : on construit la différence des vecteurs vitesse.
+
+</Bloc>
+
+## Mouvements rectilignes
+
+<Bloc type="propriete" titre="Deux mouvements de référence">
+
+- **Rectiligne uniforme** : trajectoire droite et vitesse constante, donc $\vec a = \vec 0$ ; $x(t) = v_0\,t + x_0$.
+- **Rectiligne uniformément accéléré** : accélération constante $a$ ; par intégrations successives,
+
+$$
+v(t) = a\,t + v_0, \qquad x(t) = \tfrac12\,a\,t^2 + v_0\,t + x_0.
+$$
+
+Le mouvement est accéléré si $\vec a$ et $\vec v$ sont de même sens, ralenti s’ils sont de sens opposés.
+
+</Bloc>
+
+<SchemaMRUA />
+
+<Bloc type="exemple">
+
+Une voiture passe de $0$ à $100$ km·h⁻¹ ($27,8$ m·s⁻¹) en $10$ s, avec une accélération supposée constante : $a = \dfrac{27,8}{10} \approx 2,8$ m·s⁻², et elle parcourt $\tfrac12 \times 2,78 \times 10^2 \approx 139$ m.
+
+</Bloc>
+
+## Mouvement circulaire
+
+<SchemaFrenet />
+
+<Bloc type="propriete" titre="Accélération dans le repère de Frenet">
+
+Pour un mouvement circulaire de rayon $R$, on utilise le **repère de Frenet** $(M\,;\vec t,\vec n)$ lié au point mobile :
+
+$$
+\vec a = \frac{\mathrm{d}v}{\mathrm{d}t}\,\vec t + \frac{v^2}{R}\,\vec n.
+$$
+
+- Si le mouvement est **circulaire uniforme**, $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$ : l’accélération est **centripète**, de valeur $a = \dfrac{v^2}{R}$.
+- La période de rotation vaut $T = \dfrac{2\pi R}{v}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un manège de rayon $5,0$ m fait un tour en $10$ s : $v = \dfrac{2\pi \times 5,0}{10} \approx 3,1$ m·s⁻¹ et $a = \dfrac{v^2}{R} \approx 2,0$ m·s⁻².
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Un mouvement uniforme n’est pas forcément sans accélération : dans un virage à vitesse constante, $\vec a$ n’est pas nul, car la direction de $\vec v$ change.
+- La vitesse se lit comme une pente sur le graphe $x(t)$, l’accélération comme une pente sur le graphe $v(t)$.
+- L’aire sous la courbe $v(t)$ est la distance parcourue.
+
+</Bloc>

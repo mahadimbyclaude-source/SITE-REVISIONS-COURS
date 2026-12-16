@@ -2,6 +2,8 @@
 // Page d'une matière dans une classe (ex. /premiere/maths/) : chapitre mis en avant,
 // puis la liste numérotée des chapitres, générée depuis la collection et triée par `ordre`,
 // suivie de l'entrée « Exercices personnalisés » (exercices créés dans l'éditeur admin).
+// Dès qu'un exercice de la matière est coché « Fait », chaque chapitre affiche sa progression
+// et un total apparaît au-dessus de la liste (src/lib/progression.ts).
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import BientotDisponible from '../../../components/BientotDisponible.astro';
@@ -18,7 +20,7 @@ import {
   type Classe,
   type Matiere,
 } from '../../../lib/catalogue';
-import { chapitresDe } from '../../../lib/contenu';
+import { ancreExercice, chapitresDe } from '../../../lib/contenu';
 
 export const getStaticPaths = (() =>
   CLASSES.flatMap((classe) =>
@@ -51,6 +53,10 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
         <h2 class="section-titre">
           Chapitres de {classe.nom} · {matiere.court}
         </h2>
+        <p class="progression-exos progression-matiere" data-progression-matiere hidden data-pagefind-ignore>
+          <span data-progression-texte></span>
+          <span class="progression-barre" aria-hidden="true"><span data-progression-jauge></span></span>
+        </p>
         <ol class="chapitres-compacts">
           {chapitres.map((c) => {
             const info = miseEnAvant(c);
@@ -59,6 +65,8 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
                 <a
                   class:list={['chapitre-compact', { 'chapitre-compact--en-avant': info }]}
                   href={urlChapitre(c.classe, c.matiere, c.slug)}
+                  data-chapitre={`${c.classe}/${c.matiere}/${c.slug}`}
+                  data-exos={[...c.application, ...c.controle, ...c.masochiste].map(ancreExercice).join(' ')}
                 >
                   <span class="chapitre-numero" aria-hidden="true">
                     {c.numero}
@@ -68,6 +76,10 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
                     {c.titre}
                   </span>
                   {info && <span class="etiquette etiquette--epreuve">Sans calculatrice</span>}
+                  <span class="chapitre-compact-progression" data-progression-chapitre hidden data-pagefind-ignore>
+                    <span class="progression-barre" aria-hidden="true"><span data-progression-jauge></span></span>
+                    <span data-progression-texte></span>
+                  </span>
                 </a>
               </li>
             );
@@ -100,3 +112,8 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
     )
   }
 </Base>
+
+<script>
+  import { afficherProgressionMatiere } from '../../../lib/progression';
+  afficherProgressionMatiere();
+</script>

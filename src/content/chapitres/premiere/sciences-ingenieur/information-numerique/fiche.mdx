@@ -1,0 +1,57 @@
+---
+titre: Fiche — Information et numérique
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Information | analogique (infinité de valeurs), logique ($0$ ou $1$), numérique (nombre en binaire) |
+| Bits | $n$ bits : $2^n$ valeurs, de $0$ à $2^n - 1$ ; $1$ octet $= 8$ bits |
+| Binaire | puissances de $2$ : $(1011\,0110)_2 = 128 + 32 + 16 + 4 + 2 = 182$ |
+| Hexadécimal | chiffres $0$ à $F$ ; un chiffre $= 4$ bits ; $(\mathrm{A7})_{16} = 167$ |
+| CAN | quantum $q = \dfrac{U_\text{réf}}{2^n}$ ; $N = $ partie entière de $\dfrac{U}{q}$ |
+| Échantillonnage | $f_e = \dfrac{1}{T_e}$ ; condition $f_e > 2\,f_\text{max}$ |
+| Débit produit | $D = f_e \times n \times k$ (bit/s), $k$ voies |
+| Logique | NON $\overline{a}$ ; ET $a \cdot b$ ; OU $a + b$ |
+| Transmission | $\Delta t = \dfrac{Q}{D}$ ; trame : start, données, parité, stop |
+| Parité paire | nombre total de $1$ pair : détecte une erreur sur un bit |
+
+## Pourquoi ces formules ?
+
+- **$2^n$ valeurs** : chaque bit double le nombre de combinaisons.
+- **Un chiffre hexadécimal pour $4$ bits** : $2^4 = 16$.
+- **Le quantum** : on partage la plage $[0\ ;\ U_\text{réf}]$ en $2^n$ marches égales.
+- **Le débit** : chaque seconde, $f_e$ échantillons de $n$ bits, pour chacune des $k$ voies.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Convertir">
+
+Binaire vers décimal : additionner les puissances de $2$ des bits à $1$. Décimal vers binaire : retirer les plus grandes puissances de $2$. Hexadécimal : découper en paquets de $4$ bits.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une taille ou une durée">
+
+Taille $=$ nombre d’échantillons (ou de pixels) $\times$ bits par échantillon ; diviser par $8$ pour des octets. Durée de transmission $=$ taille en bits $/$ débit en bit/s, en tenant compte des bits ajoutés par la trame.
+
+</Bloc>
+
+<Bloc type="methode" titre="Établir une équation logique">
+
+Définir chaque entrée ($1$ signifie…), remplir la table de vérité, puis traduire les lignes où la sortie vaut $1$ avec ET, OU, NON.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Confondre bits et octets (facteur $8$), Mbit/s et Mo/s.
+- Oublier que la plus grande valeur sur $n$ bits est $2^n - 1$.
+- Prendre la tension mesurée au lieu de $U_\text{réf}$ dans le calcul du quantum.
+- Oublier les bits de start, de parité et de stop dans la durée d’une transmission série.
+- Lire $1 + 1 = 2$ en logique : le OU donne $1 + 1 = 1$.
+
+</Bloc>

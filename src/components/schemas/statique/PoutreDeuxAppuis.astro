@@ -1,0 +1,48 @@
+---
+// Poutre de 4,0 m sur deux appuis A et B, charge de 1 200 N à 1,0 m de A :
+// R_A = 900 N et R_B = 300 N.
+import Schema from '../../Schema.astro';
+
+const k = 80; // px par mètre
+const x0 = 60;
+const X = (m: number) => x0 + k * m;
+const yb = 120; // haut de la poutre
+const appui = (x: number) => `${x},${yb + 12} ${x - 13},${yb + 34} ${x + 13},${yb + 34}`;
+const echelleF = 0.07; // px par newton
+
+const legende = String.raw`Une poutre de $4,0$ m repose sur deux appuis $A$ et $B$ et porte une charge de $1\,200$ N à $1,0$ m de $A$. Le principe fondamental de la statique donne les actions des appuis : $R_B = 300$ N (moments en $A$) et $R_A = 900$ N (somme des forces verticales nulle).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Une poutre horizontale posée sur deux appuis triangulaires A et B, distants de 4 mètres. Une flèche verticale vers le bas, de 1200 newtons, appuie sur la poutre à 1 mètre de A. Sous les appuis, deux flèches vers le haut : 900 newtons en A, 300 newtons en B.">
+    <defs>
+      <marker id="sta-poutre-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="sta-poutre-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Cotes -->
+    <line class="s-axe" x1={X(0)} y1="24" x2={X(4)} y2="24" marker-start="url(#sta-poutre-cote)" marker-end="url(#sta-poutre-cote)"></line>
+    <text x={X(2)} y="18" font-size="12" text-anchor="middle">4,0 m</text>
+    <line class="s-axe" x1={X(0)} y1="52" x2={X(1)} y2="52" marker-start="url(#sta-poutre-cote)" marker-end="url(#sta-poutre-cote)"></line>
+    <text x={X(0.5)} y="46" font-size="12" text-anchor="middle">1,0 m</text>
+    <line class="s-pointille" x1={X(0)} y1="18" x2={X(0)} y2={yb}></line>
+    <line class="s-pointille" x1={X(4)} y1="18" x2={X(4)} y2={yb}></line>
+    <!-- Poutre et appuis -->
+    <rect class="s-cadre" x={X(0) - 10} y={yb} width={k * 4 + 20} height="12"></rect>
+    <polygon class="s-accent" points={appui(X(0))}></polygon>
+    <polygon class="s-accent" points={appui(X(4))}></polygon>
+    <text x={X(0) - 30} y={yb + 30} font-size="14" class="s-variable">A</text>
+    <text x={X(4) + 20} y={yb + 30} font-size="14" class="s-variable">B</text>
+    <!-- Charge -->
+    <line class="s-fleche" x1={X(1)} y1="62" x2={X(1)} y2={yb - 2} marker-end="url(#sta-poutre-fleche)" style="stroke-width: 3px"></line>
+    <text x={X(1) + 10} y="92" font-size="12.5" class="s-gras">1 200 N</text>
+    <!-- Réactions -->
+    <line class="s-courbe-2" x1={X(0)} y1={yb + 40 + 1200 * 0.07 * 0.75} x2={X(0)} y2={yb + 40} marker-end="url(#sta-poutre-fleche)"></line>
+    <text x={X(0) + 10} y={yb + 90} font-size="12.5"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3" class="s-variable">A</tspan><tspan dy="-3"> = 900 N</tspan></text>
+    <line class="s-courbe-2" x1={X(4)} y1={yb + 40 + 300 * echelleF} x2={X(4)} y2={yb + 40} marker-end="url(#sta-poutre-fleche)"></line>
+    <text x={X(4) - 10} y={yb + 90} font-size="12.5" text-anchor="end"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3" class="s-variable">B</tspan><tspan dy="-3"> = 300 N</tspan></text>
+  </svg>
+</Schema>

@@ -1,0 +1,197 @@
+---
+titre: Actions mécaniques et statique
+ordre: 3
+description: Modéliser une action mécanique par une force, composantes, actions réciproques, moment d’une force et bras de levier, couple, isoler un solide et faire le bilan des actions extérieures, principe fondamental de la statique, solides soumis à deux ou trois forces, actions transmises par les liaisons, frottement et loi de Coulomb.
+---
+
+import SchemaBrasDeLevier from '../../../../../components/schemas/statique/BrasDeLevier.astro';
+import SchemaPoutre from '../../../../../components/schemas/statique/PoutreDeuxAppuis.astro';
+import SchemaPlanIncline from '../../../../../components/schemas/statique/PlanIncline.astro';
+
+{/*
+  Chapitre Actions mécaniques et statique (Première, spécialité sciences de l'ingénieur).
+  Plan : force (caractéristiques, composantes, actions réciproques), moment d'une force
+  (bras de levier, signe, couple), principe fondamental de la statique (isoler, bilan,
+  équations, méthode), deux et trois forces, liaisons parfaites, frottement (loi de Coulomb,
+  plan incliné).
+  Notations : F_{1→2} action de 1 sur 2 ; M_A(F) moment en A ; f coefficient de frottement.
+*/}
+
+Pour dimensionner une poutre, choisir un vérin ou vérifier qu’une échelle ne glissera pas, l’ingénieur doit connaître les efforts qui s’exercent sur chaque pièce. Quand un système est immobile, ces efforts se compensent exactement : c’est l’objet de la **statique**, qui permet de calculer des efforts inconnus à partir des efforts connus.
+
+## Modéliser une action mécanique
+
+<Bloc type="definition" titre="Action mécanique et force">
+
+Une **action mécanique** est une cause capable de mettre un solide en mouvement, de modifier son mouvement ou de le déformer. Elle peut s’exercer **à distance** (le poids, une action magnétique) ou **par contact** (une main qui pousse, un appui, un câble).
+
+Une action qui s’exerce en un point se modélise par une **force** $\vec{F}$, caractérisée par :
+
+- son **point d’application** ;
+- sa **direction** (sa droite d’action) et son **sens** ;
+- sa **norme** $F$, en newtons (N).
+
+On note $\vec{F}_{1 \to 2}$ l’action exercée par le solide $1$ sur le solide $2$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Le poids">
+
+Le poids d’un solide de masse $m$ est une force verticale, vers le bas, appliquée au centre de gravité $G$, de norme $P = m\,g$, avec $g = 9,81$ N·kg⁻¹.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Principe des actions réciproques">
+
+Si un solide $1$ exerce sur un solide $2$ l’action $\vec{F}_{1 \to 2}$, alors $2$ exerce sur $1$ une action de même droite d’action, de même norme et de sens opposé :
+
+$$
+\vec{F}_{2 \to 1} = -\vec{F}_{1 \to 2}.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Composantes d’une force">
+
+Dans un repère $(x, y)$ du plan, une force de norme $F$ qui fait un angle $\alpha$ avec l’axe $x$ a pour composantes
+
+$$
+F_x = F\cos\alpha \qquad \text{et} \qquad F_y = F\sin\alpha, \qquad \text{avec } F = \sqrt{F_x^2 + F_y^2}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un câble tire sur un crochet avec une force de $200$ N, à $30°$ au-dessus de l’horizontale. Ses composantes sont $F_x = 200 \cos 30° \approx 173$ N (horizontale) et $F_y = 200 \sin 30° = 100$ N (verticale).
+
+</Bloc>
+
+## Le moment d’une force
+
+<Bloc type="definition" titre="Moment d’une force par rapport à un point">
+
+Une force peut faire tourner un solide autour d’un point $A$. Cet effet de rotation est mesuré par le **moment** de la force par rapport à $A$ :
+
+$$
+M_A(\vec{F}) = \pm\, F \times d,
+$$
+
+où $d$ est le **bras de levier** : la distance entre le point $A$ et la **droite d’action** de la force. Le moment s’exprime en newtons-mètres (N·m). On le compte positivement si la force tend à faire tourner le solide dans le sens trigonométrique (inverse des aiguilles d’une montre), négativement sinon.
+
+</Bloc>
+
+<SchemaBrasDeLevier />
+
+<Bloc type="remarque">
+
+- Une force dont la droite d’action passe par $A$ a un moment nul par rapport à $A$ : elle ne peut pas faire tourner le solide autour de $A$.
+- On peut aussi calculer le moment avec la distance $AB$ entre $A$ et le point d’application : si la force fait un angle $\beta$ avec la droite $(AB)$, alors $d = AB \times \sin\beta$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une clé de serrage">
+
+On serre un écrou en appuyant avec une force de $80$ N à $25$ cm de l’écrou, perpendiculairement au manche : $M = 80 \times 0,25 = 20$ N·m. Si l’on pousse en biais, à $60°$ du manche, le bras de levier n’est plus que $0,25 \times \sin 60° \approx 0,217$ m et le moment tombe à $80 \times 0,217 \approx 17,3$ N·m.
+
+</Bloc>
+
+<Bloc type="definition" titre="Couple">
+
+Deux forces de même norme $F$, de sens opposés et de droites d’action parallèles distantes de $d$ forment un **couple**. Leur somme est nulle, mais elles font tourner le solide : leur moment vaut $C = F \times d$, quel que soit le point choisi. C’est l’action qu’exerce l’arbre d’un moteur, caractérisée par son couple $C$ en N·m.
+
+</Bloc>
+
+## Le principe fondamental de la statique
+
+<Bloc type="definition" titre="Isoler un solide">
+
+**Isoler** un solide (ou un ensemble de solides), c’est le séparer par la pensée de tout ce qui l’entoure. On fait ensuite le **bilan des actions mécaniques extérieures** : le poids, et une action à chaque endroit où le solide isolé touche un autre solide. Les actions entre les pièces de l’ensemble isolé sont intérieures : elles n’apparaissent pas dans le bilan.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Principe fondamental de la statique (PFS)">
+
+Si un solide isolé est en équilibre (immobile, dans un référentiel lié au sol), alors :
+
+- la **somme des forces** extérieures est nulle : $\sum \vec{F}_\text{ext} = \vec{0}$ ;
+- la **somme des moments** des forces extérieures par rapport à **n’importe quel point** $A$ est nulle : $\sum M_A(\vec{F}_\text{ext}) = 0$.
+
+Pour un problème plan, on obtient trois équations : $\sum F_x = 0$, $\sum F_y = 0$ et $\sum M_A = 0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre un problème de statique">
+
+1. Isoler le solide et faire le bilan des actions extérieures (point d’application, direction, sens et norme, connus ou inconnus), dans un tableau.
+2. Écrire l’équation des moments en un point où passent une ou plusieurs forces **inconnues** : elles disparaissent de l’équation.
+3. Écrire les équations des forces en projection sur $x$ et sur $y$.
+4. Résoudre, puis vérifier le signe des résultats et l’ordre de grandeur.
+
+</Bloc>
+
+<SchemaPoutre />
+
+<Bloc type="exemple" titre="Une poutre sur deux appuis">
+
+Une poutre de $4,0$ m, de poids négligeable, repose sur deux appuis $A$ et $B$ à ses extrémités. Elle porte une charge de $1\,200$ N à $1,0$ m de $A$. Les appuis exercent des forces verticales $R_A$ et $R_B$, vers le haut.
+
+Moments en $A$ (la force $R_A$ disparaît) : $R_B \times 4,0 - 1\,200 \times 1,0 = 0$, donc $R_B = 300$ N.
+
+Forces verticales : $R_A + R_B - 1\,200 = 0$, donc $R_A = 900$ N. L’appui le plus proche de la charge supporte la plus grande part.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Solide soumis à deux ou trois forces">
+
+- Un solide en équilibre sous l’action de **deux forces** : elles ont la même droite d’action, la même norme et des sens opposés.
+- Un solide en équilibre sous l’action de **trois forces non parallèles** : leurs droites d’action sont **concourantes** (elles se coupent en un même point) et leur somme est nulle (mises bout à bout, elles forment un triangle fermé).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un levier">
+
+Un pied-de-biche s’appuie sur le sol à $5$ cm d’une charge qui exerce $600$ N sur son extrémité ; l’utilisateur pousse à $60$ cm du point d’appui. Moments au point d’appui : $F \times 0,60 = 600 \times 0,05$, donc $F = 50$ N. Le levier divise l’effort par $\dfrac{60}{5} = 12$ (mais la main se déplace $12$ fois plus que la charge).
+
+</Bloc>
+
+## Liaisons et frottement
+
+<Bloc type="propriete" titre="Actions transmises par une liaison parfaite">
+
+Une liaison est dite **parfaite** si l’on néglige les frottements.
+
+- **Appui ponctuel** ou contact sur une surface lisse : force **perpendiculaire** à la surface de contact.
+- **Pivot** d’axe passant par $O$ : force de direction quelconque passant par $O$, et **aucun moment** autour de l’axe (le solide tourne librement).
+- **Glissière** : aucune force dans la direction du glissement.
+- **Câble** : force dirigée selon le câble, qui ne peut que **tirer**.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Frottement : loi de Coulomb">
+
+Quand deux solides sont en contact avec frottement, l’action de contact a une composante normale $N$ (perpendiculaire au contact) et une composante tangentielle $T$ (le frottement, parallèle au contact). Avec $f$ le **coefficient de frottement** :
+
+- tant qu’il n’y a pas de glissement (adhérence) : $T \leq f \times N$ ;
+- quand il y a glissement : $T = f \times N$, et le frottement s’oppose au glissement.
+
+Quelques valeurs : pneu sur route sèche $f \approx 0,8$ ; bois sur bois $f \approx 0,4$ ; acier sur acier lubrifié $f \approx 0,1$.
+
+</Bloc>
+
+<SchemaPlanIncline />
+
+<Bloc type="exemple" titre="Un bloc sur un plan incliné">
+
+Un bloc de $20$ kg est posé sur une rampe inclinée de $\alpha = 20°$. Son poids $P = 20 \times 9,81 = 196,2$ N se décompose en une composante perpendiculaire à la rampe, $P\cos\alpha \approx 184$ N, et une composante parallèle, $P\sin\alpha \approx 67$ N. À l’équilibre, la rampe exerce $N = P\cos\alpha$ et un frottement $T = P\sin\alpha$, vers le haut de la pente. Le bloc reste immobile si $T \leq f\,N$, c’est-à-dire si $\tan\alpha \leq f$ : il faut ici $f \geq \tan 20° \approx 0,36$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Le bras de levier est la distance du point à la **droite d’action**, pas au point d’application.
+- On ne peut pas additionner des normes de forces de directions différentes : on additionne des **composantes**.
+- $T \leq f\,N$ est une inégalité : à l’équilibre, le frottement vaut juste ce qu’il faut, sans dépasser $f\,N$.
+- Dans le bilan d’un solide isolé, on n’écrit que les actions **extérieures**.
+
+</Bloc>

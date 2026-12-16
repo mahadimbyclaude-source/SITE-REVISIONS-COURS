@@ -1,0 +1,27 @@
+---
+// Critère d'évolution spontanée : position du quotient de réaction initial par rapport à K.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Critère d’évolution spontanée : si $Q_{r,i} < K$, le système évolue dans le sens direct et $Q_r$ augmente jusqu’à $K$ ; si $Q_{r,i} > K$, il évolue dans le sens indirect et $Q_r$ diminue jusqu’à $K$ ; si $Q_{r,i} = K$, il est à l’équilibre et n’évolue pas.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 170" role="img" aria-label="Un axe horizontal gradué en valeurs du quotient de réaction, avec la valeur K au milieu. À gauche de K, une flèche pointe vers K, avec la mention Qr inférieur à K, évolution dans le sens direct. À droite, une flèche pointe vers K depuis la droite, avec la mention Qr supérieur à K, évolution dans le sens indirect. Au point K : équilibre.">
+    <defs>
+      <marker id="pi-qr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="30" y1="90" x2="420" y2="90" marker-end="url(#pi-qr-p)"></line>
+    <text x="420" y="112" font-size="12" text-anchor="end" class="s-variable">Q<tspan font-size="9" dy="3">r</tspan></text>
+    <line class="s-trait" x1="220" y1="78" x2="220" y2="102" style="stroke-width: 2.5px"></line>
+    <text x="220" y="122" font-size="14" text-anchor="middle" class="s-gras">K</text>
+    <text x="220" y="142" font-size="11" text-anchor="middle" class="s-doux">équilibre</text>
+    <line class="s-accent" x1="70" y1="62" x2="206" y2="62" marker-end="url(#pi-qr-p)"></line>
+    <line class="s-accent" x1="372" y1="62" x2="234" y2="62" marker-end="url(#pi-qr-p)"></line>
+    <text x="125" y="40" font-size="12" text-anchor="middle" class="s-gras">Q<tspan font-size="9" dy="3">r,i</tspan><tspan dy="-3"> &lt; K</tspan></text>
+    <text x="125" y="54" font-size="11" text-anchor="middle" class="s-doux">sens direct (→)</text>
+    <text x="315" y="40" font-size="12" text-anchor="middle" class="s-gras">Q<tspan font-size="9" dy="3">r,i</tspan><tspan dy="-3"> &gt; K</tspan></text>
+    <text x="315" y="54" font-size="11" text-anchor="middle" class="s-doux">sens indirect (←)</text>
+  </svg>
+</Schema>

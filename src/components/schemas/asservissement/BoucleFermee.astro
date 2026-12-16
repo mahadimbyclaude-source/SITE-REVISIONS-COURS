@@ -1,0 +1,54 @@
+---
+// Schéma-bloc d'un système asservi : consigne C, comparateur, écart ε, correcteur, actionneur
+// et système (perturbation P), sortie S, capteur dans la chaîne de retour (mesure M).
+import Schema from '../../Schema.astro';
+
+const y = 88;
+const yRetour = 178;
+const blocs = [
+  { x: 112, l: 80, nom: 'correcteur' },
+  { x: 214, l: 82, nom: 'actionneur' },
+  { x: 318, l: 70, nom: 'système' },
+];
+const h = 40;
+
+const legende = String.raw`Schéma-bloc d’un système asservi. Le comparateur calcule l’écart $\varepsilon = C - M$ entre la consigne $C$ et la mesure $M$ fournie par le capteur ; le correcteur et l’actionneur agissent sur le système, qui subit aussi des perturbations $P$. La sortie $S$ (grandeur réglée) est mesurée en permanence : c’est la boucle fermée.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="De gauche à droite : la consigne C entre dans un comparateur circulaire, marqué plus à gauche et moins en bas ; l’écart epsilon entre dans le correcteur, puis l’actionneur, puis le système, d’où sort S. Une perturbation P arrive d’en haut sur le système. La sortie S est ramenée en dessous vers un capteur, dont la mesure M revient au comparateur.">
+    <defs>
+      <marker id="asv-bo-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-trait" x1="14" y1={y} x2="56" y2={y} marker-end="url(#asv-bo-fleche)"></line>
+    <text x="18" y={y - 8} font-size="14" class="s-variable">C</text>
+    <circle class="s-cadre" cx="70" cy={y} r="14"></circle>
+    <line class="s-trait" x1="60" y1={y - 10} x2="80" y2={y + 10}></line>
+    <line class="s-trait" x1="60" y1={y + 10} x2="80" y2={y - 10}></line>
+    <text x="48" y={y - 14} font-size="12">+</text>
+    <text x="78" y={y + 30} font-size="14">−</text>
+    <line class="s-trait" x1="84" y1={y} x2={blocs[0].x} y2={y} marker-end="url(#asv-bo-fleche)"></line>
+    <text x="92" y={y - 8} font-size="14" class="s-variable">ε</text>
+    {blocs.map((b, i) => (
+      <g>
+        <rect class={i === 2 ? 's-rectangle' : 's-cadre'} x={b.x} y={y - h / 2} width={b.l} height={h}></rect>
+        <text x={b.x + b.l / 2} y={y + 4} font-size="12" text-anchor="middle">{b.nom}</text>
+        {i < 2 && <line class="s-trait" x1={b.x + b.l} y1={y} x2={blocs[i + 1].x} y2={y} marker-end="url(#asv-bo-fleche)"></line>}
+      </g>
+    ))}
+    <line class="s-accent" x1="353" y1="24" x2="353" y2={y - h / 2} marker-end="url(#asv-bo-fleche)"></line>
+    <text x="360" y="36" font-size="14" class="s-variable">P</text>
+    <line class="s-trait" x1="388" y1={y} x2="432" y2={y} marker-end="url(#asv-bo-fleche)"></line>
+    <text x="418" y={y - 8} font-size="14" class="s-variable">S</text>
+    <circle class="s-point" cx="408" cy={y} r="3"></circle>
+    <polyline class="s-trait" points={`408,${y} 408,${yRetour} 268,${yRetour}`} marker-end="url(#asv-bo-fleche)"></polyline>
+    <rect class="s-cadre" x="196" y={yRetour - 18} width="72" height="36"></rect>
+    <text x="232" y={yRetour + 4} font-size="12" text-anchor="middle">capteur</text>
+    <polyline class="s-trait" points={`196,${yRetour} 70,${yRetour} 70,${y + 14}`} marker-end="url(#asv-bo-fleche)"></polyline>
+    <text x="120" y={yRetour - 8} font-size="14" class="s-variable">M</text>
+    <text x="260" y={y + 46} font-size="11" text-anchor="middle" class="s-doux">chaîne directe</text>
+    <text x="300" y={yRetour + 30} font-size="11" text-anchor="middle" class="s-doux">chaîne de retour</text>
+  </svg>
+</Schema>

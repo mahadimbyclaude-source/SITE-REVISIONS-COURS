@@ -1,0 +1,58 @@
+---
+// Profil de vitesse en trapèze d'un portail coulissant : accélération pendant 2 s jusqu'à
+// 0,25 m/s, palier, puis décélération pendant 2 s ; course de 3 m en 14 s.
+import Schema from '../../Schema.astro';
+
+const O = { x: 58, y: 190 };
+const kt = 24; // px par seconde
+const kv = 560; // px par m/s
+const X = (t: number) => O.x + kt * t;
+const Y = (v: number) => O.y - kv * v;
+const vmax = 0.25;
+const ta = 2;
+const T = 14;
+const points = [
+  [0, 0],
+  [ta, vmax],
+  [T - ta, vmax],
+  [T, 0],
+]
+  .map(([t, v]) => `${X(t)},${Y(v)}`)
+  .join(' ');
+
+const legende = String.raw`Profil de vitesse en trapèze d’un portail : accélération pendant $2$ s jusqu’à $0,25$ m·s⁻¹, palier à vitesse constante, puis décélération pendant $2$ s. La distance parcourue est l’aire sous la courbe : $0,25 + 2,5 + 0,25 = 3$ m.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique de la vitesse en mètres par seconde en fonction du temps en secondes. La vitesse monte en ligne droite de 0 à 0,25 entre 0 et 2 secondes, reste constante jusqu’à 12 secondes, puis redescend à 0 à 14 secondes. L’aire sous la courbe est colorée : deux triangles de 0,25 mètre et un rectangle de 2,5 mètres.">
+    <defs>
+      <marker id="cin-trap-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <polygon class="s-aire-negative" points={`${X(0)},${Y(0)} ${X(ta)},${Y(vmax)} ${X(ta)},${Y(0)}`}></polygon>
+    <rect class="s-aire" x={X(ta)} y={Y(vmax)} width={X(T - ta) - X(ta)} height={kv * vmax}></rect>
+    <polygon class="s-aire-negative" points={`${X(T - ta)},${Y(0)} ${X(T - ta)},${Y(vmax)} ${X(T)},${Y(0)}`}></polygon>
+    <line class="s-pointille" x1={X(ta)} y1={Y(vmax)} x2={X(ta)} y2={O.y}></line>
+    <line class="s-pointille" x1={X(T - ta)} y1={Y(vmax)} x2={X(T - ta)} y2={O.y}></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="426" y2={O.y} marker-end="url(#cin-trap-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#cin-trap-axe)"></line>
+    <text x="426" y={O.y - 8} font-size="12.5" text-anchor="end">t (s)</text>
+    <text x={O.x + 8} y="22" font-size="12.5">v (m·s⁻¹)</text>
+    {[0, ta, T - ta, T].map((t) => (
+      <g>
+        <line class="s-axe" x1={X(t)} y1={O.y} x2={X(t)} y2={O.y + 5}></line>
+        <text x={X(t)} y={O.y + 18} font-size="11" text-anchor="middle" class="s-doux">{t}</text>
+      </g>
+    ))}
+    <line class="s-axe" x1={O.x - 5} y1={Y(vmax)} x2={O.x} y2={Y(vmax)}></line>
+    <text x={O.x - 9} y={Y(vmax) + 4} font-size="11" text-anchor="end" class="s-doux">0,25</text>
+    <polyline class="s-courbe" points={points}></polyline>
+    <text x={X(T / 2)} y={Y(vmax) - 10} font-size="12" text-anchor="middle" class="s-doux">vitesse constante</text>
+    <text x={X(T / 2)} y={Y(vmax / 2) + 5} font-size="13" text-anchor="middle" class="s-gras">2,5 m</text>
+    <text x={X(ta * 0.68)} y={O.y - 10} font-size="11" text-anchor="middle" class="s-gras">0,25 m</text>
+    <text x={X(T - ta * 0.68)} y={O.y - 10} font-size="11" text-anchor="middle" class="s-gras">0,25 m</text>
+    <text x={X(ta / 2)} y={O.y + 36} font-size="11.5" text-anchor="middle" class="s-doux">accélération</text>
+    <text x={X(T - ta / 2)} y={O.y + 36} font-size="11.5" text-anchor="middle" class="s-doux">décélération</text>
+  </svg>
+</Schema>

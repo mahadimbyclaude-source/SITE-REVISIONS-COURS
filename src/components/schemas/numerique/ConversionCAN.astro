@@ -1,0 +1,45 @@
+---
+// Caractéristique d'un convertisseur analogique-numérique de 3 bits, U_réf = 8 V :
+// quantum q = 1 V, N = partie entière de U / q, de 0 à 7.
+import Schema from '../../Schema.astro';
+
+const O = { x: 58, y: 200 };
+const kx = 40; // px par volt
+const ky = 21; // px par unité de N
+const X = (u: number) => O.x + kx * u;
+const Y = (n: number) => O.y - ky * n;
+const marches = Array.from({ length: 8 }, (_, k) => k);
+
+const legende = String.raw`Convertisseur analogique-numérique de $n = 3$ bits, de tension de référence $U_\text{réf} = 8$ V. Il ne distingue que $2^3 = 8$ valeurs : son quantum vaut $q = \dfrac{8}{2^3} = 1$ V, et une tension $U$ est convertie en $N = $ partie entière de $\dfrac{U}{q}$. Toutes les tensions d’une même marche donnent le même nombre.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique en escalier : en abscisse la tension U de 0 à 8 volts, en ordonnée le nombre N de 0 à 7. Chaque marche a une largeur de 1 volt, le quantum q, et une hauteur de 1. Une droite en pointillés indique la conversion idéale.">
+    <defs>
+      <marker id="num-can-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="num-can-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="420" y2={O.y} marker-end="url(#num-can-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#num-can-axe)"></line>
+    <text x="420" y={O.y + 32} font-size="12.5" text-anchor="end">U (V)</text>
+    <text x={O.x + 8} y="22" font-size="12.5" class="s-variable">N</text>
+    {marches.map((k) => (
+      <g>
+        <line class="s-axe" x1={X(k + 1)} y1={O.y} x2={X(k + 1)} y2={O.y + 5}></line>
+        <text x={X(k + 1)} y={O.y + 18} font-size="11" text-anchor="middle" class="s-doux">{k + 1}</text>
+        <line class="s-axe" x1={O.x - 5} y1={Y(k)} x2={O.x} y2={Y(k)}></line>
+        <text x={O.x - 9} y={Y(k) + 4} font-size="11" text-anchor="end" class="s-doux">{k}</text>
+        <line class="s-courbe" x1={X(k)} y1={Y(k)} x2={X(k + 1)} y2={Y(k)}></line>
+        <circle class="s-point" cx={X(k)} cy={Y(k)} r="3"></circle>
+        <circle class="s-point-creux" cx={X(k + 1)} cy={Y(k)} r="3"></circle>
+      </g>
+    ))}
+    <line class="s-pointille" x1={X(0)} y1={Y(0)} x2={X(8)} y2={Y(8)}></line>
+    <line class="s-axe" x1={X(3)} y1={Y(3) - 14} x2={X(4)} y2={Y(3) - 14} marker-start="url(#num-can-cote)" marker-end="url(#num-can-cote)"></line>
+    <text x={X(3.5)} y={Y(3) - 20} font-size="13" text-anchor="middle" class="s-variable">q</text>
+  </svg>
+</Schema>

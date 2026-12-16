@@ -1,0 +1,48 @@
+---
+// Déviation d'un électron entre les armatures d'un condensateur plan : champ E uniforme,
+// force F = −eE vers l'armature positive, trajectoire parabolique puis rectiligne.
+import Schema from '../../Schema.astro';
+
+const xa = 120; const xb = 300; const yh = 60; const yb = 180; const y0 = 120;
+const dev = 36; // déviation en sortie (px)
+const para = Array.from({ length: 31 }, (_, i) => {
+  const u = i / 30;
+  return `${(xa + u * (xb - xa)).toFixed(1)},${(y0 - dev * u * u).toFixed(1)}`;
+}).join(' ');
+// en sortie : tangente de pente 2·dev/(xb − xa)
+const pente = (2 * dev) / (xb - xa);
+const xs = 420; const ys = y0 - dev - pente * (xs - xb);
+
+const legende = String.raw`Un électron entre avec la vitesse $\vec v_0$ entre les armatures d’un condensateur plan, où règne un champ électrique uniforme $\vec E$, dirigé de l’armature positive vers l’armature négative ; $E = \dfrac{U}{d}$. Il subit la force $\vec F = -e\,\vec E$, constante : sa trajectoire est parabolique entre les armatures, puis rectiligne à la sortie.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Deux armatures horizontales, celle du haut chargée plus, celle du bas chargée moins, séparées de d. Des flèches verticales vers le bas représentent le champ E. Un électron arrive de la gauche avec une vitesse horizontale v0, est dévié vers le haut en suivant un arc de parabole entre les armatures, puis continue en ligne droite. Une flèche vers le haut représente la force F subie par l’électron.">
+    <defs>
+      <marker id="cu-dv-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-rectangle" x={xa} y={yh - 8} width={xb - xa} height="8"></rect>
+    <rect class="s-rectangle" x={xa} y={yb} width={xb - xa} height="8"></rect>
+    <text x={xa - 14} y={yh} font-size="15" class="s-gras">+</text>
+    <text x={xa - 14} y={yb + 9} font-size="15" class="s-gras">−</text>
+    {[150, 200, 250].map((x) => (
+      <line class="s-fleche" x1={x} y1={yh + 6} x2={x} y2={yb - 6} marker-end="url(#cu-dv-p)" style="opacity: 0.45"></line>
+    ))}
+    <text x="262" y={yb - 14} font-size="12" class="s-variable">E</text>
+    <line class="s-courbe" x1="30" y1={y0} x2={xa} y2={y0}></line>
+    <polyline class="s-courbe" points={para} style="fill: none"></polyline>
+    <line class="s-courbe" x1={xb} y1={y0 - dev} x2={xs} y2={ys}></line>
+    <line class="s-pointille" x1={xb} y1={y0} x2={xs} y2={y0}></line>
+    <circle class="s-point" cx="40" cy={y0} r="4"></circle>
+    <line class="s-courbe-2" x1="40" y1={y0} x2="92" y2={y0} marker-end="url(#cu-dv-p)" style="stroke-width: 2.5px"></line>
+    <text x="54" y={y0 - 8} font-size="12" class="s-variable">v<tspan font-size="9" dy="3">0</tspan></text>
+    <text x="32" y={y0 + 20} font-size="11" class="s-doux">électron</text>
+    <line class="s-courbe-2" x1="210" y1={y0 - 9} x2="210" y2={y0 - 45} marker-end="url(#cu-dv-p)" style="stroke-width: 2.5px"></line>
+    <text x="216" y={y0 - 30} font-size="12" class="s-variable">F</text>
+    <line class="s-trait" x1={xb + 14} y1={yh} x2={xb + 14} y2={yb}></line>
+    <text x={xb + 20} y={(yh + yb) / 2 + 30} font-size="12" class="s-variable">d</text>
+    <text x={(xa + xb) / 2} y="214" font-size="11" text-anchor="middle" class="s-doux">longueur des armatures L</text>
+  </svg>
+</Schema>

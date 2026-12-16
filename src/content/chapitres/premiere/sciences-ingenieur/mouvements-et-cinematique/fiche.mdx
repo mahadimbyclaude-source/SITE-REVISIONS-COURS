@@ -1,0 +1,60 @@
+---
+titre: Fiche — Mouvements et cinématique
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Référentiel | un mouvement se décrit par rapport à un objet de référence (le bâti, le sol) |
+| Translation, rotation | translation : tous les points ont la même vitesse ; rotation : cercles centrés sur l’axe |
+| Vitesse, accélération | $v = \dfrac{\Delta x}{\Delta t}$ (m·s⁻¹) ; $a = \dfrac{\Delta v}{\Delta t}$ (m·s⁻²) |
+| Mouvement uniforme | $v$ constante : $x = x_0 + v\,t$ |
+| Uniformément varié | $a$ constante : $v = v_0 + a\,t$ ; $x = x_0 + v_0\,t + \dfrac{1}{2}\,a\,t^2$ |
+| Distance | aire sous la courbe $v(t)$ ; distance de freinage $\dfrac{v_0^2}{2a}$ |
+| Trapèze symétrique | $d = v_\text{max}\,(T - t_a)$ |
+| Rotation | $\omega = \dfrac{2\pi N}{60}$ ; nombre de tours $= \dfrac{\theta}{2\pi}$ ; $v = R\,\omega$ |
+| Rapport de transmission | $k = \dfrac{\omega_s}{\omega_e}$ ; engrenage $\dfrac{Z_1}{Z_2}$ (sens inverses) ; poulies $\dfrac{d_1}{d_2}$ (même sens) ; train : produit |
+| Rotation → translation | pignon-crémaillère et tambour : $v = R\,\omega$ ; vis-écrou : $v = p \times \dfrac{N}{60}$ |
+| Liaisons | encastrement $0$ ; pivot, glissière, hélicoïdale $1$ ; pivot glissant $2$ ; rotule, appui plan $3$ degrés de liberté |
+
+## Pourquoi ces formules ?
+
+- **La distance est une aire** : à vitesse constante, $d = v \times t$, l’aire d’un rectangle ; pendant un démarrage, c’est l’aire d’un triangle, $\dfrac{1}{2}\,a\,t^2$.
+- **$v = R\,\omega$** : en un tour, le point parcourt $2\pi R$ pendant que l’angle varie de $2\pi$.
+- **$k = \dfrac{Z_1}{Z_2}$** : au contact, les deux roues ont la même vitesse, $R_1\,\omega_1 = R_2\,\omega_2$, et le nombre de dents est proportionnel au rayon.
+- **Vis-écrou** : l’écrou avance d’un pas à chaque tour, et la vis fait $\dfrac{N}{60}$ tours par seconde.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Exploiter un profil de vitesse">
+
+Découper le graphique en rectangles et triangles, calculer leurs aires (distances), et lire les accélérations comme des pentes ($a = \dfrac{\Delta v}{\Delta t}$).
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une durée de déplacement en trapèze">
+
+Distance des phases d’accélération et de décélération ($\dfrac{1}{2}\,v_\text{max}\,t_a$ chacune), puis distance restante à parcourir à $v_\text{max}$, puis durée du palier ; enfin additionner les trois durées.
+
+</Bloc>
+
+<Bloc type="methode" titre="Remonter une chaîne de transmission">
+
+Partir de la fréquence de rotation du moteur, multiplier par le rapport de chaque étage, convertir en rad·s⁻¹, puis appliquer $v = R\,\omega$ ou $v = p \times \dfrac{N}{60}$ pour la sortie en translation.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier de convertir les km/h en m·s⁻¹ (diviser par $3,6$) ou les tr/min en rad·s⁻¹.
+- Utiliser le diamètre au lieu du rayon dans $v = R\,\omega$.
+- Inverser le rapport d’un engrenage : $k = \dfrac{Z_\text{menante}}{Z_\text{menée}}$, la petite roue menante fait tourner la grande plus lentement.
+- Additionner les rapports d’un train au lieu de les multiplier.
+- Oublier que deux roues dentées en contact tournent en sens inverses.
+- Calculer une distance avec $v_\text{max} \times T$ sans retirer les phases d’accélération et de décélération.
+- Utiliser $\omega$ en rad·s⁻¹ avec le pas d’une vis : il faut des tours par seconde.
+
+</Bloc>

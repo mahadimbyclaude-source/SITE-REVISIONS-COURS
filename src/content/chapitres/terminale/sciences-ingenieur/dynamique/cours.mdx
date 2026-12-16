@@ -1,0 +1,167 @@
+---
+titre: Dynamique des solides
+ordre: 1
+description: Principe fondamental de la dynamique en translation et en rotation autour d’un axe fixe, moment d’inertie, énergie cinétique, théorème de l’énergie cinétique, puissance et couple, inertie équivalente ramenée sur l’arbre moteur, dimensionnement d’un moteur selon les phases du mouvement.
+---
+
+import SchemaForcesVehicule from '../../../../../components/schemas/dynamique/ForcesVehicule.astro';
+import SchemaTreuil from '../../../../../components/schemas/dynamique/Treuil.astro';
+import SchemaPhasesCouple from '../../../../../components/schemas/dynamique/PhasesCouple.astro';
+
+{/*
+  Chapitre Dynamique des solides (Terminale, spécialité sciences de l'ingénieur).
+  Plan : PFD en translation, PFD en rotation (moment d'inertie), énergie cinétique et théorème
+  de l'énergie cinétique, puissance, inertie équivalente, dimensionnement d'un moteur.
+  Notations : m masse, a accélération, J moment d'inertie, ω vitesse angulaire, α = dω/dt
+  accélération angulaire, C couple, E_c énergie cinétique, k rapport de réduction, g = 9,81.
+*/}
+
+En Première, on a décrit les mouvements (cinématique) et étudié les solides **à l’équilibre** (statique). La **dynamique** relie les mouvements à leurs causes : quel effort faut-il pour accélérer un véhicule, lever une charge ou lancer une machine ? C’est la question que se pose l’ingénieur qui doit **choisir un moteur** : assez puissant pour les phases d’accélération, sans être surdimensionné.
+
+## Le principe fondamental de la dynamique en translation
+
+<Bloc type="propriete" titre="PFD en translation rectiligne">
+
+Pour un solide de masse $m$ en translation rectiligne, d’accélération $a$, la somme des forces extérieures projetées sur l’axe du mouvement vérifie
+
+$$
+\sum F_\text{ext} = m\,a.
+$$
+
+Si $a = 0$ (mouvement uniforme ou repos), on retrouve le principe fondamental de la statique.
+
+</Bloc>
+
+<SchemaForcesVehicule />
+
+<Bloc type="exemple" titre="La voiture qui accélère">
+
+Une voiture de $1\,200$ kg passe de $0$ à $100$ km/h en $10$ s, avec une accélération supposée constante, en subissant des résistances (roulement, air) de $400$ N en moyenne. $a = \dfrac{27,8}{10} = 2,78$ m·s⁻², et le PFD donne $F_\text{motrice} - 400 = 1\,200 \times 2,78$, d’où $F_\text{motrice} \approx 3\,730$ N.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La cabine d’ascenseur">
+
+Une cabine de $900$ kg (passagers compris) démarre vers le haut avec une accélération de $1,2$ m·s⁻². Le câble exerce une tension $T$ vers le haut, le poids $m\,g$ vers le bas : $T - m\,g = m\,a$, d’où $T = m\,(g + a) = 900 \times 11,01 \approx 9\,910$ N, plus que le poids ($8\,830$ N).
+
+</Bloc>
+
+## Le principe fondamental de la dynamique en rotation
+
+<Bloc type="definition" titre="Moment d’inertie">
+
+Le **moment d’inertie** $J$ d’un solide par rapport à un axe mesure sa résistance à la mise en rotation autour de cet axe ; il s’exprime en kg·m². Il dépend de la masse **et de sa répartition** : plus la masse est loin de l’axe, plus $J$ est grand.
+
+- Cylindre plein (disque) de masse $m$ et de rayon $R$ : $J = \dfrac{1}{2}\,m\,R^2$.
+- Anneau mince (toute la masse à la distance $R$) : $J = m\,R^2$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="PFD en rotation autour d’un axe fixe">
+
+Pour un solide en rotation autour d’un axe fixe, de moment d’inertie $J$, d’accélération angulaire $\alpha = \dfrac{\mathrm{d}\omega}{\mathrm{d}t}$ (en rad·s⁻²), la somme des couples (moments) extérieurs autour de l’axe vérifie
+
+$$
+\sum C_\text{ext} = J\,\alpha.
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="La meule">
+
+Une meule de moment d’inertie $J = 0,05$ kg·m² atteint $3\,000$ tr/min ($314$ rad·s⁻¹) en $2$ s. $\alpha = \dfrac{314}{2} = 157$ rad·s⁻², donc le couple d’accélération vaut $J\,\alpha \approx 7,9$ N·m. Si un frottement de $0,5$ N·m s’oppose à la rotation, le moteur doit fournir $C_m = 7,9 + 0,5 = 8,4$ N·m.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Dans les formules de dynamique, la vitesse angulaire s’exprime **en rad·s⁻¹** : $\omega = \dfrac{2\pi N}{60}$ avec $N$ en tr/min.
+
+</Bloc>
+
+## Énergie cinétique et puissance
+
+<Bloc type="definition" titre="Énergie cinétique">
+
+$$
+E_c = \frac{1}{2}\,m\,v^2 \ \text{(translation)}, \qquad E_c = \frac{1}{2}\,J\,\omega^2 \ \text{(rotation autour d’un axe fixe)}.
+$$
+
+L’énergie cinétique d’un système est la somme de celles de ses solides.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Théorème de l’énergie cinétique">
+
+Entre deux instants, la variation de l’énergie cinétique d’un système est égale à la somme des travaux des forces (et des couples) qui s’exercent sur lui : $\Delta E_c = \sum W$. En termes de puissance : $\dfrac{\mathrm{d}E_c}{\mathrm{d}t} = \sum P$, avec $P = F\,v$ en translation et $P = C\,\omega$ en rotation.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le volant d’inertie">
+
+Un volant d’inertie de $J = 0,4$ kg·m² tournant à $3\,000$ tr/min stocke $E_c = \dfrac{1}{2} \times 0,4 \times 314^2 \approx 19,7$ kJ, autant qu’une voiture d’une tonne roulant à $23$ km/h.
+
+</Bloc>
+
+## L’inertie équivalente
+
+<SchemaTreuil />
+
+<Bloc type="propriete" titre="Inertie ramenée sur l’arbre moteur">
+
+Un moteur (inertie $J_m$, vitesse $\omega_m$) entraîne, par un réducteur de rapport $k = \dfrac{\omega_t}{\omega_m}$, un tambour (inertie $J_t$, rayon $r$) qui lève une charge de masse $m$ à la vitesse $v = r\,\omega_t = k\,r\,\omega_m$. L’énergie cinétique totale s’écrit
+
+$$
+E_c = \frac{1}{2}\,J_m\,\omega_m^2 + \frac{1}{2}\,J_t\,(k\,\omega_m)^2 + \frac{1}{2}\,m\,(k\,r\,\omega_m)^2 = \frac{1}{2}\,J_\text{éq}\,\omega_m^2,
+$$
+
+avec l’**inertie équivalente** ramenée sur l’arbre moteur
+
+$$
+J_\text{éq} = J_m + J_t\,k^2 + m\,(k\,r)^2.
+$$
+
+Tout se passe alors comme si le moteur entraînait un seul volant d’inertie $J_\text{éq}$ : $C_m - C_{r} = J_\text{éq}\,\alpha_m$, où $C_r$ est le couple résistant ramené sur l’arbre moteur.
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Le couple résistant ramené">
+
+En régime permanent, la puissance que le moteur fournit pour lever la charge vaut $m\,g\,v = m\,g\,k\,r\,\omega_m$ (sans pertes). Cette puissance s’écrit aussi $C_r\,\omega_m$ : on en déduit $C_r = m\,g\,k\,r$. Avec un réducteur de rendement $\eta$, le moteur doit fournir davantage : $C_r = \dfrac{m\,g\,k\,r}{\eta}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le treuil">
+
+Moteur $J_m = 0,01$ kg·m², réducteur $k = \dfrac{1}{20}$, tambour $J_t = 0,2$ kg·m² de rayon $r = 0,1$ m, charge $m = 200$ kg. $J_\text{éq} = 0,01 + 0,2 \times \dfrac{1}{400} + 200 \times 0,005^2 = 0,0155$ kg·m² : la charge de $200$ kg ne « pèse » que $0,005$ kg·m² côté moteur, grâce au réducteur. Le couple résistant vaut $C_r = 200 \times 9,81 \times 0,005 \approx 9,8$ N·m. Pour atteindre $1\,500$ tr/min ($157$ rad·s⁻¹) en $0,5$ s : $\alpha_m = 314$ rad·s⁻², donc $C_m = 0,0155 \times 314 + 9,8 \approx 14,7$ N·m.
+
+</Bloc>
+
+## Choisir un moteur
+
+<SchemaPhasesCouple />
+
+<Bloc type="methode" titre="Dimensionner un moteur">
+
+1. Découper le cycle en phases (accélération, vitesse constante, décélération) à partir du profil de vitesse.
+2. Calculer l’inertie équivalente et le couple résistant ramenés sur l’arbre moteur.
+3. Pour chaque phase, appliquer $C_m = J_\text{éq}\,\alpha_m + C_r$ : le couple est maximal pendant l’accélération.
+4. Calculer la puissance maximale $C_m\,\omega_m$ (en fin d’accélération) et la puissance en régime permanent $C_r\,\omega_m$.
+5. Choisir un moteur dont le couple et la puissance nominaux couvrent le régime permanent, et qui supporte la pointe d’accélération.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour le treuil, la puissance vaut $14,7 \times 157 \approx 2\,300$ W en fin d’accélération, et $9,8 \times 157 \approx 1\,540$ W à vitesse constante (on retrouve $m\,g\,v = 200 \times 9,81 \times 0,785$).
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Le PFD se projette sur l’axe du mouvement, avec un sens positif choisi une fois pour toutes.
+- $J$ dépend de la répartition de la masse : à masse égale, un anneau a deux fois plus d’inertie qu’un disque.
+- Un réducteur multiplie l’inertie de la charge par $k^2$ (très petit), mais le couple résistant seulement par $k$.
+- Pendant une décélération, $\alpha_m < 0$ : le couple moteur peut devenir négatif (le moteur freine).
+
+</Bloc>

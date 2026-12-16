@@ -1,0 +1,114 @@
+---
+titre: Étudier la dynamique d’un système électrique
+ordre: 17
+description: Intensité et débit de charges, condensateur et capacité, modèle du circuit RC série, charge et décharge d’un condensateur, temps caractéristique, capteurs capacitifs.
+---
+
+import SchemaCondensateur from '../../../../../components/schemas/circuit-rc/Condensateur.astro';
+import SchemaCircuitRC from '../../../../../components/schemas/circuit-rc/CircuitRC.astro';
+import SchemaChargeRC from '../../../../../components/schemas/circuit-rc/ChargeRC.astro';
+
+{/*
+  Chapitre Circuit RC (Terminale).
+  Plan : intensité, condensateur, circuit RC (charge, décharge), temps caractéristique, capteurs capacitifs.
+*/}
+
+Les circuits électriques ne réagissent pas instantanément : un condensateur met un certain temps à se charger. Ce chapitre modélise ce régime transitoire par une équation différentielle, comme on l’a fait pour la loi de Newton du refroidissement ou la décroissance radioactive.
+
+## Intensité et condensateur
+
+<Bloc type="definition" titre="Intensité, débit de charges">
+
+L’intensité du courant est le débit de charges électriques à travers une section du circuit :
+
+$$
+i = \frac{\mathrm{d}q}{\mathrm{d}t}, \qquad i \text{ en ampères (A)}, \ q \text{ en coulombs (C)}.
+$$
+
+</Bloc>
+
+<SchemaCondensateur />
+
+<Bloc type="definition" titre="Condensateur et capacité">
+
+Un **condensateur** est formé de deux armatures conductrices séparées par un isolant. La charge $q$ de son armature A est proportionnelle à la tension à ses bornes :
+
+$$
+q = C\,u_C,
+$$
+
+où $C$ est la **capacité**, en farads (F). En pratique, on utilise le µF ou le nF.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Intensité et tension aux bornes d’un condensateur">
+
+En convention récepteur, $i = \dfrac{\mathrm{d}q}{\mathrm{d}t} = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$. La tension aux bornes d’un condensateur ne peut donc pas varier brutalement (cela demanderait un courant infini) : elle est **continue**.
+
+</Bloc>
+
+## Le circuit RC série
+
+<SchemaCircuitRC />
+
+<Bloc type="propriete" titre="Charge d’un condensateur">
+
+On ferme K à $t = 0$, le condensateur étant déchargé. La loi des mailles donne $R\,C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E$, dont la solution est
+
+$$
+u_C(t) = E\left(1 - \mathrm{e}^{-\frac{t}{\tau}}\right), \qquad \tau = R\,C.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Résolution de l’équation">
+
+L’équation s’écrit $\dfrac{\mathrm{d}u_C}{\mathrm{d}t} = -\dfrac{1}{\tau}\,u_C + \dfrac{E}{\tau}$, du type $y' = a\,y + b$. Ses solutions sont $u_C(t) = K\,\mathrm{e}^{-\frac{t}{\tau}} + E$. Comme $u_C(0) = 0$ (continuité de la tension), $K = -E$.
+
+</Bloc>
+
+<SchemaChargeRC />
+
+<Bloc type="propriete" titre="Temps caractéristique">
+
+Le **temps caractéristique** $\tau = R\,C$ (en secondes) mesure la durée de la charge :
+
+- à $t = \tau$, $u_C = E\,(1 - \mathrm{e}^{-1}) \approx 0,63\,E$ ;
+- la tangente à l’origine coupe l’asymptote $u_C = E$ à $t = \tau$ ;
+- au bout de $5\tau$, on considère la charge terminée ($u_C > 0,99\,E$).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Décharge">
+
+Si le condensateur, chargé sous la tension $E$, se décharge dans la résistance ($E$ remplacé par un fil), $R\,C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = 0$ et $u_C(t) = E\,\mathrm{e}^{-\frac{t}{\tau}}$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Énergie stockée">
+
+Un condensateur de capacité $C$ chargé sous la tension $u$ stocke l’énergie $\mathcal E = \tfrac12\,C\,u^2$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec $R = 10$ kΩ et $C = 100$ µF, $\tau = 1,0$ s ; sous $E = 5,0$ V, le condensateur atteint $3,2$ V au bout d’une seconde et est chargé en $5$ s environ. Il stocke alors $1,25 \times 10^{-3}$ J.
+
+</Bloc>
+
+## Les capteurs capacitifs
+
+<Bloc type="remarque">
+
+La capacité d’un condensateur plan, $C = \dfrac{\varepsilon\,S}{e}$, dépend de la surface en regard, de l’écartement et de l’isolant. Un capteur capacitif traduit une grandeur physique en variation de capacité : écran tactile (le doigt modifie la capacité locale), capteur d’humidité (l’isolant absorbe l’eau), microphone (la membrane fait varier l’écartement), accéléromètre de smartphone. On mesure souvent cette capacité par le temps caractéristique d’un circuit RC.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- $\tau = R\,C$ s’exprime en secondes si $R$ est en ohms et $C$ en farads : attention aux préfixes (k, µ, n).
+- La tension aux bornes d’un condensateur est continue, mais l’intensité peut être discontinue (elle saute de $0$ à $\dfrac{E}{R}$ à la fermeture de K).
+- À la fin de la charge, $i = 0$ : en régime permanent, un condensateur se comporte comme un interrupteur ouvert.
+
+</Bloc>

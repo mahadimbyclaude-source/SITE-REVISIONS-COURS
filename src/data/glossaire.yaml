@@ -1016,6 +1016,460 @@
   formule: 'P \times V = \text{constante}'
   chapitre: premiere/physique-chimie/fluides-au-repos
 
+# ======================= PHYSIQUE-CHIMIE — TERMINALE =========================
+
+- id: acide-base-bronsted
+  terme: Acide et base de Brønsted
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [acide de Brønsted, base de Brønsted, couple acide-base, espèce amphotère, ampholyte]
+  definition: >-
+    Un **acide** est une espèce capable de céder un ion hydrogène $\mathrm{H^+}$, une
+    **base** une espèce capable d’en capter un. Un acide et sa base conjuguée forment un
+    couple acide-base ; une réaction acide-base est un transfert d’ion $\mathrm{H^+}$.
+  formule: '\text{acide} = \text{base} + \mathrm{H^+}'
+  chapitre: terminale/physique-chimie/acides-et-bases
+
+- id: ph
+  terme: pH d’une solution aqueuse
+  symbole: '\mathrm{pH}'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [pH, potentiel hydrogène]
+  definition: >-
+    Grandeur sans unité qui mesure l’acidité d’une solution diluée, à partir de la
+    concentration en ions oxonium (en mol·L⁻¹, divisée par $c^\circ = 1$ mol·L⁻¹). À
+    25 °C, une solution est acide si $\mathrm{pH} < 7$, basique si $\mathrm{pH} > 7$.
+  formule: '\mathrm{pH} = -\log\dfrac{[\mathrm{H_3O^+}]}{c^\circ} \qquad [\mathrm{H_3O^+}] = c^\circ \times 10^{-\mathrm{pH}}'
+  chapitre: terminale/physique-chimie/acides-et-bases
+
+- id: kohlrausch
+  terme: Loi de Kohlrausch
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [conductivité, conductimétrie, conductivité molaire ionique]
+  unite: '\text{S·m}^{-1}'
+  definition: >-
+    La conductivité $\sigma$ d’une solution ionique diluée est la somme des contributions de
+    chaque ion : produit de sa conductivité molaire ionique $\lambda_i$ par sa concentration
+    (en mol·m⁻³). Elle est donc proportionnelle à la concentration d’un soluté.
+  formule: '\sigma = \sum_i \lambda_i\,[X_i]'
+  chapitre: terminale/physique-chimie/methodes-physiques-d-analyse
+
+- id: gaz-parfait
+  terme: Gaz parfait
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [équation d’état des gaz parfaits, loi des gaz parfaits, pV = nRT, constante des gaz parfaits]
+  definition: >-
+    Modèle d’un gaz à basse pression, dont les molécules n’interagissent pas. Il relie
+    pression $p$ (Pa), volume $V$ (m³), quantité de matière $n$ (mol) et température $T$
+    (K), avec $R = 8,314$ J·mol⁻¹·K⁻¹.
+  formule: 'p\,V = n\,R\,T'
+  chapitre: terminale/physique-chimie/methodes-physiques-d-analyse
+
+- id: equivalence
+  terme: Équivalence d’un titrage
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [titrage pH-métrique, titrage conductimétrique]
+  definition: >-
+    État du système où les réactifs titré et titrant ont été introduits dans les proportions
+    stœchiométriques ; le réactif limitant change. Pour une réaction
+    $a\,\mathrm{A} + b\,\mathrm{B} \to \ldots$, on a à l’équivalence :
+  formule: '\dfrac{n_\mathrm{A}}{a} = \dfrac{c_\mathrm{B}\,V_E}{b}'
+  chapitre: terminale/physique-chimie/titrages
+
+- id: vitesse-volumique
+  terme: Vitesse volumique
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [vitesse de disparition, vitesse d’apparition, vitesse de réaction]
+  unite: '\text{mol·L}^{-1}\text{·s}^{-1}'
+  definition: >-
+    Vitesse de disparition d’un réactif ou d’apparition d’un produit, rapportée au volume :
+    dérivée de sa concentration par rapport au temps (au signe près pour un réactif). Elle
+    se lit comme le coefficient directeur de la tangente à la courbe $[X](t)$.
+  formule: 'v_{\text{disp}}(\mathrm{R}) = -\dfrac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t} \qquad v_{\text{app}}(\mathrm{P}) = \dfrac{\mathrm{d}[\mathrm{P}]}{\mathrm{d}t}'
+  chapitre: terminale/physique-chimie/cinetique-chimique
+
+- id: temps-demi-reaction
+  terme: Temps de demi-réaction
+  symbole: 't_{\frac{1}{2}}'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [demi-réaction]
+  definition: >-
+    Durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale. Pour une
+    loi de vitesse d’ordre 1, il ne dépend pas de la concentration initiale.
+  formule: 'x(t_{\frac{1}{2}}) = \dfrac{x_\text{f}}{2}'
+  chapitre: terminale/physique-chimie/cinetique-chimique
+
+- id: catalyseur
+  terme: Catalyseur
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [catalyse, facteur cinétique, enzyme]
+  definition: >-
+    Espèce qui accélère une transformation sans figurer dans l’équation de la réaction : il
+    est consommé puis régénéré. Avec la température et les concentrations, c’est un
+    **facteur cinétique**.
+  chapitre: terminale/physique-chimie/cinetique-chimique
+
+- id: ordre-1
+  terme: Loi de vitesse d’ordre 1
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [ordre 1, constante de vitesse]
+  definition: >-
+    La vitesse de disparition d’un réactif est proportionnelle à sa concentration ; sa
+    concentration décroît alors exponentiellement.
+  formule: '-\dfrac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t} = k\,[\mathrm{R}] \qquad [\mathrm{R}](t) = [\mathrm{R}]_0\,\mathrm{e}^{-k t}'
+  chapitre: terminale/physique-chimie/cinetique-chimique
+
+- id: decroissance-radioactive
+  terme: Loi de décroissance radioactive
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [radioactivité, constante radioactive, demi-vie, période radioactive]
+  definition: >-
+    Le nombre de noyaux radioactifs d’un échantillon décroît exponentiellement, avec une
+    constante radioactive $\lambda$ (s⁻¹). La **demi-vie** $t_{\frac{1}{2}}$ est la durée au bout
+    de laquelle la moitié des noyaux s’est désintégrée.
+  formule: 'N(t) = N_0\,\mathrm{e}^{-\lambda t} \qquad t_{\frac{1}{2}} = \dfrac{\ln 2}{\lambda}'
+  chapitre: terminale/physique-chimie/transformations-nucleaires
+
+- id: activite
+  terme: Activité d’un échantillon radioactif
+  symbole: A
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [activité, becquerel, Bq]
+  unite: '\text{Bq}'
+  definition: >-
+    Nombre de désintégrations par seconde, en becquerels. Elle est proportionnelle au nombre
+    de noyaux radioactifs et décroît donc avec la même demi-vie.
+  formule: 'A(t) = -\dfrac{\mathrm{d}N}{\mathrm{d}t} = \lambda\,N(t)'
+  chapitre: terminale/physique-chimie/transformations-nucleaires
+
+- id: quotient-reaction
+  terme: Quotient de réaction
+  symbole: 'Q_r'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Qr, quotient de réaction]
+  definition: >-
+    Grandeur sans unité qui caractérise l’état d’un système : produit des concentrations des
+    produits sur celui des réactifs (divisées par $c^\circ$), élevées à leurs nombres
+    stœchiométriques ; le solvant et les solides n’y figurent pas. Pour
+    $a\,\mathrm{A} + b\,\mathrm{B} = c\,\mathrm{C} + d\,\mathrm{D}$ :
+  formule: 'Q_r = \dfrac{[\mathrm{C}]^c\,[\mathrm{D}]^d}{[\mathrm{A}]^a\,[\mathrm{B}]^b}'
+  chapitre: terminale/physique-chimie/sens-d-evolution-et-piles
+
+- id: constante-equilibre
+  terme: Constante d’équilibre
+  symbole: 'K'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [K, critère d’évolution spontanée, sens d’évolution, état d’équilibre]
+  definition: >-
+    Valeur du quotient de réaction à l’équilibre ; elle ne dépend que de la température. Un
+    système évolue spontanément dans le sens direct si $Q_r < K$, dans le sens inverse si
+    $Q_r > K$, et il est à l’équilibre si $Q_r = K$.
+  formule: 'K = Q_{r,\text{éq}}'
+  chapitre: terminale/physique-chimie/sens-d-evolution-et-piles
+
+- id: taux-avancement
+  terme: Taux d’avancement final
+  symbole: '\tau'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [taux d’avancement, transformation non totale]
+  definition: >-
+    Rapport de l’avancement final à l’avancement maximal. Si $\tau = 1$, la transformation
+    est totale ; si $\tau < 1$, elle aboutit à un équilibre.
+  formule: '\tau = \dfrac{x_\text{f}}{x_\text{max}}'
+  chapitre: terminale/physique-chimie/sens-d-evolution-et-piles
+
+- id: capacite-pile
+  terme: Capacité d’une pile
+  symbole: 'Q'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [constante de Faraday, Faraday, charge électrique débitée, pile]
+  unite: '\text{C}'
+  definition: >-
+    Charge électrique maximale qu’une pile peut débiter, ou charge mise en jeu dans une
+    électrolyse : $n(e^-)$ électrons échangés portent la charge $n(e^-)\,F$, avec la
+    constante de Faraday $F = 9,65 \times 10^{4}$ C·mol⁻¹.
+  formule: 'Q = I\,\Delta t = n(e^-)\,F'
+  chapitre: terminale/physique-chimie/sens-d-evolution-et-piles
+
+- id: ka-pka
+  terme: Constante d’acidité et pKa
+  symbole: 'K_A'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Ka, pKa, constante d’acidité, diagramme de prédominance, force d’un acide]
+  definition: >-
+    Constante d’équilibre de la réaction d’un acide avec l’eau. Plus $K_A$ est grand (plus
+    le $\mathrm{p}K_A$ est petit), plus l’acide est fort. L’acide prédomine si
+    $\mathrm{pH} < \mathrm{p}K_A$, la base si $\mathrm{pH} > \mathrm{p}K_A$.
+  formule: 'K_A = \dfrac{[\mathrm{A^-}]\,[\mathrm{H_3O^+}]}{[\mathrm{AH}]\,c^\circ} \qquad \mathrm{pH} = \mathrm{p}K_A + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}'
+  chapitre: terminale/physique-chimie/force-des-acides-et-des-bases
+
+- id: produit-ionique-eau
+  terme: Produit ionique de l’eau
+  symbole: 'K_e'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Ke, autoprotolyse de l’eau]
+  definition: >-
+    Constante d’équilibre de l’autoprotolyse de l’eau ; elle vaut $10^{-14}$ à 25 °C. Elle
+    permet de calculer $[\mathrm{H_3O^+}]$ dans une solution basique.
+  formule: 'K_e = \dfrac{[\mathrm{H_3O^+}]\,[\mathrm{HO^-}]}{(c^\circ)^2} = 10^{-14}'
+  chapitre: terminale/physique-chimie/force-des-acides-et-des-bases
+
+- id: electrolyse
+  terme: Électrolyse
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [électrolyseur, transformation forcée, accumulateur]
+  definition: >-
+    Transformation forcée par un générateur, dans le sens inverse du sens d’évolution
+    spontanée : oxydation à l’anode (reliée à la borne +), réduction à la cathode (reliée à
+    la borne −). Elle convertit de l’énergie électrique en énergie chimique.
+  chapitre: terminale/physique-chimie/electrolyse
+
+- id: rendement-synthese
+  terme: Rendement d’une synthèse
+  symbole: '\eta'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [rendement, rendement global, économie d’atomes]
+  definition: >-
+    Rapport de la quantité de produit obtenue à la quantité maximale attendue (calculée avec
+    le réactif limitant). Pour plusieurs étapes successives, les rendements se multiplient.
+  formule: '\eta = \dfrac{n_\text{obtenu}}{n_\text{max}}'
+  chapitre: terminale/physique-chimie/synthese-organique
+
+- id: vecteur-acceleration
+  terme: Vecteur accélération
+  symbole: '\vec a'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [accélération, vecteur vitesse, vecteur position]
+  unite: '\text{m·s}^{-2}'
+  definition: >-
+    Dérivée du vecteur vitesse par rapport au temps, lui-même dérivée du vecteur position.
+  formule: '\vec v = \dfrac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t} \qquad \vec a = \dfrac{\mathrm{d}\vec v}{\mathrm{d}t}'
+  chapitre: terminale/physique-chimie/decrire-un-mouvement
+
+- id: repere-frenet
+  terme: Repère de Frenet
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Frenet, accélération normale, accélération tangentielle, mouvement circulaire]
+  definition: >-
+    Repère mobile lié au point, de vecteurs unitaires $\vec t$ (tangent, dans le sens du
+    mouvement) et $\vec n$ (normal, vers le centre). Pour un mouvement circulaire de rayon
+    $R$ :
+  formule: '\vec a = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec t + \dfrac{v^2}{R}\,\vec n'
+  chapitre: terminale/physique-chimie/decrire-un-mouvement
+
+- id: champ-electrique-uniforme
+  terme: Champ électrique uniforme
+  symbole: '\vec E'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [condensateur plan, force électrique, déviation d’une particule]
+  unite: '\text{V·m}^{-1}'
+  definition: >-
+    Champ de même direction, sens et valeur en tout point, par exemple entre deux plaques
+    parallèles distantes de $d$ soumises à une tension $U$. Une particule de charge $q$ y
+    subit une force constante $q\,\vec E$.
+  formule: 'E = \dfrac{U}{d} \qquad \vec F = q\,\vec E'
+  chapitre: terminale/physique-chimie/mouvement-dans-un-champ-uniforme
+
+- id: kepler
+  terme: Lois de Kepler
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [troisième loi de Kepler, loi des aires, orbite elliptique, période de révolution]
+  definition: >-
+    Les planètes décrivent des ellipses dont le Soleil est un foyer ; le segment
+    Soleil-planète balaie des aires égales en des durées égales ; le carré de la période est
+    proportionnel au cube du demi-grand axe, avec la même constante pour tous les corps
+    tournant autour d’un même astre de masse $M$.
+  formule: '\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G\,M}'
+  chapitre: terminale/physique-chimie/satellites-et-planetes
+
+- id: poussee-archimede
+  terme: Poussée d’Archimède
+  symbole: '\Pi'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Archimède, flottaison]
+  unite: '\text{N}'
+  definition: >-
+    Force verticale, vers le haut, exercée par un fluide sur un corps immergé ; sa valeur est
+    égale au poids du fluide déplacé.
+  formule: '\Pi = \rho_\text{fluide}\,V_\text{immergé}\,g'
+  chapitre: terminale/physique-chimie/mecanique-des-fluides
+
+- id: debit-volumique
+  terme: Débit volumique
+  symbole: 'Q'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [débit, conservation du débit]
+  unite: '\text{m}^3\text{·s}^{-1}'
+  definition: >-
+    Volume de fluide qui traverse une section par unité de temps. Pour un fluide
+    incompressible en écoulement permanent, il se conserve le long d’une conduite.
+  formule: 'Q = S\,v \qquad S_1\,v_1 = S_2\,v_2'
+  chapitre: terminale/physique-chimie/mecanique-des-fluides
+
+- id: bernoulli
+  terme: Relation de Bernoulli
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Bernoulli, effet Venturi, Venturi, formule de Torricelli, Torricelli]
+  definition: >-
+    Pour un fluide parfait et incompressible en écoulement permanent, le long d’une ligne de
+    courant, la quantité suivante est constante. Conséquences : effet Venturi (la pression
+    baisse là où la vitesse augmente), formule de Torricelli $v = \sqrt{2\,g\,h}$.
+  formule: 'p + \tfrac12\,\rho\,v^2 + \rho\,g\,z = \text{constante}'
+  chapitre: terminale/physique-chimie/mecanique-des-fluides
+
+- id: premier-principe
+  terme: Premier principe de la thermodynamique
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [énergie interne, premier principe, capacité thermique, bilan d’énergie]
+  definition: >-
+    Pour un système fermé au repos, la variation d’énergie interne est la somme du travail
+    $W$ et du transfert thermique $Q$ reçus (comptés positivement s’ils sont reçus). Pour un
+    corps incompressible, $\Delta U = m\,c\,\Delta T$.
+  formule: '\Delta U = W + Q'
+  chapitre: terminale/physique-chimie/thermodynamique
+
+- id: resistance-thermique
+  terme: Flux et résistance thermiques
+  symbole: '\Phi'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [flux thermique, résistance thermique, conduction, conductivité thermique, loi de Newton du refroidissement]
+  unite: '\text{W}'
+  definition: >-
+    Le flux thermique est l’énergie transférée par unité de temps, du corps chaud vers le
+    corps froid. À travers une paroi d’épaisseur $e$, de surface $S$ et de conductivité
+    $\lambda$, il est inversement proportionnel à la résistance thermique.
+  formule: '\Phi = \dfrac{T_1 - T_2}{R_\text{th}} \qquad R_\text{th} = \dfrac{e}{\lambda\,S}'
+  chapitre: terminale/physique-chimie/thermodynamique
+
+- id: niveau-sonore
+  terme: Niveau d’intensité sonore
+  symbole: 'L'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [décibel, dB, intensité sonore, atténuation]
+  unite: '\text{dB}'
+  definition: >-
+    Grandeur logarithmique qui traduit l’intensité sonore $I$ (W·m⁻²), comparée au seuil
+    d’audibilité $I_0 = 10^{-12}$ W·m⁻². Doubler l’intensité ajoute 3 dB ; les intensités
+    de sources indépendantes s’additionnent, pas les niveaux.
+  formule: 'L = 10\log\dfrac{I}{I_0}'
+  chapitre: terminale/physique-chimie/phenomenes-ondulatoires
+
+- id: diffraction
+  terme: Diffraction
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [écart angulaire, tache centrale]
+  definition: >-
+    Changement de direction de propagation d’une onde qui rencontre une ouverture ou un
+    obstacle de taille $a$, marqué quand $a$ est de l’ordre de $\lambda$ ou plus petit. Le
+    demi-angle de la tache centrale, en radians, vaut :
+  formule: '\theta = \dfrac{\lambda}{a}'
+  chapitre: terminale/physique-chimie/phenomenes-ondulatoires
+
+- id: interferences
+  terme: Interférences
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [fentes d’Young, interfrange, différence de marche, sources cohérentes]
+  definition: >-
+    Superposition de deux ondes cohérentes : constructives si la différence de marche est un
+    multiple entier de $\lambda$, destructives si c’est un multiple demi-entier. Pour les
+    fentes d’Young (écart $b$, écran à $D$), l’interfrange vaut :
+  formule: 'i = \dfrac{\lambda\,D}{b}'
+  chapitre: terminale/physique-chimie/phenomenes-ondulatoires
+
+- id: effet-doppler
+  terme: Effet Doppler
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [Doppler, décalage Doppler, décalage vers le rouge]
+  definition: >-
+    Décalage entre la fréquence émise et la fréquence perçue quand la source et le récepteur
+    se déplacent l’un par rapport à l’autre : la fréquence perçue augmente s’ils se
+    rapprochent. Pour une vitesse $v$ petite devant la célérité $c$ :
+  formule: '\dfrac{\lvert \Delta f \rvert}{f} \approx \dfrac{v}{c}'
+  chapitre: terminale/physique-chimie/phenomenes-ondulatoires
+
+- id: grossissement-lunette
+  terme: Grossissement d’une lunette
+  symbole: 'G'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [lunette astronomique, lunette afocale, objectif, oculaire]
+  definition: >-
+    Rapport de l’angle $\alpha^\prime$ sous lequel on voit un astre dans la lunette à l’angle
+    $\alpha$ sous lequel on le voit à l’œil nu. Pour une lunette afocale, c’est le rapport
+    des distances focales de l’objectif et de l’oculaire.
+  formule: 'G = \dfrac{\alpha^\prime}{\alpha} = \dfrac{f_1^\prime}{f_2^\prime}'
+  chapitre: terminale/physique-chimie/lunette-et-photons
+
+- id: effet-photoelectrique
+  terme: Effet photoélectrique
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [travail d’extraction, fréquence seuil, cellule photovoltaïque, dualité onde-particule]
+  definition: >-
+    Émission d’électrons par un métal éclairé, qui n’a lieu que si l’énergie d’un photon
+    dépasse le travail d’extraction $W$ du métal ; l’excédent devient énergie cinétique.
+  formule: 'h\,\nu = W + E_{c,\text{max}} \qquad \nu_0 = \dfrac{W}{h}'
+  chapitre: terminale/physique-chimie/lunette-et-photons
+
+- id: capacite-condensateur
+  terme: Capacité d’un condensateur
+  symbole: 'C'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [condensateur, farad, capteur capacitif]
+  unite: '\text{F}'
+  definition: >-
+    Coefficient de proportionnalité entre la charge $q$ d’une armature et la tension $u_C$
+    aux bornes du condensateur. L’intensité est le débit de charges ; un condensateur chargé
+    stocke l’énergie $\tfrac12\,C\,u^2$.
+  formule: 'q = C\,u_C \qquad i = \dfrac{\mathrm{d}q}{\mathrm{d}t} = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}'
+  chapitre: terminale/physique-chimie/circuit-rc
+
+- id: temps-caracteristique-rc
+  terme: Temps caractéristique d’un circuit RC
+  symbole: '\tau'
+  categorie: physique-chimie
+  classe: terminale
+  aliases: [circuit RC, charge d’un condensateur, décharge d’un condensateur, constante de temps]
+  unite: '\text{s}'
+  definition: >-
+    Durée qui caractérise la charge ou la décharge d’un condensateur à travers une
+    résistance : à $t = \tau$, la charge atteint 63 % de sa valeur finale ; elle est
+    considérée comme terminée à $5\tau$.
+  formule: '\tau = R\,C \qquad u_C(t) = E\left(1 - \mathrm{e}^{-\frac{t}{\tau}}\right)'
+  chapitre: terminale/physique-chimie/circuit-rc
+
 # ============================ MATHS — PREMIÈRE ===============================
 
 # --- Second degré ---

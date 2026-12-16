@@ -4,8 +4,6 @@
 //   /premiere/maths/second-degre/fiche/                  Fiche de révision
 //   /premiere/maths/second-degre/exercices-application/  Exercices d'application
 //   /premiere/maths/second-degre/exos-controle/          Exos type contrôle
-//   /premiere/maths/second-degre/exos-bordel/            Exos bordel (chapitres mélangés), si le
-//                                                        chapitre est mobilisé par au moins un exo bordel
 //   /premiere/maths/second-degre/masochiste/             Masochiste (exos très difficiles), si le
 //                                                        chapitre a au moins un exo masochiste
 import type { GetStaticPaths } from 'astro';
@@ -59,6 +57,14 @@ const voisins = tous.filter((c) => c.classe === chapitre.classe && c.matiere ===
 const position = voisins.indexOf(chapitre);
 const precedent = voisins[position - 1];
 const suivant = voisins[position + 1];
+// Les liens vers les chapitres voisins restent sur le même onglet quand le voisin l'a
+// (ex. Exos type contrôle → Exos type contrôle du chapitre suivant), sinon ils mènent au cours.
+const ongletVoisin = (c: Chapitre) => (ongletsDuChapitre(c).some((o) => o.id === onglet.id) ? onglet : undefined);
+const urlVoisin = (c: Chapitre) => urlChapitre(c.classe, c.matiere, c.slug, ongletVoisin(c)?.id);
+const precisionVoisin = (c: Chapitre) => {
+  const o = ongletVoisin(c);
+  return o && o.id !== 'cours' ? ` · ${o.nom}` : '';
+};
 
 const classe = classeParSlug(chapitre.classe)!;
 const matiere = matiereParSlug(chapitre.matiere)!;
@@ -107,7 +113,6 @@ const icones = {
   fiche: 'fiche',
   application: 'application',
   controle: 'controle',
-  bordel: 'melange',
   masochiste: 'flamme',
 } as const;
 ---
@@ -181,9 +186,12 @@ const icones = {
     {
       onglet.id === 'fiche' &&
         (Contenu ? (
-          <article class="prose">
-            <Contenu components={{ Bloc, Terme }} />
-          </article>
+          <>
+            <BoutonPdf chapitre={chapitre} categorie="fiche" />
+            <article class="prose">
+              <Contenu components={{ Bloc, Terme }} />
+            </article>
+          </>
         ) : (
           <p class="vide">La fiche de révision de ce chapitre est en préparation.</p>
         ))
@@ -264,29 +272,6 @@ const icones = {
     }
 
     {
-      onglet.id === 'bordel' && (
-        <>
-          <div class="onglet-intro" data-pagefind-ignore>
-            <p>
-              <strong>Tout mélangé, comme le jour du contrôle.</strong> Chaque exercice croise plusieurs
-              chapitres : à toi de reconnaître, question après question, quel outil utiliser.
-            </p>
-            <p>Chronomètre-toi avec la durée estimée et rédige entièrement avant de regarder la correction.</p>
-          </div>
-          <div data-tri-racine>
-            <ProgressionExercices />
-            {chapitre.bordel.length > 1 && <TriExercices />}
-            <div class="exercices">
-              {chapitre.bordel.map((exo, i) => (
-                <Exercice exo={exo} numero={i + 1} chapitres={voisins} />
-              ))}
-            </div>
-          </div>
-        </>
-      )
-    }
-
-    {
       onglet.id === 'masochiste' && (
         <>
           <div class="onglet-intro" data-pagefind-ignore>
@@ -317,16 +302,16 @@ const icones = {
   <nav class="chapitres-voisins" aria-label="Chapitres voisins">
     {
       precedent && (
-        <a class="precedent" href={urlChapitre(precedent.classe, precedent.matiere, precedent.slug)}>
-          <span>← Chapitre précédent</span>
+        <a class="precedent" href={urlVoisin(precedent)}>
+          <span>← Chapitre précédent{precisionVoisin(precedent)}</span>
           {precedent.titre}
         </a>
       )
     }
     {
       suivant && (
-        <a class="suivant" href={urlChapitre(suivant.classe, suivant.matiere, suivant.slug)}>
-          <span>Chapitre suivant →</span>
+        <a class="suivant" href={urlVoisin(suivant)}>
+          <span>Chapitre suivant{precisionVoisin(suivant)} →</span>
           {suivant.titre}
         </a>
       )
@@ -334,4 +319,16 @@ const icones = {
   </nav>
 
   <SelectionGlossaire chapitre={chapitre.titre} />
+  <span
+    hidden
+    data-visite
+    data-titre={chapitre.titre}
+    data-onglet={onglet.nom}
+    data-lieu={`${classe.nom} · ${matiere.court}`}
+  ></span>
 </Base>
+
+<script>
+  import { enregistrerVisite } from '../../../../lib/progression';
+  enregistrerVisite();
+</script>

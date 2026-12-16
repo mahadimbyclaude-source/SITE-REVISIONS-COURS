@@ -1,0 +1,39 @@
+---
+titre: Fiche — Étudier la dynamique d’un système électrique
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Intensité | $i = \dfrac{\mathrm{d}q}{\mathrm{d}t}$ |
+| Condensateur | $q = C\,u_C$ ; $i = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$ |
+| Équation de charge | $R\,C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E$ |
+| Charge | $u_C(t) = E\left(1 - \mathrm{e}^{-\frac{t}{\tau}}\right)$ |
+| Décharge | $u_C(t) = E\,\mathrm{e}^{-\frac{t}{\tau}}$ |
+| Temps caractéristique | $\tau = R\,C$ ; $63$ % à $\tau$ ; charge finie à $5\tau$ |
+| Énergie stockée | $\mathcal E = \tfrac12\,C\,u^2$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Établir l’équation différentielle">
+
+Loi des mailles, $u_R = R\,i$, $i = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$ ; on obtient une équation en $u_C$ seule.
+
+</Bloc>
+
+<Bloc type="methode" titre="Déterminer τ sur un graphe">
+
+Lire la date où $u_C = 0,63\,E$ (charge) ou $0,37\,E$ (décharge), ou tracer la tangente à l’origine.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier de convertir µF et kΩ.
+- Croire que l’intensité est continue : seule $u_C$ l’est.
+- Confondre $0,63\,E$ (charge) et $0,37\,E$ (décharge).
+
+</Bloc>

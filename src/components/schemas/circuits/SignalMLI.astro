@@ -1,0 +1,51 @@
+---
+// Signal MLI : tension U = 12 V hachée avec un rapport cyclique α = 0,75 ; valeur moyenne 9 V.
+import Schema from '../../Schema.astro';
+
+const O = { x: 56, y: 196 };
+const kT = 104; // px par période
+const kU = 12; // px par volt
+const X = (p: number) => O.x + kT * p; // p en périodes
+const Y = (u: number) => O.y - kU * u;
+const alpha = 0.75;
+const U = 12;
+const periodes = 3;
+let d = `M ${X(0)} ${Y(0)}`;
+for (let k = 0; k < periodes; k++) {
+  d += ` L ${X(k)} ${Y(U)} L ${X(k + alpha)} ${Y(U)} L ${X(k + alpha)} ${Y(0)} L ${X(k + 1)} ${Y(0)}`;
+}
+
+const legende = String.raw`Tension hachée par modulation de largeur d’impulsion : elle vaut $U = 12$ V pendant $t_h$, puis $0$ jusqu’à la fin de la période $T$. Avec le rapport cyclique $\alpha = \dfrac{t_h}{T} = 0,75$, la tension moyenne (en pointillés) vaut $U_\text{moy} = \alpha\,U = 9$ V.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Un signal rectangulaire : la tension vaut 12 volts pendant les trois quarts de chaque période, puis 0 volt. Trois périodes sont représentées. Une ligne pointillée horizontale à 9 volts indique la tension moyenne. Des flèches de cote indiquent la période T et la durée t h de l’état haut.">
+    <defs>
+      <marker id="cir-mli-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="cir-mli-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="420" y2={O.y} marker-end="url(#cir-mli-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="22" marker-end="url(#cir-mli-axe)"></line>
+    <text x="420" y={O.y + 20} font-size="12.5" text-anchor="end">t</text>
+    <text x={O.x + 8} y="28" font-size="12.5">u (V)</text>
+    {[U, U * alpha].map((u) => (
+      <g>
+        <line class="s-axe" x1={O.x - 5} y1={Y(u)} x2={O.x} y2={Y(u)}></line>
+        <text x={O.x - 9} y={Y(u) + 4} font-size="11" text-anchor="end" class="s-doux">{u}</text>
+      </g>
+    ))}
+    <path class="s-courbe" d={d}></path>
+    <line class="s-pointille" x1={O.x} y1={Y(U * alpha)} x2={X(periodes)} y2={Y(U * alpha)} style="stroke-width: 2px"></line>
+    <text x={X(periodes) + 4} y={Y(U * alpha) + 4} font-size="12"><tspan class="s-variable">U</tspan><tspan font-size="9" dy="3">moy</tspan></text>
+    <line class="s-axe" x1={X(1)} y1={Y(U) - 14} x2={X(1 + alpha)} y2={Y(U) - 14} marker-start="url(#cir-mli-cote)" marker-end="url(#cir-mli-cote)"></line>
+    <text x={X(1 + alpha / 2)} y={Y(U) - 20} font-size="12.5" text-anchor="middle"><tspan class="s-variable">t</tspan><tspan font-size="9.5" dy="3">h</tspan></text>
+    <line class="s-axe" x1={X(1)} y1={O.y + 16} x2={X(2)} y2={O.y + 16} marker-start="url(#cir-mli-cote)" marker-end="url(#cir-mli-cote)"></line>
+    <text x={X(1.5)} y={O.y + 32} font-size="12.5" text-anchor="middle" class="s-variable">T</text>
+    <line class="s-pointille" x1={X(1)} y1={O.y} x2={X(1)} y2={O.y + 20}></line>
+    <line class="s-pointille" x1={X(2)} y1={O.y} x2={X(2)} y2={O.y + 20}></line>
+  </svg>
+</Schema>

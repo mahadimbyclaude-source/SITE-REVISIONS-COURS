@@ -1,0 +1,118 @@
+---
+titre: Forcer le sens d’évolution d’un système
+ordre: 8
+description: Électrolyse, évolution forcée par un générateur, anode et cathode, quantité d’électricité et quantités de matière, électrolyse de l’eau, dépôts métalliques, accumulateurs, stockage et conversion de l’énergie chimique.
+---
+
+import SchemaSensForce from '../../../../../components/schemas/electrolyse/SensForce.astro';
+import SchemaElectrolyseur from '../../../../../components/schemas/electrolyse/Electrolyseur.astro';
+import SchemaCuivrage from '../../../../../components/schemas/electrolyse/Cuivrage.astro';
+
+{/*
+  Chapitre Forcer le sens d'évolution (Terminale) — électrolyse et accumulateurs.
+  Plan : évolution forcée, électrolyseur, Q = I Δt = n(e−) F, applications, accumulateurs, énergie.
+*/}
+
+Une pile fonctionne grâce à une transformation **spontanée**. Peut-on faire l’inverse, c’est-à-dire obliger un système à évoluer dans le sens où il ne va pas de lui-même ? Oui, en lui fournissant de l’énergie électrique : c’est l’**électrolyse**.
+
+## Évolution forcée
+
+<Bloc type="definition" titre="Électrolyse">
+
+Une **électrolyse** est une transformation forcée par un générateur électrique : le courant qu’il impose fait évoluer le système dans le sens inverse de son sens d’évolution spontanée. Le quotient de réaction $Q_r$ **s’éloigne** alors de $K$.
+
+</Bloc>
+
+<SchemaSensForce />
+
+<Bloc type="propriete" titre="Les électrodes d’un électrolyseur">
+
+- L’**anode** est le siège d’une **oxydation** ; elle est reliée au pôle $+$ du générateur.
+- La **cathode** est le siège d’une **réduction** ; elle est reliée au pôle $-$ du générateur.
+- Les électrons circulent dans les fils du pôle $-$ du générateur vers la cathode, et de l’anode vers le pôle $+$ ; dans la solution, ce sont les ions qui assurent le passage du courant.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Les définitions d’anode (oxydation) et de cathode (réduction) sont les mêmes que pour une pile, mais leurs polarités sont inversées : dans une pile, l’anode est le pôle $-$ ; dans un électrolyseur, elle est reliée au pôle $+$.
+
+</Bloc>
+
+## L’électrolyse de l’eau
+
+<SchemaElectrolyseur />
+
+<Bloc type="exemple">
+
+Avec des électrodes inertes dans une solution aqueuse acidifiée :
+
+- à la cathode : $\mathrm{2\,H^+ + 2\,e^- \longrightarrow H_2}$ ;
+- à l’anode : $\mathrm{2\,H_2O \longrightarrow O_2 + 4\,H^+ + 4\,e^-}$.
+
+Équation de l’électrolyse : $\mathrm{2\,H_2O \longrightarrow 2\,H_2 + O_2}$. C’est l’inverse de la combustion du dihydrogène, très favorable : sans générateur, l’eau ne se décompose pas.
+
+</Bloc>
+
+## Quantité d’électricité et quantité de matière
+
+<Bloc type="propriete" titre="Bilan électrique">
+
+Un courant d’intensité constante $I$ circulant pendant $\Delta t$ transporte la charge
+
+$$
+Q = I\,\Delta t = n(\mathrm{e^-})\,F,
+$$
+
+où $F = N_A\,e \approx 96\,500$ C·mol⁻¹ est la constante de Faraday. Les demi-équations relient $n(\mathrm{e^-})$ aux quantités de matière formées ou consommées.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une masse déposée">
+
+1. Calculer $Q = I\,\Delta t$, puis $n(\mathrm{e^-}) = \dfrac{Q}{F}$.
+2. Utiliser la demi-équation : par exemple $\mathrm{Cu^{2+} + 2\,e^- \longrightarrow Cu}$ donne $n(\mathrm{Cu}) = \dfrac{n(\mathrm{e^-})}{2}$.
+3. Conclure : $m = n \times M$, ou $V = n \times V_m$ pour un gaz.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un courant de $0,50$ A pendant $30$ min dans un électrolyseur à eau : $Q = 900$ C, $n(\mathrm{e^-}) \approx 9,3 \times 10^{-3}$ mol, donc $n(\mathrm{H_2}) \approx 4,7 \times 10^{-3}$ mol, soit $112$ mL de dihydrogène ($V_m = 24$ L·mol⁻¹), et deux fois moins de dioxygène.
+
+</Bloc>
+
+## Applications
+
+<SchemaCuivrage />
+
+<Bloc type="remarque" titre="L’électrolyse dans l’industrie">
+
+- **Dépôts métalliques** (galvanoplastie) : zingage de l’acier, chromage, argenture, dorure.
+- **Raffinage** : une anode de cuivre impur se dissout, du cuivre pur se dépose à la cathode.
+- **Production** de métaux (aluminium, zinc), du dichlore, de la soude, du dihydrogène « vert » à partir d’électricité renouvelable.
+
+</Bloc>
+
+## Accumulateurs et stockage de l’énergie
+
+<Bloc type="definition" titre="Accumulateur">
+
+Un **accumulateur** est une pile rechargeable : pendant la **décharge**, il fonctionne en pile (transformation spontanée) ; pendant la **charge**, un générateur force la transformation inverse (électrolyse). Exemples : accumulateur au plomb des voitures, batteries lithium-ion.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Conversion d’énergie">
+
+- Électrolyseur et accumulateur en charge : énergie électrique $\longrightarrow$ énergie chimique.
+- Pile, accumulateur en décharge, pile à combustible : énergie chimique $\longrightarrow$ énergie électrique.
+
+L’énergie électrique échangée sous la tension $U$ vaut $E = U\,Q = U\,I\,\Delta t$. Le **rendement** d’une conversion est le rapport de l’énergie utile à l’énergie reçue ; il est toujours inférieur à $1$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Stocker l’électricité sous forme de dihydrogène">
+
+Un électrolyseur fonctionnant sous $1,9$ V consomme $2 \times 96\,500 \times 1,9 \approx 3,7 \times 10^{5}$ J par mole de dihydrogène. Sa combustion n’en restitue que $2,86 \times 10^{5}$ J : le rendement de la conversion est d’environ $78$ %.
+
+</Bloc>

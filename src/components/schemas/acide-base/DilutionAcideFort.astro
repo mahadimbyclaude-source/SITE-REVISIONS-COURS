@@ -1,0 +1,43 @@
+---
+// pH d'une solution d'acide fort en fonction de sa concentration (échelle logarithmique) :
+// pH = −log c ; chaque dilution par 10 augmente le pH de 1.
+import Schema from '../../Schema.astro';
+
+const O = { x: 60, y: 200 };
+const kx = 72; // px par décade
+const ky = 28; // px par unité de pH
+const X = (e: number) => O.x + kx * (-1 - e); // e = log c, de −1 à −5
+const Y = (p: number) => O.y - ky * p;
+const points = [-1, -2, -3, -4, -5];
+
+const legende = String.raw`pH de solutions d’acide chlorhydrique (acide fort) de concentration $c$ de $10^{-1}$ à $10^{-5}$ mol·L⁻¹ : $\mathrm{pH} = -\log c$. Chaque dilution par $10$ (un pas vers la droite) augmente le pH de $1$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique du pH en fonction de la concentration, de 10 puissance moins 1 à 10 puissance moins 5 mole par litre, la concentration diminuant vers la droite. Les points sont alignés : pH 1, 2, 3, 4 et 5.">
+    <defs>
+      <marker id="ab-dil-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="430" y2={O.y} marker-end="url(#ab-dil-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="18" marker-end="url(#ab-dil-axe)"></line>
+    <text x={O.x + 8} y="26" font-size="12.5">pH</text>
+    <text x="430" y={O.y + 34} font-size="11.5" text-anchor="end">c (mol·L⁻¹)</text>
+    {[1, 2, 3, 4, 5, 6].map((p) => (
+      <g>
+        <line class="s-grille" x1={O.x} y1={Y(p)} x2="410" y2={Y(p)}></line>
+        <text x={O.x - 8} y={Y(p) + 4} font-size="11" text-anchor="end" class="s-doux">{p}</text>
+      </g>
+    ))}
+    <polyline class="s-courbe" points={points.map((e) => `${X(e)},${Y(-e)}`).join(' ')}></polyline>
+    {points.map((e) => (
+      <g>
+        <circle class="s-point" cx={X(e)} cy={Y(-e)} r="4"></circle>
+        <line class="s-axe" x1={X(e)} y1={O.y} x2={X(e)} y2={O.y + 5}></line>
+        <text x={X(e)} y={O.y + 18} font-size="11" text-anchor="middle">10<tspan font-size="8" dy="-5">{e}</tspan></text>
+      </g>
+    ))}
+    <text x={X(-2.5)} y={Y(3.6)} font-size="11" text-anchor="middle" class="s-doux">× 1/10 → pH + 1</text>
+  </svg>
+</Schema>

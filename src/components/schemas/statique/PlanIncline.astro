@@ -1,0 +1,50 @@
+---
+// Bloc immobile sur une rampe inclinée de 20° : poids P, réaction normale N et frottement T.
+// Le poids se décompose en P cos α (perpendiculaire à la rampe) et P sin α (parallèle).
+import Schema from '../../Schema.astro';
+
+const alpha = (20 * Math.PI) / 180;
+const O = { x: 36, y: 214 };
+const long = 370;
+const haut = { x: O.x + long, y: O.y - long * Math.tan(alpha) };
+const up = { x: Math.cos(alpha), y: -Math.sin(alpha) }; // vers le haut de la pente
+const n = { x: -Math.sin(alpha), y: -Math.cos(alpha) }; // perpendiculaire, vers l'extérieur
+const add = (P: { x: number; y: number }, v: { x: number; y: number }, l: number) => ({ x: P.x + l * v.x, y: P.y + l * v.y });
+const C = add(O, up, 215); // point de contact (milieu de la face inférieure)
+const G = add(C, n, 18);
+const L = 92; // longueur du poids
+const Pfin = { x: G.x, y: G.y + L };
+const Pn = add(G, n, -L * Math.cos(alpha));
+const Pt = add(G, up, -L * Math.sin(alpha));
+const Nfin = add(C, n, L * Math.cos(alpha));
+const Tdeb = add(C, up, 30);
+const Tfin = add(Tdeb, up, L * Math.sin(alpha));
+const deg = (-alpha * 180) / Math.PI;
+
+const legende = String.raw`Un bloc immobile sur une rampe inclinée d’un angle $\alpha$. Son poids $\vec{P}$ se décompose en une composante perpendiculaire à la rampe, $P\cos\alpha$, et une composante parallèle, $P\sin\alpha$ (en pointillés). La rampe exerce une action normale $N = P\cos\alpha$ et un frottement $T = P\sin\alpha$ vers le haut de la pente. Le bloc reste immobile tant que $T \leq f\,N$, c’est-à-dire $\tan\alpha \leq f$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une rampe montant vers la droite avec un angle alpha. Un bloc est posé dessus. De son centre part le poids P, vertical vers le bas, et ses deux composantes en pointillés : l’une perpendiculaire à la rampe, l’autre parallèle, vers le bas de la pente. Au contact, la réaction N est perpendiculaire à la rampe, vers l’extérieur, et le frottement T est parallèle à la rampe, vers le haut.">
+    <defs>
+      <marker id="sta-plan-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <polygon class="s-plan" points={`${O.x},${O.y} ${haut.x},${haut.y} ${haut.x},${O.y}`}></polygon>
+    <path class="s-axe" d={`M ${O.x + 52} ${O.y} A 52 52 0 0 0 ${O.x + 52 * Math.cos(alpha)} ${O.y - 52 * Math.sin(alpha)}`}></path>
+    <text x={O.x + 60} y={O.y - 6} font-size="14" class="s-variable">α</text>
+    <rect class="s-cadre" x={C.x - 34} y={C.y - 36} width="68" height="36" transform={`rotate(${deg} ${C.x} ${C.y})`}></rect>
+    <line class="s-pointille" x1={G.x} y1={G.y} x2={Pn.x} y2={Pn.y} marker-end="url(#sta-plan-fleche)"></line>
+    <line class="s-pointille" x1={G.x} y1={G.y} x2={Pt.x} y2={Pt.y} marker-end="url(#sta-plan-fleche)"></line>
+    <line class="s-fleche" x1={G.x} y1={G.y} x2={Pfin.x} y2={Pfin.y} marker-end="url(#sta-plan-fleche)" style="stroke-width: 3px"></line>
+    <text x={Pfin.x + 6} y={Pfin.y + 4} font-size="14" class="s-variable s-gras">P</text>
+    <line class="s-courbe-2" x1={C.x} y1={C.y} x2={Nfin.x} y2={Nfin.y} marker-end="url(#sta-plan-fleche)"></line>
+    <text x={Nfin.x - 18} y={Nfin.y + 2} font-size="14" class="s-variable s-gras">N</text>
+    <line class="s-courbe-2" x1={Tdeb.x} y1={Tdeb.y} x2={Tfin.x} y2={Tfin.y} marker-end="url(#sta-plan-fleche)"></line>
+    <text x={Tfin.x + 6} y={Tfin.y - 4} font-size="14" class="s-variable s-gras">T</text>
+    <circle class="s-point" cx={G.x} cy={G.y} r="3"></circle>
+    <text x={Pn.x + 6} y={Pn.y + 14} font-size="11.5" class="s-doux">P cos α</text>
+    <text x={Pt.x - 58} y={Pt.y + 4} font-size="11.5" class="s-doux">P sin α</text>
+  </svg>
+</Schema>

@@ -1,12 +1,12 @@
-// PDF des chapitres : un PDF du cours, et un PDF par catégorie d'exercices (application,
-// contrôle, masochiste). Ils sont générés par « npm run pdf » (scripts/generer-pdf.mjs) dans
+// PDF des chapitres : un PDF du cours, un de la fiche de révision, et un PDF par catégorie
+// d'exercices (application, contrôle, masochiste). Ils sont générés par « npm run pdf » (scripts/generer-pdf.mjs) dans
 // public/pdf/, qui écrit aussi le manifeste src/data/pdf.json (empreinte, nombre de pages).
 // Le build vérifie qu'ils sont à jour (scripts/verifier-pdf.mjs).
 import manifeste from '../data/pdf.json';
 import { ONGLETS } from './catalogue';
 
 export type CategorieExos = 'application' | 'controle' | 'masochiste';
-export type CategoriePdf = 'cours' | CategorieExos;
+export type CategoriePdf = 'cours' | 'fiche' | CategorieExos;
 
 const nomOnglet = (id: CategoriePdf) => ONGLETS.find((o) => o.id === id)!.nom;
 
@@ -16,6 +16,11 @@ export const CATEGORIES_PDF: Record<CategoriePdf, { nom: string; fichier: string
     nom: nomOnglet('cours'),
     fichier: 'cours',
     consigne: '',
+  },
+  fiche: {
+    nom: nomOnglet('fiche'),
+    fichier: 'fiche',
+    consigne: 'L’essentiel du chapitre, à connaître par cœur.',
   },
   application: {
     nom: nomOnglet('application'),

@@ -1,0 +1,52 @@
+---
+// Vitesse d'un point d'un solide en rotation : v = R ω, tangente au cercle,
+// proportionnelle à la distance à l'axe (point M sur la jante, point P à mi-rayon).
+import Schema from '../../Schema.astro';
+
+const C = { x: 150, y: 128 };
+const R = 88;
+const ang = (40 * Math.PI) / 180;
+const pt = (r: number) => ({ x: C.x + r * Math.cos(ang), y: C.y - r * Math.sin(ang) });
+const M = pt(R);
+const P = pt(R / 2);
+// Vitesse tangente, dans le sens de rotation (sens trigonométrique) : direction (−sin, −cos) à l'écran.
+const L = 74;
+const fin = (Q: { x: number; y: number }, l: number) => ({ x: Q.x - l * Math.sin(ang), y: Q.y - l * Math.cos(ang) });
+const VM = fin(M, L);
+const VP = fin(P, L / 2);
+// Arc de la vitesse angulaire autour du centre.
+const ra = 26;
+const a1 = (200 * Math.PI) / 180;
+const a2 = (320 * Math.PI) / 180;
+const arc = `M ${C.x + ra * Math.cos(a1)} ${C.y - ra * Math.sin(a1)} A ${ra} ${ra} 0 0 0 ${C.x + ra * Math.cos(a2)} ${C.y - ra * Math.sin(a2)}`;
+
+const legende = String.raw`Un solide tourne autour d’un axe fixe passant par $O$, à la vitesse angulaire $\omega$. Chaque point décrit un cercle centré sur l’axe ; sa vitesse est tangente au cercle et vaut $v = R\,\omega$, où $R$ est sa distance à l’axe. Le point $P$, deux fois plus près de l’axe que $M$, va deux fois moins vite.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Une roue de centre O. Un point M sur la jante, à la distance R du centre, porte une flèche de vitesse tangente au cercle. Un point P, à mi-chemin entre O et M, porte une flèche deux fois plus courte, parallèle. Une flèche courbe autour de O indique le sens de rotation, noté oméga.">
+    <defs>
+      <marker id="cin-roue-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <circle class="s-cadre" cx={C.x} cy={C.y} r={R}></circle>
+    <circle class="s-pointille" cx={C.x} cy={C.y} r={R / 2}></circle>
+    <line class="s-trait" x1={C.x} y1={C.y} x2={M.x} y2={M.y}></line>
+    <path class="s-fleche" d={arc} marker-end="url(#cin-roue-fleche)"></path>
+    <text x={C.x - 18} y={C.y + 44} font-size="14" class="s-variable">ω</text>
+    <circle class="s-point" cx={C.x} cy={C.y} r="3.5"></circle>
+    <text x={C.x - 16} y={C.y + 5} font-size="13" class="s-variable">O</text>
+    <circle class="s-point" cx={M.x} cy={M.y} r="3.5"></circle>
+    <text x={M.x + 8} y={M.y + 4} font-size="13" class="s-variable">M</text>
+    <circle class="s-point" cx={P.x} cy={P.y} r="3"></circle>
+    <text x={P.x + 7} y={P.y + 14} font-size="13" class="s-variable">P</text>
+    <text x={(C.x + M.x) / 2 + 8} y={(C.y + M.y) / 2 + 16} font-size="13" class="s-variable">R</text>
+    <line class="s-courbe-2" x1={M.x} y1={M.y} x2={VM.x} y2={VM.y} marker-end="url(#cin-roue-fleche)"></line>
+    <line class="s-courbe-2" x1={P.x} y1={P.y} x2={VP.x} y2={VP.y} marker-end="url(#cin-roue-fleche)"></line>
+    <text x={VM.x + 6} y={VM.y - 6} font-size="13"><tspan class="s-variable">v</tspan><tspan font-size="9.5" dy="3" class="s-variable">M</tspan><tspan dy="-3"> = </tspan><tspan class="s-variable">R ω</tspan></text>
+    <text x="276" y="150" font-size="12.5" class="s-doux">Vitesse tangente au cercle,</text>
+    <text x="276" y="168" font-size="12.5" class="s-doux">proportionnelle à la</text>
+    <text x="276" y="186" font-size="12.5" class="s-doux">distance à l’axe.</text>
+  </svg>
+</Schema>

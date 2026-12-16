@@ -1,0 +1,55 @@
+---
+// Influence des facteurs cinétiques sur l'avancement x(t)/x_max : même état final,
+// atteint plus vite à température plus élevée ou avec un catalyseur.
+import Schema from '../../Schema.astro';
+
+const O = { x: 50, y: 200 };
+const kx = 3.4; // px par min (0 à 100 min)
+const ky = 160; // px pour x/xmax = 1
+const X = (t: number) => O.x + kx * t;
+const Y = (r: number) => O.y - ky * r;
+const cas = [
+  { k: 0.02, nom: '20 °C', classe: 's-courbe-2', t: 96, dy: 14 },
+  { k: 0.06, nom: '40 °C', classe: 's-courbe', t: 40, dy: 22 },
+  { k: 0.15, nom: '', classe: 's-accent', t: 6, dy: -10 },
+];
+const chemin = (k: number) => {
+  const p: string[] = [];
+  for (let t = 0; t <= 100; t += 2) p.push(`${X(t).toFixed(1)},${Y(1 - Math.exp(-k * t)).toFixed(1)}`);
+  return p.join(' ');
+};
+
+const legende = String.raw`Avancement relatif $\dfrac{x}{x_\text{max}}$ d’une même transformation dans trois conditions. Une température plus élevée ou un catalyseur ne changent pas l’état final, mais l’atteignent plus vite : ce sont des facteurs cinétiques.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Trois courbes croissantes de l’avancement relatif en fonction du temps, qui tendent toutes vers 1. La plus lente correspond à 20 degrés, une plus rapide à 40 degrés, et la plus rapide à 20 degrés avec un catalyseur.">
+    <defs>
+      <marker id="ci-fa-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#ci-fa-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#ci-fa-axe)"></line>
+    <text x={O.x + 8} y="24" font-size="12">x / x<tspan font-size="9" dy="3">max</tspan></text>
+    <text x="425" y={O.y + 32} font-size="11.5" text-anchor="end">t (min)</text>
+    <line class="s-pointille" x1={O.x} y1={Y(1)} x2={X(100)} y2={Y(1)}></line>
+    <text x={O.x - 8} y={Y(1) + 4} font-size="10.5" text-anchor="end" class="s-doux">1</text>
+    <text x={O.x - 8} y={Y(0.5) + 4} font-size="10.5" text-anchor="end" class="s-doux">0,5</text>
+    <line class="s-axe" x1={O.x - 4} y1={Y(0.5)} x2={O.x} y2={Y(0.5)}></line>
+    {[20, 40, 60, 80, 100].map((t) => (
+      <g>
+        <line class="s-axe" x1={X(t)} y1={O.y} x2={X(t)} y2={O.y + 4}></line>
+        <text x={X(t)} y={O.y + 17} font-size="10.5" text-anchor="middle" class="s-doux">{t}</text>
+      </g>
+    ))}
+    {cas.map((c) => (
+      <g>
+        <polyline class={c.classe} points={chemin(c.k)} style="fill: none"></polyline>
+        {c.nom && <text x={X(c.t) + 6} y={Y(1 - Math.exp(-c.k * c.t)) + c.dy} font-size="11" class="s-gras">{c.nom}</text>}
+      </g>
+    ))}
+    <line class="s-pointille" x1={X(55) - 4} y1="28" x2={X(12)} y2={Y(1 - Math.exp(-0.15 * 12))}></line>
+    <text x={X(55)} y="31" font-size="11" class="s-gras">20 °C + catalyseur</text>
+  </svg>
+</Schema>

@@ -1,0 +1,36 @@
+---
+// Évolution du quotient de réaction au cours du temps : il tend vers K, par valeurs inférieures
+// (sens direct) ou supérieures (sens indirect).
+import Schema from '../../Schema.astro';
+
+const O = { x: 50, y: 200 };
+const yK = 110;
+const X = (t: number) => O.x + t * 3.4;
+const pts = (q0: number) => {
+  const p: string[] = [];
+  for (let t = 0; t <= 100; t += 2) p.push(`${X(t).toFixed(1)},${(yK + (q0 - yK) * Math.exp(-t / 18)).toFixed(1)}`);
+  return p.join(' ');
+};
+
+const legende = String.raw`Au cours d’une transformation, le quotient de réaction $Q_r$ évolue vers la constante d’équilibre $K$ : il augmente si $Q_{r,i} < K$ (sens direct), il diminue si $Q_{r,i} > K$ (sens indirect). À l’état final, $Q_{r,\text{éq}} = K$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Graphique de Qr en fonction du temps. Une droite horizontale en pointillés marque la valeur K. Une première courbe part en dessous de K et monte vers K : sens direct. Une seconde part au-dessus de K et descend vers K : sens indirect.">
+    <defs>
+      <marker id="pi-ev-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#pi-ev-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="14" marker-end="url(#pi-ev-axe)"></line>
+    <text x={O.x + 8} y="22" font-size="12.5" class="s-variable">Q<tspan font-size="9" dy="3">r</tspan></text>
+    <text x="425" y={O.y + 22} font-size="12" text-anchor="end" class="s-variable">t</text>
+    <line class="s-pointille" x1={O.x} y1={yK} x2={X(100)} y2={yK}></line>
+    <text x={O.x - 8} y={yK + 4} font-size="13" text-anchor="end" class="s-gras">K</text>
+    <polyline class="s-courbe" points={pts(185)} style="fill: none"></polyline>
+    <polyline class="s-courbe-2" points={pts(30)} style="fill: none"></polyline>
+    <text x={X(10)} y="172" font-size="11" class="s-doux">Q<tspan font-size="8" dy="3">r,i</tspan><tspan dy="-3"> &lt; K : sens direct</tspan></text>
+    <text x={X(10)} y="52" font-size="11" class="s-doux">Q<tspan font-size="8" dy="3">r,i</tspan><tspan dy="-3"> &gt; K : sens indirect</tspan></text>
+  </svg>
+</Schema>

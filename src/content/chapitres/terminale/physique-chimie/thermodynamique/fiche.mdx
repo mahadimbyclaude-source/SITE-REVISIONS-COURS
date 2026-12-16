@@ -1,0 +1,39 @@
+---
+titre: Fiche — Bilans d’énergie et thermodynamique
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Gaz parfait | $p\,V = n\,R\,T$ ; $R = 8,314$ SI ; $T$ en K |
+| Premier principe | $\Delta U = W + Q$ (énergies reçues comptées positivement) |
+| Corps incompressible | $\Delta U = m\,c\,\Delta T$ |
+| Flux thermique | $Q = \Phi\,\Delta t$ ; $\Phi = \dfrac{T_1 - T_2}{R_\text{th}}$ |
+| Résistance d’une paroi | $R_\text{th} = \dfrac{e}{\lambda\,S}$ ; en série, elles s’ajoutent |
+| Loi de Newton | $T(t) = T_\text{ext} + (T_0 - T_\text{ext})\,\mathrm{e}^{-\frac{t}{\tau}}$ |
+| Stefan-Boltzmann | puissance surfacique $\sigma\,T^4$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Un bilan d’énergie">
+
+Définir le système ; recenser $W$ et $Q$ avec leurs signes ; écrire $\Delta U = W + Q$ ; pour un solide ou un liquide, $\Delta U = m\,c\,\Delta T$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Une évolution de température">
+
+Écrire $C\,\dfrac{\mathrm{d}T}{\mathrm{d}t} = \Phi$ ; avec la loi de Newton, on obtient une équation différentielle du premier ordre, de solution exponentielle.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Oublier de convertir les °C en K dans $p\,V = n\,R\,T$ (mais une différence de température est la même en °C et en K).
+- Se tromper de signe pour une énergie cédée.
+- Additionner les conductivités au lieu des résistances.
+
+</Bloc>

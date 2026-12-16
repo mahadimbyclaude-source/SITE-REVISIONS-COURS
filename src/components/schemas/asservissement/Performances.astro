@@ -1,0 +1,54 @@
+---
+// Réponse d'un système asservi à un échelon de consigne C : dépassement D, bande à ±5 %
+// autour de la valeur finale S∞, temps de réponse t5%, écart statique ε_s = C − S∞.
+import Schema from '../../Schema.astro';
+
+const O = { x: 56, y: 214 };
+const kt = 40; // px par seconde
+const H = 150; // px pour C = 1
+const X = (t: number) => O.x + kt * t;
+const Y = (s: number) => O.y - H * s;
+const Sinf = 0.9;
+const z = 0.35;
+const w = 1.6;
+const wd = w * Math.sqrt(1 - z * z);
+const phi = Math.acos(z);
+const rep = (t: number) => Sinf * (1 - (Math.exp(-z * w * t) / Math.sqrt(1 - z * z)) * Math.sin(wd * t + phi));
+const ts = Array.from({ length: 241 }, (_, i) => (i / 240) * 9);
+const courbe = ts.map((t) => `${X(t).toFixed(1)},${Y(rep(t)).toFixed(1)}`).join(' ');
+const tmax = Math.PI / wd;
+const smax = rep(tmax);
+// temps de réponse à 5 % : dernier instant où |s − S∞| > 0,05 S∞
+let t5 = 0;
+for (const t of ts) if (Math.abs(rep(t) - Sinf) > 0.05 * Sinf) t5 = t;
+
+const legende = String.raw`Réponse d’un système asservi à une consigne en échelon $C$. La sortie dépasse sa valeur finale $S_\infty$ (dépassement $D$), oscille, puis reste dans la bande à $\pm 5$ % de $S_\infty$ à partir du temps de réponse $t_{5\,\%}$. L’écart entre la consigne et la valeur finale est l’écart statique $\varepsilon_s$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une consigne en échelon horizontale C. La sortie monte, dépasse sa valeur finale, oscille en s’amortissant et se stabilise un peu sous la consigne. Une bande grisée à plus ou moins 5 pour cent entoure la valeur finale ; le temps de réponse t 5 pour cent marque l’entrée définitive dans la bande. Le dépassement D et l’écart statique epsilon s sont indiqués.">
+    <defs>
+      <marker id="asv-pf-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="asv-pf-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x={O.x} y={Y(Sinf * 1.05)} width={X(9) - O.x} height={Y(Sinf * 0.95) - Y(Sinf * 1.05)}></rect>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="432" y2={O.y} marker-end="url(#asv-pf-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="14" marker-end="url(#asv-pf-axe)"></line>
+    <text x="432" y={O.y + 20} font-size="13" text-anchor="end">t</text>
+    <polyline class="s-courbe-2" points={`${O.x},${O.y} ${O.x},${Y(1)} ${X(9)},${Y(1)}`}></polyline>
+    <text x={O.x - 6} y={Y(1) + 4} font-size="13" text-anchor="end" class="s-variable">C</text>
+    <line class="s-pointille" x1={O.x} y1={Y(Sinf)} x2={X(9)} y2={Y(Sinf)}></line>
+    <text x={O.x - 6} y={Y(Sinf) + 12} font-size="12" text-anchor="end"><tspan class="s-variable">S</tspan><tspan font-size="9" dy="3">∞</tspan></text>
+    <polyline class="s-courbe" points={courbe}></polyline>
+    <line class="s-axe" x1={X(tmax)} y1={Y(Sinf)} x2={X(tmax)} y2={Y(smax)} marker-start="url(#asv-pf-cote)" marker-end="url(#asv-pf-cote)"></line>
+    <text x={X(tmax) + 6} y={Y(smax) + 2} font-size="13" class="s-variable">D</text>
+    <line class="s-pointille" x1={X(t5)} y1={Y(Sinf)} x2={X(t5)} y2={O.y}></line>
+    <text x={X(t5)} y={O.y + 18} font-size="12" text-anchor="middle"><tspan class="s-variable">t</tspan><tspan font-size="9" dy="3">5 %</tspan></text>
+    <line class="s-axe" x1={X(8.4)} y1={Y(1)} x2={X(8.4)} y2={Y(Sinf)} marker-start="url(#asv-pf-cote)" marker-end="url(#asv-pf-cote)"></line>
+    <text x={X(8.4) - 6} y={Y((1 + Sinf) / 2) + 4} font-size="13" text-anchor="end"><tspan class="s-variable">ε</tspan><tspan font-size="9" dy="3" class="s-variable">s</tspan></text>
+  </svg>
+</Schema>

@@ -1,0 +1,36 @@
+---
+// Stratégie de protection : protéger un groupe, faire réagir l'autre, déprotéger.
+import Schema from '../../Schema.astro';
+
+const etapes = [
+  { x: 20, t1: 'molécule', t2: 'à deux groupes', t3: 'A et B' },
+  { x: 125, t1: 'protection', t2: 'de A', t3: 'A devient A′' },
+  { x: 230, t1: 'réaction', t2: 'sélective', t3: 'sur B seul' },
+  { x: 335, t1: 'déprotection', t2: 'A′ redonne A', t3: 'produit visé' },
+];
+
+const legende = String.raw`Stratégie de protection. Quand un réactif risque d’attaquer deux groupes d’une même molécule, on transforme d’abord le groupe à préserver ($\mathrm{A}$) en un groupe inerte ($\mathrm{A'}$), on fait réagir l’autre groupe, puis on régénère $\mathrm{A}$. Deux étapes de plus : le rendement global diminue.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 170" role="img" aria-label="Quatre cadres reliés par des flèches, de gauche à droite : molécule à deux groupes A et B ; protection de A, qui devient A prime ; réaction sélective sur B seul ; déprotection, A prime redonne A, produit visé.">
+    <defs>
+      <marker id="sy-pr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {etapes.map((e, i) => (
+      <g>
+        <rect class={i === 0 || i === 3 ? 's-cadre' : 's-rectangle'} x={e.x} y="50" width="88" height="70" rx="6"></rect>
+        <text x={e.x + 44} y="74" font-size="11.5" text-anchor="middle" class="s-gras">{e.t1}</text>
+        <text x={e.x + 44} y="90" font-size="10.5" text-anchor="middle">{e.t2}</text>
+        <text x={e.x + 44} y="106" font-size="10.5" text-anchor="middle" class="s-doux">{e.t3}</text>
+      </g>
+    ))}
+    {[0, 1, 2].map((i) => (
+      <line class="s-fleche" x1={etapes[i].x + 90} y1="85" x2={etapes[i + 1].x - 2} y2="85" marker-end="url(#sy-pr-p)"></line>
+    ))}
+    <text x="220" y="30" font-size="11.5" text-anchor="middle" class="s-doux">rendement global = produit des rendements de chaque étape</text>
+    <text x="220" y="148" font-size="11" text-anchor="middle" class="s-doux">exemple : protéger un groupe amine avant d’oxyder un alcool</text>
+  </svg>
+</Schema>

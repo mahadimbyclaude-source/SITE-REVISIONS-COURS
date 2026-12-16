@@ -1,0 +1,38 @@
+---
+// Trame d'une liaison série transmettant l'octet 0100 0001 (« A ») : bit de start (0),
+// 8 bits de données du poids faible au poids fort, bit de parité paire, bit de stop (1).
+import Schema from '../../Schema.astro';
+
+const x0 = 46;
+const w = 31; // largeur d'un bit
+const haut = 58;
+const bas = 118;
+const donnees = [1, 0, 0, 0, 0, 0, 1, 0]; // D0 à D7 de 0x41
+const parite = donnees.reduce((a, b) => a + b, 0) % 2;
+const bits = [0, ...donnees, parite, 1];
+const noms = ['start', 'D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'P', 'stop'];
+const yb = (b: number) => (b ? haut : bas);
+let d = `M ${x0 - 30} ${haut} L ${x0} ${haut}`;
+bits.forEach((b, i) => {
+  d += ` L ${x0 + i * w} ${yb(b)} L ${x0 + (i + 1) * w} ${yb(b)}`;
+});
+d += ` L ${x0 + bits.length * w + 24} ${haut}`;
+
+const legende = String.raw`Trame d’une liaison série qui transmet le caractère « A », de code $65$, soit $(0100\,0001)_2$ en binaire. Au repos, la ligne est à $1$. Le bit de start ($0$) annonce la trame ; suivent les $8$ bits de données, du poids faible $D_0$ au poids fort $D_7$, le bit de parité $P$ (ici $0$, car les données contiennent déjà deux $1$) et le bit de stop ($1$).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 200" role="img" aria-label="Un signal logique qui passe de 1 à 0 pour le bit de start, puis prend les valeurs 1, 0, 0, 0, 0, 0, 1, 0 pour les bits de données D0 à D7, 0 pour le bit de parité et 1 pour le bit de stop. Le nom de chaque bit est écrit sous sa case, sa valeur au-dessus.">
+    {bits.map((b, i) => (
+      <g>
+        <rect x={x0 + i * w} y={haut - 8} width={w} height={bas - haut + 16} class={i === 0 || i >= 9 ? 's-cadre' : 's-plan'} style="stroke-width: 0.8px"></rect>
+        <text x={x0 + i * w + w / 2} y={haut - 16} font-size="13" text-anchor="middle" class="s-gras">{b}</text>
+        <text x={x0 + i * w + w / 2} y={bas + 30} font-size="10.5" text-anchor="middle" class="s-doux">{noms[i]}</text>
+      </g>
+    ))}
+    <path class="s-courbe" d={d}></path>
+    <text x={x0 - 34} y={haut + 4} font-size="11" text-anchor="end" class="s-doux">1</text>
+    <text x={x0 - 34} y={bas + 4} font-size="11" text-anchor="end" class="s-doux">0</text>
+    <text x={x0 + 4.5 * w + w / 2} y={bas + 56} font-size="12" text-anchor="middle" class="s-doux">données (8 bits)</text>
+  </svg>
+</Schema>

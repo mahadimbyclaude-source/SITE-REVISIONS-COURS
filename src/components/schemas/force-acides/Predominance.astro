@@ -1,0 +1,28 @@
+---
+// Diagramme de prédominance d'un couple AH/A− : AH prédomine si pH < pKa, A− si pH > pKa.
+import Schema from '../../Schema.astro';
+
+const x0 = 40; const x1 = 400; const xK = 220;
+
+const legende = String.raw`Diagramme de prédominance du couple $\couple{AH}{A^-}$ : si $\mathrm{pH} < \mathrm{p}K_A$, l’acide $\mathrm{AH}$ prédomine ; si $\mathrm{pH} > \mathrm{p}K_A$, c’est la base $\mathrm{A^-}$. À $\mathrm{pH} = \mathrm{p}K_A$, $[\mathrm{AH}] = [\mathrm{A^-}]$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 150" role="img" aria-label="Un axe horizontal gradué en pH, avec la valeur pKa au milieu. À gauche de pKa, la zone où l’acide AH prédomine ; à droite, la zone où la base A moins prédomine.">
+    <defs>
+      <marker id="fa-pr-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x={x0} y="52" width={xK - x0} height="34"></rect>
+    <rect class="s-aire-negative" x={xK} y="52" width={x1 - xK} height="34"></rect>
+    <line class="s-axe" x1={x0} y1="86" x2={x1 + 20} y2="86" marker-end="url(#fa-pr-axe)"></line>
+    <text x={x1 + 20} y="106" font-size="12" text-anchor="end">pH</text>
+    <line class="s-trait" x1={xK} y1="44" x2={xK} y2="94" style="stroke-width: 2.5px"></line>
+    <text x={xK} y="114" font-size="13" text-anchor="middle" class="s-gras">pK<tspan font-size="9" dy="3">A</tspan></text>
+    <text x={(x0 + xK) / 2} y="74" font-size="14" text-anchor="middle" class="s-gras">AH prédomine</text>
+    <text x={(xK + x1) / 2} y="74" font-size="14" text-anchor="middle" class="s-gras">A<tspan font-size="10" dy="-6">−</tspan><tspan dy="6"> prédomine</tspan></text>
+    <text x={(x0 + xK) / 2} y="34" font-size="11" text-anchor="middle" class="s-doux">[AH] &gt; [A⁻]</text>
+    <text x={(xK + x1) / 2} y="34" font-size="11" text-anchor="middle" class="s-doux">[A⁻] &gt; [AH]</text>
+  </svg>
+</Schema>

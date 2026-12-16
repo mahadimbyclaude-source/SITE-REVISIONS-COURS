@@ -1,0 +1,62 @@
+---
+// Poutre sur deux appuis chargée en son milieu : déformée (flèche f), diagramme du moment
+// fléchissant (triangle, maximum F L / 4 au milieu), et section avec fibres comprimées / tendues.
+import Schema from '../../Schema.astro';
+
+const xA = 46;
+const xB = 306;
+const xm = (xA + xB) / 2;
+const y = 70;
+const f = 16;
+const deformee = Array.from({ length: 41 }, (_, i) => {
+  const t = i / 40;
+  const x = xA + t * (xB - xA);
+  const u = t <= 0.5 ? t : 1 - t;
+  const w = f * (3 * u - 4 * u ** 3); // forme de la déformée (force au milieu)
+  return `${x.toFixed(1)},${(y + w).toFixed(1)}`;
+}).join(' ');
+const yM = 178; // base du diagramme du moment
+const hM = 46;
+
+const legende = String.raw`Poutre sur deux appuis $A$ et $B$, de portée $L$, chargée par une force $\vec{F}$ en son milieu. Elle fléchit (déformée en pointillés, flèche $f$ exagérée). Le moment fléchissant croît linéairement depuis les appuis jusqu’au milieu, où il vaut $\dfrac{F\,L}{4}$. Dans la section la plus chargée, les fibres du haut sont comprimées, celles du bas sont tendues, et la fibre neutre, au milieu, ne subit aucune contrainte.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="En haut, une poutre horizontale posée sur deux appuis A et B, avec une force F verticale vers le bas en son milieu ; sa déformée, en pointillés, s’abaisse au milieu de la flèche f. En dessous, le diagramme du moment fléchissant, un triangle dont la pointe, au milieu, vaut F L sur 4. À droite, une section rectangulaire avec les contraintes : compression en haut, traction en bas, nulles sur la fibre neutre.">
+    <defs>
+      <marker id="rdm-fl-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="rdm-fl-petite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-plan" x={xA - 6} y={y - 7} width={xB - xA + 12} height="14" style="stroke-width: 1.4px"></rect>
+    <polyline class="s-pointille" points={deformee}></polyline>
+    <polygon class="s-cadre" points={`${xA},${y + 7} ${xA - 11},${y + 26} ${xA + 11},${y + 26}`}></polygon>
+    <polygon class="s-cadre" points={`${xB},${y + 7} ${xB - 11},${y + 26} ${xB + 11},${y + 26}`}></polygon>
+    <text x={xA - 4} y={y + 44} font-size="13" text-anchor="middle" class="s-variable">A</text>
+    <text x={xB + 4} y={y + 44} font-size="13" text-anchor="middle" class="s-variable">B</text>
+    <line class="s-fleche" x1={xm} y1={y - 54} x2={xm} y2={y - 9} marker-end="url(#rdm-fl-fleche)" style="stroke-width: 3px"></line>
+    <text x={xm + 8} y={y - 40} font-size="14" class="s-variable s-gras">F</text>
+    <line class="s-axe" x1={xm + 24} y1={y} x2={xm + 24} y2={y + f}></line>
+    <text x={xm + 30} y={y + f + 2} font-size="13" class="s-variable">f</text>
+    <line class="s-axe" x1={xA} y1={yM} x2={xB} y2={yM}></line>
+    <polygon class="s-aire" points={`${xA},${yM} ${xm},${yM - hM} ${xB},${yM}`}></polygon>
+    <polyline class="s-courbe" points={`${xA},${yM} ${xm},${yM - hM} ${xB},${yM}`}></polyline>
+    <text x={xm} y={yM - hM - 8} font-size="12.5" text-anchor="middle"><tspan class="s-variable">FL</tspan> / 4</text>
+    <text x={xA} y={yM + 20} font-size="12" class="s-doux">moment fléchissant</text>
+    <rect class="s-cadre" x="352" y="118" width="26" height="80"></rect>
+    <line class="s-pointille" x1="344" y1="158" x2="386" y2="158"></line>
+    <text x="365" y="214" font-size="11" text-anchor="middle" class="s-doux">fibre neutre</text>
+    <line class="s-axe" x1="398" y1="118" x2="398" y2="198"></line>
+    {[0, 1, 2, 3].map((i) => (
+      <g>
+        <line class="s-courbe-2" x1={398 + 30 * (1 - i / 4)} y1={118 + i * 10} x2="400" y2={118 + i * 10} marker-end="url(#rdm-fl-petite)"></line>
+        <line class="s-courbe" x1="398" y1={198 - i * 10} x2={398 + 30 * (1 - i / 4)} y2={198 - i * 10} marker-end="url(#rdm-fl-petite)"></line>
+      </g>
+    ))}
+    <text x="436" y="108" font-size="11" text-anchor="end" class="s-doux">compression</text>
+    <text x="436" y="214" font-size="11" text-anchor="end" class="s-doux">traction</text>
+  </svg>
+</Schema>

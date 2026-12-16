@@ -1,0 +1,37 @@
+---
+// Satellite en orbite circulaire autour de la Terre : force de gravitation vers le centre,
+// vitesse tangente, accélération centripète.
+import Schema from '../../Schema.astro';
+
+const C = { x: 170, y: 120 }; const r = 92; const RT = 34;
+const th = (35 * Math.PI) / 180;
+const S = { x: C.x + r * Math.cos(th), y: C.y - r * Math.sin(th) };
+const n = { x: (C.x - S.x) / r, y: (C.y - S.y) / r };
+const t = { x: -Math.sin(th), y: -Math.cos(th) };
+
+const legende = String.raw`Satellite en orbite circulaire de rayon $r$ autour de la Terre, dans le référentiel géocentrique. La seule force est l’attraction gravitationnelle $\vec F$, dirigée vers le centre : la deuxième loi de Newton donne une accélération centripète $a = \dfrac{G\,M_T}{r^2}$, et le mouvement est circulaire uniforme, de vitesse $v = \sqrt{\dfrac{G\,M_T}{r}}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="La Terre au centre d’un cercle de rayon r. Un satellite S est placé sur le cercle, en haut à droite. Une flèche partant du satellite vers le centre de la Terre représente la force de gravitation F ; une autre flèche, tangente au cercle, représente la vitesse v.">
+    <defs>
+      <marker id="sa-oc-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <circle class="s-courbe-fine" cx={C.x} cy={C.y} r={r} style="fill: none; stroke-dasharray: 5 4"></circle>
+    <circle class="s-aire-negative" cx={C.x} cy={C.y} r={RT}></circle>
+    <text x={C.x} y={C.y + 4} font-size="12" text-anchor="middle" class="s-gras">Terre</text>
+    <line class="s-pointille" x1={C.x} y1={C.y} x2={C.x - r} y2={C.y}></line>
+    <text x={C.x - r / 2 - 8} y={C.y - 6} font-size="12" class="s-variable">r</text>
+    <rect class="s-cadre" x={S.x - 7} y={S.y - 7} width="14" height="14"></rect>
+    <text x={S.x + 12} y={S.y - 8} font-size="13" class="s-gras">S</text>
+    <line class="s-courbe-2" x1={S.x + 6 * n.x} y1={S.y + 6 * n.y} x2={S.x + 46 * n.x} y2={S.y + 46 * n.y} marker-end="url(#sa-oc-p)" style="stroke-width: 2.5px"></line>
+    <text x={S.x + 30 * n.x + 10} y={S.y + 30 * n.y + 14} font-size="13" class="s-variable">F</text>
+    <line class="s-fleche" x1={S.x + 8 * t.x} y1={S.y + 8 * t.y} x2={S.x + 62 * t.x} y2={S.y + 62 * t.y} marker-end="url(#sa-oc-p)" style="stroke-width: 2px"></line>
+    <text x={S.x + 62 * t.x - 16} y={S.y + 62 * t.y + 2} font-size="13" class="s-variable">v</text>
+    <text x="300" y="150" font-size="11.5" class="s-doux">F = G M<tspan font-size="8" dy="3">T</tspan><tspan dy="-3"> m / r²</tspan></text>
+    <text x="300" y="170" font-size="11.5" class="s-doux">v = √(G M<tspan font-size="8" dy="3">T</tspan><tspan dy="-3"> / r)</tspan></text>
+    <text x="300" y="190" font-size="11.5" class="s-doux">T = 2π r / v</text>
+  </svg>
+</Schema>

@@ -1,0 +1,43 @@
+---
+// Bilan des forces sur une voiture qui accélère sur une route horizontale :
+// poids, actions du sol (verticales), force motrice et résistances (horizontales), accélération a.
+import Schema from '../../Schema.astro';
+
+const sol = 186;
+const roues = [{ x: 140 }, { x: 290 }];
+const rr = 22;
+const G = { x: 215, y: 120 };
+
+const legende = String.raw`Voiture qui accélère sur une route horizontale. Verticalement, le poids $m\vec{g}$ est compensé par les actions du sol sur les roues. Horizontalement, la force motrice $\vec{F}$ (action du sol sur les roues motrices) l’emporte sur les résistances $\vec{R}$ (roulement, air) : en projection sur l’axe du mouvement, $F - R = m\,a$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une voiture vue de côté sur une route horizontale, qui roule vers la droite. Du centre de gravité part le poids, vertical vers le bas. Sous chaque roue, une action du sol verticale vers le haut. Au contact des roues, la force motrice F vers la droite ; à l’arrière, les résistances R vers la gauche. Au-dessus, une flèche indique l’accélération a vers la droite.">
+    <defs>
+      <marker id="dyn-veh-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-trait" x1="20" y1={sol} x2="420" y2={sol}></line>
+    {Array.from({ length: 20 }, (_, i) => (
+      <line class="s-axe" x1={30 + i * 20} y1={sol} x2={22 + i * 20} y2={sol + 8}></line>
+    ))}
+    <path class="s-rectangle" d={`M 100 ${sol - rr} L 100 ${sol - 62} L 160 ${sol - 66} L 190 ${sol - 104} L 280 ${sol - 104} L 312 ${sol - 66} L 340 ${sol - 60} L 340 ${sol - rr} Z`}></path>
+    {roues.map((r) => (
+      <g>
+        <circle class="s-cadre" cx={r.x} cy={sol - rr} r={rr}></circle>
+        <circle class="s-point" cx={r.x} cy={sol - rr} r="3"></circle>
+        <line class="s-courbe-2" x1={r.x} y1={sol} x2={r.x} y2={sol - 62} marker-end="url(#dyn-veh-fleche)"></line>
+      </g>
+    ))}
+    <circle class="s-point" cx={G.x} cy={G.y} r="3.5"></circle>
+    <line class="s-fleche" x1={G.x} y1={G.y} x2={G.x} y2={G.y + 92} marker-end="url(#dyn-veh-fleche)" style="stroke-width: 3px"></line>
+    <text x={G.x + 8} y={G.y + 84} font-size="14" class="s-variable s-gras">mg</text>
+    <line class="s-fleche" x1={roues[1].x + 8} y1={sol - 4} x2={roues[1].x + 96} y2={sol - 4} marker-end="url(#dyn-veh-fleche)" style="stroke-width: 3px"></line>
+    <text x={roues[1].x + 78} y={sol - 12} font-size="14" class="s-variable s-gras">F</text>
+    <line class="s-courbe" x1="100" y1={sol - 44} x2="40" y2={sol - 44} marker-end="url(#dyn-veh-fleche)"></line>
+    <text x="40" y={sol - 52} font-size="14" class="s-variable s-gras">R</text>
+    <line class="s-accent" x1="190" y1="40" x2="270" y2="40" marker-end="url(#dyn-veh-fleche)"></line>
+    <text x="276" y="45" font-size="14" class="s-variable">a</text>
+  </svg>
+</Schema>

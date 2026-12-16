@@ -1,0 +1,44 @@
+---
+// Titrage conductimétrique d'un acide fort (H3O+ + Cl−) par la soude (Na+ + HO−) :
+// avant l'équivalence, H3O+ (λ grande) est remplacé par Na+ (λ petite) → σ diminue ;
+// après, on ajoute Na+ et HO− → σ augmente. L'équivalence est à l'intersection des deux droites.
+import Schema from '../../Schema.astro';
+
+const O = { x: 50, y: 206 };
+const kx = 30; // px par mL (0 à 12 mL)
+const X = (v: number) => O.x + kx * v;
+const VE = 6;
+const s = (v: number) => (v <= VE ? 170 - 18 * v : 62 + 10 * (v - VE)); // σ en unités arbitraires
+const Y = (sig: number) => O.y - sig;
+const mesures = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11];
+
+const legende = String.raw`Titrage conductimétrique d’une solution d’acide chlorhydrique par la soude. Avant l’équivalence, chaque ion $\mathrm{H_3O^+}$ consommé est remplacé par un ion $\mathrm{Na^+}$, moins conducteur : $\sigma$ diminue. Après, on ajoute des ions $\mathrm{Na^+}$ et $\mathrm{HO^-}$ : $\sigma$ augmente. L’équivalence est à l’intersection des deux droites.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique de la conductivité en fonction du volume de soude versé. Les points s’alignent sur une droite descendante jusqu’à 6 millilitres, puis sur une droite montante moins pentue. Les deux droites se coupent au point d’équivalence, à 6 millilitres. À gauche, la mention H3O+ remplacé par Na+ ; à droite, ajout de Na+ et HO−.">
+    <defs>
+      <marker id="ti-co-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#ti-co-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#ti-co-axe)"></line>
+    <text x={O.x + 8} y="24" font-size="12.5" class="s-variable">σ</text>
+    <text x="425" y={O.y + 30} font-size="11.5" text-anchor="end">V (mL)</text>
+    {[2, 4, 6, 8, 10, 12].map((v) => (
+      <g>
+        <line class="s-axe" x1={X(v)} y1={O.y} x2={X(v)} y2={O.y + 4}></line>
+        <text x={X(v)} y={O.y + 17} font-size="10.5" text-anchor="middle" class="s-doux">{v}</text>
+      </g>
+    ))}
+    <line class="s-courbe" x1={X(0)} y1={Y(s(0))} x2={X(7.2)} y2={Y(170 - 18 * 7.2)}></line>
+    <line class="s-courbe" x1={X(4.8)} y1={Y(62 + 10 * (4.8 - VE))} x2={X(12)} y2={Y(s(12))}></line>
+    {mesures.map((v) => <circle class="s-point" cx={X(v)} cy={Y(s(v))} r="3.5"></circle>)}
+    <line class="s-pointille" x1={X(VE)} y1={Y(s(VE))} x2={X(VE)} y2={O.y}></line>
+    <circle class="s-point-creux" cx={X(VE)} cy={Y(s(VE))} r="5"></circle>
+    <text x={X(VE) + 4} y={O.y - 6} font-size="11" class="s-gras">V<tspan font-size="8" dy="3">E</tspan></text>
+    <text x={X(2.6)} y={Y(s(2.6)) - 22} font-size="11" class="s-doux">H₃O⁺ remplacé par Na⁺</text>
+    <text x={X(9.6)} y={Y(s(9.6)) - 26} font-size="11" text-anchor="middle" class="s-doux">ajout de Na⁺ et HO⁻</text>
+  </svg>
+</Schema>

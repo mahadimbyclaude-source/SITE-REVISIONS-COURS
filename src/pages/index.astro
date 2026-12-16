@@ -20,6 +20,12 @@ const classes = CLASSES.map((c) => {
     </p>
   </section>
 
+  <a class="reprendre" data-reprendre href="/" hidden data-pagefind-ignore>
+    <span class="reprendre-etiquette">Reprendre là où tu en étais</span>
+    <span class="reprendre-titre" data-reprendre-titre></span>
+    <span class="reprendre-detail" data-reprendre-detail></span>
+  </a>
+
   <h2 class="section-titre">Choisis ta classe</h2>
   <ul class="grille-cartes">
     {
@@ -67,3 +73,8 @@ const classes = CLASSES.map((c) => {
     l’épreuve anticipée de Première et annales du bac de spécialité.
   </p>
 </Base>
+
+<script>
+  import { afficherReprendre } from '../lib/progression';
+  afficherReprendre();
+</script>

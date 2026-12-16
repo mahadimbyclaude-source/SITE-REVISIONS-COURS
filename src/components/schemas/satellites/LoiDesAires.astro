@@ -1,0 +1,46 @@
+---
+// Deuxième loi de Kepler : le segment Soleil-planète balaie des aires égales pendant des durées égales.
+import Schema from '../../Schema.astro';
+
+const C = { x: 230, y: 112 }; const a = 150; const b = 88;
+const c = Math.sqrt(a * a - b * b);
+const F = { x: C.x - c, y: C.y }; // Soleil au foyer gauche
+const P = (u: number) => ({ x: C.x + a * Math.cos(u), y: C.y - b * Math.sin(u) });
+// Aire balayée depuis le foyer (périhélie en u = π) entre u1 et u2 : (a b / 2)(Δu + e Δ(sin u))
+const e = c / a;
+const aire = (u1: number, u2: number) => ((a * b) / 2) * (u2 - u1 + e * (Math.sin(u2) - Math.sin(u1)));
+// Secteur près du périhélie (à gauche, u autour de π) et près de l'aphélie (à droite, u autour de 0)
+const u1 = Math.PI - 0.9; const u2 = Math.PI + 0.9;
+const cible = aire(u1, u2);
+let du = 0.001;
+while (aire(-du, du) < cible) du += 0.001;
+const secteur = (v1: number, v2: number) => {
+  const pts = [`${F.x},${F.y}`];
+  for (let i = 0; i <= 30; i++) {
+    const p = P(v1 + ((v2 - v1) * i) / 30);
+    pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+const ellipse = Array.from({ length: 121 }, (_, i) => {
+  const p = P((2 * Math.PI * i) / 120);
+  return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Deuxième loi de Kepler (loi des aires) : le segment reliant le Soleil, placé à un foyer de l’ellipse, à la planète balaie des aires égales pendant des durées égales $\Delta t$. Les deux secteurs colorés ont la même aire : près du Soleil (périhélie), la planète va plus vite ; loin du Soleil (aphélie), plus lentement.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une ellipse très aplatie avec le Soleil à l’un de ses foyers, à gauche. Deux secteurs colorés de même aire partent du Soleil : l’un, court et large, près du Soleil ; l’autre, long et étroit, à l’autre extrémité de l’ellipse. Les mentions indiquent que la planète va plus vite près du Soleil et plus lentement loin de lui.">
+    <polygon class="s-aire" points={secteur(u1, u2)}></polygon>
+    <polygon class="s-aire-negative" points={secteur(-du, du)}></polygon>
+    <polyline class="s-courbe" points={ellipse} style="fill: none"></polyline>
+    <circle cx={F.x} cy={F.y} r="11" style="fill: #f2b84b"></circle>
+    <text x={F.x} y={F.y + 28} font-size="11.5" text-anchor="middle" class="s-gras">Soleil</text>
+    <text x={C.x - a - 6} y={C.y - 4} font-size="10.5" text-anchor="end" class="s-doux">périhélie :</text>
+    <text x={C.x - a - 6} y={C.y + 10} font-size="10.5" text-anchor="end" class="s-doux">plus rapide</text>
+    <text x={C.x + a + 6} y={C.y - 4} font-size="10.5" class="s-doux">aphélie :</text>
+    <text x={C.x + a + 6} y={C.y + 10} font-size="10.5" class="s-doux">plus lente</text>
+    <text x={C.x} y="226" font-size="11" text-anchor="middle" class="s-doux">aires égales pour des durées égales</text>
+  </svg>
+</Schema>

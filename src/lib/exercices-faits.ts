@@ -2,8 +2,7 @@
 // navigateur (localStorage), et un compteur « 3 exercices faits sur 8 » en haut des onglets.
 //
 // La clé d'un exercice est l'identifiant de son fichier (premiere/maths/suites/exercices/ctl-07-…) :
-// un exercice coché l'est aussi sur les autres pages où il apparaît (« Exos bordel » des autres
-// chapitres, exercices personnalisés).
+// un exercice coché l'est aussi sur les autres pages où il apparaît (exercices personnalisés).
 //
 // Balisage attendu :
 //   input[data-exo-fait="<id>"]   dans label.exo-fait[hidden], dans article.exo (exercice-html.ts)
@@ -11,6 +10,25 @@
 //     [data-progression-texte]    le texte, et [data-progression-jauge] la barre
 
 const CLE = 'exercices-faits';
+// Préférence « Masquer les exercices faits », commune à tous les onglets d'exercices.
+const CLE_MASQUER = 'masquer-exercices-faits';
+
+function lireMasquer() {
+  try {
+    return localStorage.getItem(CLE_MASQUER) === 'oui';
+  } catch {
+    return false;
+  }
+}
+
+function ecrireMasquer(masquer: boolean) {
+  try {
+    if (masquer) localStorage.setItem(CLE_MASQUER, 'oui');
+    else localStorage.removeItem(CLE_MASQUER);
+  } catch {
+    // Stockage indisponible : la case marche quand même, sans mémoire.
+  }
+}
 
 export function lireFaits(): Set<string> {
   try {
@@ -69,6 +87,20 @@ export function activerExercicesFaits() {
       afficher();
     });
     c.closest<HTMLElement>('label.exo-fait')!.hidden = false;
+  }
+
+  // « Masquer les exercices faits » : l'attribut sur la page cache les cartes cochées (global.css).
+  const masquer = progression?.querySelector<HTMLInputElement>('input[data-masquer-faits]');
+  if (masquer) {
+    const appliquerMasquer = (oui: boolean) => {
+      masquer.checked = oui;
+      document.body.toggleAttribute('data-masquer-faits', oui);
+    };
+    appliquerMasquer(lireMasquer());
+    masquer.addEventListener('change', () => {
+      ecrireMasquer(masquer.checked);
+      appliquerMasquer(masquer.checked);
+    });
   }
 
   // Coché dans un autre onglet du navigateur : on se remet à jour.

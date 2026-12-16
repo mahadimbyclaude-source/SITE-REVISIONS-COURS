@@ -15,11 +15,6 @@ export interface Chapitre {
   fiche?: CollectionEntry<'fiches'>;
   application: Exercice[];
   controle: Exercice[];
-  /**
-   * Exos « bordel » qui mobilisent ce chapitre, quel que soit le dossier où ils sont rangés
-   * (même classe et même matière) : onglet « Exos bordel ».
-   */
-  bordel: Exercice[];
   /** Exos « masochiste » (très difficiles) rangés dans le dossier du chapitre : onglet « Masochiste ». */
   masochiste: Exercice[];
   /** Exercices personnalisés (créés dans l'éditeur admin) : page « Exercices personnalisés ». */
@@ -66,18 +61,6 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
         fiche: fiches.find((f) => cleChapitre(f.id) === cle),
         application: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'application'),
         controle: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'controle'),
-        bordel: exercices
-          .filter((e) => {
-            const lieu = decouperId(e.id);
-            return (
-              e.data.type === 'bordel' &&
-              !estExercicePerso(e) &&
-              lieu.classe === classe &&
-              lieu.matiere === matiere &&
-              (lieu.chapitre === chapitre || e.data.chapitres_mobilises.includes(chapitre))
-            );
-          })
-          .sort(trierExercices),
         masochiste: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'masochiste'),
         perso: exos.filter(estExercicePerso),
       };
@@ -100,16 +83,9 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
   return chapitres;
 }
 
-/**
- * Onglets d'un chapitre : « Exos bordel » n'apparaît que s'il a au moins un exo mélangé,
- * et « Masochiste » que s'il a au moins un exo masochiste.
- */
+/** Onglets d'un chapitre : « Masochiste » n'apparaît que s'il a au moins un exo masochiste. */
 export function ongletsDuChapitre(chapitre: Chapitre) {
-  return ONGLETS.filter(
-    (o) =>
-      (o.id !== 'bordel' || chapitre.bordel.length > 0) &&
-      (o.id !== 'masochiste' || chapitre.masochiste.length > 0),
-  );
+  return ONGLETS.filter((o) => o.id !== 'masochiste' || chapitre.masochiste.length > 0);
 }
 
 export async function chapitresDe(classe: string, matiere?: string) {

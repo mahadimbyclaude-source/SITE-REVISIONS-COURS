@@ -1,0 +1,32 @@
+---
+// Pile ou électrolyse : sur l'axe des Qr, la pile fait évoluer Qr vers K (spontané),
+// l'électrolyse l'en éloigne (forcé par le générateur).
+import Schema from '../../Schema.astro';
+
+const xK = 220;
+
+const legende = String.raw`Sur l’axe des quotients de réaction : dans une pile, le système évolue spontanément et $Q_r$ tend vers $K$ ; dans un électrolyseur, le générateur force l’évolution en sens inverse et $Q_r$ s’éloigne de $K$. Un accumulateur fonctionne en pile pendant la décharge et en électrolyseur pendant la charge.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 180" role="img" aria-label="Un axe horizontal des quotients de réaction avec la valeur K au milieu. Au-dessus, une flèche part de la gauche et va vers K : évolution spontanée, pile, décharge. En dessous, une flèche part de près de K et va vers la gauche, en s’éloignant de K : évolution forcée, électrolyse, charge.">
+    <defs>
+      <marker id="el-sf-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="30" y1="90" x2="420" y2="90" marker-end="url(#el-sf-p)"></line>
+    <text x="420" y="110" font-size="12" text-anchor="end" class="s-variable">Q<tspan font-size="9" dy="3">r</tspan></text>
+    <line class="s-trait" x1={xK} y1="80" x2={xK} y2="100" style="stroke-width: 2.5px"></line>
+    <text x={xK} y="116" font-size="13" text-anchor="middle" class="s-gras">K</text>
+    <line class="s-courbe" x1="60" y1="60" x2={xK - 10} y2="60" marker-end="url(#el-sf-p)" style="stroke-width: 3px"></line>
+    <text x="130" y="30" font-size="12" text-anchor="middle" class="s-gras">évolution spontanée</text>
+    <text x="130" y="46" font-size="11" text-anchor="middle" class="s-doux">pile · décharge</text>
+    <line class="s-courbe-2" x1={xK - 20} y1="134" x2="60" y2="134" marker-end="url(#el-sf-p)" style="stroke-width: 3px"></line>
+    <text x="130" y="156" font-size="12" text-anchor="middle" class="s-gras">évolution forcée</text>
+    <text x="130" y="172" font-size="11" text-anchor="middle" class="s-doux">électrolyse · charge</text>
+    <text x="320" y="56" font-size="11" text-anchor="middle" class="s-doux">le générateur fournit</text>
+    <text x="320" y="70" font-size="11" text-anchor="middle" class="s-doux">l’énergie nécessaire</text>
+    <text x="320" y="84" font-size="11" text-anchor="middle" class="s-doux">à l’évolution forcée</text>
+  </svg>
+</Schema>

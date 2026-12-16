@@ -1,0 +1,47 @@
+---
+// Électrolyse de l'eau : générateur, cathode (−) où se forme H2, anode (+) où se forme O2.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Électrolyse de l’eau. Le générateur impose le sens du courant : à la cathode, reliée au pôle $-$, l’eau est réduite en dihydrogène ; à l’anode, reliée au pôle $+$, elle est oxydée en dioxygène. Il se forme deux fois plus de dihydrogène que de dioxygène.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Une cuve d’eau dans laquelle plongent deux électrodes, chacune sous un tube à essai retourné. Un générateur relie les électrodes : celle de gauche, reliée au pôle moins, est la cathode, où se forme du dihydrogène ; celle de droite, reliée au pôle plus, est l’anode, où se forme du dioxygène. Le volume de gaz est deux fois plus grand à gauche. Des flèches indiquent que les électrons vont de l’anode vers le générateur et du générateur vers la cathode.">
+    <defs>
+      <marker id="el-ec-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {/* cuve */}
+    <path class="s-trait" d="M80,120 L80,230 L360,230 L360,120" style="fill: none; stroke-width: 2px"></path>
+    <rect class="s-aire" x="81" y="140" width="278" height="89"></rect>
+    {/* tubes retournés */}
+    <path class="s-trait" d="M120,214 L120,96 Q120,86 130,86 L150,86 Q160,86 160,96 L160,214" style="fill: none"></path>
+    <path class="s-trait" d="M280,214 L280,96 Q280,86 290,86 L310,86 Q320,86 320,96 L320,214" style="fill: none"></path>
+    <rect class="s-aire-negative" x="121" y="89" width="38" height="70"></rect>
+    <rect class="s-aire-negative" x="281" y="89" width="38" height="35"></rect>
+    <rect class="s-aire" x="281" y="124" width="38" height="16"></rect>
+    <text x="140" y="124" font-size="12" text-anchor="middle" class="s-gras">H₂</text>
+    <text x="300" y="110" font-size="12" text-anchor="middle" class="s-gras">O₂</text>
+    {/* électrodes */}
+    <rect class="s-rectangle" x="134" y="180" width="12" height="40"></rect>
+    <rect class="s-rectangle" x="294" y="180" width="12" height="40"></rect>
+    {[0, 1, 2].map((i) => <circle class="s-point-creux" cx={136 + 4 * i} cy={172 - 9 * i} r="2.5"></circle>)}
+    {[0, 1].map((i) => <circle class="s-point-creux" cx={298 + 4 * i} cy={172 - 12 * i} r="2.5"></circle>)}
+    {/* fils */}
+    <polyline class="s-trait" points="140,220 140,240 60,240 60,40 190,40" style="fill: none"></polyline>
+    <polyline class="s-trait" points="300,220 300,240 380,240 380,40 250,40" style="fill: none"></polyline>
+    {/* générateur */}
+    <rect class="s-cadre" x="190" y="24" width="60" height="32"></rect>
+    <text x="220" y="45" font-size="12" text-anchor="middle" class="s-gras">G</text>
+    <text x="198" y="20" font-size="14" text-anchor="middle" class="s-gras">−</text>
+    <text x="242" y="20" font-size="14" text-anchor="middle" class="s-gras">+</text>
+    {/* électrons */}
+    <line class="s-accent" x1="380" y1="150" x2="380" y2="90" marker-end="url(#el-ec-e)"></line>
+    <text x="388" y="124" font-size="12" class="s-variable">e⁻</text>
+    <line class="s-accent" x1="60" y1="90" x2="60" y2="150" marker-end="url(#el-ec-e)"></line>
+    <text x="40" y="124" font-size="12" class="s-variable">e⁻</text>
+    <text x="104" y="76" font-size="11" text-anchor="middle" class="s-doux">cathode (−)</text>
+    <text x="336" y="76" font-size="11" text-anchor="middle" class="s-doux">anode (+)</text>
+  </svg>
+</Schema>

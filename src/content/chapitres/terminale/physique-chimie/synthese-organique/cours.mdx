@@ -1,0 +1,115 @@
+---
+titre: Élaborer des stratégies en synthèse organique
+ordre: 9
+description: Formules topologiques, groupes caractéristiques et nomenclature, polymères, catégories de réactions (substitution, addition, élimination), optimisation de la vitesse et du rendement, synthèses en plusieurs étapes, protection de groupes, chimie verte.
+---
+
+import SchemaTopologique from '../../../../../components/schemas/synthese/Topologique.astro';
+import SchemaRendement from '../../../../../components/schemas/synthese/OptimiserRendement.astro';
+import SchemaProtection from '../../../../../components/schemas/synthese/Protection.astro';
+
+{/*
+  Chapitre Synthèse organique (Terminale).
+  Plan : structure et nomenclature, polymères, catégories de réactions, optimisation,
+  stratégies multi-étapes et protection, chimie verte.
+*/}
+
+Synthétiser une molécule, c’est choisir une suite de réactions qui transforment des réactifs disponibles en un produit voulu, avec un bon rendement, rapidement et en limitant les déchets.
+
+## Décrire une molécule organique
+
+<Bloc type="definition" titre="Formule topologique">
+
+Dans une **formule topologique**, la chaîne carbonée est représentée par une ligne brisée : chaque extrémité et chaque sommet correspond à un atome de carbone, qui porte implicitement les atomes d’hydrogène nécessaires pour former quatre liaisons. Les autres atomes (O, N, halogènes…) et les atomes d’hydrogène qu’ils portent sont écrits.
+
+</Bloc>
+
+<SchemaTopologique />
+
+<Bloc type="propriete" titre="Groupes caractéristiques et familles">
+
+| Famille | Groupe | Exemple |
+| --- | --- | --- |
+| alcool | hydroxyle $\mathrm{-OH}$ | éthanol |
+| aldéhyde | carbonyle en bout de chaîne $\mathrm{-CHO}$ | éthanal |
+| cétone | carbonyle dans la chaîne $\mathrm{C{=}O}$ | propanone |
+| acide carboxylique | carboxyle $\mathrm{-COOH}$ | acide éthanoïque |
+| ester | $\mathrm{-COO-}$ | éthanoate d’éthyle |
+| amine | amino $\mathrm{-N}$ | éthylamine |
+| amide | $\mathrm{-CO{-}N}$ | éthanamide |
+| halogénoalcane | $\mathrm{-X}$ ($\mathrm{Cl}$, $\mathrm{Br}$, $\mathrm{I}$) | chloroéthane |
+
+</Bloc>
+
+<Bloc type="remarque" titre="Polymères">
+
+Un **polymère** est une macromolécule formée par la répétition d’un même **motif**. Par exemple, la polymérisation de l’éthène $\mathrm{CH_2{=}CH_2}$ donne le polyéthylène $\mathrm{-(CH_2{-}CH_2)_n-}$. Le nombre $n$ de motifs se calcule par $n = \dfrac{M_\text{polymère}}{M_\text{motif}}$.
+
+</Bloc>
+
+## Catégories de réactions
+
+<Bloc type="definition" titre="Trois catégories">
+
+- **Substitution** : un atome ou groupe d’atomes est remplacé par un autre. $\mathrm{CH_3{-}CH_2{-}OH + HBr \longrightarrow CH_3{-}CH_2{-}Br + H_2O}$.
+- **Addition** : des atomes se fixent sur une liaison multiple, qui devient simple. $\mathrm{CH_2{=}CH_2 + H_2O \longrightarrow CH_3{-}CH_2{-}OH}$.
+- **Élimination** : des atomes portés par des carbones voisins partent, et une liaison multiple se forme. $\mathrm{CH_3{-}CH_2{-}OH \longrightarrow CH_2{=}CH_2 + H_2O}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Une synthèse peut **modifier la chaîne carbonée** (l’allonger, la raccourcir, la ramifier, par exemple une polymérisation) ou **modifier un groupe caractéristique** (par exemple oxyder un alcool en acide carboxylique).
+
+</Bloc>
+
+## Optimiser une synthèse
+
+<Bloc type="propriete" titre="Rendement">
+
+Le **rendement** d’une synthèse est le rapport de la quantité de produit obtenue à la quantité maximale attendue (calculée avec le réactif limitant) :
+
+$$
+\eta = \frac{n_\text{obtenue}}{n_\text{max}} = \frac{m_\text{obtenue}}{m_\text{max}}.
+$$
+
+</Bloc>
+
+<SchemaRendement />
+
+<Bloc type="propriete" titre="Optimiser la vitesse ou le rendement">
+
+- Pour **accélérer** la synthèse : augmenter la température (chauffage à reflux), utiliser un catalyseur, augmenter les concentrations. Ces facteurs ne modifient pas l’état final.
+- Pour **augmenter le rendement** d’une transformation non totale : introduire un réactif en **excès**, ou **éliminer un produit** au fur et à mesure (distillation, appareil de Dean-Stark qui retire l’eau). Dans les deux cas, $Q_r$ reste inférieur à $K$ et le système continue d’évoluer dans le sens direct.
+
+</Bloc>
+
+## Stratégies en plusieurs étapes
+
+<Bloc type="propriete" titre="Rendement global">
+
+Pour une synthèse en plusieurs étapes successives, le rendement global est le **produit** des rendements de chaque étape : $\eta = \eta_1 \times \eta_2 \times \cdots$. Trois étapes à $80$ %, $70$ % et $90$ % donnent seulement $50$ %.
+
+</Bloc>
+
+<SchemaProtection />
+
+<Bloc type="definition" titre="Protection d’un groupe caractéristique">
+
+Quand un réactif peut réagir avec plusieurs groupes d’une molécule, on **protège** le groupe à préserver en le transformant de façon réversible, on fait la réaction voulue, puis on **déprotège**. Une réaction qui n’affecte qu’un seul groupe est dite **sélective**.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Chimie verte">
+
+Une synthèse « verte » limite les déchets et l’énergie : réactions à température ambiante, catalyseurs, solvants non toxiques, peu d’étapes. L’**économie d’atomes** est le rapport de la masse molaire du produit voulu à la somme des masses molaires des réactifs ; plus elle est proche de $1$, moins la réaction produit de déchets.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Le rendement se calcule à partir du **réactif limitant**, pas du réactif en excès.
+- Un catalyseur accélère la réaction mais ne change pas le rendement final.
+- Ne pas confondre addition (une liaison double disparaît) et élimination (une liaison double apparaît).
+
+</Bloc>

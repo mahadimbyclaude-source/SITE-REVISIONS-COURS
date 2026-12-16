@@ -749,7 +749,7 @@ a.carte:hover {
 
 .onglets {
   display: grid;
-  /* Autant de colonnes égales que d'onglets (4 à 6 avec « Exos bordel » et « Masochiste »). */
+  /* Autant de colonnes égales que d'onglets (4, ou 5 avec « Masochiste »). */
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 0.35rem;
@@ -898,6 +898,29 @@ a.carte:hover {
 
 .progression-exos[data-complet] {
   color: var(--vert-texte);
+}
+
+/* Case « Masquer les exercices faits » (src/lib/exercices-faits.ts). */
+.masquer-faits {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.masquer-faits input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--vert);
+}
+
+body[data-masquer-faits] article.exo[data-fait],
+body[data-masquer-faits] [data-groupe-notion]:not(:has(article.exo:not([data-fait]))) {
+  display: none;
 }
 
 .progression-barre {
@@ -1847,6 +1870,73 @@ details.bloc--demonstration[open] > summary {
   color: var(--texte-doux);
   font-size: 0.85rem;
   font-weight: 400;
+}
+
+/* Progression par chapitre sur la page d'une matière, dès qu'un exercice est coché
+   « Fait » (src/lib/progression.ts). */
+.progression-matiere {
+  margin: -0.35rem 0 0.9rem;
+}
+
+.chapitre-compact-progression {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-basis: 100%;
+  margin-left: 2.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+.chapitre-compact-progression .progression-barre {
+  flex: 0 1 6rem;
+  height: 0.35rem;
+}
+
+.chapitre-compact-progression[data-complet] {
+  color: var(--vert-texte);
+  font-weight: 600;
+}
+
+/* Accueil : « Reprendre là où tu en étais » (dernière page de chapitre vue). */
+.reprendre {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.15rem;
+  border: 2px solid var(--jaune-500);
+  border-radius: var(--rayon);
+  background: var(--jaune-100);
+  color: var(--bleu-900);
+  text-decoration: none;
+}
+
+.reprendre:hover {
+  border-color: var(--bleu-600);
+  color: var(--bleu-900);
+}
+
+.reprendre-etiquette {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.reprendre-titre {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.reprendre-titre::after {
+  content: ' →';
+}
+
+.reprendre-detail {
+  font-size: 0.9rem;
+  color: var(--texte-doux);
 }
 
 /* ==========================================================================

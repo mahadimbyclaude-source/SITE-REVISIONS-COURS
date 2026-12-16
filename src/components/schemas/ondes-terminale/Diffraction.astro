@@ -1,0 +1,45 @@
+---
+// Diffraction d'un laser par une fente : tache centrale de largeur L sur l'écran, demi-angle θ.
+import Schema from '../../Schema.astro';
+
+const xF = 90; const xE = 380; const yc = 115;
+const demiL = 55; // demi-largeur de la tache centrale
+// profil d'intensité (sinc²) dessiné sur l'écran, vers la droite
+const prof = Array.from({ length: 161 }, (_, i) => {
+  const y = -80 + i; const u = (Math.PI * y) / demiL;
+  const I = u === 0 ? 1 : (Math.sin(u) / u) ** 2;
+  return `${(xE + 4 + 40 * I).toFixed(1)},${(yc + y).toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Diffraction d’un faisceau laser de longueur d’onde $\lambda$ par une fente de largeur $a$. Sur l’écran, à la distance $D$, la tache centrale a une largeur $L$. Le demi-angle de diffraction vérifie $\theta = \dfrac{\lambda}{a}$ (en radians) ; pour un petit angle, $\tan\theta \approx \theta = \dfrac{L}{2D}$. Le phénomène est notable quand $a$ est du même ordre de grandeur que $\lambda$ ou plus petit.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un faisceau laser arrive par la gauche sur une fente fine de largeur a. Après la fente, la lumière s’étale dans un cône de demi-angle thêta jusqu’à un écran placé à la distance D. Sur l’écran, la tache centrale a une largeur L ; à droite de l’écran, le profil d’intensité montre un pic central et des pics secondaires plus faibles.">
+    <defs>
+      <marker id="on-di-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="on-di-q" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M10,0 L0,5 L10,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x="14" y={yc - 4} width={xF - 14} height="8"></rect>
+    <text x="20" y={yc - 10} font-size="11" class="s-doux">laser</text>
+    <line class="s-trait" x1={xF} y1="24" x2={xF} y2={yc - 5} style="stroke-width: 4px"></line>
+    <line class="s-trait" x1={xF} y1={yc + 5} x2={xF} y2="206" style="stroke-width: 4px"></line>
+    <text x={xF - 8} y={yc + 22} font-size="12" text-anchor="end" class="s-variable">a</text>
+    <polygon class="s-aire" points={`${xF},${yc - 4} ${xE},${yc - demiL} ${xE},${yc + demiL} ${xF},${yc + 4}`} style="opacity: 0.6"></polygon>
+    <line class="s-pointille" x1={xF} y1={yc} x2={xE} y2={yc}></line>
+    <line class="s-courbe-fine" x1={xF} y1={yc} x2={xE} y2={yc - demiL}></line>
+    <path class="s-trait" d={`M ${xF + 70} ${yc} A 70 70 0 0 0 ${(xF + 70 * Math.cos(Math.atan(demiL / (xE - xF)))).toFixed(1)} ${(yc - 70 * Math.sin(Math.atan(demiL / (xE - xF)))).toFixed(1)}`} style="fill: none"></path>
+    <text x={xF + 76} y={yc - 6} font-size="12" class="s-variable">θ</text>
+    <line class="s-trait" x1={xE} y1="20" x2={xE} y2="210" style="stroke-width: 3px"></line>
+    <text x={xE - 4} y="16" font-size="11" text-anchor="end" class="s-doux">écran</text>
+    <polyline class="s-courbe" points={prof} style="fill: none"></polyline>
+    <line class="s-trait" x1={xE - 14} y1={yc - demiL + 4} x2={xE - 14} y2={yc + demiL - 4} marker-start="url(#on-di-q)" marker-end="url(#on-di-p)"></line>
+    <text x={xE - 20} y={yc + 34} font-size="12" text-anchor="end" class="s-variable">L</text>
+    <line class="s-trait" x1={xF + 4} y1="218" x2={xE - 4} y2="218" marker-start="url(#on-di-q)" marker-end="url(#on-di-p)"></line>
+    <text x={(xF + xE) / 2} y="212" font-size="12" text-anchor="middle" class="s-variable">D</text>
+  </svg>
+</Schema>

@@ -1,0 +1,38 @@
+---
+// Canon à électrons : électrons émis sans vitesse par la cathode, accélérés par la tension U
+// jusqu'à l'anode percée ; énergie cinétique acquise eU.
+import Schema from '../../Schema.astro';
+
+const xc = 110; const xa = 300; const yc = 110;
+
+const legende = String.raw`Accélération d’électrons dans un champ électrique uniforme. Émis sans vitesse par la cathode, ils sont accélérés vers l’anode, portée à un potentiel supérieur de $U$. Le travail de la force électrique vaut $W = eU$ : à la sortie, $\tfrac12\,m\,v^2 = eU$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="À gauche, une plaque verticale notée cathode, reliée au pôle moins d’un générateur de tension U. À droite, une plaque verticale percée d’un trou, notée anode, reliée au pôle plus. Entre les deux, le champ E est dirigé de l’anode vers la cathode. Un électron part de la cathode et accélère vers l’anode ; il ressort par le trou avec la vitesse v.">
+    <defs>
+      <marker id="cu-ca-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-rectangle" x={xc - 8} y="50" width="8" height="120"></rect>
+    <rect class="s-rectangle" x={xa} y="50" width="8" height="52"></rect>
+    <rect class="s-rectangle" x={xa} y="118" width="8" height="52"></rect>
+    <text x={xc - 4} y="40" font-size="11.5" text-anchor="middle" class="s-gras">cathode (−)</text>
+    <text x={xa + 4} y="40" font-size="11.5" text-anchor="middle" class="s-gras">anode (+)</text>
+    {[70, 150].map((y) => (
+      <line class="s-fleche" x1={xa - 10} y1={y} x2={xc + 10} y2={y} marker-end="url(#cu-ca-p)" style="opacity: 0.45"></line>
+    ))}
+    <text x={(xc + xa) / 2} y="64" font-size="12" text-anchor="middle" class="s-variable">E</text>
+    {[0, 1, 2, 3, 4].map((i) => (
+      <circle class="s-point" cx={xc + 12 + 0.5 * i * i * 15 + i * 4} cy={yc} r="3.5"></circle>
+    ))}
+    <line class="s-courbe-2" x1={xa + 20} y1={yc} x2={xa + 100} y2={yc} marker-end="url(#cu-ca-p)" style="stroke-width: 2.5px"></line>
+    <text x={xa + 60} y={yc - 10} font-size="12" text-anchor="middle" class="s-variable">v</text>
+    <text x={(xc + xa) / 2} y={yc + 24} font-size="11" text-anchor="middle" class="s-doux">positions à intervalles réguliers</text>
+    <polyline class="s-trait" points={`${xc - 4},170 ${xc - 4},192 ${(xc + xa) / 2 - 20},192`} style="fill: none"></polyline>
+    <polyline class="s-trait" points={`${xa + 4},170 ${xa + 4},192 ${(xc + xa) / 2 + 20},192`} style="fill: none"></polyline>
+    <circle class="s-cadre" cx={(xc + xa) / 2} cy="192" r="14"></circle>
+    <text x={(xc + xa) / 2} y="197" font-size="12" text-anchor="middle" class="s-gras">U</text>
+  </svg>
+</Schema>

@@ -1,0 +1,52 @@
+---
+// Lunette astronomique afocale : le foyer image de l'objectif coïncide avec le foyer objet de l'oculaire.
+// Un faisceau parallèle incliné de α ressort parallèle, incliné de α' > α.
+import Schema from '../../Schema.astro';
+
+const yc = 120; const xL1 = 60; const f1 = 260; const f2 = 70;
+const xF = xL1 + f1; const xL2 = xF + f2;
+const alpha = 0.09; // rad (exagéré pour la lisibilité)
+const yImg = yc + f1 * Math.tan(alpha); // image intermédiaire A1B1 (rayon passant par le centre de L1)
+const alpha2 = Math.atan((yImg - yc) / f2);
+// trois rayons incidents parallèles, inclinés de α vers le bas, frappant L1 à y = yc - 30, yc, yc + 30
+const rayons = [-30, 0, 30].map((dy) => {
+  const y1 = yc + dy;
+  const yL2 = yImg + ((yImg - y1) / f1) * f2; // prolongement après l'image intermédiaire
+  const xOut = xL2 + 40; const yOut = yL2 - 40 * Math.tan(alpha2);
+  return { y0: y1 - 50 * Math.tan(alpha), y1, yL2, yOut, xOut };
+});
+
+const legende = String.raw`Lunette astronomique afocale : le foyer image $F'_1$ de l’objectif $L_1$ est confondu avec le foyer objet $F_2$ de l’oculaire $L_2$. Un faisceau de lumière parallèle, issu d’un point d’un astre et incliné de $\alpha$ sur l’axe, ressort parallèle, incliné de $\alpha'$. L’objectif forme l’image intermédiaire $A_1B_1$ dans son plan focal. Le grossissement vaut $G = \dfrac{\alpha'}{\alpha} = \dfrac{f'_1}{f'_2}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 460 230" role="img" aria-label="Une lunette afocale : à gauche, une grande lentille convergente, l’objectif L1 ; à droite, une petite lentille convergente, l’oculaire L2. Leur foyer commun est sur l’axe optique. Trois rayons parallèles arrivent sur l’objectif avec une inclinaison alpha, convergent en un point de l’image intermédiaire A1B1 dans le plan focal, puis ressortent de l’oculaire parallèles entre eux avec une inclinaison alpha prime plus grande.">
+    <defs>
+      <marker id="lp-lu-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="4" y1={yc} x2="456" y2={yc}></line>
+    <line class="s-trait" x1={xL1} y1={yc - 70} x2={xL1} y2={yc + 70} marker-start="url(#lp-lu-p)" marker-end="url(#lp-lu-p)" style="stroke-width: 2.5px"></line>
+    <text x={xL1} y={yc - 76} font-size="12" text-anchor="middle" class="s-variable">L₁</text>
+    <line class="s-trait" x1={xL2} y1={yc - 50} x2={xL2} y2={yc + 64} marker-start="url(#lp-lu-p)" marker-end="url(#lp-lu-p)" style="stroke-width: 2.5px"></line>
+    <text x={xL2} y={yc - 56} font-size="12" text-anchor="middle" class="s-variable">L₂</text>
+    <circle class="s-point" cx={xF} cy={yc} r="3"></circle>
+    <text x={xF - 2} y={yc - 8} font-size="11" text-anchor="end" class="s-variable">F′₁ = F₂</text>
+    <line class="s-courbe-2" x1={xF} y1={yc} x2={xF} y2={yImg} marker-end="url(#lp-lu-p)" style="stroke-width: 2px"></line>
+    <text x={xF + 6} y={yImg + 12} font-size="11" class="s-variable">B₁</text>
+    {rayons.map((r) => (
+      <g>
+        <line class="s-courbe" x1={xL1 - 50} y1={r.y0} x2={xL1} y2={r.y1}></line>
+        <line class="s-courbe" x1={xL1} y1={r.y1} x2={xL2} y2={r.yL2}></line>
+        <line class="s-courbe" x1={xL2} y1={r.yL2} x2={r.xOut} y2={r.yOut} marker-end="url(#lp-lu-p)"></line>
+      </g>
+    ))}
+    <text x={xL1 - 40} y={yc - 18} font-size="12" class="s-variable">α</text>
+    <text x={xL2 + 18} y={yc + 46} font-size="12" class="s-variable">α′</text>
+    <line class="s-pointille" x1={xL1} y1={yc + 84} x2={xF} y2={yc + 84}></line>
+    <text x={(xL1 + xF) / 2} y={yc + 98} font-size="11" text-anchor="middle" class="s-doux">f′₁</text>
+    <line class="s-pointille" x1={xF} y1={yc + 84} x2={xL2} y2={yc + 84}></line>
+    <text x={(xF + xL2) / 2} y={yc + 98} font-size="11" text-anchor="middle" class="s-doux">f′₂</text>
+  </svg>
+</Schema>

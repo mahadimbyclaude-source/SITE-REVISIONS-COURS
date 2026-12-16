@@ -1,0 +1,43 @@
+---
+// Loi de décroissance radioactive N(t) = N0 e^(−λt) : N0/2 à t1/2, N0/4 à 2 t1/2, N0/8 à 3 t1/2.
+import Schema from '../../Schema.astro';
+
+const O = { x: 56, y: 204 };
+const kx = 80; // px par demi-vie (0 à 4,3)
+const ky = 170; // px pour N0
+const X = (u: number) => O.x + kx * u; // u = t / t1/2
+const Y = (f: number) => O.y - ky * f;
+const pts: string[] = [];
+for (let u = 0; u <= 4.3; u += 0.05) pts.push(`${X(u).toFixed(1)},${Y(Math.pow(2, -u)).toFixed(1)}`);
+const marques = [
+  { u: 1, f: 0.5, n: 'N₀/2' },
+  { u: 2, f: 0.25, n: 'N₀/4' },
+  { u: 3, f: 0.125, n: 'N₀/8' },
+];
+
+const legende = String.raw`Décroissance radioactive : le nombre $N$ de noyaux radioactifs est divisé par $2$ à chaque demi-vie $t_{\frac{1}{2}}$, quel que soit l’instant de départ. Au bout de $n$ demi-vies, il reste $\dfrac{N_0}{2^n}$ noyaux.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe décroissante du nombre de noyaux en fonction du temps. Elle part de N0 et passe par N0 sur 2 à une demi-vie, N0 sur 4 à deux demi-vies et N0 sur 8 à trois demi-vies, avec des pointillés vers les axes.">
+    <defs>
+      <marker id="nu-dec-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#nu-dec-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="14" marker-end="url(#nu-dec-axe)"></line>
+    <text x={O.x + 8} y="22" font-size="12.5" class="s-variable">N</text>
+    <text x="425" y={O.y + 32} font-size="12" text-anchor="end" class="s-variable">t</text>
+    <text x={O.x - 8} y={Y(1) + 4} font-size="11" text-anchor="end">N₀</text>
+    <polyline class="s-courbe" points={pts.join(' ')} style="fill: none"></polyline>
+    {marques.map((m) => (
+      <g>
+        <polyline class="s-pointille" points={`${O.x},${Y(m.f)} ${X(m.u)},${Y(m.f)} ${X(m.u)},${O.y}`} style="fill: none"></polyline>
+        <circle class="s-point" cx={X(m.u)} cy={Y(m.f)} r="4"></circle>
+        <text x={O.x - 8} y={Y(m.f) + 4} font-size="10.5" text-anchor="end" class="s-doux">{m.n}</text>
+        <text x={X(m.u)} y={O.y + 18} font-size="11" text-anchor="middle">{m.u === 1 ? 't' : `${m.u} t`}<tspan font-size="8" dy="3">1/2</tspan></text>
+      </g>
+    ))}
+  </svg>
+</Schema>

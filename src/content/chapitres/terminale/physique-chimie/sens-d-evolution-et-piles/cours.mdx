@@ -1,0 +1,142 @@
+---
+titre: Sens d’évolution spontanée et piles
+ordre: 6
+description: Transformations non totales et équilibre dynamique, taux d’avancement final, quotient de réaction, constante d’équilibre, critère d’évolution spontanée, piles (fonctionnement, polarité, pont salin), capacité électrique d’une pile.
+---
+
+import SchemaEvolution from '../../../../../components/schemas/piles/EvolutionQr.astro';
+import SchemaCritere from '../../../../../components/schemas/piles/CritereQr.astro';
+import SchemaPile from '../../../../../components/schemas/piles/PileDaniell.astro';
+
+{/*
+  Chapitre Sens d'évolution spontanée (Terminale).
+  Plan : transformation non totale et taux d'avancement, Qr et K, critère, piles, capacité.
+  Notations : Qr, K, τ = xf/xmax, F = 96 500 C/mol ; concentrations divisées par c° = 1 mol/L.
+*/}
+
+Certaines transformations sont totales, d’autres s’arrêtent avant l’épuisement du réactif limitant. Comment prévoir l’état final et le sens dans lequel un système va évoluer ? La réponse permet aussi de comprendre comment une pile produit du courant.
+
+## Transformations non totales
+
+<Bloc type="definition" titre="Taux d’avancement final">
+
+Le **taux d’avancement final** d’une transformation est
+
+$$
+\tau = \frac{x_f}{x_\text{max}},
+$$
+
+où $x_f$ est l’avancement final (mesuré) et $x_\text{max}$ l’avancement maximal (si le réactif limitant était entièrement consommé). La transformation est **totale** si $\tau = 1$, **non totale** si $\tau < 1$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="L’acide éthanoïque dans l’eau">
+
+Une solution d’acide éthanoïque à $c = 1,0 \times 10^{-2}$ mol·L⁻¹ a un pH de $3,4$ : $x_f$ correspond à $[\mathrm{H_3O^+}] \approx 4,1 \times 10^{-4}$ mol·L⁻¹, alors que $x_\text{max}$ correspond à $c$. Donc $\tau \approx 0,041$ : seulement $4$ % des molécules d’acide ont réagi.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Équilibre dynamique">
+
+Quand une transformation est non totale, l’état final est un **état d’équilibre** : réactifs et produits coexistent. À l’échelle microscopique, la réaction se produit toujours dans les deux sens, à la même vitesse : l’équilibre est **dynamique**. On écrit l’équation avec le symbole $\rightleftarrows$.
+
+</Bloc>
+
+## Quotient de réaction et constante d’équilibre
+
+<Bloc type="definition" titre="Quotient de réaction">
+
+Pour la réaction $a\,\mathrm{A} + b\,\mathrm{B} \rightleftarrows c\,\mathrm{C} + d\,\mathrm{D}$ en solution aqueuse, le **quotient de réaction** est
+
+$$
+Q_r = \frac{[\mathrm{C}]^c\,[\mathrm{D}]^d}{[\mathrm{A}]^a\,[\mathrm{B}]^b},
+$$
+
+où chaque concentration est divisée par $c^\circ = 1$ mol·L⁻¹ ($Q_r$ n’a pas d’unité). Le **solvant** (l’eau) et les **solides** n’y figurent pas.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Constante d’équilibre">
+
+À l’équilibre, le quotient de réaction prend une valeur qui ne dépend que de la température : la **constante d’équilibre** $K$.
+
+$$
+Q_{r,\text{éq}} = K(T).
+$$
+
+Si $K > 10^{4}$, la transformation peut généralement être considérée comme totale ; si $K < 10^{-4}$, elle ne se fait pratiquement pas.
+
+</Bloc>
+
+<SchemaEvolution />
+
+## Le sens d’évolution spontanée
+
+<Bloc type="propriete" titre="Critère d’évolution spontanée">
+
+On calcule le quotient de réaction **initial** $Q_{r,i}$ et on le compare à $K$ :
+
+- $Q_{r,i} < K$ : le système évolue spontanément dans le **sens direct** ;
+- $Q_{r,i} > K$ : il évolue dans le **sens indirect** ;
+- $Q_{r,i} = K$ : il est à l’équilibre et n’évolue pas.
+
+</Bloc>
+
+<SchemaCritere />
+
+<Bloc type="exemple" titre="Ions argent et ions fer(II)">
+
+Pour $\mathrm{Ag^+ + Fe^{2+} \rightleftarrows Ag + Fe^{3+}}$, $K = 3,2$ à $25$ °C. Un mélange contient $[\mathrm{Ag^+}] = [\mathrm{Fe^{2+}}] = 0,10$ mol·L⁻¹ et $[\mathrm{Fe^{3+}}] = 0,050$ mol·L⁻¹ :
+
+$$
+Q_{r,i} = \frac{[\mathrm{Fe^{3+}}]}{[\mathrm{Ag^+}]\,[\mathrm{Fe^{2+}}]} = \frac{0,050}{0,10 \times 0,10} = 5,0 > K.
+$$
+
+Le système évolue dans le sens indirect : de l’argent solide (s’il y en a) est oxydé.
+
+</Bloc>
+
+## Les piles
+
+<Bloc type="definition" titre="Pile">
+
+Une **pile** est formée de deux **demi-piles** (un métal plongeant dans une solution de ses ions, ou une électrode inerte dans un couple oxydant/réducteur), reliées par un **pont salin** (ou une paroi poreuse). Quand on ferme le circuit, la réaction d’oxydoréduction se fait spontanément, mais les électrons sont transférés **par le circuit extérieur** : la pile fournit un courant électrique.
+
+</Bloc>
+
+<SchemaPile />
+
+<Bloc type="propriete" titre="Fonctionnement">
+
+- Le sens d’évolution spontanée (critère $Q_{r,i}$ et $K$) donne le sens de la réaction, donc le sens de circulation des électrons.
+- À l’**anode**, il y a oxydation : elle libère des électrons, c’est le pôle $-$. À la **cathode**, il y a réduction : c’est le pôle $+$.
+- Dans les solutions et le pont salin, le courant est dû au déplacement des **ions**.
+- La pile est **usée** quand le système atteint l’équilibre : $Q_r = K$, le courant s’annule.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Capacité d’une pile">
+
+La **capacité** $Q$ d’une pile est la charge électrique maximale qu’elle peut débiter :
+
+$$
+Q = n(\mathrm{e^-}) \times F, \qquad F = N_A \times e \approx 96\,500 \text{ C·mol}^{-1},
+$$
+
+où $n(\mathrm{e^-})$ est la quantité d’électrons échangés quand le réactif limitant est épuisé ($F$ est la **constante de Faraday**). Si la pile débite un courant constant $I$, elle fonctionne pendant $\Delta t = \dfrac{Q}{I}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une pile au zinc">
+
+Si $1,0$ g de zinc ($M = 65,4$ g·mol⁻¹) est le réactif limitant : $n(\mathrm{Zn}) \approx 1,53 \times 10^{-2}$ mol, et chaque atome de zinc libère $2$ électrons, d’où $Q = 2 \times 1,53 \times 10^{-2} \times 96\,500 \approx 2,95 \times 10^{3}$ C, soit environ $0,82$ A·h ($1$ A·h $= 3\,600$ C).
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Ne pas mettre l’eau ni les solides dans $Q_r$.
+- Les électrons ne traversent jamais les solutions ni le pont salin.
+- Une pile usée n’est pas une pile dont les réactifs ont disparu : c’est un système à l’équilibre.
+
+</Bloc>

@@ -1,0 +1,44 @@
+---
+// Échelle de pKa : quelques couples classés ; plus le pKa est petit, plus l'acide est fort.
+import Schema from '../../Schema.astro';
+
+const y0 = 238; const y14 = 46; // pKa 0 en bas, 14 en haut
+const Y = (p: number) => y0 - ((y0 - y14) / 14) * p;
+const couples = [
+  { p: 0, a: 'H₃O⁺', b: 'H₂O' },
+  { p: 3.8, a: 'HCOOH', b: 'HCOO⁻' },
+  { p: 4.8, a: 'CH₃COOH', b: 'CH₃COO⁻' },
+  { p: 6.4, a: 'CO₂,H₂O', b: 'HCO₃⁻' },
+  { p: 9.2, a: 'NH₄⁺', b: 'NH₃' },
+  { p: 10.3, a: 'HCO₃⁻', b: 'CO₃²⁻' },
+  { p: 14, a: 'H₂O', b: 'HO⁻' },
+];
+
+const legende = String.raw`Classement de quelques couples acide-base dans l’eau selon leur $\mathrm{p}K_A$, à $25$ °C. Plus le $\mathrm{p}K_A$ est petit, plus l’acide est fort ; plus il est grand, plus la base est forte. Les couples de l’eau limitent l’échelle ($\mathrm{p}K_A = 0$ et $14$).`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 262" role="img" aria-label="Une échelle verticale de pKa de 0 en bas à 14 en haut. À gauche de l’échelle sont écrits les acides, à droite leurs bases conjuguées : H3O+ et H2O à 0, acide méthanoïque à 3,8, acide éthanoïque à 4,8, dioxyde de carbone dissous à 6,4, ion ammonium à 9,2, ion hydrogénocarbonate à 10,3, eau et ion hydroxyde à 14. Une flèche vers le bas à gauche indique la force croissante des acides, une flèche vers le haut à droite la force croissante des bases.">
+    <defs>
+      <marker id="fa-ec-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1="220" y1={y0 + 6} x2="220" y2={y14 - 28} marker-end="url(#fa-ec-p)"></line>
+    <text x="230" y={y14 - 24} font-size="12">pK<tspan font-size="9" dy="3">A</tspan></text>
+    {couples.map((c) => (
+      <g>
+        <line class="s-axe" x1="214" y1={Y(c.p)} x2="226" y2={Y(c.p)}></line>
+        <text x="206" y={Y(c.p) + 4} font-size="11.5" text-anchor="end" class="s-gras">{c.a}</text>
+        <text x="234" y={Y(c.p) + 4} font-size="11.5">{c.b}</text>
+        <text x="288" y={Y(c.p) + 4} font-size="10.5" class="s-doux">{String(c.p).replace('.', ',')}</text>
+      </g>
+    ))}
+    <line class="s-accent" x1="40" y1="60" x2="40" y2="220" marker-end="url(#fa-ec-p)"></line>
+    <text x="50" y="136" font-size="11" class="s-doux">acides</text>
+    <text x="50" y="150" font-size="11" class="s-doux">plus forts</text>
+    <line class="s-accent" x1="400" y1="220" x2="400" y2="60" marker-end="url(#fa-ec-p)"></line>
+    <text x="390" y="136" font-size="11" text-anchor="end" class="s-doux">bases</text>
+    <text x="390" y="150" font-size="11" text-anchor="end" class="s-doux">plus fortes</text>
+  </svg>
+</Schema>

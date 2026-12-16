@@ -1,0 +1,38 @@
+---
+// Bilan énergétique de l'effet photoélectrique : E_photon = W + E_c,max, sur un diagramme d'énergie.
+import Schema from '../../Schema.astro';
+
+const x0 = 150; const yMetal = 170; const k = 36; // px par eV
+const W = 2.1; const Eph = 3.1;
+const yVide = yMetal - k * W; const yPh = yMetal - k * Eph;
+const zigzag = Array.from({ length: 20 }, (_, i) => `L ${x0 + (i % 2 === 0 ? 6 : -6)} ${(yMetal - ((i + 1) * (yMetal - yPh - 6)) / 20).toFixed(1)}`);
+const onde = `M ${x0} ${yMetal} ${zigzag.join(' ')}`;
+
+const legende = String.raw`Effet photoélectrique, ici pour le césium ($W = 2,1$ eV) éclairé par une lumière de longueur d’onde $400$ nm (photons de $3,1$ eV). Un photon d’énergie $h\,\nu$ est absorbé par un électron du métal ; s’il apporte au moins le travail d’extraction $W$, l’électron est éjecté avec une énergie cinétique maximale $E_{c,\text{max}} = h\,\nu - W$, ici $1,0$ eV. Si $h\,\nu < W$, aucun électron n’est éjecté, quelle que soit l’intensité lumineuse.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Un diagramme d’énergie vertical. En bas, le niveau de l’électron dans le métal ; au-dessus, à 2,1 électronvolts, le niveau du vide. Une flèche verticale ondulée représente le photon de 3,1 électronvolts, qui va du niveau du métal à un niveau au-dessus du vide. L’écart entre le niveau du métal et le vide est le travail d’extraction W ; l’écart restant est l’énergie cinétique maximale de l’électron éjecté, 1,0 électronvolt.">
+    <defs>
+      <marker id="lp-ph-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="lp-ph-q" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M10,0 L0,5 L10,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x="40" y={yMetal} width="360" height="26"></rect>
+    <line class="s-trait" x1="40" y1={yMetal} x2="400" y2={yMetal} style="stroke-width: 2.5px"></line>
+    <text x="48" y={yMetal + 18} font-size="11" class="s-doux">électrons dans le métal</text>
+    <line class="s-pointille" x1="40" y1={yVide} x2="400" y2={yVide}></line>
+    <text x="362" y={yVide + 14} font-size="11" text-anchor="end" class="s-doux">vide (électron libre au repos)</text>
+    <path class="s-courbe-2" d={onde} style="fill: none" marker-end="url(#lp-ph-p)"></path>
+    <text x={x0 - 14} y={(yMetal + yPh) / 2} font-size="12" text-anchor="end" class="s-variable">photon h ν</text>
+    <text x={x0 - 14} y={(yMetal + yPh) / 2 + 16} font-size="11" text-anchor="end" class="s-doux">3,1 eV</text>
+    <line class="s-trait" x1="370" y1={yMetal - 2} x2="370" y2={yVide + 2} marker-start="url(#lp-ph-q)" marker-end="url(#lp-ph-p)"></line>
+    <text x="362" y={(yMetal + yVide) / 2 + 4} font-size="12" text-anchor="end" class="s-variable">W = 2,1 eV</text>
+    <line class="s-courbe" x1="370" y1={yVide - 2} x2="370" y2={yPh + 2} marker-start="url(#lp-ph-q)" marker-end="url(#lp-ph-p)"></line>
+    <text x="362" y={(yVide + yPh) / 2 + 4} font-size="12" text-anchor="end" class="s-variable">E<tspan font-size="9" dy="3">c,max</tspan><tspan dy="-3"> = 1,0 eV</tspan></text>
+    <line class="s-pointille" x1={x0} y1={yPh} x2="384" y2={yPh}></line>
+  </svg>
+</Schema>

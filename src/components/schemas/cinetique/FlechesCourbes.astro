@@ -1,0 +1,43 @@
+---
+// Acte élémentaire et flèches courbes : l'ion hydroxyde (site donneur, doublet non liant de O)
+// attaque l'atome de carbone (site accepteur, δ+) du bromométhane ; la liaison C–Br se rompt.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Formalisme des flèches courbes pour l’acte élémentaire $\mathrm{HO^- + CH_3Br \longrightarrow CH_3OH + Br^-}$. Une flèche courbe va d’un site donneur de doublet (doublet non liant de l’oxygène) vers un site accepteur (l’atome de carbone, porteur d’une charge partielle $\delta^+$, car le brome est plus électronégatif). La seconde flèche montre le doublet de la liaison $\mathrm{C-Br}$ qui part avec l’atome de brome.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="À gauche, l’ion hydroxyde H–O avec un doublet non liant et une charge moins. Au centre, le bromométhane : un carbone portant trois hydrogènes, lié à un brome ; le carbone porte delta plus, le brome delta moins. Une flèche courbe part du doublet de l’oxygène vers le carbone ; une seconde part de la liaison carbone-brome vers le brome. À droite, après une flèche de réaction, le méthanol CH3–OH et l’ion bromure Br moins.">
+    <defs>
+      <marker id="ci-fc-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <text x="30" y="112" font-size="16">H</text>
+    <line class="s-trait" x1="44" y1="107" x2="58" y2="107"></line>
+    <text x="60" y="112" font-size="16" class="s-gras">O</text>
+    <line class="s-trait" x1="62" y1="92" x2="72" y2="92" style="stroke-width: 2px"></line>
+    <line class="s-trait" x1="62" y1="122" x2="72" y2="122" style="stroke-width: 2px"></line>
+    <line class="s-trait" x1="76" y1="101" x2="76" y2="113" style="stroke-width: 2px"></line>
+    <text x="72" y="92" font-size="13">−</text>
+    <text x="146" y="112" font-size="16" class="s-gras">C</text>
+    <line class="s-trait" x1="152" y1="93" x2="152" y2="76"></line>
+    <text x="146" y="72" font-size="14">H</text>
+    <line class="s-trait" x1="152" y1="117" x2="152" y2="134"></line>
+    <text x="146" y="150" font-size="14">H</text>
+    <line class="s-trait" x1="143" y1="114" x2="128" y2="128"></line>
+    <text x="114" y="142" font-size="14">H</text>
+    <line class="s-trait" x1="162" y1="107" x2="192" y2="107"></line>
+    <text x="194" y="112" font-size="16" class="s-gras">Br</text>
+    <text x="160" y="99" font-size="10.5" class="s-doux">δ+</text>
+    <text x="198" y="92" font-size="10.5" class="s-doux">δ−</text>
+    <path class="s-accent" d="M 78 100 Q 108 64 142 98" style="fill: none" marker-end="url(#ci-fc-p)"></path>
+    <path class="s-accent" d="M 177 111 Q 192 140 206 120" style="fill: none" marker-end="url(#ci-fc-p)"></path>
+    <line class="s-fleche" x1="244" y1="107" x2="282" y2="107" marker-end="url(#ci-fc-p)"></line>
+    <text x="296" y="112" font-size="15">CH₃–OH</text>
+    <text x="364" y="112" font-size="15">+</text>
+    <text x="382" y="112" font-size="15">Br<tspan font-size="11" dy="-7">−</tspan></text>
+    <text x="40" y="186" font-size="11" class="s-doux">site donneur</text>
+    <text x="134" y="186" font-size="11" class="s-doux">site accepteur</text>
+  </svg>
+</Schema>

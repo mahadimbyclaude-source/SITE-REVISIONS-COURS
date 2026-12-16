@@ -1,0 +1,98 @@
+---
+titre: Modéliser l’écoulement d’un fluide
+ordre: 13
+description: Poussée d’Archimède, écoulement permanent, débit volumique et sa conservation, relation de Bernoulli, effet Venturi, vidange d’un réservoir (formule de Torricelli).
+---
+
+import SchemaArchimede from '../../../../../components/schemas/ecoulement/Archimede.astro';
+import SchemaDebit from '../../../../../components/schemas/ecoulement/Debit.astro';
+import SchemaVenturi from '../../../../../components/schemas/ecoulement/Venturi.astro';
+
+{/*
+  Chapitre Écoulement d'un fluide (Terminale).
+  Plan : Archimède, débit et conservation, Bernoulli, Venturi, Torricelli.
+*/}
+
+En Première, on a étudié les fluides au repos et la loi fondamentale de la statique des fluides. Il s’agit maintenant de modéliser les forces qu’un fluide exerce sur un objet immergé, et le mouvement d’un fluide qui s’écoule.
+
+## La poussée d’Archimède
+
+<Bloc type="propriete" titre="Poussée d’Archimède">
+
+Tout corps immergé, totalement ou partiellement, dans un fluide au repos subit de la part de ce fluide une force verticale, dirigée vers le haut, appelée **poussée d’Archimède**, dont la valeur est égale au poids du fluide déplacé :
+
+$$
+\Pi = \rho_\text{fluide}\,V_\text{immergé}\,g.
+$$
+
+</Bloc>
+
+<SchemaArchimede />
+
+<Bloc type="exemple" titre="L’iceberg">
+
+Un iceberg (glace : $917$ kg·m⁻³) flotte dans l’eau de mer ($1\,025$ kg·m⁻³). À l’équilibre, $\rho_\text{glace}\,V\,g = \rho_\text{mer}\,V_\text{immergé}\,g$, donc $\dfrac{V_\text{immergé}}{V} = \dfrac{917}{1\,025} \approx 0,89$ : près de $90$ % de l’iceberg est sous l’eau.
+
+</Bloc>
+
+## Débit et conservation
+
+<Bloc type="definition" titre="Débit volumique">
+
+Dans un **écoulement permanent** (la vitesse en chaque point ne dépend pas du temps), le **débit volumique** à travers une section $S$ est le volume de fluide qui la traverse par unité de temps. Si la vitesse $v$ est uniforme sur la section :
+
+$$
+Q = \frac{V}{\Delta t} = S\,v, \qquad Q \text{ en m}^3\text{·s}^{-1}.
+$$
+
+</Bloc>
+
+<SchemaDebit />
+
+<Bloc type="propriete" titre="Conservation du débit">
+
+Pour un fluide incompressible en écoulement permanent, le débit volumique se conserve le long d’une conduite : $S_1\,v_1 = S_2\,v_2$. Là où la section diminue, la vitesse augmente.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un tuyau d’arrosage de $2,0$ cm de diamètre, où l’eau circule à $1,5$ m·s⁻¹, débite $Q = \pi \times 0,010^2 \times 1,5 \approx 4,7 \times 10^{-4}$ m³·s⁻¹, soit $28$ L·min⁻¹. Avec un embout de $5,0$ mm de diamètre, la section est divisée par $16$ : l’eau sort à $24$ m·s⁻¹.
+
+</Bloc>
+
+## La relation de Bernoulli
+
+<Bloc type="propriete" titre="Relation de Bernoulli">
+
+Pour un fluide parfait (sans frottements) et incompressible, en écoulement permanent, le long d’une ligne de courant :
+
+$$
+p + \tfrac12\,\rho\,v^2 + \rho\,g\,z = \text{constante}.
+$$
+
+Si le fluide est au repos ($v = 0$), on retrouve la loi de la statique des fluides.
+
+</Bloc>
+
+<SchemaVenturi />
+
+<Bloc type="propriete" titre="Effet Venturi">
+
+Dans une conduite horizontale, là où la vitesse augmente (rétrécissement), la pression diminue : $p_1 - p_2 = \tfrac12\,\rho\,(v_2^2 - v_1^2)$. C’est le principe des débitmètres de Venturi, des trompes à eau et des pulvérisateurs.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Formule de Torricelli">
+
+Un liquide s’écoule par un petit orifice situé à une profondeur $h$ sous la surface libre d’un grand réservoir. Avec la relation de Bernoulli entre la surface (pression atmosphérique, vitesse négligeable) et l’orifice (pression atmosphérique) : $v = \sqrt{2\,g\,h}$, comme pour une chute libre de hauteur $h$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- La poussée d’Archimède dépend du volume **immergé** et de la masse volumique du **fluide**, pas de celle de l’objet.
+- La relation de Bernoulli ne s’applique qu’à un fluide sans frottements, en écoulement permanent, le long d’une même ligne de courant.
+- Les pressions se mesurent en pascals ; les diamètres doivent être convertis en mètres avant de calculer une section.
+
+</Bloc>

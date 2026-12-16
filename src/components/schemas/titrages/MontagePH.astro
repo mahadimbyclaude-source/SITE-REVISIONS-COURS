@@ -1,0 +1,36 @@
+---
+// Montage d'un titrage pH-métrique : burette graduée (solution titrante), bécher (solution titrée
+// et eau), sonde du pH-mètre, agitateur magnétique.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Montage d’un titrage pH-métrique : la solution titrante est versée à la burette dans la solution titrée, agitée en permanence ; le pH-mètre (sonde étalonnée) mesure le pH après chaque ajout d’un volume $V$ de solution titrante. Pour un suivi conductimétrique, on remplace la sonde par une cellule conductimétrique.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Une burette graduée verticale, tenue par un support, surmonte un bécher posé sur un agitateur magnétique. Le bécher contient la solution titrée et un barreau aimanté. Une sonde de pH plonge dans le bécher ; elle est reliée par un fil à un pH-mètre à affichage numérique, placé à droite.">
+    <line class="s-trait" x1="80" y1="14" x2="80" y2="226" style="stroke-width: 3px"></line>
+    <rect class="s-rectangle" x="50" y="224" width="300" height="8"></rect>
+    <line class="s-trait" x1="80" y1="40" x2="142" y2="40"></line>
+    <rect class="s-rectangle" x="142" y="18" width="16" height="118"></rect>
+    <rect class="s-aire" x="143" y="40" width="14" height="95"></rect>
+    {[50, 64, 78, 92, 106, 120].map((y) => <line class="s-trait" x1="142" y1={y} x2="149" y2={y}></line>)}
+    <path class="s-trait" d="M 142 136 L 148 146 L 148 160 M 158 136 L 152 146 L 152 160" style="fill: none"></path>
+    <rect class="s-rectangle" x="143" y="140" width="14" height="4"></rect>
+    <text x="170" y="40" font-size="11.5" class="s-gras">burette</text>
+    <text x="170" y="54" font-size="10.5" class="s-doux">solution titrante</text>
+    <path class="s-trait" d="M 110 160 L 110 214 L 200 214 L 200 160" style="fill: none"></path>
+    <rect class="s-aire" x="111" y="180" width="88" height="33"></rect>
+    <line class="s-trait" x1="111" y1="180" x2="199" y2="180"></line>
+    <rect class="s-rectangle" x="140" y="207" width="20" height="4" style="fill: currentColor"></rect>
+    <rect class="s-cadre" x="96" y="214" width="118" height="10" rx="2"></rect>
+    <text x="155" y="243" font-size="10.5" text-anchor="middle" class="s-doux">agitateur magnétique</text>
+    <rect class="s-rectangle" x="176" y="120" width="8" height="82" rx="3"></rect>
+    <path class="s-trait" d="M 180 120 Q 180 96 240 96 L 290 96" style="fill: none"></path>
+    <rect class="s-cadre" x="290" y="72" width="100" height="56" rx="6"></rect>
+    <rect class="s-rectangle" x="302" y="82" width="76" height="24" rx="3"></rect>
+    <text x="340" y="99" font-size="13" text-anchor="middle" class="s-gras">8,72</text>
+    <text x="340" y="121" font-size="11" text-anchor="middle">pH-mètre</text>
+    <text x="216" y="196" font-size="10.5" class="s-doux">solution titrée</text>
+    <text x="194" y="136" font-size="10.5" class="s-doux">sonde</text>
+  </svg>
+</Schema>

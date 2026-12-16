@@ -1,4 +1,4 @@
-// Liste des PDF attendus (le cours de chaque chapitre, et chaque catégorie d'exercices non vide),
+// Liste des PDF attendus (le cours et la fiche de chaque chapitre, et chaque catégorie d'exercices non vide),
 // avec l'empreinte de tout ce qui les produit. Partagé par scripts/generer-pdf.mjs et
 // scripts/verifier-pdf.mjs. Même règles que src/lib/contenu.ts : exercices du dossier du
 // chapitre, sans les exercices perso.
@@ -17,6 +17,7 @@ const CHAPITRES = join(RACINE, 'src', 'content', 'chapitres');
 /** Catégories et nom du fichier PDF (le même que l'onglet, voir src/lib/pdf.ts). */
 export const CATEGORIES = [
   { id: 'cours', slug: 'cours' },
+  { id: 'fiche', slug: 'fiche' },
   { id: 'application', slug: 'exercices-application' },
   { id: 'controle', slug: 'exos-controle' },
   { id: 'masochiste', slug: 'masochiste' },
@@ -31,8 +32,8 @@ const MISE_EN_PAGE_COMMUNE = [
   'scripts/generer-pdf.mjs',
 ];
 const MISE_EN_PAGE_EXERCICES = ['src/components/FeuillePdf.astro'];
-// Le cours utilise aussi les encadrés, les mots du glossaire et les schémas (dessins importés
-// par le .mdx, ajoutés à l'empreinte de chaque cours).
+// Le cours et la fiche utilisent aussi les encadrés, les mots du glossaire et les schémas
+// (dessins importés par le .mdx, ajoutés à l'empreinte de chaque cours et de chaque fiche).
 const MISE_EN_PAGE_COURS = [
   'src/components/CoursPdf.astro',
   'src/components/Bloc.astro',
@@ -112,17 +113,28 @@ export async function pdfAttendus() {
             exos.push({ nom, texte, type: texte.match(/^type:\s*(\S+)\s*$/m)?.[1] });
           }
         }
-        // Cours : le .mdx, les schémas qu'il importe et leurs outils (repères, fractions…).
-        const coursEtSchemas = [{ nom: 'cours', texte: chapitre.texteCours }];
-        for (const fichier of [...(await importsRelatifs(chapitre.cours))].sort()) {
-          coursEtSchemas.push({ nom: relative(RACINE, fichier).replace(/\\/g, '/'), texte: await lire(fichier) });
-        }
+        // Cours et fiche : le .mdx, les schémas qu'il importe et leurs outils (repères, fractions…).
+        const avecSchemas = async (nom, chemin, texte) => {
+          const liste = [{ nom, texte }];
+          for (const fichier of [...(await importsRelatifs(chemin))].sort()) {
+            liste.push({ nom: relative(RACINE, fichier).replace(/\\/g, '/'), texte: await lire(fichier) });
+          }
+          return liste;
+        };
+        const coursEtSchemas = await avecSchemas('cours', chapitre.cours, chapitre.texteCours);
+        const cheminFiche = ['fiche.mdx', 'fiche.md'].map((n) => join(chapitre.dossier, n)).find(existsSync);
+        const ficheEtSchemas = cheminFiche ? await avecSchemas('fiche', cheminFiche, await lire(cheminFiche)) : [];
 
         for (const categorie of CATEGORIES) {
-          const fichiers = categorie.id === 'cours' ? coursEtSchemas : exos.filter((e) => e.type === categorie.id);
+          const fichiers =
+            categorie.id === 'cours'
+              ? coursEtSchemas
+              : categorie.id === 'fiche'
+                ? ficheEtSchemas
+                : exos.filter((e) => e.type === categorie.id);
           if (fichiers.length === 0) continue;
           const empreinte = createHash('sha256');
-          const mise = categorie.id === 'cours' ? miseEnPage.cours : miseEnPage.exercices;
+          const mise = categorie.id === 'cours' || categorie.id === 'fiche' ? miseEnPage.cours : miseEnPage.exercices;
           empreinte.update(`${mise}\n${titres}\n${chapitre.slug}|${chapitre.titre}|${i + 1}\n`);
           for (const e of fichiers) empreinte.update(`${e.nom}\n${e.texte}\n`);
           const cle = `${classe}/${matiere}/${chapitre.slug}/${categorie.slug}`;

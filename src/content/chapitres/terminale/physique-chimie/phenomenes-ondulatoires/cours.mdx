@@ -1,0 +1,113 @@
+---
+titre: Caractériser les phénomènes ondulatoires
+ordre: 15
+description: Intensité sonore et niveau d’intensité sonore, atténuation, diffraction, interférences de deux ondes, fentes d’Young, effet Doppler.
+---
+
+import SchemaDiffraction from '../../../../../components/schemas/ondes-terminale/Diffraction.astro';
+import SchemaInterferences from '../../../../../components/schemas/ondes-terminale/Interferences.astro';
+import SchemaDoppler from '../../../../../components/schemas/ondes-terminale/Doppler.astro';
+
+{/*
+  Chapitre Phénomènes ondulatoires (Terminale).
+  Plan : intensité et niveau sonores, diffraction, interférences, effet Doppler.
+*/}
+
+En Première, on a décrit les ondes mécaniques progressives et périodiques ($\lambda = v\,T$). On étudie maintenant ce qui les caractérise : leur intensité, et des phénomènes propres aux ondes — diffraction, interférences, effet Doppler.
+
+## Intensité et niveau sonores
+
+<Bloc type="definition" titre="Intensité sonore et niveau d’intensité sonore">
+
+L’**intensité sonore** $I$ est la puissance transportée par l’onde par unité de surface, en W·m⁻². Le **niveau d’intensité sonore**, en décibels (dB), est
+
+$$
+L = 10 \log\left(\frac{I}{I_0}\right), \qquad I_0 = 1,0 \times 10^{-12}\ \text{W·m}^{-2}\ \text{(seuil d’audibilité)}.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Propriétés du niveau sonore">
+
+- Multiplier l’intensité par $2$ augmente le niveau de $3$ dB ; la multiplier par $10$ l’augmente de $10$ dB.
+- Les intensités de sources indépendantes s’ajoutent, pas les niveaux.
+- Pour une source ponctuelle de puissance $P$ qui émet dans toutes les directions, $I = \dfrac{P}{4\pi\,r^2}$ : quand la distance double, le niveau baisse de $6$ dB (atténuation géométrique).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Deux machines produisant chacune $80$ dB fonctionnent ensemble : l’intensité double, le niveau atteint $83$ dB (et non $160$ dB).
+
+</Bloc>
+
+## La diffraction
+
+<Bloc type="definition" titre="Diffraction">
+
+Une onde qui rencontre une ouverture ou un obstacle de dimension $a$ change de direction de propagation sans changer de longueur d’onde : c’est la **diffraction**. Elle est marquée quand $a$ est du même ordre de grandeur que $\lambda$, ou plus petit.
+
+</Bloc>
+
+<SchemaDiffraction />
+
+<Bloc type="propriete" titre="Écart angulaire">
+
+Pour une fente de largeur $a$, le demi-angle de la tache centrale vérifie $\theta = \dfrac{\lambda}{a}$ (en radians). Sur un écran à la distance $D$, et pour un petit angle, la largeur de la tache centrale est $L = \dfrac{2\,\lambda\,D}{a}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un laser rouge ($633$ nm) traverse une fente de $0,10$ mm : $\theta = 6,3 \times 10^{-3}$ rad. À $2,0$ m, la tache centrale mesure $L = 2,5$ cm.
+
+</Bloc>
+
+## Les interférences
+
+<Bloc type="propriete" titre="Interférences de deux ondes">
+
+Deux ondes **cohérentes** (même fréquence, déphasage constant) qui se superposent interfèrent. En un point $M$ où arrivent des ondes issues de deux sources en phase, avec une différence de marche $\delta$ :
+
+- si $\delta = k\,\lambda$ ($k$ entier), les ondes arrivent en phase : interférences **constructives** (amplitude maximale) ;
+- si $\delta = \left(k + \tfrac12\right)\lambda$, elles arrivent en opposition de phase : interférences **destructives** (amplitude minimale).
+
+</Bloc>
+
+<SchemaInterferences />
+
+<Bloc type="propriete" titre="Fentes d’Young">
+
+Avec deux fentes distantes de $b$ et un écran à la distance $D$ ($D \gg b$), la différence de marche en un point d’abscisse $x$ vaut $\delta \approx \dfrac{b\,x}{D}$. Les franges brillantes sont équidistantes, d’**interfrange** $i = \dfrac{\lambda\,D}{b}$.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Les interférences expliquent les irisations des bulles de savon et des ailes de papillon, ainsi que les casques à réduction active de bruit, qui émettent un son en opposition de phase avec le bruit extérieur.
+
+</Bloc>
+
+## L’effet Doppler
+
+<SchemaDoppler />
+
+<Bloc type="propriete" titre="Effet Doppler">
+
+Quand la source d’une onde et le récepteur sont en mouvement relatif, la fréquence perçue diffère de la fréquence émise : elle est plus grande quand ils se rapprochent, plus petite quand ils s’éloignent. Pour une source qui se rapproche à la vitesse $v$ d’un récepteur fixe, $f_R = \dfrac{f_E}{1 - \frac{v}{c}}$ ; si elle s’éloigne, $f_R = \dfrac{f_E}{1 + \frac{v}{c}}$. Pour $v \ll c$, $\dfrac{\lvert \Delta f \rvert}{f_E} \approx \dfrac{v}{c}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Les applications">
+
+Radars routiers, échographie Doppler du flux sanguin, mesure de la vitesse des étoiles et des galaxies (décalage vers le rouge des raies spectrales des galaxies qui s’éloignent).
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Les niveaux sonores ne s’additionnent pas : on additionne les intensités.
+- Dans $\theta = \dfrac{\lambda}{a}$, l’angle est en **radians** et $\lambda$ et $a$ dans la même unité.
+- Interférences constructives : différence de marche multiple **entière** de $\lambda$ (pour des sources en phase).
+
+</Bloc>

@@ -1,0 +1,31 @@
+---
+// Premier principe : la variation d'énergie interne d'un système fermé est la somme du travail W
+// et du transfert thermique Q reçus (comptés positivement s'ils sont reçus).
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Premier principe de la thermodynamique pour un système fermé au repos : $\Delta U = W + Q$. Le travail $W$ et le transfert thermique $Q$ sont comptés positivement quand le système les reçoit, négativement quand il les cède au milieu extérieur.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Un cadre au centre représente le système, avec l’inscription delta U égale W plus Q. À gauche, une flèche entrant dans le système représente le travail W reçu ; en haut, une flèche entrante représente le transfert thermique Q reçu. À droite, des flèches sortantes indiquent qu’une énergie cédée est comptée négativement.">
+    <defs>
+      <marker id="th-pp-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x="150" y="70" width="140" height="90" rx="8"></rect>
+    <rect class="s-cadre" x="150" y="70" width="140" height="90" rx="8" style="fill: none"></rect>
+    <text x="220" y="104" font-size="13" text-anchor="middle" class="s-gras">système</text>
+    <text x="220" y="128" font-size="13" text-anchor="middle" class="s-variable">ΔU = W + Q</text>
+    <line class="s-courbe-2" x1="40" y1="115" x2="146" y2="115" marker-end="url(#th-pp-p)" style="stroke-width: 3px"></line>
+    <text x="90" y="106" font-size="12" text-anchor="middle" class="s-variable">W &gt; 0</text>
+    <text x="90" y="134" font-size="10.5" text-anchor="middle" class="s-doux">travail reçu</text>
+    <line class="s-courbe-2" x1="220" y1="14" x2="220" y2="66" marker-end="url(#th-pp-p)" style="stroke-width: 3px"></line>
+    <text x="230" y="36" font-size="12" class="s-variable">Q &gt; 0</text>
+    <text x="230" y="52" font-size="10.5" class="s-doux">transfert thermique reçu</text>
+    <line class="s-fleche" x1="294" y1="115" x2="400" y2="115" marker-end="url(#th-pp-p)" style="stroke-width: 2px"></line>
+    <text x="347" y="106" font-size="12" text-anchor="middle" class="s-variable">énergie cédée</text>
+    <text x="347" y="134" font-size="10.5" text-anchor="middle" class="s-doux">W &lt; 0 ou Q &lt; 0</text>
+    <text x="220" y="190" font-size="11" text-anchor="middle" class="s-doux">corps incompressible : ΔU = m c ΔT</text>
+  </svg>
+</Schema>

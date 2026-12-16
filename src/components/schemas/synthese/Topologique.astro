@@ -1,0 +1,47 @@
+---
+// Formule topologique de l'éthanoate de 3-méthylbutyle (arôme de banane), avec ses groupes repérés.
+import Schema from '../../Schema.astro';
+
+// Zigzag : chaque segment fait 36 px, angle de 30°.
+const dx = 31; const dy = 18;
+const P = [
+  { x: 40, y: 140 },  // CH3 (acétyle)
+  { x: 40 + dx, y: 140 - dy }, // C=O
+  { x: 40 + 2 * dx, y: 140 }, // O ester
+  { x: 40 + 3 * dx, y: 140 - dy },
+  { x: 40 + 4 * dx, y: 140 },
+  { x: 40 + 5 * dx, y: 140 - dy }, // CH
+  { x: 40 + 6 * dx, y: 140 }, // CH3
+];
+const branche = { x: 40 + 5 * dx, y: 140 - dy - 36 };
+const oDouble = { x: 40 + dx, y: 140 - dy - 36 };
+const f = 0.27; // fraction du segment masquée autour de l'oxygène de la chaîne
+const avantO = { x: P[2].x - f * dx, y: P[2].y - f * dy };
+const apresO = { x: P[2].x + f * dx, y: P[2].y - f * dy };
+const pts1 = [P[0], P[1], avantO].map((p) => `${p.x},${p.y}`).join(' ');
+const pts2 = [apresO, ...P.slice(3)].map((p) => `${p.x},${p.y}`).join(' ');
+
+const legende = String.raw`Formule topologique de l’éthanoate de 3-méthylbutyle, à l’odeur de banane. Chaque extrémité ou sommet de la ligne brisée porte un atome de carbone, avec les atomes d’hydrogène nécessaires ; seuls les autres atomes (ici O) sont écrits. Le groupe ester, $-\mathrm{COO}-$, est entouré.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Une ligne brisée représentant la molécule. À gauche, un carbone relié par une double liaison à un atome d’oxygène vers le haut et par une simple liaison à un atome d’oxygène dans la chaîne : c’est le groupe ester, entouré. À droite de cet oxygène, une chaîne de quatre carbones dont l’avant-dernier porte une ramification méthyle vers le haut.">
+    <rect class="s-pointille" x={P[1].x - 14} y={oDouble.y - 18} width={P[2].x - P[1].x + 30} height="106" rx="10" style="fill: none"></rect>
+    <text x={(P[1].x + P[2].x) / 2 + 1} y={P[2].y + 52} font-size="11.5" text-anchor="middle" class="s-gras">groupe ester</text>
+    <polyline class="s-courbe" points={pts1} style="fill: none; stroke-width: 2.5px"></polyline>
+    <polyline class="s-courbe" points={pts2} style="fill: none; stroke-width: 2.5px"></polyline>
+    <line class="s-courbe" x1={P[1].x - 3} y1={P[1].y} x2={oDouble.x - 3} y2={oDouble.y + 10} style="stroke-width: 2.5px"></line>
+    <line class="s-courbe" x1={P[1].x + 3} y1={P[1].y} x2={oDouble.x + 3} y2={oDouble.y + 10} style="stroke-width: 2.5px"></line>
+    <text x={oDouble.x} y={oDouble.y + 4} font-size="15" text-anchor="middle" class="s-gras">O</text>
+    <text x={P[2].x} y={P[2].y + 5} font-size="15" text-anchor="middle" class="s-gras">O</text>
+    <line class="s-courbe" x1={P[5].x} y1={P[5].y} x2={branche.x} y2={branche.y} style="stroke-width: 2.5px"></line>
+    {/* numérotation de la chaîne alkyle */}
+    {[3, 4, 5, 6].map((i, k) => (
+      <text x={P[i].x + (i === 5 ? 10 : 0)} y={P[i].y + (i % 2 === 0 ? 18 : i === 5 ? 4 : -8)} font-size="10.5" text-anchor="middle" class="s-doux">{k + 1}</text>
+    ))}
+    <text x={branche.x + 8} y={branche.y + 4} font-size="10.5" class="s-doux">méthyle en 3</text>
+    <text x="330" y="160" font-size="11" class="s-doux">chaîne principale</text>
+    <text x="330" y="174" font-size="11" class="s-doux">du groupe alkyle :</text>
+    <text x="330" y="188" font-size="11" class="s-doux">butyle (4 C)</text>
+  </svg>
+</Schema>

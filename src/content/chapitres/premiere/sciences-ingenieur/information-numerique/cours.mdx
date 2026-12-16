@@ -1,0 +1,208 @@
+---
+titre: Information et numérique
+ordre: 5
+description: Information analogique, logique et numérique, bit et octet, binaire et hexadécimal, codage des caractères et des couleurs, conversion analogique-numérique (résolution, quantum), échantillonnage et débit binaire, fonctions logiques (NON, ET, OU) et tables de vérité, transmission série, trame et bit de parité.
+---
+
+import SchemaCAN from '../../../../../components/schemas/numerique/ConversionCAN.astro';
+import SchemaEchantillonnage from '../../../../../components/schemas/numerique/Echantillonnage.astro';
+import SchemaTrame from '../../../../../components/schemas/numerique/Trame.astro';
+
+{/*
+  Chapitre Information et numérique (Première, spécialité sciences de l'ingénieur).
+  Plan : nature de l'information (analogique, logique, numérique), binaire et hexadécimal,
+  codage (caractères, couleurs), conversion analogique-numérique (quantum, résolution),
+  échantillonnage et débit, logique combinatoire (NON, ET, OU, tables de vérité),
+  transmission série (débit, trame, parité).
+  Notations : n nombre de bits, q quantum, N valeur numérique, f_e fréquence d'échantillonnage,
+  D débit binaire.
+*/}
+
+Dans un système automatisé, la **chaîne d’information** acquiert des grandeurs physiques avec des capteurs, les traite avec un microcontrôleur, puis communique des ordres à la chaîne de puissance et des informations à l’utilisateur ou à d’autres systèmes. Le microcontrôleur ne manipule que des nombres écrits avec des $0$ et des $1$ : il faut donc savoir **coder** l’information, **convertir** les tensions des capteurs en nombres, et **transmettre** ces nombres.
+
+## Nature de l’information
+
+<Bloc type="definition" titre="Analogique, logique, numérique">
+
+- Une information **analogique** peut prendre une infinité de valeurs dans un intervalle (la tension d’un capteur de température, qui varie continûment).
+- Une information **logique** (ou tout-ou-rien) ne prend que deux valeurs, notées $0$ et $1$ (un bouton appuyé ou non, une porte ouverte ou fermée).
+- Une information **numérique** est un nombre, codé par une suite de $0$ et de $1$.
+
+</Bloc>
+
+## Le codage binaire
+
+<Bloc type="definition" titre="Bit et octet">
+
+Un **bit** (de l’anglais *binary digit*) est un chiffre binaire, $0$ ou $1$. Un **octet** est un groupe de $8$ bits. Avec $n$ bits, on peut former $2^n$ combinaisons différentes, donc coder les entiers de $0$ à $2^n - 1$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Écriture binaire">
+
+En binaire (base $2$), chaque chiffre est multiplié par une puissance de $2$, de droite à gauche : $2^0 = 1$, $2^1 = 2$, $2^2 = 4$, $2^3 = 8$, et ainsi de suite.
+
+$$
+(1011\,0110)_2 = 128 + 32 + 16 + 4 + 2 = 182.
+$$
+
+Pour écrire un entier en binaire, on retire successivement les plus grandes puissances de $2$ possibles (ou on divise successivement par $2$ en notant les restes).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$45 = 32 + 8 + 4 + 1 = 2^5 + 2^3 + 2^2 + 2^0$, donc $45 = (10\,1101)_2$, soit $(0010\,1101)_2$ sur un octet.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Hexadécimal">
+
+En **hexadécimal** (base $16$), on utilise les chiffres $0$ à $9$ puis $A$ ($10$), $B$, $C$, $D$, $E$, $F$ ($15$). Un chiffre hexadécimal correspond exactement à $4$ bits, donc un octet s’écrit avec deux chiffres hexadécimaux :
+
+$$
+(\mathrm{A7})_{16} = 10 \times 16 + 7 = 167 = (1010\,0111)_2.
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Caractères et couleurs">
+
+- Le code **ASCII** associe un nombre à chaque caractère : « A » vaut $65$, soit $(41)_{16}$ ; « a » vaut $97$.
+- Sur un écran, une couleur est codée par trois octets (rouge, vert, bleu), souvent écrits en hexadécimal : `#FF8000` signifie $(255\,;\,128\,;\,0)$, un orange. Avec $24$ bits, on code $2^{24} \approx 16,8$ millions de couleurs.
+
+</Bloc>
+
+<Bloc type="remarque">
+
+Préfixes : $1$ ko $= 1\,000$ octets, $1$ Mo $= 10^6$ octets, $1$ Go $= 10^9$ octets. On rencontre aussi le kibioctet, $1$ Kio $= 2^{10} = 1\,024$ octets. Attention aux bits (b) et aux octets (o, ou B en anglais) : $1$ octet $= 8$ bits.
+
+</Bloc>
+
+## La conversion analogique-numérique
+
+<Bloc type="definition" titre="Convertisseur analogique-numérique">
+
+Un **convertisseur analogique-numérique** (CAN) transforme une tension $U$, comprise entre $0$ et une tension de référence $U_\text{réf}$, en un nombre entier $N$ codé sur $n$ bits. Son **quantum** (ou résolution) est le plus petit écart de tension qu’il distingue :
+
+$$
+q = \frac{U_\text{réf}}{2^n}, \qquad N = \text{partie entière de } \frac{U}{q}.
+$$
+
+</Bloc>
+
+<SchemaCAN />
+
+<Bloc type="exemple">
+
+Le convertisseur d’une carte Arduino travaille sur $n = 10$ bits avec $U_\text{réf} = 5$ V : $q = \dfrac{5}{1\,024} \approx 4,9$ mV. Une tension de $2,0$ V donne $N = $ partie entière de $\dfrac{2,0}{0,004\,88} = 409$. Inversement, $N = 512$ correspond à $512 \times 4,88$ mV $\approx 2,5$ V.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Le convertisseur ne connaît la tension qu’à un quantum près : deux tensions qui diffèrent de moins de $q$ peuvent donner le même nombre. Pour une mesure plus fine, on augmente le nombre de bits ou on diminue $U_\text{réf}$ (si la tension à mesurer reste petite).
+
+</Bloc>
+
+<Bloc type="definition" titre="Échantillonnage">
+
+Pour numériser un signal qui varie dans le temps, on le mesure à intervalles réguliers $T_e$ : c’est l’**échantillonnage**, de fréquence $f_e = \dfrac{1}{T_e}$. Pour ne pas perdre d’information, la fréquence d’échantillonnage doit être plus de deux fois plus grande que la plus grande fréquence contenue dans le signal :
+
+$$
+f_e > 2\,f_\text{max}.
+$$
+
+</Bloc>
+
+<SchemaEchantillonnage />
+
+<Bloc type="propriete" titre="Débit binaire">
+
+Si l’on prélève $f_e$ échantillons par seconde, codés chacun sur $n$ bits, sur $k$ voies, le **débit binaire** produit est
+
+$$
+D = f_e \times n \times k \qquad (\text{en bit/s}).
+$$
+
+</Bloc>
+
+<Bloc type="exemple" titre="Le CD audio">
+
+Le son d’un CD est échantillonné à $44,1$ kHz (plus de deux fois $20$ kHz, la limite de l’audition), sur $16$ bits, en stéréo ($2$ voies) : $D = 44\,100 \times 16 \times 2 \approx 1,41$ Mbit/s. Une minute de musique occupe $\dfrac{1,41 \times 10^{6} \times 60}{8} \approx 10,6$ Mo.
+
+</Bloc>
+
+## La logique combinatoire
+
+<Bloc type="definition" titre="Fonctions logiques">
+
+Une fonction logique associe à des variables logiques ($0$ ou $1$) une sortie logique. Sa **table de vérité** donne la sortie pour toutes les combinaisons d’entrées.
+
+| $a$ | $b$ | NON $a$ : $\overline{a}$ | $a$ ET $b$ : $a \cdot b$ | $a$ OU $b$ : $a + b$ |
+| --- | --- | --- | --- | --- |
+| $0$ | $0$ | $1$ | $0$ | $0$ |
+| $0$ | $1$ | $1$ | $0$ | $1$ |
+| $1$ | $0$ | $0$ | $0$ | $1$ |
+| $1$ | $1$ | $0$ | $1$ | $1$ |
+
+- $a \cdot b$ vaut $1$ seulement si $a$ **et** $b$ valent $1$ ;
+- $a + b$ vaut $1$ si $a$ **ou** $b$ (ou les deux) vaut $1$ ;
+- $\overline{a}$ vaut l’inverse de $a$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une commande bimanuelle">
+
+Une presse ne doit descendre que si l’opérateur appuie sur deux boutons $a$ et $b$ à la fois (ses deux mains sont alors loin de l’outil) **et** si le carter de protection est fermé ($c = 1$). La commande du moteur est $M = a \cdot b \cdot c$. Un voyant d’alarme doit s’allumer si le carter est ouvert : $V = \overline{c}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Établir une équation logique">
+
+1. Lister les entrées et leur signification (que veut dire $1$ ?).
+2. Remplir la table de vérité à partir du cahier des charges.
+3. Lire les lignes où la sortie vaut $1$ et les traduire avec ET, OU, NON.
+
+</Bloc>
+
+## Transmettre l’information
+
+<Bloc type="propriete" titre="Durée de transmission">
+
+Le **débit** $D$ d’une liaison est le nombre de bits transmis par seconde. Pour transmettre une quantité d’information de $Q$ bits :
+
+$$
+\Delta t = \frac{Q}{D}.
+$$
+
+</Bloc>
+
+<Bloc type="definition" titre="Liaison série et trame">
+
+Dans une **liaison série**, les bits sont envoyés l’un après l’autre sur un même fil. Pour que le récepteur reconnaisse chaque octet, on l’entoure de bits supplémentaires : un **bit de start**, les $8$ bits de données, éventuellement un **bit de parité**, et un **bit de stop**. L’ensemble forme une **trame**.
+
+</Bloc>
+
+<SchemaTrame />
+
+<Bloc type="exemple">
+
+Une liaison série à $9\,600$ bit/s envoie des trames de $10$ bits (start, $8$ bits de données, stop) : elle transmet $960$ octets de données par seconde. Seuls $\dfrac{8}{10} = 80$ % des bits transmis sont utiles.
+
+</Bloc>
+
+<Bloc type="definition" titre="Bit de parité">
+
+Le **bit de parité** (paire) est choisi pour que le nombre total de $1$ dans les données et la parité soit **pair**. Si un bit est altéré pendant la transmission, le nombre de $1$ devient impair : le récepteur détecte l’erreur (sans savoir quel bit est faux) et peut demander de renvoyer la trame.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- $2^n$ valeurs avec $n$ bits, mais la plus grande vaut $2^n - 1$ (on commence à $0$).
+- Un débit en bit/s se divise par $8$ pour obtenir des octets par seconde.
+- Le quantum $q = \dfrac{U_\text{réf}}{2^n}$ dépend de la tension de référence, pas de la tension mesurée.
+- Dans $a + b$, le « $+$ » est le OU logique : $1 + 1 = 1$.
+
+</Bloc>

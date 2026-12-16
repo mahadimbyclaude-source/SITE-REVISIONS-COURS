@@ -1,0 +1,46 @@
+---
+// Circuit RC série alimenté par un générateur idéal de tension E, avec un interrupteur K.
+import Schema from '../../Schema.astro';
+
+const g = 50; const d = 390; const h = 40; const b = 180;
+
+const legende = String.raw`Circuit RC série : un générateur idéal de tension $E$, un interrupteur K, un conducteur ohmique de résistance $R$ et un condensateur de capacité $C$. En convention récepteur, $u_R = R\,i$ et $i = \dfrac{\mathrm{d}q}{\mathrm{d}t} = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$. La loi des mailles $E = u_R + u_C$ donne l’équation de la charge : $R\,C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Un circuit rectangulaire. À gauche, un générateur de tension E. En haut, un interrupteur K puis un conducteur ohmique R, avec la tension u R. À droite, un condensateur C, avec la tension u C. Le courant i circule dans le sens horaire.">
+    <defs>
+      <marker id="rc-ci-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-trait" x1={g} y1={b} x2={g} y2="126"></line>
+    {/* borne + (trait long) en haut, côté où sort le courant */}
+    <line class="s-trait" x1={g - 9} y1="126" x2={g + 9} y2="126" style="stroke-width: 5px"></line>
+    <line class="s-trait" x1={g - 18} y1="114" x2={g + 18} y2="114" style="stroke-width: 2.5px"></line>
+    <line class="s-trait" x1={g} y1="114" x2={g} y2={h}></line>
+    <text x={g - 22} y="124" font-size="12" text-anchor="end" class="s-variable">E</text>
+    <line class="s-courbe" x1={g - 30} y1="150" x2={g - 30} y2="92" marker-end="url(#rc-ci-p)" style="stroke-width: 2px"></line>
+    <line class="s-trait" x1={g} y1={h} x2="110" y2={h}></line>
+    <circle class="s-point-creux" cx="112" cy={h} r="3"></circle>
+    <line class="s-trait" x1="114" y1={h - 1} x2="146" y2={h - 16}></line>
+    <circle class="s-point-creux" cx="148" cy={h} r="3"></circle>
+    <text x="130" y={h - 20} font-size="12" text-anchor="middle" class="s-gras">K</text>
+    <line class="s-trait" x1="150" y1={h} x2="200" y2={h}></line>
+    <rect class="s-rectangle" x="200" y={h - 11} width="70" height="22"></rect>
+    <text x="235" y={h + 4} font-size="12" text-anchor="middle" class="s-variable">R</text>
+    <line class="s-trait" x1="270" y1={h} x2={d} y2={h}></line>
+    <line class="s-courbe" x1="270" y1={h + 24} x2="200" y2={h + 24} marker-end="url(#rc-ci-p)" style="stroke-width: 2px"></line>
+    <text x="235" y={h + 40} font-size="12" text-anchor="middle" class="s-variable">u<tspan font-size="9" dy="3">R</tspan></text>
+    <line class="s-courbe-2" x1="290" y1={h - 10} x2="330" y2={h - 10} marker-end="url(#rc-ci-p)" style="stroke-width: 2px"></line>
+    <text x="310" y={h - 16} font-size="12" text-anchor="middle" class="s-variable">i</text>
+    <line class="s-trait" x1={d} y1={h} x2={d} y2="104"></line>
+    <line class="s-trait" x1={d - 22} y1="104" x2={d + 22} y2="104" style="stroke-width: 4px"></line>
+    <line class="s-trait" x1={d - 22} y1="116" x2={d + 22} y2="116" style="stroke-width: 4px"></line>
+    <line class="s-trait" x1={d} y1="116" x2={d} y2={b}></line>
+    <text x={d + 28} y="114" font-size="12" class="s-variable">C</text>
+    <line class="s-courbe" x1={d - 34} y1="150" x2={d - 34} y2="76" marker-end="url(#rc-ci-p)" style="stroke-width: 2px"></line>
+    <text x={d - 40} y="118" font-size="12" text-anchor="end" class="s-variable">u<tspan font-size="9" dy="3">C</tspan></text>
+    <line class="s-trait" x1={d} y1={b} x2={g} y2={b}></line>
+  </svg>
+</Schema>

@@ -1,0 +1,170 @@
+---
+titre: Systèmes asservis
+ordre: 3
+description: Boucle ouverte et boucle fermée, structure d’un système asservi (consigne, comparateur, écart, correcteur, capteur), schéma-bloc et gains en régime permanent, fonction de transfert en boucle fermée, écart statique, rejet des perturbations, performances (précision, rapidité, stabilité), système du premier ordre et temps de réponse à 5 %, correcteurs proportionnel et intégral.
+---
+
+import SchemaBoucle from '../../../../../components/schemas/asservissement/BoucleFermee.astro';
+import SchemaPremierOrdre from '../../../../../components/schemas/asservissement/PremierOrdre.astro';
+import SchemaPerformances from '../../../../../components/schemas/asservissement/Performances.astro';
+
+{/*
+  Chapitre Systèmes asservis (Terminale, spécialité sciences de l'ingénieur).
+  Plan : boucle ouverte / fermée, structure et vocabulaire, schéma-bloc en régime permanent
+  (gains), FTBF = A / (1 + A B), écart statique, perturbations, performances, premier ordre
+  (K, τ, t5% = 3τ), effet de la boucle sur un premier ordre, correcteurs P et I.
+  Les gains sont ceux du régime permanent (« gains statiques ») : on n'utilise pas la
+  transformée de Laplace.
+*/}
+
+Un régulateur de vitesse maintient une voiture à $110$ km/h, que la route monte ou descende ; un four garde sa température malgré l’ouverture de la porte ; un drone conserve son altitude dans le vent. Ces systèmes **mesurent** en permanence ce qu’ils produisent et **corrigent** leur action : ce sont des **systèmes asservis**.
+
+## Boucle ouverte et boucle fermée
+
+<Bloc type="definition" titre="Boucle ouverte, boucle fermée">
+
+- En **boucle ouverte**, la commande est fixée à l’avance, sans mesurer le résultat : un grille-pain chauffe pendant une durée réglée, quel que soit l’état du pain.
+- En **boucle fermée**, un **capteur** mesure la grandeur à maîtriser, et la commande dépend de l’écart entre ce que l’on veut (la **consigne**) et ce que l’on mesure. Le système réagit aux **perturbations** (pente, vent, porte ouverte) qu’on ne peut pas prévoir.
+
+</Bloc>
+
+<SchemaBoucle />
+
+<Bloc type="definition" titre="Vocabulaire">
+
+- La **consigne** $C$ est la valeur souhaitée de la **grandeur réglée** $S$ (vitesse, température, position).
+- Le **capteur** mesure $S$ et fournit une image $M = B \cdot S$ de même nature que la consigne.
+- Le **comparateur** calcule l’**écart** $\varepsilon = C - M$.
+- Le **correcteur** élabore, à partir de l’écart, la commande de l’**actionneur** (moteur, résistance chauffante), qui agit sur le système physique.
+- La **chaîne directe** va de l’écart à la sortie ; la **chaîne de retour** contient le capteur.
+
+</Bloc>
+
+## Schéma-bloc et boucle fermée
+
+<Bloc type="definition" titre="Gain d’un bloc">
+
+Dans un **schéma-bloc**, chaque élément est représenté par un rectangle qui transforme une grandeur d’entrée en grandeur de sortie. En régime permanent (une fois les grandeurs stabilisées), on caractérise un bloc par son **gain** : sortie $=$ gain $\times$ entrée. Des blocs **en série** ont pour gain le produit des gains.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Fonction de transfert en boucle fermée">
+
+Soit $A$ le gain de la chaîne directe et $B$ celui de la chaîne de retour. En régime permanent :
+
+$$
+S = \frac{A}{1 + A\,B}\,C, \qquad \varepsilon = \frac{C}{1 + A\,B}.
+$$
+
+Le produit $A\,B$ est le **gain de boucle**. Quand $A\,B$ est grand, $S \approx \dfrac{C}{B}$ : la sortie ne dépend presque plus de la chaîne directe, mais seulement du capteur.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$S = A\,\varepsilon$ et $\varepsilon = C - B\,S$. On remplace : $S = A\,(C - B\,S)$, donc $S\,(1 + A\,B) = A\,C$, d’où $S = \dfrac{A}{1 + A\,B}\,C$. Puis $\varepsilon = \dfrac{S}{A} = \dfrac{C}{1 + A\,B}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec un retour unitaire ($B = 1$) et une consigne $C = 100$ : pour $A = 20$, $S = \dfrac{20}{21} \times 100 \approx 95,2$, soit un écart statique de $4,8$ ($4,8$ %) ; pour $A = 100$, $S \approx 99,0$ et l’écart tombe à $1$ %.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Rejet des perturbations">
+
+Une perturbation $P$ qui s’ajoute à l’entrée du système de gain $A_2$ (précédé du correcteur de gain $A_1$, retour unitaire) donne
+
+$$
+S = \frac{A_1 A_2}{1 + A_1 A_2}\,C + \frac{A_2}{1 + A_1 A_2}\,P.
+$$
+
+En boucle ouverte, la perturbation agit avec le gain $A_2$ ; en boucle fermée, son effet est divisé par $1 + A_1 A_2$.
+
+</Bloc>
+
+## Les performances d’un système asservi
+
+<SchemaPerformances />
+
+<Bloc type="definition" titre="Précision, rapidité, stabilité">
+
+On évalue la réponse à une consigne en échelon (qui passe brusquement de $0$ à $C$) :
+
+- **précision** : l’**écart statique** $\varepsilon_s$ entre la consigne et la valeur finale de la sortie (souvent en %) ;
+- **rapidité** : le **temps de réponse à 5 %** $t_{5\,\%}$, à partir duquel la sortie reste à moins de $5$ % de sa valeur finale ;
+- **stabilité** : la sortie doit converger ; on mesure le **dépassement** $D = \dfrac{S_\text{max} - S_\infty}{S_\infty}$ et le nombre d’oscillations.
+
+</Bloc>
+
+## Le système du premier ordre
+
+<Bloc type="definition" titre="Premier ordre">
+
+De nombreux systèmes (moteur à courant continu, four, réservoir) réagissent à un échelon d’amplitude $E_0$ par une montée exponentielle, sans dépassement :
+
+$$
+s(t) = K\,E_0\,\bigl(1 - \mathrm{e}^{-\frac{t}{\tau}}\bigr),
+$$
+
+où $K$ est le **gain statique** et $\tau$ la **constante de temps**.
+
+</Bloc>
+
+<SchemaPremierOrdre />
+
+<Bloc type="propriete" titre="Lecture d’une réponse du premier ordre">
+
+- La valeur finale vaut $K\,E_0$.
+- À $t = \tau$, la sortie atteint $63$ % de sa valeur finale ($1 - \mathrm{e}^{-1} \approx 0,63$).
+- Le temps de réponse à $5$ % vaut $t_{5\,\%} = 3\,\tau$ ($1 - \mathrm{e}^{-3} \approx 0,95$).
+- La tangente à l’origine coupe l’asymptote $K\,E_0$ à l’instant $\tau$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Boucler un premier ordre (admis)">
+
+Un système du premier ordre de gain $K$ et de constante de temps $\tau$, précédé d’un correcteur proportionnel de gain $K_c$ et bouclé par un retour unitaire, reste du premier ordre, avec
+
+$$
+K_\text{BF} = \frac{K_c K}{1 + K_c K}, \qquad \tau_\text{BF} = \frac{\tau}{1 + K_c K}.
+$$
+
+La boucle fermée rend le système **plus précis** ($K_\text{BF}$ proche de $1$) et **plus rapide** ($\tau_\text{BF}$ plus petit).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un moteur de gain $K = 2$ et de constante de temps $\tau = 2$ s, avec $K_c = 10$ : $K_c K = 20$, donc $K_\text{BF} \approx 0,95$ et $\tau_\text{BF} = \dfrac{2}{21} \approx 0,095$ s. Le temps de réponse passe de $6$ s en boucle ouverte à $0,29$ s environ.
+
+</Bloc>
+
+## Les correcteurs
+
+<Bloc type="propriete" titre="Correcteur proportionnel et correcteur intégral">
+
+- Un correcteur **proportionnel** multiplie l’écart par un gain $K_c$ : augmenter $K_c$ réduit l’écart statique et accélère la réponse, mais, pour la plupart des systèmes réels (d’ordre supérieur à $1$), un gain trop grand provoque des dépassements, des oscillations, voire l’**instabilité**.
+- Un correcteur **intégral** fait évoluer la commande tant que l’écart n’est pas nul : il **annule l’écart statique**, même en présence d’une perturbation constante, au prix d’une réponse souvent plus lente ou plus oscillante.
+
+On combine souvent les deux (correcteur PI, ou PID avec une action dérivée qui anticipe).
+
+</Bloc>
+
+<Bloc type="methode" titre="Étudier un système asservi">
+
+1. Identifier consigne, grandeur réglée, capteur, actionneur et perturbations ; tracer le schéma-bloc.
+2. En régime permanent, calculer $S = \dfrac{A}{1 + A\,B}\,C$ et l’écart statique.
+3. Lire ou calculer les performances (écart, $t_{5\,\%}$, dépassement) et les comparer au cahier des charges.
+4. Choisir le correcteur : gain $K_c$ (précision, rapidité) dans la limite de la stabilité, action intégrale si l’écart doit être nul.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- L’écart se calcule avec la **mesure** $B\,S$, pas avec la sortie $S$ elle-même.
+- $t_{5\,\%} = 3\,\tau$ ne vaut que pour un premier ordre ; sinon, on le lit sur la courbe.
+- Un grand gain améliore la précision, mais peut rendre un système réel instable.
+
+</Bloc>

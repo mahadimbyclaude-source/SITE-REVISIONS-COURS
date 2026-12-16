@@ -1,0 +1,45 @@
+---
+// Réponse indicielle d'un système du premier ordre : s(t) = K E0 (1 − e^{−t/τ}),
+// 63 % à t = τ, 95 % à t = 3τ, tangente à l'origine.
+import Schema from '../../Schema.astro';
+
+const O = { x: 54, y: 204 };
+const kt = 62; // px par τ
+const H = 160; // px pour K E0
+const X = (t: number) => O.x + kt * t;
+const Y = (s: number) => O.y - H * s;
+const courbe = Array.from({ length: 121 }, (_, i) => {
+  const t = (i / 120) * 5.9;
+  return `${X(t).toFixed(1)},${Y(1 - Math.exp(-t)).toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Réponse d’un système du premier ordre à un échelon d’amplitude $E_0$ : $s(t) = K\,E_0\,\bigl(1 - \mathrm{e}^{-\frac{t}{\tau}}\bigr)$. La sortie atteint $63$ % de sa valeur finale à $t = \tau$, et $95$ % à $t = 3\,\tau$ : c’est le temps de réponse à $5$ %. La tangente à l’origine coupe l’asymptote à l’instant $\tau$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Courbe qui monte rapidement puis de plus en plus lentement vers une asymptote horizontale K E zéro, sans la dépasser. Des pointillés repèrent 63 pour cent de la valeur finale à l’instant tau, et 95 pour cent à l’instant 3 tau. Une tangente à l’origine coupe l’asymptote à l’instant tau.">
+    <defs>
+      <marker id="asv-po-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="432" y2={O.y} marker-end="url(#asv-po-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#asv-po-axe)"></line>
+    <text x="432" y={O.y + 20} font-size="13" text-anchor="end">t</text>
+    <text x={O.x + 8} y="24" font-size="13" class="s-variable">s</text>
+    <line class="s-pointille" x1={O.x} y1={Y(1)} x2="420" y2={Y(1)}></line>
+    <text x={O.x - 6} y={Y(1) - 1} font-size="12" text-anchor="end"><tspan class="s-variable">KE</tspan><tspan font-size="9" dy="3">0</tspan></text>
+    <line class="s-courbe-2" x1={O.x} y1={O.y} x2={X(1.15)} y2={Y(1.15)}></line>
+    <polyline class="s-courbe" points={courbe}></polyline>
+    <line class="s-pointille" x1={O.x} y1={Y(0.632)} x2={X(1)} y2={Y(0.632)}></line>
+    <line class="s-pointille" x1={X(1)} y1={Y(1)} x2={X(1)} y2={O.y}></line>
+    <text x={O.x - 6} y={Y(0.632) + 4} font-size="12" text-anchor="end">63 %</text>
+    <text x={X(1)} y={O.y + 18} font-size="13" text-anchor="middle" class="s-variable">τ</text>
+    <line class="s-pointille" x1={O.x} y1={Y(0.95)} x2={X(3)} y2={Y(0.95)}></line>
+    <line class="s-pointille" x1={X(3)} y1={Y(0.95)} x2={X(3)} y2={O.y}></line>
+    <text x={O.x - 6} y={Y(0.95) + 13} font-size="12" text-anchor="end">95 %</text>
+    <text x={X(3)} y={O.y + 18} font-size="13" text-anchor="middle"><tspan>3</tspan><tspan class="s-variable">τ</tspan></text>
+    <circle class="s-point" cx={X(1)} cy={Y(0.632)} r="3.5"></circle>
+    <circle class="s-point" cx={X(3)} cy={Y(0.95)} r="3.5"></circle>
+  </svg>
+</Schema>

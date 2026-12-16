@@ -1,8 +1,10 @@
 # Révisions Spé
 
-Site statique de révisions de spécialité (lycée général) : cours, fiche de révision, exercices d’application et exos type contrôle, avec indices progressifs et corrections. Construit avec [Astro](https://astro.build), formules rendues par [KaTeX](https://katex.org), recherche par [Pagefind](https://pagefind.app), hébergé gratuitement sur Cloudflare Pages.
+Site statique de révisions de spécialité (lycée général) : cours, fiche de révision, exercices d’application, exos type contrôle et exercices « Masochiste », avec indices progressifs et corrections. Construit avec [Astro](https://astro.build), formules rendues par [KaTeX](https://katex.org), recherche par [Pagefind](https://pagefind.app), hébergé gratuitement sur Cloudflare Pages.
 
-**Version 1** : Mathématiques de Première, chapitres *Second degré* et *Dérivation*. Terminale et Physique-chimie s’affichent « Bientôt disponible » ; ils s’activent automatiquement dès qu’on ajoute du contenu.
+Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
+
+Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché.
 
 ## Commandes
 
@@ -13,7 +15,7 @@ Site statique de révisions de spécialité (lycée général) : cours, fiche de
 | `npm run build` | Construit le site dans `dist/`, crée l’index de recherche, puis vérifie toutes les formules et les PDF |
 | `npm run preview` | Sert le site construit, recherche comprise |
 | `npm run test:visuel` | Test visuel dans un vrai navigateur (après `npm run build`) |
-| `npm run pdf` | Régénère les PDF (cours et exercices) qui ne sont plus à jour (à lancer après toute modification d’un cours, d’un schéma ou d’un exercice) |
+| `npm run pdf` | Régénère les PDF (cours, fiches et exercices) qui ne sont plus à jour (à lancer après toute modification d’un cours, d’une fiche, d’un schéma ou d’un exercice) |
 
 ## Ajouter du contenu
 
@@ -25,12 +27,13 @@ src/content/chapitres/premiere/maths/second-degre/
 ├── fiche.mdx                      → onglet « Fiche de révision »
 └── exercices/
     ├── app-01-forme-canonique.md  → type: application → onglet « Exercices d’application »
-    └── ctl-01-equation-parametre.md → type: controle  → onglet « Exos type contrôle »
+    ├── ctl-01-equation-parametre.md → type: controle  → onglet « Exos type contrôle »
+    └── mas-01-….md                → type: masochiste → onglet « Masochiste » (affiché seulement s’il y en a)
 ```
 
 Pour mettre un chapitre en avant sur la page de sa matière (comme les Automatismes sur `/premiere/maths/`, pour l’épreuve anticipée), ajoute-le à `CHAPITRES_EN_AVANT` dans `src/lib/catalogue.ts`.
 
-**Ajouter un chapitre = créer un dossier avec ces fichiers.** Aucune autre modification : la liste des chapitres, les onglets, la navigation et la recherche se mettent à jour seuls. Les classes possibles sont `premiere` et `terminale`, les matières `maths` et `physique-chimie` (voir `src/lib/catalogue.ts`).
+**Ajouter un chapitre = créer un dossier avec ces fichiers.** Aucune autre modification : la liste des chapitres, les onglets, la navigation et la recherche se mettent à jour seuls. Les classes possibles sont `premiere` et `terminale`, les matières `maths`, `maths-expertes` (Terminale seulement), `physique-chimie` et `sciences-ingenieur` (voir `src/lib/catalogue.ts`).
 
 ### Le cours (`cours.mdx`)
 
@@ -59,12 +62,13 @@ Un fichier par exercice ; tout est dans le frontmatter. `enonce`, chaque indice 
 ```yaml
 ---
 titre: Calculer le discriminant et résoudre
-type: application            # application | controle
+type: application            # application | controle | masochiste
 notion: Discriminant et racines   # application : regroupe les exercices par notion
 difficulte: Facile           # application : Facile | Moyen
                              # controle    : Moyen | Difficile | Très difficile
-duree_estimee: 40            # minutes — obligatoire pour un exo type contrôle
-chapitres_mobilises:         # obligatoire pour un exo type contrôle
+                             # masochiste  : Très difficile
+duree_estimee: 40            # minutes — obligatoire pour un exo type contrôle ou masochiste
+chapitres_mobilises:         # obligatoire pour un exo type contrôle ou masochiste
   - derivation               # slug d’un chapitre → lien vers ce chapitre
   - Fonctions (Seconde)      # ou texte libre
 ordre: 3                     # facultatif : ordre d’affichage
@@ -97,19 +101,19 @@ Ces règles sont vérifiées au build : un exercice d’application « Difficile
 
 1. **`scripts/verifier-formules.mjs`** (lancé à la fin de `npm run build`, donc aussi sur Cloudflare) : parcourt chaque page de `dist/` et échoue s’il trouve une erreur KaTeX, du LaTeX brut visible (`$`, `\frac`…), une fraction écrite avec `/`, un nombre décimal avec un point, ou un indice/une correction indexé par la recherche. Un site avec une formule cassée n’est donc jamais déployé.
 2. **`tests/visuel.spec.ts`** (Playwright) : ouvre chaque page en format téléphone et ordinateur, déplie tous les indices et corrections, vérifie le rendu KaTeX, l’absence de LaTeX brut et de débordement horizontal, teste la recherche, puis enregistre des captures pleine page dans `test-results/captures/`. Sous Windows, il utilise Microsoft Edge déjà installé ; ailleurs : `PW_CHANNEL=chrome npm run test:visuel` ou `npx playwright install chromium`.
-3. **`scripts/verifier-pdf.mjs`** (aussi à la fin de `npm run build`) : échoue si un PDF manque ou n’est plus à jour (voir *PDF des cours et des exercices*).
+3. **`scripts/verifier-pdf.mjs`** (aussi à la fin de `npm run build`) : échoue si un PDF manque ou n’est plus à jour (voir *PDF des cours, des fiches et des exercices*).
 
 ## Recherche
 
 Pagefind indexe uniquement le contenu des onglets de chapitre (cours, fiche, énoncés). Les **indices et corrections ne sont pas indexés**. Chaque résultat affiche le chapitre, l’onglet et un extrait dont les formules sont rendues par KaTeX. Raccourcis : `/` ou `Ctrl+K`.
 
-## PDF des cours et des exercices
+## PDF des cours, des fiches et des exercices
 
-L’onglet *Cours* et chaque onglet *Exercices d’application*, *Exos type contrôle* et *Masochiste* proposent un bouton **Télécharger en PDF** (A4). Le PDF du cours contient tout le cours, démonstrations dépliées et schémas compris ; celui d’une catégorie d’exercices contient tous les énoncés, puis tous les corrigés (sans les indices). La fiche de révision et les *Exos bordel* n’ont pas de PDF.
+Les onglets *Cours* et *Fiche de révision*, et chaque onglet *Exercices d’application*, *Exos type contrôle* et *Masochiste* proposent un bouton **Télécharger en PDF** (A4). Le PDF du cours contient tout le cours, démonstrations dépliées et schémas compris ; celui de la fiche, la fiche avec ses tableaux et schémas ; celui d’une catégorie d’exercices, tous les énoncés puis tous les corrigés (sans les indices).
 
-- Les PDF sont rangés dans `public/pdf/<classe>/<matière>/<chapitre>/<cours ou onglet>.pdf` et **versionnés** : le serveur de build de Cloudflare n’a pas de navigateur pour les fabriquer.
+- Les PDF sont rangés dans `public/pdf/<classe>/<matière>/<chapitre>/<cours, fiche ou onglet>.pdf` et **versionnés** : le serveur de build de Cloudflare n’a pas de navigateur pour les fabriquer.
 - `npm run pdf` les génère sur l’ordinateur (Microsoft Edge sous Windows) : il lance un serveur Astro avec `PDF_IMPRESSION=1`, qui ajoute les pages `/impression/…` (mise en page : `src/components/CoursPdf.astro`, `src/components/FeuillePdf.astro`, `src/layouts/Pdf.astro`, `src/styles/pdf.css`), puis les imprime. Seuls les PDF dont le contenu ou la mise en page ont changé sont refaits (`npm run pdf -- --tout` pour tout refaire).
-- Le manifeste `src/data/pdf.json` garde l’empreinte et le nombre de pages de chaque PDF. À la fin de `npm run build`, `scripts/verifier-pdf.mjs` fait échouer le build si un PDF manque ou ne correspond plus au contenu : **après avoir modifié un cours, un schéma ou un exercice, lancer `npm run pdf` avant de publier.**
+- Le manifeste `src/data/pdf.json` garde l’empreinte et le nombre de pages de chaque PDF. À la fin de `npm run build`, `scripts/verifier-pdf.mjs` fait échouer le build si un PDF manque ou ne correspond plus au contenu : **après avoir modifié un cours, une fiche, un schéma ou un exercice, lancer `npm run pdf` avant de publier.**
 
 ## Déployer sur Cloudflare Pages
 
@@ -136,6 +140,8 @@ src/
 │   ├── contenu.ts            assemblage des chapitres
 │   ├── markdown.ts           rendu Markdown + KaTeX des champs d’exercice
 │   ├── pdf.ts                PDF des chapitres : catégories et lien de téléchargement
+│   ├── exercices-faits.ts    cases « Fait », compteur et « Masquer les exercices faits »
+│   ├── progression.ts        progression par chapitre et bouton « Reprendre »
 │   ├── extrait.ts            rendu KaTeX des extraits de recherche
 │   └── math/                 options KaTeX et plugins remark/rehype partagés
 ├── components/               Bloc, Exercice (indices + correction), Recherche…

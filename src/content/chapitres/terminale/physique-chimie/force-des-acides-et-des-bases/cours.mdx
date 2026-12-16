@@ -1,0 +1,132 @@
+---
+titre: Force des acides et des bases
+ordre: 7
+description: Produit ionique de l’eau, constante d’acidité et pKa, acides et bases forts ou faibles, pH d’une solution d’acide faible, diagrammes de prédominance et de distribution, solutions tampons, indicateurs colorés, acides α-aminés.
+---
+
+import SchemaEchelle from '../../../../../components/schemas/force-acides/EchellePKa.astro';
+import SchemaPredominance from '../../../../../components/schemas/force-acides/Predominance.astro';
+import SchemaDistribution from '../../../../../components/schemas/force-acides/Distribution.astro';
+
+{/*
+  Chapitre Force des acides et des bases (Terminale).
+  Plan : Ke, Ka et pKa, forts/faibles, pH = pKa + log([A−]/[AH]), prédominance, distribution,
+  tampons, indicateurs, acides α-aminés.
+  Notations : Ke = 1,0 × 10^-14 à 25 °C ; concentrations divisées par c°.
+*/}
+
+Le chapitre « Transformations acide-base » a montré que certains acides réagissent totalement avec l’eau, d’autres non. On peut maintenant mesurer la **force** d’un acide ou d’une base par une constante d’équilibre.
+
+## L’autoprotolyse de l’eau
+
+<Bloc type="propriete" titre="Produit ionique de l’eau">
+
+L’eau réagit très faiblement sur elle-même : $\mathrm{2\,H_2O \rightleftarrows H_3O^+ + HO^-}$. La constante de cet équilibre est le **produit ionique de l’eau** :
+
+$$
+K_e = [\mathrm{H_3O^+}]\,[\mathrm{HO^-}] = 1,0 \times 10^{-14} \text{ à } 25\text{ °C}, \qquad \mathrm{p}K_e = 14.
+$$
+
+Elle s’applique dans toute solution aqueuse. Une solution est neutre si $[\mathrm{H_3O^+}] = [\mathrm{HO^-}]$, soit $\mathrm{pH} = 7$ à $25$ °C.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Une solution d’hydroxyde de sodium (base forte) à $1,0 \times 10^{-2}$ mol·L⁻¹ contient $[\mathrm{HO^-}] = 1,0 \times 10^{-2}$ mol·L⁻¹, donc $[\mathrm{H_3O^+}] = \dfrac{K_e}{[\mathrm{HO^-}]} = 1,0 \times 10^{-12}$ mol·L⁻¹ et $\mathrm{pH} = 12$.
+
+</Bloc>
+
+## Constante d’acidité
+
+<Bloc type="definition" titre="Constante d’acidité et pKa">
+
+La **constante d’acidité** $K_A$ d’un couple $\couple{AH}{A^-}$ est la constante de l’équilibre de l’acide avec l’eau, $\mathrm{AH + H_2O \rightleftarrows A^- + H_3O^+}$ :
+
+$$
+K_A = \frac{[\mathrm{A^-}]_\text{éq}\,[\mathrm{H_3O^+}]_\text{éq}}{[\mathrm{AH}]_\text{éq}}, \qquad \mathrm{p}K_A = -\log K_A.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Force d’un acide ou d’une base">
+
+- Un acide **fort** réagit totalement avec l’eau ; une base **forte** aussi. Leur force ne peut pas être comparée dans l’eau.
+- Un acide **faible** réagit partiellement : plus son $K_A$ est grand (plus son $\mathrm{p}K_A$ est petit), plus il est fort, c’est-à-dire plus son taux d’avancement final dans l’eau est grand, à concentration égale.
+- Une base faible est d’autant plus forte que le $\mathrm{p}K_A$ de son couple est grand.
+
+</Bloc>
+
+<SchemaEchelle />
+
+<Bloc type="propriete" titre="Relation entre pH et pKa">
+
+Dans toute solution contenant le couple $\couple{AH}{A^-}$ à l’équilibre :
+
+$$
+\mathrm{pH} = \mathrm{p}K_A + \log\frac{[\mathrm{A^-}]}{[\mathrm{AH}]}.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration" titre="D’où vient cette relation ?">
+
+On prend le logarithme de $K_A$ : $\log K_A = \log [\mathrm{H_3O^+}] + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}$, soit $-\mathrm{p}K_A = -\mathrm{pH} + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{AH}]}$.
+
+</Bloc>
+
+## Diagrammes de prédominance et de distribution
+
+<SchemaPredominance />
+
+<Bloc type="propriete" titre="Prédominance">
+
+- Si $\mathrm{pH} < \mathrm{p}K_A$, $[\mathrm{AH}] > [\mathrm{A^-}]$ : l’acide prédomine.
+- Si $\mathrm{pH} > \mathrm{p}K_A$, la base prédomine.
+- Si $\mathrm{pH} = \mathrm{p}K_A$, $[\mathrm{AH}] = [\mathrm{A^-}]$.
+
+On considère souvent qu’une espèce est **majoritaire** quand $\mathrm{pH}$ s’écarte d’au moins une unité du $\mathrm{p}K_A$ : le rapport des concentrations dépasse alors $10$.
+
+</Bloc>
+
+<SchemaDistribution />
+
+<Bloc type="exemple" titre="Le pH d’un acide faible">
+
+Pour l’acide méthanoïque ($\mathrm{p}K_A = 3,75$) à $c = 1,0 \times 10^{-2}$ mol·L⁻¹, on note $x = [\mathrm{H_3O^+}] = [\mathrm{HCOO^-}]$ : $\dfrac{x^2}{c - x} = 10^{-3,75}$. La résolution donne $x \approx 1,25 \times 10^{-3}$ mol·L⁻¹, soit $\mathrm{pH} \approx 2,9$ (au lieu de $2,0$ pour un acide fort), et un taux d’avancement de $12,5$ %.
+
+</Bloc>
+
+## Solutions tampons et indicateurs colorés
+
+<Bloc type="definition" titre="Solution tampon">
+
+Une **solution tampon** est une solution dont le pH varie peu par ajout modéré d’acide, de base ou par dilution. On l’obtient en mélangeant un acide faible et sa base conjuguée en quantités voisines : son pH est proche du $\mathrm{p}K_A$. Le sang est une solution tampon ($\mathrm{pH} = 7,4$).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$100$ mL d’une solution contenant $1,0 \times 10^{-2}$ mol d’acide éthanoïque et $1,0 \times 10^{-2}$ mol d’ion éthanoate ont un pH de $4,8$. Si l’on ajoute $1,0 \times 10^{-3}$ mol d’ions $\mathrm{H_3O^+}$, ils réagissent avec la base : $\mathrm{pH} = 4,8 + \log\dfrac{0,009}{0,011} \approx 4,7$. Dans $100$ mL d’eau pure, le même ajout ferait passer le pH de $7$ à $2$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Indicateur coloré">
+
+Un indicateur coloré est un couple acide-base $\couple{HInd}{Ind^-}$ dont les deux formes ont des couleurs différentes. Sa **zone de virage** s’étend environ de $\mathrm{p}K_A - 1$ à $\mathrm{p}K_A + 1$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Les acides α-aminés">
+
+Un acide α-aminé possède un groupe carboxyle et un groupe amine portés par le même carbone. Il appartient à deux couples. Pour la glycine ($\mathrm{p}K_{A1} = 2,3$ ; $\mathrm{p}K_{A2} = 9,6$), la forme majoritaire est le cation $\mathrm{H_3N^+{-}CH_2{-}COOH}$ pour $\mathrm{pH} < 2,3$, l’**amphion** $\mathrm{H_3N^+{-}CH_2{-}COO^-}$ entre $2,3$ et $9,6$, l’anion $\mathrm{H_2N{-}CH_2{-}COO^-}$ au-delà.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- $\mathrm{pH} = -\log c$ ne vaut que pour un acide fort.
+- $\mathrm{pH} = \mathrm{p}K_A$ ne signifie pas que la solution est neutre : il y a autant d’acide que de base du couple.
+- Le $\mathrm{p}K_A$ caractérise un **couple**, pas une espèce : $\mathrm{HCO_3^-}$, amphotère, intervient dans deux couples de $\mathrm{p}K_A$ différents.
+
+</Bloc>

@@ -1,0 +1,47 @@
+---
+// Profil de vitesse du moteur (trapèze) et couple moteur dans chaque phase :
+// accélération C = J α + C_r, régime C = C_r, décélération C = C_r − J |α|.
+import Schema from '../../Schema.astro';
+
+const x0 = 64;
+const kx = 30; // px par seconde (cycle de 12 s : 2 s, 8 s, 2 s)
+const X = (t: number) => x0 + kx * t;
+// Graphique du haut : vitesse
+const yv0 = 80;
+const yvMax = 28;
+// Graphique du bas : couple, 0 en yc0
+const yc0 = 206;
+const ky = 6; // px par N·m
+const Cr = 6;
+const Cacc = 14;
+const Cdec = -2;
+const Yc = (c: number) => yc0 - ky * c;
+
+const legende = String.raw`En haut, le profil de vitesse du moteur : accélération, vitesse constante, décélération. En bas, le couple moteur correspondant, $C_m = J_\text{éq}\,\alpha_m + C_r$ : il est maximal pendant l’accélération, égal au couple résistant $C_r$ à vitesse constante, et plus faible (parfois négatif : le moteur freine) pendant la décélération.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Deux graphiques alignés. En haut, la vitesse angulaire du moteur en fonction du temps : elle monte, reste constante, puis redescend, en forme de trapèze. En bas, le couple moteur : élevé pendant la montée, égal au couple résistant pendant le palier, puis faible et légèrement négatif pendant la descente.">
+    <defs>
+      <marker id="dyn-phase-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={x0} y1={yv0} x2="436" y2={yv0} marker-end="url(#dyn-phase-axe)"></line>
+    <line class="s-axe" x1={x0} y1={yv0} x2={x0} y2="10" marker-end="url(#dyn-phase-axe)"></line>
+    <text x={x0 - 8} y="20" font-size="12.5" text-anchor="end"><tspan class="s-variable">ω</tspan><tspan font-size="9.5" dy="3" class="s-variable">m</tspan></text>
+    <polyline class="s-courbe" points={`${X(0)},${yv0} ${X(2)},${yvMax} ${X(10)},${yvMax} ${X(12)},${yv0}`}></polyline>
+    <line class="s-axe" x1={x0} y1={yc0} x2="436" y2={yc0} marker-end="url(#dyn-phase-axe)"></line>
+    <line class="s-axe" x1={x0} y1={yc0 + 26} x2={x0} y2="98" marker-end="url(#dyn-phase-axe)"></line>
+    <text x={x0 - 8} y="110" font-size="12.5" text-anchor="end"><tspan class="s-variable">C</tspan><tspan font-size="9.5" dy="3" class="s-variable">m</tspan></text>
+    <text x="436" y={yc0 + 18} font-size="12.5" text-anchor="end">t</text>
+    <polyline class="s-courbe-2" points={`${X(0)},${Yc(Cacc)} ${X(2)},${Yc(Cacc)} ${X(2)},${Yc(Cr)} ${X(10)},${Yc(Cr)} ${X(10)},${Yc(Cdec)} ${X(12)},${Yc(Cdec)} ${X(12)},${yc0}`}></polyline>
+    <line class="s-pointille" x1={x0} y1={Yc(Cr)} x2={X(2)} y2={Yc(Cr)}></line>
+    <text x={x0 - 8} y={Yc(Cr) + 4} font-size="12" text-anchor="end"><tspan class="s-variable">C</tspan><tspan font-size="9.5" dy="3" class="s-variable">r</tspan></text>
+    <line class="s-pointille" x1={X(2)} y1={yvMax} x2={X(2)} y2={yc0}></line>
+    <line class="s-pointille" x1={X(10)} y1={yvMax} x2={X(10)} y2={yc0}></line>
+    <text x={X(1)} y={Yc(Cacc) - 8} font-size="11" text-anchor="middle" class="s-doux">accélération</text>
+    <text x={X(6)} y={Yc(Cr) - 8} font-size="11" text-anchor="middle" class="s-doux">vitesse constante</text>
+    <text x={X(11)} y={Yc(Cdec) + 18} font-size="11" text-anchor="middle" class="s-doux">freinage</text>
+  </svg>
+</Schema>

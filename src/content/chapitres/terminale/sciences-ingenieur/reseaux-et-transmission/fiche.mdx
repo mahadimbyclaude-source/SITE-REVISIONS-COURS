@@ -1,0 +1,57 @@
+---
+titre: Fiche — Réseaux et transmission
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Équipements | commutateur : dans un réseau local ; routeur : entre réseaux |
+| Modèle TCP/IP | application, transport (TCP, UDP), internet (IP), accès réseau (Ethernet, Wi-Fi) |
+| Encapsulation | chaque couche ajoute un en-tête ; efficacité $\eta = \dfrac{\text{données utiles}}{\text{total transmis}}$ |
+| Adresses | MAC : $48$ bits ; IPv4 : $32$ bits en décimal pointé ; IPv6 : $128$ bits |
+| Masque $/n$ | $n$ bits à $1$ (partie réseau) puis $32 - n$ bits à $0$ (partie hôte) |
+| Adresse du réseau | adresse IP ET masque, bit à bit |
+| Nombre d’hôtes | $2^{32 - n} - 2$ |
+| Durée de transmission | $t = \dfrac{Q}{D} + \dfrac{d}{v}$ ($v \approx 2 \times 10^{8}$ m/s dans une fibre) |
+| Détection d’erreurs | parité, somme de contrôle, CRC |
+| Atténuation | $A = 10\,\log\dfrac{P_e}{P_s}$ (dB) ; fibre : environ $0,2$ dB/km |
+
+## Masques usuels
+
+| Masque | Notation | Hôtes |
+| --- | --- | --- |
+| `255.255.0.0` | $/16$ | $65\,534$ |
+| `255.255.255.0` | $/24$ | $254$ |
+| `255.255.255.192` | $/26$ | $62$ |
+| `255.255.255.224` | $/27$ | $30$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Trouver l’adresse du réseau">
+
+Écrire en binaire l’octet où s’arrête le masque, faire le ET avec l’octet du masque, garder les octets précédents et mettre les suivants à $0$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Choisir un masque">
+
+Pour $N$ appareils, chercher le plus petit nombre $h$ de bits d’hôte tel que $2^h - 2 \geq N$ ; le masque vaut alors $/(32 - h)$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Estimer une durée">
+
+Convertir la taille en bits (avec les en-têtes ou l’efficacité), diviser par le débit, ajouter la propagation (et les allers-retours si le protocole attend des accusés de réception).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Confondre Mo et Mbit (facteur $8$).
+- Oublier de retirer $2$ adresses (réseau et diffusion).
+- Croire que la latence diminue quand le débit augmente.
+
+</Bloc>

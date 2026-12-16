@@ -1,0 +1,180 @@
+---
+titre: Résistance des matériaux
+ordre: 2
+description: Modèle poutre, traction et compression, contrainte normale, allongement et loi de Hooke, essai de traction (module d’Young, limite élastique), condition de résistance et coefficient de sécurité, cisaillement, flexion (moment fléchissant, module de flexion, flèche), choix d’une section et d’un matériau.
+---
+
+import SchemaEssaiTraction from '../../../../../components/schemas/rdm/EssaiTraction.astro';
+import SchemaCourbeTraction from '../../../../../components/schemas/rdm/CourbeTraction.astro';
+import SchemaFlexion from '../../../../../components/schemas/rdm/PoutreFlexion.astro';
+
+{/*
+  Chapitre Résistance des matériaux (Terminale, spécialité sciences de l'ingénieur).
+  Plan : modèle poutre, traction-compression (σ = N/S, Hooke, essai de traction),
+  condition de résistance et coefficient de sécurité, cisaillement (τ = T/S),
+  flexion (moment fléchissant, σ = M/W, flèche), choix d'une section et d'un matériau.
+  Unités : 1 MPa = 1 N/mm² ; longueurs en mm dans les calculs de contraintes.
+*/}
+
+La statique permet de calculer les efforts qui s’exercent sur une pièce. La **résistance des matériaux** (RDM) répond à la question suivante : la pièce va-t-elle **casser**, ou se **déformer** plus que ce que le cahier des charges tolère ? Elle permet de choisir le matériau et les dimensions d’une pièce, avec une marge de sécurité.
+
+## Le modèle poutre
+
+<Bloc type="definition" titre="Poutre">
+
+Une **poutre** est un solide dont une dimension (la longueur) est grande devant les deux autres. On la représente par sa **ligne moyenne**, et on étudie ses **sections droites**, perpendiculaires à cette ligne. On suppose le matériau homogène et isotrope, et les déformations petites.
+
+</Bloc>
+
+## Traction et compression
+
+<Bloc type="definition" titre="Contrainte normale">
+
+Une poutre est sollicitée en **traction** (ou en **compression**) lorsque les actions à ses extrémités sont deux forces opposées, dirigées selon sa ligne moyenne. L’effort $N$ se répartit sur la section $S$ ; la **contrainte normale** vaut
+
+$$
+\sigma = \frac{N}{S} \qquad (\text{en Pa ; on utilise souvent } 1 \text{ MPa} = 1 \text{ N/mm}^2).
+$$
+
+</Bloc>
+
+<SchemaEssaiTraction />
+
+<Bloc type="propriete" titre="Loi de Hooke">
+
+Sous l’effet de la traction, la poutre de longueur $L$ s’allonge de $\Delta L$. Son **allongement relatif** (ou déformation) est $\varepsilon = \dfrac{\Delta L}{L}$, sans unité. Tant que le matériau reste dans son domaine **élastique** (il reprend sa forme quand on le décharge),
+
+$$
+\sigma = E\,\varepsilon,
+$$
+
+où $E$ est le **module d’Young** du matériau : environ $210\,000$ MPa pour l’acier, $70\,000$ MPa pour l’aluminium, $11\,000$ MPa pour le bois (dans le sens des fibres).
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un tirant">
+
+Un tirant en acier de diamètre $10$ mm et de longueur $2,0$ m supporte $10$ kN. $S = \dfrac{\pi \times 10^2}{4} \approx 78,5$ mm², donc $\sigma = \dfrac{10\,000}{78,5} \approx 127$ MPa, et $\Delta L = \dfrac{\sigma\,L}{E} = \dfrac{127 \times 2\,000}{210\,000} \approx 1,2$ mm.
+
+</Bloc>
+
+<SchemaCourbeTraction />
+
+<Bloc type="definition" titre="L’essai de traction">
+
+On tire sur une éprouvette jusqu’à la rupture en enregistrant $\sigma$ en fonction de $\varepsilon$. On y lit :
+
+- le **module d’Young** $E$, pente de la partie rectiligne (domaine élastique) ;
+- la **limite élastique** $R_e$, au-delà de laquelle la déformation devient permanente (domaine plastique) : $235$ MPa pour l’acier de construction S235 ;
+- la **résistance à la rupture** $R_m$, contrainte maximale atteinte.
+
+</Bloc>
+
+## Condition de résistance
+
+<Bloc type="propriete" titre="Coefficient de sécurité">
+
+Une pièce doit rester dans son domaine élastique, avec une marge qui couvre les incertitudes (charges, matériau, calculs). On impose un **coefficient de sécurité** $s > 1$ (souvent entre $1,5$ et $3$ ; $5$ ou plus pour le levage de personnes), et la condition de résistance s’écrit
+
+$$
+\sigma_\text{max} \leq R_{pe} = \frac{R_e}{s}.
+$$
+
+Inversement, le coefficient de sécurité d’une pièce existante vaut $s = \dfrac{R_e}{\sigma_\text{max}}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Le tirant précédent, en acier S235, a un coefficient de sécurité $s = \dfrac{235}{127} \approx 1,8$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Dimensionner une pièce en traction">
+
+1. Calculer l’effort $N$ (statique ou dynamique).
+2. Calculer la contrainte admissible $R_{pe} = \dfrac{R_e}{s}$.
+3. En déduire la section minimale $S \geq \dfrac{N}{R_{pe}}$, puis la dimension (diamètre…).
+4. Choisir une dimension normalisée supérieure et vérifier, si besoin, l’allongement.
+
+</Bloc>
+
+## Cisaillement
+
+<Bloc type="definition" titre="Contrainte de cisaillement">
+
+Une section est **cisaillée** lorsque deux efforts opposés, perpendiculaires à la ligne moyenne, tendent à la faire glisser (axe d’articulation, rivet, boulon). L’effort tranchant $T$ se répartit sur la section : $\tau = \dfrac{T}{S}$. La condition de résistance s’écrit $\tau \leq \dfrac{R_g}{s}$, où $R_g$, la limite élastique au cisaillement, vaut environ $0,5\,R_e$ pour un acier.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Un axe qui traverse une chape (pièce en U) est cisaillé selon **deux** sections : chacune ne supporte que la moitié de l’effort.
+
+</Bloc>
+
+## Flexion
+
+<SchemaFlexion />
+
+<Bloc type="definition" titre="Moment fléchissant">
+
+Une poutre chargée perpendiculairement à sa ligne moyenne **fléchit**. Dans une section, les efforts intérieurs produisent un **moment fléchissant** $M_f$ ; les fibres d’un côté sont comprimées, celles de l’autre côté sont tendues, et la fibre moyenne (sans contrainte) est la **fibre neutre**. Pour les cas usuels :
+
+- poutre sur deux appuis, de portée $L$, force $F$ au milieu : $M_{f,\text{max}} = \dfrac{F\,L}{4}$, au milieu ;
+- poutre encastrée (console), de longueur $L$, force $F$ à l’extrémité : $M_{f,\text{max}} = F\,L$, à l’encastrement.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Contrainte de flexion">
+
+La contrainte normale est maximale dans les fibres les plus éloignées de la fibre neutre :
+
+$$
+\sigma_\text{max} = \frac{M_{f,\text{max}}}{W}, \qquad W = \frac{I}{v},
+$$
+
+où $I$ est le **moment quadratique** de la section et $v$ la distance de la fibre la plus éloignée. Pour une section rectangulaire de largeur $b$ et de hauteur $h$ (dans le sens de la charge) : $I = \dfrac{b\,h^3}{12}$ et $W = \dfrac{b\,h^2}{6}$. Pour une section circulaire pleine de diamètre $d$ : $W = \dfrac{\pi\,d^3}{32}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une poutre en bois, debout ou à plat">
+
+Une poutre en bois de section $50 \times 150$ mm, de portée $2,0$ m, porte $2,0$ kN en son milieu : $M_{f,\text{max}} = \dfrac{2\,000 \times 2,0}{4} = 1\,000$ N·m $= 10^{6}$ N·mm. Posée sur chant ($h = 150$ mm) : $W = \dfrac{50 \times 150^2}{6} = 187\,500$ mm³ et $\sigma \approx 5,3$ MPa. Posée à plat ($h = 50$ mm) : $W = 62\,500$ mm³ et $\sigma = 16$ MPa, trois fois plus. La hauteur compte au carré : une poutre se pose sur chant.
+
+</Bloc>
+
+<Bloc type="propriete" titre="La flèche">
+
+Le déplacement maximal de la poutre, la **flèche** $f$, vaut :
+
+- poutre sur deux appuis, force $F$ au milieu : $f = \dfrac{F\,L^3}{48\,E\,I}$ ;
+- console, force $F$ à l’extrémité : $f = \dfrac{F\,L^3}{3\,E\,I}$.
+
+Le cahier des charges limite souvent la flèche à une fraction de la portée (par exemple $\dfrac{L}{300}$ pour un plancher).
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour la poutre précédente posée sur chant, avec $E = 10\,000$ MPa : $I = \dfrac{50 \times 150^3}{12} \approx 1,41 \times 10^{7}$ mm⁴ et $f = \dfrac{2\,000 \times 2\,000^3}{48 \times 10\,000 \times 1,41 \times 10^{7}} \approx 2,4$ mm.
+
+</Bloc>
+
+## Choisir une section et un matériau
+
+<Bloc type="remarque">
+
+- En flexion, la matière proche de la fibre neutre travaille peu : les **tubes** et les **profilés en I** placent la matière loin de la fibre neutre, ce qui donne un grand $W$ (et un grand $I$) pour une faible masse.
+- La résistance dépend de $R_e$, la rigidité (la flèche) dépend de $E$. Un alliage d’aluminium peut être aussi résistant qu’un acier, mais il fléchit trois fois plus, à forme égale.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Travailler en N et en mm donne directement des MPa ; ne pas mélanger mètres et millimètres.
+- Dans $W = \dfrac{b\,h^2}{6}$, $h$ est la dimension **dans le sens de la charge**.
+- La limite élastique $R_e$, pas la résistance à la rupture $R_m$, sert à dimensionner (sauf pour les câbles, dimensionnés à la rupture avec un grand coefficient).
+- Le coefficient de sécurité porte sur la contrainte, pas sur la flèche, qui se vérifie à part.
+
+</Bloc>

@@ -1,0 +1,46 @@
+---
+// Datation : ln(A) est une fonction affine du temps, de pente −λ (exemple : iode 131, t1/2 = 8,0 jours,
+// A0 = 4,0 × 10^9 Bq).
+import Schema from '../../Schema.astro';
+
+const O = { x: 60, y: 206 };
+const kx = 9; // px par jour (0 à 36)
+const lnA0 = Math.log(4.0e9);
+const lam = Math.LN2 / 8;
+const yMin = 19; const yMax = 22.5;
+const ky = 180 / (yMax - yMin);
+const X = (t: number) => O.x + kx * t;
+const Y = (v: number) => O.y - ky * (v - yMin);
+const mesures = [0, 4, 8, 12, 16, 20, 24, 32];
+
+const legende = String.raw`Activité d’un échantillon d’iode 131 : $\ln A$ décroît de façon affine avec le temps. La pente vaut $-\lambda$ : ici $\lambda = \dfrac{\ln 2}{8,0} \approx 8,7 \times 10^{-2}$ jour⁻¹, soit une demi-vie de $8,0$ jours.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Graphique de ln A en fonction du temps en jours, de 0 à 36 jours. Les points de mesure s’alignent sur une droite décroissante, de 22,1 à l’instant 0 jusqu’à 19,3 vers 32 jours.">
+    <defs>
+      <marker id="nu-ln-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="425" y2={O.y} marker-end="url(#nu-ln-axe)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="14" marker-end="url(#nu-ln-axe)"></line>
+    <text x={O.x + 8} y="22" font-size="12.5">ln A</text>
+    <text x="425" y={O.y + 32} font-size="11.5" text-anchor="end">t (jours)</text>
+    {[19.5, 20, 20.5, 21, 21.5, 22].map((v) => (
+      <g>
+        <line class="s-axe" x1={O.x - 4} y1={Y(v)} x2={O.x} y2={Y(v)}></line>
+        <text x={O.x - 8} y={Y(v) + 4} font-size="10" text-anchor="end" class="s-doux">{String(v).replace('.', ',')}</text>
+      </g>
+    ))}
+    {[8, 16, 24, 32].map((t) => (
+      <g>
+        <line class="s-axe" x1={X(t)} y1={O.y} x2={X(t)} y2={O.y + 4}></line>
+        <text x={X(t)} y={O.y + 17} font-size="10.5" text-anchor="middle" class="s-doux">{t}</text>
+      </g>
+    ))}
+    <line class="s-courbe" x1={X(0)} y1={Y(lnA0)} x2={X(34)} y2={Y(lnA0 - lam * 34)}></line>
+    {mesures.map((t) => <circle class="s-point" cx={X(t)} cy={Y(lnA0 - lam * t)} r="4"></circle>)}
+    <text x={X(20)} y={Y(lnA0 - lam * 20) - 14} font-size="11.5" class="s-doux">pente −λ</text>
+  </svg>
+</Schema>

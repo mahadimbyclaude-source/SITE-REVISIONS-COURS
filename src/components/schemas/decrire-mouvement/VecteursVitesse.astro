@@ -1,0 +1,41 @@
+---
+// Chronophotographie d'un mobile sur une trajectoire courbe : positions à intervalles réguliers,
+// vecteurs vitesse tangents à la trajectoire.
+import Schema from '../../Schema.astro';
+
+// Trajectoire parabolique : x = 40 + 52 k, y = 200 - 70 k + 9 k² (k = 0..6)
+const pts = Array.from({ length: 7 }, (_, k) => ({ x: 40 + 56 * k, y: 206 - 84 * k + 14 * k * k }));
+// Vitesse (dérivée par rapport à k), mise à l'échelle
+const vit = (k: number) => ({ dx: 56 * 0.6, dy: (-84 + 28 * k) * 0.6 });
+const chemin = Array.from({ length: 61 }, (_, i) => {
+  const k = i / 10;
+  return `${(40 + 56 * k).toFixed(1)},${(206 - 84 * k + 14 * k * k).toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Chronophotographie d’un mobile : positions $M_0, M_1, \dots$ séparées par une durée $\tau$ constante. Le vecteur vitesse est tangent à la trajectoire ; on l’estime par $\vec v_i \approx \dfrac{\overrightarrow{M_{i-1}M_{i+1}}}{2\tau}$. Ici les positions sont de plus en plus serrées au sommet : la vitesse y est plus faible.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Une trajectoire en forme d’arche, avec sept positions régulièrement datées notées M0 à M6. En plusieurs points, une flèche tangente à la trajectoire représente le vecteur vitesse : elle est plus courte près du sommet.">
+    <defs>
+      <marker id="dm-vv-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <polyline class="s-courbe-fine" points={chemin} style="fill: none; stroke-dasharray: 4 4"></polyline>
+    {pts.map((p, k) => (
+      <g>
+        <circle class="s-point" cx={p.x} cy={p.y} r="4"></circle>
+        <text x={p.x + (k < 3 ? 12 : k > 3 ? -12 : 0)} y={p.y + 18} font-size="11" text-anchor="middle" class="s-doux">M<tspan font-size="8" dy="3">{k}</tspan></text>
+      </g>
+    ))}
+    {[1, 3, 5].map((k) => (
+      <g>
+        <line class="s-courbe-2" x1={pts[k].x} y1={pts[k].y} x2={pts[k].x + vit(k).dx} y2={pts[k].y + vit(k).dy} marker-end="url(#dm-vv-p)" style="stroke-width: 2.5px"></line>
+        <text x={pts[k].x + vit(k).dx + (k === 5 ? 4 : -2)} y={pts[k].y + vit(k).dy - 8} font-size="12" class="s-variable">v<tspan font-size="9" dy="3">{k}</tspan></text>
+      </g>
+    ))}
+    <line class="s-pointille" x1={pts[2].x} y1={pts[2].y} x2={pts[4].x} y2={pts[4].y}></line>
+    <text x="208" y="30" font-size="11" text-anchor="middle" class="s-doux">corde M₂M₄ (pointillés) parallèle à v₃</text>
+  </svg>
+</Schema>

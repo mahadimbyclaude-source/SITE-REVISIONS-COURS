@@ -1,0 +1,41 @@
+---
+titre: Fiche — Résistance des matériaux
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Traction, compression | $\sigma = \dfrac{N}{S}$ ; $1$ MPa $= 1$ N/mm² |
+| Loi de Hooke | $\sigma = E\,\varepsilon$, $\varepsilon = \dfrac{\Delta L}{L}$ ; $E$ : acier $210\,000$ MPa, aluminium $70\,000$ MPa, bois $11\,000$ MPa |
+| Essai de traction | pente $E$ ; limite élastique $R_e$ ; résistance à la rupture $R_m$ |
+| Condition de résistance | $\sigma_\text{max} \leq R_{pe} = \dfrac{R_e}{s}$ ; $s = \dfrac{R_e}{\sigma_\text{max}}$ |
+| Cisaillement | $\tau = \dfrac{T}{S}$ ; $R_g \approx 0,5\,R_e$ (acier) ; double cisaillement : $\dfrac{T}{2}$ par section |
+| Moment fléchissant maximal | deux appuis, $F$ au milieu : $\dfrac{F\,L}{4}$ ; console : $F\,L$ |
+| Contrainte de flexion | $\sigma_\text{max} = \dfrac{M_f}{W}$ ; rectangle $W = \dfrac{b\,h^2}{6}$, $I = \dfrac{b\,h^3}{12}$ ; disque $W = \dfrac{\pi\,d^3}{32}$ |
+| Flèche | deux appuis : $\dfrac{F\,L^3}{48\,E\,I}$ ; console : $\dfrac{F\,L^3}{3\,E\,I}$ |
+
+## Pourquoi ces formules ?
+
+- **$\sigma = \dfrac{N}{S}$** : l’effort se répartit uniformément sur la section.
+- **$W = \dfrac{b\,h^2}{6}$** : la hauteur compte au carré, car les fibres éloignées de la fibre neutre sont les plus sollicitées et ont le plus grand bras de levier.
+- **La flèche en $\dfrac{1}{E\,I}$** : elle dépend du matériau ($E$) et de la forme de la section ($I$).
+
+## Méthodes express
+
+<Bloc type="methode" titre="Vérifier ou dimensionner">
+
+Calculer l’effort (statique, dynamique) ; calculer la contrainte maximale ($\dfrac{N}{S}$, $\dfrac{T}{S}$ ou $\dfrac{M_f}{W}$) ; comparer à $\dfrac{R_e}{s}$ ; pour dimensionner, isoler $S$ ou $W$, puis choisir une dimension normalisée supérieure ; vérifier enfin la déformation (allongement, flèche).
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Mélanger mètres et millimètres : travailler en N et en mm donne des MPa.
+- Prendre $h$ dans le mauvais sens dans $b\,h^2$.
+- Oublier le double cisaillement d’un axe dans une chape.
+- Croire qu’une pièce assez résistante est assez rigide : la flèche se vérifie à part.
+
+</Bloc>

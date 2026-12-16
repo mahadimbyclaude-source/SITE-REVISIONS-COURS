@@ -1,0 +1,63 @@
+---
+// Circuit mixte : générateur U, résistance R1 en série, puis R2 et R3 en dérivation entre B et C.
+// Loi des nœuds en B (I = I2 + I3), loi des mailles (U = U1 + U_BC).
+import Schema from '../../Schema.astro';
+
+const g = 64; // générateur
+const h = 50; // fil du haut
+const b = 200; // fil du bas
+const xB = 262;
+const xR3 = 366;
+const resV = (x: number) => ({ x: x - 10, y: 100, w: 20, h: 52 });
+
+const legende = String.raw`Circuit mixte : la résistance $R_1$ est en série avec l’ensemble formé de $R_2$ et $R_3$ en dérivation entre les nœuds $B$ et $C$. Loi des nœuds en $B$ : $I = I_2 + I_3$. Loi des mailles : $U = U_1 + U_{BC}$. $R_2$ et $R_3$, en dérivation, ont la même tension $U_{BC}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="À gauche, un générateur de tension U, borne plus en haut. Le fil du haut traverse une résistance R1, puis arrive au nœud B, d’où partent deux branches verticales contenant R2 et R3, qui se rejoignent au nœud C sur le fil du bas. Des flèches indiquent les courants I dans le fil principal, I2 et I3 dans les branches, et les tensions U, U1 et U BC.">
+    <defs>
+      <marker id="cir-mixte-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <!-- Générateur -->
+    <line class="s-trait" x1={g} y1={h} x2={g} y2="117"></line>
+    <line class="s-trait" x1={g} y1="131" x2={g} y2={b}></line>
+    <line class="s-arete" x1={g - 18} y1="117" x2={g + 18} y2="117"></line>
+    <line class="s-arete" x1={g - 9} y1="131" x2={g + 9} y2="131" style="stroke-width: 5px"></line>
+    <text x={g + 22} y="112" font-size="13" class="s-gras">+</text>
+    <line class="s-courbe-2" x1={g - 30} y1="168" x2={g - 30} y2="82" marker-end="url(#cir-mixte-fleche)"></line>
+    <text x={g - 52} y="130" font-size="14" class="s-variable">U</text>
+    <!-- Fil du haut et R1 -->
+    <line class="s-trait" x1={g} y1={h} x2="140" y2={h}></line>
+    <rect class="s-rectangle" x="140" y={h - 10} width="56" height="20" style="stroke-width: 2px"></rect>
+    <text x="168" y={h + 30} font-size="13" text-anchor="middle"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3">1</tspan></text>
+    <line class="s-trait" x1="196" y1={h} x2={xR3} y2={h}></line>
+    <line class="s-fleche" x1="88" y1={h} x2="118" y2={h} marker-end="url(#cir-mixte-fleche)"></line>
+    <text x="98" y={h - 8} font-size="14" class="s-variable">I</text>
+    <line class="s-courbe-2" x1="198" y1={h - 22} x2="138" y2={h - 22} marker-end="url(#cir-mixte-fleche)"></line>
+    <text x="162" y={h - 28} font-size="13"><tspan class="s-variable">U</tspan><tspan font-size="9.5" dy="3">1</tspan></text>
+    <!-- Branches R2 et R3 -->
+    {[xB, xR3].map((x, i) => {
+      const r = resV(x);
+      return (
+        <g>
+          <line class="s-trait" x1={x} y1={h} x2={x} y2={r.y}></line>
+          <rect class="s-rectangle" x={r.x} y={r.y} width={r.w} height={r.h} style="stroke-width: 2px"></rect>
+          <line class="s-trait" x1={x} y1={r.y + r.h} x2={x} y2={b}></line>
+          <line class="s-fleche" x1={x} y1="62" x2={x} y2="88" marker-end="url(#cir-mixte-fleche)"></line>
+          <text x={x + 8} y="82" font-size="13"><tspan class="s-variable">I</tspan><tspan font-size="9.5" dy="3">{i + 2}</tspan></text>
+          <text x={x + 16} y="131" font-size="13"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3">{i + 2}</tspan></text>
+        </g>
+      );
+    })}
+    <line class="s-courbe-2" x1={xB - 26} y1="160" x2={xB - 26} y2="92" marker-end="url(#cir-mixte-fleche)"></line>
+    <text x={xB - 62} y="130" font-size="13"><tspan class="s-variable">U</tspan><tspan font-size="9.5" dy="3">BC</tspan></text>
+    <!-- Fil du bas et nœuds -->
+    <line class="s-trait" x1={g} y1={b} x2={xR3} y2={b}></line>
+    <circle class="s-point" cx={xB} cy={h} r="3.5"></circle>
+    <circle class="s-point" cx={xB} cy={b} r="3.5"></circle>
+    <text x={xB - 6} y={h - 10} font-size="14" class="s-variable">B</text>
+    <text x={xB - 6} y={b + 20} font-size="14" class="s-variable">C</text>
+  </svg>
+</Schema>

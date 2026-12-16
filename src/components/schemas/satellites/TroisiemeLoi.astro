@@ -1,0 +1,45 @@
+---
+// Troisième loi de Kepler : T² en fonction de a³ pour les planètes telluriques (unités : année, UA).
+import Schema from '../../Schema.astro';
+
+const O = { x: 60, y: 200 };
+const k = 90; // px par unité
+const X = (v: number) => O.x + k * v; const Y = (v: number) => O.y - 45 * v;
+const planetes = [
+  { nom: 'Mercure', a3: 0.058, T2: 0.058 },
+  { nom: 'Vénus', a3: 0.378, T2: 0.378 },
+  { nom: 'Terre', a3: 1, T2: 1 },
+  { nom: 'Mars', a3: 3.54, T2: 3.54 },
+];
+
+const legende = String.raw`Troisième loi de Kepler pour les planètes telluriques : le carré de la période de révolution $T$ (en années) est proportionnel au cube du demi-grand axe $a$ de l’orbite (en unités astronomiques). Les points sont alignés sur une droite passant par l’origine : $\dfrac{T^2}{a^3}$ est le même pour toutes les planètes du Système solaire.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un graphique du carré de la période en fonction du cube du demi-grand axe. Quatre points, Mercure, Vénus, la Terre et Mars, sont alignés sur une droite passant par l’origine.">
+    <defs>
+      <marker id="sa-tl-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="430" y2={O.y} marker-end="url(#sa-tl-p)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="16" marker-end="url(#sa-tl-p)"></line>
+    <text x="430" y={O.y + 30} font-size="12" text-anchor="end">a³ (UA³)</text>
+    <text x={O.x + 8} y="24" font-size="12">T² (an²)</text>
+    {[1, 2, 3, 4].map((v) => (
+      <g>
+        <line class="s-axe" x1={X(v)} y1={O.y} x2={X(v)} y2={O.y + 4}></line>
+        <text x={X(v)} y={O.y + 16} font-size="10.5" text-anchor="middle" class="s-doux">{v}</text>
+        <line class="s-axe" x1={O.x - 4} y1={Y(v)} x2={O.x} y2={Y(v)}></line>
+        <text x={O.x - 8} y={Y(v) + 4} font-size="10.5" text-anchor="end" class="s-doux">{v}</text>
+      </g>
+    ))}
+    <line class="s-courbe-fine" x1={O.x} y1={O.y} x2={X(4)} y2={Y(4)}></line>
+    {planetes.map((p, i) => (
+      <g>
+        <circle class="s-point" cx={X(p.a3)} cy={Y(p.T2)} r="4.5"></circle>
+        <text x={X(p.a3) + (i < 2 ? 10 : -10)} y={Y(p.T2) + (i < 2 ? 14 - 16 * i : -8)} font-size="11" text-anchor={i < 2 ? 'start' : 'end'} class="s-gras">{p.nom}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

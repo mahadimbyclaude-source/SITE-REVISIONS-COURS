@@ -1,0 +1,44 @@
+---
+// Échantillonnage : un signal analogique est mesuré à intervalles réguliers T_e.
+import Schema from '../../Schema.astro';
+
+const O = { x: 50, y: 130 };
+const kt = 34; // px par unité de temps
+const ku = 70; // px par unité de tension
+const X = (t: number) => O.x + kt * t;
+const Y = (u: number) => O.y - ku * u;
+const s = (t: number) => 0.85 * Math.sin(0.62 * t) + 0.3 * Math.sin(1.7 * t + 0.4);
+const ts = Array.from({ length: 221 }, (_, i) => (i * 11) / 220);
+const courbe = ts.map((t) => `${X(t).toFixed(1)},${Y(s(t)).toFixed(1)}`).join(' ');
+const echantillons = Array.from({ length: 11 }, (_, k) => k);
+
+const legende = String.raw`Échantillonnage d’un signal analogique (en trait fin) : on ne garde que ses valeurs aux instants $0$, $T_e$, $2T_e$… (points). Chaque échantillon est ensuite converti en nombre par le convertisseur analogique-numérique. La fréquence d’échantillonnage $f_e = \dfrac{1}{T_e}$ doit être plus de deux fois plus grande que la plus grande fréquence du signal.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="Un signal qui ondule au-dessus et au-dessous de l’axe du temps. À intervalles réguliers, des traits verticaux relient l’axe à la courbe, terminés par un point : ce sont les échantillons. L’intervalle entre deux échantillons est noté T e.">
+    <defs>
+      <marker id="num-ech-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="num-ech-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="430" y2={O.y} marker-end="url(#num-ech-axe)"></line>
+    <line class="s-axe" x1={O.x} y1="230" x2={O.x} y2="16" marker-end="url(#num-ech-axe)"></line>
+    <text x="430" y={O.y + 20} font-size="12.5" text-anchor="end">t</text>
+    <text x={O.x + 8} y="22" font-size="12.5">u</text>
+    <polyline class="s-courbe-fine" points={courbe}></polyline>
+    {echantillons.map((k) => (
+      <g>
+        <line class="s-courbe" x1={X(k)} y1={O.y} x2={X(k)} y2={Y(s(k))} style="stroke-width: 1.6px"></line>
+        <circle class="s-point" cx={X(k)} cy={Y(s(k))} r="4"></circle>
+      </g>
+    ))}
+    <line class="s-axe" x1={X(3)} y1="222" x2={X(4)} y2="222" marker-start="url(#num-ech-cote)" marker-end="url(#num-ech-cote)"></line>
+    <line class="s-pointille" x1={X(3)} y1={O.y} x2={X(3)} y2="228"></line>
+    <line class="s-pointille" x1={X(4)} y1={O.y} x2={X(4)} y2="228"></line>
+    <text x={X(3.5)} y="242" font-size="12.5" text-anchor="middle"><tspan class="s-variable">T</tspan><tspan font-size="9.5" dy="3" class="s-variable">e</tspan></text>
+  </svg>
+</Schema>

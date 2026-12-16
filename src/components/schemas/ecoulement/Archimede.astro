@@ -1,0 +1,34 @@
+---
+// Poussée d'Archimède sur un objet flottant : poids et poussée se compensent ; volume immergé.
+import Schema from '../../Schema.astro';
+
+const yEau = 110; const xo = 150; const w = 120; const h = 80;
+const imm = 0.6; // fraction immergée (masse volumique 600 kg/m³ dans l'eau)
+const yHaut = yEau - h * (1 - imm);
+const G = { x: xo + w / 2, y: yHaut + h / 2 };
+const Cc = { x: xo + w / 2, y: yEau + (h * imm) / 2 };
+
+const legende = String.raw`Un bloc de bois flotte : il est soumis à son poids $\vec P$, appliqué en son centre de masse, et à la poussée d’Archimède $\vec \Pi$, verticale vers le haut, de valeur égale au poids du fluide déplacé : $\Pi = \rho_\text{fluide}\,V_\text{immergé}\,g$. À l’équilibre, $\Pi = P$ ; pour un bois de masse volumique $600$ kg·m⁻³, $60$ % du volume est immergé.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Un bloc rectangulaire flotte à la surface de l’eau, avec environ soixante pour cent de son volume sous la surface. Une flèche vers le bas, le poids P, part du centre du bloc ; une flèche vers le haut de même longueur, la poussée d’Archimède, part du centre de la partie immergée.">
+    <defs>
+      <marker id="ec-ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x="30" y={yEau} width="380" height="105"></rect>
+    <line class="s-courbe-fine" x1="30" y1={yEau} x2="410" y2={yEau}></line>
+    <rect class="s-rectangle" x={xo} y={yHaut} width={w} height={h} style="fill-opacity: 0.85"></rect>
+    <line class="s-pointille" x1={xo + w + 8} y1={yEau} x2={xo + w + 8} y2={yEau + h * imm}></line>
+    <text x={xo + w + 14} y={yEau + (h * imm) / 2 + 4} font-size="11" class="s-doux">partie immergée</text>
+    <circle class="s-point" cx={G.x} cy={G.y} r="3.5"></circle>
+    <line class="s-courbe-2" x1={G.x - 14} y1={G.y} x2={G.x - 14} y2={G.y + 70} marker-end="url(#ec-ar-p)" style="stroke-width: 2.5px"></line>
+    <text x={G.x - 30} y={G.y + 60} font-size="13" class="s-variable">P</text>
+    <circle class="s-point-creux" cx={Cc.x} cy={Cc.y} r="3.5"></circle>
+    <line class="s-fleche" x1={Cc.x + 14} y1={Cc.y} x2={Cc.x + 14} y2={Cc.y - 70} marker-end="url(#ec-ar-p)" style="stroke-width: 2.5px"></line>
+    <text x={Cc.x + 22} y={Cc.y - 56} font-size="13" class="s-variable">Π</text>
+    <text x="40" y={yEau - 8} font-size="11" class="s-doux">surface de l’eau</text>
+  </svg>
+</Schema>

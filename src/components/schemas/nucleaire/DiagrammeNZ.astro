@@ -1,0 +1,42 @@
+---
+// Diagramme (N, Z) simplifié : déplacements d'un noyau lors des désintégrations α, β− et β+.
+import Schema from '../../Schema.astro';
+
+const O = { x: 70, y: 210 };
+const k = 34; // px par unité
+const X = (n: number) => O.x + k * n; // N relatif
+const Y = (z: number) => O.y - k * z; // Z relatif
+const P = { n: 4, z: 3 }; // noyau père (position relative)
+
+const legende = String.raw`Diagramme $(N, Z)$ : lors d’une désintégration $\alpha$, le noyau perd $2$ protons et $2$ neutrons ; lors d’une désintégration $\beta^-$, un neutron se transforme en proton ($Z$ augmente de $1$, $N$ diminue de $1$) ; lors d’une désintégration $\beta^+$, c’est l’inverse.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Quadrillage avec le nombre de neutrons N en abscisse et le nombre de protons Z en ordonnée. Un noyau père est placé au centre. Une flèche alpha le déplace de deux cases vers la gauche et deux vers le bas. Une flèche bêta moins le déplace d’une case vers la gauche et d’une vers le haut. Une flèche bêta plus le déplace d’une case vers la droite et d’une vers le bas.">
+    <defs>
+      <marker id="nu-nz-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="nu-nz-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {Array.from({ length: 8 }, (_, i) => <line class="s-grille" x1={X(i)} y1={Y(0)} x2={X(i)} y2={Y(5.5)}></line>)}
+    {Array.from({ length: 6 }, (_, j) => <line class="s-grille" x1={X(0)} y1={Y(j)} x2={X(7.5)} y2={Y(j)}></line>)}
+    <line class="s-axe" x1={X(0)} y1={O.y} x2={X(8.4)} y2={O.y} marker-end="url(#nu-nz-axe)"></line>
+    <line class="s-axe" x1={X(0)} y1={O.y} x2={X(0)} y2={Y(6)} marker-end="url(#nu-nz-axe)"></line>
+    <text x={X(8.4)} y={O.y + 18} font-size="12" text-anchor="end">N (neutrons)</text>
+    <text x={X(0) - 8} y={Y(6) + 4} font-size="12" text-anchor="end">Z</text>
+    <rect class="s-cadre" x={X(P.n) - 13} y={Y(P.z) - 13} width="26" height="26" rx="4"></rect>
+    <text x={X(P.n)} y={Y(P.z) + 4} font-size="11" text-anchor="middle" class="s-gras">père</text>
+    <line class="s-accent" x1={X(P.n) - 10} y1={Y(P.z) + 10} x2={X(P.n - 2) + 9} y2={Y(P.z - 2) - 9} marker-end="url(#nu-nz-p)"></line>
+    <circle class="s-point" cx={X(P.n - 2)} cy={Y(P.z - 2)} r="6"></circle>
+    <text x={X(P.n - 2) - 12} y={Y(P.z - 2) + 4} font-size="13" text-anchor="end" class="s-gras">α</text>
+    <line class="s-fleche" x1={X(P.n) - 10} y1={Y(P.z) - 10} x2={X(P.n - 1) + 7} y2={Y(P.z + 1) + 7} marker-end="url(#nu-nz-p)"></line>
+    <circle class="s-point" cx={X(P.n - 1)} cy={Y(P.z + 1)} r="6"></circle>
+    <text x={X(P.n - 1) - 12} y={Y(P.z + 1) - 6} font-size="13" text-anchor="end" class="s-gras">β<tspan font-size="10" dy="-6">−</tspan></text>
+    <line class="s-fleche" x1={X(P.n) + 10} y1={Y(P.z) + 10} x2={X(P.n + 1) - 7} y2={Y(P.z - 1) - 7} marker-end="url(#nu-nz-p)"></line>
+    <circle class="s-point" cx={X(P.n + 1)} cy={Y(P.z - 1)} r="6"></circle>
+    <text x={X(P.n + 1) + 12} y={Y(P.z - 1) + 4} font-size="13" class="s-gras">β<tspan font-size="10" dy="-6">+</tspan></text>
+  </svg>
+</Schema>

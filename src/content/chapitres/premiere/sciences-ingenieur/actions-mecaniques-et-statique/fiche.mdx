@@ -1,0 +1,58 @@
+---
+titre: Fiche — Actions mécaniques et statique
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Force | point d’application, direction, sens, norme (N) ; $\vec{F}_{1 \to 2}$ : action de $1$ sur $2$ |
+| Poids | vertical, vers le bas, appliqué en $G$ ; $P = m\,g$, $g = 9,81$ N·kg⁻¹ |
+| Actions réciproques | $\vec{F}_{2 \to 1} = -\vec{F}_{1 \to 2}$ |
+| Composantes | $F_x = F\cos\alpha$, $F_y = F\sin\alpha$ ; $F = \sqrt{F_x^2 + F_y^2}$ |
+| Moment | $M_A(\vec{F}) = \pm F \times d$ (N·m), $d$ distance de $A$ à la droite d’action ; $+$ dans le sens trigonométrique |
+| Couple | deux forces opposées décalées de $d$ : $C = F \times d$ |
+| PFS | à l’équilibre : $\sum \vec{F}_\text{ext} = \vec{0}$ et $\sum M_A = 0$ pour tout point $A$ |
+| Deux forces | même droite d’action, même norme, sens opposés |
+| Trois forces | concourantes, somme nulle (triangle fermé) |
+| Liaisons parfaites | appui : force perpendiculaire au contact ; pivot : pas de moment autour de l’axe ; câble : tire selon le câble |
+| Frottement | adhérence : $T \leq f\,N$ ; glissement : $T = f\,N$ ; plan incliné immobile si $\tan\alpha \leq f$ |
+
+## Pourquoi ces formules ?
+
+- **Le bras de levier** : une force fait d’autant plus tourner qu’elle est grande et que sa droite d’action passe loin du point ; une force qui passe par le point ne le fait pas tourner.
+- **Les moments en un point bien choisi** : les forces qui passent par ce point ont un moment nul, donc les inconnues correspondantes disparaissent de l’équation.
+- **Le plan incliné** : $N = P\cos\alpha$ et $T = P\sin\alpha$, donc $T \leq f\,N \iff \tan\alpha \leq f$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Appliquer le PFS">
+
+Isoler le solide, faire le bilan des actions extérieures dans un tableau (connu ou inconnu pour chaque caractéristique), écrire les moments au point où passent le plus d’inconnues, puis les forces en projection sur $x$ et $y$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer un moment">
+
+Trouver la distance $d$ du point à la droite d’action (souvent $d = AB \times \sin\beta$), multiplier par la norme, puis choisir le signe selon le sens de rotation que la force tend à provoquer.
+
+</Bloc>
+
+<Bloc type="methode" titre="Tester le glissement">
+
+Calculer $N$ et le frottement $T$ nécessaire à l’équilibre (par le PFS), puis comparer $T$ à $f\,N$ : si $T \leq f\,N$, pas de glissement.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Prendre la distance au point d’application au lieu de la distance à la droite d’action.
+- Additionner des normes de forces de directions différentes.
+- Mettre dans le bilan des actions intérieures au système isolé.
+- Oublier le signe des moments (sens de rotation).
+- Croire que le frottement vaut toujours $f\,N$ : à l’équilibre, il vaut seulement ce qui est nécessaire.
+- Confondre masse (kg) et poids (N).
+
+</Bloc>

@@ -1,0 +1,49 @@
+---
+// Fentes d'Young : deux fentes distantes de b, franges alternées sur l'écran, interfrange i = λD/b.
+import Schema from '../../Schema.astro';
+
+const xF = 110; const xE = 360; const yc = 115; const b = 26; const i = 22;
+const S1 = { x: xF, y: yc - b / 2 }; const S2 = { x: xF, y: yc + b / 2 };
+const M = { x: xE, y: yc - 2 * i };
+const franges = Array.from({ length: 17 }, (_, k) => yc + (k - 8) * (i / 2));
+const prof = Array.from({ length: 171 }, (_, k) => {
+  const y = -85 + k; const I = Math.cos((Math.PI * y) / i) ** 2;
+  return `${(xE + 6 + 26 * I).toFixed(1)},${(yc + y).toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Interférences par les fentes d’Young. Les deux fentes $S_1$ et $S_2$, distantes de $b$, se comportent comme deux sources cohérentes. En un point $M$ de l’écran, la différence de marche $\delta = S_2M - S_1M$ fixe le résultat : frange brillante si $\delta = k\,\lambda$ (interférences constructives), sombre si $\delta = \left(k + \tfrac12\right)\lambda$ (destructives). Les franges sont équidistantes, d’interfrange $i = \dfrac{\lambda\,D}{b}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 230" role="img" aria-label="Une plaque percée de deux fentes S1 et S2 distantes de b. Deux rayons partent de S1 et S2 vers un même point M de l’écran. Sur l’écran, des franges brillantes et sombres alternent régulièrement ; à droite, le profil d’intensité est une suite de pics de même hauteur, séparés de l’interfrange i.">
+    <defs>
+      <marker id="on-yo-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="on-yo-q" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M10,0 L0,5 L10,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-aire" x="14" y={yc - 20} width={xF - 14} height="40" style="opacity: 0.5"></rect>
+    <text x="20" y={yc - 26} font-size="11" class="s-doux">laser</text>
+    <line class="s-trait" x1={xF} y1="20" x2={xF} y2={S1.y - 3} style="stroke-width: 4px"></line>
+    <line class="s-trait" x1={xF} y1={S1.y + 3} x2={xF} y2={S2.y - 3} style="stroke-width: 4px"></line>
+    <line class="s-trait" x1={xF} y1={S2.y + 3} x2={xF} y2="210" style="stroke-width: 4px"></line>
+    <text x={xF - 8} y={S1.y + 4} font-size="11" text-anchor="end" class="s-variable">S₁</text>
+    <text x={xF - 8} y={S2.y + 8} font-size="11" text-anchor="end" class="s-variable">S₂</text>
+    <line class="s-courbe-fine" x1={S1.x} y1={S1.y} x2={M.x} y2={M.y}></line>
+    <line class="s-courbe-fine" x1={S2.x} y1={S2.y} x2={M.x} y2={M.y}></line>
+    <circle class="s-point" cx={M.x} cy={M.y} r="3"></circle>
+    <text x={M.x - 8} y={M.y - 6} font-size="12" text-anchor="end" class="s-variable">M</text>
+    <line class="s-pointille" x1={xF} y1={yc} x2={xE} y2={yc}></line>
+    {franges.map((y, k) => (
+      <line x1={xE - 6} y1={y} x2={xE} y2={y} class={k % 2 === 0 ? 's-courbe' : 's-axe'} style={k % 2 === 0 ? 'stroke-width: 5px' : 'stroke-width: 1px'}></line>
+    ))}
+    <line class="s-trait" x1={xE} y1="20" x2={xE} y2="210" style="stroke-width: 2px"></line>
+    <polyline class="s-courbe" points={prof} style="fill: none"></polyline>
+    <line class="s-trait" x1={xE + 44} y1={yc} x2={xE + 44} y2={yc + i} marker-start="url(#on-yo-q)" marker-end="url(#on-yo-p)"></line>
+    <text x={xE + 50} y={yc + i / 2 + 4} font-size="12" class="s-variable">i</text>
+    <line class="s-trait" x1={xF + 4} y1="218" x2={xE - 4} y2="218" marker-start="url(#on-yo-q)" marker-end="url(#on-yo-p)"></line>
+    <text x={(xF + xE) / 2} y="212" font-size="12" text-anchor="middle" class="s-variable">D</text>
+  </svg>
+</Schema>

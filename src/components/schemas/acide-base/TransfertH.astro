@@ -1,0 +1,35 @@
+---
+// Réaction acide-base : l'acide A1H du couple 1 cède un ion H+ à la base A2− du couple 2.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Une réaction acide-base est un transfert d’ion $\mathrm{H^+}$ : l’acide $\mathrm{A_1H}$ du couple $\couple{A_1H}{A_1^-}$ cède un ion $\mathrm{H^+}$ à la base $\mathrm{A_2^-}$ du couple $\couple{A_2H}{A_2^-}$. Il se forme la base $\mathrm{A_1^-}$ et l’acide $\mathrm{A_2H}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="À gauche, le couple 1 : en haut l’acide A1H, en bas la base A1 moins. À droite, le couple 2 : en haut l’acide A2H, en bas la base A2 moins. Une flèche partant de A1H transporte un ion H plus jusqu’à A2 moins, qui devient A2H, tandis que A1H devient A1 moins.">
+    <defs>
+      <marker id="ab-tr-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <text x="80" y="24" font-size="12" text-anchor="middle" class="s-doux">couple 1</text>
+    <text x="360" y="24" font-size="12" text-anchor="middle" class="s-doux">couple 2</text>
+    <rect class="s-cadre" x="40" y="40" width="80" height="34" rx="6"></rect>
+    <text x="80" y="62" font-size="14" text-anchor="middle"><tspan>A</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3">H</tspan></text>
+    <rect class="s-cadre" x="40" y="150" width="80" height="34" rx="6"></rect>
+    <text x="80" y="172" font-size="14" text-anchor="middle"><tspan>A</tspan><tspan font-size="10" dy="3">1</tspan><tspan font-size="10" dy="-9">−</tspan></text>
+    <rect class="s-cadre" x="320" y="40" width="80" height="34" rx="6"></rect>
+    <text x="360" y="62" font-size="14" text-anchor="middle"><tspan>A</tspan><tspan font-size="10" dy="3">2</tspan><tspan dy="-3">H</tspan></text>
+    <rect class="s-cadre" x="320" y="150" width="80" height="34" rx="6"></rect>
+    <text x="360" y="172" font-size="14" text-anchor="middle"><tspan>A</tspan><tspan font-size="10" dy="3">2</tspan><tspan font-size="10" dy="-9">−</tspan></text>
+    <text x="22" y="62" font-size="11" text-anchor="end" class="s-doux">acide</text>
+    <text x="22" y="172" font-size="11" text-anchor="end" class="s-doux">base</text>
+    <line class="s-fleche" x1="80" y1="76" x2="80" y2="146" marker-end="url(#ab-tr-fleche)"></line>
+    <line class="s-fleche" x1="360" y1="148" x2="360" y2="78" marker-end="url(#ab-tr-fleche)"></line>
+    <path class="s-accent" d="M 124 70 Q 220 112 316 158" style="fill: none" marker-end="url(#ab-tr-fleche)"></path>
+    <circle class="s-point" cx="220" cy="110" r="15" style="opacity: 0.18"></circle>
+    <text x="220" y="105" font-size="14" text-anchor="middle" class="s-gras">H<tspan font-size="10" dy="-6">+</tspan></text>
+    <text x="96" y="115" font-size="11" class="s-doux">cède H⁺</text>
+    <text x="344" y="115" font-size="11" text-anchor="end" class="s-doux">capte H⁺</text>
+  </svg>
+</Schema>

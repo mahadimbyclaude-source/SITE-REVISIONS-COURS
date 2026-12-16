@@ -1,0 +1,143 @@
+---
+titre: Transformations nucléaires et décroissance radioactive
+ordre: 5
+description: Noyaux stables et instables, désintégrations α, β− et β+, lois de conservation, caractère aléatoire de la désintégration, loi de décroissance radioactive, demi-vie, activité, datation au carbone 14, applications médicales et radioprotection.
+---
+
+import SchemaNZ from '../../../../../components/schemas/nucleaire/DiagrammeNZ.astro';
+import SchemaDecroissance from '../../../../../components/schemas/nucleaire/Decroissance.astro';
+import SchemaLn from '../../../../../components/schemas/nucleaire/LnActivite.astro';
+
+{/*
+  Chapitre Transformations nucléaires (Terminale).
+  Plan : noyaux et désintégrations, lois de conservation, loi de décroissance
+  (N = N0 e^(−λt), t1/2 = ln2/λ), activité A = λN, datation, applications.
+  Notation : λ constante radioactive ; A activité en becquerels.
+*/}
+
+Certains noyaux atomiques sont instables : ils se transforment spontanément en émettant des particules et un rayonnement. Ce phénomène, la **radioactivité**, sert à soigner, à dater, à produire de l’énergie… et demande des précautions.
+
+## Les désintégrations radioactives
+
+<Bloc type="definition" titre="Noyau, nucléide">
+
+Un noyau ${}^{A}_{Z}\mathrm{X}$ contient $Z$ protons et $N = A - Z$ neutrons ($A$ est le **nombre de masse**). Des noyaux ayant le même $Z$ mais des $A$ différents sont des **isotopes**. Un noyau **radioactif** (instable) se désintègre spontanément en un noyau **fils**, plus stable.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Lois de conservation (lois de Soddy)">
+
+Lors d’une transformation nucléaire, il y a conservation du **nombre de masse** $A$ et du **nombre de charge** $Z$. Les principaux types de désintégration sont :
+
+| Type | Particule émise | Équation |
+| --- | --- | --- |
+| $\alpha$ | noyau d’hélium ${}^{4}_{2}\mathrm{He}$ | ${}^{A}_{Z}\mathrm{X} \longrightarrow {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He}$ |
+| $\beta^-$ | électron ${}^{\ 0}_{-1}\mathrm{e}$ | ${}^{A}_{Z}\mathrm{X} \longrightarrow {}^{A}_{Z+1}\mathrm{Y} + {}^{\ 0}_{-1}\mathrm{e}$ |
+| $\beta^+$ | positon ${}^{0}_{1}\mathrm{e}$ | ${}^{A}_{Z}\mathrm{X} \longrightarrow {}^{A}_{Z-1}\mathrm{Y} + {}^{0}_{1}\mathrm{e}$ |
+
+Le noyau fils, souvent dans un état excité, émet ensuite un rayonnement électromagnétique très énergétique, le rayonnement $\gamma$.
+
+</Bloc>
+
+<SchemaNZ />
+
+<Bloc type="exemple">
+
+Le carbone 14 est radioactif $\beta^-$ : ${}^{14}_{\ 6}\mathrm{C} \longrightarrow {}^{14}_{\ 7}\mathrm{N} + {}^{\ 0}_{-1}\mathrm{e}$. L’uranium 238 est radioactif $\alpha$ : ${}^{238}_{\ 92}\mathrm{U} \longrightarrow {}^{234}_{\ 90}\mathrm{Th} + {}^{4}_{2}\mathrm{He}$.
+
+</Bloc>
+
+## La loi de décroissance radioactive
+
+<Bloc type="propriete" titre="Caractère aléatoire">
+
+La désintégration d’un noyau donné est **aléatoire** : on ne peut pas prévoir quand elle aura lieu. Mais, pour un très grand nombre de noyaux, le nombre de désintégrations pendant une petite durée $\mathrm{d}t$ est proportionnel au nombre $N$ de noyaux présents et à $\mathrm{d}t$ :
+
+$$
+\frac{\mathrm{d}N}{\mathrm{d}t} = -\lambda\,N,
+$$
+
+où $\lambda$ est la **constante radioactive** (en s⁻¹), propre au nucléide. Elle ne dépend ni de la température, ni de l’état chimique, ni de l’âge du noyau.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Loi de décroissance et demi-vie">
+
+La solution de cette équation différentielle est
+
+$$
+N(t) = N_0\,\mathrm{e}^{-\lambda t}.
+$$
+
+La **demi-vie** $t_{\frac{1}{2}}$ est la durée au bout de laquelle la moitié des noyaux présents se sont désintégrés :
+
+$$
+t_{\frac{1}{2}} = \frac{\ln 2}{\lambda}.
+$$
+
+</Bloc>
+
+<SchemaDecroissance />
+
+<Bloc type="definition" titre="Activité">
+
+L’**activité** $A$ d’un échantillon est le nombre de désintégrations par seconde, en **becquerels** (Bq) :
+
+$$
+A(t) = -\frac{\mathrm{d}N}{\mathrm{d}t} = \lambda\,N(t) = A_0\,\mathrm{e}^{-\lambda t}.
+$$
+
+L’activité décroît avec la même demi-vie que le nombre de noyaux.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une source d’iode 131">
+
+L’iode 131 ($t_{\frac{1}{2}} = 8,0$ jours) sert à soigner la thyroïde. Pour $N_0 = 1,0 \times 10^{15}$ noyaux : $\lambda = \dfrac{\ln 2}{8,0 \times 86\,400} \approx 1,0 \times 10^{-6}$ s⁻¹ et $A_0 = \lambda\,N_0 \approx 1,0 \times 10^{9}$ Bq. Au bout de $24$ jours ($3$ demi-vies), l’activité est divisée par $2^3 = 8$.
+
+</Bloc>
+
+## Dater avec la radioactivité
+
+<Bloc type="methode" titre="Datation">
+
+Si l’on connaît l’activité (ou le nombre de noyaux) initiale $A_0$ et actuelle $A$, la durée écoulée vaut
+
+$$
+t = \frac{1}{\lambda}\,\ln\frac{A_0}{A} = \frac{t_{\frac{1}{2}}}{\ln 2}\,\ln\frac{A_0}{A}.
+$$
+
+Graphiquement, $\ln A$ est une fonction affine de $t$, de pente $-\lambda$.
+
+</Bloc>
+
+<SchemaLn />
+
+<Bloc type="exemple" titre="Le carbone 14">
+
+Un être vivant échange du carbone avec l’atmosphère : sa proportion de carbone 14 reste constante. À sa mort, ces échanges cessent et le carbone 14 décroît ($t_{\frac{1}{2}} = 5\,730$ ans). Un bois ancien dont l’activité par gramme de carbone vaut $30$ % de celle d’un bois actuel a un âge de
+
+$$
+t = \frac{5\,730}{\ln 2}\,\ln\frac{1}{0,30} \approx 1,0 \times 10^{4} \text{ ans}.
+$$
+
+Cette méthode convient jusqu’à environ $50\,000$ ans ; au-delà, il reste trop peu de carbone 14. Pour les roches, on utilise des nucléides de très longue demi-vie (potassium 40, uranium 238).
+
+</Bloc>
+
+## Radioactivité et santé
+
+<Bloc type="remarque" titre="Applications et radioprotection">
+
+- En médecine, on choisit des nucléides de demi-vie courte (quelques heures ou jours) : technétium 99m pour l’imagerie, iode 131 pour soigner la thyroïde, fluor 18 (émetteur $\beta^+$) pour la tomographie par émission de positons.
+- Les rayonnements ionisants peuvent endommager les cellules. On s’en protège en limitant la **durée** d’exposition, en augmentant la **distance** à la source et en interposant des **écrans** (une feuille de papier arrête les particules $\alpha$, quelques millimètres d’aluminium les $\beta$, du plomb ou du béton atténuent les $\gamma$).
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Au bout de deux demi-vies, il ne reste pas « zéro » mais le quart des noyaux.
+- La demi-vie concerne un grand nombre de noyaux ; pour un noyau isolé, on ne peut parler que de probabilité.
+- Dans $t_{\frac{1}{2}} = \dfrac{\ln 2}{\lambda}$, $t_{\frac{1}{2}}$ et $\dfrac{1}{\lambda}$ ont la même unité : convertir en secondes pour calculer une activité en becquerels.
+
+</Bloc>

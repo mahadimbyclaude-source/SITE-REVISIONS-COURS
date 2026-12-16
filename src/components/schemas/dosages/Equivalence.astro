@@ -18,17 +18,18 @@ const liquide = (x: number) =>
   `M ${x - largeurSurface},${surface} L ${x - demiBase + 1},${fond - 6} Q ${x - demiBase},${fond - 1} ${x - demiBase + 6},${fond - 1} ` +
   `L ${x + demiBase - 6},${fond - 1} Q ${x + demiBase},${fond - 1} ${x + demiBase - 1},${fond - 6} L ${x + largeurSurface},${surface} Z`;
 
+// l2 : une ou deux lignes (sur une seule, les textes voisins se chevauchaient).
 const etapes = [
-  { x: 76, titre: 'Avant', couleur: '#e6efe1', l1: 'le violet disparaît', l2: 'titrant limitant' },
-  { x: 220, titre: 'À l’équivalence', couleur: '#f1cfe6', l1: 'teinte rose persistante', l2: 'proportions stœchiométriques' },
-  { x: 364, titre: 'Après', couleur: '#9b54c6', l1: 'le violet s’accumule', l2: 'titré épuisé, titrant en excès' },
+  { x: 76, titre: 'Avant', couleur: '#e6efe1', l1: 'le violet disparaît', l2: ['titrant limitant'] },
+  { x: 220, titre: 'À l’équivalence', couleur: '#f1cfe6', l1: 'teinte rose persistante', l2: ['proportions', 'stœchiométriques'] },
+  { x: 364, titre: 'Après', couleur: '#9b54c6', l1: 'le violet s’accumule', l2: ['titré épuisé,', 'titrant en excès'] },
 ];
 
 const legende = String.raw`Titrage d’ions $\mathrm{Fe^{2+}}$ par des ions permanganate violets. Avant l’équivalence, chaque goutte de permanganate est aussitôt consommée. À l’équivalence, les ions $\mathrm{Fe^{2+}}$ sont épuisés : la goutte suivante n’est plus consommée et la solution reste rose. On note alors le volume versé $V_\mathrm{E}$.`;
 ---
 
 <Schema legende={legende}>
-  <svg viewBox="0 0 440 226" role="img" aria-label="Trois erlenmeyers : avant l’équivalence la solution est presque incolore, à l’équivalence elle est rose pâle et le reste, après l’équivalence elle est violette.">
+  <svg viewBox="0 0 440 240" role="img" aria-label="Trois erlenmeyers : avant l’équivalence la solution est presque incolore, à l’équivalence elle est rose pâle et le reste, après l’équivalence elle est violette.">
     <defs>
       <marker id="dos-equivalence-axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path class="s-pointe" d="M 0 0 L 10 5 L 0 10 z"></path>
@@ -40,14 +41,16 @@ const legende = String.raw`Titrage d’ions $\mathrm{Fe^{2+}}$ par des ions perm
         <path d={liquide(e.x)} fill={e.couleur} />
         <path class="s-verre" d={erlen(e.x)} />
         <text x={e.x} y="152" font-size="12.5" text-anchor="middle">{e.l1}</text>
-        <text x={e.x} y="168" font-size="12" text-anchor="middle" class="s-doux">{e.l2}</text>
+        {e.l2.map((ligne, i) => (
+          <text x={e.x} y={168 + 14 * i} font-size="12" text-anchor="middle" class="s-doux">{ligne}</text>
+        ))}
       </g>
     ))}
 
-    <line class="s-axe" x1="20" y1="196" x2="424" y2="196" marker-end="url(#dos-equivalence-axe)"></line>
-    <line class="s-axe" x1="220" y1="190" x2="220" y2="202"></line>
-    <text x="220" y="218" font-size="13" text-anchor="middle" class="s-gras"><tspan class="s-variable">V</tspan><tspan font-size="10" dy="3">E</tspan></text>
-    <text x="424" y="218" font-size="12.5" text-anchor="end" class="s-doux">volume versé</text>
-    <text x="22" y="218" font-size="12.5" class="s-doux">0</text>
+    <line class="s-axe" x1="20" y1="210" x2="424" y2="210" marker-end="url(#dos-equivalence-axe)"></line>
+    <line class="s-axe" x1="220" y1="204" x2="220" y2="216"></line>
+    <text x="220" y="232" font-size="13" text-anchor="middle" class="s-gras"><tspan class="s-variable">V</tspan><tspan font-size="10" dy="3">E</tspan></text>
+    <text x="424" y="232" font-size="12.5" text-anchor="end" class="s-doux">volume versé</text>
+    <text x="22" y="232" font-size="12.5" class="s-doux">0</text>
   </svg>
 </Schema>

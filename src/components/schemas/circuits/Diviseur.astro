@@ -1,0 +1,48 @@
+---
+// Diviseur de tension : R1 et R2 en série sous la tension U ; sortie U2 aux bornes de R2.
+import Schema from '../../Schema.astro';
+
+const g = 70;
+const h = 40;
+const b = 210;
+const x = 250;
+const s = 350; // bornes de sortie
+
+const legende = String.raw`Diviseur de tension : $R_1$ et $R_2$ sont en série sous la tension $U$. Si rien ne prélève de courant à la sortie, elles sont parcourues par le même courant $I = \dfrac{U}{R_1 + R_2}$, et la tension de sortie vaut $U_2 = U \times \dfrac{R_2}{R_1 + R_2}$. Si $R_2$ est un capteur résistif, $U_2$ varie avec la grandeur mesurée.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 250" role="img" aria-label="À gauche, un générateur de tension U. À droite, deux résistances verticales R1 en haut et R2 en bas, en série. Le point entre R1 et R2 et le fil du bas sont reliés à deux bornes de sortie, entre lesquelles une flèche indique la tension U2.">
+    <defs>
+      <marker id="cir-div-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-trait" x1={g} y1={h} x2={g} y2="118"></line>
+    <line class="s-trait" x1={g} y1="132" x2={g} y2={b}></line>
+    <line class="s-arete" x1={g - 18} y1="118" x2={g + 18} y2="118"></line>
+    <line class="s-arete" x1={g - 9} y1="132" x2={g + 9} y2="132" style="stroke-width: 5px"></line>
+    <text x={g + 22} y="113" font-size="13" class="s-gras">+</text>
+    <line class="s-courbe-2" x1={g - 30} y1="172" x2={g - 30} y2="78" marker-end="url(#cir-div-fleche)"></line>
+    <text x={g - 52} y="130" font-size="14" class="s-variable">U</text>
+    <line class="s-trait" x1={g} y1={h} x2={x} y2={h}></line>
+    <line class="s-fleche" x1="130" y1={h} x2="162" y2={h} marker-end="url(#cir-div-fleche)"></line>
+    <text x="142" y={h - 8} font-size="14" class="s-variable">I</text>
+    <line class="s-trait" x1={x} y1={h} x2={x} y2="62"></line>
+    <rect class="s-rectangle" x={x - 10} y="62" width="20" height="48" style="stroke-width: 2px"></rect>
+    <text x={x - 38} y="92" font-size="13"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3">1</tspan></text>
+    <line class="s-trait" x1={x} y1="110" x2={x} y2="140"></line>
+    <rect class="s-rectangle" x={x - 10} y="140" width="20" height="48" style="stroke-width: 2px"></rect>
+    <text x={x - 38} y="170" font-size="13"><tspan class="s-variable">R</tspan><tspan font-size="9.5" dy="3">2</tspan></text>
+    <line class="s-trait" x1={x} y1="188" x2={x} y2={b}></line>
+    <line class="s-trait" x1={g} y1={b} x2={s} y2={b}></line>
+    <line class="s-trait" x1={x} y1="125" x2={s} y2="125"></line>
+    <circle class="s-point" cx={x} cy="125" r="3.5"></circle>
+    <circle class="s-point" cx={x} cy={b} r="3.5"></circle>
+    <circle class="s-point-creux" cx={s} cy="125" r="5"></circle>
+    <circle class="s-point-creux" cx={s} cy={b} r="5"></circle>
+    <line class="s-courbe-2" x1={s + 22} y1={b - 6} x2={s + 22} y2="132" marker-end="url(#cir-div-fleche)"></line>
+    <text x={s + 32} y="172" font-size="14"><tspan class="s-variable">U</tspan><tspan font-size="10" dy="3">2</tspan></text>
+    <text x={(x + s) / 2} y="116" font-size="11.5" text-anchor="middle" class="s-doux">sortie</text>
+  </svg>
+</Schema>

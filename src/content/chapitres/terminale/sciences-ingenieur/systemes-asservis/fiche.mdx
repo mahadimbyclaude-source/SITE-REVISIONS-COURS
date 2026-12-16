@@ -1,0 +1,46 @@
+---
+titre: Fiche — Systèmes asservis
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| Boucle fermée | un capteur mesure la sortie ; la commande dépend de l’écart $\varepsilon = C - M$ |
+| Blocs en série | gains multipliés |
+| Boucle fermée (régime permanent) | $S = \dfrac{A}{1 + A\,B}\,C$ ; $\varepsilon = \dfrac{C}{1 + A\,B}$ |
+| Grand gain de boucle | $S \approx \dfrac{C}{B}$ |
+| Perturbation | effet divisé par $1 + A_1 A_2$ en boucle fermée |
+| Performances | précision (écart statique), rapidité ($t_{5\,\%}$), stabilité (dépassement $D = \dfrac{S_\text{max} - S_\infty}{S_\infty}$) |
+| Premier ordre | $s(t) = K\,E_0\,\bigl(1 - \mathrm{e}^{-\frac{t}{\tau}}\bigr)$ ; $63$ % à $\tau$ ; $t_{5\,\%} = 3\,\tau$ |
+| Premier ordre bouclé | $K_\text{BF} = \dfrac{K_c K}{1 + K_c K}$ ; $\tau_\text{BF} = \dfrac{\tau}{1 + K_c K}$ |
+| Correcteurs | proportionnel : précision et rapidité, risque d’instabilité ; intégral : écart statique nul |
+
+## Pourquoi ces formules ?
+
+- **$S = \dfrac{A}{1 + A\,B}\,C$** : on écrit $S = A\,\varepsilon$ et $\varepsilon = C - B\,S$, puis on élimine $\varepsilon$.
+- **$t_{5\,\%} = 3\,\tau$** : $1 - \mathrm{e}^{-3} \approx 0,95$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Analyser une boucle">
+
+Identifier consigne, sortie, capteur, actionneur, perturbations ; calculer les gains $A$ (produit de la chaîne directe) et $B$ ; appliquer $S = \dfrac{A}{1 + A\,B}\,C$ ; comparer au cahier des charges.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire une réponse indicielle">
+
+Valeur finale, écart avec la consigne, dépassement en %, instant où la courbe entre définitivement dans la bande à $\pm 5$ %. Pour un premier ordre : $\tau$ à $63$ % de la valeur finale.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Calculer l’écart avec $S$ au lieu de la mesure $B\,S$.
+- Utiliser $t_{5\,\%} = 3\,\tau$ pour une réponse avec dépassement.
+- Croire qu’un gain toujours plus grand est toujours meilleur.
+
+</Bloc>

@@ -1,0 +1,37 @@
+---
+// Encapsulation : à chaque couche, un en-tête s'ajoute devant les données de la couche supérieure.
+import Schema from '../../Schema.astro';
+
+const x0 = 120;
+const lignes = [
+  { couche: 'Application', blocs: [{ t: 'données', l: 150, c: 's-rectangle' }] },
+  { couche: 'Transport', blocs: [{ t: 'TCP', l: 44, c: 's-cadre' }, { t: 'données', l: 150, c: 's-rectangle' }] },
+  { couche: 'Internet', blocs: [{ t: 'IP', l: 40, c: 's-cadre' }, { t: 'TCP', l: 44, c: 's-cadre' }, { t: 'données', l: 150, c: 's-rectangle' }] },
+  { couche: 'Accès réseau', blocs: [{ t: 'Eth', l: 40, c: 's-plan' }, { t: 'IP', l: 40, c: 's-cadre' }, { t: 'TCP', l: 44, c: 's-cadre' }, { t: 'données', l: 150, c: 's-rectangle' }, { t: 'CRC', l: 36, c: 's-plan' }] },
+];
+const lignesPos = lignes.map((li, i) => {
+  const total = li.blocs.reduce((s, b) => s + b.l, 0);
+  // aligne le bloc « données » sur la même abscisse à chaque ligne
+  const avant = li.blocs.slice(0, li.blocs.findIndex((b) => b.t === 'données')).reduce((s, b) => s + b.l, 0);
+  let x = x0 + 128 - avant;
+  return { ...li, y: 30 + i * 52, blocs: li.blocs.map((b) => { const r = { ...b, x }; x += b.l; return r; }), total };
+});
+
+const legende = String.raw`Encapsulation : à l’émission, chaque couche ajoute son en-tête devant les données reçues de la couche supérieure (TCP, puis IP, puis Ethernet, qui ajoute aussi un code de contrôle CRC à la fin). La trame finalement transmise contient bien plus d’octets que les seules données utiles : son efficacité $\eta$ est inférieure à $1$. À la réception, chaque couche retire son en-tête.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Quatre lignes, de haut en bas : application, avec un bloc données ; transport, avec un en-tête TCP devant les données ; internet, avec les en-têtes IP et TCP devant les données ; accès réseau, avec les en-têtes Ethernet, IP et TCP devant les données, et un code CRC après.">
+    {lignesPos.map((li) => (
+      <g>
+        <text x="8" y={li.y + 20} font-size="11.5" class="s-gras">{li.couche}</text>
+        {li.blocs.map((b) => (
+          <g>
+            <rect class={b.c} x={b.x} y={li.y} width={b.l} height="30"></rect>
+            <text x={b.x + b.l / 2} y={li.y + 19} font-size="11" text-anchor="middle">{b.t}</text>
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+</Schema>

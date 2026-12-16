@@ -1,0 +1,41 @@
+---
+// Cuivrage d'un objet : l'objet est la cathode (reliée au −), une plaque de cuivre est l'anode.
+import Schema from '../../Schema.astro';
+
+const legende = String.raw`Cuivrage par électrolyse. L’objet à recouvrir est la cathode : les ions $\mathrm{Cu^{2+}}$ s’y réduisent en cuivre métallique. L’anode est une plaque de cuivre, qui s’oxyde et renouvelle les ions de la solution : leur concentration reste constante.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Un bécher contenant une solution de sulfate de cuivre. À gauche, une plaque de cuivre reliée au pôle plus d’un générateur, notée anode : Cu donne Cu2+ plus deux électrons. À droite, une clé reliée au pôle moins, notée cathode : Cu2+ plus deux électrons donnent Cu, qui se dépose sur la clé. Une flèche montre les ions cuivre qui migrent de l’anode vers la cathode.">
+    <defs>
+      <marker id="el-cu-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <path class="s-trait" d="M90,96 L90,226 L350,226 L350,96" style="fill: none; stroke-width: 2px"></path>
+    <rect class="s-aire" x="91" y="118" width="258" height="107"></rect>
+    <text x="220" y="216" font-size="11" text-anchor="middle" class="s-doux">Cu²⁺ + SO₄²⁻</text>
+    {/* anode : plaque de cuivre */}
+    <rect class="s-accent" x="128" y="80" width="14" height="120" style="fill: currentColor; fill-opacity: 0.25"></rect>
+    <text x="135" y="72" font-size="11" text-anchor="middle" class="s-gras">Cu</text>
+    {/* cathode : clé */}
+    <line class="s-trait" x1="305" y1="80" x2="305" y2="150" style="stroke-width: 2px"></line>
+    <circle class="s-trait" cx="305" cy="165" r="15" style="fill: none; stroke-width: 3px"></circle>
+    <path class="s-trait" d="M305,180 L305,200 M305,190 L314,190 M305,198 L312,198" style="fill: none; stroke-width: 3px"></path>
+    <text x="305" y="72" font-size="11" text-anchor="middle" class="s-gras">objet</text>
+    {/* fils et générateur */}
+    <polyline class="s-trait" points="135,80 135,40 190,40" style="fill: none"></polyline>
+    <polyline class="s-trait" points="305,80 305,40 250,40" style="fill: none"></polyline>
+    <rect class="s-cadre" x="190" y="24" width="60" height="32"></rect>
+    <text x="220" y="45" font-size="12" text-anchor="middle" class="s-gras">G</text>
+    <text x="198" y="20" font-size="14" text-anchor="middle" class="s-gras">+</text>
+    <text x="242" y="20" font-size="14" text-anchor="middle" class="s-gras">−</text>
+    {/* migration */}
+    <line class="s-courbe-2" x1="160" y1="150" x2="270" y2="150" marker-end="url(#el-cu-p)"></line>
+    <text x="215" y="142" font-size="11.5" text-anchor="middle">Cu²⁺</text>
+    <text x="60" y="108" font-size="11" text-anchor="middle" class="s-doux">anode (+)</text>
+    <text x="60" y="124" font-size="10.5" text-anchor="middle" class="s-doux">oxydation</text>
+    <text x="388" y="108" font-size="11" text-anchor="middle" class="s-doux">cathode (−)</text>
+    <text x="388" y="124" font-size="10.5" text-anchor="middle" class="s-doux">réduction</text>
+  </svg>
+</Schema>

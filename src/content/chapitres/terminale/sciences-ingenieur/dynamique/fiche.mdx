@@ -1,0 +1,48 @@
+---
+titre: Fiche — Dynamique des solides
+---
+
+## L’essentiel
+
+| Notion | À retenir |
+| --- | --- |
+| PFD en translation | $\sum F_\text{ext} = m\,a$, projeté sur l’axe du mouvement |
+| PFD en rotation | $\sum C_\text{ext} = J\,\alpha$, avec $\alpha = \dfrac{\mathrm{d}\omega}{\mathrm{d}t}$ en rad·s⁻² |
+| Moment d’inertie | disque plein $\dfrac{1}{2}\,m\,R^2$ ; anneau $m\,R^2$ (kg·m²) |
+| Énergie cinétique | $\dfrac{1}{2}\,m\,v^2$ ; $\dfrac{1}{2}\,J\,\omega^2$ |
+| Théorème de l’énergie cinétique | $\Delta E_c = \sum W$ ; $\dfrac{\mathrm{d}E_c}{\mathrm{d}t} = \sum P$ |
+| Puissance | $P = F\,v = C\,\omega$ |
+| Inertie équivalente | $J_\text{éq} = J_m + J_t\,k^2 + m\,(k\,r)^2$, avec $k = \dfrac{\omega_t}{\omega_m}$ |
+| Couple résistant ramené | $C_r = \dfrac{m\,g\,k\,r}{\eta}$ (levage) |
+| Couple moteur | $C_m = J_\text{éq}\,\alpha_m + C_r$ |
+
+## Pourquoi ces formules ?
+
+- **Le PFD** généralise la statique : une somme de forces non nulle produit une accélération.
+- **L’inertie équivalente** vient de l’énergie cinétique : on écrit $E_c$ de toute la chaîne sous la forme $\dfrac{1}{2}\,J_\text{éq}\,\omega_m^2$.
+- **Le couple résistant ramené** vient de la puissance : $C_r\,\omega_m = m\,g\,v$.
+
+## Méthodes express
+
+<Bloc type="methode" titre="Appliquer le PFD">
+
+Isoler le solide, faire le bilan des actions extérieures, choisir un axe orienté dans le sens du mouvement, projeter : $\sum F = m\,a$ (ou $\sum C = J\,\alpha$).
+
+</Bloc>
+
+<Bloc type="methode" titre="Dimensionner un moteur">
+
+Découper le cycle en phases ; calculer $J_\text{éq}$ et $C_r$ ramenés sur l’arbre moteur ; $C_m = J_\text{éq}\,\alpha_m + C_r$ dans chaque phase ; puissance maximale $C_m\,\omega_m$ en fin d’accélération.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Utiliser des tr/min au lieu de rad·s⁻¹ : $\omega = \dfrac{2\pi N}{60}$.
+- Oublier le poids dans un mouvement vertical : $T = m\,(g + a)$ à la montée.
+- Oublier le carré dans $k^2$ ou dans $(k\,r)^2$.
+- Oublier le rendement : il augmente le couple que doit fournir le moteur.
+
+</Bloc>

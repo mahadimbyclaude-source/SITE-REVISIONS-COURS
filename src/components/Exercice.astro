@@ -41,7 +41,7 @@ const [titre, enonce, correction, ...indices] = await Promise.all([
 
 const slugsMobilises = perso
   ? [...new Set([slugChapitre, ...(d.chapitres_mobilises ?? [])])]
-  : d.type === 'controle' || d.type === 'bordel' || d.type === 'masochiste'
+  : d.type === 'controle' || d.type === 'masochiste'
     ? d.chapitres_mobilises
     : [];
 const mobilises = nommerChapitresMobilises(slugsMobilises, chapitres).map((m) => ({

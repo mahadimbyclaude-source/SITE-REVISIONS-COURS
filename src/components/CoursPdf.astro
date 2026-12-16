@@ -1,29 +1,32 @@
 ---
-// Cours d'un chapitre mis en page pour un PDF A4 : en-tête, puis tout le cours avec ses encadrés,
-// ses schémas et ses démonstrations (dépliées par le layout Pdf.astro).
+// Cours (ou fiche de révision) d'un chapitre mis en page pour un PDF A4 : en-tête, puis tout le
+// texte avec ses encadrés, ses schémas et ses démonstrations (dépliées par le layout Pdf.astro).
 import { render } from 'astro:content';
 import Bloc from './Bloc.astro';
 import Terme from './Terme.astro';
 import { classeParSlug, matiereParSlug } from '../lib/catalogue';
 import type { Chapitre } from '../lib/contenu';
+import { CATEGORIES_PDF } from '../lib/pdf';
 
 interface Props {
   chapitre: Chapitre;
+  partie?: 'cours' | 'fiche';
 }
-const { chapitre } = Astro.props;
+const { chapitre, partie = 'cours' } = Astro.props;
 const classe = classeParSlug(chapitre.classe)!;
 const matiere = matiereParSlug(chapitre.matiere)!;
-const { Content } = await render(chapitre.cours);
+const { Content } = await render(partie === 'fiche' ? chapitre.fiche! : chapitre.cours);
+const { nom, consigne } = CATEGORIES_PDF[partie];
 ---
 
-<div class="feuille feuille--cours">
+<div class:list={['feuille', 'feuille--cours', { 'feuille--fiche': partie === 'fiche' }]}>
   <header class="feuille-entete">
     <p class="feuille-surtitre">
       Révisions Spé · {classe.nom} · {matiere.court} · Chapitre {chapitre.numero}
     </p>
     <h1>{chapitre.titre}</h1>
-    <p class="feuille-categorie">Cours</p>
-    <p class="feuille-consigne">{chapitre.description}</p>
+    <p class="feuille-categorie">{nom}</p>
+    <p class="feuille-consigne">{partie === 'fiche' ? consigne : chapitre.description}</p>
   </header>
 
   <article class="pdf-texte pdf-cours">

@@ -1,0 +1,41 @@
+---
+// Barre en traction : deux forces opposées N sur la ligne moyenne, longueur L, allongement ΔL,
+// section droite S (en coupe).
+import Schema from '../../Schema.astro';
+
+const y = 92;
+const x1 = 90;
+const x2 = 300;
+const dx = 26; // allongement exagéré
+
+const legende = String.raw`Barre en traction : deux forces opposées de valeur $N$, dirigées selon la ligne moyenne, l’allongent de $\Delta L$ (exagéré sur le dessin). L’effort se répartit sur la section droite $S$ : la contrainte normale vaut $\sigma = \dfrac{N}{S}$, et l’allongement relatif $\varepsilon = \dfrac{\Delta L}{L}$ lui est proportionnel dans le domaine élastique : $\sigma = E\,\varepsilon$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Une barre horizontale, de longueur L au repos, tirée à ses deux extrémités par deux forces N opposées. Son contour allongé est dessiné en pointillés, plus long de delta L. À droite, la section droite S est représentée par un disque hachuré.">
+    <defs>
+      <marker id="rdm-tr-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="rdm-tr-cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-plan" x={x1} y={y - 16} width={x2 - x1} height="32" style="stroke-width: 1.6px"></rect>
+    <rect class="s-pointille" x={x1} y={y - 15} width={x2 - x1 + dx} height="30" style="fill: none"></rect>
+    <line class="s-pointille" x1={x1} y1={y} x2={x2 + dx} y2={y}></line>
+    <line class="s-fleche" x1={x1} y1={y} x2={x1 - 70} y2={y} marker-end="url(#rdm-tr-fleche)" style="stroke-width: 3px"></line>
+    <text x={x1 - 64} y={y - 10} font-size="14" class="s-variable s-gras">N</text>
+    <line class="s-fleche" x1={x2 + dx} y1={y} x2={x2 + dx + 70} y2={y} marker-end="url(#rdm-tr-fleche)" style="stroke-width: 3px"></line>
+    <text x={x2 + dx + 56} y={y - 10} font-size="14" class="s-variable s-gras">N</text>
+    <line class="s-axe" x1={x1} y1={y + 40} x2={x2} y2={y + 40} marker-start="url(#rdm-tr-cote)" marker-end="url(#rdm-tr-cote)"></line>
+    <text x={(x1 + x2) / 2} y={y + 58} font-size="14" text-anchor="middle" class="s-variable">L</text>
+    <line class="s-axe" x1={x2} y1={y + 22} x2={x2} y2={y + 48}></line>
+    <line class="s-axe" x1={x1} y1={y + 22} x2={x1} y2={y + 48}></line>
+    <line class="s-axe" x1={x2 + dx} y1={y + 18} x2={x2 + dx} y2={y + 48}></line>
+    <line class="s-axe" x1={x2} y1={y + 40} x2={x2 + dx} y2={y + 40}></line>
+    <text x={x2 + dx / 2} y={y + 58} font-size="13" text-anchor="middle"><tspan>Δ</tspan><tspan class="s-variable">L</tspan></text>
+    <circle class="s-plan" cx="200" cy="180" r="18" style="stroke-width: 1.6px"></circle>
+    <text x="228" y="185" font-size="13">section <tspan class="s-variable">S</tspan></text>
+  </svg>
+</Schema>

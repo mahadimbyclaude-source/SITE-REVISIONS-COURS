@@ -1,0 +1,134 @@
+---
+titre: Bilans d’énergie et thermodynamique
+ordre: 14
+description: Modèle du gaz parfait, énergie interne, premier principe de la thermodynamique, capacité thermique, transferts thermiques (conduction, convection, rayonnement), résistance thermique, loi de Newton, bilan radiatif de la Terre.
+---
+
+import SchemaPremierPrincipe from '../../../../../components/schemas/thermo/PremierPrincipe.astro';
+import SchemaParoi from '../../../../../components/schemas/thermo/Paroi.astro';
+import SchemaRefroidissement from '../../../../../components/schemas/thermo/Refroidissement.astro';
+
+{/*
+  Chapitre Thermodynamique (Terminale).
+  Plan : gaz parfait, énergie interne et premier principe, transferts thermiques, loi de Newton, bilan radiatif.
+*/}
+
+Un système macroscopique contient un nombre immense de particules. On le décrit par quelques grandeurs (pression, volume, température) et on fait le bilan de l’énergie qu’il échange avec l’extérieur.
+
+## Le modèle du gaz parfait
+
+<Bloc type="propriete" titre="Équation d’état du gaz parfait">
+
+Pour un gaz à basse pression, les interactions entre molécules sont négligeables : c’est le modèle du **gaz parfait**, d’équation d’état
+
+$$
+p\,V = n\,R\,T,
+$$
+
+avec $p$ en pascals, $V$ en m³, $n$ en moles, $T$ en kelvins ($T = \theta + 273,15$) et $R = 8,314$ J·mol⁻¹·K⁻¹.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un litre d’air à $1,013 \times 10^{5}$ Pa et $20$ °C contient $n = \dfrac{1,013 \times 10^{5} \times 10^{-3}}{8,314 \times 293} \approx 4,2 \times 10^{-2}$ mol de gaz. Un pneu gonflé à $2,0$ bar à $20$ °C atteint $2,2$ bar à $50$ °C, à volume constant ($p$ proportionnelle à $T$).
+
+</Bloc>
+
+## Énergie interne et premier principe
+
+<Bloc type="definition" titre="Énergie interne">
+
+L’**énergie interne** $U$ d’un système est la somme des énergies cinétiques microscopiques (agitation thermique) et des énergies potentielles d’interaction entre ses particules. Pour un système incompressible (solide, liquide) de masse $m$ et de capacité thermique massique $c$ :
+
+$$
+\Delta U = m\,c\,\Delta T = C\,\Delta T.
+$$
+
+</Bloc>
+
+<SchemaPremierPrincipe />
+
+<Bloc type="propriete" titre="Premier principe de la thermodynamique">
+
+Pour un système fermé, macroscopiquement au repos, la variation d’énergie interne est égale à la somme des énergies reçues sous forme de travail $W$ et de transfert thermique $Q$ :
+
+$$
+\Delta U = W + Q.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour chauffer $1,0$ kg d’eau de $20$ °C à $100$ °C ($c = 4\,180$ J·kg⁻¹·K⁻¹), il faut $Q = 1,0 \times 4\,180 \times 80 \approx 3,3 \times 10^{5}$ J. Une bouilloire de $2\,000$ W y met au moins $\dfrac{3,3 \times 10^{5}}{2\,000} \approx 170$ s.
+
+</Bloc>
+
+## Les transferts thermiques
+
+<Bloc type="propriete" titre="Trois modes de transfert">
+
+- **Conduction** : de proche en proche dans la matière, sans déplacement de matière.
+- **Convection** : par déplacement d’un fluide.
+- **Rayonnement** : par ondes électromagnétiques, même dans le vide.
+
+Un transfert thermique se fait spontanément du corps le plus chaud vers le plus froid.
+
+</Bloc>
+
+<SchemaParoi />
+
+<Bloc type="propriete" titre="Flux et résistance thermique">
+
+Le **flux thermique** $\Phi$ (en watts) est l’énergie transférée par unité de temps : $Q = \Phi\,\Delta t$. À travers une paroi plane dont les faces sont aux températures $T_1 > T_2$ :
+
+$$
+\Phi = \frac{T_1 - T_2}{R_\text{th}}, \qquad R_\text{th} = \frac{e}{\lambda\,S}\ \text{(K·W}^{-1}\text{)}.
+$$
+
+Pour des parois accolées, les résistances thermiques s’ajoutent.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un mur de béton ($e = 20$ cm, $\lambda = 1,75$ W·m⁻¹·K⁻¹, $S = 10$ m²) a une résistance de $1,1 \times 10^{-2}$ K·W⁻¹ : pour $15$ °C d’écart, il laisse passer $1,3$ kW. Avec $10$ cm de polystyrène ($\lambda = 0,035$), on ajoute $0,29$ K·W⁻¹ : le flux tombe à $50$ W.
+
+</Bloc>
+
+## Évolution de la température
+
+<Bloc type="propriete" titre="Loi de Newton">
+
+Un système incompressible de capacité thermique $C$, au contact d’un thermostat à $T_\text{ext}$, échange un flux $\Phi = h\,S\,(T_\text{ext} - T)$ (loi phénoménologique de Newton). Le premier principe, $C\,\dfrac{\mathrm{d}T}{\mathrm{d}t} = h\,S\,(T_\text{ext} - T)$, donne :
+
+$$
+T(t) = T_\text{ext} + (T_0 - T_\text{ext})\,\mathrm{e}^{-\frac{t}{\tau}}, \qquad \tau = \frac{C}{h\,S}.
+$$
+
+</Bloc>
+
+<SchemaRefroidissement />
+
+## Bilan radiatif de la Terre
+
+<Bloc type="propriete" titre="Loi de Stefan-Boltzmann">
+
+Un corps noir de température $T$ émet une puissance surfacique $\sigma\,T^4$, avec $\sigma = 5,67 \times 10^{-8}$ W·m⁻²·K⁻⁴.
+
+</Bloc>
+
+<Bloc type="exemple" titre="La température de la Terre">
+
+La Terre reçoit du Soleil $1\,361$ W·m⁻² (perpendiculairement aux rayons) et en réfléchit $30$ % (albédo). En moyenne sur sa surface, elle absorbe $\dfrac{1\,361 \times 0,70}{4} \approx 238$ W·m⁻². À l’équilibre, elle émet autant : $\sigma\,T^4 = 238$, soit $T \approx 255$ K $= -18$ °C. La température moyenne réelle ($15$ °C) est plus élevée grâce à l’effet de serre.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Dans $p\,V = n\,R\,T$, la température est en **kelvins** et le volume en **m³**.
+- Le transfert thermique $Q$ et la température sont deux grandeurs différentes : un changement d’état reçoit de l’énergie sans changer de température.
+- Ne pas confondre la conductivité $\lambda$ (propriété du matériau) et la résistance $R_\text{th}$ (propriété de la paroi).
+
+</Bloc>

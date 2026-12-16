@@ -1,0 +1,36 @@
+---
+// Adresse IP 192.168.1.37 avec un masque /24 : le ET bit à bit donne l'adresse du réseau.
+import Schema from '../../Schema.astro';
+
+const lignes = [
+  { nom: 'adresse', dec: '192.168.1.37', bin: ['11000000', '10101000', '00000001', '00100101'] },
+  { nom: 'ET masque', dec: '255.255.255.0', bin: ['11111111', '11111111', '11111111', '00000000'] },
+  { nom: 'réseau', dec: '192.168.1.0', bin: ['11000000', '10101000', '00000001', '00000000'] },
+];
+const x0 = 86;
+const lo = 62; // largeur d'un octet
+const y0 = 54;
+
+// Les adresses IP sont écrites en code (pas en formule : le point n’y est pas une virgule décimale).
+const code = (texte: string) => '`' + texte + '`';
+const legende = String.raw`Adresse IP ${code('192.168.1.37')} avec un masque de $24$ bits. Les $24$ premiers bits (partie réseau, fond coloré) sont conservés par le ET logique avec le masque ; les $8$ derniers (partie hôte) sont mis à $0$. On obtient l’adresse du réseau, ${code('192.168.1.0')} ; ce réseau peut accueillir $2^8 - 2 = 254$ hôtes.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 220" role="img" aria-label="Trois lignes de 32 bits, groupés en quatre octets. Première ligne : l’adresse 192.168.1.37 en binaire. Deuxième : le masque, 24 bits à 1 puis 8 bits à 0. Troisième : le résultat du ET, l’adresse du réseau 192.168.1.0. Les trois premiers octets forment la partie réseau, le dernier la partie hôte.">
+    <rect class="s-aire" x={x0 - 4} y={y0 - 22} width={3 * lo + 2} height="146"></rect>
+    <text x={x0 + 1.5 * lo} y={y0 - 30} font-size="11" text-anchor="middle" class="s-doux">partie réseau (24 bits)</text>
+    <text x={x0 + 3.5 * lo} y={y0 - 30} font-size="11" text-anchor="middle" class="s-doux">partie hôte</text>
+    {lignes.map((li, i) => (
+      <g>
+        <text x="8" y={y0 + i * 46 + 4} font-size="11.5" class="s-gras">{li.nom}</text>
+        {li.bin.map((o, j) => (
+          <text x={x0 + j * lo + lo / 2 - 2} y={y0 + i * 46 + 4} font-size="12" text-anchor="middle" font-family="monospace">{o}</text>
+        ))}
+        <text x={x0 + 4 * lo + 6} y={y0 + i * 46 + 4} font-size="11.5">{li.dec}</text>
+      </g>
+    ))}
+    <line class="s-trait" x1={x0 - 4} y1={y0 + 66} x2={x0 + 4 * lo} y2={y0 + 66}></line>
+    <text x={x0 + 2 * lo} y="200" font-size="11" text-anchor="middle" class="s-doux">2⁸ − 2 = 254 adresses d’hôtes possibles</text>
+  </svg>
+</Schema>

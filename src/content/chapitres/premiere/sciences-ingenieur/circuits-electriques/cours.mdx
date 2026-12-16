@@ -1,0 +1,216 @@
+---
+titre: Circuits électriques
+ordre: 4
+description: Intensité et tension, conventions, loi des nœuds et loi des mailles, loi d’Ohm, résistances en série et en parallèle, diviseur de tension et capteurs résistifs, puissance et effet Joule, résistance de protection d’une LED, commande par modulation de largeur d’impulsion (MLI) et tension moyenne.
+---
+
+import SchemaCircuitMixte from '../../../../../components/schemas/circuits/CircuitMixte.astro';
+import SchemaDiviseur from '../../../../../components/schemas/circuits/Diviseur.astro';
+import SchemaMLI from '../../../../../components/schemas/circuits/SignalMLI.astro';
+
+{/*
+  Chapitre Circuits électriques (Première, spécialité sciences de l'ingénieur).
+  Plan : grandeurs (I, U, conventions), lois de Kirchhoff (nœuds, mailles), loi d'Ohm,
+  associations de résistances (démontrées), diviseur de tension (démontré) et capteurs
+  résistifs, puissance et effet Joule, LED et résistance de protection, MLI (rapport
+  cyclique, tension moyenne) pour distribuer l'énergie.
+  Notations SI : U, I, R, P ; α rapport cyclique.
+*/}
+
+Dans un système automatisé, l’électricité joue deux rôles : elle transporte l’**énergie** jusqu’aux moteurs et aux éclairages (chaîne de puissance), et elle transporte l’**information** des capteurs vers le microcontrôleur (chaîne d’information). Dans les deux cas, il faut savoir calculer les courants et les tensions dans un circuit : c’est l’objet de quelques lois simples, valables pour tous les circuits.
+
+## Intensité et tension
+
+<Bloc type="definition" titre="Intensité du courant">
+
+Le **courant électrique** est un déplacement de charges. Son **intensité** $I$, en ampères (A), mesure la quantité de charge qui traverse une section du circuit chaque seconde. Par convention, le courant circule à l’extérieur d’un générateur de sa borne $+$ vers sa borne $-$. On le mesure avec un **ampèremètre**, branché **en série**.
+
+</Bloc>
+
+<Bloc type="definition" titre="Tension">
+
+La **tension** $U_{AB}$ entre deux points $A$ et $B$, en volts (V), est la différence de potentiel électrique entre ces points : $U_{AB} = V_A - V_B$. On la représente par une flèche qui pointe vers $A$. On la mesure avec un **voltmètre**, branché **en dérivation**.
+
+- **Convention récepteur** : la flèche de tension est opposée au sens du courant (pour une résistance, une LED, un moteur).
+- **Convention générateur** : la flèche de tension est dans le sens du courant (pour une pile, une batterie, une alimentation).
+
+</Bloc>
+
+## Les lois des circuits
+
+<Bloc type="propriete" titre="Loi des nœuds">
+
+Un **nœud** est un point où se rejoignent au moins trois fils. La somme des intensités des courants qui arrivent à un nœud est égale à la somme des intensités des courants qui en partent :
+
+$$
+\sum I_\text{entrants} = \sum I_\text{sortants}.
+$$
+
+</Bloc>
+
+<Bloc type="propriete" titre="Loi des mailles">
+
+Une **maille** est un chemin fermé du circuit. En parcourant une maille dans un sens choisi, la somme des tensions comptées positivement quand leur flèche est dans le sens du parcours, et négativement sinon, est nulle :
+
+$$
+\sum \pm\, U = 0.
+$$
+
+En particulier, des dipôles branchés **en dérivation** entre les deux mêmes points ont la **même tension**.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Loi d’Ohm">
+
+Pour un conducteur ohmique de résistance $R$ (en ohms, $\Omega$), en convention récepteur :
+
+$$
+U = R \times I.
+$$
+
+</Bloc>
+
+<SchemaCircuitMixte />
+
+<Bloc type="exemple" titre="Un circuit mixte">
+
+Dans le circuit ci-dessus, $U = 12$ V, $R_1 = 100$ Ω, et $R_2 = R_3 = 200$ Ω sont en dérivation entre $B$ et $C$. Si l’on mesure $I = 60$ mA, la loi d’Ohm donne $U_1 = R_1\,I = 100 \times 0,060 = 6,0$ V. La loi des mailles donne $U_{BC} = U - U_1 = 6,0$ V, puis $I_2 = \dfrac{6,0}{200} = 30$ mA ; la loi des nœuds en $B$ donne $I_3 = I - I_2 = 30$ mA.
+
+</Bloc>
+
+## Associations de résistances
+
+<Bloc type="propriete" titre="Résistances en série et en parallèle">
+
+- **En série** (parcourues par le même courant) : $R_\text{éq} = R_1 + R_2$.
+- **En parallèle** (soumises à la même tension) : $\dfrac{1}{R_\text{éq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$, soit $R_\text{éq} = \dfrac{R_1\,R_2}{R_1 + R_2}$ pour deux résistances.
+
+La résistance équivalente en série est plus grande que chacune des résistances ; en parallèle, elle est plus petite que chacune.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+- En série, le même courant $I$ traverse les deux résistances. Par la loi des mailles et la loi d’Ohm : $U = U_1 + U_2 = R_1\,I + R_2\,I = (R_1 + R_2)\,I$.
+- En parallèle, la même tension $U$ s’applique aux deux. Par la loi des nœuds : $I = I_1 + I_2 = \dfrac{U}{R_1} + \dfrac{U}{R_2} = U\left(\dfrac{1}{R_1} + \dfrac{1}{R_2}\right)$, donc $\dfrac{1}{R_\text{éq}} = \dfrac{I}{U} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour le circuit mixte : $R_2$ et $R_3$ en parallèle valent $\dfrac{200 \times 200}{400} = 100$ Ω, en série avec $R_1$ : $R_\text{éq} = 200$ Ω. Le générateur débite $I = \dfrac{12}{200} = 60$ mA, ce qui confirme la mesure.
+
+</Bloc>
+
+## Le diviseur de tension
+
+<Bloc type="propriete" titre="Diviseur de tension">
+
+Deux résistances $R_1$ et $R_2$ en série, alimentées sous la tension $U$, parcourues par le même courant (rien n’est branché en sortie) : la tension aux bornes de $R_2$ vaut
+
+$$
+U_2 = U \times \frac{R_2}{R_1 + R_2}.
+$$
+
+</Bloc>
+
+<SchemaDiviseur />
+
+<Bloc type="demonstration">
+
+Le courant vaut $I = \dfrac{U}{R_1 + R_2}$ (résistance équivalente en série). Par la loi d’Ohm, $U_2 = R_2\,I = U \times \dfrac{R_2}{R_1 + R_2}$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Un capteur de lumière">
+
+Une photorésistance (LDR) a une résistance de $10$ kΩ dans la pénombre et de $1$ kΩ en pleine lumière. On la place en position $R_2$ dans un diviseur avec $R_1 = 10$ kΩ, sous $U = 5,0$ V. Dans la pénombre, $U_2 = 5,0 \times \dfrac{10}{20} = 2,5$ V ; en pleine lumière, $U_2 = 5,0 \times \dfrac{1}{11} \approx 0,45$ V. Le microcontrôleur, qui mesure $U_2$, en déduit l’éclairement.
+
+</Bloc>
+
+<Bloc type="attention">
+
+La formule du diviseur suppose que **rien ne prélève de courant** à la sortie. Si l’on branche une résistance $R_c$ aux bornes de $R_2$, il faut remplacer $R_2$ par l’association en parallèle de $R_2$ et $R_c$. Un voltmètre ou une entrée de microcontrôleur, de très grande résistance, ne perturbent presque pas le diviseur.
+
+</Bloc>
+
+## Puissance et effet Joule
+
+<Bloc type="propriete" titre="Puissance électrique">
+
+Un dipôle soumis à la tension $U$ et traversé par le courant $I$ reçoit (convention récepteur) la puissance $P = U \times I$. Pour un conducteur ohmique, avec $U = R\,I$ :
+
+$$
+P = R\,I^2 = \frac{U^2}{R}.
+$$
+
+Cette puissance est entièrement convertie en chaleur : c’est l’**effet Joule**.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un câble de rallonge a une résistance totale de $0,20$ Ω et transporte $10$ A : il dissipe $P = 0,20 \times 10^2 = 20$ W et chauffe. Avec $16$ A, la puissance dissipée passe à $0,20 \times 16^2 \approx 51$ W : elle varie comme le **carré** de l’intensité. C’est pourquoi les câbles sont dimensionnés selon le courant qu’ils doivent porter.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résistance de protection d’une LED">
+
+Une LED allumée a une tension presque constante à ses bornes, $U_\text{LED}$ (environ $2$ V pour une LED rouge, $3$ V pour une LED blanche), et doit être parcourue par un courant limité, $I$ (souvent $10$ à $20$ mA). On la place en série avec une résistance $R$. Loi des mailles et loi d’Ohm :
+
+$$
+R = \frac{U_\text{alim} - U_\text{LED}}{I}.
+$$
+
+Sous $5,0$ V, pour une LED rouge ($2,0$ V) à $20$ mA : $R = \dfrac{3,0}{0,020} = 150$ Ω.
+
+</Bloc>
+
+## Commander l’énergie : la modulation de largeur d’impulsion
+
+<Bloc type="definition" titre="Signal MLI et rapport cyclique">
+
+Pour faire varier la vitesse d’un moteur ou la luminosité d’une LED, la fonction **distribuer** de la chaîne de puissance (un transistor commandé par le microcontrôleur) ne diminue pas la tension : elle **hache** la tension d’alimentation $U$. Pendant une période $T$, la tension vaut $U$ pendant une durée $t_h$, puis $0$. Le **rapport cyclique** est
+
+$$
+\alpha = \frac{t_h}{T}, \qquad \text{compris entre } 0 \text{ et } 1.
+$$
+
+C’est la **modulation de largeur d’impulsion** (MLI, en anglais PWM).
+
+</Bloc>
+
+<Bloc type="propriete" titre="Tension moyenne">
+
+La valeur moyenne de la tension hachée est
+
+$$
+U_\text{moy} = \alpha \times U.
+$$
+
+Si la fréquence $f = \dfrac{1}{T}$ est assez grande (plusieurs kilohertz), le moteur, par son inertie, se comporte comme s’il était alimenté sous $U_\text{moy}$ ; l’œil ne voit pas le clignotement d’une LED.
+
+</Bloc>
+
+<SchemaMLI />
+
+<Bloc type="demonstration">
+
+La valeur moyenne est l’aire sous la courbe sur une période, divisée par la période : $U_\text{moy} = \dfrac{U \times t_h + 0 \times (T - t_h)}{T} = U \times \dfrac{t_h}{T} = \alpha\,U$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Un moteur de $12$ V est commandé en MLI à $20$ kHz avec $\alpha = 0,75$ : $U_\text{moy} = 0,75 \times 12 = 9,0$ V. La période vaut $T = \dfrac{1}{20\,000} = 50$ µs, et la tension reste à $12$ V pendant $t_h = 0,75 \times 50 = 37,5$ µs par période. L’intérêt de la MLI est le rendement : le transistor est soit bloqué (pas de courant), soit saturé (presque pas de tension) ; il ne dissipe presque rien, contrairement à une résistance qui ferait chuter la tension.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Un ampèremètre se branche en série, un voltmètre en dérivation.
+- Dans la loi des mailles, le signe de chaque tension dépend du sens de sa flèche par rapport au sens de parcours.
+- $R_\text{éq} = \dfrac{R_1\,R_2}{R_1 + R_2}$ ne vaut que pour **deux** résistances en parallèle.
+- Les kΩ et les mA : $1$ kΩ $= 1\,000$ Ω, $1$ mA $= 0,001$ A. Le produit d’une résistance en kΩ par une intensité en mA donne directement des volts.
+
+</Bloc>

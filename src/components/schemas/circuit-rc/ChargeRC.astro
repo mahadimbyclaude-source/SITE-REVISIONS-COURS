@@ -1,0 +1,51 @@
+---
+// Charge d'un condensateur : u_C(t) = E(1 - e^{-t/τ}), tangente à l'origine, 63 % à t = τ, 99 % à 5τ.
+import Schema from '../../Schema.astro';
+
+const O = { x: 56, y: 186 };
+const E = 5; const tau = 1; const tmax = 6;
+const kx = 360 / tmax; const ky = 30;
+const X = (t: number) => O.x + kx * t; const Y = (u: number) => O.y - ky * u;
+const charge = Array.from({ length: 121 }, (_, i) => { const t = (i * tmax) / 120; return `${X(t).toFixed(1)},${Y(E * (1 - Math.exp(-t / tau))).toFixed(1)}`; }).join(' ');
+const decharge = Array.from({ length: 121 }, (_, i) => { const t = (i * tmax) / 120; return `${X(t).toFixed(1)},${Y(E * Math.exp(-t / tau)).toFixed(1)}`; }).join(' ');
+const u63 = E * (1 - Math.exp(-1));
+
+const legende = String.raw`Charge d’un condensateur ($E = 5$ V, $\tau = R\,C = 1$ s) : $u_C(t) = E\left(1 - \mathrm{e}^{-\frac{t}{\tau}}\right)$. À $t = \tau$, $u_C$ atteint $63$ % de $E$ ; la tangente à l’origine coupe l’asymptote $u_C = E$ à $t = \tau$. Au bout de $5\tau$, le condensateur est chargé à plus de $99$ %. En pointillés, la décharge $u_C(t) = E\,\mathrm{e}^{-\frac{t}{\tau}}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 226" role="img" aria-label="La tension aux bornes du condensateur en fonction du temps : une courbe croissante qui part de 0 et tend vers 5 volts. La tangente à l’origine coupe l’asymptote horizontale à 5 volts à l’instant tau égal à 1 seconde ; à cet instant, la tension vaut 3,2 volts, soit 63 pour cent de E. Une courbe en pointillés, décroissante de 5 volts vers 0, représente la décharge.">
+    <defs>
+      <marker id="rc-ch-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <line class="s-axe" x1={O.x} y1={O.y} x2="430" y2={O.y} marker-end="url(#rc-ch-p)"></line>
+    <line class="s-axe" x1={O.x} y1={O.y} x2={O.x} y2="12" marker-end="url(#rc-ch-p)"></line>
+    <text x="430" y={O.y + 30} font-size="12" text-anchor="end">t (s)</text>
+    <text x={O.x + 8} y="22" font-size="12">u<tspan font-size="9" dy="3">C</tspan><tspan dy="-3"> (V)</tspan></text>
+    {[1, 2, 3, 4, 5].map((u) => (
+      <g>
+        <line class="s-axe" x1={O.x - 4} y1={Y(u)} x2={O.x} y2={Y(u)}></line>
+        <text x={O.x - 8} y={Y(u) + 4} font-size="10.5" text-anchor="end" class="s-doux">{u}</text>
+      </g>
+    ))}
+    {[1, 2, 3, 4, 5, 6].map((t) => (
+      <g>
+        <line class="s-axe" x1={X(t)} y1={O.y} x2={X(t)} y2={O.y + 4}></line>
+        <text x={X(t)} y={O.y + 17} font-size="10.5" text-anchor="middle" class="s-doux">{t}</text>
+      </g>
+    ))}
+    <line class="s-pointille" x1={O.x} y1={Y(E)} x2={X(tmax)} y2={Y(E)}></line>
+    <text x={X(tmax)} y={Y(E) - 6} font-size="11" text-anchor="end" class="s-doux">E</text>
+    <polyline class="s-courbe-fine" points={decharge} style="fill: none; stroke-dasharray: 5 4"></polyline>
+    <line class="s-pointille" x1={X(0)} y1={Y(0)} x2={X(tau)} y2={Y(E)} style="stroke-width: 1.5px"></line>
+    <polyline class="s-courbe" points={charge} style="fill: none"></polyline>
+    <line class="s-pointille" x1={X(tau)} y1={Y(E)} x2={X(tau)} y2={O.y}></line>
+    <line class="s-pointille" x1={O.x} y1={Y(u63)} x2={X(tau)} y2={Y(u63)}></line>
+    <circle class="s-point" cx={X(tau)} cy={Y(u63)} r="3.5"></circle>
+    <text x={X(tau) + 8} y={Y(u63) + 14} font-size="11" class="s-doux">0,63 E</text>
+    <text x={X(tau) + 6} y={O.y - 6} font-size="12" class="s-variable">τ</text>
+    <text x={X(5) - 4} y={Y(E) + 16} font-size="11" text-anchor="end" class="s-doux">5τ : plus de 99 %</text>
+  </svg>
+</Schema>

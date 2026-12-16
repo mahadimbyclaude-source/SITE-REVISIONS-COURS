@@ -1,0 +1,51 @@
+---
+// Moment d'une force : clé de serrage, force appliquée en B à 60° du manche ;
+// le bras de levier d est la distance de A à la droite d'action, d = AB sin 60°.
+import Schema from '../../Schema.astro';
+
+const A = { x: 80, y: 120 };
+const B = { x: 290, y: 120 };
+const beta = (60 * Math.PI) / 180;
+const u = { x: Math.cos(beta), y: Math.sin(beta) }; // vers le bas et la droite (écran)
+const proj = (A.x - B.x) * u.x + (A.y - B.y) * u.y;
+const H = { x: B.x + proj * u.x, y: B.y + proj * u.y };
+const pt = (P: { x: number; y: number }, l: number) => ({ x: P.x + l * u.x, y: P.y + l * u.y });
+const debut = pt(H, -18);
+const fin = pt(B, 118);
+const F = pt(B, 86);
+// Petit carré d'angle droit en H.
+const c = 9;
+const vAH = { x: (A.x - H.x) / Math.hypot(A.x - H.x, A.y - H.y), y: (A.y - H.y) / Math.hypot(A.x - H.x, A.y - H.y) };
+const angle = `M ${H.x + c * u.x} ${H.y + c * u.y} L ${H.x + c * u.x + c * vAH.x} ${H.y + c * u.y + c * vAH.y} L ${H.x + c * vAH.x} ${H.y + c * vAH.y}`;
+const hexa = Array.from({ length: 6 }, (_, i) => {
+  const a = (Math.PI / 3) * i;
+  return `${(A.x + 15 * Math.cos(a)).toFixed(1)},${(A.y + 15 * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
+
+const legende = String.raw`Une force $\vec{F}$ appliquée en $B$ sur le manche d’une clé tend à la faire tourner autour de l’écrou $A$. Son moment par rapport à $A$ vaut $F \times d$, où le bras de levier $d$ est la distance de $A$ à la droite d’action de la force (en pointillés). Si la force fait un angle $\beta$ avec le manche, $d = AB \times \sin\beta$ : le moment est maximal quand on pousse perpendiculairement au manche.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une clé horizontale : l’écrou A à gauche, l’extrémité B du manche à droite. En B, une flèche de force F pointe vers le bas et la droite, à 60 degrés du manche. Sa droite d’action est prolongée en pointillés vers le haut. Un segment perpendiculaire, noté d, relie A à cette droite.">
+    <defs>
+      <marker id="sta-levier-fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    <rect class="s-cadre" x={A.x} y={A.y - 9} width={B.x - A.x + 14} height="18" rx="9"></rect>
+    <rect class="s-rectangle" x={A.x} y={A.y - 9} width={B.x - A.x + 14} height="18" rx="9"></rect>
+    <polygon class="s-accent" points={hexa}></polygon>
+    <circle class="s-point" cx={A.x} cy={A.y} r="3"></circle>
+    <text x={A.x - 30} y={A.y + 5} font-size="14" class="s-variable">A</text>
+    <circle class="s-point" cx={B.x} cy={B.y} r="3"></circle>
+    <text x={B.x + 12} y={B.y - 8} font-size="14" class="s-variable">B</text>
+    <line class="s-pointille" x1={debut.x} y1={debut.y} x2={fin.x} y2={fin.y}></line>
+    <line class="s-courbe-2" x1={A.x} y1={A.y} x2={H.x} y2={H.y}></line>
+    <path class="s-axe" d={angle}></path>
+    <text x={(A.x + H.x) / 2 - 14} y={(A.y + H.y) / 2 - 6} font-size="14" class="s-variable">d</text>
+    <line class="s-fleche" x1={B.x} y1={B.y} x2={F.x} y2={F.y} marker-end="url(#sta-levier-fleche)" style="stroke-width: 3px"></line>
+    <text x={F.x + 8} y={F.y + 4} font-size="14" class="s-variable s-gras">F</text>
+    <path class="s-axe" d={`M ${B.x - 30} ${B.y} A 30 30 0 0 0 ${B.x - 30 * u.x} ${B.y - 30 * u.y}`}></path>
+    <text x={B.x - 40} y={B.y - 18} font-size="13" class="s-variable">β</text>
+  </svg>
+</Schema>
