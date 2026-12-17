@@ -1,0 +1,31 @@
+---
+// Une implication et sa contraposée : si P est dans Q, alors hors de Q, on est hors de P.
+import Schema from '../../Schema.astro';
+
+const bleu = 'fill: var(--bleu-200); stroke: var(--bleu-600); stroke-width: 1.5px';
+const panneaux = [
+  { x: 8, titre: 'P ⇒ Q', texte: 'P est dans Q' },
+  { x: 228, titre: 'non Q ⇒ non P', texte: 'hors de Q, on est hors de P' },
+];
+
+const legende = String.raw`À gauche, $P \Rightarrow Q$ : la zone où $P$ est vraie est contenue dans celle où $Q$ est vraie. À droite, la zone où $Q$ est fausse (en jaune) est en dehors de $P$ : $\text{non}(Q) \Rightarrow \text{non}(P)$. Une implication et sa contraposée sont vraies en même temps.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 214" role="img" aria-label="Deux cadres. Dans chacun, une zone P est à l’intérieur d’une zone Q. Dans le second cadre, tout ce qui est en dehors de Q est colorié : cette partie ne touche pas P.">
+    <rect class="s-cadre" x={panneaux[0].x} y="10" width="204" height="150" rx="8"></rect>
+    <rect class="s-accent" x={panneaux[1].x} y="10" width="204" height="150" rx="8"></rect>
+    {panneaux.map((p, i) => <ellipse cx={p.x + 110} cy="88" rx="84" ry="58" style={i === 0 ? bleu : 'fill: var(--bleu-50); stroke: var(--bleu-600); stroke-width: 1.5px'}></ellipse>)}
+    <ellipse class="s-accent" cx={panneaux[0].x + 92} cy="98" rx="40" ry="28"></ellipse>
+    <ellipse cx={panneaux[1].x + 92} cy="98" rx="40" ry="28" style="fill: none; stroke: var(--bleu-600); stroke-width: 1.5px; stroke-dasharray: 5 4"></ellipse>
+    {panneaux.map((p) => (
+      <g>
+        <text x={p.x + 92} y="104" font-size="15" text-anchor="middle" class="s-gras">P</text>
+        <text x={p.x + 160} y="62" font-size="15" text-anchor="middle" class="s-gras">Q</text>
+        <text x={p.x + 102} y="182" font-size="14" text-anchor="middle" class="s-gras">{p.titre}</text>
+        <text x={p.x + 102} y="200" font-size="12" text-anchor="middle">{p.texte}</text>
+      </g>
+    ))}
+    <text x={panneaux[1].x + 14} y="30" font-size="13" class="s-gras">non Q</text>
+  </svg>
+</Schema>

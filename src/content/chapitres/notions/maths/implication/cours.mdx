@@ -1,0 +1,230 @@
+---
+titre: L’implication et l’équivalence
+ordre: 4
+description: Les symboles ⇒ et ⇔, condition nécessaire et condition suffisante, réciproque, contraposée, négation d’une implication, résoudre par équivalences, raisonnements direct, par contraposée, par disjonction des cas et par l’absurde.
+---
+
+import SchemaInclusion from '../../../../../components/schemas/implication/Inclusion.astro';
+import SchemaDroite from '../../../../../components/schemas/implication/DroiteNumerique.astro';
+import SchemaContraposee from '../../../../../components/schemas/implication/Contraposee.astro';
+
+{/*
+  Notion transversale (Première et Terminale) : implication et équivalence.
+  Plan : implication, conditions nécessaire et suffisante, réciproque, équivalence, contraposée et négation, raisonnements.
+*/}
+
+## L’implication
+
+<Bloc type="definition" titre="Implication">
+
+Soient $P$ et $Q$ deux propositions. L’implication $P \Rightarrow Q$ se lit « $P$ implique $Q$ » ou « si $P$, alors $Q$ ». Elle affirme que lorsque $P$ est vraie, $Q$ est vraie aussi.
+
+Elle n’est fausse que dans **un seul** cas : quand $P$ est vraie et $Q$ est fausse.
+
+| $P$ | $Q$ | $P \Rightarrow Q$ |
+| --- | --- | --- |
+| vraie | vraie | vraie |
+| vraie | fausse | **fausse** |
+| fausse | vraie | vraie |
+| fausse | fausse | vraie |
+
+</Bloc>
+
+<Bloc type="remarque" titre="Implication et variable">
+
+En pratique, on écrit surtout des implications qui dépendent d’une variable : « $\forall x \in E,\ P(x) \Rightarrow Q(x)$ » veut dire que **chaque** $x$ de $E$ qui vérifie $P(x)$ vérifie aussi $Q(x)$. Quand $P(x)$ est fausse, l’implication ne dit rien sur $Q(x)$ : c’est pourquoi on la compte comme vraie.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $\forall x \in \R,\ x = 2 \Rightarrow x^2 = 4$ est vraie.
+- « $ABCD$ est un carré $\Rightarrow$ $ABCD$ est un rectangle » est vraie : un carré a quatre angles droits.
+- $\forall x \in \R,\ x^2 = 4 \Rightarrow x = 2$ est fausse : pour $x = -2$, on a $x^2 = 4$ mais $x \neq 2$.
+
+</Bloc>
+
+<SchemaInclusion />
+
+<Bloc type="definition" titre="Condition nécessaire, condition suffisante">
+
+Si $P \Rightarrow Q$ est vraie :
+
+- $P$ est une **condition suffisante** pour $Q$ : « pour que $Q$, **il suffit** que $P$ » ;
+- $Q$ est une **condition nécessaire** pour $P$ : « pour que $P$, **il faut** que $Q$ ».
+
+</Bloc>
+
+<Bloc type="exemple">
+
+« Un entier divisible par $6$ est pair. » Donc, pour qu’un entier soit divisible par $6$, il faut qu’il soit pair : c’est une condition nécessaire. Ce n’est pas une condition suffisante : $4$ est pair, mais pas divisible par $6$.
+
+</Bloc>
+
+<Bloc type="attention" titre="L’implication ne dit pas que P est vraie">
+
+$P \Rightarrow Q$ ne dit ni que $P$ est vraie, ni que $Q$ est vraie : elle dit seulement que $Q$ est vraie **chaque fois que** $P$ l’est. Ce n’est pas non plus une relation de cause à effet. Dans une rédaction, on n’écrit pas « $\Rightarrow$ » à la place de « donc » : on écrit les mots.
+
+</Bloc>
+
+## La réciproque
+
+<Bloc type="definition" titre="Réciproque">
+
+La **réciproque** de l’implication $P \Rightarrow Q$ est l’implication $Q \Rightarrow P$. Une implication et sa réciproque peuvent être vraies toutes les deux, ou l’une vraie et l’autre fausse.
+
+</Bloc>
+
+<SchemaDroite />
+
+<Bloc type="exemple">
+
+- $\forall x \in \R,\ x > 2 \Rightarrow x^2 > 4$ est vraie, mais sa réciproque $\forall x \in \R,\ x^2 > 4 \Rightarrow x > 2$ est fausse ($x = -3$).
+- Le théorème de Pythagore (« si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$ ») et sa réciproque sont vrais tous les deux.
+
+</Bloc>
+
+## L’équivalence
+
+<Bloc type="definition" titre="Équivalence">
+
+$P \iff Q$ se lit « $P$ équivaut à $Q$ » ou « $P$ si et seulement si $Q$ ». Elle est vraie quand $P \Rightarrow Q$ et $Q \Rightarrow P$ sont vraies toutes les deux, c’est-à-dire quand $P$ et $Q$ sont vraies en même temps et fausses en même temps.
+
+On dit alors que $P$ est une **condition nécessaire et suffisante** pour $Q$ : « pour que $Q$, il faut et il suffit que $P$ ».
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour tous réels $a$, $b$ et $x$ :
+
+- $ab = 0 \iff (a = 0 \text{ ou } b = 0)$ ;
+- $x^2 = 4 \iff (x = 2 \text{ ou } x = -2)$ ;
+- pour un triangle $ABC$ : $ABC$ est rectangle en $A$ $\iff$ $BC^2 = AB^2 + AC^2$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Démontrer une équivalence">
+
+Deux possibilités :
+
+1. démontrer les **deux implications** séparément : le sens direct $P \Rightarrow Q$, puis la réciproque $Q \Rightarrow P$ ;
+2. passer de $P$ à $Q$ par une **chaîne d’équivalences**, en vérifiant que chaque étape marche dans les deux sens.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une équation par équivalences">
+
+Ces opérations transforment une équation en une équation **équivalente** (qui a les mêmes solutions) : ajouter un même nombre aux deux membres, multiplier les deux membres par un même nombre **non nul**, factoriser, utiliser $ab = 0 \iff (a = 0 \text{ ou } b = 0)$.
+
+En revanche, élever au carré ou diviser par une expression qui peut s’annuler ne donne qu’une **implication** : on peut ajouter ou perdre des solutions.
+
+</Bloc>
+
+<Bloc type="attention" titre="Élever au carré n’est pas une équivalence">
+
+Pour résoudre $\sqrt{x + 2} = x$, on élève au carré : $x + 2 = x^2$, d’où $x = 2$ ou $x = -1$. Mais on a seulement montré « $\sqrt{x + 2} = x \Rightarrow (x = 2 \text{ ou } x = -1)$ ». Il faut vérifier : $\sqrt{4} = 2$ convient, mais $\sqrt{1} = 1 \neq -1$. L’ensemble des solutions est $\{2\}$.
+
+Pour garder des équivalences, on utilise : $\sqrt{A} = B \iff (B \geq 0 \text{ et } A = B^2)$.
+
+</Bloc>
+
+## Contraposée et négation
+
+<Bloc type="definition" titre="Contraposée">
+
+La **contraposée** de l’implication $P \Rightarrow Q$ est l’implication $\text{non}(Q) \Rightarrow \text{non}(P)$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Une implication et sa contraposée">
+
+Une implication et sa contraposée sont équivalentes : elles sont vraies en même temps et fausses en même temps.
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+$P \Rightarrow Q$ est fausse si et seulement si $P$ est vraie et $Q$ est fausse. De même, $\text{non}(Q) \Rightarrow \text{non}(P)$ est fausse si et seulement si $\text{non}(Q)$ est vraie et $\text{non}(P)$ est fausse, c’est-à-dire si et seulement si $Q$ est fausse et $P$ est vraie. C’est le même cas : les deux implications sont fausses en même temps, donc vraies en même temps.
+
+</Bloc>
+
+<SchemaContraposee />
+
+<Bloc type="propriete" titre="Négation d’une implication">
+
+$$
+\text{non}(P \Rightarrow Q) \iff \big(P \text{ et } \text{non}(Q)\big)
+$$
+
+Avec une variable : la négation de $\forall x \in E,\ P(x) \Rightarrow Q(x)$ est $\exists x \in E,\ P(x) \text{ et } \text{non}\big(Q(x)\big)$. C’est exactement ce qu’est un **contre-exemple**.
+
+</Bloc>
+
+<Bloc type="attention" titre="Réciproque, contraposée, négation : trois choses différentes">
+
+Pour l’implication « $\forall x \in \R,\ x = 2 \Rightarrow x^2 = 4$ », qui est vraie :
+
+| | Écriture | Vraie ? |
+| --- | --- | --- |
+| Réciproque | $\forall x \in \R,\ x^2 = 4 \Rightarrow x = 2$ | non ($x = -2$) |
+| Contraposée | $\forall x \in \R,\ x^2 \neq 4 \Rightarrow x \neq 2$ | oui |
+| Négation | $\exists x \in \R,\ x = 2 \text{ et } x^2 \neq 4$ | non |
+
+</Bloc>
+
+## Raisonnements
+
+<Bloc type="methode" titre="Raisonnement direct">
+
+Pour démontrer $P \Rightarrow Q$ : on **suppose** que $P$ est vraie, et on en déduit $Q$ par une suite d’arguments.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Si n est impair, alors n² est impair">
+
+Supposons $n$ impair : $n = 2k + 1$ avec $k$ entier. Alors $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, qui est impair.
+
+</Bloc>
+
+<Bloc type="methode" titre="Raisonnement par contraposée">
+
+Pour démontrer $P \Rightarrow Q$, il suffit de démontrer sa contraposée $\text{non}(Q) \Rightarrow \text{non}(P)$. C’est utile quand $\text{non}(Q)$ donne plus d’informations que $P$.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Si n² est pair, alors n est pair">
+
+La contraposée est « si $n$ est impair, alors $n^2$ est impair » : on vient de la démontrer. Donc « $n^2$ pair $\Rightarrow$ $n$ pair » est vraie. Avec le sens « $n$ pair $\Rightarrow$ $n^2$ pair » ($n = 2k$ donne $n^2 = 4k^2$), on obtient : $n^2$ est pair $\iff$ $n$ est pair.
+
+</Bloc>
+
+<Bloc type="methode" titre="Raisonnement par disjonction des cas">
+
+On sépare les possibilités en plusieurs cas qui couvrent toutes les situations (par exemple $x \geq 0$ et $x < 0$, ou $n$ pair et $n$ impair), et on démontre le résultat dans chaque cas.
+
+</Bloc>
+
+<Bloc type="exemple" titre="Une formule pour le maximum">
+
+Pour tous réels $a$ et $b$, $\max(a, b) = \dfrac{a + b + |a - b|}{2}$. Si $a \geq b$ : $|a - b| = a - b$, et le membre de droite vaut $\dfrac{2a}{2} = a = \max(a, b)$. Si $a < b$ : $|a - b| = b - a$, et il vaut $\dfrac{2b}{2} = b = \max(a, b)$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Raisonnement par l’absurde">
+
+Pour démontrer qu’une proposition $P$ est vraie, on suppose qu’elle est fausse, et on en déduit une contradiction (une proposition à la fois vraie et fausse). Donc $P$ ne peut pas être fausse.
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Le nombre √2 est irrationnel">
+
+Supposons que $\sqrt{2}$ soit rationnel : $\sqrt{2} = \dfrac{p}{q}$, avec $p$ et $q$ entiers naturels non nuls et la fraction irréductible. Alors $p^2 = 2q^2$, donc $p^2$ est pair, donc $p$ est pair (exemple précédent) : $p = 2k$. Alors $4k^2 = 2q^2$, soit $q^2 = 2k^2$ : $q^2$ est pair, donc $q$ est pair. Ainsi $p$ et $q$ sont pairs, ce qui contredit l’irréductibilité de la fraction. Donc $\sqrt{2}$ est irrationnel.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Et la récurrence ?">
+
+En Terminale, le **raisonnement par récurrence** permet de démontrer une propriété $P(n)$ pour tout entier $n$ : on démontre $P(0)$, puis l’implication $\forall n \in \N,\ P(n) \Rightarrow P(n + 1)$.
+
+</Bloc>

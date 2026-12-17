@@ -1,0 +1,57 @@
+---
+titre: Fiche — L’implication et l’équivalence
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| $P \Rightarrow Q$ | « si $P$, alors $Q$ » ; fausse seulement si $P$ est vraie et $Q$ fausse |
+| $P$ condition suffisante pour $Q$ | $P \Rightarrow Q$ : « pour que $Q$, il suffit que $P$ » |
+| $Q$ condition nécessaire pour $P$ | $P \Rightarrow Q$ : « pour que $P$, il faut que $Q$ » |
+| Réciproque de $P \Rightarrow Q$ | $Q \Rightarrow P$ (pas forcément vraie) |
+| $P \iff Q$ | $P \Rightarrow Q$ et $Q \Rightarrow P$ : « si et seulement si », « il faut et il suffit » |
+| Contraposée de $P \Rightarrow Q$ | $\text{non}(Q) \Rightarrow \text{non}(P)$ : toujours équivalente à $P \Rightarrow Q$ |
+| Négation de $P \Rightarrow Q$ | $P$ et $\text{non}(Q)$ |
+| Négation de $\forall x,\ P(x) \Rightarrow Q(x)$ | $\exists x,\ P(x) \text{ et } \text{non}\big(Q(x)\big)$ : un contre-exemple |
+| Racine carrée | $\sqrt{A} = B \iff (B \geq 0 \text{ et } A = B^2)$ |
+| Produit nul | $ab = 0 \iff (a = 0 \text{ ou } b = 0)$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Démontrer P ⇒ Q">
+
+**Direct** : supposer $P$, en déduire $Q$. **Par contraposée** : supposer $\text{non}(Q)$, en déduire $\text{non}(P)$. **Réfuter** : trouver un cas où $P$ est vraie et $Q$ fausse.
+
+</Bloc>
+
+<Bloc type="methode" titre="Démontrer P ⇔ Q">
+
+Démontrer le sens direct puis la réciproque, ou enchaîner des équivalences en vérifiant que chaque étape marche dans les deux sens.
+
+</Bloc>
+
+<Bloc type="methode" titre="Résoudre une équation sans erreur">
+
+Garder des équivalences : ajouter un même nombre, multiplier par un nombre non nul, factoriser. Si on élève au carré ou si on divise par une expression qui peut s’annuler, on n’a qu’une implication : **vérifier** chaque solution trouvée.
+
+</Bloc>
+
+<Bloc type="methode" titre="Raisonner par disjonction des cas ou par l’absurde">
+
+**Cas** : séparer en cas qui couvrent toutes les situations ($n$ pair ou impair, $x \geq 0$ ou $x < 0$), et conclure dans chacun. **Absurde** : supposer le contraire de ce qu’on veut démontrer, et aboutir à une contradiction.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Démontrer la réciproque au lieu de l’implication demandée.
+- Confondre réciproque ($Q \Rightarrow P$) et contraposée ($\text{non}(Q) \Rightarrow \text{non}(P)$).
+- Croire que la négation de « si $P$, alors $Q$ » est « si $P$, alors non $Q$ » : c’est « $P$ et non $Q$ ».
+- Élever au carré, puis oublier de vérifier les solutions.
+- Diviser par $x$ sans savoir si $x \neq 0$ : on perd la solution $x = 0$.
+- Écrire « $\Rightarrow$ » à la place de « donc » dans une rédaction.
+
+</Bloc>

@@ -181,7 +181,7 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await page.goto('/');
     const notions = page.locator('main a.carte', { hasText: 'Notions' });
     await expect(notions).toHaveAttribute('href', '/notions/maths/');
-    await expect(notions).toContainText('2 notions en ligne');
+    await expect(notions).toContainText('4 notions en ligne');
     await notions.click();
 
     await expect(page).toHaveURL(/\/notions\/maths\/$/);
@@ -189,9 +189,11 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     const fil = (await page.locator('.fil li').allInnerTexts()).map((t) => t.replace('›', '').trim());
     expect(fil).toEqual(['Accueil', 'Notions']);
     const liens = page.locator('ol.chapitres-compacts .chapitre-compact');
-    await expect(liens).toHaveCount(2);
+    await expect(liens).toHaveCount(4);
     await expect(liens.first()).toHaveAttribute('href', '/notions/maths/sommes/');
     await expect(liens.nth(1)).toHaveAttribute('href', '/notions/maths/systemes-equations/');
+    await expect(liens.nth(2)).toHaveAttribute('href', '/notions/maths/quantificateurs/');
+    await expect(liens.nth(3)).toHaveAttribute('href', '/notions/maths/implication/');
 
     // Page d'une notion : pas d'étape « Maths » dans le fil, pas de numéro de chapitre, les cinq onglets.
     await liens.first().click();
@@ -550,6 +552,8 @@ const CHAPITRES_MASOCHISTES = [
   'premiere/physique-chimie/synthese-et-combustions',
   'notions/maths/sommes',
   'notions/maths/systemes-equations',
+  'notions/maths/quantificateurs',
+  'notions/maths/implication',
 ];
 
 test.describe('onglet « Masochiste »', () => {
@@ -693,6 +697,8 @@ test.describe('schémas du cours', () => {
     // Rubrique « Notions ».
     ['/notions/maths/sommes/', 3],
     ['/notions/maths/systemes-equations/', 3],
+    ['/notions/maths/quantificateurs/', 3],
+    ['/notions/maths/implication/', 3],
   ] as const) {
     test(`${url} : ${nombre} schéma(s) lisible(s), légendes avec formules rendues`, async ({ page }) => {
       await page.goto(url);

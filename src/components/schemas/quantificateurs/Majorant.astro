@@ -1,0 +1,26 @@
+---
+// « Pour tout x de [−2 ; 2], f(x) ≤ 3 » : toute la courbe est sous la droite y = 3.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 220, y: 205 }, 62, 42);
+const f = (x: number) => -0.25 * x ** 4 + x * x + 1;
+
+const legende = String.raw`$\forall x \in \interff{-2}{2},\ f(x) \leq 3$ : pour tout réel $x$ de l’intervalle, le point de la courbe d’abscisse $x$ est sous la droite d’équation $y = 3$. On dit que $3$ est un majorant de $f$ sur $\interff{-2}{2}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une courbe en forme de M, tracée entre les abscisses −2 et 2, reste entièrement sous une droite horizontale d’ordonnée 3.">
+    <Repere id="qu-ma-fleche" r={r} x={[-2.9, 2.9]} y={[-0.4, 4.1]} grille nombresX={[-2, -1, 1, 2]} nombresY={[1, 2, 3]} />
+    <rect class="s-accent" x={r.X(-2)} y={r.Y(3)} width={r.X(2) - r.X(-2)} height={r.Y(0) - r.Y(3)} style="fill-opacity: 0.35; stroke: none"></rect>
+    <line class="s-courbe-2" x1={r.X(-2.7)} y1={r.Y(3)} x2={r.X(2.7)} y2={r.Y(3)} />
+    <line class="s-pointille" x1={r.X(-2)} y1={r.Y(0)} x2={r.X(-2)} y2={r.Y(3)} />
+    <line class="s-pointille" x1={r.X(2)} y1={r.Y(0)} x2={r.X(2)} y2={r.Y(3)} />
+    <path class="s-courbe" d={r.courbe(f, -2, 2)} />
+    <circle class="s-point" cx={r.X(-2)} cy={r.Y(f(-2))} r="4" />
+    <circle class="s-point" cx={r.X(2)} cy={r.Y(f(2))} r="4" />
+    <text x={r.X(2.05)} y={r.Y(3) - 8} font-size="13"><tspan class="s-variable">y</tspan> = 3</text>
+    <text x={r.X(0.12)} y={r.Y(1.45)} font-size="13" class="s-gras">𝒞<tspan dy="4" font-size="10" class="s-variable">f</tspan></text>
+  </svg>
+</Schema>

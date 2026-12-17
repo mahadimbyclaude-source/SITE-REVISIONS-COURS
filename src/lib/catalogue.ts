@@ -50,7 +50,7 @@ export const CLASSES: Classe[] = [
   {
     slug: 'notions',
     nom: 'Notions',
-    accroche: 'Les outils de calcul qui servent partout, en Première comme en Terminale',
+    accroche: 'Les outils de calcul et de raisonnement qui servent partout, en Première comme en Terminale',
     matieres: ['maths'],
     unite: 'notion',
   },

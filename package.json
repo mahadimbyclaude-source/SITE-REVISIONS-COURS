@@ -6,7 +6,7 @@
   "description": "Site statique de révisions de spécialité (maths, physique-chimie) — Première et Terminale.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node scripts/verifier-formules.mjs && node scripts/verifier-pdf.mjs",
+    "build": "node --max-old-space-size=6144 node_modules/astro/astro.js build && pagefind --site dist && node scripts/verifier-formules.mjs && node scripts/verifier-pdf.mjs",
     "pdf": "node scripts/generer-pdf.mjs",
     "check:pdf": "node scripts/verifier-pdf.mjs",
     "preview": "astro preview",

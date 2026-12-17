@@ -2872,6 +2872,61 @@
     triangulaire, qu’on résout en remontant.
   chapitre: notions/maths/systemes-equations
 
+- id: negation
+  terme: Négation
+  categorie: logique
+  aliases: [nier, négation d’une proposition]
+  definition: >-
+    La négation de $P$, notée $\text{non}(P)$, est vraie quand $P$ est fausse. Pour nier une
+    phrase quantifiée, on échange $\forall$ et $\exists$, puis on nie la propriété finale.
+  formule: '\text{non}\big(\forall x,\ P(x)\big) \iff \exists x,\ \text{non}\big(P(x)\big)'
+  chapitre: notions/maths/quantificateurs
+
+- id: contre-exemple
+  terme: Contre-exemple
+  categorie: logique
+  aliases: [contre-exemples, réfuter]
+  definition: >-
+    Élément qui montre qu’un « pour tout » est faux : il vérifie l’hypothèse mais pas la
+    conclusion. Un seul contre-exemple suffit pour réfuter une proposition universelle.
+  chapitre: notions/maths/quantificateurs
+
+- id: reciproque-implication
+  terme: Réciproque d’une implication
+  categorie: logique
+  aliases: [réciproque, implication réciproque]
+  definition: >-
+    La réciproque de $P \Rightarrow Q$ est $Q \Rightarrow P$. Elle peut être fausse même si
+    l’implication est vraie : $x = 2 \Rightarrow x^2 = 4$, mais pas l’inverse.
+  chapitre: notions/maths/implication
+
+- id: contraposee
+  terme: Contraposée
+  categorie: logique
+  aliases: [contraposition, raisonnement par contraposée]
+  definition: >-
+    La contraposée de $P \Rightarrow Q$ est $\text{non}(Q) \Rightarrow \text{non}(P)$. Une
+    implication et sa contraposée sont toujours vraies en même temps.
+  chapitre: notions/maths/implication
+
+- id: raisonnement-absurde
+  terme: Raisonnement par l’absurde
+  categorie: logique
+  aliases: [par l’absurde, absurde]
+  definition: >-
+    Pour démontrer $P$, on suppose $P$ fausse et on aboutit à une contradiction. Exemple :
+    $\sqrt{2}$ est irrationnel.
+  chapitre: notions/maths/implication
+
+- id: disjonction-cas
+  terme: Raisonnement par disjonction des cas
+  categorie: logique
+  aliases: [disjonction des cas, par cas]
+  definition: >-
+    On sépare toutes les situations possibles en plusieurs cas (par exemple $n$ pair ou $n$
+    impair) et on démontre le résultat dans chacun.
+  chapitre: notions/maths/implication
+
 # =============================== NOTATIONS ===================================
 
 - id: R-ensemble
@@ -2951,6 +3006,7 @@
     $\forall$ se lit « pour tout » (« quel que soit ») et $\exists$ « il existe ». Par exemple,
     $\forall n \in \N,\ u_n > 0$ veut dire que tous les termes de la suite sont strictement
     positifs.
+  chapitre: notions/maths/quantificateurs
 
 - id: implication
   terme: Implication et équivalence
@@ -2961,6 +3017,7 @@
   definition: >-
     $A \Rightarrow B$ : si $A$ est vrai, alors $B$ est vrai (mais pas forcément l’inverse).
     $A \iff B$ : $A$ et $B$ sont vrais en même temps (« si et seulement si »).
+  chapitre: notions/maths/implication
 
 - id: inegalites
   terme: Inégalités

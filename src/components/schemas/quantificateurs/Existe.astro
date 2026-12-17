@@ -1,0 +1,27 @@
+---
+// « Il existe x tel que f(x) = 2 » est vraie ; « il existe x tel que f(x) = 0 » est fausse.
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 220, y: 205 }, 62, 40);
+const f = (x: number) => 0.5 * x * x + 0.5;
+const racine = Math.sqrt(3);
+
+const legende = String.raw`Pour $f(x) = \dfrac{x^2 + 1}{2}$ : la droite d’équation $y = 2$ coupe la courbe, donc $\exists x \in \R,\ f(x) = 2$ est vraie. Il y a même deux solutions, $-\sqrt{3}$ et $\sqrt{3}$ : « il existe » veut dire « au moins un ». La courbe ne coupe pas l’axe des abscisses : $\exists x \in \R,\ f(x) = 0$ est fausse.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Une parabole tournée vers le haut, au-dessus de l’axe des abscisses. Une droite horizontale d’ordonnée 2 la coupe en deux points marqués, d’abscisses moins racine de 3 et racine de 3.">
+    <Repere id="qu-ex-fleche" r={r} x={[-2.9, 2.9]} y={[-0.4, 4.3]} grille nombresX={[-2, -1, 1, 2]} nombresY={[1, 2, 3, 4]} />
+    <line class="s-courbe-2" x1={r.X(-2.7)} y1={r.Y(2)} x2={r.X(2.7)} y2={r.Y(2)} />
+    <path class="s-courbe" d={r.courbeDans(f, -2.6, 2.6, -0.4, 4.1)} />
+    <line class="s-pointille" x1={r.X(-racine)} y1={r.Y(2)} x2={r.X(-racine)} y2={r.Y(0)} />
+    <line class="s-pointille" x1={r.X(racine)} y1={r.Y(2)} x2={r.X(racine)} y2={r.Y(0)} />
+    <circle class="s-point" cx={r.X(-racine)} cy={r.Y(2)} r="5" />
+    <circle class="s-point" cx={r.X(racine)} cy={r.Y(2)} r="5" />
+    <text x={r.X(2.15)} y={r.Y(2) + 18} font-size="13"><tspan class="s-variable">y</tspan> = 2</text>
+    <text x={r.X(-racine) - 12} y={r.Y(0) + 34} font-size="12" text-anchor="middle">−√3</text>
+    <text x={r.X(racine) + 12} y={r.Y(0) + 34} font-size="12" text-anchor="middle">√3</text>
+  </svg>
+</Schema>

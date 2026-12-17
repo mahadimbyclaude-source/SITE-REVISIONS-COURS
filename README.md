@@ -2,7 +2,7 @@
 
 Site statique de révisions de spécialité (lycée général) : cours, fiche de révision, exercices d’application, exos type contrôle et exercices « Masochiste », avec indices progressifs et corrections. Construit avec [Astro](https://astro.build), formules rendues par [KaTeX](https://katex.org), recherche par [Pagefind](https://pagefind.app), hébergé gratuitement sur Cloudflare Pages.
 
-Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations), avec les mêmes onglets que les chapitres. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
+Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul et de raisonnement utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations, les quantificateurs ∀ et ∃, l’implication et l’équivalence), avec les mêmes onglets que les chapitres. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
 
 Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché.
 
@@ -125,7 +125,7 @@ Les onglets *Cours* et *Fiche de révision*, et chaque onglet *Exercices d’app
    - Répertoire de sortie : `dist`
 4. Enregistrer et déployer. Chaque `git push` sur la branche principale redéploie le site ; chaque autre branche obtient une URL de prévisualisation.
 
-La version de Node utilisée par Cloudflare est fixée par `.nvmrc` (Node 22).
+La version de Node utilisée par Cloudflare est fixée par `.nvmrc` (Node 22). La commande `npm run build` donne 6 Go de mémoire à Astro (`--max-old-space-size=6144`) : avec tout le contenu, la compilation dépasse les 4 Go accordés par défaut par Node.
 
 ## Arborescence du code
 

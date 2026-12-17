@@ -1,0 +1,21 @@
+---
+// « Être un carré ⇒ être un rectangle » : l'ensemble des carrés est contenu dans celui des rectangles.
+import Schema from '../../Schema.astro';
+
+const bleu = 'fill: var(--bleu-200); stroke: var(--bleu-600); stroke-width: 1.5px';
+const figure = 'fill: #fff; stroke: var(--bleu-800); stroke-width: 2px';
+
+const legende = String.raw`« $ABCD$ est un carré $\Rightarrow$ $ABCD$ est un rectangle » : l’ensemble des carrés est contenu dans celui des rectangles. La réciproque est fausse : un rectangle de côtés $2$ et $3$ n’est pas un carré. C’est un contre-exemple.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Une grande zone ovale marquée Rectangles contient une zone plus petite marquée Carrés, où est dessiné un carré. Dans la grande zone, hors de la petite, est dessiné un rectangle allongé, marqué : pas un carré.">
+    <ellipse cx="220" cy="105" rx="206" ry="96" style={bleu}></ellipse>
+    <ellipse class="s-accent" cx="140" cy="112" rx="96" ry="64"></ellipse>
+    <text x="300" y="50" font-size="14" text-anchor="middle" class="s-gras">Rectangles</text>
+    <text x="140" y="74" font-size="14" text-anchor="middle" class="s-gras">Carrés</text>
+    <rect x="118" y="92" width="44" height="44" style={figure}></rect>
+    <rect x="282" y="94" width="88" height="44" style={figure}></rect>
+    <text x="326" y="160" font-size="12" text-anchor="middle">pas un carré</text>
+  </svg>
+</Schema>

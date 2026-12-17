@@ -1,0 +1,39 @@
+---
+// « Pour tout x, il existe y » (chaque x a son y) contre « il existe y, pour tout x » (un même y pour tous).
+import Schema from '../../Schema.astro';
+
+const hauteurs = [48, 92, 136];
+const panneaux = [
+  { x: 8, cibles: [1, 0, 2], titre: '∀x ∃y', texte: 'chaque x a son y' },
+  { x: 228, cibles: [1, 1, 1], titre: '∃y ∀x', texte: 'un même y pour tous' },
+];
+const fleches = panneaux.flatMap((p) =>
+  p.cibles.map((c, i) => ({ x1: p.x + 58, y1: hauteurs[i], x2: p.x + 144, y2: hauteurs[c] })),
+);
+const points = panneaux.flatMap((p) => hauteurs.map((h) => ({ x: p.x, h })));
+
+const legende = String.raw`À gauche, $\forall x\ \exists y$ : chaque $x$ a son $y$, qui peut changer avec $x$. À droite, $\exists y\ \forall x$ : un même $y$ convient pour tous les $x$. Par exemple, $\forall x \in \R,\ \exists y \in \R,\ y > x$ est vraie (on prend $y = x + 1$), mais $\exists y \in \R,\ \forall x \in \R,\ y > x$ est fausse.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 210" role="img" aria-label="Deux cadres avec chacun trois points x à gauche et trois points y à droite. Dans le premier, chaque x est relié par une flèche à un y différent. Dans le second, les trois flèches arrivent sur le même y.">
+    <defs>
+      <marker id="qu-or-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {panneaux.map((p) => <rect class="s-cadre" x={p.x} y="10" width="204" height="150" rx="8"></rect>)}
+    {panneaux.map((p) => <rect class="s-accent" x={p.x + 141} y={hauteurs[1] - 14} width="28" height="28" rx="14" style={p.cibles[0] === p.cibles[1] ? '' : 'display: none'}></rect>)}
+    {fleches.map((f) => <line class="s-fleche" x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} marker-end="url(#qu-or-p)"></line>)}
+    {points.map((q) => <circle class="s-point" cx={q.x + 50} cy={q.h} r="5" />)}
+    {points.map((q) => <circle class="s-point" cx={q.x + 155} cy={q.h} r="5" />)}
+    {panneaux.map((p) => (
+      <g>
+        <text x={p.x + 50} y="30" font-size="13" text-anchor="middle" class="s-variable">x</text>
+        <text x={p.x + 155} y="30" font-size="13" text-anchor="middle" class="s-variable">y</text>
+        <text x={p.x + 102} y="182" font-size="14" text-anchor="middle" class="s-gras">{p.titre}</text>
+        <text x={p.x + 102} y="200" font-size="12" text-anchor="middle">{p.texte}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

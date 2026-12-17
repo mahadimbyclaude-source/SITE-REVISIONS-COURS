@@ -1,0 +1,57 @@
+---
+titre: Fiche — Les quantificateurs « pour tout » et « il existe »
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| $\forall x \in E,\ P(x)$ | « pour tout $x$ de $E$, $P(x)$ » : $P(x)$ est vraie pour chaque $x$ de $E$ |
+| $\exists x \in E,\ P(x)$ | « il existe $x$ dans $E$ tel que $P(x)$ » : au moins un $x$ convient |
+| $\exists!\, x \in E,\ P(x)$ | il existe un unique $x$ de $E$ tel que $P(x)$ |
+| Négation de $\forall x \in E,\ P(x)$ | $\exists x \in E,\ \text{non}\big(P(x)\big)$ |
+| Négation de $\exists x \in E,\ P(x)$ | $\forall x \in E,\ \text{non}\big(P(x)\big)$ |
+| Négation de « $P$ et $Q$ » | « $\text{non}(P)$ ou $\text{non}(Q)$ » |
+| Négation de « $P$ ou $Q$ » | « $\text{non}(P)$ et $\text{non}(Q)$ » |
+| Négation de $a < b$, $a \leq b$, $a = b$ | $a \geq b$, $a > b$, $a \neq b$ |
+| $f$ majorée sur $I$ | $\exists M \in \R,\ \forall x \in I,\ f(x) \leq M$ |
+| $f$ non majorée sur $I$ | $\forall M \in \R,\ \exists x \in I,\ f(x) > M$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Démontrer ou réfuter un « pour tout »">
+
+**Démontrer** : « Soit $x \in E$. », puis raisonner sur ce $x$ quelconque, sans lui donner de valeur. **Réfuter** : donner un contre-exemple, un seul suffit.
+
+</Bloc>
+
+<Bloc type="methode" titre="Démontrer ou réfuter un « il existe »">
+
+**Démontrer** : donner un élément qui convient et vérifier, ou utiliser un théorème d’existence. **Réfuter** : démontrer que la propriété est fausse pour tout $x$ de $E$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Écrire une négation">
+
+Échanger $\forall$ et $\exists$ en gardant les ensembles et l’ordre, puis nier la propriété finale. Vérifier en relisant : la négation doit être vraie exactement quand la phrase de départ est fausse.
+
+</Bloc>
+
+<Bloc type="methode" titre="Lire une phrase avec plusieurs quantificateurs">
+
+Lire de gauche à droite : chaque variable introduite par $\exists$ peut dépendre de celles introduites avant elle. Dans $\forall x\ \exists y$, on choisit $y$ **après** avoir reçu $x$ ; dans $\exists y\ \forall x$, on choisit $y$ **avant**, une fois pour toutes.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Vérifier un « pour tout » sur quelques exemples ne le démontre pas.
+- Un seul exemple ne réfute pas un « il existe » : il faut traiter tous les $x$.
+- La négation de « tous » est « au moins un ne… pas », pas « aucun ».
+- La négation de $x > 0$ est $x \leq 0$, pas $x < 0$.
+- On ne peut pas échanger $\forall$ et $\exists$ : $\forall x \in \R,\ \exists y \in \R,\ y > x$ est vraie, $\exists y \in \R,\ \forall x \in \R,\ y > x$ est fausse.
+- Dans « $f$ est majorée », le majorant $M$ ne doit pas dépendre de $x$.
+
+</Bloc>
