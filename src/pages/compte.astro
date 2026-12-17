@@ -1,0 +1,469 @@
+---
+// « Mon compte » : connexion avec un pseudo et un mot de passe (sans email), création de compte,
+// mot de passe oublié (code de secours), déconnexion et suppression du compte.
+// Le serveur : functions/api/compte/ ; la synchronisation : src/lib/compte/synchro.ts.
+// Page non référencée et non indexée par la recherche.
+import Base from '../layouts/Base.astro';
+import Fil from '../components/Fil.astro';
+---
+
+<Base titre="Mon compte" description="Se connecter pour retrouver sa progression sur tous ses appareils." noindex>
+  <Fil elements={[{ nom: 'Mon compte' }]} />
+  <section class="intro">
+    <p class="surtitre">Compte</p>
+    <h1>Mon compte</h1>
+    <p class="chapeau">
+      Avec un compte, les exercices cochés « Fait » et la dernière page vue te suivent sur tous tes
+      appareils : ordinateur, téléphone, tablette. Sans compte, le site marche aussi, et ta progression
+      reste dans ce navigateur.
+    </p>
+  </section>
+
+  <p class="perso-statut" data-compte-chargement>Chargement…</p>
+  <p class="perso-alerte" data-compte-indisponible hidden>
+    Les comptes ne répondent pas pour le moment. Ta progression reste enregistrée dans ce navigateur ;
+    réessaie plus tard.
+  </p>
+  <p class="compte-message" data-message-page role="status" hidden></p>
+
+  <div class="compte-code" data-compte-code hidden>
+    <h2>Ton code de secours</h2>
+    <p class="compte-code-valeur" data-code-valeur></p>
+    <p>
+      Note-le ou prends-le en photo, et garde-le pour toi : c’est le seul moyen de récupérer ton compte si
+      tu oublies ton mot de passe. Il ne sera plus affiché.
+    </p>
+    <button type="button" class="bouton" data-code-ok>C’est noté</button>
+  </div>
+
+  <section class="compte-bloc" data-compte-connecte hidden aria-labelledby="titre-connecte">
+    <h2 id="titre-connecte">Compte <span data-pseudo></span></h2>
+    <p>
+      Ta progression est enregistrée dans ce compte. Connecte-toi avec le même pseudo sur un autre appareil
+      pour la retrouver.
+    </p>
+    <div class="compte-actions">
+      <button type="button" class="bouton" data-deconnecter>Se déconnecter</button>
+    </div>
+    <p class="compte-aide">
+      En te déconnectant, ta progression reste dans ton compte, mais elle est retirée de ce navigateur.
+    </p>
+
+    <details class="compte-details">
+      <summary>Supprimer mon compte</summary>
+      <form class="compte-form" data-form="supprimer" novalidate>
+        <p class="compte-aide">
+          Ton compte et la progression qui y est enregistrée seront effacés. C’est définitif.
+        </p>
+        <div class="champ">
+          <label for="suppr-mdp">Mot de passe</label>
+          <input id="suppr-mdp" name="motDePasse" type="password" autocomplete="current-password" required />
+        </div>
+        <p class="compte-message" data-message role="alert" hidden></p>
+        <div class="compte-actions">
+          <button type="submit" class="bouton bouton--danger">Supprimer définitivement</button>
+        </div>
+      </form>
+    </details>
+  </section>
+
+  <div class="compte-grille" data-compte-deconnecte hidden>
+    <form class="compte-bloc compte-form" data-form="connexion" novalidate aria-labelledby="titre-connexion">
+      <h2 id="titre-connexion">Se connecter</h2>
+      <div class="champ">
+        <label for="cx-pseudo">Pseudo</label>
+        <input id="cx-pseudo" name="pseudo" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+      </div>
+      <div class="champ">
+        <label for="cx-mdp">Mot de passe</label>
+        <input id="cx-mdp" name="motDePasse" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="compte-message" data-message role="alert" hidden></p>
+      <div class="compte-actions">
+        <button type="submit" class="bouton">Se connecter</button>
+      </div>
+    </form>
+
+    <form class="compte-bloc compte-form" data-form="inscription" novalidate aria-labelledby="titre-inscription">
+      <h2 id="titre-inscription">Créer un compte</h2>
+      <p class="compte-aide">Pas d’email ni de nom : juste un pseudo et un mot de passe.</p>
+      <div class="champ">
+        <label for="ins-pseudo">Pseudo</label>
+        <input
+          id="ins-pseudo"
+          name="pseudo"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          minlength="3"
+          maxlength="24"
+          aria-describedby="ins-pseudo-aide"
+          required
+        />
+        <p class="compte-aide" id="ins-pseudo-aide">
+          De 3 à 24 caractères : lettres sans accent, chiffres, «&nbsp;_&nbsp;», «&nbsp;-&nbsp;» ou «&nbsp;.&nbsp;».
+        </p>
+      </div>
+      <div class="champ">
+        <label for="ins-mdp">Mot de passe</label>
+        <input
+          id="ins-mdp"
+          name="motDePasse"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          aria-describedby="ins-mdp-aide"
+          required
+        />
+        <p class="compte-aide" id="ins-mdp-aide">Au moins 8 caractères.</p>
+      </div>
+      <div class="champ">
+        <label for="ins-mdp2">Mot de passe, encore une fois</label>
+        <input id="ins-mdp2" name="confirmation" type="password" autocomplete="new-password" required />
+      </div>
+      <p class="compte-message" data-message role="alert" hidden></p>
+      <div class="compte-actions">
+        <button type="submit" class="bouton">Créer mon compte</button>
+      </div>
+    </form>
+
+    <details class="compte-details">
+      <summary>Mot de passe oublié ?</summary>
+      <form class="compte-form" data-form="secours" novalidate>
+        <p class="compte-aide">
+          Tape ton pseudo, le code de secours reçu à la création du compte et un nouveau mot de passe. Sans le
+          code, le compte ne peut pas être récupéré : crée un nouveau compte.
+        </p>
+        <div class="champ">
+          <label for="sec-pseudo">Pseudo</label>
+          <input id="sec-pseudo" name="pseudo" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        </div>
+        <div class="champ">
+          <label for="sec-code">Code de secours</label>
+          <input id="sec-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required />
+        </div>
+        <div class="champ">
+          <label for="sec-mdp">Nouveau mot de passe</label>
+          <input id="sec-mdp" name="nouveauMotDePasse" type="password" autocomplete="new-password" minlength="8" required />
+        </div>
+        <p class="compte-message" data-message role="alert" hidden></p>
+        <div class="compte-actions">
+          <button type="submit" class="bouton">Changer le mot de passe</button>
+        </div>
+      </form>
+    </details>
+  </div>
+
+  <section class="compte-donnees" aria-labelledby="titre-donnees">
+    <h2 id="titre-donnees">Ce que le site enregistre</h2>
+    <ul>
+      <li>ton pseudo, et ton mot de passe sous une forme brouillée qui ne permet pas de le relire ;</li>
+      <li>la liste des exercices cochés « Fait » et la dernière page de chapitre que tu as ouverte ;</li>
+      <li>aucune adresse email, aucun nom, rien d’autre.</li>
+    </ul>
+    <p>Tu peux supprimer ton compte à tout moment : tout ce qui y est enregistré est alors effacé.</p>
+  </section>
+</Base>
+
+<style>
+  .compte-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .compte-bloc {
+    padding: 1.25rem;
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre);
+  }
+
+  .compte-bloc h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .compte-form {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .compte-form input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texte);
+    background: var(--surface);
+    border: 1px solid var(--bleu-200);
+    border-radius: var(--rayon-petit);
+    padding: 0.55rem 0.7rem;
+  }
+
+  .compte-form input:focus {
+    outline: 3px solid var(--jaune-400);
+    outline-offset: 0;
+    border-color: var(--bleu-600);
+  }
+
+  .compte-aide {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--texte-doux);
+  }
+
+  .compte-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .compte-message {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--danger-bord);
+    border-radius: var(--rayon-petit);
+    background: var(--danger-fond);
+    color: var(--danger);
+    font-size: 0.95rem;
+  }
+
+  .compte-form .compte-message {
+    margin: 0;
+  }
+
+  .compte-message[data-type='ok'] {
+    border-color: var(--vert-bord);
+    background: var(--vert-fond);
+    color: var(--vert-texte);
+  }
+
+  .compte-message[hidden],
+  .compte-code[hidden],
+  .compte-bloc[hidden],
+  .compte-grille[hidden] {
+    display: none;
+  }
+
+  .compte-details {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+  }
+
+  .compte-grille .compte-details {
+    margin-top: 0;
+  }
+
+  .compte-details > summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--bleu-800);
+    padding: 0.25rem 0;
+  }
+
+  .compte-details[open] > summary {
+    margin-bottom: 0.75rem;
+  }
+
+  .compte-code {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    border: 2px solid var(--jaune-300);
+    border-radius: var(--rayon);
+    background: var(--jaune-100);
+    color: var(--texte);
+  }
+
+  .compte-code h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .compte-code-valeur {
+    margin: 0.5rem 0;
+    font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+
+  .compte-donnees {
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+  }
+
+  .compte-donnees h2 {
+    font-size: 1.1rem;
+    color: var(--bleu-900);
+  }
+</style>
+
+<script>
+  import { appeler, pseudoConnecte } from '../lib/compte/api';
+  import { apresConnexion, deconnecter, quitterCompte } from '../lib/compte/synchro';
+
+  type Etat = 'chargement' | 'indisponible' | 'connecte' | 'deconnecte';
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const blocs: Record<Etat, HTMLElement> = {
+    chargement: $('[data-compte-chargement]'),
+    indisponible: $('[data-compte-indisponible]'),
+    connecte: $('[data-compte-connecte]'),
+    deconnecte: $('[data-compte-deconnecte]'),
+  };
+  const messagePage = $('[data-message-page]');
+  const blocCode = $('[data-compte-code]');
+
+  function afficher(etat: Etat, pseudo?: string) {
+    for (const [nom, bloc] of Object.entries(blocs)) bloc.hidden = nom !== etat;
+    if (pseudo) $('[data-pseudo]').textContent = pseudo;
+  }
+
+  function annoncer(texte: string) {
+    messagePage.textContent = texte;
+    messagePage.dataset.type = 'ok';
+    messagePage.hidden = false;
+  }
+
+  function montrerCode(code: string) {
+    $('[data-code-valeur]').textContent = code;
+    blocCode.hidden = false;
+    blocCode.scrollIntoView({ block: 'center' });
+    blocCode.querySelector<HTMLButtonElement>('[data-code-ok]')!.focus();
+  }
+
+  $('[data-code-ok]').addEventListener('click', () => {
+    blocCode.hidden = true;
+    $<HTMLButtonElement>('[data-deconnecter]').focus();
+  });
+
+  /** Message d'erreur d'un formulaire (null : le cacher). */
+  function erreur(form: HTMLFormElement, texte: string | null) {
+    const p = form.querySelector<HTMLElement>('[data-message]')!;
+    p.textContent = texte ?? '';
+    p.hidden = !texte;
+  }
+
+  const INJOIGNABLE = 'Le serveur des comptes ne répond pas. Vérifie ta connexion internet et réessaie.';
+
+  /** Envoi d'un formulaire : bouton désactivé pendant l'attente, message d'erreur sinon. */
+  function brancher(nom: string, action: (form: HTMLFormElement, valeurs: Record<string, string>) => Promise<string | null>) {
+    const form = document.querySelector<HTMLFormElement>(`[data-form="${nom}"]`)!;
+    const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (bouton.disabled) return;
+      const valeurs = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+      erreur(form, null);
+      messagePage.hidden = true;
+      bouton.disabled = true;
+      try {
+        const probleme = await action(form, valeurs);
+        erreur(form, probleme);
+        if (!probleme) form.reset();
+      } finally {
+        bouton.disabled = false;
+      }
+    });
+  }
+
+  interface Session {
+    pseudo: string;
+    codeSecours?: string;
+  }
+
+  /** Connexion réussie : progression réunie avec le compte, puis page « connecté ». */
+  async function connecte(session: Session) {
+    await apresConnexion(session.pseudo);
+    afficher('connecte', session.pseudo);
+    if (session.codeSecours) montrerCode(session.codeSecours);
+    else $<HTMLButtonElement>('[data-deconnecter]').focus();
+  }
+
+  brancher('connexion', async (_form, v) => {
+    if (!v.pseudo.trim() || !v.motDePasse) return 'Remplis le pseudo et le mot de passe.';
+    const r = await appeler<Session>('connexion', 'POST', { pseudo: v.pseudo, motDePasse: v.motDePasse });
+    if (r.statut === 200 && r.donnees) {
+      await connecte(r.donnees);
+      return null;
+    }
+    return r.erreur ?? INJOIGNABLE;
+  });
+
+  brancher('inscription', async (_form, v) => {
+    if (!/^[A-Za-z0-9_.-]{3,24}$/.test(v.pseudo.trim())) {
+      return 'Pseudo invalide : de 3 à 24 caractères, lettres sans accent, chiffres, « _ », « - » ou « . ».';
+    }
+    if (v.motDePasse.length < 8) return 'Le mot de passe doit faire au moins 8 caractères.';
+    if (v.motDePasse !== v.confirmation) return 'Les deux mots de passe ne sont pas identiques.';
+    const r = await appeler<Session>('inscription', 'POST', { pseudo: v.pseudo, motDePasse: v.motDePasse });
+    if (r.statut === 201 && r.donnees) {
+      await connecte(r.donnees);
+      return null;
+    }
+    return r.erreur ?? INJOIGNABLE;
+  });
+
+  brancher('secours', async (form, v) => {
+    if (!v.pseudo.trim() || !v.code.trim()) return 'Remplis le pseudo et le code de secours.';
+    if (v.nouveauMotDePasse.length < 8) return 'Le nouveau mot de passe doit faire au moins 8 caractères.';
+    const r = await appeler<Session>('secours', 'POST', v);
+    if (r.statut === 200 && r.donnees) {
+      form.closest('details')!.open = false;
+      await connecte(r.donnees);
+      return null;
+    }
+    return r.erreur ?? INJOIGNABLE;
+  });
+
+  brancher('supprimer', async (form, v) => {
+    if (!v.motDePasse) return 'Tape ton mot de passe pour confirmer.';
+    const r = await appeler('supprimer', 'POST', { motDePasse: v.motDePasse });
+    if (r.statut === 200 || (r.statut === 401 && r.erreur === 'Non connecté.')) {
+      quitterCompte();
+      form.closest('details')!.open = false;
+      afficher('deconnecte');
+      annoncer(r.statut === 200 ? 'Ton compte a été supprimé.' : 'Ta session avait expiré : reconnecte-toi.');
+      return null;
+    }
+    return r.erreur ?? INJOIGNABLE;
+  });
+
+  $('[data-deconnecter]').addEventListener('click', async (e) => {
+    const bouton = e.currentTarget as HTMLButtonElement;
+    bouton.disabled = true;
+    messagePage.hidden = true;
+    const ok = await deconnecter();
+    bouton.disabled = false;
+    if (!ok) {
+      messagePage.textContent = INJOIGNABLE;
+      delete messagePage.dataset.type;
+      messagePage.hidden = false;
+      return;
+    }
+    blocCode.hidden = true;
+    afficher('deconnecte');
+    annoncer('Déconnexion faite. Ta progression t’attend dans ton compte.');
+  });
+
+  // État au chargement : on demande au serveur si ce navigateur a une session.
+  async function demarrer() {
+    const r = await appeler<{ pseudo: string }>('donnees');
+    if (r.statut === 200 && r.donnees) {
+      // Session valable mais navigateur pas encore marqué connecté : on réunit les progressions.
+      if (pseudoConnecte() !== r.donnees.pseudo) await apresConnexion(r.donnees.pseudo);
+      afficher('connecte', r.donnees.pseudo);
+    } else if (r.statut === 401) {
+      afficher('deconnecte');
+    } else {
+      afficher('indisponible');
+    }
+  }
+
+  void demarrer();
+</script>

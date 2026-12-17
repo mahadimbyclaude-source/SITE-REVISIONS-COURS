@@ -10,7 +10,7 @@
     "pdf": "node scripts/generer-pdf.mjs",
     "check:pdf": "node scripts/verifier-pdf.mjs",
     "preview": "astro preview",
-    "dev:pages": "npm run build && wrangler pages dev dist --port 8788 --compatibility-date=2026-04-01 --ai AI",
+    "dev:pages": "npm run build && wrangler pages dev dist --port 8788 --compatibility-date=2026-04-01 --ai AI --d1 DB",
     "check:formules": "node scripts/verifier-formules.mjs",
     "check:glossaire": "node scripts/verifier-glossaire.mjs",
     "test:visuel": "playwright test",

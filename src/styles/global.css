@@ -359,6 +359,42 @@ p {
   display: block;
 }
 
+/* Lien « Mon compte » : un rond comme le bouton du thème, avec un point jaune quand ce
+   navigateur est connecté à un compte. */
+.entete-nav a.btn-compte {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.entete-nav a.btn-compte:hover,
+.entete-nav a.btn-compte[aria-current='page'] {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.btn-compte svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.btn-compte[data-connecte]::after {
+  content: '';
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--jaune-400);
+  box-shadow: 0 0 0 2px var(--entete);
+}
+
 .btn-recherche kbd {
   font: inherit;
   font-size: 0.75rem;
@@ -379,12 +415,13 @@ p {
   }
 }
 
-/* Téléphone : logo, Annales, Glossaire, recherche et thème tiennent sur une ligne dès 360 px ;
-   en dessous, la navigation passe à la ligne au lieu de déborder. */
+/* Téléphone : logo, Annales, Glossaire, recherche, compte et thème tiennent sur une ligne dès
+   360 px ; en dessous, la navigation passe à la ligne au lieu de déborder. */
 @media (max-width: 34rem) {
   .entete-interieur {
     flex-wrap: wrap;
     gap: 0.25rem;
+    padding-inline: 0.75rem;
   }
 
   .logo {
@@ -403,17 +440,36 @@ p {
   }
 
   .entete-nav a {
-    padding: 0.4rem 0.2rem;
+    padding: 0.4rem 0.15rem;
     font-size: 0.9rem;
   }
 
   .btn-recherche {
-    padding: 0.45rem;
+    padding: 0.4rem;
   }
 
-  .btn-theme {
-    width: 2rem;
-    height: 2rem;
+  .btn-theme,
+  .entete-nav a.btn-compte {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+  }
+}
+
+/* Petits téléphones (360 à 384 px) : logo et liens un peu plus petits pour rester sur une ligne. */
+@media (max-width: 24rem) {
+  .logo {
+    gap: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .logo-marque {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .entete-nav a {
+    font-size: 0.85rem;
   }
 }
 

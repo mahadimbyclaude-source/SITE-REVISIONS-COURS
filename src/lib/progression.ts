@@ -1,4 +1,5 @@
-// Progression et reprise, mémorisées dans le navigateur (localStorage), sans compte :
+// Progression et reprise, mémorisées dans le navigateur (localStorage), et aussi dans le compte
+// de l'élève s'il est connecté (voir compte/synchro.ts) :
 //
 // - « Reprendre là où tu en étais » : chaque onglet de chapitre enregistre la dernière page vue
 //   (enregistrerVisite), et l'accueil propose d'y revenir (afficherReprendre).
@@ -16,6 +17,7 @@
 //                                     elle contient [data-progression-chapitre] (caché) avec
 //                                     [data-progression-texte] et [data-progression-jauge]
 
+import { signalerModification } from './compte/modifications';
 import { lireFaits } from './exercices-faits';
 
 const CLE_VISITE = 'derniere-visite';
@@ -36,11 +38,16 @@ export function enregistrerVisite() {
     onglet: el.dataset.onglet ?? '',
     lieu: el.dataset.lieu ?? '',
   };
+  const texte = JSON.stringify(visite);
   try {
-    localStorage.setItem(CLE_VISITE, JSON.stringify(visite));
+    // Même page qu'avant (rechargement) : rien à enregistrer, ni à envoyer au compte.
+    if (localStorage.getItem(CLE_VISITE) === texte) return;
+    localStorage.setItem(CLE_VISITE, texte);
   } catch {
     // Stockage indisponible : pas de reprise, sans gêner la page.
+    return;
   }
+  signalerModification(CLE_VISITE);
 }
 
 function lireVisite(): Visite | null {
@@ -55,12 +62,22 @@ function lireVisite(): Visite | null {
 
 export function afficherReprendre() {
   const lien = document.querySelector<HTMLAnchorElement>('a[data-reprendre]');
-  const visite = lireVisite();
-  if (!lien || !visite) return;
-  lien.href = visite.url;
-  lien.querySelector('[data-reprendre-titre]')!.textContent = visite.titre;
-  lien.querySelector('[data-reprendre-detail]')!.textContent = [visite.onglet, visite.lieu].filter(Boolean).join(' · ');
-  lien.hidden = false;
+  if (!lien) return;
+
+  function afficher() {
+    const visite = lireVisite();
+    lien!.hidden = !visite;
+    if (!visite) return;
+    lien!.href = visite.url;
+    lien!.querySelector('[data-reprendre-titre]')!.textContent = visite.titre;
+    lien!.querySelector('[data-reprendre-detail]')!.textContent = [visite.onglet, visite.lieu].filter(Boolean).join(' · ');
+  }
+
+  // Mise à jour reçue du compte, ou visite dans un autre onglet du navigateur.
+  window.addEventListener('storage', (e) => {
+    if (e.key === CLE_VISITE || e.key === null) afficher();
+  });
+  afficher();
 }
 
 function texteChapitre(faits: number, total: number) {

@@ -4,7 +4,7 @@ Site statique de révisions de spécialité (lycée général) : cours, fiche de
 
 Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul et de raisonnement utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations, les quantificateurs ∀ et ∃, l’implication et l’équivalence), avec les mêmes onglets que les chapitres. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
 
-Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché.
+Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché. Avec un compte (pseudo et mot de passe, sans email, page `/compte/`), les exercices faits et la dernière page vue suivent l’élève sur tous ses appareils : voir *Comptes élèves*.
 
 ## Commandes
 
@@ -14,6 +14,7 @@ Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait 
 | `npm run dev` | Serveur de développement sur <http://localhost:4321> (la recherche n’y fonctionne pas) |
 | `npm run build` | Construit le site dans `dist/`, crée l’index de recherche, puis vérifie toutes les formules et les PDF |
 | `npm run preview` | Sert le site construit, recherche comprise |
+| `npm run dev:pages` | Construit le site puis le sert avec les fonctions serveur (comptes, assistant) et une base D1 locale, sur <http://localhost:8788> |
 | `npm run test:visuel` | Test visuel dans un vrai navigateur (après `npm run build`) |
 | `npm run pdf` | Régénère les PDF (cours, fiches et exercices) qui ne sont plus à jour (à lancer après toute modification d’un cours, d’une fiche, d’un schéma ou d’un exercice) |
 
@@ -115,6 +116,25 @@ Les onglets *Cours* et *Fiche de révision*, et chaque onglet *Exercices d’app
 - `npm run pdf` les génère sur l’ordinateur (Microsoft Edge sous Windows) : il lance un serveur Astro avec `PDF_IMPRESSION=1`, qui ajoute les pages `/impression/…` (mise en page : `src/components/CoursPdf.astro`, `src/components/FeuillePdf.astro`, `src/layouts/Pdf.astro`, `src/styles/pdf.css`), puis les imprime. Seuls les PDF dont le contenu ou la mise en page ont changé sont refaits (`npm run pdf -- --tout` pour tout refaire).
 - Le manifeste `src/data/pdf.json` garde l’empreinte et le nombre de pages de chaque PDF. À la fin de `npm run build`, `scripts/verifier-pdf.mjs` fait échouer le build si un PDF manque ou ne correspond plus au contenu : **après avoir modifié un cours, une fiche, un schéma ou un exercice, lancer `npm run pdf` avant de publier.**
 
+## Comptes élèves
+
+Un élève peut créer un compte avec un **pseudo et un mot de passe**, sans email ni nom (page `/compte/`, lien rond du bandeau). Le site marche toujours sans compte : le compte sert seulement à retrouver sa progression sur un autre appareil.
+
+- **Ce qui est enregistré** : le pseudo, le mot de passe haché (PBKDF2-SHA256 avec un sel par compte ; jamais le mot de passe lui-même), et deux clés du localStorage : `exercices-faits` et `derniere-visite`. Les préférences d’affichage restent propres à chaque appareil.
+- **Synchronisation** (`src/lib/compte/synchro.ts`) : à chaque page, le navigateur lit le compte ; chaque modification part 1,5 s plus tard (ou en quittant la page). À la connexion, la progression du navigateur et celle du compte sont réunies ; à la déconnexion, elle reste dans le compte et quitte le navigateur.
+- **Mot de passe oublié** : un code de secours (« K7P2-9QFX-M3TA ») est montré une seule fois à la création du compte ; il permet de choisir un nouveau mot de passe, puis il est remplacé. Sans lui, le compte ne peut pas être récupéré.
+- **Serveur** : Cloudflare Pages Functions dans `functions/api/compte/` (inscription, connexion, déconnexion, données, secours, suppression), outils communs dans `functions/_commun/compte.js`, base **D1** dont les tables sont créées à la première requête. Session dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax` ; requêtes refusées si l’en-tête `Origin` n’est pas celui du site ; essais limités (10 échecs de connexion par pseudo en 15 min, 5 essais de code de secours par pseudo en 1 h, 5 comptes créés par connexion internet en 1 h).
+
+Mise en service sur Cloudflare (une seule fois) :
+
+1. **Workers & Pages → D1 → Créer une base de données**, par exemple `revisions-comptes`.
+2. Dans le projet Pages : **Paramètres → Liaisons → Ajouter → Base de données D1**, nom de la variable **`DB`**, puis choisir la base. Le faire pour la production (et pour les prévisualisations si on veut y tester les comptes).
+3. Redéployer (un `git push`, ou « Réessayer le déploiement »). Sans la liaison `DB`, la page `/compte/` indique que les comptes ne répondent pas, et le reste du site marche normalement.
+
+Le hachage du mot de passe coûte du temps de calcul ; l’offre gratuite de Cloudflare accorde 10 ms par requête et renvoie l’erreur 1102 si une fonction dépasse régulièrement. Le nombre d’itérations vaut 60 000 par défaut ; on peut le régler entre 10 000 et 100 000 avec la variable d’environnement **`COMPTES_ITERATIONS`** du projet Pages (plus bas si des connexions échouent avec l’erreur 1102, plus haut avec l’offre payante). Il est enregistré avec chaque mot de passe : les comptes existants continuent de marcher, et leur hachage est refait au nouveau réglage à la connexion suivante.
+
+En local, `npm run dev:pages` fournit une base D1 locale (dans `.wrangler/`, non versionné). Les tests Playwright (`tests/comptes.spec.ts`) remplacent le serveur par un faux serveur en mémoire.
+
 ## Déployer sur Cloudflare Pages
 
 1. Créer un dépôt GitHub et y pousser ce dossier.
@@ -124,6 +144,7 @@ Les onglets *Cours* et *Fiche de révision*, et chaque onglet *Exercices d’app
    - Commande de build : `npm run build`
    - Répertoire de sortie : `dist`
 4. Enregistrer et déployer. Chaque `git push` sur la branche principale redéploie le site ; chaque autre branche obtient une URL de prévisualisation.
+5. Pour les comptes élèves : créer la base D1 et la liaison `DB` (voir *Comptes élèves*).
 
 La version de Node utilisée par Cloudflare est fixée par `.nvmrc` (Node 22). La commande `npm run build` donne 6 Go de mémoire à Astro (`--max-old-space-size=6144`) : avec tout le contenu, la compilation dépasse les 4 Go accordés par défaut par Node.
 
@@ -142,10 +163,12 @@ src/
 │   ├── pdf.ts                PDF des chapitres : catégories et lien de téléchargement
 │   ├── exercices-faits.ts    cases « Fait », compteur et « Masquer les exercices faits »
 │   ├── progression.ts        progression par chapitre et bouton « Reprendre »
+│   ├── compte/               comptes élèves : appels au serveur et synchronisation de la progression
 │   ├── extrait.ts            rendu KaTeX des extraits de recherche
 │   └── math/                 options KaTeX et plugins remark/rehype partagés
 ├── components/               Bloc, Exercice (indices + correction), Recherche…
 ├── layouts/Base.astro        (Pdf.astro : pages à imprimer en PDF)
 ├── pages/                    accueil, annales, classe, matière, onglets de chapitre, impression/ (PDF)
 └── styles/global.css         design (bleu foncé, accents jaunes) ; schemas.css (schémas), pdf.css (PDF)
+functions/                    Cloudflare Pages Functions : api/expliquer.js (assistant), api/compte/ (comptes)
 ```

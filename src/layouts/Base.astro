@@ -17,6 +17,7 @@ const { titre, description = SITE.description, noindex = false } = Astro.props;
 const titreComplet = titre === SITE.nom ? titre : `${titre} · ${SITE.nom}`;
 const surAnnales = Astro.url.pathname.startsWith('/annales');
 const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
+const surCompte = Astro.url.pathname.startsWith('/compte');
 ---
 
 <!doctype html>
@@ -62,6 +63,16 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
             <kbd>/</kbd>
             <span class="sr-only">Ouvrir la recherche</span>
           </button>
+          <a
+            class="btn-compte"
+            href="/compte/"
+            data-lien-compte
+            title="Se connecter"
+            aria-current={surCompte ? 'page' : undefined}
+          >
+            <Icone nom="perso" />
+            <span class="sr-only" data-lien-compte-texte>Se connecter</span>
+          </a>
           <button type="button" class="btn-theme" data-basculer-theme aria-pressed="false" title="Mode sombre">
             <Icone nom="lune" class="icone-lune" />
             <Icone nom="soleil" class="icone-soleil" />
@@ -126,6 +137,31 @@ const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
       systemeSombre.addEventListener('change', (e) => {
         if (!choixMemorise()) appliquer(e.matches ? 'dark' : 'light');
       });
+    </script>
+
+    <script>
+      // Compte de l'élève : lien du bandeau (pseudo, point jaune si connecté) et synchronisation
+      // de la progression avec le compte (voir src/lib/compte/synchro.ts).
+      import { pseudoConnecte } from '../lib/compte/api';
+      import { demarrerSynchro } from '../lib/compte/synchro';
+
+      const lien = document.querySelector<HTMLAnchorElement>('[data-lien-compte]');
+      const texte = lien?.querySelector('[data-lien-compte-texte]');
+
+      function afficherLienCompte() {
+        const pseudo = pseudoConnecte();
+        const libelle = pseudo ? `Mon compte (${pseudo})` : 'Se connecter';
+        lien?.setAttribute('title', libelle);
+        if (texte) texte.textContent = libelle;
+        lien?.toggleAttribute('data-connecte', Boolean(pseudo));
+      }
+
+      window.addEventListener('compte:etat', afficherLienCompte);
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'compte' || e.key === null) afficherLienCompte();
+      });
+      afficherLienCompte();
+      demarrerSynchro();
     </script>
   </body>
 </html>

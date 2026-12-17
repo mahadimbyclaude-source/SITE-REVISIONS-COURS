@@ -8,6 +8,10 @@
 //   input[data-exo-fait="<id>"]   dans label.exo-fait[hidden], dans article.exo (exercice-html.ts)
 //   [data-progression]            compteur caché (ProgressionExercices.astro), avec
 //     [data-progression-texte]    le texte, et [data-progression-jauge] la barre
+//
+// Avec un compte, la liste est aussi enregistrée dans le compte (voir compte/synchro.ts).
+
+import { signalerModification } from './compte/modifications';
 
 const CLE = 'exercices-faits';
 // Préférence « Masquer les exercices faits », commune à tous les onglets d'exercices.
@@ -46,7 +50,9 @@ function ecrireFaits(faits: Set<string>) {
     else localStorage.setItem(CLE, JSON.stringify({ version: 1, ids: [...faits].sort() }));
   } catch {
     // Stockage indisponible (navigation privée…) : les cases marchent quand même, sans mémoire.
+    return;
   }
+  signalerModification(CLE);
 }
 
 export function texteProgression(faits: number, total: number) {
