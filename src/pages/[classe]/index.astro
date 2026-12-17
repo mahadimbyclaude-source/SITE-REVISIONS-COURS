@@ -5,13 +5,16 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import BientotDisponible from '../../components/BientotDisponible.astro';
 import Fil from '../../components/Fil.astro';
-import { CLASSES, matieresDe, urlMatiere, type Classe } from '../../lib/catalogue';
+import { CLASSES, compterChapitres, matiereUnique, matieresDe, urlMatiere, type Classe } from '../../lib/catalogue';
 import { chapitresDe } from '../../lib/contenu';
 
 export const getStaticPaths = (() =>
   CLASSES.map((classe) => ({ params: { classe: classe.slug }, props: { classe } }))) satisfies GetStaticPaths;
 
 const { classe } = Astro.props as { classe: Classe };
+// Rubrique à une seule matière (ex. Notions) : on renvoie directement vers sa liste de chapitres.
+const unique = matiereUnique(classe.slug);
+if (unique) return Astro.redirect(urlMatiere(classe.slug, unique.slug));
 const chapitres = await chapitresDe(classe.slug);
 const matieres = matieresDe(classe.slug).map((m) => {
   const n = chapitres.filter((c) => c.matiere === m.slug).length;
@@ -37,9 +40,7 @@ const titre = `${classe.nom} · Spécialité`;
                 <a class="carte" href={urlMatiere(classe.slug, m.slug)}>
                   <span class="carte-titre">{m.nom}</span>
                   <span class="carte-pied">
-                    <span class="etiquette etiquette--dispo">
-                      {m.nbChapitres} chapitre{m.nbChapitres > 1 ? 's' : ''} en ligne
-                    </span>
+                    <span class="etiquette etiquette--dispo">{compterChapitres(classe.slug, m.nbChapitres)} en ligne</span>
                   </span>
                 </a>
               ) : (

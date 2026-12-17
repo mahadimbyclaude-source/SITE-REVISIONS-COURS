@@ -2,7 +2,7 @@
 
 Site statique de révisions de spécialité (lycée général) : cours, fiche de révision, exercices d’application, exos type contrôle et exercices « Masochiste », avec indices progressifs et corrections. Construit avec [Astro](https://astro.build), formules rendues par [KaTeX](https://katex.org), recherche par [Pagefind](https://pagefind.app), hébergé gratuitement sur Cloudflare Pages.
 
-Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
+Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations), avec les mêmes onglets que les chapitres. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
 
 Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché.
 
@@ -33,7 +33,7 @@ src/content/chapitres/premiere/maths/second-degre/
 
 Pour mettre un chapitre en avant sur la page de sa matière (comme les Automatismes sur `/premiere/maths/`, pour l’épreuve anticipée), ajoute-le à `CHAPITRES_EN_AVANT` dans `src/lib/catalogue.ts`.
 
-**Ajouter un chapitre = créer un dossier avec ces fichiers.** Aucune autre modification : la liste des chapitres, les onglets, la navigation et la recherche se mettent à jour seuls. Les classes possibles sont `premiere` et `terminale`, les matières `maths`, `maths-expertes` (Terminale seulement), `physique-chimie` et `sciences-ingenieur` (voir `src/lib/catalogue.ts`).
+**Ajouter un chapitre = créer un dossier avec ces fichiers.** Aucune autre modification : la liste des chapitres, les onglets, la navigation et la recherche se mettent à jour seuls. Les classes possibles sont `premiere`, `terminale` et `notions` (rubrique « Notions », maths seulement, sans numéro de chapitre), les matières `maths`, `maths-expertes` (Terminale seulement), `physique-chimie` et `sciences-ingenieur` (voir `src/lib/catalogue.ts`).
 
 ### Le cours (`cours.mdx`)
 

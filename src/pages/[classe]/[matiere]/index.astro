@@ -12,6 +12,8 @@ import EncartEnAvant from '../../../components/EncartEnAvant.astro';
 import Icone from '../../../components/Icone.astro';
 import {
   CLASSES,
+  libelleChapitre,
+  matiereUnique,
   matieresDe,
   miseEnAvant,
   urlChapitre,
@@ -32,18 +34,21 @@ export const getStaticPaths = (() =>
 
 const { classe, matiere } = Astro.props as { classe: Classe; matiere: Matiere };
 const chapitres = await chapitresDe(classe.slug, matiere.slug);
-const titre = `${matiere.nom} · ${classe.nom}`;
+// Rubrique à une seule matière (ex. Notions) : la page porte le nom de la rubrique.
+const seule = Boolean(matiereUnique(classe.slug));
+const titre = seule ? classe.nom : `${matiere.nom} · ${classe.nom}`;
 const enAvant = chapitres.filter((c) => miseEnAvant(c));
 const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
 ---
 
 <Base titre={titre}>
-  <Fil elements={[{ nom: classe.nom, url: urlClasse(classe.slug) }, { nom: matiere.court }]} />
+  <Fil elements={seule ? [{ nom: classe.nom }] : [{ nom: classe.nom, url: urlClasse(classe.slug) }, { nom: matiere.court }]} />
   {
     chapitres.length > 0 ? (
       <>
         <section class="intro">
           <h1>{titre}</h1>
+          {seule && <p class="chapeau">{classe.accroche}.</p>}
         </section>
 
         {enAvant.map((c) => (
@@ -51,7 +56,7 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
         ))}
 
         <h2 class="section-titre">
-          Chapitres de {classe.nom} · {matiere.court}
+          {seule ? `Liste des ${classe.unite ?? 'chapitre'}s` : `Chapitres de ${classe.nom} · ${matiere.court}`}
         </h2>
         <p class="progression-exos progression-matiere" data-progression-matiere hidden data-pagefind-ignore>
           <span data-progression-texte></span>
@@ -72,7 +77,7 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
                     {c.numero}
                   </span>
                   <span class="chapitre-compact-titre">
-                    <span class="sr-only">Chapitre {c.numero} : </span>
+                    <span class="sr-only">{libelleChapitre(c.classe, c.numero)} : </span>
                     {c.titre}
                   </span>
                   {info && <span class="etiquette etiquette--epreuve">Sans calculatrice</span>}

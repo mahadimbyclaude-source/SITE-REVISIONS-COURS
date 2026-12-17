@@ -1,0 +1,35 @@
+---
+// Les trois positions de deux droites du plan, et le nombre de solutions du système correspondant.
+import Schema from '../../Schema.astro';
+
+const l = 136; // largeur d'un cadre
+const h = 110; // hauteur d'un cadre
+const y0 = 12;
+const cadres = [
+  { x: 8, titre: 'Sécantes', nombre: 'une solution', det: 'ad − bc ≠ 0' },
+  { x: 152, titre: 'Parallèles', nombre: 'aucune solution', det: 'ad − bc = 0' },
+  { x: 296, titre: 'Confondues', nombre: 'infinité de solutions', det: 'ad − bc = 0' },
+];
+
+const legende = String.raw`Deux droites d’équations $ax + by = e$ et $cx + dy = f$. Si $ad - bc \neq 0$, elles sont sécantes : le système a une unique solution. Si $ad - bc = 0$, elles sont parallèles : le système n’a aucune solution si elles sont distinctes, et une infinité si elles sont confondues.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 190" role="img" aria-label="Trois cadres. Dans le premier, deux droites se croisent en un point. Dans le deuxième, deux droites parallèles ne se rencontrent pas. Dans le troisième, les deux droites sont superposées.">
+    {cadres.map((c) => <rect class="s-cadre" x={c.x} y={y0} width={l} height={h} rx="6"></rect>)}
+    <line class="s-courbe" x1={cadres[0].x + 14} y1={y0 + 96} x2={cadres[0].x + l - 14} y2={y0 + 14} />
+    <line class="s-courbe-2" x1={cadres[0].x + 14} y1={y0 + 30} x2={cadres[0].x + l - 14} y2={y0 + 84} />
+    <circle class="s-point" cx={cadres[0].x + 68} cy={y0 + 55} r="5" />
+    <line class="s-courbe" x1={cadres[1].x + 14} y1={y0 + 80} x2={cadres[1].x + l - 14} y2={y0 + 14} />
+    <line class="s-courbe-2" x1={cadres[1].x + 14} y1={y0 + 100} x2={cadres[1].x + l - 14} y2={y0 + 34} />
+    <line class="s-courbe" x1={cadres[2].x + 14} y1={y0 + 90} x2={cadres[2].x + l - 14} y2={y0 + 20} style="stroke-width: 6px" />
+    <line class="s-courbe-2" x1={cadres[2].x + 14} y1={y0 + 90} x2={cadres[2].x + l - 14} y2={y0 + 20} stroke-dasharray="8 6" />
+    {cadres.map((c) => (
+      <g>
+        <text x={c.x + l / 2} y={y0 + h + 20} font-size="13" text-anchor="middle" class="s-gras">{c.titre}</text>
+        <text x={c.x + l / 2} y={y0 + h + 38} font-size="12" text-anchor="middle">{c.nombre}</text>
+        <text x={c.x + l / 2} y={y0 + h + 56} font-size="12" text-anchor="middle" class="s-doux">{c.det}</text>
+      </g>
+    ))}
+  </svg>
+</Schema>

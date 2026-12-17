@@ -1,0 +1,314 @@
+---
+titre: Les sommes et le symbole Σ
+ordre: 1
+description: Écrire et lire une somme avec le symbole Σ, règles de calcul, changement d’indice, sommes à connaître, sommes télescopiques, sommes et suites.
+---
+
+import SchemaGauss from '../../../../../components/schemas/sommes/Gauss.astro';
+import SchemaImpairs from '../../../../../components/schemas/sommes/Impairs.astro';
+import SchemaGeometrique from '../../../../../components/schemas/sommes/Geometrique.astro';
+
+{/*
+  Notion transversale (Première et Terminale) : le symbole Σ.
+  Plan : notation, règles de calcul, changement d'indice, sommes à connaître, télescopage, sommes et suites.
+*/}
+
+## Le symbole Σ
+
+<Bloc type="definition" titre="Symbole somme">
+
+Soient $p \leq n$ deux entiers et $a_p$, $a_{p+1}$, …, $a_n$ des réels. On note
+
+$$
+\sum_{k=p}^{n} a_k = a_p + a_{p+1} + \cdots + a_n.
+$$
+
+On lit « somme pour $k$ allant de $p$ à $n$ de $a_k$ ». La lettre grecque $\Sigma$ (sigma majuscule) est le « S » de « somme ». L’entier $k$ est l’**indice** ; $p$ et $n$ sont les **bornes**.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Nombre de termes">
+
+La somme $\displaystyle\sum_{k=p}^{n} a_k$ compte $n - p + 1$ termes. Par exemple, de $k = 1$ à $k = n$ il y a $n$ termes, et de $k = 0$ à $k = n$ il y en a $n + 1$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$$
+\sum_{k=1}^{4} k^2 = 1 + 4 + 9 + 16 = 30, \qquad \sum_{k=0}^{3} 2^k = 1 + 2 + 4 + 8 = 15, \qquad \sum_{k=3}^{6} (2k + 1) = 7 + 9 + 11 + 13 = 40.
+$$
+
+Pour calculer, on remplace $k$ par chaque entier de $p$ à $n$, puis on additionne.
+
+</Bloc>
+
+<Bloc type="remarque" titre="L’indice est muet">
+
+Le résultat ne dépend pas du nom de l’indice : $\displaystyle\sum_{k=1}^{n} k^2 = \sum_{i=1}^{n} i^2 = 1^2 + 2^2 + \cdots + n^2$. En revanche, il dépend des bornes : c’est une expression en $n$, pas en $k$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Écrire une somme avec Σ">
+
+1. Trouver le **terme général** : une expression de $a_k$ en fonction de $k$ qui donne chaque terme.
+2. Trouver les **bornes** : la valeur de $k$ pour le premier terme et pour le dernier.
+3. Vérifier sur le premier et le dernier terme, et compter les termes.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+- $2 + 4 + 6 + \cdots + 100$ : le terme général est $2k$, de $k = 1$ à $k = 50$, donc la somme vaut $\displaystyle\sum_{k=1}^{50} 2k$.
+- $1 + \dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^{10}} = \displaystyle\sum_{k=0}^{10} \frac{1}{2^k}$ ($11$ termes).
+- $1 - 2 + 3 - 4 + \cdots - 100 = \displaystyle\sum_{k=1}^{100} (-1)^{k+1} k$ : le facteur $(-1)^{k+1}$ vaut $1$ pour $k$ impair et $-1$ pour $k$ pair.
+
+</Bloc>
+
+<Bloc type="attention">
+
+- Si le terme général ne dépend pas de $k$, il est répété : $\displaystyle\sum_{k=1}^{n} n = n \times n = n^2$, car $n$ est fixé pendant que $k$ varie.
+- On ne mélange pas l’indice et une borne : dans $\displaystyle\sum_{k=1}^{n} a_k$, l’indice est $k$, et $a_n$ n’est que le dernier terme.
+
+</Bloc>
+
+## Règles de calcul
+
+<Bloc type="propriete" titre="Linéarité">
+
+Pour tous réels $a_k$, $b_k$ et tout réel $\lambda$ qui ne dépend pas de $k$ :
+
+$$
+\sum_{k=p}^{n} (a_k + b_k) = \sum_{k=p}^{n} a_k + \sum_{k=p}^{n} b_k \qquad \text{et} \qquad \sum_{k=p}^{n} \lambda\, a_k = \lambda \sum_{k=p}^{n} a_k.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On regroupe les termes autrement : $(a_p + b_p) + \cdots + (a_n + b_n) = (a_p + \cdots + a_n) + (b_p + \cdots + b_n)$. De même, $\lambda a_p + \cdots + \lambda a_n = \lambda (a_p + \cdots + a_n)$ en factorisant.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Somme d’une constante">
+
+Si $c$ ne dépend pas de $k$, alors $\displaystyle\sum_{k=p}^{n} c = (n - p + 1)\, c$ : on additionne $n - p + 1$ fois le nombre $c$. En particulier, $\displaystyle\sum_{k=1}^{n} 1 = n$.
+
+</Bloc>
+
+<Bloc type="propriete" titre="Relation de Chasles">
+
+Pour tout entier $m$ tel que $p \leq m < n$ :
+
+$$
+\sum_{k=p}^{n} a_k = \sum_{k=p}^{m} a_k + \sum_{k=m+1}^{n} a_k.
+$$
+
+On s’en sert souvent pour retirer les premiers termes : $\displaystyle\sum_{k=m+1}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m} a_k$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec la formule $\displaystyle\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$ vue plus bas :
+
+$$
+\sum_{k=1}^{n} (3k + 2) = 3\sum_{k=1}^{n} k + \sum_{k=1}^{n} 2 = \frac{3n(n + 1)}{2} + 2n.
+$$
+
+Et $\displaystyle\sum_{k=11}^{50} k = \sum_{k=1}^{50} k - \sum_{k=1}^{10} k = 1\,275 - 55 = 1\,220$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+Il n’y a **pas** de règle pour un produit, un carré ou un quotient :
+
+$$
+\sum_{k=1}^{n} a_k b_k \neq \left(\sum_{k=1}^{n} a_k\right)\left(\sum_{k=1}^{n} b_k\right), \qquad \sum_{k=1}^{n} a_k^2 \neq \left(\sum_{k=1}^{n} a_k\right)^2.
+$$
+
+Contre-exemple : $\displaystyle\sum_{k=1}^{2} k^2 = 1 + 4 = 5$, alors que $\left(\displaystyle\sum_{k=1}^{2} k\right)^2 = 3^2 = 9$.
+
+</Bloc>
+
+## Changement d’indice
+
+<Bloc type="methode" titre="Décaler l’indice">
+
+On pose $j = k + q$ (avec $q$ entier fixé) : quand $k$ va de $p$ à $n$, $j$ va de $p + q$ à $n + q$, et
+
+$$
+\sum_{k=p}^{n} a_{k+q} = \sum_{j=p+q}^{n+q} a_j.
+$$
+
+On change **les bornes et le terme général en même temps** : le nombre de termes ne change pas.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Avec $j = k - 2$ : $\displaystyle\sum_{k=3}^{n+2} (k - 2)^2 = \sum_{j=1}^{n} j^2$. Avec $j = k + 1$ : $\displaystyle\sum_{k=0}^{n-1} 2^{k+1} = \sum_{j=1}^{n} 2^j$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Renverser l’ordre">
+
+On pose $j = n - k$ : quand $k$ va de $0$ à $n$, $j$ va de $n$ à $0$, donc $\displaystyle\sum_{k=0}^{n} a_{n-k} = \sum_{j=0}^{n} a_j$. C’est la somme lue de droite à gauche.
+
+</Bloc>
+
+## Sommes à connaître
+
+<Bloc type="theoreme" titre="Trois sommes de référence">
+
+Pour tout entier $n \geq 1$ et tout réel $q \neq 1$ :
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}, \qquad \sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}.
+$$
+
+Si $q = 1$, tous les termes valent $1$ et $\displaystyle\sum_{k=0}^{n} 1^k = n + 1$.
+
+</Bloc>
+
+<SchemaGauss />
+
+<Bloc type="demonstration">
+
+**Somme des entiers.** On note $S = \displaystyle\sum_{k=1}^{n} k$ et on renverse l’ordre avec $j = n + 1 - k$, qui va aussi de $1$ à $n$ :
+
+$$
+S = \sum_{k=1}^{n} (n + 1 - k), \quad \text{donc} \quad 2S = \sum_{k=1}^{n} \big(k + (n + 1 - k)\big) = \sum_{k=1}^{n} (n + 1) = n(n + 1).
+$$
+
+**Somme géométrique.** On note $S = \displaystyle\sum_{k=0}^{n} q^k$. Alors $qS = \displaystyle\sum_{k=0}^{n} q^{k+1} = \sum_{j=1}^{n+1} q^j$, et dans $S - qS$ tous les termes se simplifient sauf $q^0 = 1$ et $q^{n+1}$ : $S(1 - q) = 1 - q^{n+1}$. Comme $q \neq 1$, on divise par $1 - q$.
+
+</Bloc>
+
+<SchemaGeometrique />
+
+<Bloc type="propriete" titre="Sommes de termes d’une suite arithmétique ou géométrique">
+
+- Pour une suite **arithmétique**, une somme de termes consécutifs vaut
+
+$$
+\text{nombre de termes} \times \frac{\text{premier terme} + \text{dernier terme}}{2}.
+$$
+
+- Pour une suite **géométrique** de raison $q \neq 1$, une somme de termes consécutifs vaut
+
+$$
+\text{premier terme} \times \frac{1 - q^{\text{nombre de termes}}}{1 - q}.
+$$
+
+</Bloc>
+
+<Bloc type="exemple">
+
+$\displaystyle\sum_{k=0}^{10} (3 + 2k) = 11 \times \frac{3 + 23}{2} = 143$ ($11$ termes, de $3$ à $23$).
+
+$\displaystyle\sum_{k=1}^{n} 3 \times 2^k = 6 \times \frac{1 - 2^n}{1 - 2} = 6\,(2^n - 1)$ ($n$ termes, le premier vaut $6$).
+
+</Bloc>
+
+<SchemaImpairs />
+
+<Bloc type="exemple" titre="Somme des nombres impairs">
+
+Par linéarité : $\displaystyle\sum_{k=1}^{n} (2k - 1) = 2\sum_{k=1}^{n} k - \sum_{k=1}^{n} 1 = n(n + 1) - n = n^2$. Le dessin ci-dessus le montre sans calcul.
+
+</Bloc>
+
+## Sommes télescopiques
+
+<Bloc type="propriete" titre="Télescopage">
+
+Pour toute suite $(u_k)$ et tous entiers $p \leq n$ :
+
+$$
+\sum_{k=p}^{n} (u_{k+1} - u_k) = u_{n+1} - u_p.
+$$
+
+</Bloc>
+
+<Bloc type="demonstration">
+
+On écrit la somme en colonne : $(u_{p+1} - u_p) + (u_{p+2} - u_{p+1}) + \cdots + (u_{n+1} - u_n)$. Chaque terme $u_{p+1}$, …, $u_n$ apparaît une fois avec le signe $+$ et une fois avec le signe $-$ : ils s’annulent. Il reste le dernier, $u_{n+1}$, et le premier, $-u_p$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Repérer un télescopage">
+
+1. Chercher à écrire le terme général comme une différence $f(k + 1) - f(k)$, par exemple en décomposant une fraction.
+2. Appliquer le télescopage : il ne reste que $f(n + 1) - f(p)$.
+3. Vérifier la formule obtenue pour une petite valeur de $n$.
+
+</Bloc>
+
+<Bloc type="exemple">
+
+Pour tout $k \geq 1$, $\dfrac{1}{k} - \dfrac{1}{k + 1} = \dfrac{(k + 1) - k}{k(k + 1)} = \dfrac{1}{k(k + 1)}$. Donc
+
+$$
+\sum_{k=1}^{n} \frac{1}{k(k + 1)} = \sum_{k=1}^{n} \left(\frac{1}{k} - \frac{1}{k + 1}\right) = 1 - \frac{1}{n + 1} = \frac{n}{n + 1}.
+$$
+
+Vérification pour $n = 1$ : $\dfrac{1}{2} = \dfrac{1}{1 + 1}$.
+
+</Bloc>
+
+<Bloc type="demonstration" titre="Somme des carrés">
+
+Pour tout $k$, $(k + 1)^3 - k^3 = 3k^2 + 3k + 1$. On somme de $k = 1$ à $n$ : à gauche, le télescopage donne $(n + 1)^3 - 1$ ; à droite, la linéarité donne $3S + \dfrac{3n(n + 1)}{2} + n$, où $S = \displaystyle\sum_{k=1}^{n} k^2$. Donc
+
+$$
+3S = (n + 1)^3 - 1 - \frac{3n(n + 1)}{2} - n = (n + 1)\left((n + 1)^2 - 1 - \frac{3n}{2}\right) = \frac{(n + 1)(2n^2 + n)}{2},
+$$
+
+d’où $S = \dfrac{n(n + 1)(2n + 1)}{6}$.
+
+</Bloc>
+
+<Bloc type="attention">
+
+L’ordre compte : $\displaystyle\sum_{k=p}^{n} (u_k - u_{k+1}) = u_p - u_{n+1}$. On garde toujours « dernier moins premier » si le terme général est $u_{k+1} - u_k$.
+
+</Bloc>
+
+## Sommes et suites
+
+<Bloc type="definition" titre="Suite des sommes partielles">
+
+À une suite $(u_n)$, on associe la suite $(S_n)$ définie par $S_n = \displaystyle\sum_{k=0}^{n} u_k = u_0 + u_1 + \cdots + u_n$.
+
+</Bloc>
+
+<Bloc type="propriete">
+
+Pour tout $n \in \N$, $S_{n+1} = S_n + u_{n+1}$. Pour tout $n \geq 1$, $u_n = S_n - S_{n-1}$ : on retrouve un terme à partir de deux sommes consécutives.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une somme avec Python">
+
+On part de `s = 0` et on ajoute les termes un par un dans une boucle. Attention : `range(1, n + 1)` parcourt les entiers de $1$ à $n$, alors que `range(n)` va de $0$ à $n - 1$.
+
+```python
+def somme_carres(n):
+    s = 0
+    for k in range(1, n + 1):
+        s = s + k**2
+    return s
+```
+
+`somme_carres(4)` renvoie $30$.
+
+</Bloc>
+
+<Bloc type="remarque" titre="Récurrence et produits">
+
+- En Terminale, les formules de ce chapitre se démontrent aussi par récurrence : on vérifie la formule pour $n = 1$, puis on utilise $S_{n+1} = S_n + u_{n+1}$.
+- De la même façon, $\displaystyle\prod_{k=1}^{n} a_k = a_1 \times a_2 \times \cdots \times a_n$ désigne un **produit**. Par exemple, $\displaystyle\prod_{k=1}^{n} k = n!$ (factorielle de $n$).
+
+</Bloc>

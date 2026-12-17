@@ -1,0 +1,43 @@
+---
+// Somme des n premiers nombres impairs (n = 5) : des équerres de 1, 3, 5, 7, 9 carreaux forment un carré n × n.
+import Schema from '../../Schema.astro';
+
+const n = 5;
+const c = 34;
+const x0 = 135;
+const yBas = 200;
+// Carreau (i ; j), i colonne et j ligne depuis le coin en bas à gauche : il appartient à l'équerre max(i ; j) + 1.
+const carreaux = Array.from({ length: n * n }, (_, t) => {
+  const i = t % n;
+  const j = Math.floor(t / n);
+  return { x: x0 + i * c, y: yBas - (j + 1) * c, equerre: Math.max(i, j) + 1, coin: i === j };
+});
+
+const bleu = 'fill: var(--bleu-200); stroke: var(--bleu-600); stroke-width: 1.5px';
+const jaune = 'stroke-width: 1.5px';
+
+const legende = String.raw`Chaque équerre ajoute le nombre impair suivant : $1$, puis $3$, $5$, $7$ et $9$ carreaux. Les $5$ équerres remplissent un carré de côté $5$, donc $1 + 3 + 5 + 7 + 9 = 5^2$. De même, $1 + 3 + \cdots + (2n - 1) = n^2$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Un carré de 5 carreaux sur 5 découpé en équerres emboîtées depuis le coin en bas à gauche, de 1, 3, 5, 7 et 9 carreaux, alternativement bleues et jaunes. Le nombre de carreaux de chaque équerre est écrit dans son coin.">
+    <defs>
+      <marker id="so-im-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="so-im-q" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M10,0 L0,5 L10,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {carreaux.map((q) => (
+      <rect class={q.equerre % 2 ? undefined : 's-accent'} x={q.x} y={q.y} width={c} height={c} style={q.equerre % 2 ? bleu : jaune}></rect>
+    ))}
+    {carreaux.filter((q) => q.coin).map((q) => (
+      <text x={q.x + c / 2} y={q.y + c / 2 + 5} font-size="14" text-anchor="middle" class="s-gras">{2 * q.equerre - 1}</text>
+    ))}
+    <line class="s-trait" x1={x0 + 2} y1={yBas + 14} x2={x0 + n * c - 2} y2={yBas + 14} marker-start="url(#so-im-q)" marker-end="url(#so-im-p)"></line>
+    <text x={x0 + (n * c) / 2} y={yBas + 33} font-size="13" text-anchor="middle"><tspan class="s-variable">n</tspan> = 5</text>
+    <line class="s-trait" x1={x0 + n * c + 14} y1={yBas - n * c + 2} x2={x0 + n * c + 14} y2={yBas - 2} marker-start="url(#so-im-q)" marker-end="url(#so-im-p)"></line>
+    <text x={x0 + n * c + 24} y={yBas - (n * c) / 2 + 5} font-size="13"><tspan class="s-variable">n</tspan> = 5</text>
+  </svg>
+</Schema>

@@ -2818,6 +2818,60 @@
   formule: '\pi P = \pi'
   chapitre: terminale/maths-expertes/graphes-et-chaines-de-markov
 
+# ================================ NOTIONS ====================================
+
+- id: changement-indice
+  terme: Changement d’indice
+  categorie: maths
+  aliases: [décalage d’indice, glissement d’indice]
+  definition: >-
+    On remplace l’indice d’une somme par un autre, par exemple $j = k + 1$ : on change les
+    bornes et le terme général en même temps, sans changer la valeur de la somme.
+  formule: '\sum_{k=0}^{n-1} a_{k+1} = \sum_{j=1}^{n} a_j'
+  chapitre: notions/maths/sommes
+
+- id: somme-telescopique
+  terme: Somme télescopique
+  categorie: maths
+  aliases: [télescopage, télescopique]
+  definition: >-
+    Somme de différences de termes consécutifs : tous les termes intermédiaires s’éliminent
+    deux à deux, et il ne reste que le dernier moins le premier.
+  formule: '\sum_{k=0}^{n-1} \left(b_{k+1} - b_k\right) = b_n - b_0'
+  chapitre: notions/maths/sommes
+
+- id: systeme-lineaire
+  terme: Système linéaire
+  categorie: maths
+  aliases: [système d’équations, systèmes d’équations, système linéaire de deux équations, substitution, combinaison linéaire]
+  definition: >-
+    Ensemble d’équations du premier degré que les inconnues doivent vérifier en même temps.
+    On le résout par substitution (on isole une inconnue et on la remplace) ou par combinaison
+    (on ajoute des multiples des équations pour éliminer une inconnue).
+  formule: '\begin{cases} ax + by = e \\ cx + dy = f \end{cases}'
+  chapitre: notions/maths/systemes-equations
+
+- id: determinant-systeme
+  terme: Déterminant d’un système
+  categorie: maths
+  aliases: [déterminant d’un système de deux équations]
+  definition: >-
+    Pour un système de deux équations linéaires à deux inconnues, le nombre $ad - bc$. S’il
+    n’est pas nul, le système a une unique solution ; s’il est nul, il n’en a aucune ou en a
+    une infinité (droites parallèles ou confondues).
+  formule: 'ad - bc \neq 0 \iff \text{une unique solution}'
+  chapitre: notions/maths/systemes-equations
+
+- id: pivot-de-gauss
+  terme: Pivot de Gauss
+  categorie: maths
+  aliases: [méthode du pivot, méthode de Gauss, élimination de Gauss, système triangulaire]
+  definition: >-
+    Méthode de résolution d’un système linéaire : on élimine une inconnue après l’autre par
+    des opérations $L_i \leftarrow \alpha L_i + \beta L_j$ ($\alpha \neq 0$) jusqu’à obtenir un système
+    triangulaire, qu’on résout en remontant.
+  chapitre: notions/maths/systemes-equations
+
 # =============================== NOTATIONS ===================================
 
 - id: R-ensemble
@@ -2874,7 +2928,7 @@
   definition: >-
     $\displaystyle\sum_{k=0}^{n} a_k$ se lit « somme des $a_k$ pour $k$ allant de $0$ à $n$ »
     et vaut $a_0 + a_1 + \cdots + a_n$.
-  chapitre: terminale/maths/denombrement
+  chapitre: notions/maths/sommes
 
 - id: appartient
   terme: Symboles des ensembles

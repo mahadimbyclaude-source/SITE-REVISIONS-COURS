@@ -4,7 +4,7 @@
 import { render } from 'astro:content';
 import Bloc from './Bloc.astro';
 import Terme from './Terme.astro';
-import { classeParSlug, matiereParSlug } from '../lib/catalogue';
+import { lieuChapitre } from '../lib/catalogue';
 import type { Chapitre } from '../lib/contenu';
 import { CATEGORIES_PDF } from '../lib/pdf';
 
@@ -13,8 +13,6 @@ interface Props {
   partie?: 'cours' | 'fiche';
 }
 const { chapitre, partie = 'cours' } = Astro.props;
-const classe = classeParSlug(chapitre.classe)!;
-const matiere = matiereParSlug(chapitre.matiere)!;
 const { Content } = await render(partie === 'fiche' ? chapitre.fiche! : chapitre.cours);
 const { nom, consigne } = CATEGORIES_PDF[partie];
 ---
@@ -22,7 +20,7 @@ const { nom, consigne } = CATEGORIES_PDF[partie];
 <div class:list={['feuille', 'feuille--cours', { 'feuille--fiche': partie === 'fiche' }]}>
   <header class="feuille-entete">
     <p class="feuille-surtitre">
-      Révisions Spé · {classe.nom} · {matiere.court} · Chapitre {chapitre.numero}
+      Révisions Spé · {lieuChapitre(chapitre)}
     </p>
     <h1>{chapitre.titre}</h1>
     <p class="feuille-categorie">{nom}</p>

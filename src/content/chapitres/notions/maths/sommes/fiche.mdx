@@ -1,0 +1,69 @@
+---
+titre: Fiche — Les sommes et le symbole Σ
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Notation | $\displaystyle\sum_{k=p}^{n} a_k = a_p + a_{p+1} + \cdots + a_n$ |
+| Nombre de termes | $n - p + 1$ |
+| Somme d’une constante | $\displaystyle\sum_{k=p}^{n} c = (n - p + 1)\,c$ |
+| Linéarité | $\displaystyle\sum (a_k + b_k) = \sum a_k + \sum b_k$ et $\displaystyle\sum \lambda a_k = \lambda \sum a_k$ |
+| Chasles | $\displaystyle\sum_{k=p}^{n} a_k = \sum_{k=p}^{m} a_k + \sum_{k=m+1}^{n} a_k$ |
+| Télescopage | $\displaystyle\sum_{k=p}^{n} (u_{k+1} - u_k) = u_{n+1} - u_p$ |
+
+## Sommes à connaître
+
+| Somme | Valeur |
+| --- | --- |
+| $\displaystyle\sum_{k=1}^{n} k = 1 + 2 + \cdots + n$ | $\dfrac{n(n + 1)}{2}$ |
+| $\displaystyle\sum_{k=1}^{n} k^2$ | $\dfrac{n(n + 1)(2n + 1)}{6}$ |
+| $\displaystyle\sum_{k=1}^{n} (2k - 1) = 1 + 3 + \cdots + (2n - 1)$ | $n^2$ |
+| $\displaystyle\sum_{k=0}^{n} q^k$ avec $q \neq 1$ | $\dfrac{1 - q^{n+1}}{1 - q}$ |
+| Termes consécutifs d’une suite arithmétique | nombre de termes $\times \dfrac{\text{premier} + \text{dernier}}{2}$ |
+| Termes consécutifs d’une suite géométrique ($q \neq 1$) | premier $\times \dfrac{1 - q^{\text{nombre de termes}}}{1 - q}$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Écrire une somme avec Σ">
+
+Trouver le terme général $a_k$ et les bornes, puis vérifier sur le premier et le dernier terme. Exemple : $5 + 7 + \cdots + 51 = \displaystyle\sum_{k=2}^{25} (2k + 1)$, car $2k + 1 = 5$ pour $k = 2$ et $2k + 1 = 51$ pour $k = 25$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Calculer une somme qui n’est pas « toute faite »">
+
+Développer le terme général, couper avec la linéarité, puis utiliser les sommes de référence. Exemple : $\displaystyle\sum_{k=1}^{n} (4k - 3) = 4 \times \frac{n(n + 1)}{2} - 3n = 2n^2 - n$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Somme qui ne commence pas au bon endroit">
+
+Avec Chasles : $\displaystyle\sum_{k=m+1}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m} a_k$. Ou bien changer d’indice : avec $j = k + q$, on décale **les bornes et** le terme général.
+
+</Bloc>
+
+<Bloc type="methode" titre="Télescoper">
+
+Écrire le terme général sous la forme $f(k + 1) - f(k)$ : il ne reste que $f(n + 1) - f(p)$. Exemple : $\dfrac{1}{k(k + 1)} = \dfrac{1}{k} - \dfrac{1}{k + 1}$, donc $\displaystyle\sum_{k=1}^{n} \frac{1}{k(k + 1)} = 1 - \frac{1}{n + 1}$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Retrouver un terme à partir des sommes">
+
+Si $S_n = u_1 + \cdots + u_n$, alors $u_n = S_n - S_{n-1}$ pour $n \geq 2$, et $u_1 = S_1$.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Compter les termes : de $k = 0$ à $k = n$, il y a $n + 1$ termes, pas $n$.
+- $\displaystyle\sum_{k=1}^{n} 5 = 5n$, pas $5$.
+- Pas de règle pour les produits ni les carrés : $\displaystyle\sum a_k b_k \neq \left(\sum a_k\right)\left(\sum b_k\right)$.
+- La formule géométrique part de $q^0 = 1$ : pour $\displaystyle\sum_{k=1}^{n} q^k$, il manque le terme $1$, ou bien on factorise par $q$.
+- Dans un changement d’indice, on change les bornes **et** le terme général.
+
+</Bloc>

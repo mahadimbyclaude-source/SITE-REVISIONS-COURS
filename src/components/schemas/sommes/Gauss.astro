@@ -1,0 +1,45 @@
+---
+// Somme 1 + 2 + … + n (n = 5) : deux escaliers identiques s'emboîtent en un rectangle n × (n + 1).
+import Schema from '../../Schema.astro';
+
+const n = 5;
+const c = 30; // côté d'un carreau
+const x0 = 190;
+const yBas = 220;
+const yHaut = yBas - (n + 1) * c;
+const colonnes = Array.from({ length: n }, (_, i) => i + 1);
+const bleus = colonnes.flatMap((k) => Array.from({ length: k }, (_, j) => ({ x: x0 + (k - 1) * c, y: yBas - (j + 1) * c })));
+const jaunes = colonnes.flatMap((k) =>
+  Array.from({ length: n + 1 - k }, (_, j) => ({ x: x0 + (k - 1) * c, y: yBas - (k + j + 1) * c })),
+);
+
+// Bleu plus soutenu que « s-cadre », pour bien distinguer les deux escaliers.
+const bleu = 'fill: var(--bleu-200); stroke: var(--bleu-600); stroke-width: 1.5px';
+
+const legende = String.raw`Deux escaliers de $1 + 2 + 3 + 4 + 5$ carreaux s’emboîtent en un rectangle de $5$ sur $6$ carreaux : $2 \times (1 + 2 + 3 + 4 + 5) = 5 \times 6$. De même, deux escaliers de $1 + 2 + \cdots + n$ carreaux forment un rectangle de $n$ sur $n + 1$, d’où $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 270" role="img" aria-label="Un rectangle de 5 carreaux de large sur 6 de haut, partagé en deux escaliers : l’escalier bleu a 1, 2, 3, 4 puis 5 carreaux par colonne, l’escalier jaune 5, 4, 3, 2 puis 1, posé à l’envers au-dessus.">
+    <defs>
+      <marker id="so-ga-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+      <marker id="so-ga-q" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M10,0 L0,5 L10,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {bleus.map((b) => <rect x={b.x} y={b.y} width={c} height={c} style={bleu}></rect>)}
+    {jaunes.map((b) => <rect class="s-accent" x={b.x} y={b.y} width={c} height={c} style="stroke-width: 1.5px"></rect>)}
+    {colonnes.map((k) => <text x={x0 + (k - 0.5) * c} y={yBas - k * c + 20} font-size="13" text-anchor="middle">{k}</text>)}
+    {colonnes.map((k) => <text x={x0 + (k - 0.5) * c} y={yHaut + (n + 1 - k) * c - 10} font-size="13" text-anchor="middle">{n + 1 - k}</text>)}
+    <line class="s-trait" x1={x0 + 2} y1={yBas + 16} x2={x0 + n * c - 2} y2={yBas + 16} marker-start="url(#so-ga-q)" marker-end="url(#so-ga-p)"></line>
+    <text x={x0 + (n * c) / 2} y={yBas + 36} font-size="13" text-anchor="middle"><tspan class="s-variable">n</tspan> = 5</text>
+    <line class="s-trait" x1={x0 + n * c + 16} y1={yHaut + 2} x2={x0 + n * c + 16} y2={yBas - 2} marker-start="url(#so-ga-q)" marker-end="url(#so-ga-p)"></line>
+    <text x={x0 + n * c + 26} y={(yHaut + yBas) / 2 + 5} font-size="13"><tspan class="s-variable">n</tspan> + 1 = 6</text>
+    <rect x="18" y="98" width="16" height="16" style={bleu}></rect>
+    <text x="42" y="111" font-size="13">1 + 2 + 3 + 4 + 5</text>
+    <rect class="s-accent" x="18" y="138" width="16" height="16" style="stroke-width: 1.5px"></rect>
+    <text x="42" y="151" font-size="13">5 + 4 + 3 + 2 + 1</text>
+  </svg>
+</Schema>

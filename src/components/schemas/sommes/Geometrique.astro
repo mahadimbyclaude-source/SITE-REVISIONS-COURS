@@ -1,0 +1,49 @@
+---
+// Somme 1/2 + 1/4 + … + 1/64 : on prend à chaque fois la moitié de ce qui reste d'un carré d'aire 1.
+import Schema from '../../Schema.astro';
+
+const bleu = 'fill: var(--bleu-200); stroke: var(--bleu-600); stroke-width: 1.5px';
+const x0 = 120;
+const y0 = 20;
+const s = 200; // côté du carré d'aire 1
+// Morceaux successifs : moitié gauche, puis moitié de ce qui reste, en alternant les découpes.
+const morceaux = [
+  { x: 0, y: 0, l: 0.5, h: 1, d: 2 },
+  { x: 0.5, y: 0, l: 0.5, h: 0.5, d: 4 },
+  { x: 0.5, y: 0.5, l: 0.25, h: 0.5, d: 8 },
+  { x: 0.75, y: 0.5, l: 0.25, h: 0.25, d: 16 },
+  { x: 0.75, y: 0.75, l: 0.125, h: 0.25, d: 32 },
+  { x: 0.875, y: 0.75, l: 0.125, h: 0.125, d: 64 },
+].map((m, i) => ({ X: x0 + m.x * s, Y: y0 + m.y * s, L: m.l * s, H: m.h * s, d: m.d, classe: i % 2 ? 's-accent' : undefined, style: i % 2 ? 'stroke-width: 1.5px' : bleu }));
+// Fraction 1/d écrite en hauteur (numérateur, trait, dénominateur), centrée dans le morceau.
+const taille = (d: number) => (d <= 4 ? 16 : d <= 16 ? 13 : 10);
+const fractions = morceaux
+  .filter((m) => m.d <= 32)
+  .map((m) => ({ d: m.d, t: taille(m.d), cx: m.X + m.L / 2, cy: m.Y + m.H / 2 }));
+const reste = { X: x0 + 0.875 * s, Y: y0 + 0.875 * s, L: 0.125 * s };
+
+const legende = String.raw`Dans un carré d’aire $1$, on colorie la moitié, puis la moitié de ce qui reste, et ainsi de suite. Après $6$ étapes, il reste un carré blanc d’aire $\dfrac{1}{2^6}$, donc $\dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^6} = 1 - \dfrac{1}{2^6}$. De même, après $n$ étapes, il reste $\dfrac{1}{2^n}$.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Un carré découpé en morceaux de plus en plus petits : une moitié, un quart, un huitième, un seizième, un trente-deuxième et un soixante-quatrième, alternativement bleus et jaunes. Il reste un petit carré blanc dans le coin en bas à droite.">
+    <defs>
+      <marker id="so-ge-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" class="s-pointe"></path>
+      </marker>
+    </defs>
+    {morceaux.map((m) => <rect class={m.classe} x={m.X} y={m.Y} width={m.L} height={m.H} style={m.style}></rect>)}
+    {fractions.map((f) => (
+      <g>
+        <text x={f.cx} y={f.cy - f.t * 0.25} font-size={f.t} text-anchor="middle">1</text>
+        <line class="s-rectangle" x1={f.cx - f.t * 0.55} y1={f.cy + 1} x2={f.cx + f.t * 0.55} y2={f.cy + 1}></line>
+        <text x={f.cx} y={f.cy + f.t * 0.95} font-size={f.t} text-anchor="middle">{f.d}</text>
+      </g>
+    ))}
+    <rect class="s-rectangle" x={reste.X} y={reste.Y} width={reste.L} height={reste.L} style="fill: none"></rect>
+    <rect class="s-rectangle" x={x0} y={y0} width={s} height={s} style="fill: none; stroke-width: 2px"></rect>
+    <line class="s-fleche" x1={x0 + s + 46} y1={reste.Y + reste.L / 2} x2={reste.X + reste.L + 4} y2={reste.Y + reste.L / 2} marker-end="url(#so-ge-p)"></line>
+    <text x={x0 + s + 50} y={reste.Y + reste.L / 2 + 5} font-size="13">reste</text>
+    <text x={x0 - 12} y={y0 + s / 2 + 5} font-size="13" text-anchor="end">aire 1</text>
+  </svg>
+</Schema>

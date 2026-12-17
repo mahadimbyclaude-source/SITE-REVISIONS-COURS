@@ -14,6 +14,8 @@ function pages(dossier = DIST): string[] {
   return readdirSync(dossier, { withFileTypes: true }).flatMap((e) => {
     if (e.isDirectory()) return e.name === 'pagefind' || e.name === '_astro' ? [] : pages(path.join(dossier, e.name));
     if (e.name !== 'index.html') return [];
+    // Page de redirection (« /notions/ » mène à « /notions/maths/ ») : rien à afficher.
+    if (readFileSync(path.join(dossier, e.name), 'utf8').startsWith('<!doctype html><title>Redirecting')) return [];
     const rel = path.relative(DIST, dossier).split(path.sep).join('/');
     return [rel ? `/${rel}/` : '/'];
   });
@@ -149,7 +151,8 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     expect(titres).toEqual(['Choisis ta classe', 'Comment travailler un chapitre', 'S’entraîner sur de vrais sujets']);
 
     // Terminale : carte active dès qu'un chapitre est en ligne.
-    const terminale = page.locator('main a.carte', { hasText: 'Terminale' });
+    // Carte choisie par son titre : l'accroche de la carte « Notions » cite aussi Première et Terminale.
+    const terminale = page.locator('main a.carte', { has: page.locator('.carte-titre', { hasText: 'Terminale' }) });
     await expect(terminale).toHaveAttribute('href', '/terminale/');
     await expect(terminale).toContainText(/\d+ chapitres? en ligne/);
     await terminale.click();
@@ -174,9 +177,41 @@ test.describe('parcours : accueil, puis Première, puis Mathématiques, puis cha
     await expect(page.locator('header [data-ouvrir-recherche]')).toBeVisible();
   });
 
+  test('Notions : une carte à côté des classes, qui mène directement à la liste des notions', async ({ page }) => {
+    await page.goto('/');
+    const notions = page.locator('main a.carte', { hasText: 'Notions' });
+    await expect(notions).toHaveAttribute('href', '/notions/maths/');
+    await expect(notions).toContainText('2 notions en ligne');
+    await notions.click();
+
+    await expect(page).toHaveURL(/\/notions\/maths\/$/);
+    await expect(page.locator('h1')).toHaveText('Notions');
+    const fil = (await page.locator('.fil li').allInnerTexts()).map((t) => t.replace('›', '').trim());
+    expect(fil).toEqual(['Accueil', 'Notions']);
+    const liens = page.locator('ol.chapitres-compacts .chapitre-compact');
+    await expect(liens).toHaveCount(2);
+    await expect(liens.first()).toHaveAttribute('href', '/notions/maths/sommes/');
+    await expect(liens.nth(1)).toHaveAttribute('href', '/notions/maths/systemes-equations/');
+
+    // Page d'une notion : pas d'étape « Maths » dans le fil, pas de numéro de chapitre, les cinq onglets.
+    await liens.first().click();
+    await expect(page).toHaveURL(/\/notions\/maths\/sommes\/$/);
+    const filNotion = (await page.locator('.fil li').allInnerTexts()).map((t) => t.replace('›', '').trim());
+    expect(filNotion).toEqual(['Accueil', 'Notions', 'Les sommes et le symbole Σ']);
+    await expect(page.locator('.fil a', { hasText: 'Notions' })).toHaveAttribute('href', '/notions/maths/');
+    await expect(page.locator('.chapitre-entete .surtitre')).toHaveText(/^Notions · Maths$/i);
+    await expect(page.locator('.onglets a')).toHaveText([
+      'Cours',
+      'Fiche de révision',
+      'Exercices d’application',
+      'Exos type contrôle',
+      'Masochiste',
+    ]);
+  });
+
   test('Première : choix de la matière, trois cartes de même taille', async ({ page }) => {
     await page.goto('/');
-    await page.locator('main a.carte', { hasText: 'Première' }).click();
+    await page.locator('main a.carte', { has: page.locator('.carte-titre', { hasText: 'Première' }) }).click();
 
     await expect(page).toHaveURL(/\/premiere\/$/);
     await expect(page.locator('h1')).toHaveText('Première · Spécialité');
@@ -347,9 +382,9 @@ test.describe('recherche', () => {
   }
 
   test('les corrections ne sont pas indexées', async ({ page }) => {
-    // « télescopique » n'apparaît que dans une correction.
-    await chercher(page, 'télescopique');
-    expect(await textesResultats(page)).not.toContain('télescopique');
+    // « jupiterocentrique » n'apparaît que dans une correction (« télescopique » est désormais dans le cours sur les sommes).
+    await chercher(page, 'jupiterocentrique');
+    expect(await textesResultats(page)).not.toContain('jupiterocentrique');
   });
 
   test('les indices ne sont pas indexés', async ({ page }) => {
@@ -513,6 +548,8 @@ const CHAPITRES_MASOCHISTES = [
   'premiere/physique-chimie/oxydo-reduction',
   'premiere/physique-chimie/quantite-de-matiere',
   'premiere/physique-chimie/synthese-et-combustions',
+  'notions/maths/sommes',
+  'notions/maths/systemes-equations',
 ];
 
 test.describe('onglet « Masochiste »', () => {
@@ -653,6 +690,9 @@ test.describe('schémas du cours', () => {
     ['/terminale/maths/logarithme/', 2],
     ['/terminale/maths/sinus-cosinus/', 5],
     ['/terminale/maths/primitives-equations-differentielles/', 3],
+    // Rubrique « Notions ».
+    ['/notions/maths/sommes/', 3],
+    ['/notions/maths/systemes-equations/', 3],
   ] as const) {
     test(`${url} : ${nombre} schéma(s) lisible(s), légendes avec formules rendues`, async ({ page }) => {
       await page.goto(url);

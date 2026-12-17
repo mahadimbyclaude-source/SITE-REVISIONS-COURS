@@ -1,0 +1,60 @@
+---
+titre: Fiche — Les systèmes d’équations
+---
+
+## À savoir par cœur
+
+| Notion | À retenir |
+| --- | --- |
+| Solution de $\begin{cases} ax + by = e \\ cx + dy = f \end{cases}$ | un couple $(x\,;\,y)$ qui vérifie les deux équations à la fois |
+| Interprétation graphique | les solutions sont les coordonnées des points communs aux deux droites |
+| Déterminant | $ad - bc$ |
+| $ad - bc \neq 0$ | une unique solution : droites sécantes |
+| $ad - bc = 0$ | aucune solution (droites parallèles distinctes) ou une infinité (droites confondues) |
+| Formules (si $ad - bc \neq 0$) | $x = \dfrac{ed - bf}{ad - bc}$ et $y = \dfrac{af - ce}{ad - bc}$ |
+| Opération autorisée | $L_1 \leftarrow \alpha L_1 + \beta L_2$ avec $\alpha \neq 0$, en gardant $L_2$ |
+| Somme $S$ et produit $P$ | $x$ et $y$ sont les racines de $X^2 - SX + P = 0$ |
+
+## Méthodes express
+
+<Bloc type="methode" titre="Choisir sa méthode pour deux équations">
+
+**Substitution** si une inconnue a un coefficient $1$ ou $-1$ : on l’isole et on remplace. **Combinaison** sinon : on multiplie les équations pour rendre opposés les coefficients d’une inconnue, puis on additionne.
+
+</Bloc>
+
+<Bloc type="methode" titre="Savoir d’avance combien il y a de solutions">
+
+Calculer $ad - bc$. S’il est nul, combiner les équations pour éliminer $x$ et $y$ en même temps : on obtient « $0 = 0$ » (une infinité de solutions) ou une égalité fausse comme « $0 = 5$ » (aucune solution).
+
+</Bloc>
+
+<Bloc type="methode" titre="Pivot de Gauss pour trois équations">
+
+Éliminer $x$ de $L_2$ et $L_3$ avec $L_1$, puis éliminer $y$ de $L_3$ avec la nouvelle $L_2$. Le système devient triangulaire : on trouve $z$, puis $y$, puis $x$.
+
+</Bloc>
+
+<Bloc type="methode" titre="Système avec un paramètre $m$">
+
+Calculer le déterminant en fonction de $m$ et chercher ses valeurs d’annulation. Pour les autres valeurs, la solution est unique (formules ci-dessus) ; pour chaque valeur d’annulation, remplacer $m$ par sa valeur et résoudre le système obtenu.
+
+</Bloc>
+
+<Bloc type="methode" titre="Mettre en équations">
+
+Nommer les inconnues avec leur unité, traduire chaque information par une équation, résoudre, vérifier que la solution a un sens dans le contexte, conclure par une phrase.
+
+</Bloc>
+
+## Pièges classiques
+
+<Bloc type="attention">
+
+- Conclure par un **couple** (ou un triplet), et pas seulement par une valeur de $x$.
+- Ne pas remplacer les deux équations à la fois par des combinaisons l’une de l’autre : on garde toujours une équation.
+- Vérifier la solution dans **toutes** les équations de départ.
+- Un déterminant nul ne veut pas dire « aucune solution » : il peut y en avoir une infinité.
+- Avec $x + y = S$ et $xy = P$, si $X^2 - SX + P = 0$ a deux racines distinctes $r_1$ et $r_2$, il y a deux solutions : $(r_1\,;\,r_2)$ et $(r_2\,;\,r_1)$.
+
+</Bloc>

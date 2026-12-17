@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CLASSES, SITE, urlClasse } from '../lib/catalogue';
+import { CLASSES, SITE, compterChapitres, urlClasse } from '../lib/catalogue';
 import { tousLesChapitres } from '../lib/contenu';
 
 const chapitres = await tousLesChapitres();
@@ -36,9 +36,7 @@ const classes = CLASSES.map((c) => {
               <span class="carte-titre">{c.nom}</span>
               <span class="carte-texte">{c.accroche}</span>
               <span class="carte-pied">
-                <span class="etiquette etiquette--dispo">
-                  {c.nbChapitres} chapitre{c.nbChapitres > 1 ? 's' : ''} en ligne
-                </span>
+                <span class="etiquette etiquette--dispo">{compterChapitres(c.slug, c.nbChapitres)} en ligne</span>
               </span>
             </a>
           ) : (

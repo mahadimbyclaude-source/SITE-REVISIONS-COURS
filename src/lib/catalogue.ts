@@ -37,11 +37,23 @@ export interface Classe {
   slug: string;
   nom: string;
   accroche: string;
+  /** Matières de la rubrique (toutes si absent). Avec une seule matière, on va directement à sa liste. */
+  matieres?: string[];
+  /** Nom d'un chapitre dans la rubrique (« chapitre » si absent) : « 2 notions en ligne ». */
+  unite?: string;
 }
 
 export const CLASSES: Classe[] = [
   { slug: 'premiere', nom: 'Première', accroche: 'Spécialité, programme de 1re générale' },
   { slug: 'terminale', nom: 'Terminale', accroche: 'Spécialité, programme de terminale générale' },
+  // Rubrique transversale : des outils utiles dans plusieurs chapitres, en Première comme en Terminale.
+  {
+    slug: 'notions',
+    nom: 'Notions',
+    accroche: 'Les outils de calcul qui servent partout, en Première comme en Terminale',
+    matieres: ['maths'],
+    unite: 'notion',
+  },
 ];
 
 export interface Matiere {
@@ -112,11 +124,40 @@ export function matiereParSlug(slug: string) {
 
 /** Matières proposées dans une classe (ex. pas de maths expertes en Première). */
 export function matieresDe(classe: string) {
-  return MATIERES.filter((m) => !m.classes || m.classes.includes(classe));
+  const rubrique = classeParSlug(classe);
+  return MATIERES.filter(
+    (m) => (!m.classes || m.classes.includes(classe)) && (!rubrique?.matieres || rubrique.matieres.includes(m.slug)),
+  );
+}
+
+/** Seule matière d'une rubrique (ex. Notions → maths) : pas de page intermédiaire de choix de la matière. */
+export function matiereUnique(classe: string) {
+  const matieres = matieresDe(classe);
+  return matieres.length === 1 ? matieres[0] : undefined;
+}
+
+/** « 1 chapitre », « 17 chapitres », « 2 notions ». */
+export function compterChapitres(classe: string, n: number) {
+  const mot = classeParSlug(classe)?.unite ?? 'chapitre';
+  return `${n} ${mot}${n > 1 ? 's' : ''}`;
+}
+
+/** « Chapitre 3 » ou « Notion 2 ». */
+export function libelleChapitre(classe: string, numero: number) {
+  const mot = classeParSlug(classe)?.unite ?? 'chapitre';
+  return `${mot.charAt(0).toUpperCase()}${mot.slice(1)} ${numero}`;
+}
+
+/** Où se trouve un chapitre : « Première · Maths · Chapitre 3 », ou « Notions · Maths » (rubrique sans numéros). */
+export function lieuChapitre(chapitre: { classe: string; matiere: string; numero: number }) {
+  const classe = classeParSlug(chapitre.classe);
+  const lieu = `${classe?.nom ?? chapitre.classe} · ${matiereParSlug(chapitre.matiere)?.court ?? chapitre.matiere}`;
+  return classe?.unite ? lieu : `${lieu} · Chapitre ${chapitre.numero}`;
 }
 
 export function urlClasse(classe: string) {
-  return `/${classe}/`;
+  const unique = matiereUnique(classe);
+  return unique ? urlMatiere(classe, unique.slug) : `/${classe}/`;
 }
 
 export function urlMatiere(classe: string, matiere: string) {

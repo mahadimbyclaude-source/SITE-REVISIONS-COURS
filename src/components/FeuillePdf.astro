@@ -2,7 +2,7 @@
 // Une catégorie d'exercices d'un chapitre, mise en page pour un PDF A4 :
 // en-tête, tous les énoncés, puis tous les corrigés à partir d'une nouvelle page.
 // Pas d'indices : la feuille sert à chercher sur papier, le corrigé est à la fin.
-import { DIFFICULTES, classeParSlug, formaterDuree, matiereParSlug } from '../lib/catalogue';
+import { DIFFICULTES, formaterDuree, lieuChapitre } from '../lib/catalogue';
 import { nommerChapitresMobilises, type Chapitre, type Exercice } from '../lib/contenu';
 import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
 import { CATEGORIES_PDF, type CategorieExos } from '../lib/pdf';
@@ -16,8 +16,6 @@ interface Props {
 }
 const { chapitre, categorie, exos, chapitres } = Astro.props;
 
-const classe = classeParSlug(chapitre.classe)!;
-const matiere = matiereParSlug(chapitre.matiere)!;
 const { nom, consigne } = CATEGORIES_PDF[categorie];
 
 // Exercices d'application regroupés par notion, comme sur le site ; numérotation continue.
@@ -60,7 +58,7 @@ const unParPage = categorie !== 'application';
 <div class="feuille">
   <header class="feuille-entete">
     <p class="feuille-surtitre">
-      Révisions Spé · {classe.nom} · {matiere.court} · Chapitre {chapitre.numero}
+      Révisions Spé · {lieuChapitre(chapitre)}
     </p>
     <h1>{chapitre.titre}</h1>
     <p class="feuille-categorie">{nom}</p>

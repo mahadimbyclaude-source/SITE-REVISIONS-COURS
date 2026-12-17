@@ -8,7 +8,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
 import Exercice from '../../../components/Exercice.astro';
 import Fil from '../../../components/Fil.astro';
-import { CLASSES, MATIERES, urlClasse, urlMatiere, type Classe, type Matiere } from '../../../lib/catalogue';
+import { CLASSES, MATIERES, matiereUnique, urlClasse, urlMatiere, type Classe, type Matiere } from '../../../lib/catalogue';
 import { chapitresDe } from '../../../lib/contenu';
 
 export const getStaticPaths = (async () => {
@@ -42,7 +42,7 @@ const titre = 'Exercices personnalisés';
   <Fil
     elements={[
       { nom: classe.nom, url: urlClasse(classe.slug) },
-      { nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) },
+      ...(matiereUnique(classe.slug) ? [] : [{ nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) }]),
       { nom: titre },
     ]}
   />

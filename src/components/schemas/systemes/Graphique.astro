@@ -1,0 +1,26 @@
+---
+// Résolution graphique du système 2x + y = 7, 3x − 2y = 0 : les deux droites se coupent en (2 ; 3).
+import Schema from '../../Schema.astro';
+import Repere from '../graphiques/Repere.astro';
+import { repere } from '../../../lib/schemas';
+
+const r = repere({ x: 70, y: 218 }, 52, 25);
+const cadreX = [-0.6, 5.4];
+const cadreY = [-0.5, 7.6];
+
+const legende = String.raw`Les droites d’équations $2x + y = 7$ et $3x - 2y = 0$ se coupent au point de coordonnées $(2\,;\,3)$ : le couple $(2\,;\,3)$ est l’unique solution du système formé par ces deux équations.`;
+---
+
+<Schema legende={legende}>
+  <svg viewBox="0 0 440 240" role="img" aria-label="Deux droites dans un repère : l’une descend, l’autre monte, et elles se coupent au point de coordonnées 2 et 3, marqué par des pointillés vers les axes.">
+    <Repere id="sy-gr-fleche" r={r} x={[-0.6, 6.2]} y={[-0.5, 8]} grille nombresX={[1, 2, 3, 4, 5]} nombresY={[1, 2, 3, 4, 5, 6, 7]} />
+    <path class="s-courbe" d={r.droite(0, 7, -2, cadreX, cadreY)} />
+    <path class="s-courbe-2" d={r.droite(0, 0, 1.5, cadreX, [cadreY[0], 7.3])} />
+    <line class="s-pointille" x1={r.X(2)} y1={r.Y(3)} x2={r.X(2)} y2={r.Y(0)} />
+    <line class="s-pointille" x1={r.X(2)} y1={r.Y(3)} x2={r.X(0)} y2={r.Y(3)} />
+    <circle class="s-point" cx={r.X(2)} cy={r.Y(3)} r="5" />
+    <text x={r.X(2) + 16} y={r.Y(3) + 5} font-size="13">(2 ; 3)</text>
+    <text x={r.X(3.45) + 6} y={r.Y(0.1) - 8} font-size="13">2<tspan class="s-variable">x</tspan> + <tspan class="s-variable">y</tspan> = 7</text>
+    <text x={r.X(4.9) + 4} y={r.Y(7.3) + 4} font-size="13">3<tspan class="s-variable">x</tspan> − 2<tspan class="s-variable">y</tspan> = 0</text>
+  </svg>
+</Schema>

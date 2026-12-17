@@ -1,0 +1,44 @@
+---
+titre: Utiliser les sommes de référence
+type: application
+notion: Sommes à connaître
+difficulte: Facile
+ordre: 6
+
+enonce: |
+  Calculer les sommes suivantes.
+
+  1. $\displaystyle\sum_{k=1}^{100} k$
+  2. $\displaystyle\sum_{k=1}^{10} k^2$
+  3. $\displaystyle\sum_{k=0}^{10} 2^k$, puis $\displaystyle\sum_{k=1}^{10} 2^k$
+  4. $\displaystyle\sum_{k=0}^{n} \left(\frac{1}{3}\right)^k$, en fonction de $n$
+
+indices:
+  - |
+    Les formules à utiliser : $\dfrac{n(n + 1)}{2}$, $\dfrac{n(n + 1)(2n + 1)}{6}$ et $\dfrac{1 - q^{n+1}}{1 - q}$ pour $q \neq 1$.
+  - |
+    La formule géométrique part de $k = 0$. Pour la somme de $k = 1$ à $k = 10$, il manque le terme $2^0 = 1$.
+
+correction: |
+  > **1. Démarche.** On reconnaît la somme des entiers de $1$ à $n$, avec $n = 100$.
+
+  $\displaystyle\sum_{k=1}^{100} k = \frac{100 \times 101}{2} = 5\,050$.
+
+  > **2. Démarche.** On reconnaît la somme des carrés, avec $n = 10$.
+
+  $\displaystyle\sum_{k=1}^{10} k^2 = \frac{10 \times 11 \times 21}{6} = \frac{2\,310}{6} = 385$.
+
+  > **3. Démarche.** Somme géométrique de raison $q = 2$ ; pour la seconde, on retire le terme $k = 0$.
+
+  $\displaystyle\sum_{k=0}^{10} 2^k = \frac{1 - 2^{11}}{1 - 2} = 2^{11} - 1 = 2\,047$, donc $\displaystyle\sum_{k=1}^{10} 2^k = 2\,047 - 1 = 2\,046$.
+
+  > **4. Démarche.** Somme géométrique de raison $q = \dfrac{1}{3} \neq 1$, de $k = 0$ à $k = n$.
+
+  $$
+  \sum_{k=0}^{n} \left(\frac{1}{3}\right)^k = \frac{1 - \left(\frac{1}{3}\right)^{n+1}}{1 - \frac{1}{3}} = \frac{3}{2}\left(1 - \frac{1}{3^{n+1}}\right).
+  $$
+
+  Vérification pour $n = 1$ : $1 + \dfrac{1}{3} = \dfrac{4}{3}$, et $\dfrac{3}{2} \times \dfrac{8}{9} = \dfrac{4}{3}$.
+
+  **À retenir.** Avant d’appliquer une formule, on contrôle que la somme commence bien là où la formule commence : à $k = 1$ pour les entiers et les carrés, à $k = 0$ pour la somme géométrique.
+---

@@ -22,6 +22,8 @@ import {
   classeParSlug,
   matiereParSlug,
   urlChapitre,
+  lieuChapitre,
+  matiereUnique,
   urlClasse,
   urlMatiere,
   type Onglet,
@@ -68,6 +70,10 @@ const precisionVoisin = (c: Chapitre) => {
 
 const classe = classeParSlug(chapitre.classe)!;
 const matiere = matiereParSlug(chapitre.matiere)!;
+// Rubrique « Notions » : « Notion précédente » plutôt que « Chapitre précédent ».
+const [voisinPrecedent, voisinSuivant] = classe.unite === 'notion'
+  ? ['Notion précédente', 'Notion suivante']
+  : ['Chapitre précédent', 'Chapitre suivant'];
 
 // Contenu de l'onglet
 let Contenu: Awaited<ReturnType<typeof render>>['Content'] | undefined;
@@ -121,13 +127,14 @@ const icones = {
   <Fil
     elements={[
       { nom: classe.nom, url: urlClasse(classe.slug) },
-      { nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) },
+      // Rubrique à une seule matière (ex. Notions) : pas d'étape « matière » dans le fil.
+      ...(matiereUnique(classe.slug) ? [] : [{ nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) }]),
       { nom: chapitre.titre },
     ]}
   />
 
   <header class="chapitre-entete">
-    <p class="surtitre">{classe.nom} · {matiere.court} · Chapitre {chapitre.numero}</p>
+    <p class="surtitre">{lieuChapitre(chapitre)}</p>
     <h1>{chapitre.titre}</h1>
     <p>{chapitre.description}</p>
   </header>
@@ -303,7 +310,7 @@ const icones = {
     {
       precedent && (
         <a class="precedent" href={urlVoisin(precedent)}>
-          <span>← Chapitre précédent{precisionVoisin(precedent)}</span>
+          <span>← {voisinPrecedent}{precisionVoisin(precedent)}</span>
           {precedent.titre}
         </a>
       )
@@ -311,7 +318,7 @@ const icones = {
     {
       suivant && (
         <a class="suivant" href={urlVoisin(suivant)}>
-          <span>Chapitre suivant{precisionVoisin(suivant)} →</span>
+          <span>{voisinSuivant}{precisionVoisin(suivant)} →</span>
           {suivant.titre}
         </a>
       )
