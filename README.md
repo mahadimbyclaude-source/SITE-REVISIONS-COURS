@@ -16,6 +16,8 @@ Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait 
 | `npm run preview` | Sert le site construit, recherche comprise |
 | `npm run dev:pages` | Construit le site puis le sert avec les fonctions serveur (comptes, assistant) et une base D1 locale, sur <http://localhost:8788> |
 | `npm run test:visuel` | Test visuel dans un vrai navigateur (après `npm run build`) |
+| `npm run test:unitaires` | Tests unitaires des points (barème, serveur avec une base D1 locale) |
+| `npm run test:points` | Points et classement de bout en bout, avec le vrai serveur (après `npm run build`) |
 | `npm run pdf` | Régénère les PDF (cours, fiches et exercices) qui ne sont plus à jour (à lancer après toute modification d’un cours, d’une fiche, d’un schéma ou d’un exercice) |
 
 ## Ajouter du contenu
@@ -134,6 +136,15 @@ Mise en service sur Cloudflare (une seule fois) :
 Le hachage du mot de passe coûte du temps de calcul ; l’offre gratuite de Cloudflare accorde 10 ms par requête et renvoie l’erreur 1102 si une fonction dépasse régulièrement. Le nombre d’itérations vaut 60 000 par défaut ; on peut le régler entre 10 000 et 100 000 avec la variable d’environnement **`COMPTES_ITERATIONS`** du projet Pages (plus bas si des connexions échouent avec l’erreur 1102, plus haut avec l’offre payante). Il est enregistré avec chaque mot de passe : les comptes existants continuent de marcher, et leur hachage est refait au nouveau réglage à la connexion suivante.
 
 En local, `npm run dev:pages` fournit une base D1 locale (dans `.wrangler/`, non versionné). Les tests Playwright (`tests/comptes.spec.ts`) remplacent le serveur par un faux serveur en mémoire.
+
+### Points et classement
+
+Avec un compte, chaque exercice coché « Fait » rapporte des points selon sa difficulté (badge « +20 pts » sur l’exercice) ; le total s’affiche dans le bandeau (lien « Classement », la coupe), le détail dans `/compte/`, et `/classement/` montre les dix meilleurs (pseudo seulement ; chacun peut s’en retirer dans `/compte/`).
+
+- **Barème** : `src/data/points.yaml` (points par difficulté et surcharges par exercice). `scripts/generer-points.mjs`, lancé au début de `npm run build` et de `npm run dev`, en tire `src/data/points-catalogue.js` (à ne pas modifier). `npm run points:proposer` affiche les surcharges proposées par l’heuristique (`-- --ecrire` remplace celles du fichier).
+- **Serveur** : le navigateur n’envoie que l’identifiant de l’exercice (`POST /api/points/exercice`) ; le total est **recalculé** à partir de la liste des exercices faits du compte, jamais ajouté (`functions/_commun/points.js`, table `points` créée automatiquement). Routes : `/api/points/exercice`, `/api/points/moi` (profil, réglage du classement), `/api/points/classement` (top 10, en cache 30 s).
+- **Après un changement de barème** : redéployer. Les totaux sont recalculés tout seuls (à la visite suivante de chaque élève, et par lots de 50 comptes quand le classement est recalculé).
+- **Tests** : `npm run test:unitaires` (barème et serveur, avec une base D1 locale fournie par Miniflare) ; `npm run test:points` après `npm run build` (de bout en bout, avec le vrai serveur et une base de test vidée à chaque lancement ; captures dans `test-results/captures-points/`).
 
 ## Déployer sur Cloudflare Pages
 

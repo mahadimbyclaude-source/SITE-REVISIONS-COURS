@@ -395,6 +395,41 @@ p {
   box-shadow: 0 0 0 2px var(--entete);
 }
 
+/* Lien « Classement » : un rond avec une coupe ; connecté, une pastille avec le total de points. */
+.entete-nav a.btn-classement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  flex: none;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.entete-nav a.btn-classement:not([data-total]) {
+  padding: 0;
+}
+
+.entete-nav a.btn-classement:hover,
+.entete-nav a.btn-classement[aria-current='page'] {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.btn-classement svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.btn-classement[data-total] svg {
+  color: var(--jaune-400);
+}
+
 .btn-recherche kbd {
   font: inherit;
   font-size: 0.75rem;
@@ -415,8 +450,8 @@ p {
   }
 }
 
-/* Téléphone : logo, Annales, Glossaire, recherche, compte et thème tiennent sur une ligne dès
-   360 px ; en dessous, la navigation passe à la ligne au lieu de déborder. */
+/* Téléphone : logo, Annales, Glossaire, recherche, classement, compte et thème tiennent sur une
+   ligne dès 360 px ; en dessous, la navigation passe à la ligne au lieu de déborder. */
 @media (max-width: 34rem) {
   .entete-interieur {
     flex-wrap: wrap;
@@ -454,6 +489,30 @@ p {
     height: 1.9rem;
     padding: 0;
   }
+
+  /* Téléphone : la coupe seule (le total est dans « Mon compte » et sur /classement), pour que
+     le bandeau reste sur une ligne. */
+  .entete-nav a.btn-classement,
+  .entete-nav a.btn-classement:not([data-total]) {
+    width: 1.75rem;
+    min-width: 0;
+    height: 1.75rem;
+    padding: 0;
+  }
+
+  .btn-classement-total {
+    display: none;
+  }
+
+  .btn-theme,
+  .entete-nav a.btn-compte {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .entete-nav {
+    gap: 0;
+  }
 }
 
 /* Petits téléphones (360 à 384 px) : logo et liens un peu plus petits pour rester sur une ligne. */
@@ -469,7 +528,32 @@ p {
   }
 
   .entete-nav a {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .logo {
+    gap: 0.25rem;
+  }
+
+  .btn-recherche {
+    padding: 0.35rem;
+  }
+
+  .entete-interieur {
+    padding-inline: 0.6rem;
+  }
+
+  .logo-marque {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .btn-theme,
+  .entete-nav a.btn-compte,
+  .entete-nav a.btn-classement,
+  .entete-nav a.btn-classement:not([data-total]) {
+    width: 1.7rem;
+    height: 1.7rem;
   }
 }
 
@@ -1552,6 +1636,92 @@ details.bloc--demonstration[open] > summary {
 .badge--tres-difficile {
   background: var(--fond-fonce);
   color: var(--jaune-400);
+}
+
+/* Points de l'exercice (src/data/points.yaml) : discret, contour bleu, à côté de la difficulté. */
+.badge-points {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--bleu-200);
+  border-radius: 999px;
+  background: var(--bleu-50);
+  color: var(--bleu-800);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.exo[data-fait] .badge-points {
+  border-color: var(--vert-bord);
+  background: var(--surface);
+  color: var(--vert-texte);
+}
+
+.exo-fait[aria-busy='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Message « +20 points » (src/lib/compte/points.ts) : en bas de l'écran, au-dessus du contenu. */
+.points-annonce {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: var(--ombre), 0 4px 14px rgb(0 0 0 / 0.12);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.points-annonce p {
+  margin: 0;
+}
+
+/* Téléphone : au-dessus du bouton rond de la calculatrice (en bas à droite). */
+@media (max-width: 34rem) {
+  .points-annonce {
+    bottom: max(5rem, calc(env(safe-area-inset-bottom) + 4rem));
+  }
+}
+
+.points-annonce[data-type='gain'] {
+  border-color: var(--vert-bord);
+  background: var(--vert-fond);
+  color: var(--vert-texte);
+}
+
+.points-annonce[data-type='erreur'] {
+  border-color: var(--danger-bord);
+  background: var(--danger-fond);
+  color: var(--danger);
+}
+
+.points-annonce a {
+  color: inherit;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .points-annonce:not([hidden]) {
+    animation: points-annonce-entree 0.2s ease-out;
+  }
+
+  @keyframes points-annonce-entree {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 0.5rem);
+    }
+  }
 }
 
 /* Indices */

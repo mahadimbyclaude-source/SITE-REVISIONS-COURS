@@ -18,6 +18,7 @@ const titreComplet = titre === SITE.nom ? titre : `${titre} · ${SITE.nom}`;
 const surAnnales = Astro.url.pathname.startsWith('/annales');
 const surGlossaire = Astro.url.pathname.startsWith('/glossaire');
 const surCompte = Astro.url.pathname.startsWith('/compte');
+const surClassement = Astro.url.pathname.startsWith('/classement');
 ---
 
 <!doctype html>
@@ -63,6 +64,17 @@ const surCompte = Astro.url.pathname.startsWith('/compte');
             <kbd>/</kbd>
             <span class="sr-only">Ouvrir la recherche</span>
           </button>
+          <a
+            class="btn-classement"
+            href="/classement/"
+            data-lien-classement
+            title="Classement"
+            aria-current={surClassement ? 'page' : undefined}
+          >
+            <Icone nom="trophee" />
+            <span class="btn-classement-total" data-points-entete aria-hidden="true" hidden></span>
+            <span class="sr-only" data-lien-classement-texte>Classement</span>
+          </a>
           <a
             class="btn-compte"
             href="/compte/"
@@ -144,6 +156,7 @@ const surCompte = Astro.url.pathname.startsWith('/compte');
       // de la progression avec le compte (voir src/lib/compte/synchro.ts).
       import { pseudoConnecte } from '../lib/compte/api';
       import { demarrerSynchro } from '../lib/compte/synchro';
+      import { formaterPoints, lireTotal } from '../lib/compte/points';
 
       const lien = document.querySelector<HTMLAnchorElement>('[data-lien-compte]');
       const texte = lien?.querySelector('[data-lien-compte-texte]');
@@ -156,11 +169,34 @@ const surCompte = Astro.url.pathname.startsWith('/compte');
         lien?.toggleAttribute('data-connecte', Boolean(pseudo));
       }
 
-      window.addEventListener('compte:etat', afficherLienCompte);
+      // Lien « Classement » : total de points du compte connecté (calculé par le serveur).
+      const classement = document.querySelector<HTMLAnchorElement>('[data-lien-classement]');
+      const totalEntete = classement?.querySelector<HTMLElement>('[data-points-entete]');
+      const texteClassement = classement?.querySelector('[data-lien-classement-texte]');
+
+      function afficherTotal() {
+        const total = pseudoConnecte() ? lireTotal() : null;
+        const libelle = total === null ? 'Classement' : `Classement — tu as ${formaterPoints(total)}`;
+        classement?.setAttribute('title', libelle);
+        if (texteClassement) texteClassement.textContent = libelle;
+        if (totalEntete) {
+          totalEntete.textContent = total === null ? '' : total.toLocaleString('fr-FR');
+          totalEntete.hidden = total === null;
+        }
+        classement?.toggleAttribute('data-total', total !== null);
+      }
+
+      window.addEventListener('compte:etat', () => {
+        afficherLienCompte();
+        afficherTotal();
+      });
+      window.addEventListener('points:total', afficherTotal);
       window.addEventListener('storage', (e) => {
         if (e.key === 'compte' || e.key === null) afficherLienCompte();
+        if (e.key === 'compte' || e.key === 'points-total' || e.key === null) afficherTotal();
       });
       afficherLienCompte();
+      afficherTotal();
       demarrerSynchro();
     </script>
   </body>

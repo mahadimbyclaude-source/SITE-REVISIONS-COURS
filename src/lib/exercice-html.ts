@@ -46,6 +46,8 @@ export interface CarteExercice {
    * les pages où l'exercice apparaît. Voir src/lib/exercices-faits.ts.
    */
   suivi?: string;
+  /** Points que rapporte l'exercice une fois fait (exercices du site, voir src/lib/points.js). */
+  points?: number | null;
 }
 
 export function htmlExercice(c: CarteExercice) {
@@ -66,10 +68,14 @@ export function htmlExercice(c: CarteExercice) {
           )
           .join(' + ')}</span>`
       : '',
+    c.points
+      ? `<span class="badge-points" data-pagefind-ignore="all" title="Rapporte ${c.points} points une fois coché « Fait », avec un compte">` +
+        `<span aria-hidden="true">+${c.points} pts</span><span class="sr-only">Rapporte ${c.points} points</span></span>`
+      : '',
     // Case « Fait », cachée tant que le script ne l'a pas activée (jamais inutilisable).
     c.suivi
       ? `<label class="exo-fait" hidden data-pagefind-ignore="all">` +
-        `<input type="checkbox" data-exo-fait="${echapperHtml(c.suivi)}">` +
+        `<input type="checkbox" data-exo-fait="${echapperHtml(c.suivi)}"${c.points ? ` data-points="${c.points}"` : ''}>` +
         `<span>Fait<span class="sr-only"> : ${echapperHtml(c.libelle)}</span></span></label>`
       : '',
   ].join('');

@@ -1,6 +1,6 @@
 // Appels aux routes /api/compte/* (functions/api/compte/) et mémoire locale de la connexion.
 
-import { CLE_A_ENVOYER, CLE_COMPTE } from './modifications';
+import { CLE_A_ENVOYER, CLE_COMPTE, CLE_POINTS } from './modifications';
 
 export interface Reponse<T> {
   /** Code HTTP ; 0 si les comptes ne répondent pas (hors ligne, site sans serveur, erreur réseau). */
@@ -9,9 +9,10 @@ export interface Reponse<T> {
   erreur: string | null;
 }
 
+/** chemin : route de /api/compte/ (« donnees »), ou chemin complet (« /api/points/moi »). */
 export async function appeler<T>(chemin: string, methode = 'GET', corps?: unknown): Promise<Reponse<T>> {
   try {
-    const r = await fetch(`/api/compte/${chemin}`, {
+    const r = await fetch(chemin.startsWith('/') ? chemin : `/api/compte/${chemin}`, {
       method: methode,
       headers: corps === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: corps === undefined ? undefined : JSON.stringify(corps),
@@ -59,6 +60,7 @@ export function oublierConnexion() {
   try {
     localStorage.removeItem(CLE_COMPTE);
     localStorage.removeItem(CLE_A_ENVOYER);
+    localStorage.removeItem(CLE_POINTS);
   } catch {
     return;
   }

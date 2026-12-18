@@ -5,6 +5,8 @@
 export const CLES_SYNCHRONISEES = ['exercices-faits', 'derniere-visite'];
 /** { pseudo } : ce navigateur est connecté à un compte. */
 export const CLE_COMPTE = 'compte';
+/** Dernier total de points connu du compte (affichage du bandeau ; calculé par le serveur). */
+export const CLE_POINTS = 'points-total';
 /** Clés modifiées dans ce navigateur, pas encore enregistrées dans le compte. */
 export const CLE_A_ENVOYER = 'compte-a-envoyer';
 

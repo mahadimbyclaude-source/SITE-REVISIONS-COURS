@@ -57,6 +57,23 @@ const SCHEMA = [
     nombre INTEGER NOT NULL,
     debut INTEGER NOT NULL
   )`,
+  // Points (voir functions/_commun/points.js) : une ligne par compte, recalculée à partir des
+  // exercices faits (clé « exercices-faits » de la table donnees). detail = { id: date de validation }.
+  `CREATE TABLE IF NOT EXISTS points (
+    compte_id INTEGER PRIMARY KEY,
+    total INTEGER NOT NULL,
+    nb INTEGER NOT NULL,
+    atteint_le INTEGER NOT NULL,
+    visible INTEGER NOT NULL DEFAULT 1,
+    version TEXT NOT NULL,
+    detail TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS points_classement ON points (visible, total DESC, atteint_le, compte_id)`,
+  `CREATE INDEX IF NOT EXISTS points_version ON points (version)`,
+  `CREATE TABLE IF NOT EXISTS reglages (
+    cle TEXT PRIMARY KEY,
+    valeur TEXT NOT NULL
+  )`,
 ];
 
 let schemaPret = null;

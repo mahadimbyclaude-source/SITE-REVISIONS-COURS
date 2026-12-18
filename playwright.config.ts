@@ -8,6 +8,8 @@ const channel = process.env.PW_CHANNEL ?? (process.platform === 'win32' ? 'msedg
 
 export default defineConfig({
   testDir: 'tests',
+  // Tests unitaires (node --test) et tests des points avec le vrai serveur (playwright.points.config.ts).
+  testIgnore: ['unitaires/**', 'points.spec.ts'],
   outputDir: 'test-results/artefacts',
   fullyParallel: true,
   reporter: [['list']],

@@ -14,6 +14,7 @@
 
 import { appeler, memoriserConnexion, oublierConnexion, pseudoConnecte } from './api';
 import { CLES_SYNCHRONISEES, ecrireAEnvoyer, lireAEnvoyer } from './modifications';
+import { memoriserTotal } from './points';
 
 /** Connexion faite, mais la réunion avec le compte n'a pas encore pu se faire (réseau). */
 const CLE_A_FUSIONNER = 'compte-a-fusionner';
@@ -23,6 +24,8 @@ const TAILLE_MAX_DEPART = 60_000;
 interface Donnees {
   pseudo: string;
   cles: Record<string, string>;
+  /** Total de points du compte, calculé par le serveur (null s'il ne répond pas pour les points). */
+  points?: number | null;
 }
 
 function lire(cle: string): string | null {
@@ -82,9 +85,10 @@ async function envoyer(): Promise<boolean> {
   const cles = lireAEnvoyer();
   if (cles.length === 0) return true;
   const valeurs = Object.fromEntries(cles.map((c) => [c, lire(c)]));
-  const r = await appeler('donnees', 'PUT', { cles: valeurs });
+  const r = await appeler<{ points?: number }>('donnees', 'PUT', { cles: valeurs });
   if (r.statut === 401) sessionPerdue();
   if (r.statut !== 200) return false;
+  memoriserTotal(r.donnees?.points);
   // Une clé modifiée pendant l'envoi reste à envoyer.
   ecrireAEnvoyer(lireAEnvoyer().filter((c) => !(c in valeurs) || lire(c) !== valeurs[c]));
   return true;
@@ -132,6 +136,7 @@ async function recevoir() {
   if (r.statut === 401) return sessionPerdue();
   if (r.statut !== 200 || !r.donnees) return; // hors ligne : on réessaiera à la page suivante
   memoriserConnexion(r.donnees.pseudo);
+  memoriserTotal(r.donnees.points);
   const aEnvoyer = new Set(lireAEnvoyer());
   for (const cle of CLES_SYNCHRONISEES) {
     if (!aEnvoyer.has(cle)) ecrire(cle, r.donnees.cles[cle] ?? null);
@@ -147,6 +152,7 @@ async function fusionner(): Promise<boolean> {
     return false;
   }
   if (r.statut !== 200 || !r.donnees) return false;
+  memoriserTotal(r.donnees.points);
   const serveur = r.donnees.cles;
   const faits = new Set([...idsFaits(lire('exercices-faits')), ...idsFaits(serveur['exercices-faits'])]);
   ecrire('exercices-faits', faits.size > 0 ? JSON.stringify({ version: 1, ids: [...faits].sort() }) : null);

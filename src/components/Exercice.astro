@@ -6,6 +6,7 @@ import { lienRetour, urlChapitre } from '../lib/catalogue';
 import {
   ancreExercice,
   decouperId,
+  estExercicePerso,
   nommerChapitresMobilises,
   type Chapitre,
   type Exercice as ExerciceEntree,
@@ -13,6 +14,7 @@ import {
 import { htmlExercice, htmlLienRetour } from '../lib/exercice-html';
 import { preparerIndices } from '../lib/indices';
 import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
+import { pointsExercice } from '../lib/points.js';
 
 interface Props {
   exo: ExerciceEntree;
@@ -30,6 +32,12 @@ const d = exo.data;
 const { chapitre: slugChapitre } = decouperId(exo.id);
 const ancre = perso ? `${slugChapitre}-${ancreExercice(exo)}` : ancreExercice(exo);
 const indicesPrepares = preparerIndices(d.indices);
+
+// Points de l'exercice (barème src/data/points.yaml) ; aucun pour un exercice personnalisé.
+const points = pointsExercice(exo.id);
+if (points === null && !estExercicePerso(exo) && import.meta.env.PROD) {
+  throw new Error(`${exo.id} : absent du barème des points. Lancer « node scripts/generer-points.mjs ».`);
+}
 
 // Le titre peut contenir une formule : « Étude de $f(x) = 2\sin x - \sin 2x$ ».
 const [titre, enonce, correction, ...indices] = await Promise.all([
@@ -67,6 +75,7 @@ const html = htmlExercice({
     texte: 'Une erreur dans cet exercice ? Signale-la',
   }),
   suivi: exo.id,
+  points,
 });
 ---
 

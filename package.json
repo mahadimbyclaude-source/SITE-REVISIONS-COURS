@@ -5,8 +5,9 @@
   "private": true,
   "description": "Site statique de révisions de spécialité (maths, physique-chimie) — Première et Terminale.",
   "scripts": {
+    "predev": "node scripts/generer-points.mjs",
     "dev": "astro dev",
-    "build": "node --max-old-space-size=6144 node_modules/astro/astro.js build && pagefind --site dist && node scripts/verifier-formules.mjs && node scripts/verifier-pdf.mjs",
+    "build": "node scripts/generer-points.mjs && node --max-old-space-size=6144 node_modules/astro/astro.js build && pagefind --site dist && node scripts/verifier-formules.mjs && node scripts/verifier-pdf.mjs",
     "pdf": "node scripts/generer-pdf.mjs",
     "check:pdf": "node scripts/verifier-pdf.mjs",
     "preview": "astro preview",
@@ -14,7 +15,10 @@
     "check:formules": "node scripts/verifier-formules.mjs",
     "check:glossaire": "node scripts/verifier-glossaire.mjs",
     "test:visuel": "playwright test",
-    "astro": "astro"
+    "test:unitaires": "node --test tests/unitaires/",
+    "test:points": "playwright test -c playwright.points.config.ts",
+    "astro": "astro",
+    "points:proposer": "node scripts/proposer-points.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",

@@ -1,0 +1,292 @@
+---
+// « Classement » : les 10 comptes qui ont le plus de points (pseudo seulement), et la place de
+// l'élève connecté s'il est plus loin. Données : /api/points/classement (public, en cache 30 s)
+// et /api/points/moi (rang de l'élève). Voir functions/_commun/points.js.
+// Page non indexée par la recherche (Pagefind n'indexe que le contenu des chapitres et le
+// glossaire) : son contenu change tout le temps et n'apprend rien sur les cours.
+import { readFileSync } from 'node:fs';
+import yaml from 'js-yaml';
+import Base from '../layouts/Base.astro';
+import Fil from '../components/Fil.astro';
+import { lireBareme, DIFFICULTES_POINTS } from '../lib/points-bareme.js';
+
+const bareme = lireBareme(yaml.load(readFileSync('src/data/points.yaml', 'utf8')));
+---
+
+<Base titre="Classement" description="Les élèves qui ont gagné le plus de points en faisant les exercices de Révisions Spé.">
+  <Fil elements={[{ nom: 'Classement' }]} />
+  <section class="intro">
+    <p class="surtitre">Points</p>
+    <h1>Classement</h1>
+    <p class="chapeau">
+      Avec un compte, chaque exercice coché « Fait » rapporte des points selon sa difficulté. Voici les dix élèves
+      qui en ont le plus.
+    </p>
+  </section>
+
+  <p class="perso-statut" data-chargement>Chargement…</p>
+  <p class="perso-alerte" data-indisponible hidden>
+    Le classement ne répond pas pour le moment. Réessaie un peu plus tard.
+  </p>
+
+  <div class="classement" data-classement hidden>
+    <table class="classement-table">
+      <caption class="sr-only">Les dix élèves qui ont le plus de points</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rang</th>
+          <th scope="col">Pseudo</th>
+          <th scope="col">Points</th>
+        </tr>
+      </thead>
+      <tbody data-lignes></tbody>
+    </table>
+    <p class="classement-vide" data-vide hidden>
+      Personne n’a encore de points. Coche « Fait » sur un exercice pour ouvrir le classement !
+    </p>
+  </div>
+
+  <p class="classement-note" data-moi role="status" hidden></p>
+  <p class="classement-note" data-invite hidden>
+    Connecte-toi pour gagner des points. <a href="/compte/">Se connecter ou créer un compte</a>
+  </p>
+
+  <section class="classement-bareme" aria-labelledby="titre-bareme">
+    <h2 id="titre-bareme">Comment gagner des points</h2>
+    <ul>
+      {
+        DIFFICULTES_POINTS.map((d) => (
+          <li>
+            <strong>{d}</strong> : {bareme.defauts[d]} points
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Certains exercices, plus longs que les autres de même difficulté, rapportent un peu plus ou un peu moins : le
+      nombre exact est affiché sur chaque exercice. Un exercice ne compte qu’une fois ; le décocher retire ses points.
+      Seul ton pseudo apparaît dans le classement, et tu peux t’en retirer dans <a href="/compte/">Mon compte</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .classement-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .classement-table th,
+  .classement-table :global(td) {
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bord);
+  }
+
+  .classement-table th {
+    background: var(--fond-doux);
+    color: var(--bleu-900);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .classement-table th:first-child,
+  .classement-table :global(td:first-child) {
+    width: 4.5rem;
+    text-align: center;
+  }
+
+  .classement-table th:last-child,
+  .classement-table :global(td:last-child) {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .classement-table :global(tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .classement-table :global(td.pseudo) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .classement-table :global(.medaille) {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-weight: 800;
+    background: var(--bleu-100);
+    color: var(--bleu-900);
+  }
+
+  .classement-table :global(tr[data-rang='1'] .medaille) {
+    background: var(--jaune-400);
+    color: var(--sur-clair);
+  }
+
+  .classement-table :global(tr[data-rang='2'] .medaille),
+  .classement-table :global(tr[data-rang='3'] .medaille) {
+    background: var(--jaune-200);
+    color: var(--jaune-texte);
+  }
+
+  .classement-table :global(tr[aria-current]) {
+    background: var(--vert-fond);
+  }
+
+  .classement-table :global(tr[aria-current] td) {
+    color: var(--vert-texte);
+  }
+
+  .classement-table :global(.toi) {
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+
+  .classement-table :global(tr.ecart td) {
+    padding: 0.1rem;
+    text-align: center;
+    color: var(--texte-doux);
+  }
+
+  .classement-vide,
+  .classement-note {
+    margin: 1rem 0 0;
+    color: var(--texte-doux);
+  }
+
+  .classement-bareme {
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+  }
+
+  .classement-bareme h2 {
+    font-size: 1.15rem;
+  }
+
+  .classement-bareme ul {
+    padding-left: 1.2rem;
+  }
+
+  @media (max-width: 34rem) {
+    .classement-table th,
+    .classement-table :global(td) {
+      padding: 0.5rem 0.5rem;
+    }
+
+    .classement-table th:first-child,
+    .classement-table :global(td:first-child) {
+      width: 3.25rem;
+    }
+  }
+</style>
+
+<script>
+  import { appeler, pseudoConnecte } from '../lib/compte/api';
+  import { formaterPoints, memoriserTotal } from '../lib/compte/points';
+
+  interface Ligne {
+    rang: number;
+    pseudo: string;
+    total: number;
+  }
+  interface Moi {
+    pseudo: string;
+    total: number;
+    rang: number | null;
+    visible: boolean;
+  }
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const lignes = $('[data-lignes]');
+
+  function ligne(l: Ligne, toi: boolean) {
+    const tr = document.createElement('tr');
+    tr.dataset.rang = String(l.rang);
+    if (toi) tr.setAttribute('aria-current', 'true');
+    const rang = document.createElement('td');
+    const medaille = document.createElement('span');
+    medaille.className = 'medaille';
+    medaille.textContent = String(l.rang);
+    rang.append(medaille);
+    const pseudo = document.createElement('td');
+    pseudo.className = 'pseudo';
+    pseudo.textContent = l.pseudo;
+    if (toi) {
+      const t = document.createElement('span');
+      t.className = 'toi';
+      t.textContent = ' (toi)';
+      pseudo.append(t);
+    }
+    const total = document.createElement('td');
+    total.textContent = formaterPoints(l.total);
+    tr.append(rang, pseudo, total);
+    return tr;
+  }
+
+  async function demarrer() {
+    const connecte = pseudoConnecte() !== null;
+    const [cl, moi] = await Promise.all([
+      appeler<{ top: Ligne[] }>('/api/points/classement'),
+      connecte ? appeler<Moi>('/api/points/moi') : Promise.resolve(null),
+    ]);
+    $('[data-chargement]').hidden = true;
+    if (cl.statut !== 200 || !cl.donnees) {
+      $('[data-indisponible]').hidden = false;
+      return;
+    }
+    const m = moi?.statut === 200 ? moi.donnees : null;
+    if (m) memoriserTotal(m.total);
+    const top = cl.donnees.top;
+    const pseudoMoi = m?.visible ? m.pseudo : null;
+    let dansLeTop = false;
+    for (const l of top) {
+      const toi = pseudoMoi !== null && l.pseudo === pseudoMoi;
+      dansLeTop ||= toi;
+      lignes.append(ligne(l, toi));
+    }
+    // Hors du top 10 : « … », puis sa propre ligne avec son rang.
+    if (m && m.visible && m.rang !== null && !dansLeTop) {
+      if (top.length > 0) {
+        const ecart = document.createElement('tr');
+        ecart.className = 'ecart';
+        ecart.innerHTML = '<td colspan="3" aria-hidden="true">…</td>';
+        lignes.append(ecart);
+      }
+      lignes.append(ligne({ rang: m.rang, pseudo: m.pseudo, total: m.total }, true));
+    }
+    $('[data-vide]').hidden = lignes.children.length > 0;
+    $('[data-classement]').hidden = false;
+
+    const note = $('[data-moi]');
+    if (m && !m.visible) {
+      note.innerHTML = '';
+      note.append(
+        `Tu as ${formaterPoints(m.total)}, mais tu n’apparais pas dans le classement (réglage de `,
+        Object.assign(document.createElement('a'), { href: '/compte/', textContent: 'Mon compte' }),
+        ').',
+      );
+      note.hidden = false;
+    } else if (m && m.rang === null) {
+      note.textContent = 'Tu n’as pas encore de points : coche « Fait » sur un exercice pour entrer dans le classement.';
+      note.hidden = false;
+    } else if (m && m.rang !== null) {
+      note.textContent = `Tu es ${m.rang === 1 ? '1er' : `${m.rang}e`} avec ${formaterPoints(m.total)}.`;
+      note.hidden = false;
+    }
+    $('[data-invite]').hidden = connecte && moi?.statut !== 401;
+  }
+
+  void demarrer();
+</script>

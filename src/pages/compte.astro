@@ -67,6 +67,29 @@ import Fil from '../components/Fil.astro';
     </details>
   </section>
 
+  <section class="compte-bloc compte-points" data-points hidden aria-labelledby="titre-points">
+    <h2 id="titre-points">Mes points</h2>
+    <p class="compte-aide" data-points-chargement>Chargement…</p>
+    <p class="compte-aide" data-points-erreur hidden>Les points ne répondent pas pour le moment. Réessaie plus tard.</p>
+    <div data-points-contenu hidden>
+      <dl class="points-chiffres">
+        <div><dt>Total</dt><dd data-p-total></dd></div>
+        <div><dt>Exercices faits</dt><dd data-p-nb></dd></div>
+        <div><dt>Classement</dt><dd data-p-rang></dd></div>
+      </dl>
+      <h3>Par difficulté</h3>
+      <ul class="points-repartition" data-p-repartition></ul>
+      <h3>Derniers exercices validés</h3>
+      <ol class="points-derniers" data-p-derniers></ol>
+      <p class="compte-aide" data-p-aucun hidden>Aucun exercice validé pour l’instant : coche « Fait » sur un exercice.</p>
+      <label class="points-visible">
+        <input type="checkbox" data-p-visible />
+        <span>Apparaître dans le <a href="/classement/">classement</a> (seul ton pseudo y est affiché)</span>
+      </label>
+      <p class="compte-message" data-p-message role="status" hidden></p>
+    </div>
+  </section>
+
   <div class="compte-grille" data-compte-deconnecte hidden>
     <form class="compte-bloc compte-form" data-form="connexion" novalidate aria-labelledby="titre-connexion">
       <h2 id="titre-connexion">Se connecter</h2>
@@ -160,6 +183,10 @@ import Fil from '../components/Fil.astro';
     <ul>
       <li>ton pseudo, et ton mot de passe sous une forme brouillée qui ne permet pas de le relire ;</li>
       <li>la liste des exercices cochés « Fait » et la dernière page de chapitre que tu as ouverte ;</li>
+      <li>
+        tes points (calculés à partir des exercices faits), la date où tu as validé chaque exercice et ton choix
+        d’apparaître ou non dans le classement ;
+      </li>
       <li>aucune adresse email, aucun nom, rien d’autre.</li>
     </ul>
     <p>Tu peux supprimer ton compte à tout moment : tout ce qui y est enregistré est alors effacé.</p>
@@ -291,6 +318,88 @@ import Fil from '../components/Fil.astro';
     overflow-wrap: anywhere;
   }
 
+  .compte-points {
+    margin-top: 1.25rem;
+  }
+
+  .compte-points h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .points-chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .points-chiffres div {
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--rayon-petit);
+    background: var(--fond-doux);
+    border: 1px solid var(--bord);
+  }
+
+  .points-chiffres dt {
+    font-size: 0.8rem;
+    color: var(--texte-doux);
+  }
+
+  .points-chiffres dd {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--bleu-900);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .points-repartition {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  .points-derniers {
+    margin: 0;
+    padding-left: 1.3rem;
+    font-size: 0.95rem;
+  }
+
+  .points-derniers :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  .points-derniers :global(.meta) {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--texte-doux);
+  }
+
+  .points-visible {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0.5rem;
+    cursor: pointer;
+  }
+
+  .points-visible input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.3rem 0 0;
+    flex: none;
+    accent-color: var(--bleu-600);
+  }
+
+  .compte-points[hidden] {
+    display: none;
+  }
+
   .compte-donnees {
     margin-top: 2.5rem;
     font-size: 0.95rem;
@@ -306,6 +415,7 @@ import Fil from '../components/Fil.astro';
 <script>
   import { appeler, pseudoConnecte } from '../lib/compte/api';
   import { apresConnexion, deconnecter, quitterCompte } from '../lib/compte/synchro';
+  import { formaterPoints, memoriserTotal } from '../lib/compte/points';
 
   type Etat = 'chargement' | 'indisponible' | 'connecte' | 'deconnecte';
 
@@ -322,7 +432,98 @@ import Fil from '../components/Fil.astro';
   function afficher(etat: Etat, pseudo?: string) {
     for (const [nom, bloc] of Object.entries(blocs)) bloc.hidden = nom !== etat;
     if (pseudo) $('[data-pseudo]').textContent = pseudo;
+    $('[data-points]').hidden = etat !== 'connecte';
+    if (etat === 'connecte') void chargerPoints();
   }
+
+  // ---------------------------------------------------------------- « Mes points »
+
+  interface Points {
+    total: number;
+    nb: number;
+    rang: number | null;
+    visible: boolean;
+    parNiveau: number[];
+    derniers: { id: string; date: number; points: number }[];
+  }
+
+  const NIVEAUX = ['Facile', 'Moyen', 'Difficile', 'Très difficile'];
+  let titres: Promise<Record<string, [string, string, string]>> | null = null;
+
+  function chargerTitres() {
+    titres ??= fetch('/points/exercices.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+    return titres;
+  }
+
+  async function chargerPoints() {
+    const r = await appeler<Points>('/api/points/moi');
+    $('[data-points-chargement]').hidden = true;
+    if (r.statut !== 200 || !r.donnees) {
+      $('[data-points-erreur]').hidden = false;
+      $('[data-points-contenu]').hidden = true;
+      return;
+    }
+    const p = r.donnees;
+    memoriserTotal(p.total);
+    $('[data-points-erreur]').hidden = true;
+    $('[data-p-total]').textContent = formaterPoints(p.total);
+    $('[data-p-nb]').textContent = p.nb.toLocaleString('fr-FR');
+    $('[data-p-rang]').textContent = !p.visible ? 'masqué' : p.rang === null ? '—' : p.rang === 1 ? '1er' : `${p.rang}e`;
+    $('[data-p-repartition]').replaceChildren(
+      ...NIVEAUX.map((nom, i) => {
+        const li = document.createElement('li');
+        li.className = `badge badge--${['facile', 'moyen', 'difficile', 'tres-difficile'][i]}`;
+        li.textContent = `${nom} : ${p.parNiveau[i] ?? 0}`;
+        return li;
+      }),
+    );
+    $<HTMLInputElement>('[data-p-visible]').checked = p.visible;
+    $('[data-p-aucun]').hidden = p.derniers.length > 0;
+    const infos = p.derniers.length ? await chargerTitres() : {};
+    $('[data-p-derniers]').replaceChildren(
+      ...p.derniers.map((d) => {
+        const li = document.createElement('li');
+        const info = infos[d.id];
+        const a = document.createElement('a');
+        a.href = info?.[1] ?? '#';
+        // Titre rendu au build (KaTeX), depuis un fichier du site lui-même.
+        if (info) a.innerHTML = info[0];
+        else a.textContent = d.id;
+        const meta = document.createElement('span');
+        meta.className = 'meta';
+        const date = new Date(d.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        meta.textContent = `${info ? `${info[2]} · ` : ''}+${formaterPoints(d.points)} · ${date}`;
+        li.append(a, meta);
+        return li;
+      }),
+    );
+    $('[data-points-contenu]').hidden = false;
+  }
+
+  $<HTMLInputElement>('[data-p-visible]').addEventListener('change', async (e) => {
+    const caseVisible = e.currentTarget as HTMLInputElement;
+    const voulu = caseVisible.checked;
+    const message = $('[data-p-message]');
+    caseVisible.disabled = true;
+    const r = await appeler<{ visible: boolean }>('/api/points/moi', 'PUT', { visible: voulu });
+    caseVisible.disabled = false;
+    caseVisible.focus();
+    if (r.statut === 200) {
+      message.dataset.type = 'ok';
+      message.textContent = voulu
+        ? 'Tu apparais dans le classement (il est mis à jour toutes les 30 secondes environ).'
+        : 'Tu n’apparais plus dans le classement. Tu gardes tes points.';
+      $('[data-p-rang]').textContent = voulu ? '…' : 'masqué';
+      if (voulu) void chargerPoints();
+    } else {
+      caseVisible.checked = !voulu;
+      delete message.dataset.type;
+      message.textContent = r.erreur ?? INJOIGNABLE;
+    }
+    message.hidden = false;
+  });
 
   function annoncer(texte: string) {
     messagePage.textContent = texte;

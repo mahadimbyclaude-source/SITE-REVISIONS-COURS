@@ -39,6 +39,7 @@ export async function onRequestPost({ request, env }) {
     }
     await db.batch([
       db.prepare('DELETE FROM donnees WHERE compte_id = ?1').bind(compte.id),
+      db.prepare('DELETE FROM points WHERE compte_id = ?1').bind(compte.id),
       db.prepare('DELETE FROM sessions WHERE compte_id = ?1').bind(compte.id),
       db.prepare('DELETE FROM comptes WHERE id = ?1').bind(compte.id),
     ]);
