@@ -30,13 +30,17 @@ correction: |
 
   > **2. Démarche.** La droite d’intersection est l’ensemble des solutions du système des deux équations. On choisit $z$ comme paramètre et on exprime $x$ et $y$ en fonction de $t$.
 
-  Avec $z = t$ :
+  Avec $z = t$, on isole $y$ dans la deuxième équation et on le remplace dans la première :
 
   $$
-  \begin{cases} x + 2y = 1 + t \\ 2x - y = 3 - t \end{cases}
+  \begin{cases} x + 2y = 1 + t \\ 2x - y = 3 - t \\ z = t \end{cases}
+  \iff
+  \begin{cases} x + 2(2x - 3 + t) = 1 + t \\ y = 2x - 3 + t \\ z = t \end{cases}
+  \iff
+  \begin{cases} x = \dfrac{7 - t}{5} \\ y = 2x - 3 + t \\ z = t \end{cases}
   $$
 
-  La deuxième équation donne $y = 2x - 3 + t$ ; dans la première : $x + 4x - 6 + 2t = 1 + t$, soit $x = \dfrac{7 - t}{5}$. Puis $y = \dfrac{14 - 2t}{5} - 3 + t = \dfrac{-1 + 3t}{5}$.
+  En effet, la première équation s’écrit $5x - 6 + 2t = 1 + t$. Puis $y = \dfrac{14 - 2t}{5} - 3 + t = \dfrac{-1 + 3t}{5}$.
 
   $$
   \Delta : \begin{cases} x = \dfrac{7}{5} - \dfrac{1}{5}t \\[4pt] y = -\dfrac{1}{5} + \dfrac{3}{5}t \\[4pt] z = t \end{cases} \qquad (t \in \R).
@@ -54,7 +58,17 @@ correction: |
 
   > **4. Démarche.** Les points communs aux trois plans sont les points de $\Delta$ qui sont dans $\mathcal{P}_3$.
 
-  $(1 - s) + (1 + 3s) + (2 + 5s) - 4 = 0 \iff 7s = 0 \iff s = 0$. Les trois plans ont un seul point commun : $K(1\,;\,1\,;\,2)$.
+  Comme $(1 - s) + (1 + 3s) + (2 + 5s) - 4 = 7s$ :
+
+  $$
+  \begin{cases} x = 1 - s \\ y = 1 + 3s \\ z = 2 + 5s \\ x + y + z - 4 = 0 \end{cases}
+  \iff
+  \begin{cases} x = 1 - s \\ y = 1 + 3s \\ z = 2 + 5s \\ 7s = 0 \end{cases}
+  \iff
+  \begin{cases} s = 0 \\ x = 1 \\ y = 1 \\ z = 2 \end{cases}
+  $$
+
+  Les trois plans ont un seul point commun : $K(1\,;\,1\,;\,2)$.
 
   **À retenir.** Pour l’intersection de deux plans sécants, on résout le système des deux équations en prenant une inconnue comme paramètre. Le vecteur directeur obtenu est orthogonal aux deux vecteurs normaux : c’est une bonne vérification.
 ---

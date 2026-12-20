@@ -31,7 +31,13 @@ indices:
 correction: |
   > **1. Démarche.** Une ligne du tableau = une équation ; on range quantités, prix et montants dans des matrices.
 
-  Le client 1 paie $2x + y + z = 5$, le client 2 $x + y + z = 3,8$, le client 3 $x + 2y + 3z = 7,5$. Ce système s’écrit $QX = T$ avec
+  Les montants payés par les clients 1, 2 et 3 donnent le système
+
+  $$
+  \begin{cases} 2x + y + z = 5 \\ x + y + z = 3,8 \\ x + 2y + 3z = 7,5 \end{cases}
+  $$
+
+  qui s’écrit $QX = T$ avec
 
   $$
   Q = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 2 & 3 \end{pmatrix}, \quad X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}, \quad T = \begin{pmatrix} 5 \\ 3,8 \\ 7,5 \end{pmatrix}.

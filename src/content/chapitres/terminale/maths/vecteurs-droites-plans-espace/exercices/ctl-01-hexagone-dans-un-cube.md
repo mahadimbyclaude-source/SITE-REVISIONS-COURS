@@ -67,9 +67,13 @@ correction: |
 
   $$
   \begin{cases} \dfrac{1}{2} + \dfrac{s}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases}
+  \iff
+  \begin{cases} \dfrac{1}{2} + \dfrac{t}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases}
+  \iff
+  \begin{cases} t = 1 \\[4pt] s = 1 \\[4pt] \dfrac{1}{2} = 0 \end{cases}
   $$
 
-  donne, avec les deux premières équations, $\dfrac{1}{2} + \dfrac{t}{2} = t$, soit $t = s = 1$. La troisième donnerait $\dfrac{1}{2} = 0$ : faux. Les droites $(IJ)$ et $(EC)$ ne sont pas sécantes ; elles sont non coplanaires.
+  donne, avec les deux premières équations, $\dfrac{1}{2} + \dfrac{t}{2} = t$, soit $t = s = 1$. La troisième devient alors $\dfrac{1}{2} = 0$ : faux, le système n’a pas de solution. Les droites $(IJ)$ et $(EC)$ ne sont pas sécantes ; elles sont non coplanaires.
 
   **À retenir.** Pour montrer que plusieurs points sont coplanaires, on exprime tous les vecteurs issus d’un même point comme combinaisons de deux vecteurs non colinéaires. Les coordonnées permettent ensuite de calculer des longueurs (repère orthonormé) et d’étudier des positions relatives.
 ---

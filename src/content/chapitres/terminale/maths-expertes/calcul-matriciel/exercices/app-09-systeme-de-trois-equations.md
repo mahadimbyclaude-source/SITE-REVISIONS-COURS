@@ -43,11 +43,17 @@ correction: |
 
   > **3. Démarche.** On traduit les trois conditions, puis on résout par différences successives.
 
+  On remplace la troisième ligne par $L_3 - L_2$ et la deuxième par $L_2 - L_1$, puis la nouvelle troisième ligne par sa différence avec la nouvelle deuxième :
+
   $$
   \begin{cases} a + b + c = 3 \\ a + 2b + 4c = 6 \\ a + 3b + 9c = 11 \end{cases}
+  \iff
+  \begin{cases} a + b + c = 3 \\ b + 3c = 3 \\ b + 5c = 5 \end{cases}
+  \iff
+  \begin{cases} a + b + c = 3 \\ b + 3c = 3 \\ 2c = 2 \end{cases}
+  \iff
+  \begin{cases} a = 2 \\ b = 0 \\ c = 1 \end{cases}
   $$
-
-  En soustrayant la première ligne à la deuxième : $b + 3c = 3$. En soustrayant la deuxième à la troisième : $b + 5c = 5$. Donc $2c = 2$, $c = 1$, puis $b = 0$ et $a = 2$.
 
   Vérification : $f(t) = 2 + t^2$ donne $f(1) = 3$, $f(2) = 6$, $f(3) = 11$.
 

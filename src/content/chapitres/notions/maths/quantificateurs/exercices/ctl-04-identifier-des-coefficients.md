@@ -45,7 +45,17 @@ indices:
 correction: |
   > **1. Démarche.** Un « pour tout » peut être appliqué à n’importe quelle valeur : chaque valeur de $x$ donne une équation.
 
-  Avec $x = 0$ : $c = 0$. Avec $x = 1$ : $a + b + c = 0$, donc $a + b = 0$. Avec $x = -1$ : $a - b + c = 0$, donc $a - b = 0$. En additionnant, $2a = 0$ : $a = 0$, puis $b = 0$.
+  Avec $x = 0$, $x = 1$ et $x = -1$, on obtient un système. On remplace la deuxième équation par $L_2 - L_1$, la troisième par $L_3 - L_1$, puis on additionne les deux dernières :
+
+  $$
+  \begin{cases} c = 0 \\ a + b + c = 0 \\ a - b + c = 0 \end{cases}
+  \iff
+  \begin{cases} c = 0 \\ a + b = 0 \\ a - b = 0 \end{cases}
+  \iff
+  \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases}
+  \iff
+  \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  $$
 
   > **2. Démarche.** On cherche un contre-exemple.
 
@@ -53,7 +63,15 @@ correction: |
 
   > **3. Démarche.** On écrit le système donné par les trois valeurs.
 
-  $x = 0$ donne $c = 0$ ; $x = 1$ donne $a + b = 0$ ; $x = 2$ donne $4a + 2b = 0$. En retranchant $2$ fois la deuxième équation à la troisième : $2a = 0$, donc $a = 0$, puis $b = 0$.
+  Avec $x = 0$, $x = 1$ et $x = 2$ : $c = 0$, $a + b + c = 0$ et $4a + 2b + c = 0$. On remplace $c$ par $0$, puis la troisième équation par $L_3 - 2L_2$ :
+
+  $$
+  \begin{cases} c = 0 \\ a + b = 0 \\ 4a + 2b = 0 \end{cases}
+  \iff
+  \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases}
+  \iff
+  \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  $$
 
   > **4. Démarche.** On se ramène à la question 1.
 
@@ -61,7 +79,17 @@ correction: |
 
   > **5. Démarche.** On développe, puis on identifie les coefficients grâce à la question 4.
 
-  $a(x - 1)^2 + b(x - 1) + c = ax^2 + (b - 2a)x + (a - b + c)$. Par identification avec $x^2 = 1x^2 + 0x + 0$ : $a = 1$, $b - 2a = 0$ et $a - b + c = 0$, donc $a = 1$, $b = 2$ et $c = 1$. Vérification : $(x - 1)^2 + 2(x - 1) + 1 = \big((x - 1) + 1\big)^2 = x^2$.
+  $a(x - 1)^2 + b(x - 1) + c = ax^2 + (b - 2a)x + (a - b + c)$. Par identification avec $x^2 = 1x^2 + 0x + 0$ :
+
+  $$
+  \begin{cases} a = 1 \\ b - 2a = 0 \\ a - b + c = 0 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = 2 \\ 1 - 2 + c = 0 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = 2 \\ c = 1 \end{cases}
+  $$
+
+  Vérification : $(x - 1)^2 + 2(x - 1) + 1 = \big((x - 1) + 1\big)^2 = x^2$.
 
   > **6.a. Démarche.** On multiplie par le dénominateur commun, qui n’est pas nul.
 
@@ -69,7 +97,17 @@ correction: |
 
   > **6.b. Démarche.** L’égalité doit être vraie pour tout $x \neq \pm\dfrac{1}{2}$ : on l’écrit pour $x = 0$ et $x = 1$.
 
-  $x = 0$ donne $a - b = 1$ ; $x = 1$ donne $2(a + b) + a - b = 1$, donc $a + b = 0$. D’où $a = \dfrac{1}{2}$ et $b = -\dfrac{1}{2}$. Réciproquement, avec ces valeurs, $2(a + b)x + (a - b) = 0 + 1 = 1$ pour tout $x$ : elles conviennent.
+  $x = 0$ donne $a - b = 1$ ; $x = 1$ donne $2(a + b) + a - b = 1$. On remplace la deuxième équation par $L_2 - L_1$, puis on additionne et on soustrait :
+
+  $$
+  \begin{cases} a - b = 1 \\ 2(a + b) + a - b = 1 \end{cases}
+  \iff
+  \begin{cases} a - b = 1 \\ 2(a + b) = 0 \end{cases}
+  \iff
+  \begin{cases} a = \dfrac{1}{2} \\[4pt] b = -\dfrac{1}{2} \end{cases}
+  $$
+
+  Réciproquement, avec ces valeurs, $2(a + b)x + (a - b) = 0 + 1 = 1$ pour tout $x$ : elles conviennent.
 
   > **7. Démarche.** On écrit chaque terme comme une différence, puis on télescope.
 

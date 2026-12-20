@@ -52,13 +52,21 @@ correction: |
 
   La perche a une composante $T\cos\beta$ le long de la pente (vers le haut) et $T\sin\beta$ perpendiculairement (elle soulève un peu la skieuse).
 
-  Le long de la pente : $T\cos\beta - m\,g\,\sin\alpha - f = 0$, donc
+  En projetant le long de la pente et perpendiculairement, on obtient un système d’inconnues $T$ et $R_N$ ; la première équation donne $T$, que l’on reporte dans la seconde :
+
+  $$
+  \begin{cases} T\cos\beta - m\,g\,\sin\alpha - f = 0 \\ R_N + T\sin\beta - m\,g\,\cos\alpha = 0 \end{cases}
+  \iff
+  \begin{cases} T = \dfrac{m\,g\,\sin\alpha + f}{\cos\beta} \\[4pt] R_N = m\,g\,\cos\alpha - T\sin\beta \end{cases}
+  $$
+
+  Le long de la pente :
 
   $$
   T = \frac{m\,g\,\sin\alpha + f}{\cos\beta} = \frac{784 \times \sin 20° + 30}{\cos 30°} \approx \frac{268 + 30}{0,866} \approx 3,4 \times 10^{2}\ \text{N}.
   $$
 
-  Perpendiculairement : $R_N + T\sin\beta - m\,g\,\cos\alpha = 0$, donc $R_N = 784 \times \cos 20° - 344 \times \sin 30° \approx 737 - 172 \approx 5,6 \times 10^{2}$ N.
+  Perpendiculairement : $R_N = 784 \times \cos 20° - 344 \times \sin 30° \approx 737 - 172 \approx 5,6 \times 10^{2}$ N.
 
   > **5. Démarche.** On refait le calcul avec $\beta = 0$ : $\cos\beta = 1$ et $\sin\beta = 0$.
 

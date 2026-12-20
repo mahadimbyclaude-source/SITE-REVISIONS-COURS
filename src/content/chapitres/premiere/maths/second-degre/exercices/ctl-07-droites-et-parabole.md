@@ -30,13 +30,17 @@ correction: |
 
   Comme $0^2 - 2 \times 0 + 3 = 3 \neq 2$, le point $B$ n’appartient pas à $\mathcal{P}$.
 
-  > **2. Démarche.** Un point d’abscisse $x$ est commun aux deux courbes quand les deux ordonnées sont égales.
+  > **2. Démarche.** Un point $M(x\,;\,y)$ est commun aux deux courbes quand ses coordonnées vérifient les deux équations : on résout ce système par substitution, en remplaçant $y$ par $mx + 2$ dans la première équation.
 
   $$
-  x^2 - 2x + 3 = mx + 2
-  \iff x^2 - 2x - mx + 1 = 0
-  \iff x^2 - (m + 2)x + 1 = 0.
+  \begin{cases} y = x^2 - 2x + 3 \\ y = mx + 2 \end{cases}
+  \iff
+  \begin{cases} y = mx + 2 \\ x^2 - 2x + 3 = mx + 2 \end{cases}
+  \iff
+  \begin{cases} y = mx + 2 \\ x^2 - (m + 2)x + 1 = 0 \end{cases}
   $$
+
+  Les abscisses des points d’intersection sont donc les solutions de l’équation $x^2 - (m + 2)x + 1 = 0$.
 
   > **3. Démarche.** On applique $\Delta = b^2 - 4ac$ avec $a = 1$, $b = -(m + 2)$ et $c = 1$.
 

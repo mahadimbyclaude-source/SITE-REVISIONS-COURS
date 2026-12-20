@@ -50,5 +50,15 @@ correction: |
 
   **9.** $-2x + 6 \leq 0 \iff -2x \leq -6$. En divisant par $-2$ (négatif), on change le sens : $x \geq 3$. $S = \interfo{3}{+\infty}$.
 
-  **10.** On additionne les deux équations pour éliminer $y$ : $3x = 12$, donc $x = 4$. Puis $y = 10 - x = 6$. Vérification : $2 \times 4 - 6 = 2$. $S = \{(4\,;\,6)\}$.
+  **10.** On remplace la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$) pour éliminer $y$ :
+
+  $$
+  \begin{cases} x + y = 10 \\ 2x - y = 2 \end{cases}
+  \iff
+  \begin{cases} x + y = 10 \\ 3x = 12 \end{cases}
+  \iff
+  \begin{cases} x = 4 \\ y = 6 \end{cases}
+  $$
+
+  Vérification : $2 \times 4 - 6 = 2$. $S = \{(4\,;\,6)\}$.
 ---

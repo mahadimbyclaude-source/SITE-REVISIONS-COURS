@@ -83,7 +83,15 @@ correction: |
 
   > **5.b. Démarche.** On factorise par $(x - 3)$, on résout le trinôme restant, et on ne garde que les solutions de $\interff{0}{4}$.
 
-  $27 - 36 + 9 = 0$, donc $3$ est solution. En identifiant, $x^3 - 4x^2 + 9 = (x - 3)(x^2 - x - 3)$. Le trinôme $x^2 - x - 3$ a pour discriminant $13$ et pour racines $\dfrac{1 - \sqrt{13}}{2} \approx -1{,}30$, à rejeter car négative, et $\dfrac{1 + \sqrt{13}}{2} \approx 2{,}30$, qui est dans $\interff{0}{4}$.
+  $27 - 36 + 9 = 0$, donc $3$ est solution. On cherche $a$, $b$, $c$ tels que $x^3 - 4x^2 + 9 = (x - 3)(ax^2 + bx + c) = ax^3 + (b - 3a)x^2 + (c - 3b)x - 3c$ pour tout $x$. En identifiant les coefficients avec ceux de $x^3 - 4x^2 + 0x + 9$ :
+
+  $$
+  \begin{cases} a = 1 \\ b - 3a = -4 \\ c - 3b = 0 \\ -3c = 9 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = -1 \\ c = -3 \\ c = -3 \end{cases}
+  $$
+
+  Les équations sont compatibles, donc $x^3 - 4x^2 + 9 = (x - 3)(x^2 - x - 3)$. Le trinôme $x^2 - x - 3$ a pour discriminant $13$ et pour racines $\dfrac{1 - \sqrt{13}}{2} \approx -1{,}30$, à rejeter car négative, et $\dfrac{1 + \sqrt{13}}{2} \approx 2{,}30$, qui est dans $\interff{0}{4}$.
 
   Les solutions sont $\dfrac{1 + \sqrt{13}}{2}$ et $3$. C’est cohérent avec la question 4 : $0 < 3 < \dfrac{16\sqrt{3}}{9}$, donc deux solutions, l’une avant $\dfrac{8}{3} \approx 2{,}67$ et l’autre après.
 

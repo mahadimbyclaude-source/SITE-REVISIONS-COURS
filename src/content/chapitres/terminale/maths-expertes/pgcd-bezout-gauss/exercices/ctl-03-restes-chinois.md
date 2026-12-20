@@ -28,11 +28,25 @@ indices:
 correction: |
   > **1. Démarche.** Un reste dans une division euclidienne se traduit par une congruence.
 
-  $n \equiv 2\;[5]$ et $n \equiv 3\;[7]$.
+  Les deux premières informations forment un système de congruences :
+
+  $$
+  \begin{cases} n \equiv 2\;[5] \\ n \equiv 3\;[7] \end{cases}
+  $$
 
   > **2. Démarche.** On écrit les divisions euclidiennes, puis on égalise.
 
-  D’après la question 1, il existe des entiers $a$ et $b$ tels que $n = 5a + 2$ et $n = 7b + 3$. Alors $5a + 2 = 7b + 3$, soit $5a - 7b = 1$.
+  D’après la question 1, il existe des entiers $a$ et $b$ tels que
+
+  $$
+  \begin{cases} n = 5a + 2 \\ n = 7b + 3 \end{cases}
+  \iff
+  \begin{cases} n = 5a + 2 \\ 5a + 2 = 7b + 3 \end{cases}
+  \iff
+  \begin{cases} n = 5a + 2 \\ 5a - 7b = 1 \end{cases}
+  $$
+
+  Donc $(a\,;\,b)$ est solution de $(E)$.
 
   > **3. Démarche.** Solution particulière, puis soustraction et théorème de Gauss.
 

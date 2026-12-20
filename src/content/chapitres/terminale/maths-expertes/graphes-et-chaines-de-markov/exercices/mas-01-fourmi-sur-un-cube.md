@@ -111,7 +111,17 @@ correction: |
   m_1 = 1 + \frac{1}{3}(1 + m_1) + \frac{2}{3}\left(1 + \frac{2}{3}m_1\right) = 2 + \frac{1}{3}m_1 + \frac{4}{9}m_1 = 2 + \frac{7}{9}m_1,
   $$
 
-  donc $\frac{2}{9}m_1 = 2$, $m_1 = 9$, puis $m_0 = 10$ et $m_2 = 7$. En moyenne, la fourmi met $10$ minutes à trouver le sucre, alors que le plus court chemin n’en demande que $3$.
+  donc $\frac{2}{9}m_1 = 2$. Le système se résout ainsi :
+
+  $$
+  \begin{cases} m_0 = 1 + m_1 \\[4pt] m_1 = 1 + \frac{1}{3}m_0 + \frac{2}{3}m_2 \\[4pt] m_2 = 1 + \frac{2}{3}m_1 \end{cases}
+  \iff
+  \begin{cases} m_0 = 1 + m_1 \\[4pt] \frac{2}{9}m_1 = 2 \\[4pt] m_2 = 1 + \frac{2}{3}m_1 \end{cases}
+  \iff
+  \begin{cases} m_0 = 10 \\ m_1 = 9 \\ m_2 = 7 \end{cases}
+  $$
+
+  En moyenne, la fourmi met $10$ minutes à trouver le sucre, alors que le plus court chemin n’en demande que $3$.
 
   **À retenir.** Quand un graphe a beaucoup de symétries, on peut regrouper les sommets « équivalents » et obtenir une chaîne de Markov avec peu d’états. Une parité qui change à chaque pas et un retour dans le même état révèlent souvent une suite géométrique.
 ---

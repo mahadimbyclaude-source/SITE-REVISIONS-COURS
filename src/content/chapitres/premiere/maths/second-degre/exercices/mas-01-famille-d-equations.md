@@ -92,10 +92,14 @@ correction: |
 
   Pour $x = 1$, $f_m(1) = 1 + 3 - 0 = 4$, quelle que soit la valeur de $m$ : toutes les paraboles passent par $A(1 \,;\, 4)$.
 
-  Soit $m \neq m'$. Un point d’abscisse $x$ est commun à $\mathcal{P}_m$ et $\mathcal{P}_{m'}$ si et seulement si
+  Soit $m \neq m'$. Un point $M(x \,;\, y)$ est commun à $\mathcal{P}_m$ et $\mathcal{P}_{m'}$ si et seulement si ses coordonnées vérifient les deux équations. On garde la première et on remplace la seconde par la différence des deux, $f_m(x) - f_{m'}(x) = -m(x - 1) + m'(x - 1) = (m' - m)(x - 1)$ :
 
   $$
-  f_m(x) = f_{m'}(x) \iff -m(x - 1) = -m'(x - 1) \iff (m' - m)(x - 1) = 0 \iff x = 1,
+  \begin{cases} y = f_m(x) \\ y = f_{m'}(x) \end{cases}
+  \iff
+  \begin{cases} y = f_m(x) \\ (m' - m)(x - 1) = 0 \end{cases}
+  \iff
+  \begin{cases} x = 1 \\ y = f_m(1) = 4 \end{cases}
   $$
 
   car $m' - m \neq 0$. Le point $A$ est donc le **seul** point commun à deux paraboles distinctes.

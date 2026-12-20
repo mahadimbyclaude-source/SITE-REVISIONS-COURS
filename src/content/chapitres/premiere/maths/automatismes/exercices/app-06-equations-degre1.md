@@ -34,7 +34,19 @@ correction: |
 
   $S = \left\{-\dfrac{7}{2}\right\}$.
 
-  **4.** On additionne les deux équations pour éliminer $y$ : $(2x + y) + (x - y) = 7 + (-1)$, soit $3x = 6$ et $x = 2$. En remplaçant dans la première équation : $2 \times 2 + y = 7$, donc $y = 3$. Vérification dans la seconde : $2 - 3 = -1$.
+  **4.** On remplace la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$) pour éliminer $y$, puis on reporte $x = 2$ dans la première :
+
+  $$
+  \begin{cases} 2x + y = 7 \\ x - y = -1 \end{cases}
+  \iff
+  \begin{cases} 2x + y = 7 \\ 3x = 6 \end{cases}
+  \iff
+  \begin{cases} y = 7 - 2 \times 2 \\ x = 2 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ y = 3 \end{cases}
+  $$
+
+  Vérification dans la seconde équation : $2 - 3 = -1$.
 
   $S = \{(2\,;\,3)\}$.
 ---

@@ -42,9 +42,13 @@ correction: |
 
   $$
   \begin{cases} 2t = 6 - 2s \\ 1 + t = 1 + 2s \\ 1 + t = 2 + s \end{cases}
+  \iff
+  \begin{cases} 4s = 6 - 2s \\ t = 2s \\ 1 + t = 2 + s \end{cases}
+  \iff
+  \begin{cases} s = 1 \\ t = 2 \\ 3 = 3 \end{cases}
   $$
 
-  La deuxième équation donne $t = 2s$ ; la première devient $4s = 6 - 2s$, soit $s = 1$, donc $t = 2$. Troisième équation : $1 + 2 = 3$ et $2 + 1 = 3$, elle est vérifiée. Les trajectoires se coupent au point $P(4\,;\,3\,;\,3)$.
+  La deuxième équation donne $t = 2s$ ; la première devient $4s = 6 - 2s$, soit $s = 1$, donc $t = 2$. La troisième équation est alors vérifiée : $1 + 2 = 3$ et $2 + 1 = 3$. Les trajectoires se coupent au point $P(4\,;\,3\,;\,3)$.
 
   > **4. Démarche.** On compare les instants de passage en $P$.
 

@@ -29,9 +29,19 @@ correction: |
   \Delta : \begin{cases} x = 3 + 2t \\ y = 1 - t \\ z = 4 + 2t \end{cases} \qquad (t \in \R).
   $$
 
-  > **2. Démarche.** $H$ est le point de $\Delta$ qui est dans $\mathcal{P}$ : on remplace dans l’équation du plan.
+  > **2. Démarche.** $H$ est le point de $\Delta$ qui est dans $\mathcal{P}$ : ses coordonnées vérifient le système formé par la représentation paramétrique de $\Delta$ et l’équation du plan. On remplace $x$, $y$, $z$ dans l’équation du plan.
 
-  $2(3 + 2t) - (1 - t) + 2(4 + 2t) - 4 = 0 \iff 9 + 9t = 0 \iff t = -1$. Donc $H(1\,;\,2\,;\,2)$.
+  Comme $2(3 + 2t) - (1 - t) + 2(4 + 2t) - 4 = 9 + 9t$ :
+
+  $$
+  \begin{cases} x = 3 + 2t \\ y = 1 - t \\ z = 4 + 2t \\ 2x - y + 2z - 4 = 0 \end{cases}
+  \iff
+  \begin{cases} x = 3 + 2t \\ y = 1 - t \\ z = 4 + 2t \\ 9 + 9t = 0 \end{cases}
+  \iff
+  \begin{cases} t = -1 \\ x = 1 \\ y = 2 \\ z = 2 \end{cases}
+  $$
+
+  Donc $H(1\,;\,2\,;\,2)$.
 
   Vérification : $2 - 2 + 4 - 4 = 0$.
 

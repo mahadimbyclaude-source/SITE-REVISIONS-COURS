@@ -90,9 +90,19 @@ correction: |
 
   - Pour $x < 0$ ou $x > 2$ : $\mathcal{P}$ est au-dessus de $d$.
   - Pour $0 < x < 2$ : $\mathcal{P}$ est en dessous de $d$.
-  - Pour $x = 0$ et $x = 2$ : $\mathcal{P}$ et $d$ se coupent, aux points $(0\,;\,1)$, c’est-à-dire $A$, et $(2\,;\,-3)$, c’est-à-dire $S$.
+  Un point $M(x\,;\,y)$ est commun à $\mathcal{P}$ et à $d$ si et seulement si ses coordonnées vérifient les deux équations. On garde l’équation de $d$ et on remplace l’autre par la différence des deux :
 
-  Vérification sur la droite : $-2 \times 0 + 1 = 1$ et $-2 \times 2 + 1 = -3$.
+  $$
+  \begin{cases} y = f(x) \\ y = -2x + 1 \end{cases}
+  \iff
+  \begin{cases} y = -2x + 1 \\ x(x - 2) = 0 \end{cases}
+  \iff
+  \begin{cases} x = 0 \\ y = 1 \end{cases}
+  \ \text{ou}\
+  \begin{cases} x = 2 \\ y = -3 \end{cases}
+  $$
+
+  $\mathcal{P}$ et $d$ se coupent donc aux points $(0\,;\,1)$, c’est-à-dire $A$, et $(2\,;\,-3)$, c’est-à-dire $S$.
 
   **À retenir.** Le sommet d’une parabole donne directement la forme canonique, et un seul autre point suffit ensuite pour trouver $a$. Pour comparer une courbe et une droite, on étudie le signe de la **différence** de leurs expressions.
 ---

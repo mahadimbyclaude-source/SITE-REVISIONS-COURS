@@ -79,13 +79,17 @@ correction: |
 
   > **5. Démarche.** $Z = 0$ si et seulement si $Z$ est à la fois réel et imaginaire pur, donc si $M$ appartient à $\mathcal{D}$ et à $\mathcal{C}$. On cherche les points d’intersection.
 
-  On remplace $y = x - 1$ dans $x^2 - x + y^2 + y = 0$ :
+  Un point $M(x\,;\,y)$ est commun à $\mathcal{D}$ et à $\mathcal{C}$ si et seulement si ses coordonnées vérifient les deux équations. On remplace $y = x - 1$ dans l’équation du cercle, car $x^2 - x + (x - 1)^2 + (x - 1) = 2x^2 - 2x = 2x(x - 1)$ :
 
   $$
-  x^2 - x + (x - 1)^2 + (x - 1) = 2x^2 - 2x = 2x(x - 1) = 0.
+  \begin{cases} y = x - 1 \\ x^2 - x + y^2 + y = 0 \end{cases}
+  \iff
+  \begin{cases} y = x - 1 \\ 2x(x - 1) = 0 \end{cases}
+  \iff
+  \begin{cases} x = 0 \\ y = -1 \end{cases} \ \text{ou}\ \begin{cases} x = 1 \\ y = 0 \end{cases}
   $$
 
-  On trouve $x = 0$ (point $(0\,;\,-1)$) ou $x = 1$ (point $(1\,;\,0)$, exclu). Le seul point convenable est $(0\,;\,-1)$, c’est-à-dire $z = -\mathrm{i}$, et en effet $Z = \dfrac{-\mathrm{i} + \mathrm{i}}{-\mathrm{i} - 1} = 0$.
+  On trouve le point $(0\,;\,-1)$ et le point $(1\,;\,0)$, exclu. Le seul point convenable est $(0\,;\,-1)$, c’est-à-dire $z = -\mathrm{i}$, et en effet $Z = \dfrac{-\mathrm{i} + \mathrm{i}}{-\mathrm{i} - 1} = 0$.
 
   Conclusion : $Z$ est réel exactement sur la droite $y = x - 1$ privée de $(1\,;\,0)$, imaginaire pur exactement sur le cercle de centre $\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ et de rayon $\dfrac{\sqrt{2}}{2}$ privé de $(1\,;\,0)$, et $Z = 0$ pour le seul nombre $z = -\mathrm{i}$.
 

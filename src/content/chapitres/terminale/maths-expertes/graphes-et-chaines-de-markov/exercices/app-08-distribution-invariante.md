@@ -20,13 +20,27 @@ indices:
 correction: |
   > **1. Démarche.** On résout $\pi P = \pi$ avec la condition de somme.
 
-  Avec $\pi = \begin{pmatrix} x & y \end{pmatrix}$, $\pi P = \begin{pmatrix} 0,9x + 0,3y & 0,1x + 0,7y \end{pmatrix}$. L’égalité $\pi P = \pi$ équivaut à $0,9x + 0,3y = x$ (l’autre équation est équivalente), soit $0,3y = 0,1x$, ou $x = 3y$. Avec $x + y = 1$ : $4y = 1$, donc $y = 0,25$ et $x = 0,75$.
+  Avec $\pi = \begin{pmatrix} x & y \end{pmatrix}$, $\pi P = \begin{pmatrix} 0,9x + 0,3y & 0,1x + 0,7y \end{pmatrix}$. L’égalité $\pi P = \pi$ équivaut à $0,9x + 0,3y = x$ (l’autre équation est équivalente). Avec la condition de somme $x + y = 1$, on obtient le système
+
+  $$
+  \begin{cases} 0{,}9x + 0{,}3y = x \\ x + y = 1 \end{cases}
+  \iff
+  \begin{cases} x = 3y \\ 3y + y = 1 \end{cases}
+  \iff
+  \begin{cases} x = 0{,}75 \\ y = 0{,}25 \end{cases}
+  $$
 
   La distribution invariante est $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
 
   > **2. Démarche.** Même méthode.
 
-  $0,6x + 0,2y = x$ donne $0,2y = 0,4x$, soit $y = 2x$. Avec $x + y = 1$ : $x = \dfrac{1}{3}$ et $y = \dfrac{2}{3}$.
+  $$
+  \begin{cases} 0{,}6x + 0{,}2y = x \\ x + y = 1 \end{cases}
+  \iff
+  \begin{cases} y = 2x \\ x + 2x = 1 \end{cases}
+  \iff
+  \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{2}{3} \end{cases}
+  $$
 
   La distribution invariante est $\begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
 

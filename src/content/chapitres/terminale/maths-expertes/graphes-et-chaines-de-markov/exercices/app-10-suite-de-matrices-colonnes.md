@@ -26,7 +26,19 @@ correction: |
 
   > **2. Démarche.** On écrit $C = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}$ et on résout le système.
 
-  $C = AC + B$ équivaut à $c_1 = 0,2c_1 + 0,4c_2 + 3$ et $c_2 = 0,4c_1 + 0,2c_2 + 3$, soit $0,8c_1 - 0,4c_2 = 3$ et $-0,4c_1 + 0,8c_2 = 3$. En soustrayant : $1,2c_1 - 1,2c_2 = 0$, donc $c_1 = c_2 = c$, puis $0,4c = 3$ et $c = 7,5$.
+  $C = AC + B$ équivaut à un système. On remplace la deuxième équation par sa différence avec la première ($L_2 \leftarrow L_1 - L_2$) :
+
+  $$
+  \begin{cases} c_1 = 0{,}2c_1 + 0{,}4c_2 + 3 \\ c_2 = 0{,}4c_1 + 0{,}2c_2 + 3 \end{cases}
+  \iff
+  \begin{cases} 0{,}8c_1 - 0{,}4c_2 = 3 \\ -0{,}4c_1 + 0{,}8c_2 = 3 \end{cases}
+  \iff
+  \begin{cases} 0{,}8c_1 - 0{,}4c_2 = 3 \\ 1{,}2c_1 - 1{,}2c_2 = 0 \end{cases}
+  \iff
+  \begin{cases} 0{,}4c_1 = 3 \\ c_2 = c_1 \end{cases}
+  $$
+
+  Donc $c_1 = c_2 = c$ avec $c = 7,5$.
 
   $$
   C = \begin{pmatrix} 7,5 \\ 7,5 \end{pmatrix}.

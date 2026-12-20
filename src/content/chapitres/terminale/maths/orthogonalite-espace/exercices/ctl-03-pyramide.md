@@ -43,7 +43,15 @@ correction: |
 
   > **3. Démarche.** Droite passant par $O$ dirigée par $\vec{n}$, puis intersection avec le plan.
 
-  Cette droite a pour représentation $x = 3t$, $y = 0$, $z = t$. En remplaçant : $9t + t - 6 = 0$, donc $t = 0,6$ et $H(1,8\,;\,0\,;\,0,6)$. Alors $\overrightarrow{OH} = 0,6\,\vec{n}$ et
+  Cette droite a pour représentation $x = 3t$, $y = 0$, $z = t$. Les coordonnées de $H$ vérifient le système formé par cette représentation et l’équation du plan ; on remplace $x$ et $z$ dans l’équation du plan :
+
+  $$
+  \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 3x + z - 6 = 0 \end{cases}
+  \iff
+  \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 10t - 6 = 0 \end{cases}
+  $$
+
+  Donc $t = 0,6$ et $H(1,8\,;\,0\,;\,0,6)$. Alors $\overrightarrow{OH} = 0,6\,\vec{n}$ et
 
   $$
   OH = 0,6\sqrt{9 + 0 + 1} = 0,6\sqrt{10} \approx 1,9\ \text{cm}.

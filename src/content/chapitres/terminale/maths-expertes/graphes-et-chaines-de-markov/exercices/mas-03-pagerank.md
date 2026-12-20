@@ -49,7 +49,17 @@ correction: |
 
   > **2. Démarche.** On écrit $\pi P = \pi$ coordonnée par coordonnée, on exprime tout en fonction de $\pi_1$, puis on normalise.
 
-  $\pi P = \pi$ s’écrit $\pi_3 = \pi_1$, $\frac{1}{2}\pi_1 = \pi_2$ et $\frac{1}{2}\pi_1 + \pi_2 = \pi_3$ (cette dernière est alors automatiquement vérifiée). Avec $\pi_1 + \frac{1}{2}\pi_1 + \pi_1 = 1$, on obtient $\pi_1 = \frac{2}{5}$ :
+  $\pi P = \pi$ s’écrit $\pi_3 = \pi_1$, $\frac{1}{2}\pi_1 = \pi_2$ et $\frac{1}{2}\pi_1 + \pi_2 = \pi_3$ (cette dernière est alors automatiquement vérifiée). Avec la condition de somme :
+
+  $$
+  \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \pi_1 + \pi_2 + \pi_3 = 1 \end{cases}
+  \iff
+  \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \dfrac{5}{2}\pi_1 = 1 \end{cases}
+  \iff
+  \begin{cases} \pi_1 = \dfrac{2}{5} \\[4pt] \pi_2 = \dfrac{1}{5} \\[4pt] \pi_3 = \dfrac{2}{5} \end{cases}
+  $$
+
+  Donc :
 
   $$
   \pi = \begin{pmatrix} \frac{2}{5} & \frac{1}{5} & \frac{2}{5} \end{pmatrix}.
@@ -78,16 +88,18 @@ correction: |
   $pP = \begin{pmatrix} p_3 & \frac{1}{2}p_1 & \frac{1}{2}p_1 + p_2 \end{pmatrix}$. L’équation de la question 5 donne :
 
   $$
-  p_1 = 0{,}8\,p_3 + \frac{1}{15}, \qquad p_2 = 0{,}4\,p_1 + \frac{1}{15}, \qquad p_3 = 0{,}4\,p_1 + 0{,}8\,p_2 + \frac{1}{15}.
+  \begin{cases} p_1 = 0{,}8\,p_3 + \frac{1}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}4\,p_1 + 0{,}8\,p_2 + \frac{1}{15} \end{cases}
   $$
 
-  En reportant $p_2$ : $p_3 = 0{,}4\,p_1 + 0{,}32\,p_1 + \frac{0{,}8}{15} + \frac{1}{15} = 0{,}72\,p_1 + 0{,}12$. Puis $p_1 = 0{,}8(0{,}72\,p_1 + 0{,}12) + \frac{1}{15} = 0{,}576\,p_1 + 0{,}096 + \frac{1}{15}$, d’où
+  En reportant $p_2$ dans la troisième équation : $p_3 = 0{,}4\,p_1 + 0{,}32\,p_1 + \frac{0{,}8}{15} + \frac{1}{15} = 0{,}72\,p_1 + 0{,}12$. Puis, en reportant $p_3$ dans la première : $p_1 = 0{,}8(0{,}72\,p_1 + 0{,}12) + \frac{1}{15} = 0{,}576\,p_1 + 0{,}096 + \frac{1}{15}$, soit $0{,}424\,p_1 = \frac{1{,}44 + 1}{15} = \frac{2{,}44}{15}$. Le système équivaut donc à
 
   $$
-  0{,}424\,p_1 = \frac{1{,}44 + 1}{15} = \frac{2{,}44}{15}, \qquad p_1 = \frac{2{,}44}{6{,}36} = \frac{61}{159}.
+  \begin{cases} 0{,}424\,p_1 = \frac{2{,}44}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}72\,p_1 + 0{,}12 \end{cases}
+  \iff
+  \begin{cases} p_1 = \frac{61}{159} \\[4pt] p_2 = \frac{35}{159} \\[4pt] p_3 = \frac{63}{159} \end{cases}
   $$
 
-  Puis $p_2 = \frac{2}{5} \times \frac{61}{159} + \frac{1}{15} = \frac{122 + 53}{795} = \frac{35}{159}$, et $p_3 = 1 - p_1 - p_2 = \frac{63}{159}$. On vérifie que ces nombres sont positifs, de somme $1$, et que la troisième équation est satisfaite ($0{,}72 \times \frac{61}{159} + 0{,}12 = \frac{43{,}92 + 19{,}08}{159} = \frac{63}{159}$). La distribution invariante est
+  En effet, $p_1 = \frac{2{,}44}{6{,}36} = \frac{61}{159}$, puis $p_2 = \frac{2}{5} \times \frac{61}{159} + \frac{1}{15} = \frac{122 + 53}{795} = \frac{35}{159}$ et $p_3 = 0{,}72 \times \frac{61}{159} + 0{,}12 = \frac{43{,}92 + 19{,}08}{159} = \frac{63}{159}$. Ces nombres sont positifs et de somme $1$. La distribution invariante est
 
   $$
   \begin{pmatrix} \frac{61}{159} & \frac{35}{159} & \frac{63}{159} \end{pmatrix} \approx \begin{pmatrix} 0{,}384 & 0{,}220 & 0{,}396 \end{pmatrix}.
@@ -107,13 +119,27 @@ correction: |
   P' = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & 0 & \frac{1}{2} \\ 1 & 0 & 0 \end{pmatrix}.
   $$
 
-  Les équations deviennent $p_1 = 0{,}4\,p_2 + 0{,}8\,p_3 + \frac{1}{15}$, $p_2 = 0{,}4\,p_1 + \frac{1}{15}$ et $p_3 = 0{,}4\,p_1 + 0{,}4\,p_2 + \frac{1}{15}$. Avec $p_2 = 0{,}4\,p_1 + \frac{1}{15}$, la troisième donne $p_3 = 0{,}56\,p_1 + \frac{1{,}4}{15}$. La première donne alors
+  Les équations deviennent
 
   $$
-  p_1 = 0{,}16\,p_1 + \frac{0{,}4}{15} + 0{,}448\,p_1 + \frac{1{,}12}{15} + \frac{1}{15}, \qquad \text{soit} \qquad 0{,}392\,p_1 = \frac{2{,}52}{15} = 0{,}168,
+  \begin{cases} p_1 = 0{,}4\,p_2 + 0{,}8\,p_3 + \frac{1}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}4\,p_1 + 0{,}4\,p_2 + \frac{1}{15} \end{cases}
   $$
 
-  donc $p_1 = \frac{0{,}168}{0{,}392} = \frac{3}{7}$, $p_2 = \frac{2}{5} \times \frac{3}{7} + \frac{1}{15} = \frac{18 + 7}{105} = \frac{5}{21}$, et $p_3 = 1 - \frac{3}{7} - \frac{5}{21} = \frac{1}{3}$.
+  Avec $p_2 = 0{,}4\,p_1 + \frac{1}{15}$, la troisième donne $p_3 = 0{,}56\,p_1 + \frac{1{,}4}{15}$. La première donne alors
+
+  $$
+  p_1 = 0{,}16\,p_1 + \frac{0{,}4}{15} + 0{,}448\,p_1 + \frac{1{,}12}{15} + \frac{1}{15}, \qquad \text{soit} \qquad 0{,}392\,p_1 = \frac{2{,}52}{15} = 0{,}168.
+  $$
+
+  Le système équivaut donc à
+
+  $$
+  \begin{cases} 0{,}392\,p_1 = 0{,}168 \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}56\,p_1 + \frac{1{,}4}{15} \end{cases}
+  \iff
+  \begin{cases} p_1 = \frac{3}{7} \\[4pt] p_2 = \frac{5}{21} \\[4pt] p_3 = \frac{1}{3} \end{cases}
+  $$
+
+  car $p_1 = \frac{0{,}168}{0{,}392} = \frac{3}{7}$, $p_2 = \frac{2}{5} \times \frac{3}{7} + \frac{1}{15} = \frac{18 + 7}{105} = \frac{5}{21}$, et $p_3 = 0{,}56 \times \frac{3}{7} + \frac{1{,}4}{15} = \frac{3{,}6 + 1{,}4}{15} = \frac{1}{3}$ (on retrouve bien $p_1 + p_2 + p_3 = 1$).
 
   $$
   \begin{pmatrix} \frac{3}{7} & \frac{5}{21} & \frac{1}{3} \end{pmatrix} \approx \begin{pmatrix} 0{,}429 & 0{,}238 & 0{,}333 \end{pmatrix}.

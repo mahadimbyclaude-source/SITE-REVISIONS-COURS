@@ -30,9 +30,11 @@ correction: |
 
   $$
   \begin{cases} -2 = -a - b \\ 2 = 2a \\ 3 = 3b \end{cases}
+  \iff
+  \begin{cases} -2 = -a - b \\ a = 1 \\ b = 1 \end{cases}
   $$
 
-  Les deux dernières équations donnent $a = 1$ et $b = 1$ ; la première est vérifiée : $-1 - 1 = -2$. Donc $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$, et $D \in (ABC)$.
+  Les deux dernières équations donnent $a = 1$ et $b = 1$ ; la première est vérifiée : $-1 - 1 = -2$. Le système a donc une solution. Donc $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$, et $D \in (ABC)$.
 
   $\overrightarrow{AD'}(1\,;\,2\,;\,3)$ : les deux dernières équations donnent encore $a = b = 1$, mais la première donnerait $1 = -2$ : faux. Donc $D' \notin (ABC)$.
 
@@ -42,17 +44,27 @@ correction: |
 
   $$
   \begin{cases} 0 = -a - b \\ 1 = 2a \\ z = 3b \end{cases}
+  \iff
+  \begin{cases} b = -a \\ a = \dfrac{1}{2} \\ z = 3b \end{cases}
+  \iff
+  \begin{cases} a = \dfrac{1}{2} \\ b = -\dfrac{1}{2} \\ z = -\dfrac{3}{2} \end{cases}
   $$
 
-  La deuxième équation donne $a = \dfrac{1}{2}$, la première $b = -\dfrac{1}{2}$, et la troisième $z = -\dfrac{3}{2}$. Le point cherché est $E\left(1\,;\,1\,;\,-\dfrac{3}{2}\right)$.
+  La deuxième équation donne $a$, la première $b$, et la troisième $z$. Le point cherché est $E\left(1\,;\,1\,;\,-\dfrac{3}{2}\right)$.
 
   > **4. Démarche.** $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires (la première coordonnée imposerait $k = 1$, puis $1 \neq 2$). On cherche donc si $\vec{w} = a\vec{u} + b\vec{v}$.
 
+  On remplace la deuxième équation par sa différence avec la première ($L_2 \leftarrow L_2 - L_1$) :
+
   $$
   \begin{cases} 1 = a + b \\ 3 = a + 2b \\ 5 = a + 3b \end{cases}
+  \iff
+  \begin{cases} a + b = 1 \\ b = 2 \\ a + 3b = 5 \end{cases}
+  \iff
+  \begin{cases} a = -1 \\ b = 2 \\ -1 + 3 \times 2 = 5 \end{cases}
   $$
 
-  En soustrayant la première équation à la deuxième : $b = 2$, puis $a = -1$. Troisième équation : $-1 + 3 \times 2 = 5$, vérifiée. Donc $\vec{w} = -\vec{u} + 2\vec{v}$ : les trois vecteurs sont coplanaires.
+  La troisième équation est vérifiée : le système a une solution, $a = -1$ et $b = 2$. Donc $\vec{w} = -\vec{u} + 2\vec{v}$ : les trois vecteurs sont coplanaires.
 
   **À retenir.** Un point $M$ est dans le plan $(ABC)$ si et seulement si $\overrightarrow{AM} = a\overrightarrow{AB} + b\overrightarrow{AC}$. En coordonnées, on obtient trois équations à deux inconnues : on résout avec deux d’entre elles, et c’est la troisième qui décide.
 ---

@@ -28,7 +28,17 @@ correction: |
   G'(x) = a\,\mathrm{e}^{-x} - (ax + b)\mathrm{e}^{-x} = (-ax + a - b)\mathrm{e}^{-x}.
   $$
 
-  On veut $G'(x) = x\,\mathrm{e}^{-x}$ pour tout $x$, c’est-à-dire $-ax + a - b = x$. Il suffit que $-a = 1$ et $a - b = 0$, soit $a = -1$ et $b = -1$. Donc $G(x) = (-x - 1)\mathrm{e}^{-x}$.
+  On veut $G'(x) = x\,\mathrm{e}^{-x}$ pour tout $x$, c’est-à-dire $-ax + a - b = x$. Il suffit d’identifier le coefficient de $x$ et le terme constant :
+
+  $$
+  \begin{cases} -a = 1 \\ a - b = 0 \end{cases}
+  \iff
+  \begin{cases} a = -1 \\ b = a \end{cases}
+  \iff
+  \begin{cases} a = -1 \\ b = -1 \end{cases}
+  $$
+
+  Donc $G(x) = (-x - 1)\mathrm{e}^{-x}$.
 
   > **3. Démarche.** On dérive $H$ : le produit $x\ln x$ se dérive avec $(uv)' = u'v + uv'$.
 

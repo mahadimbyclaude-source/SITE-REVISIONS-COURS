@@ -64,7 +64,15 @@ correction: |
   \left(z^2 + 4\right)\left(z^2 + \alpha z + \beta\right) = z^4 + \alpha z^3 + (\beta + 4)z^2 + 4\alpha z + 4\beta.
   $$
 
-  Par identification : $\alpha = -2$, $\beta + 4 = 6$, $4\alpha = -8$ et $4\beta = 8$, soit $\alpha = -2$ et $\beta = 2$ (les quatre équations sont cohérentes).
+  Par identification des coefficients de $z^3$, $z^2$, $z$ et du terme constant :
+
+  $$
+  \begin{cases} \alpha = -2 \\ \beta + 4 = 6 \\ 4\alpha = -8 \\ 4\beta = 8 \end{cases}
+  \iff
+  \begin{cases} \alpha = -2 \\ \beta = 2 \end{cases}
+  $$
+
+  Les quatre équations sont cohérentes : la troisième redonne $\alpha = -2$ et la quatrième $\beta = 2$.
 
   Donc $P(z) = \left(z^2 + 4\right)\left(z^2 - 2z + 2\right)$.
 

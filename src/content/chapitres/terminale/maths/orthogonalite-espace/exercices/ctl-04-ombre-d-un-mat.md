@@ -35,18 +35,34 @@ correction: |
 
   > **2. Démarche.** On cherche le point du rayon de cote nulle ; l’ombre va du pied du mât à ce point.
 
-  $3 - t = 0 \iff t = 3$, donc $T'(6\,;\,3\,;\,0)$. L’ombre est le segment $[PT']$, de longueur $PT' = \sqrt{36 + 9 + 0} = \sqrt{45} = 3\sqrt{5} \approx 6,71$ m.
+  Le point $T'$ vérifie le système formé par la représentation de $\mathcal{R}$ et l’équation du sol :
+
+  $$
+  \begin{cases} x = 2t \\ y = t \\ z = 3 - t \\ z = 0 \end{cases}
+  \iff
+  \begin{cases} t = 3 \\ x = 6 \\ y = 3 \\ z = 0 \end{cases}
+  $$
+
+  Donc $T'(6\,;\,3\,;\,0)$. L’ombre est le segment $[PT']$, de longueur $PT' = \sqrt{36 + 9 + 0} = \sqrt{45} = 3\sqrt{5} \approx 6,71$ m.
 
   > **3. Démarche.** Vecteurs normaux et produit scalaire pour la perpendicularité ; puis intersection d’une droite et d’un plan.
 
   1. Le mur $x - 4 = 0$ a pour vecteur normal $\vec{\imath}(1\,;\,0\,;\,0)$, le sol a pour vecteur normal $\vec{k}(0\,;\,0\,;\,1)$, et $\vec{\imath} \cdot \vec{k} = 0$ : le mur est perpendiculaire au sol.
-  2. $2t = 4 \iff t = 2$, donc $T''(4\,;\,2\,;\,1)$. Le rayon touche le mur **avant** d’atteindre le sol ($t = 2 < 3$) : l’ombre du sommet du mât est sur le mur, à $1$ m de hauteur.
+  2. Le point $T''$ vérifie le système formé par la représentation de $\mathcal{R}$ et l’équation du mur :
+
+     $$
+     \begin{cases} x = 2t \\ y = t \\ z = 3 - t \\ x = 4 \end{cases}
+     \iff
+     \begin{cases} t = 2 \\ x = 4 \\ y = 2 \\ z = 1 \end{cases}
+     $$
+
+     Donc $T''(4\,;\,2\,;\,1)$. Le rayon touche le mur **avant** d’atteindre le sol ($t = 2 < 3$) : l’ombre du sommet du mât est sur le mur, à $1$ m de hauteur.
 
   > **4. Démarche.** Un vecteur normal à $\mathcal{V}$ est orthogonal à deux vecteurs directeurs non colinéaires : $\vec{k}$ et $\vec{u}$. Le plan passe par $P$.
 
   1. $\vec{w} \cdot \vec{k} = 0$ et $\vec{w} \cdot \vec{u} = 2 - 2 + 0 = 0$, et $\vec{k}$, $\vec{u}$ ne sont pas colinéaires : $\vec{w}$ est normal à $\mathcal{V}$. Comme $P(0\,;\,0\,;\,0) \in \mathcal{V}$, une équation est $x - 2y = 0$.
   2. Pour $T''(4\,;\,2\,;\,1)$ : $4 - 2 \times 2 = 0$, donc $T'' \in \mathcal{V}$.
-  3. L’ombre est l’intersection du plan $\mathcal{V}$ avec le sol et le mur. Au sol ($z = 0$), ce sont les points $(2y\,;\,y\,;\,0)$, de $P$ jusqu’au pied du mur $Q(4\,;\,2\,;\,0)$ ; sur le mur ($x = 4$), ce sont les points $(4\,;\,2\,;\,z)$, de $Q$ jusqu’à $T''$, c’est-à-dire un segment vertical de $1$ m. La partie au sol mesure $PQ = \sqrt{16 + 4} = 2\sqrt{5} \approx 4,47$ m.
+  3. L’ombre est l’intersection du plan $\mathcal{V}$ avec le sol et le mur. Au sol, les points vérifient le système $\begin{cases} x - 2y = 0 \\ z = 0 \end{cases}$ : ce sont les points $(2y\,;\,y\,;\,0)$, de $P$ jusqu’au pied du mur $Q(4\,;\,2\,;\,0)$. Sur le mur, ils vérifient $\begin{cases} x - 2y = 0 \\ x = 4 \end{cases}$, c’est-à-dire $x = 4$ et $y = 2$ : ce sont les points $(4\,;\,2\,;\,z)$, de $Q$ jusqu’à $T''$, c’est-à-dire un segment vertical de $1$ m. La partie au sol mesure $PQ = \sqrt{16 + 4} = 2\sqrt{5} \approx 4,47$ m.
 
   > **5. Démarche.** On calcule l’angle entre le rayon et la verticale avec un produit scalaire, puis on en déduit l’angle avec le sol.
 

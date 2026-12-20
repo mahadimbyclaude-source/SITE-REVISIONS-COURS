@@ -50,7 +50,15 @@ correction: |
 
   > **3. Démarche.** On résout $\pi P = \pi$ avec $x + y = 1$.
 
-  $0,8x + 0,1y = x$ donne $0,1y = 0,2x$, soit $y = 2x$. Avec $x + y = 1$ : $\pi = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
+  $$
+  \begin{cases} 0{,}8x + 0{,}1y = x \\ x + y = 1 \end{cases}
+  \iff
+  \begin{cases} y = 2x \\ x + 2x = 1 \end{cases}
+  \iff
+  \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{2}{3} \end{cases}
+  $$
+
+  Donc $\pi = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
 
   **Partie B.**
 

@@ -80,20 +80,22 @@ correction: |
 
   La suite $(t_n)$ est constante si et seulement si $b = 8$. Elle vaut alors $t_0 = 3 + 96 = 99$.
 
-  > **5. Démarche.** Pour chaque $n$, on connaît deux relations entre $u_n$ et $v_n$ : $v_n - u_n = w_n$ et $3u_n + 8v_n = 99$. On résout ce système par substitution.
+  > **5. Démarche.** Pour chaque $n$, on connaît deux relations entre $u_n$ et $v_n$ : $v_n - u_n = w_n$ et $3u_n + 8v_n = 99$. C’est un système de deux équations, d’inconnues $u_n$ et $v_n$ ; on le résout par substitution.
 
-  On remplace $v_n = u_n + w_n$ dans $3u_n + 8v_n = 99$ :
-
-  $$
-  3u_n + 8u_n + 8w_n = 99 \iff u_n = \frac{99 - 8w_n}{11} = 9 - \frac{8}{11}w_n.
-  $$
-
-  Avec $w_n = \dfrac{11}{12^n}$ :
+  On isole $v_n$ dans la première équation, puis on le remplace dans la seconde :
 
   $$
-  u_n = 9 - \frac{8}{12^n}
-  \qquad\text{et}\qquad
-  v_n = u_n + w_n = 9 + \frac{3}{12^n}.
+  \begin{cases} v_n - u_n = w_n \\ 3u_n + 8v_n = 99 \end{cases}
+  \iff
+  \begin{cases} v_n = u_n + w_n \\ 3u_n + 8(u_n + w_n) = 99 \end{cases}
+  \iff
+  \begin{cases} v_n = u_n + w_n \\ u_n = 9 - \dfrac{8}{11}w_n \end{cases}
+  $$
+
+  car $3u_n + 8u_n + 8w_n = 99 \iff 11u_n = 99 - 8w_n$. Avec $w_n = \dfrac{11}{12^n}$ :
+
+  $$
+  \begin{cases} u_n = 9 - \dfrac{8}{12^n} \\ v_n = u_n + w_n = 9 + \dfrac{3}{12^n} \end{cases}
   $$
 
   Vérification : $u_1 = 9 - \dfrac{8}{12} = \dfrac{25}{3}$ et $v_2 = 9 + \dfrac{3}{144} = \dfrac{433}{48}$.

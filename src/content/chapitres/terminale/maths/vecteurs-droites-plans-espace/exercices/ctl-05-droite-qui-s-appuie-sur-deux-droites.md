@@ -39,7 +39,7 @@ indices:
 correction: |
   > **1. Démarche.** On compare les vecteurs directeurs, puis on cherche un point commun.
 
-  Un vecteur directeur de $d_1$ est $\vec{\imath}(1\,;\,0\,;\,0)$, un vecteur directeur de $d_2$ est $\vec{\jmath}(0\,;\,1\,;\,0)$ : ils ne sont pas colinéaires. Un point commun aurait une cote égale à $0$ (car sur $d_1$) et à $1$ (car sur $d_2$) : impossible. Les droites ne sont ni parallèles ni sécantes : elles sont non coplanaires.
+  Un vecteur directeur de $d_1$ est $\vec{\imath}(1\,;\,0\,;\,0)$, un vecteur directeur de $d_2$ est $\vec{\jmath}(0\,;\,1\,;\,0)$ : ils ne sont pas colinéaires. Un point commun s’écrirait $(t\,;\,0\,;\,0)$ (car sur $d_1$) et $(0\,;\,s\,;\,1)$ (car sur $d_2$). En égalant les coordonnées, on obtient le système $\begin{cases} t = 0 \\ 0 = s \\ 0 = 1 \end{cases}$, dont la troisième équation est impossible : il n’a pas de solution. Les droites ne sont ni parallèles ni sécantes : elles sont non coplanaires.
 
   > **2. Démarche.** On traduit l’alignement par la colinéarité de $\overrightarrow{PM}$ et $\overrightarrow{PN}$. Comme $\overrightarrow{PM}$ n’est pas nul (la cote de $P$ n’est pas nulle), l’alignement équivaut à $\overrightarrow{PN} = k\overrightarrow{PM}$ pour un réel $k$.
 
@@ -47,9 +47,13 @@ correction: |
 
   $$
   \begin{cases} -\dfrac{1}{2} = k\left(t - \dfrac{1}{2}\right) \\[4pt] s - \dfrac{1}{2} = -\dfrac{k}{2} \\[4pt] \dfrac{1}{2} = -\dfrac{k}{2} \end{cases}
+  \iff
+  \begin{cases} -\dfrac{1}{2} = -t + \dfrac{1}{2} \\[4pt] s - \dfrac{1}{2} = \dfrac{1}{2} \\[4pt] k = -1 \end{cases}
+  \iff
+  \begin{cases} t = 1 \\ s = 1 \\ k = -1 \end{cases}
   $$
 
-  La troisième équation donne $k = -1$. La première devient $-\dfrac{1}{2} = -t + \dfrac{1}{2}$, soit $t = 1$, et la deuxième $s - \dfrac{1}{2} = \dfrac{1}{2}$, soit $s = 1$. Réciproquement, avec $t = s = 1$ et $k = -1$, les trois équations sont vérifiées.
+  La troisième équation donne $k = -1$, que l’on remplace dans les deux autres. La première devient $-\dfrac{1}{2} = -t + \dfrac{1}{2}$, soit $t = 1$, et la deuxième $s - \dfrac{1}{2} = \dfrac{1}{2}$, soit $s = 1$. Réciproquement, avec $t = s = 1$ et $k = -1$, les trois équations sont vérifiées.
 
   > **3. Démarche.** Une droite passant par $P$ et coupant $d_1$ en $M$ et $d_2$ en $N$ contient $P$, $M$, $N$ : ces points sont alignés, donc, d’après la question 2, $M$ et $N$ sont uniques.
 
@@ -73,7 +77,13 @@ correction: |
   t = a + \frac{ac}{1 - c} = \frac{a}{1 - c},
   $$
 
-  et la deuxième donne $s = b - kb = b + \dfrac{b(1 - c)}{c} = \dfrac{b}{c}$.
+  et la deuxième donne $s = b - kb = b + \dfrac{b(1 - c)}{c} = \dfrac{b}{c}$. Finalement,
+
+  $$
+  \begin{cases} -a = k(t - a) \\ s - b = -kb \\ 1 - c = -kc \end{cases}
+  \iff
+  \begin{cases} t = \dfrac{a}{1 - c} \\[4pt] s = \dfrac{b}{c} \\[4pt] k = -\dfrac{1 - c}{c} \end{cases}
+  $$
 
   Le système a donc une unique solution : les points $M$ et $N$ sont uniques, et la droite $(MN)$, qui passe par $P$, est l’unique droite cherchée. Elle coupe $d_1$ au point d’abscisse $\dfrac{a}{1 - c}$ et $d_2$ au point d’ordonnée $\dfrac{b}{c}$.
 

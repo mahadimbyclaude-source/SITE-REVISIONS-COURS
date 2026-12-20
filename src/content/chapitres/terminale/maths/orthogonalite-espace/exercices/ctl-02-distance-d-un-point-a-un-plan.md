@@ -41,11 +41,15 @@ correction: |
 
   $\Delta : x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$ ($t \in \R$).
 
-  > **2. Démarche.** $H$ est l’intersection de $\Delta$ et de $\mathcal{P}$ : on remplace dans l’équation et on isole $t$. On peut diviser par $a^2 + b^2 + c^2$, qui n’est pas nul.
+  > **2. Démarche.** $H$ est l’intersection de $\Delta$ et de $\mathcal{P}$ : ses coordonnées vérifient le système formé par la représentation de $\Delta$ et l’équation du plan. On remplace $x$, $y$, $z$ dans cette équation et on isole $t$. On peut diviser par $a^2 + b^2 + c^2$, qui n’est pas nul.
 
   $$
-  a(x_0 + at) + b(y_0 + bt) + c(z_0 + ct) + d = 0 \iff (a^2 + b^2 + c^2)\,t = -(ax_0 + by_0 + cz_0 + d).
+  \begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \\ ax + by + cz + d = 0 \end{cases}
+  \iff
+  \begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \\ (a^2 + b^2 + c^2)\,t = -(ax_0 + by_0 + cz_0 + d) \end{cases}
   $$
+
+  En effet, $a(x_0 + at) + b(y_0 + bt) + c(z_0 + ct) + d = (a^2 + b^2 + c^2)\,t + ax_0 + by_0 + cz_0 + d$.
 
   Comme $a$, $b$, $c$ ne sont pas tous nuls, $a^2 + b^2 + c^2 > 0$, et l’on obtient la valeur $t_0$ annoncée.
 

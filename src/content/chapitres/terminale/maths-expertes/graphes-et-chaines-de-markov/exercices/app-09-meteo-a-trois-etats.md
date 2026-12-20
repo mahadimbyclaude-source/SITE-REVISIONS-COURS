@@ -47,7 +47,15 @@ correction: |
 
   La troisième équation donne $0,25y = 0,5z$, soit $y = 2z$. La première donne $0,5x = 0,25y + 0,25z = 0,75z$, soit $x = 1,5z$. La deuxième est alors vérifiée : $0,75z + z + 0,25z = 2z = y$.
 
-  Avec $x + y + z = 1$ : $1,5z + 2z + z = 4,5z = 1$, donc $z = \dfrac{2}{9}$, $y = \dfrac{4}{9}$, $x = \dfrac{1}{3}$.
+  On ajoute la condition de somme $x + y + z = 1$ :
+
+  $$
+  \begin{cases} x = 1{,}5z \\ y = 2z \\ x + y + z = 1 \end{cases}
+  \iff
+  \begin{cases} x = 1{,}5z \\ y = 2z \\ 4{,}5z = 1 \end{cases}
+  \iff
+  \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{4}{9} \\[4pt] z = \dfrac{2}{9} \end{cases}
+  $$
 
   $$
   \pi = \begin{pmatrix} \frac{1}{3} & \frac{4}{9} & \frac{2}{9} \end{pmatrix}.

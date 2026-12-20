@@ -49,7 +49,15 @@ correction: |
   -\overrightarrow{AD} + \overrightarrow{AE} = a\left(\overrightarrow{AB} - \overrightarrow{AD}\right) + b\left(\overrightarrow{AB} + \overrightarrow{AE}\right) = (a + b)\overrightarrow{AB} - a\overrightarrow{AD} + b\overrightarrow{AE}.
   $$
 
-  Par unicité de la décomposition, on identifie les coefficients : $a + b = 0$ (coefficient de $\overrightarrow{AB}$), $-a = -1$ et $b = 1$. Mais alors $a + b = 2 \neq 0$ : contradiction. Les points $D$, $B$, $G$, $E$ ne sont **pas** coplanaires : ils forment un tétraèdre.
+  Par unicité de la décomposition, on identifie les coefficients de $\overrightarrow{AB}$, $\overrightarrow{AD}$ et $\overrightarrow{AE}$, ce qui donne un système :
+
+  $$
+  \begin{cases} a + b = 0 \\ -a = -1 \\ b = 1 \end{cases}
+  \iff
+  \begin{cases} a + b = 0 \\ a = 1 \\ b = 1 \end{cases}
+  $$
+
+  Les deux dernières équations imposent $a = 1$ et $b = 1$, mais alors $a + b = 2 \neq 0$ : la première n’est pas vérifiée, le système n’a pas de solution. C’est une contradiction. Les points $D$, $B$, $G$, $E$ ne sont **pas** coplanaires : ils forment un tétraèdre.
 
   **À retenir.** Pour montrer que quatre points sont coplanaires, on peut trouver deux vecteurs égaux (parallélogramme) ou écrire l’un des vecteurs comme combinaison linéaire de deux autres. Pour montrer qu’ils ne le sont pas, on suppose une telle écriture et on aboutit à une contradiction en identifiant les coefficients dans une base.
 ---

@@ -34,7 +34,17 @@ indices:
 correction: |
   > **1. Démarche.** Les deux dipôles sont branchés l’un sur l’autre : ils ont la même tension et sont traversés par le même courant.
 
-  $U = E - r\,I$ (source) et $U = R\,I$ (conducteur ohmique), donc $R\,I = E - r\,I$, soit $(R + r)\,I = E$ et $I = \dfrac{E}{R + r}$.
+  $U = E - r\,I$ (source) et $U = R\,I$ (conducteur ohmique) : $U$ et $I$ vérifient un système. On remplace $U$ par $R\,I$ dans la première équation, ce qui donne $(R + r)\,I = E$ :
+
+  $$
+  \begin{cases} U = E - r\,I \\ U = R\,I \end{cases}
+  \iff
+  \begin{cases} R\,I = E - r\,I \\ U = R\,I \end{cases}
+  \iff
+  \begin{cases} I = \dfrac{E}{R + r} \\[4pt] U = \dfrac{R\,E}{R + r} \end{cases}
+  $$
+
+  Donc $I = \dfrac{E}{R + r}$.
 
   > **2. Démarche.** $\mathcal{P} = R\,I^2$, en remplaçant $I$.
 

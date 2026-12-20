@@ -29,9 +29,19 @@ correction: |
   1. $R$ compte les succès dans $40$ répétitions identiques et indépendantes d’une épreuve de Bernoulli de paramètre $0,75$ : $R$ suit $\mathcal{B}(40\,;\,0,75)$.
   2. $E(R) = 40 \times 0,75 = 30$ lancers réussis en moyenne, et $\sigma(R) = \sqrt{40 \times 0,75 \times 0,25} = \sqrt{7,5} \approx 2,74$.
 
-  > **3. Démarche.** Deux équations, deux inconnues : $np = 12$ et $np(1 - p) = 8,4$. En divisant la seconde par la première, on élimine $n$.
+  > **3. Démarche.** Deux équations, deux inconnues $n$ et $p$ : c’est un système. On remplace $np$ par $12$ dans la seconde équation, ce qui élimine $n$.
 
-  $1 - p = \dfrac{8,4}{12} = 0,7$, donc $p = 0,3$, puis $n = \dfrac{12}{0,3} = 40$. La variable $Y$ suit $\mathcal{B}(40\,;\,0,3)$.
+  $$
+  \begin{cases} np = 12 \\ np(1 - p) = 8{,}4 \end{cases}
+  \iff
+  \begin{cases} np = 12 \\ 12(1 - p) = 8{,}4 \end{cases}
+  \iff
+  \begin{cases} np = 12 \\ p = 0{,}3 \end{cases}
+  \iff
+  \begin{cases} n = 40 \\ p = 0{,}3 \end{cases}
+  $$
+
+  En effet, $1 - p = \dfrac{8,4}{12} = 0,7$, puis $n = \dfrac{12}{0,3} = 40$. La variable $Y$ suit $\mathcal{B}(40\,;\,0,3)$.
 
   > **4. Démarche.** On écrit le gain comme une fonction affine de $R$, puis on utilise la linéarité de l’espérance.
 

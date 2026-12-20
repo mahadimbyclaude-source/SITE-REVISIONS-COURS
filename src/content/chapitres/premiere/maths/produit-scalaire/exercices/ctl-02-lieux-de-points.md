@@ -47,7 +47,15 @@ correction: |
 
   La condition $12x - 12 = 12$ équivaut à $x = 2$. $\Delta$ est la **droite** d'équation $x = 2$, perpendiculaire à $(AB)$.
 
-  **3.** Un point d'intersection vérifie $x = 2$ et $(x - 1)^2 + y^2 = 4$. En remplaçant : $1 + y^2 = 4$, soit $y^2 = 3$, donc $y = \sqrt{3}$ ou $y = -\sqrt{3}$.
+  **3.** Un point $M(x\,;\,y)$ est un point d'intersection si et seulement si ses coordonnées vérifient les deux équations à la fois. On remplace $x$ par $2$ dans la seconde :
+
+  $$
+  \begin{cases} x = 2 \\ (x - 1)^2 + y^2 = 4 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ 1 + y^2 = 4 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ y = \sqrt{3} \ \text{ou}\ y = -\sqrt{3} \end{cases}
+  $$
 
   Les points d'intersection sont $(2\,;\,\sqrt{3})$ et $(2\,;\,-\sqrt{3})$.
 

@@ -19,9 +19,17 @@ correction: |
 
   Vérification avec la somme : $1 - \dfrac{2}{5} = \dfrac{3}{5}$, et on a bien $-\dfrac{b}{a} = \dfrac{3}{5}$.
 
-  **2.** Les deux nombres cherchés sont les solutions de $x^2 - 7x + 10 = 0$.
+  **2.** On cherche deux réels $x$ et $y$ qui vérifient le système ci-dessous. On le résout par substitution, en remplaçant $y$ par $7 - x$ dans la seconde équation :
 
-  $\Delta = 49 - 40 = 9$ et $\sqrt{9} = 3$, d’où $x_1 = \dfrac{7 - 3}{2} = 2$ et $x_2 = \dfrac{7 + 3}{2} = 5$.
+  $$
+  \begin{cases} x + y = 7 \\ xy = 10 \end{cases}
+  \iff
+  \begin{cases} y = 7 - x \\ x(7 - x) = 10 \end{cases}
+  \iff
+  \begin{cases} y = 7 - x \\ x^2 - 7x + 10 = 0 \end{cases}
+  $$
+
+  On reconnaît l’équation dont les solutions ont pour somme $7$ et pour produit $10$. $\Delta = 49 - 40 = 9$ et $\sqrt{9} = 3$, d’où $x = \dfrac{7 - 3}{2} = 2$ ou $x = \dfrac{7 + 3}{2} = 5$, puis $y = 5$ ou $y = 2$.
 
   Les deux nombres sont $2$ et $5$ : en effet $2 + 5 = 7$ et $2 \times 5 = 10$.
 ---

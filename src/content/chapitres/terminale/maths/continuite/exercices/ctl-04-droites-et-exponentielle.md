@@ -28,7 +28,17 @@ indices:
     Question 4 : sur $\interoo{-\infty}{0}$, $f$ prend toutes les valeurs négatives une seule fois. Sur $\interoo{0}{+\infty}$, le minimum vaut $\mathrm{e}$ : distingue $k < \mathrm{e}$, $k = \mathrm{e}$ et $k > \mathrm{e}$.
 
 correction: |
-  **1.** Pour $x = 0$, $\mathrm{e}^0 = 1$ et $k \times 0 = 0$ : $0$ n’est jamais solution. Pour $x \neq 0$, on peut diviser par $x$ : $\mathrm{e}^x = kx \iff \dfrac{\mathrm{e}^x}{x} = k \iff f(x) = k$.
+  **1.** Un point $M(x\,;\,y)$ est commun à $\mathcal{D}_k$ et à $\mathcal{C}$ si et seulement si ses coordonnées vérifient les deux équations :
+
+  $$
+  \begin{cases} y = \mathrm{e}^x \\ y = kx \end{cases}
+  \iff
+  \begin{cases} y = kx \\ \mathrm{e}^x = kx \end{cases}
+  $$
+
+  Chaque solution $x$ de l’équation $\mathrm{e}^x = kx$ donne un seul point : le nombre de points d’intersection est donc le nombre de solutions de cette équation.
+
+  Pour $x = 0$, $\mathrm{e}^0 = 1$ et $k \times 0 = 0$ : $0$ n’est jamais solution. Pour $x \neq 0$, on peut diviser par $x$ : $\mathrm{e}^x = kx \iff \dfrac{\mathrm{e}^x}{x} = k \iff f(x) = k$.
 
   **2.**
 

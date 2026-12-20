@@ -119,7 +119,17 @@ correction: |
 
   > **8. Démarche.** On applique la question 6 avec $\omega = 10$, on trouve $A$ et $B$ avec les conditions initiales, puis on met $x(t)$ sous la forme de la question 7 pour lire l’amplitude et les instants où $x(t) = 0$.
 
-  **Position.** On a $\omega^2 = 100$, donc $\omega = 10$, et $x(t) = A\cos(10t) + B\sin(10t)$. Alors $x(0) = A = 0{,}03$ et, comme $x'(t) = -10A\sin(10t) + 10B\cos(10t)$, $x'(0) = 10B = 0{,}4$, donc $B = 0{,}04$ :
+  **Position.** On a $\omega^2 = 100$, donc $\omega = 10$, et $x(t) = A\cos(10t) + B\sin(10t)$. Comme $x'(t) = -10A\sin(10t) + 10B\cos(10t)$, les deux conditions initiales forment un système :
+
+  $$
+  \begin{cases} x(0) = 0{,}03 \\ x'(0) = 0{,}4 \end{cases}
+  \iff
+  \begin{cases} A = 0{,}03 \\ 10B = 0{,}4 \end{cases}
+  \iff
+  \begin{cases} A = 0{,}03 \\ B = 0{,}04 \end{cases}
+  $$
+
+  Donc :
 
   $$
   x(t) = 0{,}03\cos(10t) + 0{,}04\sin(10t).

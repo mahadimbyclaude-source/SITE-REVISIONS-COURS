@@ -43,11 +43,15 @@ correction: |
 
   Soit $x \in \R$. En notant $A = f(x)$ et $B = f(1 - x)$, l’égalité appliquée à $x$, puis à $1 - x$ (en remarquant que $1 - (1 - x) = x$), donne
 
+  On remplace la seconde ligne par $2L_2 - L_1$, car $2(1 - x)^2 - x^2 = x^2 - 4x + 2$ :
+
   $$
   \begin{cases} A + 2B = x^2 \\ 2A + B = (1 - x)^2 \end{cases}
+  \iff
+  \begin{cases} A + 2B = x^2 \\ 3A = x^2 - 4x + 2 \end{cases}
   $$
 
-  Avec $2L_2 - L_1$ : $3A = 2(1 - x)^2 - x^2 = x^2 - 4x + 2$. Donc $f(x) = \dfrac{x^2 - 4x + 2}{3}$.
+  Donc $f(x) = \dfrac{x^2 - 4x + 2}{3}$.
 
   > **2. Démarche.** La question 1 montre seulement que si $f$ est solution, elle a cette forme : il faut encore vérifier qu’elle est solution.
 

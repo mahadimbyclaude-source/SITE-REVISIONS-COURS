@@ -33,7 +33,15 @@ correction: |
   z + 2\overline{z} = x + \mathrm{i}y + 2x - 2\mathrm{i}y = 3x - \mathrm{i}y.
   $$
 
-  L’équation s’écrit $3x - \mathrm{i}y = 6 - 3\mathrm{i}$. Comme $x$ et $y$ sont réels, on identifie : $3x = 6$ et $-y = -3$, soit $x = 2$ et $y = 3$. La solution est $2 + 3\mathrm{i}$.
+  L’équation s’écrit $3x - \mathrm{i}y = 6 - 3\mathrm{i}$. Comme $x$ et $y$ sont réels, on identifie parties réelles et parties imaginaires :
+
+  $$
+  \begin{cases} 3x = 6 \\ -y = -3 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ y = 3 \end{cases}
+  $$
+
+  La solution est $2 + 3\mathrm{i}$.
 
   Vérification : $2 + 3\mathrm{i} + 2(2 - 3\mathrm{i}) = 6 - 3\mathrm{i}$.
 
@@ -45,11 +53,17 @@ correction: |
 
   On identifie avec $1 + 4\mathrm{i}$ :
 
+  On remplace la seconde équation par $2L_2 - L_1$ :
+
   $$
   \begin{cases} 2x + y = 1 \\ x + 2y = 4 \end{cases}
+  \iff
+  \begin{cases} 2x + y = 1 \\ 3y = 7 \end{cases}
+  \iff
+  \begin{cases} x = -\dfrac{2}{3} \\[4pt] y = \dfrac{7}{3} \end{cases}
   $$
 
-  En multipliant la seconde équation par $2$ et en retranchant la première, on obtient $3y = 7$, soit $y = \dfrac{7}{3}$, puis $x = 4 - 2y = -\dfrac{2}{3}$.
+  La seconde équation donne $y = \dfrac{7}{3}$, puis la première $x = \dfrac{1 - y}{2} = -\dfrac{2}{3}$.
 
   La solution est $z = -\dfrac{2}{3} + \dfrac{7}{3}\mathrm{i}$.
 

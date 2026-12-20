@@ -54,7 +54,7 @@ correction: |
 
   $\vec{d_a}(0\,;\,1\,;\,a)$ et $\vec{d_{a'}}(0\,;\,1\,;\,a')$ ne sont pas colinéaires : leurs deuxièmes coordonnées sont égales à $1$, donc s’ils étaient colinéaires ils seraient égaux, et l’on aurait $a = a'$. Les droites ne sont pas parallèles.
 
-  Un point commun vérifierait $x = a$ et $x = a'$, ce qui est impossible puisque $a \neq a'$. Les droites ne sont pas sécantes. Deux droites coplanaires sont parallèles ou sécantes : $D_a$ et $D_{a'}$ ne sont donc pas coplanaires.
+  Un point commun s’écrirait $(a\,;\,t\,;\,at)$ et $(a'\,;\,t'\,;\,a't')$ ; en égalant les abscisses, le système d’intersection contient l’équation $a = a'$, qui est fausse puisque $a \neq a'$. Le système n’a pas de solution : les droites ne sont pas sécantes. Deux droites coplanaires sont parallèles ou sécantes : $D_a$ et $D_{a'}$ ne sont donc pas coplanaires.
 
   > **4. Démarche.** Chaque droite $\Delta_b$ rencontre toutes les droites $D_a$ (question 2) : il y en a une pour chaque réel $b$.
 
@@ -72,7 +72,17 @@ correction: |
 
   > **6. Démarche.** On pose $A = \alpha\beta$ et $B = \alpha y_0 + \beta x_0 - \gamma$ : l’égalité $At^2 + Bt = 0$ pour $t = 1$ et $t = -1$ donne $A + B = 0$ et $A - B = 0$.
 
-  Si l’égalité est vraie pour tout $t$, elle l’est pour $t = 1$ et $t = -1$ : $A + B = 0$ et $A - B = 0$. En additionnant, $2A = 0$, puis $B = 0$. Réciproquement, si $A = B = 0$, l’égalité est vraie pour tout $t$. Donc $d \subset \mathcal{S}$ si et seulement si $\alpha\beta = 0$ et $\gamma = \alpha y_0 + \beta x_0$.
+  Si l’égalité est vraie pour tout $t$, elle l’est pour $t = 1$ et $t = -1$. En additionnant les deux équations ($L_1 \leftarrow L_1 + L_2$) :
+
+  $$
+  \begin{cases} A + B = 0 \\ A - B = 0 \end{cases}
+  \iff
+  \begin{cases} 2A = 0 \\ A - B = 0 \end{cases}
+  \iff
+  \begin{cases} A = 0 \\ B = 0 \end{cases}
+  $$
+
+  Réciproquement, si $A = B = 0$, l’égalité est vraie pour tout $t$. Donc $d \subset \mathcal{S}$ si et seulement si $\alpha\beta = 0$ et $\gamma = \alpha y_0 + \beta x_0$.
 
   > **7. Démarche.** $\alpha\beta = 0$ laisse deux cas ; dans chacun, le vecteur directeur est déterminé à un coefficient près, donc la droite est unique.
 

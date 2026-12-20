@@ -29,7 +29,15 @@ correction: |
   (z - 1)\left(az^2 + bz + c\right) = az^3 + (b - a)z^2 + (c - b)z - c.
   $$
 
-  Par identification avec $z^3 - 3z^2 + 4z - 2$ : $a = 1$, $b - a = -3$, $c - b = 4$ et $-c = -2$. On obtient $a = 1$, $b = -2$, $c = 2$, et la troisième équation est bien vérifiée : $2 - (-2) = 4$.
+  Par identification avec $z^3 - 3z^2 + 4z - 2$, on obtient un système (une équation par puissance de $z$) :
+
+  $$
+  \begin{cases} a = 1 \\ b - a = -3 \\ c - b = 4 \\ -c = -2 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = -2 \\ c - b = 4 \\ c = 2 \end{cases}
+  $$
+
+  On obtient $a = 1$, $b = -2$, $c = 2$, et la troisième équation est bien vérifiée : $2 - (-2) = 4$.
 
   Donc $P(z) = (z - 1)\left(z^2 - 2z + 2\right)$.
 

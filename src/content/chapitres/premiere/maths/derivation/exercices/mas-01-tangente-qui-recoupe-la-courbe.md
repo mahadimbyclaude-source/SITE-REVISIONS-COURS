@@ -52,7 +52,17 @@ correction: |
   - Pour $x < -2a$ : $x + 2a < 0$ et $(x - a)^2 > 0$, donc $d(x) < 0$ : $\mathcal{C}$ est **en dessous** de $T_a$.
   - Pour $x > -2a$ et $x \neq a$ : $d(x) > 0$ : $\mathcal{C}$ est **au-dessus** de $T_a$.
 
-  Les points communs à $\mathcal{C}$ et $T_a$ ont pour abscisses les solutions de $d(x) = 0$, c’est-à-dire $x = a$ (le point de contact $A$) et $x = -2a$. La tangente recoupe donc la courbe en un unique autre point $B$, d’abscisse $-2a$.
+  Un point $M(x\,;\,y)$ est commun à $\mathcal{C}$ et à $T_a$ si et seulement si ses coordonnées vérifient le système suivant. On garde la première équation et on remplace la seconde par la différence des deux, qui vaut $d(x)$ d’après 2.a :
+
+  $$
+  \begin{cases} y = x^3 - 3x \\ y = (3a^2 - 3)x - 2a^3 \end{cases}
+  \iff
+  \begin{cases} y = x^3 - 3x \\ (x - a)^2(x + 2a) = 0 \end{cases}
+  \iff
+  \begin{cases} y = x^3 - 3x \\ x = a \ \text{ou}\ x = -2a \end{cases}
+  $$
+
+  On retrouve le point de contact $A$, d’abscisse $a$, et un autre point. La tangente recoupe donc la courbe en un unique autre point $B$, d’abscisse $-2a$.
 
   > **2.c. Démarche.** On reprend la différence avec $a = 0$.
 

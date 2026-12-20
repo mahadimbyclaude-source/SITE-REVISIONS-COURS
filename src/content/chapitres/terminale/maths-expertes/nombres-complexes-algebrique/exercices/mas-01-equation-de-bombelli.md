@@ -49,7 +49,13 @@ correction: |
 
   > **2. Démarche.** On connaît la somme $u^3 + v^3$ et le produit $u^3v^3$ ; on écrit l’équation du second degré dont ils sont les solutions.
 
-  $u^3 + v^3 = 4$ et $u^3v^3 = (uv)^3 = 125$. Pour tout complexe $t$, $(t - u^3)(t - v^3) = t^2 - (u^3 + v^3)t + u^3v^3 = t^2 - 4t + 125$ : $u^3$ et $v^3$ sont les solutions de $t^2 - 4t + 125 = 0$.
+  Comme $u^3v^3 = (uv)^3 = 125$, les nombres $u^3$ et $v^3$ vérifient le système
+
+  $$
+  \begin{cases} u^3 + v^3 = 4 \\ u^3v^3 = 125 \end{cases}
+  $$
+
+  Pour tout complexe $t$, $(t - u^3)(t - v^3) = t^2 - (u^3 + v^3)t + u^3v^3 = t^2 - 4t + 125$ : $u^3$ et $v^3$ sont les solutions de $t^2 - 4t + 125 = 0$.
 
   Le discriminant vaut $\Delta = 16 - 500 = -484 = -22^2 < 0$ : les solutions sont
 
@@ -75,7 +81,15 @@ correction: |
 
   > **5. Démarche.** $4$ est racine, donc on peut factoriser par $x - 4$ ; on identifie les coefficients du quotient, puis on résout l’équation du second degré.
 
-  On cherche $a$, $b$, $c$ tels que $x^3 - 15x - 4 = (x - 4)(ax^2 + bx + c) = ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c$. Par identification : $a = 1$, $b - 4a = 0$, $-4c = -4$, d’où $a = 1$, $b = 4$, $c = 1$ (et $c - 4b = -15$ est bien vérifié). Donc
+  On cherche $a$, $b$, $c$ tels que $x^3 - 15x - 4 = (x - 4)(ax^2 + bx + c) = ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c$. Par identification des coefficients :
+
+  $$
+  \begin{cases} a = 1 \\ b - 4a = 0 \\ c - 4b = -15 \\ -4c = -4 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = 4 \\ c - 4b = -15 \\ c = 1 \end{cases}
+  $$
+
+  On obtient $a = 1$, $b = 4$, $c = 1$, et la troisième équation est bien vérifiée : $1 - 16 = -15$. Donc
 
   $$
   x^3 - 15x - 4 = (x - 4)\left(x^2 + 4x + 1\right).

@@ -29,9 +29,19 @@ correction: |
 
   $$
   \begin{cases} a + b - 2c = 0 \\ -a + 3b - c = 0 \end{cases}
+  \iff
+  \begin{cases} a + b - 2c = 0 \\ 4b - 3c = 0 \end{cases}
   $$
 
-  En additionnant : $4b - 3c = 0$. Avec $c = 4$ : $b = 3$, puis $a = 2c - b = 5$. Donc $\vec{n}(5\,;\,3\,;\,4)$.
+  On a remplacé la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$). Il y a deux équations pour trois inconnues : on fixe $c = 4$, et le système devient
+
+  $$
+  \begin{cases} a + b = 8 \\ 4b = 12 \end{cases}
+  \iff
+  \begin{cases} a = 5 \\ b = 3 \end{cases}
+  $$
+
+  Donc $\vec{n}(5\,;\,3\,;\,4)$.
 
   > **3. Démarche.** Équation de la forme $5x + 3y + 4z + d = 0$ ; on trouve $d$ avec $A$, puis on vérifie avec $B$ et $C$.
 
@@ -44,11 +54,19 @@ correction: |
   - $D$ : $15 + 0 - 2 - 13 = 0$, donc $D \in (ABC)$.
   - $E$ : $0 + 0 + 12 - 13 = -1 \neq 0$, donc $E \notin (ABC)$.
 
-  > **5. Démarche.** Sur chaque axe, deux coordonnées sont nulles : l’équation donne la troisième.
+  > **5. Démarche.** Sur chaque axe, deux coordonnées sont nulles. Un point d’intersection vérifie le système formé par l’équation du plan et ces deux conditions : on remplace, et l’équation du plan donne la troisième coordonnée.
 
-  - Axe des abscisses : $5x = 13$, point $\left(\dfrac{13}{5}\,;\,0\,;\,0\right)$.
-  - Axe des ordonnées : $3y = 13$, point $\left(0\,;\,\dfrac{13}{3}\,;\,0\right)$.
-  - Axe des cotes : $4z = 13$, point $\left(0\,;\,0\,;\,\dfrac{13}{4}\right)$.
+  Pour l’axe des abscisses ($y = 0$ et $z = 0$) :
+
+  $$
+  \begin{cases} 5x + 3y + 4z - 13 = 0 \\ y = 0 \\ z = 0 \end{cases}
+  \iff
+  \begin{cases} 5x = 13 \\ y = 0 \\ z = 0 \end{cases}
+  $$
+
+  - Axe des abscisses : point $\left(\dfrac{13}{5}\,;\,0\,;\,0\right)$.
+  - Axe des ordonnées ($x = 0$ et $z = 0$) : le système donne $3y = 13$, point $\left(0\,;\,\dfrac{13}{3}\,;\,0\right)$.
+  - Axe des cotes ($x = 0$ et $y = 0$) : le système donne $4z = 13$, point $\left(0\,;\,0\,;\,\dfrac{13}{4}\right)$.
 
   Ces trois points permettent de dessiner le plan dans le repère.
 

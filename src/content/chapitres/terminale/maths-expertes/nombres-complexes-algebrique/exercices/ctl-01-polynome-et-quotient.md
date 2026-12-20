@@ -36,7 +36,15 @@ correction: |
   (z - 3)\left(az^2 + bz + c\right) = az^3 + (b - 3a)z^2 + (c - 3b)z - 3c.
   $$
 
-  Par identification : $a = 1$, $b - 3a = -5$, $c - 3b = 11$, $-3c = -15$. On obtient $a = 1$, $b = -2$, $c = 5$, et la troisième égalité est vérifiée : $5 + 6 = 11$.
+  Par identification, on obtient un système (une équation par puissance de $z$) :
+
+  $$
+  \begin{cases} a = 1 \\ b - 3a = -5 \\ c - 3b = 11 \\ -3c = -15 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = -2 \\ c - 3b = 11 \\ c = 5 \end{cases}
+  $$
+
+  On obtient $a = 1$, $b = -2$, $c = 5$, et la troisième égalité est vérifiée : $5 + 6 = 11$.
 
   Donc $P(z) = (z - 3)\left(z^2 - 2z + 5\right)$.
 

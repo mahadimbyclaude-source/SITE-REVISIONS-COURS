@@ -48,20 +48,21 @@ correction: |
   m = \sum_{k=1}^{6} k(ak + b) = a(1^2 + 2^2 + \cdots + 6^2) + b(1 + 2 + \cdots + 6) = 91a + 21b.
   $$
 
-  > **2. Démarche.** On élimine $b$ par combinaison : on multiplie la première équation par $7$ et la seconde par $2$, pour obtenir $42b$ dans les deux.
+  > **2. Démarche.** Les deux égalités de la question 1 forment un système d’inconnues $a$ et $b$. On élimine $b$ par combinaison : on multiplie la première équation par $7$ et la seconde par $2$, pour obtenir $42b$ dans les deux, puis on remplace la seconde par la différence ($L_2 \leftarrow L_2 - L_1$).
 
   $$
-  \left\{
-  \begin{array}{l}
-  147a + 42b = 7 \\
-  182a + 42b = 2m
-  \end{array}
-  \right.
-  \qquad\text{donc}\qquad
-  35a = 2m - 7, \quad a = \frac{2m - 7}{35}.
+  \begin{cases} 21a + 6b = 1 \\ 91a + 21b = m \end{cases}
+  \iff
+  \begin{cases} 147a + 42b = 7 \\ 182a + 42b = 2m \end{cases}
+  \iff
+  \begin{cases} 147a + 42b = 7 \\ 35a = 2m - 7 \end{cases}
   $$
 
-  Puis $6b = 1 - 21a = 1 - \dfrac{3(2m - 7)}{5} = \dfrac{26 - 6m}{5}$, d’où $b = \dfrac{26 - 6m}{30} = \dfrac{13 - 3m}{15}$.
+  Donc $a = \dfrac{2m - 7}{35}$. On reporte dans la première équation de départ : $6b = 1 - 21a = 1 - \dfrac{3(2m - 7)}{5} = \dfrac{26 - 6m}{5}$, d’où $b = \dfrac{26 - 6m}{30} = \dfrac{13 - 3m}{15}$. Finalement,
+
+  $$
+  \begin{cases} a = \dfrac{2m - 7}{35} \\ b = \dfrac{13 - 3m}{15} \end{cases}
+  $$
 
   > **3. Démarche.** On remplace $m$ par $4$ dans les formules de $a$ et $b$, puis on calcule les six probabilités.
 

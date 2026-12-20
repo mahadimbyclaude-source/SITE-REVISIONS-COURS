@@ -38,10 +38,16 @@ indices:
 correction: |
   > **1. Démarche.** $O$ est sur la médiatrice de $[BC]$, verticale car $B$ et $C$ ont la même ordonnée. On écrit ensuite $OA^2 = OB^2$ pour trouver l’ordonnée.
 
-  Le milieu de $[BC]$ est $(2 \,;\, 0)$ et $[BC]$ est horizontal : la médiatrice de $[BC]$ est la droite $x = 2$. Soit $O(2 \,;\, y)$ :
+  Le point $O(x \,;\, y)$ est équidistant de $A$, $B$ et $C$ si et seulement si $OB^2 = OC^2$ et $OA^2 = OB^2$. Le milieu de $[BC]$ est $(2 \,;\, 0)$ et $[BC]$ est horizontal : la première condition (médiatrice de $[BC]$) s’écrit $x = 2$. On reporte $x = 2$ dans la seconde :
 
   $$
-  OA^2 = OB^2 \iff 2^2 + (y - 6)^2 = 4^2 + y^2 \iff 4 + y^2 - 12y + 36 = 16 + y^2 \iff y = 2.
+  \begin{cases} OB^2 = OC^2 \\ OA^2 = OB^2 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ 2^2 + (y - 6)^2 = 4^2 + y^2 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ 40 - 12y = 16 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ y = 2 \end{cases}
   $$
 
   Donc $O(2 \,;\, 2)$ et $R^2 = OB^2 = 16 + 4 = 20$, soit $R = 2\sqrt{5}$. (Vérification : $OC^2 = 16 + 4 = 20$.)
@@ -51,7 +57,15 @@ correction: |
   - Hauteur issue de $A$ : $\overrightarrow{BC}(8 \,;\, 0)$, donc $8(x - 0) + 0 = 0$, soit $x = 0$.
   - Hauteur issue de $B$ : $\overrightarrow{AC}(6 \,;\, -6)$, donc $6(x + 2) - 6(y - 0) = 0$, soit $y = x + 2$.
 
-  Leur intersection est $H(0 \,;\, 2)$. Pour la hauteur issue de $C$ : $\overrightarrow{CH}(-6 \,;\, 2)$ et $\overrightarrow{AB}(-2 \,;\, -6)$, donc $\overrightarrow{CH} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : $H$ est bien sur la troisième hauteur.
+  Le point $H$ est sur ces deux hauteurs : ses coordonnées vérifient le système
+
+  $$
+  \begin{cases} x = 0 \\ y = x + 2 \end{cases}
+  \iff
+  \begin{cases} x = 0 \\ y = 2 \end{cases}
+  $$
+
+  Leur intersection est donc $H(0 \,;\, 2)$. Pour la hauteur issue de $C$ : $\overrightarrow{CH}(-6 \,;\, 2)$ et $\overrightarrow{AB}(-2 \,;\, -6)$, donc $\overrightarrow{CH} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : $H$ est bien sur la troisième hauteur.
 
   > **3. Démarche.** On calcule $G$, puis on compare les vecteurs $\overrightarrow{OH}$ et $\overrightarrow{OG}$.
 

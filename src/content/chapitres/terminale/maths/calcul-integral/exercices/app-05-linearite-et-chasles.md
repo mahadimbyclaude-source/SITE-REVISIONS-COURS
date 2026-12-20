@@ -56,7 +56,15 @@ correction: |
   I - J = \int_0^{\pi} \cos(2x)\,\mathrm{d}x = \left[\frac{\sin(2x)}{2}\right]_0^{\pi} = 0.
   $$
 
-  2. En additionnant, $2I = \pi$, donc $I = \dfrac{\pi}{2}$, puis $J = \pi - I = \dfrac{\pi}{2}$.
+  2. On obtient un système d’inconnues $I$ et $J$. On remplace la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$) :
+
+  $$
+  \begin{cases} I + J = \pi \\ I - J = 0 \end{cases}
+  \iff
+  \begin{cases} I + J = \pi \\ 2I = \pi \end{cases}
+  \iff
+  \begin{cases} I = \dfrac{\pi}{2} \\ J = \dfrac{\pi}{2} \end{cases}
+  $$
 
   **À retenir.** La relation de Chasles permet de découper un intervalle (fonction définie par morceaux, changement de signe) ; la linéarité permet de séparer une somme ou de combiner des intégrales qu’on ne sait pas calculer seules.
 ---

@@ -45,13 +45,21 @@ correction: |
   \begin{cases} 0,99a + 0,13b = 0,56 \\ 0,86a + 0,49b = 0,95 \end{cases}
   $$
 
-  La première équation donne $a = \dfrac{0,56 - 0,13b}{0,99}$. En remplaçant dans la seconde :
+  La première équation donne $a = \dfrac{0,56 - 0,13b}{0,99}$, que l’on remplace dans la seconde :
 
   $$
-  0,86 \times \frac{0,56 - 0,13b}{0,99} + 0,49b = 0,95.
+  \begin{cases} 0{,}99a + 0{,}13b = 0{,}56 \\ 0{,}86a + 0{,}49b = 0{,}95 \end{cases}
+  \iff
+  \begin{cases} a = \dfrac{0{,}56 - 0{,}13b}{0{,}99} \\[4pt] 0{,}86 \times \dfrac{0{,}56 - 0{,}13b}{0{,}99} + 0{,}49b = 0{,}95 \end{cases}
   $$
 
-  En multipliant par $0,99$ : $0,4816 - 0,1118b + 0,4851b = 0,9405$, soit $0,3733b = 0,4589$, donc $b \approx 1,23$, puis $a \approx \dfrac{0,56 - 0,13 \times 1,229}{0,99} \approx 0,40$.
+  En multipliant la seconde équation par $0,99$ : $0,4816 - 0,1118b + 0,4851b = 0,9405$, soit $0,3733b = 0,4589$. Le système équivaut donc à
+
+  $$
+  \begin{cases} a = \dfrac{0{,}56 - 0{,}13b}{0{,}99} \\[4pt] 0{,}3733b = 0{,}4589 \end{cases}
+  $$
+
+  donc $b \approx 1,23$, puis $a \approx \dfrac{0,56 - 0,13 \times 1,229}{0,99} \approx 0,40$.
 
   Vérification : $0,99 \times 0,404 + 0,13 \times 1,229 \approx 0,56$ et $0,86 \times 0,404 + 0,49 \times 1,229 \approx 0,95$.
 

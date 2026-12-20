@@ -42,13 +42,33 @@ correction: |
   3(x - 5) + 4(y - 3) = 0 \iff 3x + 4y - 27 = 0.
   $$
 
-  **4.** Le point $B$ est sur l'axe des abscisses, donc $y_B = 0$ : l'équation de $T$ donne $3x = 27$, soit $x = 9$. Donc $B(9\,;\,0)$.
+  **4.** Le point $B$ est sur $T$ et sur l'axe des abscisses, d'équation $y = 0$ : ses coordonnées vérifient le système
+
+  $$
+  \begin{cases} 3x + 4y - 27 = 0 \\ y = 0 \end{cases}
+  \iff
+  \begin{cases} 3x = 27 \\ y = 0 \end{cases}
+  \iff
+  \begin{cases} x = 9 \\ y = 0 \end{cases}
+  $$
+
+  Donc $B(9\,;\,0)$.
 
   On a $\overrightarrow{\Omega A}(3\,;\,4)$ et $\overrightarrow{AB}(4\,;\,-3)$, d'où $\overrightarrow{\Omega A} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : le triangle $\Omega AB$ est **rectangle en $A$**.
 
   Ses côtés de l'angle droit mesurent $\Omega A = 5$ et $AB = \sqrt{16 + 9} = 5$, donc son aire est $\dfrac{1}{2} \times 5 \times 5 = \dfrac{25}{2}$.
 
-  **5.** Un point de $\mathcal{C}$ sur l'axe des abscisses vérifie $y = 0$, donc $(x - 2)^2 + 1 = 25$, soit $(x - 2)^2 = 24$. Alors $x - 2 = \pm\sqrt{24} = \pm 2\sqrt{6}$.
+  **5.** Un point $M(x\,;\,y)$ est sur $\mathcal{C}$ et sur l'axe des abscisses si et seulement si ses coordonnées vérifient le système
+
+  $$
+  \begin{cases} (x - 2)^2 + (y + 1)^2 = 25 \\ y = 0 \end{cases}
+  \iff
+  \begin{cases} (x - 2)^2 + 1 = 25 \\ y = 0 \end{cases}
+  \iff
+  \begin{cases} (x - 2)^2 = 24 \\ y = 0 \end{cases}
+  $$
+
+  Alors $x - 2 = \pm\sqrt{24} = \pm 2\sqrt{6}$.
 
   Les points d'intersection sont $(2 - 2\sqrt{6}\,;\,0)$ et $(2 + 2\sqrt{6}\,;\,0)$.
 ---

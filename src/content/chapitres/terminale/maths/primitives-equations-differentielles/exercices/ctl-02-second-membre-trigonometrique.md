@@ -35,7 +35,17 @@ correction: |
   p'(x) + p(x) = (\alpha + \beta)\cos x + (\beta - \alpha)\sin x.
   $$
 
-  Pour que ce soit égal à $\cos x$ pour tout $x$, il suffit que $\alpha + \beta = 1$ et $\beta - \alpha = 0$, soit $\alpha = \beta = \dfrac{1}{2}$. Ainsi $p(x) = \dfrac{\cos x + \sin x}{2}$.
+  Pour que ce soit égal à $\cos x$ pour tout $x$, il suffit que les coefficients de $\cos x$ et de $\sin x$ valent $1$ et $0$. On additionne les deux équations ($L_1 \leftarrow L_1 + L_2$) :
+
+  $$
+  \begin{cases} \alpha + \beta = 1 \\ \beta - \alpha = 0 \end{cases}
+  \iff
+  \begin{cases} 2\beta = 1 \\ \alpha = \beta \end{cases}
+  \iff
+  \begin{cases} \alpha = \dfrac{1}{2} \\[4pt] \beta = \dfrac{1}{2} \end{cases}
+  $$
+
+  Ainsi $p(x) = \dfrac{\cos x + \sin x}{2}$.
 
   > **2. Démarche.** On écrit $(E)$ sous la forme $y' = ay + f$ pour lire $a$, puis on applique le théorème : solution particulière + $C\mathrm{e}^{ax}$.
 

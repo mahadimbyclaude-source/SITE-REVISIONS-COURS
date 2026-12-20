@@ -71,7 +71,15 @@ correction: |
 
   > **3. Démarche.** On factorise par $(x - 4)$ en identifiant les coefficients, puis on résout le trinôme restant.
 
-  $4^3 - 12 \times 4 - 16 = 64 - 48 - 16 = 0$. On cherche $x^3 - 12x - 16 = (x - 4)(ax^2 + bx + c) = ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c$ : on trouve $a = 1$, $b = 4$, $c = 4$, d’où
+  $4^3 - 12 \times 4 - 16 = 64 - 48 - 16 = 0$. On cherche $a$, $b$, $c$ tels que $x^3 - 12x - 16 = (x - 4)(ax^2 + bx + c) = ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c$ pour tout $x$. On identifie les coefficients avec ceux de $x^3 + 0x^2 - 12x - 16$, ce qui donne un système :
+
+  $$
+  \begin{cases} a = 1 \\ b - 4a = 0 \\ c - 4b = -12 \\ -4c = -16 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = 4 \\ c = 4 \\ c = 4 \end{cases}
+  $$
+
+  La dernière équation est compatible avec les autres : $a = 1$, $b = 4$, $c = 4$, d’où
 
   $$
   x^3 - 12x - 16 = (x - 4)(x^2 + 4x + 4) = (x - 4)(x + 2)^2.

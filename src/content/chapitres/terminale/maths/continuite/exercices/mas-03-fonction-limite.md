@@ -82,7 +82,17 @@ correction: |
   - En $1$ : $\lim\limits_{x \to 1^-} g(x) = a + b$, $\lim\limits_{x \to 1^+} g(x) = 1$ et $g(1) = \dfrac{1 + a + b}{2}$. Ces trois nombres sont égaux si et seulement si $a + b = 1$ (et alors $g(1) = 1$).
   - En $-1$ : $\lim\limits_{x \to -1^-} g(x) = 1$, $\lim\limits_{x \to -1^+} g(x) = -a + b$ et $g(-1) = \dfrac{1 - a + b}{2}$. Ces trois nombres sont égaux si et seulement si $-a + b = 1$.
 
-  Le système $a + b = 1$ et $-a + b = 1$ donne, par somme, $b = 1$, puis $a = 0$. Pour ces valeurs, $g$ est continue sur $\R$, et :
+  On résout le système formé par ces deux conditions, en remplaçant la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$) :
+
+  $$
+  \begin{cases} a + b = 1 \\ -a + b = 1 \end{cases}
+  \iff
+  \begin{cases} a + b = 1 \\ 2b = 2 \end{cases}
+  \iff
+  \begin{cases} a = 0 \\ b = 1 \end{cases}
+  $$
+
+  Pour ces valeurs, $g$ est continue sur $\R$, et :
 
   $$
   g(x) = \begin{cases} 1 & \text{si } -1 \leq x \leq 1, \\ x^2 & \text{sinon.} \end{cases}

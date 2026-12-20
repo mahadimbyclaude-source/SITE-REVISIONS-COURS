@@ -32,11 +32,17 @@ correction: |
 
   **3.** L'antécédent de $15$ est la solution de $f(x) = 15$ : $2x + 1 = 15 \iff 2x = 14 \iff x = 7$.
 
-  **4.** Les abscisses des points d'intersection vérifient $f(x) = -x + 7$ :
+  **4.** Un point $M(x\,;\,y)$ est sur les deux droites si et seulement si ses coordonnées vérifient les deux équations à la fois. On résout ce système par substitution :
 
   $$
-  2x + 1 = -x + 7 \iff 3x = 6 \iff x = 2.
+  \begin{cases} y = 2x + 1 \\ y = -x + 7 \end{cases}
+  \iff
+  \begin{cases} y = 2x + 1 \\ 2x + 1 = -x + 7 \end{cases}
+  \iff
+  \begin{cases} y = 2x + 1 \\ x = 2 \end{cases}
+  \iff
+  \begin{cases} x = 2 \\ y = 5 \end{cases}
   $$
 
-  L'ordonnée est $y = f(2) = 2 \times 2 + 1 = 5$. Les deux droites se coupent au point $(2\,;\,5)$.
+  Les deux droites se coupent au point $(2\,;\,5)$.
 ---

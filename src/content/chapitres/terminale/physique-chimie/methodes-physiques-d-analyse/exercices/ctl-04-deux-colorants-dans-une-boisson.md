@@ -52,11 +52,21 @@ correction: |
 
   > **3. Démarche.** Additivité, avec $\ell = 1,0$ cm.
 
-  $A(430) = 2,5 \times 10^{4}\,C_T + 4,0 \times 10^{3}\,C_B = 0,57$ et $A(640) = 1,0 \times 10^{5}\,C_B = 0,80$.
+  Les deux mesures donnent un système d’inconnues $C_T$ et $C_B$ :
+
+  $$
+  \begin{cases} 2{,}5 \times 10^{4}\,C_T + 4{,}0 \times 10^{3}\,C_B = 0{,}57 \\ 1{,}0 \times 10^{5}\,C_B = 0{,}80 \end{cases}
+  $$
 
   > **4. Démarche.** La seconde équation donne $C_B$ ; on remplace dans la première.
 
-  $C_B = 8,0 \times 10^{-6}$ mol·L⁻¹. Puis $2,5 \times 10^{4}\,C_T = 0,57 - 0,032 = 0,538$, d’où $C_T \approx 2,15 \times 10^{-5}$ mol·L⁻¹.
+  $$
+  \begin{cases} 2{,}5 \times 10^{4}\,C_T + 4{,}0 \times 10^{3}\,C_B = 0{,}57 \\ 1{,}0 \times 10^{5}\,C_B = 0{,}80 \end{cases}
+  \iff
+  \begin{cases} 2{,}5 \times 10^{4}\,C_T = 0{,}57 - 0{,}032 = 0{,}538 \\ C_B = 8{,}0 \times 10^{-6} \end{cases}
+  $$
+
+  Donc $C_B = 8,0 \times 10^{-6}$ mol·L⁻¹ et $C_T \approx 2,15 \times 10^{-5}$ mol·L⁻¹.
 
   > **5. Démarche.** $C_T' = \dfrac{0,57}{2,5 \times 10^{4}}$.
 

@@ -25,7 +25,11 @@ correction: |
   $p'(x) = m$ et $2p(x) - 4x = (2m - 4)x + 2q$. L’égalité $m = (2m - 4)x + 2q$ pour tout réel $x$ équivaut à :
 
   $$
-  2m - 4 = 0 \quad\text{et}\quad 2q = m, \qquad\text{soit}\qquad m = 2 \quad\text{et}\quad q = 1.
+  \begin{cases} 2m - 4 = 0 \\ 2q = m \end{cases}
+  \iff
+  \begin{cases} m = 2 \\ 2q = 2 \end{cases}
+  \iff
+  \begin{cases} m = 2 \\ q = 1 \end{cases}
   $$
 
   La fonction $p(x) = 2x + 1$ est une solution particulière de $(E)$. Vérification : $p'(x) = 2$ et $2(2x + 1) - 4x = 2$.

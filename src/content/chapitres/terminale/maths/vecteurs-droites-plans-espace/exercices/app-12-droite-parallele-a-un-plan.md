@@ -36,7 +36,15 @@ correction: |
 
   > **3. Démarche.** Une droite parallèle à un plan y est contenue si et seulement si l’un de ses points est dans le plan. On teste $K$.
 
-  $K \in (ACH)$ si et seulement si $\overrightarrow{AK} = a\overrightarrow{AC} + b\overrightarrow{AH}$, avec $\overrightarrow{AK}\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$ : la première équation donne $a = 1$, la troisième $b = 0$, et la deuxième donnerait $\dfrac{1}{2} = 1$ : faux. Donc $K \notin (ACH)$ : la droite $(KL)$ est **strictement** parallèle au plan $(ACH)$.
+  $K \in (ACH)$ si et seulement si $\overrightarrow{AK} = a\overrightarrow{AC} + b\overrightarrow{AH}$, avec $\overrightarrow{AK}\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$, c’est-à-dire s’il existe $a$ et $b$ tels que
+
+  $$
+  \begin{cases} 1 = a \\[4pt] \dfrac{1}{2} = a + b \\[4pt] 0 = b \end{cases}
+  \iff
+  \begin{cases} a = 1 \\[4pt] \dfrac{1}{2} = 1 \\[4pt] b = 0 \end{cases}
+  $$
+
+  La première équation donne $a = 1$, la troisième $b = 0$, et la deuxième devient $\dfrac{1}{2} = 1$ : faux. Le système n’a pas de solution, donc $K \notin (ACH)$ : la droite $(KL)$ est **strictement** parallèle au plan $(ACH)$.
 
   > **4. Démarche.** On utilise la même caractérisation avec les vecteurs directeurs du plan $(ABF)$.
 

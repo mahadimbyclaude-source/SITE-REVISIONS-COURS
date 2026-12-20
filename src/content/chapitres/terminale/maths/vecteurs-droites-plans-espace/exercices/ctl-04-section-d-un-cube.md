@@ -36,13 +36,29 @@ correction: |
 
   $$
   \begin{cases} -\dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] m = b \end{cases}
+  \iff
+  \begin{cases} -\dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] m = b \end{cases}
+  \iff
+  \begin{cases} b = \dfrac{1}{3} \\[4pt] a = -\dfrac{2}{3} \\[4pt] m = \dfrac{1}{3} \end{cases}
   $$
 
   La deuxième équation donne $a = -2b$ ; la première devient $-\dfrac{1}{2} = -b - \dfrac{b}{2} = -\dfrac{3b}{2}$, soit $b = \dfrac{1}{3}$ (et $a = -\dfrac{2}{3}$). Le système a une solution si et seulement si $m = b = \dfrac{1}{3}$. Le point $M\left(0\,;\,0\,;\,\dfrac{1}{3}\right)$ est sur l’arête $[AE]$, au tiers en partant de $A$.
 
   > **3. Démarche.** Même méthode avec un point $(1\,;\,1\,;\,\ell)$ de la droite $(CG)$.
 
-  $\overrightarrow{IL}\left(\dfrac{1}{2}\,;\,1\,;\,\ell\right)$. Le système s’écrit $\dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2}$, $1 = \dfrac{a}{2} + b$, $\ell = b$. Les deux premières équations donnent $a - b = 1$ et $a + 2b = 2$, donc $3b = 1$ : $b = \dfrac{1}{3}$ et $a = \dfrac{4}{3}$. Donc $\ell = \dfrac{1}{3}$ : $L\left(1\,;\,1\,;\,\dfrac{1}{3}\right)$, sur l’arête $[CG]$.
+  $\overrightarrow{IL}\left(\dfrac{1}{2}\,;\,1\,;\,\ell\right)$. On multiplie les deux premières équations par $2$, puis on remplace la deuxième par sa différence avec la première ($L_2 \leftarrow L_2 - L_1$) :
+
+  $$
+  \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 1 = \dfrac{a}{2} + b \\[4pt] \ell = b \end{cases}
+  \iff
+  \begin{cases} a - b = 1 \\ a + 2b = 2 \\ \ell = b \end{cases}
+  \iff
+  \begin{cases} a - b = 1 \\ 3b = 1 \\ \ell = b \end{cases}
+  \iff
+  \begin{cases} a = \dfrac{4}{3} \\[4pt] b = \dfrac{1}{3} \\[4pt] \ell = \dfrac{1}{3} \end{cases}
+  $$
+
+  Donc $\ell = \dfrac{1}{3}$ : $L\left(1\,;\,1\,;\,\dfrac{1}{3}\right)$, sur l’arête $[CG]$.
 
   > **4. Démarche.** On compare les vecteurs directeurs, puis on utilise la propriété des plans parallèles coupés par un même plan.
 
@@ -52,7 +68,17 @@ correction: |
 
   > **5. Démarche.** On cherche le point de la droite $(BF)$ qui est dans le plan, et on regarde s’il est sur l’arête, c’est-à-dire si sa cote est entre $0$ et $1$.
 
-  Un point de $(BF)$ s’écrit $(1\,;\,0\,;\,z)$, et $\overrightarrow{IN}\left(\dfrac{1}{2}\,;\,0\,;\,z\right)$. Le système : $\dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2}$, $0 = \dfrac{a}{2} + b$, $z = b$. La deuxième équation donne $a = -2b$, la première $\dfrac{1}{2} = -\dfrac{3b}{2}$, soit $b = -\dfrac{1}{3}$. Donc $z = -\dfrac{1}{3}$ : le point d’intersection est en dessous de $B$, hors de l’arête. Le plan ne coupe pas l’arête $[BF]$.
+  Un point de $(BF)$ s’écrit $(1\,;\,0\,;\,z)$, et $\overrightarrow{IN}\left(\dfrac{1}{2}\,;\,0\,;\,z\right)$. La deuxième équation donne $a = -2b$, que l’on remplace dans la première :
+
+  $$
+  \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] z = b \end{cases}
+  \iff
+  \begin{cases} \dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] z = b \end{cases}
+  \iff
+  \begin{cases} b = -\dfrac{1}{3} \\[4pt] a = \dfrac{2}{3} \\[4pt] z = -\dfrac{1}{3} \end{cases}
+  $$
+
+  Donc $z = -\dfrac{1}{3}$ : le point d’intersection est en dessous de $B$, hors de l’arête. Le plan ne coupe pas l’arête $[BF]$.
 
   > **6. Démarche.** On fait la liste des points de la section situés sur les arêtes, puis on les relie face par face.
 

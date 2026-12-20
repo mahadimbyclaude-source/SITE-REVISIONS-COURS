@@ -103,7 +103,15 @@ correction: |
 
   > **9. Démarche.** On écrit la relation pour $p$ et on identifie : les coefficients de $x$ doivent être égaux, ainsi que les termes constants.
 
-  $p'(x) = \alpha$ et $p(x) + x = (\alpha + 1)x + \beta$. La relation $\alpha = (\alpha + 1)x + \beta$ est vraie pour tout $x$ si et seulement si $\alpha + 1 = 0$ et $\beta = \alpha$, c’est-à-dire $\alpha = \beta = -1$ : $p(x) = -x - 1$.
+  $p'(x) = \alpha$ et $p(x) + x = (\alpha + 1)x + \beta$. La relation $\alpha = (\alpha + 1)x + \beta$ est vraie pour tout $x$ si et seulement si les coefficients de $x$ et les termes constants sont égaux, ce qui donne un système :
+
+  $$
+  \begin{cases} \alpha + 1 = 0 \\ \beta = \alpha \end{cases}
+  \iff
+  \begin{cases} \alpha = -1 \\ \beta = -1 \end{cases}
+  $$
+
+  Donc $p(x) = -x - 1$.
 
   > **10. Démarche.** On montre que $g = f - p$ vérifie $g' = g$, puis on applique la partie A avec $k = 1$.
 

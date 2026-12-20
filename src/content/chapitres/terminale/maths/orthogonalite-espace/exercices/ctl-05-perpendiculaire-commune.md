@@ -38,11 +38,27 @@ indices:
 correction: |
   > **1. Démarche.** Vecteurs directeurs non colinéaires, puis recherche d’un point commun avec deux paramètres.
 
-  $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires (la troisième coordonnée de $\vec{u}$ est nulle, pas celle de $\vec{v}$). Un point commun vérifierait $1 + t = 0$, $t = s$ et $0 = 2 + s$, soit $t = -1$ et $s = -2$, mais alors $t \neq s$ : contradiction. Les droites ne sont ni parallèles ni sécantes : elles sont non coplanaires.
+  $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires (la troisième coordonnée de $\vec{u}$ est nulle, pas celle de $\vec{v}$). Un point commun correspondrait à des paramètres $t$ et $s$ vérifiant le système obtenu en égalant les coordonnées :
+
+  $$
+  \begin{cases} 1 + t = 0 \\ t = s \\ 0 = 2 + s \end{cases}
+  \iff
+  \begin{cases} t = -1 \\ t = s \\ s = -2 \end{cases}
+  $$
+
+  La première et la troisième équation imposent $t = -1$ et $s = -2$, ce qui contredit la deuxième : le système n’a pas de solution. Les droites ne sont ni parallèles ni sécantes : elles sont non coplanaires.
 
   > **2. Démarche.** Deux produits scalaires nuls donnent deux équations à trois inconnues ; on fixe une coordonnée.
 
-  $a + b = 0$ et $b + c = 0$. Avec $a = 1$ : $b = -1$ et $c = 1$. Le vecteur $\vec{w}(1\,;\,-1\,;\,1)$ convient.
+  On obtient le système $\begin{cases} a + b = 0 \\ b + c = 0 \end{cases}$. Avec $a = 1$, il devient
+
+  $$
+  \begin{cases} 1 + b = 0 \\ b + c = 0 \end{cases}
+  \iff
+  \begin{cases} b = -1 \\ c = 1 \end{cases}
+  $$
+
+  Le vecteur $\vec{w}(1\,;\,-1\,;\,1)$ convient.
 
   > **3. Démarche.** On écrit les deux conditions d’orthogonalité : un système linéaire en $t$ et $s$.
 
@@ -52,7 +68,19 @@ correction: |
   \begin{cases} \overrightarrow{MN} \cdot \vec{u} = -1 - t + s - t = 0 \\ \overrightarrow{MN} \cdot \vec{v} = s - t + 2 + s = 0 \end{cases} \iff \begin{cases} s - 2t = 1 \\ 2s - t = -2 \end{cases}
   $$
 
-  La première équation donne $s = 2t + 1$ ; dans la seconde : $4t + 2 - t = -2$, soit $t = -\dfrac{4}{3}$, puis $s = -\dfrac{5}{3}$. Donc $M_0\left(-\dfrac{1}{3}\,;\,-\dfrac{4}{3}\,;\,0\right)$ et $N_0\left(0\,;\,-\dfrac{5}{3}\,;\,\dfrac{1}{3}\right)$.
+  La première équation donne $s = 2t + 1$, que l’on remplace dans la seconde :
+
+  $$
+  \begin{cases} s - 2t = 1 \\ 2s - t = -2 \end{cases}
+  \iff
+  \begin{cases} s = 2t + 1 \\ 2(2t + 1) - t = -2 \end{cases}
+  \iff
+  \begin{cases} s = 2t + 1 \\ 3t = -4 \end{cases}
+  \iff
+  \begin{cases} t = -\dfrac{4}{3} \\ s = -\dfrac{5}{3} \end{cases}
+  $$
+
+  Donc $M_0\left(-\dfrac{1}{3}\,;\,-\dfrac{4}{3}\,;\,0\right)$ et $N_0\left(0\,;\,-\dfrac{5}{3}\,;\,\dfrac{1}{3}\right)$.
 
   > **4. Démarche.** On calcule les coordonnées de $\overrightarrow{M_0N_0}$ et on les compare à celles de $\vec{w}$.
 
@@ -80,7 +108,15 @@ correction: |
 
   > **6.b. Démarche.** Projeté de $B$ sur $\mathcal{P}$ : droite passant par $B$ dirigée par $\vec{w}$, puis intersection.
 
-  La droite $x = k$, $y = -k$, $z = 2 + k$ coupe $\mathcal{P}$ quand $k + k + 2 + k - 1 = 0$, soit $k = -\dfrac{1}{3}$. Le projeté est $H\left(-\dfrac{1}{3}\,;\,\dfrac{1}{3}\,;\,\dfrac{5}{3}\right)$ et $BH = \dfrac{1}{3}\|\vec{w}\| = \dfrac{\sqrt{3}}{3}$.
+  La droite $x = k$, $y = -k$, $z = 2 + k$ coupe $\mathcal{P}$ au point dont les coordonnées vérifient le système
+
+  $$
+  \begin{cases} x = k \\ y = -k \\ z = 2 + k \\ x - y + z - 1 = 0 \end{cases}
+  \iff
+  \begin{cases} x = k \\ y = -k \\ z = 2 + k \\ 3k + 1 = 0 \end{cases}
+  $$
+
+  soit $k = -\dfrac{1}{3}$. Le projeté est $H\left(-\dfrac{1}{3}\,;\,\dfrac{1}{3}\,;\,\dfrac{5}{3}\right)$ et $BH = \dfrac{1}{3}\|\vec{w}\| = \dfrac{\sqrt{3}}{3}$.
 
   On retrouve la distance entre les deux droites : comme $d_2$ est parallèle à $\mathcal{P}$, tous ses points sont à la même distance de $\mathcal{P}$, et cette distance est égale à $M_0N_0$.
 

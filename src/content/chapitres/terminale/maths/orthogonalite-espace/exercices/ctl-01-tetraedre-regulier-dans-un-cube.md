@@ -39,7 +39,17 @@ correction: |
 
   > **3. Démarche.** $K$ est l’intersection de $\Delta$ et du plan. On compare ensuite avec la moyenne des coordonnées de $C$, $F$, $H$.
 
-  $t + t + t - 2 = 0 \iff t = \dfrac{2}{3}$, donc $K\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$.
+  Les coordonnées de $K$ vérifient le système formé par la représentation de $\Delta$ et l’équation du plan. On remplace $x$, $y$, $z$ dans cette équation :
+
+  $$
+  \begin{cases} x = t \\ y = t \\ z = t \\ x + y + z - 2 = 0 \end{cases}
+  \iff
+  \begin{cases} x = t \\ y = t \\ z = t \\ 3t - 2 = 0 \end{cases}
+  \iff
+  \begin{cases} t = \dfrac{2}{3} \\ x = y = z = \dfrac{2}{3} \end{cases}
+  $$
+
+  Donc $K\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$.
 
   Le centre de gravité de $CFH$ a pour coordonnées $\left(\dfrac{1 + 1 + 0}{3}\,;\,\dfrac{1 + 0 + 1}{3}\,;\,\dfrac{0 + 1 + 1}{3}\right) = \left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$ : c’est bien $K$.
 

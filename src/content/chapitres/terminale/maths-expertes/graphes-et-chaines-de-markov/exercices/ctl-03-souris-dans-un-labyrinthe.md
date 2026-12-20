@@ -83,9 +83,19 @@ correction: |
 
   > **6. Démarche.** On suppose $\pi P = \pi$ et on exprime tout en fonction de $z$.
 
-  Colonne $4$ : $t = \dfrac{z}{3}$. Colonne $1$ : $x = \dfrac{y}{2} + \dfrac{z}{3}$. Colonne $2$ : $y = \dfrac{x}{2} + \dfrac{z}{3}$. En soustrayant ces deux dernières, $x - y = \dfrac{y - x}{2}$, donc $\dfrac{3}{2}(x - y) = 0$ et $x = y$. Alors $x = \dfrac{x}{2} + \dfrac{z}{3}$ donne $x = \dfrac{2z}{3}$.
+  Les colonnes $4$, $1$ et $2$ de $\pi P = \pi$ (celle de la colonne $3$ s’en déduit), avec la condition de somme, forment un système. On remplace la troisième ligne par $L_2 - L_3$ : $x - y = \dfrac{y - x}{2}$, donc $\dfrac{3}{2}(x - y) = 0$, soit $x = y$.
 
-  La condition $x + y + z + t = 1$ s’écrit $\dfrac{2z}{3} + \dfrac{2z}{3} + z + \dfrac{z}{3} = \dfrac{8z}{3} = 1$, d’où $z = \dfrac{3}{8}$, $x = y = \dfrac{2}{8}$, $t = \dfrac{1}{8}$. La distribution invariante est unique.
+  $$
+  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{y}{2} + \dfrac{z}{3} \\[4pt] y = \dfrac{x}{2} + \dfrac{z}{3} \\[4pt] x + y + z + t = 1 \end{cases}
+  \iff
+  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{x}{2} + \dfrac{z}{3} \\[4pt] y = x \\[4pt] x + y + z + t = 1 \end{cases}
+  \iff
+  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{2z}{3} \\[4pt] y = \dfrac{2z}{3} \\[4pt] \dfrac{8z}{3} = 1 \end{cases}
+  \iff
+  \begin{cases} t = \dfrac{1}{8} \\[4pt] x = \dfrac{2}{8} \\[4pt] y = \dfrac{2}{8} \\[4pt] z = \dfrac{3}{8} \end{cases}
+  $$
+
+  Le système a une unique solution : la distribution invariante est unique.
 
   > **7. Démarche.** On interprète la distribution invariante comme une proportion de temps à long terme.
 

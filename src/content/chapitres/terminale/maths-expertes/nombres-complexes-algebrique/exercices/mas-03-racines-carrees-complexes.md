@@ -43,27 +43,63 @@ indices:
 correction: |
   > **1. Démarche.** On identifie parties réelles et imaginaires de $w^2$ et $Z$ ; la troisième équation vient des modules. Pour la réciproque, les deux premières suffisent.
 
-  $w^2 = x^2 - y^2 + 2xy\,\mathrm{i}$. Donc $w^2 = Z$ si et seulement si $x^2 - y^2 = A$ et $2xy = B$.
+  $w^2 = x^2 - y^2 + 2xy\,\mathrm{i}$. Par identification des parties réelles et imaginaires :
 
-  Si $w^2 = Z$, alors $|w|^2 = \left|w^2\right| = |Z|$, c’est-à-dire $x^2 + y^2 = |Z|$ : les trois équations sont vérifiées. Réciproquement, si les trois équations sont vérifiées, les deux premières donnent $w^2 = Z$. L’équivalence est démontrée ; la troisième équation est redondante, mais elle simplifie beaucoup les calculs.
+  $$
+  w^2 = Z \iff \begin{cases} x^2 - y^2 = A \\ 2xy = B \end{cases}
+  $$
+
+  Si $w^2 = Z$, alors $|w|^2 = \left|w^2\right| = |Z|$, c’est-à-dire $x^2 + y^2 = |Z|$ : les trois équations sont vérifiées. Réciproquement, si les trois équations sont vérifiées, les deux premières donnent $w^2 = Z$. Ainsi
+
+  $$
+  w^2 = Z \iff \begin{cases} x^2 - y^2 = A \\ 2xy = B \\ x^2 + y^2 = |Z| \end{cases}
+  $$
+
+  L’équivalence est démontrée ; la troisième équation est redondante, mais elle simplifie beaucoup les calculs.
 
   > **2. Démarche.** On écrit le système, on obtient $x^2$ et $y^2$ en combinant la première et la troisième équation, puis on choisit les signes avec $2xy = 8$.
 
   $|-15 + 8\mathrm{i}| = \sqrt{225 + 64} = \sqrt{289} = 17$. Le système est
 
   $$
-  x^2 - y^2 = -15, \qquad 2xy = 8, \qquad x^2 + y^2 = 17.
+  \begin{cases} x^2 - y^2 = -15 \\ 2xy = 8 \\ x^2 + y^2 = 17 \end{cases}
   $$
 
-  En ajoutant et en soustrayant la première et la troisième équation : $2x^2 = 2$ et $2y^2 = 32$, donc $x = \pm 1$ et $y = \pm 4$. Comme $xy = 4 > 0$, $x$ et $y$ ont le même signe : les racines carrées de $-15 + 8\mathrm{i}$ sont $1 + 4\mathrm{i}$ et $-1 - 4\mathrm{i}$.
+  On remplace la première équation par $L_1 + L_3$ et la troisième par $L_3 - L_1$ :
+
+  $$
+  \begin{cases} x^2 - y^2 = -15 \\ 2xy = 8 \\ x^2 + y^2 = 17 \end{cases}
+  \iff
+  \begin{cases} 2x^2 = 2 \\ xy = 4 \\ 2y^2 = 32 \end{cases}
+  \iff
+  \begin{cases} x = \pm 1 \\ y = \pm 4 \\ xy = 4 \end{cases}
+  $$
+
+  Comme $xy = 4 > 0$, $x$ et $y$ ont le même signe : $\begin{cases} x = 1 \\ y = 4 \end{cases}$ ou $\begin{cases} x = -1 \\ y = -4 \end{cases}$. Les racines carrées de $-15 + 8\mathrm{i}$ sont $1 + 4\mathrm{i}$ et $-1 - 4\mathrm{i}$.
 
   Vérification : $(1 + 4\mathrm{i})^2 = 1 + 8\mathrm{i} - 16 = -15 + 8\mathrm{i}$.
 
   > **3. Démarche.** Même méthode ; le signe de $B$ décide si $x$ et $y$ ont le même signe ou des signes contraires.
 
-  Pour $-3 - 4\mathrm{i}$, de module $5$ : $x^2 - y^2 = -3$, $x^2 + y^2 = 5$, donc $x^2 = 1$ et $y^2 = 4$ ; et $2xy = -4 < 0$. Les racines carrées sont $1 - 2\mathrm{i}$ et $-1 + 2\mathrm{i}$.
+  Pour $-3 - 4\mathrm{i}$, de module $5$ :
 
-  Pour $\mathrm{i}$, de module $1$ : $x^2 - y^2 = 0$, $x^2 + y^2 = 1$, donc $x^2 = y^2 = \dfrac{1}{2}$ ; et $2xy = 1 > 0$. Les racines carrées sont $\dfrac{\sqrt{2}}{2}(1 + \mathrm{i})$ et $-\dfrac{\sqrt{2}}{2}(1 + \mathrm{i})$.
+  $$
+  \begin{cases} x^2 - y^2 = -3 \\ 2xy = -4 \\ x^2 + y^2 = 5 \end{cases}
+  \iff
+  \begin{cases} x^2 = 1 \\ xy = -2 \\ y^2 = 4 \end{cases}
+  $$
+
+  Comme $xy < 0$, $x$ et $y$ sont de signes contraires. Les racines carrées sont $1 - 2\mathrm{i}$ et $-1 + 2\mathrm{i}$.
+
+  Pour $\mathrm{i}$, de module $1$ :
+
+  $$
+  \begin{cases} x^2 - y^2 = 0 \\ 2xy = 1 \\ x^2 + y^2 = 1 \end{cases}
+  \iff
+  \begin{cases} x^2 = \dfrac{1}{2} \\[4pt] xy = \dfrac{1}{2} \\[4pt] y^2 = \dfrac{1}{2} \end{cases}
+  $$
+
+  Comme $xy > 0$, $x$ et $y$ ont le même signe. Les racines carrées sont $\dfrac{\sqrt{2}}{2}(1 + \mathrm{i})$ et $-\dfrac{\sqrt{2}}{2}(1 + \mathrm{i})$.
 
   > **4. Démarche.** On développe le membre de droite et on compare.
 

@@ -96,7 +96,15 @@ correction: |
   - La hauteur issue de $C$ est perpendiculaire à $(AB)$, qui est l’axe des abscisses : c’est la droite $x = 1$ (dans le plan $z = 0$).
   - La hauteur issue de $A$ est perpendiculaire à $\overrightarrow{BC}(-3\,;\,3\,;\,0)$ : un point $M(x\,;\,y\,;\,0)$ y appartient si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{BC} = -3x + 3y = 0$, soit $y = x$.
 
-  Leur intersection est le point $(1\,;\,1\,;\,0)$ : l’orthocentre du triangle $ABC$ est $H$. Le pied de la hauteur issue de $D$ est l’orthocentre de la face opposée.
+  Un point $M(x\,;\,y\,;\,0)$ est sur les deux hauteurs si et seulement si
+
+  $$
+  \begin{cases} x = 1 \\ y = x \end{cases}
+  \iff
+  \begin{cases} x = 1 \\ y = 1 \end{cases}
+  $$
+
+  Leur intersection est donc le point $(1\,;\,1\,;\,0)$ : l’orthocentre du triangle $ABC$ est $H$. Le pied de la hauteur issue de $D$ est l’orthocentre de la face opposée.
 
   > **9. Démarche.** On décompose $\overrightarrow{AH} = \overrightarrow{AD} + \overrightarrow{DH}$ : le premier vecteur est orthogonal à $\overrightarrow{BC}$ par hypothèse, le second parce qu’il est normal au plan $(ABC)$.
 

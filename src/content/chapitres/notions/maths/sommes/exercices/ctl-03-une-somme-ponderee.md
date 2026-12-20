@@ -65,7 +65,15 @@ correction: |
 
   $f(k + 1) - f(k) = \big(a(k + 1) + b\big)\,2^{k+1} - (ak + b)\,2^k = (2ak + 2a + 2b - ak - b)\,2^k = (ak + 2a + b)\,2^k$.
 
-  Pour obtenir $k \times 2^k$, il suffit que $a = 1$ et $2a + b = 0$, c’est-à-dire $b = -2$. Avec $f(k) = (k - 2)\,2^k$ : $f(k + 1) - f(k) = (k - 1)\,2^{k+1} - (k - 2)\,2^k = (2k - 2 - k + 2)\,2^k = k \times 2^k$.
+  Pour obtenir $k \times 2^k$, il suffit d’identifier le coefficient de $k$ et le terme constant :
+
+  $$
+  \begin{cases} a = 1 \\ 2a + b = 0 \end{cases}
+  \iff
+  \begin{cases} a = 1 \\ b = -2 \end{cases}
+  $$
+
+  Avec $f(k) = (k - 2)\,2^k$ : $f(k + 1) - f(k) = (k - 1)\,2^{k+1} - (k - 2)\,2^k = (2k - 2 - k + 2)\,2^k = k \times 2^k$.
 
   > **6. Démarche.** La somme est télescopique : il reste $f(n + 1) - f(1)$.
 
