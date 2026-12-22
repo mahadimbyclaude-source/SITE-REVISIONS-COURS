@@ -1,0 +1,98 @@
+---
+// Exercices LLG d'un niveau, mis en page pour un PDF A4 : même présentation que FeuillePdf.astro
+// (énoncés par chapitre, puis corrigés). Composant séparé : modifier FeuillePdf.astro obligerait à
+// régénérer les PDF d'exercices de tous les chapitres (voir scripts/pdf-liste.mjs).
+import { DIFFICULTES, formaterDuree } from '../lib/catalogue';
+import { nommerChapitresMobilises } from '../lib/contenu';
+import { LLG, exercicesLlg, type NiveauLlg } from '../lib/llg';
+import { rendreMarkdown, rendreMarkdownEnLigne } from '../lib/markdown';
+
+interface Props {
+  niveau: NiveauLlg;
+}
+const { niveau } = Astro.props;
+const { voisins, chapitres, exos } = await exercicesLlg(niveau);
+
+const rendus = await Promise.all(
+  exos.map(async (exo, i) => {
+    const d = exo.data;
+    return {
+      id: exo.id,
+      numero: i + 1,
+      titre: await rendreMarkdownEnLigne(d.titre),
+      enonce: await rendreMarkdown(d.enonce),
+      correction: await rendreMarkdown(d.correction),
+      difficulte: d.difficulte,
+      niveau: DIFFICULTES.indexOf(d.difficulte) + 1,
+      duree: d.duree_estimee ? formaterDuree(d.duree_estimee) : undefined,
+      mobilises: nommerChapitresMobilises(d.chapitres_mobilises ?? [], voisins).map((m) => m.titre),
+    };
+  }),
+);
+const groupes = chapitres.map((c) => ({
+  titre: c.titre,
+  exos: rendus.filter((r) => c.llg.some((e) => e.id === r.id)),
+}));
+const dureeTotale = exos.reduce((s, e) => s + (e.data.duree_estimee ?? 0), 0);
+---
+
+<div class="feuille">
+  <header class="feuille-entete">
+    <p class="feuille-surtitre">Révisions Spé · {LLG.titre}</p>
+    <h1>{LLG.nom} · {niveau.nom}</h1>
+    <p class="feuille-categorie">{niveau.accroche}</p>
+    <p class="feuille-resume">
+      {rendus.length} exercices · durée totale estimée : {formaterDuree(dureeTotale)} · corrigés à la fin du document
+    </p>
+    <p class="feuille-consigne">
+      Énoncés courts, peu guidés : cherche au moins vingt minutes par exercice et rédige entièrement avant de regarder le
+      corrigé. Exercices écrits pour ce site, sans lien avec les lycées cités.
+    </p>
+  </header>
+
+  <section class="feuille-enonces" aria-label="Énoncés">
+    {
+      groupes.map((g) => (
+        <>
+          <h2 class="feuille-notion">{g.titre}</h2>
+          {g.exos.map((e) => (
+            <article class="pdf-exo">
+              <header class="pdf-exo-entete">
+                <h3>
+                  <span class="pdf-exo-numero">Exercice {e.numero}</span>
+                  <span set:html={e.titre} />
+                </h3>
+                <p class="pdf-exo-infos">
+                  <span class="pdf-jauge" aria-hidden="true">
+                    {DIFFICULTES.map((_, k) => (
+                      <i class:list={{ plein: k < e.niveau }} />
+                    ))}
+                  </span>
+                  {e.difficulte}
+                  {e.duree && <> · {e.duree}</>}
+                  {e.mobilises.length > 0 && <> · Chapitres mobilisés : {e.mobilises.join(', ')}</>}
+                </p>
+              </header>
+              <div class="pdf-texte" set:html={e.enonce} />
+            </article>
+          ))}
+        </>
+      ))
+    }
+  </section>
+
+  <section class="feuille-corriges" aria-label="Corrigés">
+    <h2 class="feuille-titre-corriges">Corrigés</h2>
+    {
+      rendus.map((e) => (
+        <article class="pdf-corrige">
+          <h3>
+            <span class="pdf-exo-numero">Exercice {e.numero}</span>
+            <span set:html={e.titre} />
+          </h3>
+          <div class="pdf-texte" set:html={e.correction} />
+        </article>
+      ))
+    }
+  </section>
+</div>

@@ -17,6 +17,8 @@ export interface Chapitre {
   controle: Exercice[];
   /** Exos « masochiste » (très difficiles) rangés dans le dossier du chapitre : onglet « Masochiste ». */
   masochiste: Exercice[];
+  /** Exos « LLG » du chapitre : affichés dans la rubrique LLG (voir llg.ts), pas dans un onglet. */
+  llg: Exercice[];
   /** Exercices personnalisés (créés dans l'éditeur admin) : page « Exercices personnalisés ». */
   perso: Exercice[];
 }
@@ -62,6 +64,7 @@ export async function tousLesChapitres(): Promise<Chapitre[]> {
         application: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'application'),
         controle: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'controle'),
         masochiste: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'masochiste'),
+        llg: exos.filter((e) => !estExercicePerso(e) && e.data.type === 'llg'),
         perso: exos.filter(estExercicePerso),
       };
     })

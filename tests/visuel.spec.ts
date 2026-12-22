@@ -44,7 +44,7 @@ for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
     // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
     // Glossaire : page très longue, dont la capture pleine page prend du temps.
-    test.slow(/\/(exercices-application|exos-controle|masochiste|exercices-personnalises|glossaire)\/$/.test(url), 'page longue');
+    test.slow(/\/(exercices-application|exos-controle|masochiste|exercices-personnalises|glossaire)\/$|^\/llg\/./.test(url), 'page longue');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 
@@ -809,6 +809,74 @@ test.describe('thème sombre', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await fondPage(page)).toBe('rgb(14, 22, 34)');
+  });
+});
+
+test.describe('rubrique « LLG » : exercices du niveau des grands lycées', () => {
+  const NIVEAUX = [
+    { slug: 'premiere', nom: 'Première', matiere: '/premiere/maths/', nb: 10 },
+    { slug: 'terminale', nom: 'Terminale', matiere: '/terminale/maths/', nb: 13 },
+    { slug: 'maths-expertes', nom: 'Maths expertes', matiere: '/terminale/maths-expertes/', nb: 8 },
+  ];
+
+  test('accueil : une carte qui mène au choix du niveau', async ({ page }) => {
+    await page.goto('/');
+    const carte = page.locator('main a.carte', { has: page.locator('.carte-titre', { hasText: 'LLG' }) });
+    await expect(carte).toHaveAttribute('href', '/llg/');
+    await expect(carte).toContainText('31 exercices en ligne');
+    await carte.click();
+    await expect(page).toHaveURL(/\/llg\/$/);
+    const niveaux = page.locator('main a.carte');
+    await expect(niveaux).toHaveCount(3);
+    for (const [i, { slug, nom, nb }] of NIVEAUX.entries()) {
+      await expect(niveaux.nth(i)).toHaveAttribute('href', `/llg/${slug}/`);
+      await expect(niveaux.nth(i).locator('.carte-titre')).toHaveText(nom);
+      await expect(niveaux.nth(i)).toContainText(`${nb} exercices`);
+    }
+    // Les exercices ne sont pas présentés comme de vrais sujets de ces lycées.
+    await expect(page.locator('main')).toContainText('aucun lien avec ces établissements');
+  });
+
+  for (const { slug, nom, matiere, nb } of NIVEAUX) {
+    test(`${nom} : exercices difficiles, par chapitre, avec durée, indices, correction et PDF`, async ({ page, request }) => {
+      // Entrée depuis la liste des chapitres de la matière.
+      await page.goto(matiere);
+      await page.locator('.chapitre-compact--llg').click();
+      await expect(page).toHaveURL(new RegExp(`/llg/${slug}/$`));
+
+      const exos = page.locator(EXO_SITE);
+      await expect(exos).toHaveCount(nb);
+      for (const exo of await exos.all()) {
+        await expect(exo.locator('.exo-meta')).toContainText(/Difficile|Très difficile/);
+        await expect(exo.locator('.exo-meta')).toContainText('Durée estimée');
+        await expect(exo.locator('.btn-indice')).toHaveCount(1);
+        await expect(exo.locator('.correction-contenu')).toContainText('À retenir.');
+        await expect(exo.locator('.correction-contenu blockquote').first()).toContainText('Démarche.');
+      }
+      // Chaque lien du sommaire mène à un chapitre de la page.
+      const ancres = await page
+        .locator('ul.notions a')
+        .evaluateAll((liens) => liens.map((a) => Boolean(document.querySelector(a.getAttribute('href')!))));
+      expect(ancres.length).toBeGreaterThan(0);
+      expect(ancres.every(Boolean)).toBe(true);
+
+      const lien = page.locator('a[data-pdf]');
+      await expect(lien).toHaveAttribute('href', `/pdf/llg/${slug}.pdf`);
+      const reponse = await request.get(`/pdf/llg/${slug}.pdf`);
+      expect(reponse.status()).toBe(200);
+      expect((await reponse.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+  }
+
+  test('les exercices LLG ne sont pas dans les onglets des chapitres', async ({ page }) => {
+    for (const onglet of ['exercices-application', 'exos-controle', 'masochiste']) {
+      await page.goto(`/terminale/maths/suites/${onglet}/`);
+      await expect(page.locator(EXO_SITE).first()).toBeVisible();
+      await expect(page.locator('main')).not.toContainText('La moyenne finit toujours par suivre');
+    }
+    // Pas d'entrée « LLG » dans une matière sans exercice de la rubrique.
+    await page.goto('/premiere/physique-chimie/');
+    await expect(page.locator('.chapitre-compact--llg')).toHaveCount(0);
   });
 });
 

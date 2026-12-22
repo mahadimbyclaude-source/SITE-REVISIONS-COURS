@@ -1,0 +1,58 @@
+---
+// Rubrique « LLG » (/llg/) : exercices du niveau des grands lycées parisiens, à choisir par niveau.
+// Contenu et fonctionnement : src/lib/llg.ts.
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import { LLG, NIVEAUX_LLG, exercicesLlg, urlLlg } from '../../lib/llg';
+
+const niveaux = await Promise.all(
+  NIVEAUX_LLG.map(async (niveau) => ({ niveau, nb: (await exercicesLlg(niveau)).exos.length })),
+);
+---
+
+<Base titre={LLG.titre} description={`${LLG.accroche}, avec indices progressifs et corrections détaillées.`}>
+  <Fil elements={[{ nom: LLG.nom }]} />
+  <section class="intro">
+    <p class="surtitre">Pour viser plus haut que le bac</p>
+    <h1>{LLG.titre}</h1>
+    <p class="chapeau">
+      Le niveau d’un devoir ou d’une interrogation orale dans un grand lycée, comme Louis-le-Grand ou Henri-IV : rien
+      de plus que le programme de ta classe, mais des énoncés courts, peu de questions intermédiaires et de vraies
+      démonstrations.
+    </p>
+  </section>
+
+  <h2 class="section-titre">Choisis ton niveau</h2>
+  <ul class="grille-cartes">
+    {
+      niveaux
+        .filter(({ nb }) => nb > 0)
+        .map(({ niveau, nb }) => (
+          <li>
+            <a class="carte" href={urlLlg(niveau)}>
+              <span class="carte-titre">{niveau.nom}</span>
+              <span class="carte-texte">{niveau.accroche}</span>
+              <span class="carte-pied">
+                <span class="etiquette etiquette--dispo">
+                  {nb} exercice{nb > 1 ? 's' : ''}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <h2 class="section-titre">Comment travailler ces exercices</h2>
+  <ol class="etapes">
+    <li><strong>Cherche longtemps</strong>Au moins vingt minutes avant le premier indice : c’est là que l’on progresse.</li>
+    <li><strong>Teste des cas simples</strong>Petites valeurs, dessin, cas particulier : l’idée vient souvent de là.</li>
+    <li><strong>Rédige une démonstration</strong>Chaque étape justifiée, chaque cas traité, une vraie conclusion.</li>
+    <li><strong>Compare avec la correction</strong>Même si tu as trouvé : l’idée qui débloque l’exercice est à retenir.</li>
+  </ol>
+
+  <p>
+    Ces exercices ont été écrits pour ce site, dans l’esprit de ces lycées. Ce ne sont pas des sujets donnés à
+    Louis-le-Grand ou à Henri-IV, et le site n’a aucun lien avec ces établissements.
+  </p>
+</Base>

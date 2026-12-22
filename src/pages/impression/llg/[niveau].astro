@@ -1,0 +1,19 @@
+---
+// Page à imprimer en PDF : les exercices LLG d'un niveau (/impression/llg/terminale/ → /pdf/llg/terminale.pdf).
+// Comme les autres pages /impression/…, elle n'existe que pendant « npm run pdf » (PDF_IMPRESSION=1).
+import type { GetStaticPaths } from 'astro';
+import FeuilleLlgPdf from '../../../components/FeuilleLlgPdf.astro';
+import Pdf from '../../../layouts/Pdf.astro';
+import { LLG, NIVEAUX_LLG, type NiveauLlg } from '../../../lib/llg';
+
+export const getStaticPaths = (() =>
+  process.env.PDF_IMPRESSION !== '1'
+    ? []
+    : NIVEAUX_LLG.map((niveau) => ({ params: { niveau: niveau.slug }, props: { niveau } }))) satisfies GetStaticPaths;
+
+const { niveau } = Astro.props as { niveau: NiveauLlg };
+---
+
+<Pdf titre={`${LLG.nom} — ${niveau.nom}`} pied={`${LLG.nom} · ${niveau.nom}`}>
+  <FeuilleLlgPdf niveau={niveau} />
+</Pdf>

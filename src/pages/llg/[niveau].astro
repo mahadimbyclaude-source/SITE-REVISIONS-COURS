@@ -1,0 +1,122 @@
+---
+// Exercices LLG d'un niveau (ex. /llg/terminale/), regroupés par chapitre dans l'ordre du programme.
+// Mêmes cartes, compteur, tri et PDF que les onglets d'exercices des chapitres.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Exercice from '../../components/Exercice.astro';
+import Fil from '../../components/Fil.astro';
+import Icone from '../../components/Icone.astro';
+import ProgressionExercices from '../../components/ProgressionExercices.astro';
+import TriExercices from '../../components/TriExercices.astro';
+import { classeParSlug, matiereParSlug } from '../../lib/catalogue';
+import { LLG, NIVEAUX_LLG, exercicesLlg, pdfLlg, urlLlg, type NiveauLlg } from '../../lib/llg';
+
+export const getStaticPaths = (async () => {
+  const niveaux = await Promise.all(
+    NIVEAUX_LLG.map(async (niveau) => ({ niveau, nb: (await exercicesLlg(niveau)).exos.length })),
+  );
+  return niveaux.filter(({ nb }) => nb > 0).map(({ niveau }) => ({ params: { niveau: niveau.slug }, props: { niveau } }));
+}) satisfies GetStaticPaths;
+
+const { niveau } = Astro.props as { niveau: NiveauLlg };
+const { voisins, chapitres, exos } = await exercicesLlg(niveau);
+const numeros = new Map(exos.map((e, i) => [e.id, i + 1]));
+const pdf = pdfLlg(niveau);
+const titre = `${LLG.nom} · ${niveau.nom}`;
+const classe = classeParSlug(niveau.classe)!;
+const matiere = matiereParSlug(niveau.matiere)!;
+const autres = NIVEAUX_LLG.filter((n) => n.slug !== niveau.slug);
+---
+
+<Base
+  titre={titre}
+  description={`Exercices de maths du niveau des grands lycées (Louis-le-Grand, Henri-IV…) : ${niveau.nom}, avec indices progressifs et corrections détaillées.`}
+>
+  <Fil elements={[{ nom: LLG.nom, url: urlLlg() }, { nom: niveau.nom }]} />
+
+  <header class="chapitre-entete">
+    <p class="surtitre">{LLG.titre}</p>
+    <h1>{titre}</h1>
+    <p>{niveau.accroche}.</p>
+  </header>
+
+  <section data-pagefind-body aria-label={titre}>
+    <div hidden data-pagefind-ignore>
+      <span data-pagefind-meta="title">{titre}</span>
+      <span data-pagefind-meta="chapitre">Niveau des grands lycées</span>
+      <span data-pagefind-meta="onglet">{LLG.nom}</span>
+      <span data-pagefind-meta="classe" data-pagefind-filter="classe">{classe.nom}</span>
+      <span data-pagefind-meta="matiere" data-pagefind-filter="matiere">{matiere.court}</span>
+      <span data-pagefind-filter="onglet">{LLG.nom}</span>
+    </div>
+
+    <div class="onglet-intro" data-pagefind-ignore>
+      <p>
+        <strong>Énoncés courts, peu guidés.</strong> Rien n’est hors programme, mais c’est à toi de trouver le chemin :
+        choisir l’outil, traiter tous les cas et justifier chaque étape.
+      </p>
+      <p>Cherche au moins vingt minutes avant de demander un indice, et rédige entièrement avant de regarder la correction.</p>
+      {
+        pdf && (
+          <p class="onglet-pdf">
+            <a class="bouton bouton--contour bouton--petit" href={pdf.url} download={pdf.nomFichier} data-pdf>
+              <Icone nom="telecharger" />
+              Télécharger en PDF
+            </a>
+            <span>{pdf.pages} pages à imprimer : les énoncés, puis les corrigés.</span>
+          </p>
+        )
+      }
+    </div>
+
+    <div data-tri-racine>
+      <ProgressionExercices />
+      <TriExercices />
+      <ul class="notions" aria-label="Chapitres" data-notions data-pagefind-ignore>
+        {
+          chapitres.map((c) => (
+            <li>
+              <a href={`#chapitre-${c.slug}`}>
+                {c.titre} <span>({c.llg.length})</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        chapitres.map((c) => (
+          <section aria-labelledby={`chapitre-${c.slug}`} data-groupe-notion>
+            <h2 class="titre-notion" id={`chapitre-${c.slug}`}>
+              <span>{c.titre}</span>
+            </h2>
+            <div class="exercices">
+              {c.llg.map((exo) => (
+                <Exercice exo={exo} numero={numeros.get(exo.id)!} chapitres={voisins} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+      {/* Liste à plat, remplie par le script quand on trie par difficulté. */}
+      <div class="exercices" data-liste-triee hidden></div>
+    </div>
+  </section>
+
+  <nav class="chapitres-voisins" aria-label="Autres niveaux">
+    {
+      autres.map((n, i) => (
+        <a class={i === 0 ? 'precedent' : 'suivant'} href={urlLlg(n)}>
+          <span>{LLG.nom}</span>
+          {n.nom}
+        </a>
+      ))
+    }
+  </nav>
+
+  <span hidden data-visite data-titre={titre} data-onglet="Exercices" data-lieu={`${classe.nom} · ${matiere.court}`}></span>
+</Base>
+
+<script>
+  import { enregistrerVisite } from '../../lib/progression';
+  enregistrerVisite();
+</script>

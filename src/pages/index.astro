@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { CLASSES, SITE, compterChapitres, urlClasse } from '../lib/catalogue';
 import { tousLesChapitres } from '../lib/contenu';
+import { LLG, NIVEAUX_LLG, exercicesLlg, urlLlg } from '../lib/llg';
 
 const chapitres = await tousLesChapitres();
 const classes = CLASSES.map((c) => {
   const liste = chapitres.filter((ch) => ch.classe === c.slug);
   return { ...c, nbChapitres: liste.length, disponible: liste.length > 0 };
 });
+const nbLlg = (await Promise.all(NIVEAUX_LLG.map(exercicesLlg))).reduce((n, l) => n + l.exos.length, 0);
 ---
 
 <Base titre={SITE.nom}>
@@ -51,6 +53,16 @@ const classes = CLASSES.map((c) => {
         </li>
       ))
     }
+    {/* Rubrique transversale, sans chapitres à elle : voir src/lib/llg.ts. */}
+    <li>
+      <a class="carte" href={urlLlg()}>
+        <span class="carte-titre">{LLG.nom}</span>
+        <span class="carte-texte">{LLG.accroche}</span>
+        <span class="carte-pied">
+          <span class="etiquette etiquette--dispo">{nbLlg} exercices en ligne</span>
+        </span>
+      </a>
+    </li>
   </ul>
 
   <h2 class="section-titre">Comment travailler un chapitre</h2>

@@ -23,6 +23,13 @@ export const CATEGORIES = [
   { id: 'masochiste', slug: 'masochiste' },
 ];
 
+/** Rubrique LLG : un PDF par niveau, avec les exercices « type: llg » de ses chapitres (voir src/lib/llg.ts). */
+const NIVEAUX_LLG = [
+  { slug: 'premiere', classe: 'premiere', matiere: 'maths' },
+  { slug: 'terminale', classe: 'terminale', matiere: 'maths' },
+  { slug: 'maths-expertes', classe: 'terminale', matiere: 'maths-expertes' },
+];
+
 // Mise en page : modifier un de ces fichiers régénère les PDF concernés.
 const MISE_EN_PAGE_COMMUNE = [
   'src/layouts/Pdf.astro',
@@ -32,6 +39,11 @@ const MISE_EN_PAGE_COMMUNE = [
   'scripts/generer-pdf.mjs',
 ];
 const MISE_EN_PAGE_EXERCICES = ['src/components/FeuillePdf.astro'];
+const MISE_EN_PAGE_LLG = [
+  'src/components/FeuilleLlgPdf.astro',
+  'src/pages/impression/llg/[niveau].astro',
+  'src/lib/llg.ts',
+];
 // Le cours et la fiche utilisent aussi les encadrés, les mots du glossaire et les schémas
 // (dessins importés par le .mdx, ajoutés à l'empreinte de chaque cours et de chaque fiche).
 const MISE_EN_PAGE_COURS = [
@@ -73,7 +85,7 @@ function frontmatter(texte) {
   return m ? (yaml.load(m[1]) ?? {}) : {};
 }
 
-/** [{ cle, fichier, url, empreinte }] : cle = « classe/matiere/chapitre/slug-de-categorie ». */
+/** [{ cle, fichier, url, empreinte }] : cle = « classe/matiere/chapitre/slug-de-categorie », ou « llg/niveau ». */
 export async function pdfAttendus() {
   const empreinteFichiers = async (fichiers) => {
     const h = createHash('sha256');
@@ -84,6 +96,7 @@ export async function pdfAttendus() {
   const miseEnPage = {
     cours: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_COURS)}`,
     exercices: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_EXERCICES)}`,
+    llg: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_LLG)}`,
   };
 
   const attendus = [];
@@ -102,6 +115,8 @@ export async function pdfAttendus() {
       chapitres.sort((a, b) => a.ordre - b.ordre);
       // Les titres des chapitres apparaissent aussi dans « Chapitres mobilisés ».
       const titres = chapitres.map((c) => `${c.slug}=${c.titre}`).join('\n');
+      // Exercices LLG de la matière, dans l'ordre des chapitres.
+      const exosLlg = [];
 
       for (const [i, chapitre] of chapitres.entries()) {
         const dossierExos = join(chapitre.dossier, 'exercices');
@@ -113,6 +128,7 @@ export async function pdfAttendus() {
             exos.push({ nom, texte, type: texte.match(/^type:\s*(\S+)\s*$/m)?.[1] });
           }
         }
+        exosLlg.push(...exos.filter((e) => e.type === 'llg'));
         // Cours et fiche : le .mdx, les schémas qu'il importe et leurs outils (repères, fractions…).
         const avecSchemas = async (nom, chemin, texte) => {
           const liste = [{ nom, texte }];
@@ -145,6 +161,18 @@ export async function pdfAttendus() {
             empreinte: empreinte.digest('hex').slice(0, 16),
           });
         }
+      }
+
+      const niveau = NIVEAUX_LLG.find((n) => n.classe === classe && n.matiere === matiere);
+      if (niveau && exosLlg.length > 0) {
+        const empreinte = createHash('sha256').update(`${miseEnPage.llg}\n${titres}\n`);
+        for (const e of exosLlg) empreinte.update(`${e.nom}\n${e.texte}\n`);
+        attendus.push({
+          cle: `llg/${niveau.slug}`,
+          fichier: join(DOSSIER_PDF, 'llg', `${niveau.slug}.pdf`),
+          url: `/impression/llg/${niveau.slug}/`,
+          empreinte: empreinte.digest('hex').slice(0, 16),
+        });
       }
     }
   }

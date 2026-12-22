@@ -5,7 +5,7 @@
 //   fiche.mdx              → onglet « Fiche de révision »
 //   exercices/<nom>.md     → un fichier par exercice ; le champ `type` choisit l'onglet
 //                            (application, controle, ou masochiste pour les exos très difficiles
-//                            du chapitre)
+//                            du chapitre) ; « llg » range l'exercice dans la rubrique LLG (/llg/)
 //
 // Ajouter un chapitre = créer un dossier avec ces fichiers. Rien d'autre à modifier.
 import { defineCollection, z } from 'astro:content';
@@ -81,9 +81,18 @@ const exerciceMasochiste = exerciceControle.extend({
   }),
 });
 
+// Exo « LLG » : du niveau des grands lycées parisiens (énoncé court, peu guidé). Il ne s'affiche pas
+// dans les onglets du chapitre, mais dans la rubrique LLG (voir src/lib/llg.ts).
+const exerciceLlg = exerciceControle.extend({
+  type: z.literal('llg'),
+  difficulte: z.enum(['Difficile', 'Très difficile'], {
+    errorMap: () => ({ message: 'Exo LLG : difficulté « Difficile » ou « Très difficile ».' }),
+  }),
+});
+
 const exercices = defineCollection({
   loader: glob({ pattern: '*/*/*/exercices/*.{md,mdx}', base: BASE, generateId: idDepuisChemin }),
-  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceMasochiste]),
+  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceMasochiste, exerciceLlg]),
 });
 
 export const collections = { cours, fiches, exercices };

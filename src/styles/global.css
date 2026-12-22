@@ -2085,7 +2085,8 @@ details.bloc--demonstration[open] > summary {
   background: var(--bleu-50);
 }
 
-.chapitre-compact--perso .chapitre-numero svg {
+.chapitre-compact--perso .chapitre-numero svg,
+.chapitre-compact--llg .chapitre-numero svg {
   width: 1.1rem;
   height: 1.1rem;
 }
