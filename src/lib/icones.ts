@@ -35,6 +35,13 @@ export const CHEMINS_ICONES = {
     '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8 21h8M9.5 17h5"/>',
   corbeille: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   effacer: '<path d="M21 5H9l-6 7 6 7h12V5Z"/><path d="m12 9 6 6M18 9l-6 6"/>',
+  // Lecteur d'animation.
+  lecture: '<path d="M7 4.5v15l12-7.5-12-7.5Z"/>',
+  pause: '<path d="M8 5v14M16 5v14"/>',
+  precedente: '<path d="M18 5v14l-10-7 10-7Z"/><path d="M5 5v14"/>',
+  suivante: '<path d="M6 5v14l10-7L6 5Z"/><path d="M19 5v14"/>',
+  son: '<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+  'plein-ecran': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 } as const;
 
 export type NomIcone = keyof typeof CHEMINS_ICONES;

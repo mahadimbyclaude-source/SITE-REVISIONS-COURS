@@ -1,0 +1,78 @@
+---
+// Une animation pas à pas (ex. /animations/cercle-trigonometrique/). Liste : src/lib/animations/catalogue.ts.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import CercleTrigonometrique from '../../components/animations/CercleTrigonometrique.astro';
+import DroitesPlansEspace from '../../components/animations/DroitesPlansEspace.astro';
+import ProduitScalaire from '../../components/animations/ProduitScalaire.astro';
+import Fil from '../../components/Fil.astro';
+import { ANIMATIONS } from '../../lib/animations/catalogue';
+import type { Animation } from '../../lib/animations/types';
+import { classeParSlug, matiereParSlug, urlChapitre, urlClasse, urlMatiere } from '../../lib/catalogue';
+import { tousLesChapitres } from '../../lib/contenu';
+
+export const getStaticPaths = (() =>
+  ANIMATIONS.map((animation) => ({ params: { slug: animation.slug }, props: { animation } }))) satisfies GetStaticPaths;
+
+const LECTEURS: Record<string, typeof CercleTrigonometrique> = {
+  'cercle-trigonometrique': CercleTrigonometrique,
+  'produit-scalaire': ProduitScalaire,
+  'droites-plans-espace': DroitesPlansEspace,
+};
+
+const { animation } = Astro.props as { animation: Animation };
+const Lecteur = LECTEURS[animation.slug];
+const tous = await tousLesChapitres();
+const chapitres = animation.chapitres.map((cle) => {
+  const c = tous.find((c) => `${c.classe}/${c.matiere}/${c.slug}` === cle);
+  if (!c) throw new Error(`Animation « ${animation.slug} » : chapitre inconnu « ${cle} ».`);
+  return { ...c, nomClasse: classeParSlug(c.classe)!.nom, url: urlChapitre(c.classe, c.matiere, c.slug) };
+});
+const [principal] = chapitres;
+const classe = classeParSlug(principal.classe)!;
+const matiere = matiereParSlug(principal.matiere)!;
+---
+
+<Base titre={animation.titre} description={animation.accroche}>
+  <Fil
+    elements={[
+      { nom: classe.nom, url: urlClasse(classe.slug) },
+      { nom: matiere.court, url: urlMatiere(classe.slug, matiere.slug) },
+      { nom: principal.titre, url: principal.url },
+      { nom: 'Animation' },
+    ]}
+  />
+
+  <header class="chapitre-entete">
+    <p class="surtitre">Animation expliquée</p>
+    <h1>{animation.titre}</h1>
+    <p>{animation.accroche}</p>
+  </header>
+
+  <div data-pagefind-body>
+    <div hidden data-pagefind-ignore>
+      <span data-pagefind-meta="title">{animation.titre}</span>
+      <span data-pagefind-meta="chapitre">{principal.titre}</span>
+      <span data-pagefind-meta="onglet">Animation</span>
+      <span data-pagefind-meta="classe" data-pagefind-filter="classe">{classe.nom}</span>
+      <span data-pagefind-meta="matiere" data-pagefind-filter="matiere">{matiere.court}</span>
+      <span data-pagefind-filter="onglet">Animation</span>
+    </div>
+    <Lecteur />
+  </div>
+
+  <p class="anim-cours">
+    Dans le cours :
+    {
+      // Lien et point collés : pas d'espace avant la ponctuation.
+      chapitres.map((c, i) => <>{i > 0 && ' et '}<a href={c.url}>{c.titre} ({c.nomClasse})</a></>)
+    }. Voix de synthèse : Estelle, de Pocket TTS (Kyutai).
+  </p>
+
+  <span hidden data-visite data-titre={animation.titre} data-onglet="Animation" data-lieu={`${classe.nom} · ${matiere.court}`}></span>
+</Base>
+
+<script>
+  import { enregistrerVisite } from '../../lib/progression';
+  enregistrerVisite();
+</script>

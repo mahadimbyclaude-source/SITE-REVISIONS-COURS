@@ -1,0 +1,323 @@
+{
+ "etapes": [
+  {
+   "duree": 13.767,
+   "phrases": [
+    {
+     "texte": "Pour commencer, on prend un repère orthonormé.",
+     "debut": 0.5,
+     "fin": 2.61
+    },
+    {
+     "texte": "On trace un cercle de centre O et de rayon 1. C’est le cercle trigonométrique.",
+     "debut": 3.11,
+     "fin": 7.36
+    },
+    {
+     "texte": "On part du point I, et on tourne toujours dans le sens direct : l’inverse des aiguilles d’une montre.",
+     "debut": 7.86,
+     "fin": 12.87
+    }
+   ]
+  },
+  {
+   "duree": 16.855,
+   "phrases": [
+    {
+     "texte": "Maintenant, on pose une droite graduée contre le cercle, au point I.",
+     "debut": 0.5,
+     "fin": 3.83
+    },
+    {
+     "texte": "Et on l’enroule autour, comme un fil sur une bobine.",
+     "debut": 4.33,
+     "fin": 7.0
+    },
+    {
+     "texte": "Le nombre x tombe alors sur un point du cercle. On l’appelle M.",
+     "debut": 7.5,
+     "fin": 11.01
+    },
+    {
+     "texte": "L’arc qui va de I à M a donc pour longueur x. Et c’est aussi l’angle, en radians.",
+     "debut": 11.51,
+     "fin": 15.96
+    }
+   ]
+  },
+  {
+   "duree": 10.933,
+   "phrases": [
+    {
+     "texte": "Depuis M, on descend tout droit jusqu’à l’axe horizontal.",
+     "debut": 0.5,
+     "fin": 3.49
+    },
+    {
+     "texte": "Là, on lit l’abscisse de M. C’est le cosinus de x.",
+     "debut": 3.99,
+     "fin": 6.93
+    },
+    {
+     "texte": "Et si M se déplace, le cosinus change avec lui.",
+     "debut": 7.43,
+     "fin": 10.03
+    }
+   ]
+  },
+  {
+   "duree": 15.8,
+   "phrases": [
+    {
+     "texte": "Cette fois, on part de M vers l’axe vertical.",
+     "debut": 0.5,
+     "fin": 2.9
+    },
+    {
+     "texte": "On lit la hauteur de M, son ordonnée. C’est le sinus de x.",
+     "debut": 3.4,
+     "fin": 6.61
+    },
+    {
+     "texte": "Quand M monte, le sinus augmente. Quand M descend, il diminue.",
+     "debut": 7.11,
+     "fin": 10.66
+    },
+    {
+     "texte": "Le point M a donc deux coordonnées : d’abord le cosinus, puis le sinus.",
+     "debut": 11.16,
+     "fin": 14.9
+    }
+   ]
+  },
+  {
+   "duree": 15.489,
+   "phrases": [
+    {
+     "texte": "Faisons faire un tour complet à M.",
+     "debut": 0.5,
+     "fin": 2.23
+    },
+    {
+     "texte": "À droite, le cosinus est positif.",
+     "debut": 2.73,
+     "fin": 4.5
+    },
+    {
+     "texte": "À gauche, il est négatif.",
+     "debut": 5.0,
+     "fin": 6.23
+    },
+    {
+     "texte": "En haut, le sinus est positif.",
+     "debut": 6.73,
+     "fin": 8.27
+    },
+    {
+     "texte": "En bas, il est négatif.",
+     "debut": 8.77,
+     "fin": 9.96
+    },
+    {
+     "texte": "Et après un tour, c’est-à-dire deux pi, on retrouve exactement les mêmes valeurs.",
+     "debut": 10.46,
+     "fin": 14.59
+    }
+   ]
+  },
+  {
+   "duree": 17.344,
+   "phrases": [
+    {
+     "texte": "On glisse le sinus contre M, et un triangle rectangle apparaît.",
+     "debut": 0.5,
+     "fin": 3.92
+    },
+    {
+     "texte": "Son hypoténuse est un rayon du cercle : elle mesure 1.",
+     "debut": 4.42,
+     "fin": 7.22
+    },
+    {
+     "texte": "Le théorème de Pythagore donne donc : cosinus carré de x, plus sinus carré de x, égale 1.",
+     "debut": 7.72,
+     "fin": 12.66
+    },
+    {
+     "texte": "Et c’est toujours vrai. M peut tourner, le total ne bouge pas.",
+     "debut": 13.16,
+     "fin": 16.44
+    }
+   ]
+  },
+  {
+   "duree": 20.7,
+   "phrases": [
+    {
+     "texte": "On trace la droite qui touche le cercle au point I.",
+     "debut": 0.5,
+     "fin": 2.93
+    },
+    {
+     "texte": "Toucher, en latin, se dit tangere. D’où le mot tangente.",
+     "debut": 3.43,
+     "fin": 6.3
+    },
+    {
+     "texte": "On prolonge OM jusqu’à cette droite, et on arrive en T.",
+     "debut": 6.8,
+     "fin": 9.82
+    },
+    {
+     "texte": "La hauteur de T, c’est la tangente de x.",
+     "debut": 10.32,
+     "fin": 12.38
+    },
+    {
+     "texte": "Les deux triangles colorés ont la même forme. D’après le théorème de Thalès, la tangente est donc égale au sinus divisé par le cosinus.",
+     "debut": 12.88,
+     "fin": 19.8
+    }
+   ]
+  },
+  {
+   "duree": 15.656,
+   "phrases": [
+    {
+     "texte": "Que se passe-t-il quand M monte vers le haut du cercle ?",
+     "debut": 0.5,
+     "fin": 2.97
+    },
+    {
+     "texte": "Le point T s’envole, aussi loin que l’on veut !",
+     "debut": 3.47,
+     "fin": 5.73
+    },
+    {
+     "texte": "Et pour x égale pi sur 2, la droite OM est verticale. Elle ne coupe plus la droite tangente.",
+     "debut": 6.23,
+     "fin": 11.44
+    },
+    {
+     "texte": "Le cosinus vaut zéro, et la tangente n’est pas définie.",
+     "debut": 11.94,
+     "fin": 14.76
+    }
+   ]
+  },
+  {
+   "duree": 13.244,
+   "phrases": [
+    {
+     "texte": "Même idée, avec la droite qui touche le cercle tout en haut, au point J.",
+     "debut": 0.5,
+     "fin": 4.33
+    },
+    {
+     "texte": "La droite OM la coupe au point K.",
+     "debut": 4.83,
+     "fin": 6.7
+    },
+    {
+     "texte": "L’abscisse de K, c’est la cotangente de x.",
+     "debut": 7.2,
+     "fin": 9.5
+    },
+    {
+     "texte": "Elle est égale au cosinus divisé par le sinus.",
+     "debut": 10.0,
+     "fin": 12.34
+    }
+   ]
+  },
+  {
+   "duree": 14.944,
+   "phrases": [
+    {
+     "texte": "La droite OM coupe le cercle. Et couper, en latin, se dit secare.",
+     "debut": 0.5,
+     "fin": 4.17
+    },
+    {
+     "texte": "Ici, la sécante de x, c’est la longueur OT.",
+     "debut": 4.67,
+     "fin": 7.07
+    },
+    {
+     "texte": "Dans le triangle rectangle OIT, le cosinus est égal à 1 sur OT.",
+     "debut": 7.57,
+     "fin": 11.41
+    },
+    {
+     "texte": "Donc la sécante, c’est l’inverse du cosinus.",
+     "debut": 11.91,
+     "fin": 14.04
+    }
+   ]
+  },
+  {
+   "duree": 13.811,
+   "phrases": [
+    {
+     "texte": "Sur la même droite, on s’arrête cette fois au point K.",
+     "debut": 0.5,
+     "fin": 2.91
+    },
+    {
+     "texte": "Ici, la cosécante de x, c’est la longueur OK.",
+     "debut": 3.41,
+     "fin": 5.93
+    },
+    {
+     "texte": "Dans le triangle rectangle OJK, le sinus est égal à 1 sur OK.",
+     "debut": 6.43,
+     "fin": 10.28
+    },
+    {
+     "texte": "Donc la cosécante, c’est l’inverse du sinus.",
+     "debut": 10.78,
+     "fin": 12.91
+    }
+   ]
+  },
+  {
+   "duree": 23.2,
+   "phrases": [
+    {
+     "texte": "Et pourquoi ce petit « co » ? Il vient du mot complémentaire.",
+     "debut": 0.5,
+     "fin": 3.27
+    },
+    {
+     "texte": "Avec la symétrie par rapport à la droite y égale x, M devient M prime. Son angle est pi sur 2 moins x.",
+     "debut": 3.77,
+     "fin": 10.62
+    },
+    {
+     "texte": "Le sinus de l’un est le cosinus de l’autre.",
+     "debut": 11.12,
+     "fin": 13.22
+    },
+    {
+     "texte": "La tangente devient la cotangente.",
+     "debut": 13.72,
+     "fin": 15.44
+    },
+    {
+     "texte": "Et la sécante devient la cosécante.",
+     "debut": 15.94,
+     "fin": 17.8
+    },
+    {
+     "texte": "Tu connais maintenant les six longueurs. À ton tour : fais tourner M sur le cercle !",
+     "debut": 18.3,
+     "fin": 22.3
+    }
+   ]
+  },
+  {
+   "duree": 0.0,
+   "phrases": []
+  }
+ ]
+}

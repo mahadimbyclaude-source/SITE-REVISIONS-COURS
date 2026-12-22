@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "node scripts/generer-points.mjs && node --max-old-space-size=6144 node_modules/astro/astro.js build && pagefind --site dist && node scripts/verifier-formules.mjs && node scripts/verifier-pdf.mjs",
     "pdf": "node scripts/generer-pdf.mjs",
+    "voix": "node scripts/voix/enregistrer.mjs",
     "check:pdf": "node scripts/verifier-pdf.mjs",
     "preview": "astro preview",
     "dev:pages": "npm run build && wrangler pages dev dist --port 8788 --compatibility-date=2026-04-01 --ai AI --d1 DB",

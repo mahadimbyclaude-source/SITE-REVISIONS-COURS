@@ -11,6 +11,7 @@ import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
 import Bloc from '../../../../components/Bloc.astro';
 import BoutonPdf from '../../../../components/BoutonPdf.astro';
+import LienAnimation from '../../../../components/animations/LienAnimation.astro';
 import Exercice from '../../../../components/Exercice.astro';
 import Fil from '../../../../components/Fil.astro';
 import Icone from '../../../../components/Icone.astro';
@@ -171,6 +172,7 @@ const icones = {
       onglet.id === 'cours' && Contenu && (
         <>
           <BoutonPdf chapitre={chapitre} categorie="cours" />
+          <LienAnimation chapitre={chapitre} />
           {sommaire.length > 2 && (
             <details class="sommaire" data-pagefind-ignore>
               <summary>Sommaire du cours</summary>

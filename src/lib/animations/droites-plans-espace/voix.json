@@ -1,0 +1,183 @@
+{
+ "etapes": [
+  {
+   "duree": 14.9,
+   "phrases": [
+    {
+     "texte": "Regarde ce cube. Il est juste en face de nous : on dirait un simple carré.",
+     "debut": 0.5,
+     "fin": 4.3
+    },
+    {
+     "texte": "Faisons tourner la figure : la profondeur apparaît. Les arêtes cachées sont en pointillés.",
+     "debut": 4.8,
+     "fin": 9.5
+    },
+    {
+     "texte": "Toi aussi, tu peux tourner la figure à tout moment : il suffit de la faire glisser.",
+     "debut": 10.0,
+     "fin": 14.0
+    }
+   ]
+  },
+  {
+   "duree": 15.955,
+   "phrases": [
+    {
+     "texte": "On part du point A, avec trois vecteurs : AB, AD et AE.",
+     "debut": 0.5,
+     "fin": 4.29
+    },
+    {
+     "texte": "Ils ne sont pas dans un même plan. C’est une base de l’espace.",
+     "debut": 4.79,
+     "fin": 7.47
+    },
+    {
+     "texte": "Pour aller de A à G, on avance de AB, puis de AD, puis on monte de AE.",
+     "debut": 7.97,
+     "fin": 12.0
+    },
+    {
+     "texte": "Les coordonnées de G sont donc 1, 1 et 1.",
+     "debut": 12.5,
+     "fin": 15.06
+    }
+   ]
+  },
+  {
+   "duree": 15.989,
+   "phrases": [
+    {
+     "texte": "Pour définir une droite, il suffit d’un point, A, et d’un vecteur directeur, u.",
+     "debut": 0.5,
+     "fin": 4.58
+    },
+    {
+     "texte": "On part de A, et on avance de t fois u. On arrive au point M.",
+     "debut": 5.08,
+     "fin": 8.93
+    },
+    {
+     "texte": "Quand t augmente, M avance. Quand t est négatif, M recule. Il parcourt ainsi toute la droite.",
+     "debut": 9.43,
+     "fin": 15.09
+    }
+   ]
+  },
+  {
+   "duree": 17.144,
+   "phrases": [
+    {
+     "texte": "Pour définir un plan, il faut un point, B, et deux vecteurs, u et v.",
+     "debut": 0.5,
+     "fin": 4.73
+    },
+    {
+     "texte": "En avançant un peu selon u, et un peu selon v, le point M atteint n’importe quel endroit du plan.",
+     "debut": 5.23,
+     "fin": 10.33
+    },
+    {
+     "texte": "Mais si u et v ont la même direction, M reste sur une droite. Il faut donc deux vecteurs non colinéaires.",
+     "debut": 10.83,
+     "fin": 16.24
+    }
+   ]
+  },
+  {
+   "duree": 15.1,
+   "phrases": [
+    {
+     "texte": "Regarde les droites AB et CG. De face, elles ont l’air de se couper.",
+     "debut": 0.5,
+     "fin": 4.17
+    },
+    {
+     "texte": "Mais si on tourne, on voit que CG passe derrière AB. Elles ne se touchent pas.",
+     "debut": 4.67,
+     "fin": 8.64
+    },
+    {
+     "texte": "Pourtant, elles ne sont pas parallèles. On dit qu’elles sont non coplanaires : aucun plan ne les contient toutes les deux.",
+     "debut": 9.14,
+     "fin": 14.2
+    }
+   ]
+  },
+  {
+   "duree": 18.233,
+   "phrases": [
+    {
+     "texte": "Revenons au plan BDE, et traçons la grande diagonale AG.",
+     "debut": 0.5,
+     "fin": 3.87
+    },
+    {
+     "texte": "Elle est orthogonale à BD, et aussi à BE. Ce sont deux droites sécantes du plan.",
+     "debut": 4.37,
+     "fin": 9.36
+    },
+    {
+     "texte": "Cela suffit : elle est orthogonale à toutes les droites du plan. De profil, on le voit bien.",
+     "debut": 9.86,
+     "fin": 14.52
+    },
+    {
+     "texte": "On dit que n est un vecteur normal au plan.",
+     "debut": 15.02,
+     "fin": 17.33
+    }
+   ]
+  },
+  {
+   "duree": 16.944,
+   "phrases": [
+    {
+     "texte": "Un point M est dans le plan quand le vecteur BM est orthogonal à n : leur produit scalaire est nul.",
+     "debut": 0.5,
+     "fin": 6.02
+    },
+    {
+     "texte": "Avec les coordonnées, on trouve : x plus y plus z, moins 1, égale zéro. C’est une équation du plan.",
+     "debut": 6.52,
+     "fin": 13.02
+    },
+    {
+     "texte": "Si M quitte le plan, le résultat n’est plus nul.",
+     "debut": 13.52,
+     "fin": 16.04
+    }
+   ]
+  },
+  {
+   "duree": 20.955,
+   "phrases": [
+    {
+     "texte": "Comment aller du point G jusqu’au plan par le chemin le plus court ?",
+     "debut": 0.5,
+     "fin": 3.44
+    },
+    {
+     "texte": "On suit la direction de n, jusqu’au point K. C’est le projeté orthogonal de G.",
+     "debut": 3.94,
+     "fin": 8.36
+    },
+    {
+     "texte": "Pour tout autre point N du plan, le chemin est plus long : c’est l’hypoténuse d’un triangle rectangle.",
+     "debut": 8.86,
+     "fin": 14.4
+    },
+    {
+     "texte": "La longueur GK est la distance du point G au plan. À ton tour, maintenant : tourne la figure !",
+     "debut": 14.9,
+     "fin": 20.06
+    }
+   ]
+  },
+  {
+   "duree": 0.0,
+   "phrases": []
+  }
+ ]
+}

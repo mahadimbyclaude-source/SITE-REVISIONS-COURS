@@ -1,0 +1,25 @@
+---
+// En haut du cours : lien vers les animations du chapitre (rien s'il n'y en a pas).
+import Icone from '../Icone.astro';
+import { animationsDuChapitre, dureeAnimation, dureeEnClair, urlAnimation } from '../../lib/animations/catalogue';
+import '../../styles/animations.css';
+
+interface Props {
+  chapitre: { classe: string; matiere: string; slug: string };
+}
+const animations = animationsDuChapitre(Astro.props.chapitre);
+---
+
+{
+  animations.map((a) => (
+    <a class="lien-animation" href={urlAnimation(a)} data-pagefind-ignore>
+      <span class="lien-animation-icone">
+        <Icone nom="lecture" />
+      </span>
+      <span>
+        <strong>{a.titre}</strong>
+        <span class="lien-animation-detail">Animation expliquée · {dureeEnClair(dureeAnimation(a))}</span>
+      </span>
+    </a>
+  ))
+}

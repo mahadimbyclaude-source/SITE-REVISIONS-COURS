@@ -1,0 +1,981 @@
+/* Animations pas à pas (/animations/…) et lien vers elles en haut des cours.
+   Chaque longueur garde sa couleur partout : figure, étiquette et valeur. */
+
+.anim,
+.lien-animation {
+  --a-cos: #1d5fd0;
+  --a-sin: #c2255c;
+  --a-tan: #b34700;
+  --a-cot: #1b7a43;
+  --a-sec: #6d3fc4;
+  --a-csc: #0b7285;
+  --a-angle: #d19a00;
+  --a-angle-texte: #8a6200;
+  --a-neutre: var(--texte-doux);
+  --a-fond: var(--surface);
+  --signe: var(--a-cot);
+}
+
+:root[data-theme='dark'] .anim {
+  --a-cos: #7fb0ff;
+  --a-sin: #ff8fb3;
+  --a-tan: #ffa95c;
+  --a-cot: #6fd79b;
+  --a-sec: #c0a3ff;
+  --a-csc: #63d3e6;
+  --a-angle: #ffc933;
+  --a-angle-texte: #ffc933;
+}
+
+/* Lien en haut du cours */
+.lien-animation {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.lien-animation:hover {
+  border-color: var(--bleu-600);
+  color: var(--texte);
+}
+
+.lien-animation-icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--jaune-400);
+  color: var(--sur-clair);
+}
+
+.lien-animation-icone svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.lien-animation strong {
+  display: block;
+  line-height: 1.3;
+}
+
+.lien-animation-detail {
+  font-size: 0.875rem;
+  color: var(--texte-doux);
+}
+
+/* Lecteur */
+.anim {
+  margin: 1rem 0 1.5rem;
+  scroll-margin-top: 0.75rem;
+}
+
+.anim-cadre {
+  display: grid;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.anim-scene {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+/* La formule est posée sur le bas de la figure. */
+.anim-scene > svg,
+.anim-scene > .anim-formule {
+  grid-area: 1 / 1;
+}
+
+.anim-scene svg[data-anim-svg] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 460 / 420;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Figure de l'espace : elle tourne à tout moment. Un doigt vertical fait toujours défiler la page. */
+.anim-scene svg.a-tournant {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.anim-scene svg.a-libre {
+  cursor: grab;
+  touch-action: none;
+}
+
+.anim-scene svg.a-tournant:active,
+.anim-scene svg.a-libre:active {
+  cursor: grabbing;
+}
+
+.anim-lancer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  border: 0;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--bleu-900);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.anim-lancer-rond {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--jaune-400);
+  color: var(--sur-clair);
+  box-shadow: var(--ombre);
+}
+
+.anim-lancer-rond svg {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.anim-lancer:hover .anim-lancer-rond {
+  background: var(--jaune-500);
+}
+
+.anim-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem;
+}
+
+/* Tous les textes occupent la même case : la hauteur ne change pas d'une étape à l'autre. */
+.anim-textes {
+  display: grid;
+}
+
+.anim-texte {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.anim-texte--actif {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim[data-lecture] .anim-texte--actif {
+    animation: anim-arrivee 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .anim-lancer-rond {
+    animation: anim-appel 2s ease-out infinite;
+  }
+}
+
+@keyframes anim-arrivee {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+@keyframes anim-appel {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--jaune-500) 60%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 1.4rem transparent;
+  }
+}
+
+@media (scripting: none) {
+  .anim-texte {
+    grid-area: auto;
+    visibility: visible;
+    margin-top: 1rem;
+  }
+
+  .anim-scene,
+  .anim-reglages,
+  .anim-commandes,
+  .anim-etapes {
+    display: none;
+  }
+}
+
+.anim-numero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.anim-numero span {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--jaune-100);
+  color: var(--jaune-texte);
+  font-weight: 600;
+}
+
+.anim-texte h2 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.anim-texte p:last-child {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Formule sous la figure, au rythme de la voix */
+.anim-formule {
+  place-self: end center;
+  z-index: 1;
+  margin: 0 0 0.4rem;
+  padding: 0.3rem 0.9rem 0.2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.anim-formule small,
+.anim-mesures small {
+  margin-left: 0.4em;
+  font-weight: 400;
+}
+
+.anim-formule i {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.1em;
+}
+
+/* Nom d'un vecteur, avec sa flèche */
+.a-vect {
+  position: relative;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05em;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.a-vect::before,
+.a-vect::after {
+  content: '';
+  position: absolute;
+  right: 0;
+}
+
+.a-vect::before {
+  top: 0.02em;
+  left: 0.05em;
+  border-top: 1.5px solid currentColor;
+}
+
+.a-vect::after {
+  top: calc(0.02em - 2.25px);
+  border: solid transparent;
+  border-width: 3px 0 3px 5px;
+  border-left-color: currentColor;
+}
+
+/* Valeurs et curseur */
+.anim-mesures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.anim-mesures > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon-petit);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.anim-mesures dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.anim-mesures .anim-mesure--large {
+  grid-column: 1 / -1;
+  border-color: currentColor;
+  font-size: 1rem;
+}
+
+.anim-angle {
+  margin: 0 0 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.anim-angle i {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.1em;
+}
+
+.anim-doux {
+  color: var(--texte-doux);
+}
+
+.anim-curseur {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+}
+
+.anim-curseur input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--bleu-600);
+}
+
+.anim-valeurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.4rem;
+}
+
+.anim-valeur {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon-petit);
+  background: none;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.55;
+  /* Grossit un instant quand la voix nomme cette longueur (--battement, de 0 à 1). */
+  transform: scale(calc(1 + 0.08 * var(--battement, 0)));
+  box-shadow: 0 0 0 calc(3px * var(--battement, 0)) color-mix(in srgb, var(--couleur) 45%, transparent);
+}
+
+.anim-valeur--connue {
+  opacity: 1;
+}
+
+.anim-valeur--connue[aria-pressed='true'] {
+  border-color: var(--couleur);
+  color: var(--couleur);
+  font-weight: 600;
+}
+
+.anim-valeur:not(:disabled) {
+  cursor: pointer;
+}
+
+.anim-valeur:not(:disabled):hover {
+  background: var(--bleu-50);
+}
+
+.anim-valeur--cos { --couleur: var(--a-cos); }
+.anim-valeur--sin { --couleur: var(--a-sin); }
+.anim-valeur--tan { --couleur: var(--a-tan); }
+.anim-valeur--cot { --couleur: var(--a-cot); }
+.anim-valeur--sec { --couleur: var(--a-sec); }
+.anim-valeur--csc { --couleur: var(--a-csc); }
+
+/* Commandes */
+.anim-commandes {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  border: solid var(--bord);
+  border-width: 1px 0;
+  background: var(--fond-doux);
+}
+
+.anim-commandes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: none;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bleu-800);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.anim-commandes button:hover:not(:disabled) {
+  background: var(--bleu-100);
+}
+
+.anim-commandes button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.anim-commandes svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.anim-commandes .anim-lecture {
+  background: var(--jaune-400);
+  color: var(--sur-clair);
+}
+
+.anim-commandes .anim-lecture:hover {
+  background: var(--jaune-500);
+}
+
+/* La voix se charge. */
+.anim[data-attente] .anim-lecture {
+  animation: anim-attente 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes anim-attente {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.anim-lecture svg:first-child {
+  fill: currentColor;
+}
+
+.anim-lecture svg:last-child,
+.anim[data-lecture] .anim-lecture svg:first-child {
+  display: none;
+}
+
+.anim[data-lecture] .anim-lecture svg:last-child {
+  display: block;
+}
+
+.anim-commandes .anim-voix {
+  padding: 0 0.8rem;
+  border: 1px solid var(--bord);
+}
+
+.anim-commandes button[aria-pressed='true'] {
+  background: var(--bleu-100);
+  color: var(--bleu-900);
+}
+
+.anim-commandes input {
+  flex: 1;
+  min-width: 3rem;
+  accent-color: var(--bleu-600);
+}
+
+.anim-compteur {
+  flex: none;
+  min-width: 5.2em;
+  text-align: center;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-doux);
+}
+
+/* Étapes */
+.anim-etapes ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.15rem 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.anim-etapes button {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: none;
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.anim-etapes button::before {
+  counter-increment: etape;
+  content: counter(etape);
+  min-width: 1.3rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-doux);
+}
+
+.anim-etapes button:hover {
+  background: var(--bleu-50);
+}
+
+.anim-etapes button[aria-current] {
+  background: var(--jaune-100);
+  color: var(--jaune-texte);
+  font-weight: 600;
+}
+
+.anim-cours {
+  color: var(--texte-doux);
+}
+
+@media (max-width: 34rem) {
+  .anim-commandes {
+    flex-wrap: wrap;
+  }
+
+  .anim-commandes input {
+    order: -1;
+    flex: 1 1 100%;
+  }
+
+  .anim-compteur {
+    margin-right: auto;
+  }
+
+  /* Le plein écran n'apporte rien sur un téléphone, et la calculatrice cacherait les valeurs. */
+  .anim-commandes [data-anim-plein-ecran],
+  body:has(.anim) .calc-ouvrir {
+    display: none;
+  }
+
+  /* La formule passe sous la figure. */
+  .anim-scene:has(.anim-formule) {
+    grid-template-rows: auto 2.4rem;
+  }
+
+  .anim-scene > .anim-formule {
+    grid-area: 2 / 1;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+
+  /* La figure est plus petite : ses textes gardent une taille lisible. */
+  .anim-scene text {
+    font-size: 18px;
+  }
+
+  .anim-scene .a-var,
+  .anim-scene .a-nom {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 46rem) {
+  .anim-cadre {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .anim-commandes {
+    grid-area: 2 / 1 / auto / -1;
+    border-bottom: 0;
+  }
+
+  .anim-panneau {
+    justify-content: space-between;
+    padding: 1.1rem;
+  }
+}
+
+.anim:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--fond);
+}
+
+.anim:fullscreen svg[data-anim-svg] {
+  max-height: calc(100vh - 7rem);
+}
+
+.anim:fullscreen .anim-etapes {
+  display: none;
+}
+
+/* Figure */
+.anim-scene text,
+.anim-scene .a-point {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-scene text {
+  font-family: var(--police);
+  font-size: 16px;
+  fill: var(--texte);
+  /* Contour de la couleur du fond : le texte reste lisible quand un trait passe dessous. */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.anim-scene .a-var,
+.anim-scene .a-nom {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.anim-scene .a-nom--m {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.anim-scene .a-etiquette {
+  font-weight: 600;
+}
+
+.a-axe {
+  stroke: var(--texte-doux);
+  stroke-width: 1.25;
+}
+
+.a-axe-pointe {
+  fill: var(--texte-doux);
+}
+
+.a-cercle {
+  fill: none;
+  stroke: var(--bleu-800);
+  stroke-width: 2;
+}
+
+.a-sens {
+  fill: none;
+  stroke: var(--texte-doux);
+  stroke-width: 2;
+}
+
+.a-sens-pointe {
+  fill: var(--texte-doux);
+}
+
+.a-tangente,
+.a-fil {
+  stroke: var(--texte-doux);
+  stroke-width: 1.25;
+}
+
+.a-miroir {
+  stroke: var(--texte-doux);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 5;
+}
+
+.a-droite path,
+.a-droite line {
+  fill: none;
+  stroke: var(--texte-doux);
+  stroke-width: 2;
+}
+
+.anim-scene .a-graduation {
+  font-size: 14px;
+  fill: var(--texte-doux);
+}
+
+.a-rayon {
+  stroke: var(--bleu-800);
+  stroke-width: 2;
+}
+
+.a-arc {
+  fill: none;
+  stroke: var(--a-angle);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a-petit-angle {
+  fill: none;
+  stroke: var(--a-angle);
+  stroke-width: 3;
+}
+
+.a-pointille {
+  stroke: var(--texte-doux);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.a-longueur {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.a-longueur--cos { stroke: var(--a-cos); }
+.a-longueur--sin { stroke: var(--a-sin); }
+.a-longueur--tan { stroke: var(--a-tan); }
+.a-longueur--cot { stroke: var(--a-cot); }
+.a-longueur--sec { stroke: var(--a-sec); }
+.a-longueur--csc { stroke: var(--a-csc); }
+
+/* fill : textes de la figure ; color : formules et valeurs, à côté. */
+.anim .a-texte-cos { color: var(--a-cos); fill: var(--a-cos); }
+.anim .a-texte-sin { color: var(--a-sin); fill: var(--a-sin); }
+.anim .a-texte-tan { color: var(--a-tan); fill: var(--a-tan); }
+.anim .a-texte-cot { color: var(--a-cot); fill: var(--a-cot); }
+.anim .a-texte-sec { color: var(--a-sec); fill: var(--a-sec); }
+.anim .a-texte-csc { color: var(--a-csc); fill: var(--a-csc); }
+.anim .a-texte-angle { color: var(--a-angle-texte); fill: var(--a-angle-texte); }
+.anim .a-texte-signe { color: var(--signe); fill: var(--signe); }
+
+.anim-scene .a-etiquette tspan,
+.anim-scene .a-signes tspan {
+  fill: inherit;
+}
+
+.a-aire {
+  fill-opacity: 0.14;
+}
+
+.a-aire--cos { fill: var(--a-cos); }
+.a-aire--sin { fill: var(--a-sin); }
+.a-aire--tan { fill: var(--a-tan); }
+.a-aire--cot { fill: var(--a-cot); }
+
+.a-secteur {
+  fill: var(--a-angle);
+  fill-opacity: 0.22;
+}
+
+.a-angle-droit,
+.a-accolade {
+  fill: none;
+  stroke: var(--texte-doux);
+  stroke-width: 1.5;
+}
+
+.a-part--cos { fill: var(--a-cos); }
+.a-part--sin { fill: var(--a-sin); }
+
+.anim-scene .a-signe {
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.a-onde {
+  fill: none;
+  stroke-width: 3;
+}
+
+.a-pointe {
+  filter: drop-shadow(0 0 5px currentColor);
+  color: var(--a-angle);
+}
+
+.a-point {
+  fill: var(--bleu-900);
+}
+
+.a-halo {
+  fill: var(--a-angle);
+  fill-opacity: 0.3;
+}
+
+/* Vecteurs et leurs noms */
+.a-vecteur line {
+  stroke: var(--couleur);
+}
+
+.a-vecteur path {
+  fill: var(--couleur);
+}
+
+.a-nom-vecteur path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* Produit scalaire : --signe vaut vert (positif) ou rose (négatif). */
+.a-quadrillage {
+  stroke: var(--bord);
+  stroke-width: 1;
+}
+
+.a-lumiere {
+  stroke: var(--a-angle);
+  stroke-width: 2;
+}
+
+.a-ombre {
+  stroke: var(--signe);
+}
+
+.a-cote {
+  stroke: var(--signe);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.a-rectangle {
+  fill: var(--signe);
+  fill-opacity: 0.18;
+  stroke: var(--signe);
+  stroke-width: 1.5;
+}
+
+.anim-scene .a-grand {
+  font-size: 24px;
+}
+
+.a-aire--angle {
+  fill: var(--a-angle);
+}
+
+.a-carre {
+  stroke-width: 2.5;
+  fill-opacity: 0.12;
+  stroke-linejoin: round;
+}
+
+.a-carre--cos { fill: var(--a-cos); stroke: var(--a-cos); }
+.a-carre--tan { fill: var(--a-tan); stroke: var(--a-tan); }
+.a-carre--sec { fill: var(--a-sec); stroke: var(--a-sec); }
+
+.a-bande {
+  fill: var(--signe);
+  fill-opacity: 0.3;
+  stroke: var(--signe);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+/* Figures de l'espace */
+.a-arete {
+  fill: none;
+  stroke: var(--bleu-800);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.a-arete.a-cache {
+  stroke-width: 1.75;
+  stroke-dasharray: 6 6;
+}
+
+.a-segment path {
+  fill: none;
+  stroke: var(--couleur);
+  stroke-linecap: round;
+}
+
+.a-segment .a-cache {
+  stroke-dasharray: 3 8;
+}
+
+.a-segment--fin path {
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+}
+
+.a-plan {
+  fill: var(--a-csc);
+  fill-opacity: 0.16;
+  stroke: var(--a-csc);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.a-plan-bord {
+  fill: var(--a-csc);
+  fill-opacity: 0.12;
+  stroke: var(--a-csc);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.a-anneau {
+  fill: none;
+  stroke: var(--a-angle);
+  stroke-width: 3.5;
+}
+
+.a-doigt circle {
+  fill: var(--a-angle);
+  fill-opacity: 0.45;
+  stroke: var(--a-angle);
+  stroke-width: 2;
+}
+
+.a-doigt path {
+  fill: none;
+  stroke: var(--a-angle);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anim-ou {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+}
+
+.anim-valeurs + .anim-mesures {
+  margin-top: 0.6rem;
+}

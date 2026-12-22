@@ -1,0 +1,31 @@
+---
+// Animation du produit scalaire : le lecteur, les valeurs et les deux curseurs du point C.
+// Dessin et réglages : src/lib/animations/produit-scalaire/scene.ts.
+import LecteurAnimation from './LecteurAnimation.astro';
+import { produitScalaire } from '../../lib/animations/produit-scalaire/etapes';
+import voix from '../../lib/animations/produit-scalaire/voix.mp3';
+---
+
+<LecteurAnimation animation={produitScalaire} viewBox="0 0 460 420" voix={voix}>
+  <div class="anim-reglages" data-pagefind-ignore="all">
+    <label class="anim-curseur" data-reglage hidden>
+      <span>Angle</span>
+      <input type="range" min="-180" max="180" step="1" value="60" data-curseur="angle" />
+    </label>
+    <label class="anim-curseur" data-reglage hidden>
+      <span>Longueur AC</span>
+      <input type="range" min="0.5" max="3" step="0.1" value="3" data-curseur="longueur" />
+    </label>
+    <dl class="anim-mesures">
+      <div class="a-texte-cos"><dt>AB</dt><dd data-ps="ab">4</dd></div>
+      <div class="a-texte-tan"><dt>AC</dt><dd data-ps="ac">3</dd></div>
+      <div><dt>angle θ</dt><dd data-ps="angle">60°</dd></div>
+      <div><dt>cos θ</dt><dd data-ps="cos">0,50</dd></div>
+      <div class="a-texte-signe"><dt>AH</dt><dd data-ps="ah">1,50</dd></div>
+      <div class="anim-mesure--large a-texte-signe">
+        <dt><b class="a-vect">AB</b> · <b class="a-vect">AC</b></dt>
+        <dd><span data-ps="produit">6</span> <small data-ps="signe">positif</small></dd>
+      </div>
+    </dl>
+  </div>
+</LecteurAnimation>

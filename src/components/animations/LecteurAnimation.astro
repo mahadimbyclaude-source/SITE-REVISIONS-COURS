@@ -1,0 +1,95 @@
+---
+// Lecteur d'une animation pas à pas : figure, commandes, texte de l'étape et liste des étapes.
+// Comportement : src/lib/animations/lecteur.ts. Le slot reçoit les réglages propres à la figure
+// (valeurs, curseur…). Les textes sont dans la page (formules rendues au build) : ils restent
+// lisibles sans JavaScript et sont trouvés par la recherche.
+import Icone from '../Icone.astro';
+import { dureeAnimation, dureeEnClair, verifierVoix } from '../../lib/animations/catalogue';
+import type { Animation } from '../../lib/animations/types';
+import { rendreMarkdownEnLigne } from '../../lib/markdown';
+import '../../styles/animations.css';
+
+interface Props {
+  animation: Animation;
+  viewBox: string;
+  /** Adresse du fichier voix.mp3. */
+  voix: string;
+}
+const { animation, viewBox, voix } = Astro.props;
+verifierVoix(animation);
+const total = dureeAnimation(animation);
+const nbEtapes = animation.etapes.filter((e) => !e.libre).length;
+const etapes = await Promise.all(
+  animation.etapes.map(async (e, i) => {
+    const { duree, phrases } = animation.enregistrement.etapes[i];
+    // Instants où l'avancement de la scène vaut 0, 1, 2… phrases.
+    const reperes = [0, ...phrases.slice(1).map((p) => p.debut), duree];
+    return { ...e, duree, reperes, html: await rendreMarkdownEnLigne(e.texte) };
+  }),
+);
+---
+
+<section class="anim" data-animation={animation.slug} data-voix={voix} aria-label={animation.titre}>
+  <div class="anim-cadre">
+    <div class="anim-scene" data-pagefind-ignore="all">
+      <svg viewBox={viewBox} role="img" aria-label={animation.figure} data-anim-svg></svg>
+      <button type="button" class="anim-lancer" data-anim-lancer disabled>
+        <span class="anim-lancer-rond"><Icone nom="lecture" /></span>
+        <span>Lancer l’animation · {dureeEnClair(total)}</span>
+      </button>
+    </div>
+
+    <div class="anim-commandes" role="group" aria-label="Commandes de l’animation" data-pagefind-ignore="all">
+      <button type="button" data-anim-precedente aria-label="Étape précédente" title="Étape précédente"><Icone nom="precedente" /></button>
+      <button type="button" class="anim-lecture" data-anim-lecture aria-label="Lire">
+        <Icone nom="lecture" />
+        <Icone nom="pause" />
+      </button>
+      <button type="button" data-anim-suivante aria-label="Étape suivante" title="Étape suivante"><Icone nom="suivante" /></button>
+      <input type="range" min="0" max={total} step="any" value="0" aria-label="Position dans l’animation" data-anim-temps />
+      <span class="anim-compteur" data-anim-compteur></span>
+      <button type="button" class="anim-voix" data-anim-voix aria-pressed="true" title="Écouter ou couper les explications">
+        <Icone nom="son" />
+        Voix
+      </button>
+      <button type="button" data-anim-plein-ecran aria-label="Plein écran" title="Plein écran" aria-pressed="false" hidden><Icone nom="plein-ecran" /></button>
+    </div>
+
+    <div class="anim-panneau">
+      <div class="anim-textes">
+        {
+          etapes.map((e, i) => (
+            <div class:list={['anim-texte', { 'anim-texte--actif': i === 0 }]} data-anim-texte data-duree={e.duree} data-reperes={e.reperes.join(' ')}>
+              <p class="anim-numero" data-pagefind-ignore>
+                {e.libre ? 'Manipulation' : `Étape ${i + 1} sur ${nbEtapes}`}
+                {e.horsProgramme && <span>Hors programme du lycée</span>}
+              </p>
+              <h2>{e.titre}</h2>
+              <p set:html={e.html} />
+            </div>
+          ))
+        }
+      </div>
+      <slot />
+    </div>
+  </div>
+
+  <nav class="anim-etapes" aria-label="Étapes de l’animation" data-pagefind-ignore="all">
+    <ol>
+      {
+        etapes.map((e) => (
+          <li>
+            <button type="button" data-anim-etape>
+              {e.titre}
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</section>
+
+<script>
+  import { monterLecteur } from '../../lib/animations/lecteur';
+  document.querySelectorAll<HTMLElement>('[data-animation]').forEach(monterLecteur);
+</script>

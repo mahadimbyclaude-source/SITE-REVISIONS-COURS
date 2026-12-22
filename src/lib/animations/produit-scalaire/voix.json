@@ -1,0 +1,198 @@
+{
+ "etapes": [
+  {
+   "duree": 14.689,
+   "phrases": [
+    {
+     "texte": "On dessine deux vecteurs à partir du même point A.",
+     "debut": 0.5,
+     "fin": 3.04
+    },
+    {
+     "texte": "Le premier, AB, a pour longueur 4. Le deuxième, AC, a pour longueur 3.",
+     "debut": 3.54,
+     "fin": 8.04
+    },
+    {
+     "texte": "Leur produit scalaire n’est pas un vecteur : c’est un nombre. Il dit s’ils vont plutôt dans le même sens, ou non.",
+     "debut": 8.54,
+     "fin": 13.79
+    }
+   ]
+  },
+  {
+   "duree": 16.6,
+   "phrases": [
+    {
+     "texte": "Imagine une lumière qui tombe tout droit sur la droite AB.",
+     "debut": 0.5,
+     "fin": 3.21
+    },
+    {
+     "texte": "Le vecteur AC y laisse une ombre, de A jusqu’à H. Le point H, c’est le projeté orthogonal de C.",
+     "debut": 3.71,
+     "fin": 9.46
+    },
+    {
+     "texte": "Le produit scalaire, c’est AB fois AH. Comme l’aire d’un rectangle : 4 fois 1,5, égale 6.",
+     "debut": 9.96,
+     "fin": 15.7
+    }
+   ]
+  },
+  {
+   "duree": 19.444,
+   "phrases": [
+    {
+     "texte": "Appelons thêta l’angle entre les deux vecteurs.",
+     "debut": 0.5,
+     "fin": 2.69
+    },
+    {
+     "texte": "Dans le triangle rectangle AHC, la longueur AH est égale à AC fois le cosinus de thêta.",
+     "debut": 3.19,
+     "fin": 8.62
+    },
+    {
+     "texte": "Le produit scalaire est donc égal à AB, fois AC, fois le cosinus de l’angle.",
+     "debut": 9.12,
+     "fin": 13.39
+    },
+    {
+     "texte": "Ici, l’angle mesure 60 degrés : 4 fois 3, fois un demi, on retrouve bien 6.",
+     "debut": 13.89,
+     "fin": 18.54
+    }
+   ]
+  },
+  {
+   "duree": 16.822,
+   "phrases": [
+    {
+     "texte": "Faisons tourner le vecteur AC.",
+     "debut": 0.5,
+     "fin": 2.13
+    },
+    {
+     "texte": "S’il a la même direction et le même sens que AB, l’ombre est la plus longue possible. Le produit scalaire est maximal : il vaut 12.",
+     "debut": 2.63,
+     "fin": 9.57
+    },
+    {
+     "texte": "Quand l’angle grandit, l’ombre raccourcit. Mais tant que l’angle est aigu, le produit scalaire reste positif.",
+     "debut": 10.07,
+     "fin": 15.92
+    }
+   ]
+  },
+  {
+   "duree": 11.5,
+   "phrases": [
+    {
+     "texte": "À 90 degrés, H arrive en A : il n’y a plus d’ombre du tout.",
+     "debut": 0.5,
+     "fin": 4.22
+    },
+    {
+     "texte": "Le produit scalaire est nul. Et c’est vrai dans les deux sens : s’il est nul, alors les vecteurs sont orthogonaux.",
+     "debut": 4.72,
+     "fin": 10.6
+    }
+   ]
+  },
+  {
+   "duree": 14.422,
+   "phrases": [
+    {
+     "texte": "Si l’angle dépasse 90 degrés, H passe de l’autre côté de A.",
+     "debut": 0.5,
+     "fin": 4.46
+    },
+    {
+     "texte": "L’ombre part dans le sens contraire de AB. Le produit scalaire devient négatif.",
+     "debut": 4.96,
+     "fin": 9.07
+    },
+    {
+     "texte": "Il vaut moins AB fois AH. Ici, à 120 degrés, il vaut moins 6.",
+     "debut": 9.57,
+     "fin": 13.52
+    }
+   ]
+  },
+  {
+   "duree": 16.211,
+   "phrases": [
+    {
+     "texte": "Dans un repère orthonormé, on peut aussi se servir des coordonnées.",
+     "debut": 0.5,
+     "fin": 4.07
+    },
+    {
+     "texte": "On multiplie les abscisses entre elles : 4 fois 1, ça fait 4.",
+     "debut": 4.57,
+     "fin": 8.0
+    },
+    {
+     "texte": "Puis les ordonnées entre elles : 1 fois 3, ça fait 3.",
+     "debut": 8.5,
+     "fin": 11.44
+    },
+    {
+     "texte": "On ajoute les deux résultats : le produit scalaire est égal à 7.",
+     "debut": 11.94,
+     "fin": 15.31
+    }
+   ]
+  },
+  {
+   "duree": 17.911,
+   "phrases": [
+    {
+     "texte": "Relions B et C pour former un triangle. Et sur chaque côté, dessinons un carré.",
+     "debut": 0.5,
+     "fin": 4.93
+    },
+    {
+     "texte": "BC au carré est égal à AB au carré, plus AC au carré, moins 2 fois le produit scalaire. C’est le théorème d’Al-Kashi.",
+     "debut": 5.43,
+     "fin": 11.87
+    },
+    {
+     "texte": "Et si l’angle est droit, le produit scalaire est nul : on retrouve le théorème de Pythagore.",
+     "debut": 12.37,
+     "fin": 17.01
+    }
+   ]
+  },
+  {
+   "duree": 19.222,
+   "phrases": [
+    {
+     "texte": "Dernière idée. On fixe un vecteur n, au point A.",
+     "debut": 0.5,
+     "fin": 3.46
+    },
+    {
+     "texte": "Où placer un point M pour que le produit scalaire de AM et de n soit nul ?",
+     "debut": 3.96,
+     "fin": 8.23
+    },
+    {
+     "texte": "Il faut que AM soit orthogonal à n. Tous ces points M forment une droite.",
+     "debut": 8.73,
+     "fin": 12.78
+    },
+    {
+     "texte": "On dit que n est un vecteur normal à cette droite. À ton tour, maintenant : déplace le point C !",
+     "debut": 13.28,
+     "fin": 18.32
+    }
+   ]
+  },
+  {
+   "duree": 0.0,
+   "phrases": []
+  }
+ ]
+}

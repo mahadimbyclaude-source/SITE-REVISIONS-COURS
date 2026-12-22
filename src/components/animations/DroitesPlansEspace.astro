@@ -1,0 +1,46 @@
+---
+// Animation « Droites et plans de l'espace » : le lecteur, les curseurs et les parties à afficher.
+// Dessin et réglages : src/lib/animations/droites-plans-espace/scene.ts.
+import LecteurAnimation from './LecteurAnimation.astro';
+import { droitesPlansEspace } from '../../lib/animations/droites-plans-espace/etapes';
+import voix from '../../lib/animations/droites-plans-espace/voix.mp3';
+
+const parties = [
+  { nom: 'plan', texte: 'Plan (BDE)', couleur: 'csc' },
+  { nom: 'droite', texte: 'Vecteur normal', couleur: 'sec' },
+  { nom: 'projete', texte: 'Projeté de M', couleur: 'sin' },
+  { nom: 'base', texte: 'Base', couleur: 'cos' },
+];
+---
+
+<LecteurAnimation animation={droitesPlansEspace} viewBox="0 0 460 420" voix={voix}>
+  <div class="anim-reglages" data-pagefind-ignore="all" hidden>
+    <label class="anim-curseur">
+      <span>Tourner</span>
+      <input type="range" min="-180" max="180" step="1" value="-64" data-curseur="tour" />
+    </label>
+    {
+      ['x', 'y', 'z'].map((c) => (
+        <label class="anim-curseur">
+          <span><i>{c}</i> de <i>M</i></span>
+          <input type="range" min="-0.5" max="1.5" step="0.05" value={c === 'z' ? 0.75 : 0.5} data-curseur={c} />
+        </label>
+      ))
+    }
+    <div class="anim-valeurs" role="group" aria-label="Parties à afficher">
+      {
+        parties.map(({ nom, texte, couleur }) => (
+          <button type="button" class={`anim-valeur anim-valeur--connue anim-valeur--${couleur}`} data-partie={nom} aria-pressed="true">
+            {texte}
+          </button>
+        ))
+      }
+    </div>
+    <dl class="anim-mesures">
+      <div class="anim-mesure--large"><dt>M</dt><dd data-espace="M"></dd></div>
+      <div class="anim-mesure--large"><dt><i>x</i> + <i>y</i> + <i>z</i> − 1</dt><dd data-espace="produit"></dd></div>
+      <div class="anim-mesure--large"><dt>Distance au plan</dt><dd data-espace="distance"></dd></div>
+    </dl>
+    <p class="anim-ou" data-espace="ou" role="status"></p>
+  </div>
+</LecteurAnimation>

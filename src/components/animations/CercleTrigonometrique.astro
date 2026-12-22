@@ -1,0 +1,38 @@
+---
+// Animation du cercle trigonométrique : le lecteur, les six valeurs et le curseur de l'angle.
+// Dessin et réglages : src/lib/animations/cercle-trigonometrique/scene.ts.
+import LecteurAnimation from './LecteurAnimation.astro';
+import { cercleTrigonometrique } from '../../lib/animations/cercle-trigonometrique/etapes';
+import voix from '../../lib/animations/cercle-trigonometrique/voix.mp3';
+
+const valeurs = [
+  { fonction: 'cos', nom: 'cosinus' },
+  { fonction: 'sin', nom: 'sinus' },
+  { fonction: 'tan', nom: 'tangente' },
+  { fonction: 'cot', nom: 'cotangente' },
+  { fonction: 'sec', nom: 'sécante' },
+  { fonction: 'csc', nom: 'cosécante' },
+];
+---
+
+<LecteurAnimation animation={cercleTrigonometrique} viewBox="0 0 460 420" voix={voix}>
+  <div class="anim-reglages" data-pagefind-ignore="all">
+    <p class="anim-angle">
+      <i>x</i> = <span data-angle-radians>0,90</span> rad <span class="anim-doux">(environ <span data-angle-degres>52°</span>)</span>
+    </p>
+    <label class="anim-curseur" data-reglage hidden>
+      <span>Angle</span>
+      <input type="range" min="-180" max="180" step="1" value="52" data-curseur />
+    </label>
+    <div class="anim-valeurs" role="group" aria-label="Les six longueurs">
+      {
+        valeurs.map(({ fonction, nom }) => (
+          <button type="button" class={`anim-valeur anim-valeur--${fonction}`} data-valeur={fonction} aria-pressed="false" disabled>
+            <span class="anim-valeur-nom">{nom}</span>
+            <span data-nombre>…</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</LecteurAnimation>
