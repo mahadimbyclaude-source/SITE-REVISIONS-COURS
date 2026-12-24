@@ -55,15 +55,15 @@ correction: |
 
   > **1.c. Démarche.** On calcule les deux membres séparément. Pour le milieu, on fait la demi-somme des coordonnées.
 
-  $f(-x) = \dfrac{1}{1 + \mathrm{e}^{x}}$, et avec 1.b : $1 - f(x) = \dfrac{\mathrm{e}^{x} + 1 - \mathrm{e}^{x}}{\mathrm{e}^{x} + 1} = \dfrac{1}{\mathrm{e}^{x} + 1}$. Donc $f(-x) = 1 - f(x)$.
+  **Étape 1 : comparer $f(-x)$ et $1 - f(x)$.** $f(-x) = \dfrac{1}{1 + \mathrm{e}^{x}}$, et avec 1.b : $1 - f(x) = \dfrac{\mathrm{e}^{x} + 1 - \mathrm{e}^{x}}{\mathrm{e}^{x} + 1} = \dfrac{1}{\mathrm{e}^{x} + 1}$. Donc $f(-x) = 1 - f(x)$.
 
-  Le milieu de $[MM']$, avec $M\bigl(x \,;\, f(x)\bigr)$ et $M'\bigl(-x \,;\, f(-x)\bigr)$, a pour coordonnées
+  **Étape 2 : milieu de $[MM']$.** Le milieu de $[MM']$, avec $M\bigl(x \,;\, f(x)\bigr)$ et $M'\bigl(-x \,;\, f(-x)\bigr)$, a pour coordonnées
 
   $$
   \left(\frac{x + (-x)}{2} \,;\, \frac{f(x) + f(-x)}{2}\right) = \left(0 \,;\, \frac{1}{2}\right).
   $$
 
-  C’est le point $\Omega$, pour tout $x$ : la courbe $\mathcal{C}$ est **symétrique par rapport au point $\Omega$**.
+  **Conclusion.** C’est le point $\Omega$, pour tout $x$ : la courbe $\mathcal{C}$ est **symétrique par rapport au point $\Omega$**.
 
   > **2.a. Démarche.** On dérive $f = \dfrac{1}{v}$ avec $v(x) = 1 + \mathrm{e}^{-x}$, donc $v'(x) = -\mathrm{e}^{-x}$.
 
@@ -78,13 +78,20 @@ correction: |
   $1 - f(x) = \dfrac{1 + \mathrm{e}^{-x} - 1}{1 + \mathrm{e}^{-x}} = \dfrac{\mathrm{e}^{-x}}{1 + \mathrm{e}^{-x}}$, donc
 
   $$
-  f(x)\bigl(1 - f(x)\bigr) = \frac{1}{1 + \mathrm{e}^{-x}} \times \frac{\mathrm{e}^{-x}}{1 + \mathrm{e}^{-x}} = \frac{\mathrm{e}^{-x}}{\left(1 + \mathrm{e}^{-x}\right)^2} = f'(x).
+  \begin{aligned}
+  f(x)\bigl(1 - f(x)\bigr) &= \frac{1}{1 + \mathrm{e}^{-x}} \times \frac{\mathrm{e}^{-x}}{1 + \mathrm{e}^{-x}} \\
+  &= \frac{\mathrm{e}^{-x}}{\left(1 + \mathrm{e}^{-x}\right)^2} \\
+  &= f'(x).
+  \end{aligned}
   $$
 
   > **3.a. Démarche.** On étudie le signe de la différence $\dfrac{1}{4} - y(1 - y)$, qui est un trinôme en $y$ ; on reconnaît une identité remarquable.
 
   $$
-  \frac{1}{4} - y(1 - y) = y^2 - y + \frac{1}{4} = \left(y - \frac{1}{2}\right)^2 \geq 0,
+  \begin{aligned}
+  \frac{1}{4} - y(1 - y) &= y^2 - y + \frac{1}{4} \\
+  &= \left(y - \frac{1}{2}\right)^2 \geq 0,
+  \end{aligned}
   $$
 
   avec égalité si et seulement si $y = \dfrac{1}{2}$. (On peut aussi dire que le trinôme $y \mapsto y(1 - y)$ atteint son maximum en son sommet, d’abscisse $\dfrac{1}{2}$.)
@@ -110,9 +117,23 @@ correction: |
 
   > **5.a. Démarche.** On remplace $x$ par $t - 5$ dans l’expression de $f$.
 
-  $10 f(t - 5) = \dfrac{10}{1 + \mathrm{e}^{-(t - 5)}} = \dfrac{10}{1 + \mathrm{e}^{5 - t}} = N(t)$.
+  **Étape 1 : expression.** On remplace $x$ par $t - 5$ :
 
-  $N(0) = \dfrac{10}{1 + \mathrm{e}^{5}} \approx 0{,}0669$ million, soit environ $67\,000$ bactéries au départ.
+  $$
+  \begin{aligned}
+  10 f(t - 5) &= \frac{10}{1 + \mathrm{e}^{-(t - 5)}} \\
+  &= \frac{10}{1 + \mathrm{e}^{5 - t}} \\
+  &= N(t).
+  \end{aligned}
+  $$
+
+  **Étape 2 : valeur au départ.** Pour $t = 0$ :
+
+  $$
+  N(0) = \frac{10}{1 + \mathrm{e}^{5}} \approx 0{,}0669.
+  $$
+
+  **Conclusion.** $N(t) = 10 f(t - 5)$, et il y a environ $0{,}067$ million de bactéries au départ, soit environ $67\,000$.
 
   > **5.b. Démarche.** On dérive $t \mapsto f(t - 5)$ comme une fonction de la forme $t \mapsto f(at + b)$ avec $a = 1$, puis on utilise 3.b.
 
@@ -122,13 +143,21 @@ correction: |
 
   > **5.c. Démarche.** On transforme l’inéquation $N(t) \geq 9{,}9$ en une comparaison d’exponentielles, puis on utilise des valeurs approchées.
 
+  **Étape 1 : isoler l’exponentielle.**
+
   $$
-  N(t) \geq 9{,}9 \iff 1 + \mathrm{e}^{5 - t} \leq \frac{10}{9{,}9} = \frac{100}{99} \iff \mathrm{e}^{5 - t} \leq \frac{1}{99}.
+  \begin{aligned}
+  & N(t) \geq 9{,}9 \\
+  \iff\ & 1 + \mathrm{e}^{5 - t} \leq \frac{10}{9{,}9} = \frac{100}{99} \\
+  \iff\ & \mathrm{e}^{5 - t} \leq \frac{1}{99}.
+  \end{aligned}
   $$
 
-  La fonction $t \mapsto \mathrm{e}^{5 - t}$ est décroissante. Or $\dfrac{1}{99} \approx 0{,}0101$, $\mathrm{e}^{5 - 9} = \mathrm{e}^{-4} \approx 0{,}0183$ et $\mathrm{e}^{5 - 10} = \mathrm{e}^{-5} \approx 0{,}0067$. L’inéquation est donc fausse pour $t = 9$ et vraie pour tout $t \geq 10$.
+  **Étape 2 : trouver la première heure entière qui convient.** La fonction $t \mapsto \mathrm{e}^{5 - t}$ est décroissante. Or $\dfrac{1}{99} \approx 0{,}0101$, $\mathrm{e}^{5 - 9} = \mathrm{e}^{-4} \approx 0{,}0183$ et $\mathrm{e}^{5 - 10} = \mathrm{e}^{-5} \approx 0{,}0067$. L’inéquation est donc fausse pour $t = 9$ et vraie pour tout $t \geq 10$.
 
-  Vérification : $N(9) \approx 9{,}82$ et $N(10) \approx 9{,}93$. La population dépasse $99\,\%$ de $10$ millions à partir de $10$ heures.
+  **Conclusion.** La population dépasse $99\,\%$ de $10$ millions à partir de $10$ heures.
+
+  *Vérification :* $N(9) \approx 9{,}82$ et $N(10) \approx 9{,}93$.
 
   **À retenir.** Pour trouver le maximum d’une dérivée sans dériver une seconde fois, on peut l’exprimer à l’aide de la fonction elle-même : ici $f' = f(1 - f)$, et le trinôme $y(1 - y)$ est maximal en son sommet. Pour situer une courbe par rapport à une tangente, on étudie le **signe de la différence** $f(x) - y_{T}$.
 ---

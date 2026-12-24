@@ -22,26 +22,62 @@ indices:
     Pour la dernière question, un trinôme de coefficient dominant positif est négatif entre ses racines.
 
 correction: |
-  **1.** Pour tout réel $x$, $\mathrm{e}^{2x} = \left(\mathrm{e}^{x}\right)^2 = X^2$. L'équation $(E)$ devient
+  > **1. Démarche.** On exprime $\mathrm{e}^{2x}$ en fonction de $X = \mathrm{e}^x$.
+
+  Pour tout réel $x$, $\mathrm{e}^{2x} = \left(\mathrm{e}^x\right)^2 = X^2$. L’équation $(E)$ devient donc
 
   $$
   X^2 - (\mathrm{e} + 1)X + \mathrm{e} = 0.
   $$
 
-  **2.** Le discriminant est $\Delta = (\mathrm{e} + 1)^2 - 4\mathrm{e} = \mathrm{e}^2 + 2\mathrm{e} + 1 - 4\mathrm{e} = (\mathrm{e} - 1)^2 > 0$, donc $\sqrt{\Delta} = \mathrm{e} - 1$. Les deux racines sont
+  > **2. Démarche.** C’est une équation du second degré d’inconnue $X$. Ses coefficients contiennent $\mathrm{e}$, qui est un nombre comme un autre.
+
+  **Étape 1 : discriminant.** Avec $a = 1$, $b = -(\mathrm{e} + 1)$ et $c = \mathrm{e}$ :
 
   $$
-  X_1 = \frac{(\mathrm{e} + 1) - (\mathrm{e} - 1)}{2} = 1 \qquad\text{et}\qquad X_2 = \frac{(\mathrm{e} + 1) + (\mathrm{e} - 1)}{2} = \mathrm{e}.
+  \begin{aligned}
+  \Delta &= \left[-(\mathrm{e} + 1)\right]^2 - 4 \times 1 \times \mathrm{e} \\
+  &= \mathrm{e}^2 + 2\mathrm{e} + 1 - 4\mathrm{e} \\
+  &= \mathrm{e}^2 - 2\mathrm{e} + 1 \\
+  &= (\mathrm{e} - 1)^2.
+  \end{aligned}
   $$
 
-  **3.** Comme $X = \mathrm{e}^{x}$, on résout $\mathrm{e}^{x} = 1$ et $\mathrm{e}^{x} = \mathrm{e}$ (les deux valeurs sont strictement positives, donc possibles) :
+  Comme $\mathrm{e} > 1$, on a $\Delta > 0$ et $\sqrt{\Delta} = \mathrm{e} - 1$.
 
-  - $\mathrm{e}^{x} = 1 = \mathrm{e}^{0}$ donne $x = 0$ ;
-  - $\mathrm{e}^{x} = \mathrm{e} = \mathrm{e}^{1}$ donne $x = 1$.
+  **Étape 2 : solutions.**
 
-  $S = \{0\,;\,1\}$.
+  $$
+  \begin{aligned}
+  X_1 &= \frac{(\mathrm{e} + 1) - (\mathrm{e} - 1)}{2} = \frac{2}{2} = 1 \\
+  X_2 &= \frac{(\mathrm{e} + 1) + (\mathrm{e} - 1)}{2} = \frac{2\mathrm{e}}{2} = \mathrm{e}
+  \end{aligned}
+  $$
 
-  **4.** Le trinôme $X^2 - (\mathrm{e} + 1)X + \mathrm{e}$ a un coefficient dominant positif : il est négatif ou nul entre ses racines, c'est-à-dire pour $1 \leq X \leq \mathrm{e}$. Cela s'écrit $\mathrm{e}^{0} \leq \mathrm{e}^{x} \leq \mathrm{e}^{1}$, soit $0 \leq x \leq 1$ par croissance de l'exponentielle.
+  **Conclusion.** L’équation en $X$ a pour solutions $1$ et $\mathrm{e}$.
 
-  $S = \interff{0}{1}$.
+  > **3. Démarche.** On revient à $x$ : on résout $\mathrm{e}^x = 1$ et $\mathrm{e}^x = \mathrm{e}$. Ces deux équations ont une solution, car $1$ et $\mathrm{e}$ sont strictement positifs.
+
+  - $\mathrm{e}^x = 1 \iff \mathrm{e}^x = \mathrm{e}^0 \iff x = 0$ ;
+  - $\mathrm{e}^x = \mathrm{e} \iff \mathrm{e}^x = \mathrm{e}^1 \iff x = 1$.
+
+  **Conclusion.** L’équation $(E)$ a deux solutions : $S = \{0\,;\,1\}$.
+
+  > **4. Démarche.** On étudie d’abord le signe du trinôme en $X$, puis on traduit la condition sur $X$ en une condition sur $x$.
+
+  **Étape 1 : condition sur $X$.** Le coefficient de $X^2$ est $1 > 0$ : le trinôme est négatif ou nul entre ses racines, donc pour $1 \leq X \leq \mathrm{e}$.
+
+  **Étape 2 : retour à $x$.** L’exponentielle est strictement croissante, donc
+
+  $$
+  \begin{aligned}
+  & 1 \leq \mathrm{e}^{x} \leq \mathrm{e} \\
+  \iff\ & \mathrm{e}^{0} \leq \mathrm{e}^{x} \leq \mathrm{e}^{1} \\
+  \iff\ & 0 \leq x \leq 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $S = \interff{0}{1}$.
+
+  **À retenir.** Dès que l’on voit $\mathrm{e}^{2x}$ et $\mathrm{e}^x$ ensemble, on pose $X = \mathrm{e}^x$. Au retour, une valeur de $X$ négative ou nulle ne donne aucune solution, car $\mathrm{e}^x > 0$.
 ---

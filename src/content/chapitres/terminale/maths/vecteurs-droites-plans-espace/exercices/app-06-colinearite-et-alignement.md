@@ -24,25 +24,53 @@ indices:
 correction: |
   > **1. Démarche.** On cherche un coefficient $k$ commun aux trois coordonnées.
 
-  - $\vec{v} = -2\vec{u}$ (car $-4 = -2 \times 2$, $2 = -2 \times (-1)$ et $-6 = -2 \times 3$) : $\vec{v}$ est colinéaire à $\vec{u}$.
-  - Pour $\vec{w}$, les deux premières coordonnées donneraient $k = 0,5$, mais $0,5 \times 3 = 1,5 \neq 2$ : $\vec{w}$ n’est pas colinéaire à $\vec{u}$.
+  **Étape 1 : vecteur $\vec{v}$.** On compare chaque coordonnée :
+
+  $$
+  \begin{aligned}
+  -4 &= -2 \times 2 \\
+  2 &= -2 \times (-1) \\
+  -6 &= -2 \times 3
+  \end{aligned}
+  $$
+
+  Le coefficient est le même partout : $\vec{v} = -2\vec{u}$.
+
+  **Étape 2 : vecteur $\vec{w}$.** $1 = 0{,}5 \times 2$ et $-0{,}5 = 0{,}5 \times (-1)$ : le coefficient ne peut être que $0{,}5$. Mais $0{,}5 \times 3 = 1{,}5 \neq 2$.
+
+  **Conclusion.** $\vec{v}$ est colinéaire à $\vec{u}$, mais $\vec{w}$ ne l’est pas.
 
   > **2. Démarche.** On traduit l’alignement par la colinéarité de deux vecteurs ayant la même origine $A$.
 
-  $\overrightarrow{AB}(2\,;\,1\,;\,-3)$, $\overrightarrow{AC}(6\,;\,3\,;\,-9)$ et $\overrightarrow{AD}(4\,;\,2\,;\,-5)$.
+  On calcule d’abord les vecteurs issus de $A$ : $\overrightarrow{AB}(2\,;\,1\,;\,-3)$, $\overrightarrow{AC}(6\,;\,3\,;\,-9)$ et $\overrightarrow{AD}(4\,;\,2\,;\,-5)$.
 
-  1. $\overrightarrow{AC} = 3\overrightarrow{AB}$ : les points $A$, $B$, $C$ sont alignés.
-  2. Les deux premières coordonnées donneraient $\overrightarrow{AD} = 2\overrightarrow{AB}$, mais $2 \times (-3) = -6 \neq -5$ : les points $A$, $B$, $D$ ne sont pas alignés.
+  **2.a.** $6 = 3 \times 2$, $3 = 3 \times 1$ et $-9 = 3 \times (-3)$, donc $\overrightarrow{AC} = 3\overrightarrow{AB}$. Les points $A$, $B$, $C$ sont alignés.
+
+  **2.b.** $4 = 2 \times 2$ et $2 = 2 \times 1$ : le coefficient ne peut être que $2$. Mais $2 \times (-3) = -6 \neq -5$. Les vecteurs ne sont pas colinéaires : les points $A$, $B$, $D$ ne sont pas alignés.
 
   > **3. Démarche.** $E \in (AB)$ si et seulement s’il existe $k$ tel que $\overrightarrow{AE} = k\overrightarrow{AB}$. Les coordonnées connues de $E$ donnent $k$, puis on en déduit $m$.
 
-  $\overrightarrow{AE}(m - 1\,;\,2\,;\,-6)$. L’égalité $\overrightarrow{AE} = k\overrightarrow{AB}$ donne $2 = k$ (deuxième coordonnée), puis $-6 = -3k$, soit $k = 2$ : c’est cohérent. Enfin $m - 1 = 2k = 4$, donc $m = 5$.
+  **Étape 1 : traduction.** $\overrightarrow{AE}$ a pour coordonnées $(m - 1\,;\,2\,;\,-6)$. On cherche $k$ et $m$ tels que $\overrightarrow{AE} = k\overrightarrow{AB}$ :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} m - 1 = 2k \\ 2 = k \\ -6 = -3k \end{cases} \\[6pt]
+  \iff\ & \begin{cases} m - 1 = 4 \\ k = 2 \\ k = 2 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} m = 5 \\ k = 2 \end{cases}
+  \end{aligned}
+  $$
+
+  Les deux dernières équations donnent la même valeur de $k$ : c’est cohérent.
+
+  **Conclusion.** $E$ appartient à $(AB)$ si et seulement si $m = 5$.
 
   > **4. Démarche.** Deux droites sont parallèles si leurs vecteurs directeurs sont colinéaires. Elles sont confondues si, de plus, elles ont un point commun.
 
-  $\overrightarrow{FK}(4\,;\,2\,;\,-6) = 2\overrightarrow{AB}$ : les droites $(AB)$ et $(FK)$ sont parallèles.
+  **Étape 1 : parallélisme.** $\overrightarrow{FK}$ a pour coordonnées $(4\,;\,2\,;\,-6)$, donc $\overrightarrow{FK} = 2\overrightarrow{AB}$. Les droites $(AB)$ et $(FK)$ sont parallèles.
 
-  Le point $F$ est-il sur $(AB)$ ? $\overrightarrow{AF}(-1\,;\,0\,;\,-2)$ ; la deuxième coordonnée imposerait $k = 0$, mais alors on aurait $\overrightarrow{AF} = \vec{0}$, ce qui est faux. Donc $F \notin (AB)$ : les droites sont strictement parallèles.
+  **Étape 2 : point commun.** On teste si $F$ est sur $(AB)$. $\overrightarrow{AF}$ a pour coordonnées $(-1\,;\,0\,;\,-2)$. Si $\overrightarrow{AF} = k\overrightarrow{AB}$, la deuxième coordonnée donne $k = 0$, donc $\overrightarrow{AF} = \vec{0}$ : c’est faux. Donc $F \notin (AB)$.
+
+  **Conclusion.** Les droites $(AB)$ et $(FK)$ sont strictement parallèles : elles ne sont pas confondues.
 
   **À retenir.** Colinéarité en coordonnées : un même coefficient $k$ pour les trois coordonnées. Alignement de $A$, $B$, $C$ : $\overrightarrow{AC} = k\overrightarrow{AB}$. Droites parallèles : vecteurs directeurs colinéaires ; elles sont confondues si un point de l’une est sur l’autre.
 ---

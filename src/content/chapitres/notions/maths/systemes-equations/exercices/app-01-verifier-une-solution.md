@@ -22,19 +22,37 @@ indices:
 correction: |
   > **1. Démarche.** On remplace $x$ par $3$ et $y$ par $-1$ dans chaque équation.
 
-  $2 \times 3 + 5 \times (-1) = 6 - 5 = 1$ et $3 - (-1) = 4$ : les deux égalités sont vraies, donc $(3\,;\,-1)$ est solution de $(S)$.
+  **Première équation.** $2 \times 3 + 5 \times (-1) = 6 - 5 = 1$ : elle est vérifiée.
+
+  **Seconde équation.** $3 - (-1) = 4$ : elle est vérifiée.
+
+  **Conclusion.** Les deux égalités sont vraies : $(3\,;\,-1)$ est solution de $(S)$.
 
   > **2. Démarche.** Même vérification ; une seule égalité fausse suffit pour conclure.
 
-  $2 \times 1 + 5 \times 2 = 12 \neq 1$ : $(1\,;\,2)$ n’est pas solution de $(S)$.
+  **Première équation.** $2 \times 1 + 5 \times 2 = 12 \neq 1$ : elle n’est pas vérifiée.
+
+  **Conclusion.** $(1\,;\,2)$ n’est pas solution de $(S)$. Il est inutile de tester la seconde équation.
 
   > **3. Démarche.** On teste chaque équation séparément.
 
-  $2 \times (-2) + 5 \times 1 = 1$ : la première équation est vérifiée. Mais $-2 - 1 = -3 \neq 4$ : la seconde ne l’est pas. Le couple n’est donc pas solution de $(S)$ : il doit vérifier les deux équations à la fois.
+  **Première équation.** $2 \times (-2) + 5 \times 1 = -4 + 5 = 1$ : elle est vérifiée.
+
+  **Seconde équation.** $-2 - 1 = -3 \neq 4$ : elle n’est pas vérifiée.
+
+  **Conclusion.** Le couple vérifie une seule des deux équations. Il n’est donc pas solution de $(S)$, car une solution doit vérifier les deux à la fois.
 
   > **4. Démarche.** On écrit les deux conditions sur $m$ et on cherche une valeur commune.
 
-  Avec $x = 1$ et $y = 2$ : la première équation donne $m + 2 = 5$, soit $m = 3$ ; la seconde donne $1 + 2m = 7$, soit $m = 3$. Les deux conditions sont compatibles : $m = 3$.
+  On remplace $x$ par $1$ et $y$ par $2$ dans les deux équations. On obtient deux conditions sur $m$ :
+
+  $$
+  \begin{cases} m + 2 = 5 \\ 1 + 2m = 7 \end{cases}
+  \iff
+  \begin{cases} m = 3 \\ m = 3 \end{cases}
+  $$
+
+  **Conclusion.** Les deux conditions donnent la même valeur : $m = 3$.
 
   **À retenir.** Une solution d’un système vérifie toutes ses équations. Graphiquement, le point $(-2\,;\,1)$ est sur la première droite, mais pas sur la seconde.
 ---

@@ -29,29 +29,36 @@ indices:
 correction: |
   > **1. Démarche.** Un point $M(x \,;\, y)$ est commun aux deux paraboles si et seulement si ses coordonnées vérifient les deux équations. Par substitution, le système se ramène à une équation du second degré en $x$ ; on compte ses solutions avec le discriminant, qui dépend de $c$. Pour la position, on étudie le signe de la différence des deux expressions.
 
+  **Étape 1 : le système.** Un point est commun aux deux paraboles si et seulement si ses coordonnées vérifient les deux équations.
+
   $$
-  \begin{cases} y = x^2 \\ y = -x^2 + 4x - c \end{cases}
-  \iff
-  \begin{cases} y = x^2 \\ x^2 = -x^2 + 4x - c \end{cases}
-  \iff
-  \begin{cases} y = x^2 \\ 2x^2 - 4x + c = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} y = x^2 \\ y = -x^2 + 4x - c \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = x^2 \\ x^2 = -x^2 + 4x - c \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = x^2 \\ 2x^2 - 4x + c = 0 \end{cases}
+  \end{aligned}
   $$
 
-  Chaque solution $x$ de l’équation donne un seul point, d’ordonnée $x^2$. Le discriminant de cette équation est $\Delta = 16 - 8c = 8(2 - c)$.
+  **Étape 2 : nombre de solutions.** Chaque solution $x$ de l’équation donne un seul point, d’ordonnée $x^2$. Le discriminant de cette équation est $\Delta = 16 - 8c = 8(2 - c)$.
 
   - Si $c < 2$ : $\Delta > 0$, deux points d’intersection.
   - Si $c = 2$ : $\Delta = 0$, un seul point, d’abscisse $x = \dfrac{4}{4} = 1$, c’est-à-dire $(1 \,;\, 1)$.
   - Si $c > 2$ : $\Delta < 0$, aucun point d’intersection.
 
-  Lorsque $c > 2$, la différence $x^2 - (-x^2 + 4x - c) = 2x^2 - 4x + c$ est un trinôme de discriminant négatif et de coefficient dominant $2 > 0$ : elle est strictement positive pour tout $x$. La parabole $\mathcal{P}$ est donc au-dessus de $\mathcal{Q}_c$.
+  **Étape 3 : position relative lorsque $c > 2$.** Lorsque $c > 2$, la différence $x^2 - (-x^2 + 4x - c) = 2x^2 - 4x + c$ est un trinôme de discriminant négatif et de coefficient dominant $2 > 0$ : elle est strictement positive pour tout $x$. La parabole $\mathcal{P}$ est donc au-dessus de $\mathcal{Q}_c$.
+
+  **Conclusion.** Les paraboles ont deux points communs si $c < 2$, un seul si $c = 2$ et aucun si $c > 2$.
 
   > **2.a. Démarche.** On écrit le système des points communs à $D$ et $\mathcal{P}$ et on le ramène, par substitution, à une équation en $x$. $D$ est tangente si et seulement si le système a une seule solution, donc si cette équation a une seule solution, c’est-à-dire si son discriminant est nul.
 
   $$
-  \begin{cases} y = x^2 \\ y = ax + b \end{cases}
-  \iff
-  \begin{cases} y = ax + b \\ x^2 - ax - b = 0 \end{cases}
-  \qquad
+  \begin{aligned}
+  & \begin{cases} y = x^2 \\ y = ax + b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = ax + b \\ x^2 - ax - b = 0 \end{cases}
+  \end{aligned}
+  $$
+
+  $$
   \Delta = a^2 + 4b.
   $$
 
@@ -60,10 +67,13 @@ correction: |
   > **2.b. Démarche.** Même méthode avec $\mathcal{Q}_c$.
 
   $$
-  \begin{cases} y = -x^2 + 4x - c \\ y = ax + b \end{cases}
-  \iff
-  \begin{cases} y = ax + b \\ x^2 + (a - 4)x + b + c = 0 \end{cases}
-  \qquad
+  \begin{aligned}
+  & \begin{cases} y = -x^2 + 4x - c \\ y = ax + b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = ax + b \\ x^2 + (a - 4)x + b + c = 0 \end{cases}
+  \end{aligned}
+  $$
+
+  $$
   \Delta = (a - 4)^2 - 4(b + c).
   $$
 
@@ -71,33 +81,61 @@ correction: |
 
   > **3. Démarche.** $D$ est tangente aux deux paraboles si et seulement si les deux conditions sont vraies en même temps : c’est un système d’inconnues $a$ et $b$. On le résout par substitution, en remplaçant $b$ par $-\dfrac{a^2}{4}$ dans la seconde équation.
 
+  **Étape 1 : le système.** Les deux conditions des questions 2.a et 2.b doivent être vraies en même temps. On remplace $b$ par $-\dfrac{a^2}{4}$ dans la seconde :
+
   $$
-  \begin{cases} b = -\dfrac{a^2}{4} \\ (a - 4)^2 = 4(b + c) \end{cases}
-  \iff
-  \begin{cases} b = -\dfrac{a^2}{4} \\ (a - 4)^2 = -a^2 + 4c \end{cases}
-  \iff
+  \begin{aligned}
+  & \begin{cases} b = -\dfrac{a^2}{4} \\ (a - 4)^2 = 4(b + c) \end{cases} \\
+  \iff\ & \begin{cases} b = -\dfrac{a^2}{4} \\ (a - 4)^2 = -a^2 + 4c \end{cases}
+  \end{aligned}
+  $$
+
+  **Étape 2 : simplification de la seconde équation.**
+
+  $$
+  \begin{aligned}
+  & (a - 4)^2 = -a^2 + 4c \\
+  \iff\ & a^2 - 8a + 16 = -a^2 + 4c \\
+  \iff\ & 2a^2 - 8a + 16 - 4c = 0 \\
+  \iff\ & a^2 - 4a + 8 - 2c = 0.
+  \end{aligned}
+  $$
+
+  À la dernière ligne, on a divisé par $2$.
+
+  **Conclusion.** $D$ est tangente aux deux paraboles si et seulement si
+
+  $$
   \begin{cases} b = -\dfrac{a^2}{4} \\ a^2 - 4a + 8 - 2c = 0 \end{cases}
   $$
 
-  En effet, $(a - 4)^2 = -a^2 + 4c \iff a^2 - 8a + 16 = -a^2 + 4c \iff 2a^2 - 8a + 16 - 4c = 0$, et on divise par $2$. Donc $D$ est tangente aux deux paraboles si et seulement si $b = -\dfrac{a^2}{4}$ et $a^2 - 4a + 8 - 2c = 0$.
-
   > **4. Démarche.** Une tangente commune est déterminée par son coefficient directeur $a$, solution de $a^2 - 4a + 8 - 2c = 0$ ($b$ s’en déduit). Le nombre de tangentes communes est donc le nombre de solutions de cette équation en $a$.
 
-  Le discriminant de $a^2 - 4a + 8 - 2c = 0$ (d’inconnue $a$) vaut
+  **Étape 1 : le discriminant.** Le discriminant de $a^2 - 4a + 8 - 2c = 0$ (d’inconnue $a$) vaut
 
   $$
-  \Delta' = 16 - 4(8 - 2c) = 8c - 16 = 8(c - 2).
+  \begin{aligned}
+  \Delta' &= 16 - 4(8 - 2c) \\
+  &= 8c - 16 \\
+  &= 8(c - 2).
+  \end{aligned}
   $$
+
+  **Étape 2 : les trois cas.**
 
   - Si $c < 2$ : aucune tangente commune.
   - Si $c = 2$ : une seule, avec $a = 2$ et $b = -1$, c’est-à-dire $y = 2x - 1$. Elle passe par $(1 \,;\, 1)$, le point où les deux paraboles se touchent.
   - Si $c > 2$ : deux tangentes communes.
 
-  Comparaison avec la question 1 : quand les paraboles se coupent en deux points ($c < 2$), il n’y a pas de tangente commune ; quand elles se touchent ($c = 2$), il y en a une, au point de contact ; quand elles sont séparées ($c > 2$), il y en a deux.
+  **Conclusion.** On compare avec la question 1 :
+
+  - quand les paraboles se coupent en deux points ($c < 2$), il n’y a pas de tangente commune ;
+  - quand elles se touchent ($c = 2$), il y en a une, au point de contact ;
+  - quand elles sont séparées ($c > 2$), il y en a deux.
 
   > **5.a. Démarche.** On résout $a^2 - 4a + 8 - 2c = 0$ pour $c = 4$, on en déduit $b$, puis on cherche la solution unique (double) de chaque équation d’intersection : c’est l’abscisse du point de contact.
 
-  Pour $c = 4$, le système de la question 3 devient
+  **Étape 1 : équations des tangentes communes.** Pour $c = 4$, le système de la question 3 devient
 
   $$
   \begin{cases} b = -\dfrac{a^2}{4} \\ a(a - 4) = 0 \end{cases}
@@ -106,6 +144,8 @@ correction: |
   \ \text{ou}\
   \begin{cases} a = 4 \\ b = -4 \end{cases}
   $$
+
+  **Étape 2 : points de contact.**
 
   - $a = 0$ et $b = 0$ : la tangente $D_1$ a pour équation $y = 0$.
     - Avec $\mathcal{P}$ : $x^2 = 0$, donc $x = 0$. Point de contact $O(0 \,;\, 0)$.
@@ -116,12 +156,21 @@ correction: |
 
   Vérification : $C$ est bien sur $\mathcal{P}$ ($2^2 = 4$) et $E$ sur $\mathcal{Q}_4$ ($-0 + 0 - 4 = -4$).
 
+  **Conclusion.** Les deux tangentes communes sont $D_1 : y = 0$, qui touche les paraboles en $O$ et $B$, et $D_2 : y = 4x - 4$, qui les touche en $C$ et $E$.
+
   > **5.b. Démarche.** Un quadrilatère $OCBE$ est un parallélogramme si et seulement si $\overrightarrow{OC} = \overrightarrow{EB}$. On compare les coordonnées des deux vecteurs.
 
   $$
   \overrightarrow{OC} \begin{pmatrix} 2 \\ 4 \end{pmatrix}
-  \qquad\text{et}\qquad
-  \overrightarrow{EB} \begin{pmatrix} 2 - 0 \\ 0 - (-4) \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}.
+  $$
+
+  et
+
+  $$
+  \begin{aligned}
+  & \overrightarrow{EB} \begin{pmatrix} 2 - 0 \\ 0 - (-4) \end{pmatrix} \\
+  =\ & \begin{pmatrix} 2 \\ 4 \end{pmatrix}.
+  \end{aligned}
   $$
 
   Les vecteurs sont égaux, et les points $O$, $C$, $B$ ne sont pas alignés : $OCBE$ est un parallélogramme.

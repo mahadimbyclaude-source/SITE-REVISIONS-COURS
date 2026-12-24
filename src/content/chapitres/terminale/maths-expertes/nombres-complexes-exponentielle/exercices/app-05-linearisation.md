@@ -26,35 +26,63 @@ indices:
 correction: |
   > **1. Démarche.** On élève les formules d’Euler au carré, on développe avec les identités remarquables, puis on regroupe les exponentielles conjuguées.
 
-  $$
-  \cos^2 x = \frac{\left(\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}\right)^2}{4} = \frac{\mathrm{e}^{2\mathrm{i}x} + 2 + \mathrm{e}^{-2\mathrm{i}x}}{4} = \frac{2\cos(2x) + 2}{4} = \frac{1 + \cos(2x)}{2}.
-  $$
-
-  Pour le sinus, $(2\mathrm{i})^2 = -4$ :
+  **Formule du cosinus.** On utilise $\cos x = \dfrac{\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}}{2}$ et $\mathrm{e}^{\mathrm{i}x} \times \mathrm{e}^{-\mathrm{i}x} = 1$ :
 
   $$
-  \sin^2 x = \frac{\left(\mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x}\right)^2}{-4} = \frac{\mathrm{e}^{2\mathrm{i}x} - 2 + \mathrm{e}^{-2\mathrm{i}x}}{-4} = \frac{2\cos(2x) - 2}{-4} = \frac{1 - \cos(2x)}{2}.
+  \begin{aligned}
+  \cos^2 x &= \frac{\left(\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}\right)^2}{4} \\
+  &= \frac{\mathrm{e}^{2\mathrm{i}x} + 2 + \mathrm{e}^{-2\mathrm{i}x}}{4} \\
+  &= \frac{2\cos(2x) + 2}{4} \\
+  &= \frac{1 + \cos(2x)}{2}.
+  \end{aligned}
+  $$
+
+  **Formule du sinus.** On utilise $\sin x = \dfrac{\mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x}}{2\mathrm{i}}$ et $(2\mathrm{i})^2 = -4$ :
+
+  $$
+  \begin{aligned}
+  \sin^2 x &= \frac{\left(\mathrm{e}^{\mathrm{i}x} - \mathrm{e}^{-\mathrm{i}x}\right)^2}{-4} \\
+  &= \frac{\mathrm{e}^{2\mathrm{i}x} - 2 + \mathrm{e}^{-2\mathrm{i}x}}{-4} \\
+  &= \frac{2\cos(2x) - 2}{-4} \\
+  &= \frac{1 - \cos(2x)}{2}.
+  \end{aligned}
   $$
 
   > **2. Démarche.** Même méthode avec la formule du binôme pour le cube : coefficients $1$, $3$, $3$, $1$.
 
+  **Étape 1 : formule du binôme.**
+
   $$
-  \cos^3 x = \frac{\left(\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}\right)^3}{8} = \frac{\mathrm{e}^{3\mathrm{i}x} + 3\mathrm{e}^{\mathrm{i}x} + 3\mathrm{e}^{-\mathrm{i}x} + \mathrm{e}^{-3\mathrm{i}x}}{8} = \frac{2\cos(3x) + 6\cos x}{8}.
+  \begin{aligned}
+  \cos^3 x &= \frac{\left(\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x}\right)^3}{8} \\
+  &= \frac{\mathrm{e}^{3\mathrm{i}x} + 3\mathrm{e}^{\mathrm{i}x} + 3\mathrm{e}^{-\mathrm{i}x} + \mathrm{e}^{-3\mathrm{i}x}}{8}.
+  \end{aligned}
   $$
 
-  Donc $\cos^3 x = \dfrac{1}{4}\cos(3x) + \dfrac{3}{4}\cos x$.
+  **Étape 2 : regroupement des exponentielles conjuguées.** $\mathrm{e}^{3\mathrm{i}x} + \mathrm{e}^{-3\mathrm{i}x} = 2\cos(3x)$ et $\mathrm{e}^{\mathrm{i}x} + \mathrm{e}^{-\mathrm{i}x} = 2\cos x$ :
+
+  $$
+  \cos^3 x = \frac{2\cos(3x) + 6\cos x}{8}.
+  $$
+
+  **Conclusion.** $\cos^3 x = \dfrac{1}{4}\cos(3x) + \dfrac{3}{4}\cos x$.
 
   > **3. Démarche.** Sous forme linéarisée, $f$ est une somme de fonctions $\cos(kx)$, dont on connaît des primitives.
 
-  Une primitive de $\cos(3x)$ est $\dfrac{\sin(3x)}{3}$ et une primitive de $\cos x$ est $\sin x$. Une primitive de $f$ sur $\R$ est donc
+  **Étape 1 : primitives connues.** Une primitive de $x \mapsto \cos(3x)$ est $x \mapsto \dfrac{\sin(3x)}{3}$, et une primitive de $\cos$ est $\sin$.
+
+  **Étape 2 : primitive de $f$.**
 
   $$
-  F(x) = \frac{1}{12}\sin(3x) + \frac{3}{4}\sin x.
+  \begin{aligned}
+  F(x) &= \frac{1}{4} \times \frac{\sin(3x)}{3} + \frac{3}{4}\sin x \\
+  &= \frac{1}{12}\sin(3x) + \frac{3}{4}\sin x.
+  \end{aligned}
   $$
 
-  Vérification : $F'(x) = \dfrac{3}{12}\cos(3x) + \dfrac{3}{4}\cos x = \dfrac{1}{4}\cos(3x) + \dfrac{3}{4}\cos x = \cos^3 x$.
+  **Conclusion.** $F$ est une primitive de $f$ sur $\R$.
 
-  Conclusion : $\cos^3 x = \dfrac{\cos(3x) + 3\cos x}{4}$, et $F(x) = \dfrac{1}{12}\sin(3x) + \dfrac{3}{4}\sin x$ est une primitive de $\cos^3$ sur $\R$.
+  *Vérification :* $F'(x) = \dfrac{3}{12}\cos(3x) + \dfrac{3}{4}\cos x = \dfrac{1}{4}\cos(3x) + \dfrac{3}{4}\cos x = \cos^3 x$.
 
   **À retenir.** On ne sait pas trouver directement une primitive de $\cos^n x$, mais on sait le faire pour $\cos(kx)$ : la linéarisation par les formules d’Euler transforme le premier problème en le second.
 ---

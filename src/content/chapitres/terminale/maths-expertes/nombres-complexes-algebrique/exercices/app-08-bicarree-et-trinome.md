@@ -19,24 +19,57 @@ indices:
 correction: |
   > **1. Démarche.** L’équation ne contient que $z^4 = \left(z^2\right)^2$ et $z^2$ : avec $Z = z^2$, elle devient du second degré. On résout en $Z$, puis on revient à $z$.
 
-  $Z^2 + 5Z + 4 = 0$ a pour racines évidentes $Z = -1$ et $Z = -4$ (car $1 - 5 + 4 = 0$ et le produit des racines vaut $4$).
+  **Étape 1 : équation en $Z$.** Avec $Z = z^2$, on a $z^4 = Z^2$ : l’équation devient $Z^2 + 5Z + 4 = 0$. Son discriminant est $\Delta = 25 - 16 = 9$ :
 
-  - $z^2 = -1 \iff z^2 - \mathrm{i}^2 = 0 \iff (z - \mathrm{i})(z + \mathrm{i}) = 0 \iff z = \mathrm{i}$ ou $z = -\mathrm{i}$.
-  - $z^2 = -4 \iff z^2 - (2\mathrm{i})^2 = 0 \iff z = 2\mathrm{i}$ ou $z = -2\mathrm{i}$.
+  $$
+  \begin{aligned}
+  Z_1 &= \frac{-5 - 3}{2} = -4 \\
+  Z_2 &= \frac{-5 + 3}{2} = -1
+  \end{aligned}
+  $$
 
-  L’équation a quatre solutions : $\mathrm{i}$, $-\mathrm{i}$, $2\mathrm{i}$ et $-2\mathrm{i}$.
+  **Étape 2 : retour à $z$.**
+
+  - $z^2 = -1 \iff z^2 - \mathrm{i}^2 = 0 \iff (z - \mathrm{i})(z + \mathrm{i}) = 0 \iff z = \mathrm{i} \ \text{ou}\ z = -\mathrm{i}$.
+  - $z^2 = -4 \iff z^2 - (2\mathrm{i})^2 = 0 \iff z = 2\mathrm{i} \ \text{ou}\ z = -2\mathrm{i}$.
+
+  **Conclusion.** L’équation a quatre solutions : $\mathrm{i}$, $-\mathrm{i}$, $2\mathrm{i}$ et $-2\mathrm{i}$.
 
   > **2. Démarche.** Si $z_1$ et $z_2$ sont les racines de $z^2 + bz + c$, alors $z^2 + bz + c = (z - z_1)(z - z_2) = z^2 - (z_1 + z_2)z + z_1 z_2$.
 
-  $z_1 + z_2 = 4$ et $z_1 z_2 = 2^2 + 3^2 = 13$ (produit de deux conjugués). Le trinôme cherché est $z^2 - 4z + 13$, qui a bien des coefficients réels.
+  **Étape 1 : somme et produit des racines.**
+
+  $$
+  \begin{aligned}
+  z_1 + z_2 &= (2 + 3\mathrm{i}) + (2 - 3\mathrm{i}) \\
+  &= 4 \\
+  z_1 z_2 &= (2 + 3\mathrm{i})(2 - 3\mathrm{i}) \\
+  &= 2^2 + 3^2 \\
+  &= 13
+  \end{aligned}
+  $$
+
+  **Étape 2 : trinôme.** $z^2 - (z_1 + z_2)z + z_1 z_2 = z^2 - 4z + 13$.
+
+  **Conclusion.** Le trinôme cherché est $z^2 - 4z + 13$ : ses coefficients sont bien réels.
 
   > **3. Démarche.** On peut remplacer $z$ par $3 + \mathrm{i}$ et trouver $c$, ou utiliser que les racines d’un trinôme à coefficients réels sont conjuguées. On fait le calcul direct, puis on conclut avec la somme des racines.
 
-  $(3 + \mathrm{i})^2 - 6(3 + \mathrm{i}) + c = 8 + 6\mathrm{i} - 18 - 6\mathrm{i} + c = c - 10$. Comme $3 + \mathrm{i}$ est solution, $c - 10 = 0$, donc $c = 10$.
+  **Étape 1 : valeur de $c$.** On calcule d’abord $(3 + \mathrm{i})^2 = 9 + 6\mathrm{i} - 1 = 8 + 6\mathrm{i}$. On remplace $z$ par $3 + \mathrm{i}$ :
 
-  La somme des racines vaut $-\dfrac{b}{a} = 6$, donc l’autre solution est $6 - (3 + \mathrm{i}) = 3 - \mathrm{i}$, le conjugué de $3 + \mathrm{i}$.
+  $$
+  \begin{aligned}
+  & (3 + \mathrm{i})^2 - 6(3 + \mathrm{i}) + c \\
+  =\ & 8 + 6\mathrm{i} - 18 - 6\mathrm{i} + c \\
+  =\ & c - 10.
+  \end{aligned}
+  $$
 
-  Conclusion : $c = 10$ et l’autre solution est $3 - \mathrm{i}$.
+  $3 + \mathrm{i}$ est solution, donc $c - 10 = 0$ et $c = 10$.
+
+  **Étape 2 : autre solution.** La somme des racines est $-\dfrac{b}{a} = 6$, donc l’autre solution est $6 - (3 + \mathrm{i}) = 3 - \mathrm{i}$.
+
+  **Conclusion.** $c = 10$ et l’autre solution est $3 - \mathrm{i}$, le conjugué de $3 + \mathrm{i}$.
 
   **À retenir.** Une équation bicarrée se ramène au second degré avec $Z = z^2$. Pour un trinôme à coefficients réels, connaître une racine non réelle suffit : l’autre est sa conjuguée, la somme des racines donne $-\dfrac{b}{a}$ et leur produit $\dfrac{c}{a}$.
 ---

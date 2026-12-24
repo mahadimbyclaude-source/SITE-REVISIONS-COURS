@@ -41,21 +41,46 @@ indices:
     Question 5 : sur $\interfo{2}{+\infty}$, la fonction $C$ est décroissante. Une fois passée sous $5$, la concentration y reste.
 
 correction: |
-  **1.** $C(0) = 0$ : au moment de l’injection, le médicament n’est pas encore passé dans le sang.
+  > **1. Démarche.** On remplace $t$ par $0$, puis on traduit le résultat dans la situation.
 
-  **2.** Pour tout $t \geq 0$, $40 \times 0,5t = 20t$, donc $C(t) = 40 \times (0,5t)\,\mathrm{e}^{-0,5t}$.
+  $C(0) = 20 \times 0 \times \mathrm{e}^0 = 0$.
 
-  On pose $X = 0,5t$. Quand $t$ tend vers $+\infty$, $X$ tend vers $+\infty$, et par croissances comparées $\lim\limits_{X \to +\infty} X\,\mathrm{e}^{-X} = 0$. Donc $\lim\limits_{t \to +\infty} C(t) = 40 \times 0 = 0$.
+  **Conclusion.** Au moment de l’injection, la concentration est nulle : le médicament n’est pas encore passé dans le sang.
 
-  À long terme, le médicament est éliminé : sa concentration se rapproche de $0$. L’axe des abscisses est asymptote horizontale à la courbe.
+  > **2. Démarche.** En $+\infty$, forme « $\infty \times 0$ ». On fait apparaître $X\,\mathrm{e}^{-X}$ avec $X = 0{,}5t$, dont la limite est connue par croissances comparées.
 
-  **3.** $C$ est dérivable sur $\interfo{0}{+\infty}$ comme produit de fonctions dérivables. Avec $u(t) = 20t$, $u'(t) = 20$, $v(t) = \mathrm{e}^{-0,5t}$ et $v'(t) = -0,5\,\mathrm{e}^{-0,5t}$ :
+  **Étape 1 : réécriture.** $40 \times 0{,}5t = 20t$, donc $C(t) = 40 \times (0{,}5t)\,\mathrm{e}^{-0{,}5t}$.
+
+  **Étape 2 : limite.** On pose $X = 0{,}5t$. Quand $t$ tend vers $+\infty$, $X$ aussi, et $X\,\mathrm{e}^{-X} = \dfrac{X}{\mathrm{e}^X}$ tend vers $0$ par croissances comparées.
+
+  **Conclusion.** $\lim\limits_{t \to +\infty} C(t) = 40 \times 0 = 0$. À long terme, le médicament est éliminé. Graphiquement, l’axe des abscisses est asymptote horizontale à la courbe.
+
+  > **3. Démarche.** On dérive un produit. La dérivée de $\mathrm{e}^{-0{,}5t}$ est $-0{,}5\,\mathrm{e}^{-0{,}5t}$. On factorise ensuite par l’exponentielle.
+
+  **Étape 1 : fonctions et dérivées.**
 
   $$
-  C'(t) = 20\,\mathrm{e}^{-0,5t} + 20t \times \left(-0,5\,\mathrm{e}^{-0,5t}\right) = (20 - 10t)\,\mathrm{e}^{-0,5t} = 10(2 - t)\,\mathrm{e}^{-0,5t}.
+  \begin{aligned}
+  u(t) &= 20t, & u'(t) &= 20 \\
+  v(t) &= \mathrm{e}^{-0{,}5t}, & v'(t) &= -0{,}5\,\mathrm{e}^{-0{,}5t}
+  \end{aligned}
   $$
 
-  **4.** Comme $\mathrm{e}^{-0,5t} > 0$, $C'(t)$ a le signe de $2 - t$ : positif sur $\interfo{0}{2}$, nul en $2$, négatif sur $\interoo{2}{+\infty}$. De plus $C(2) = 40\,\mathrm{e}^{-1} = \dfrac{40}{\mathrm{e}} \approx 14,7$.
+  **Étape 2 : calcul.**
+
+  $$
+  \begin{aligned}
+  C'(t) &= 20\,\mathrm{e}^{-0{,}5t} + 20t \times \left(-0{,}5\,\mathrm{e}^{-0{,}5t}\right) \\
+  &= (20 - 10t)\,\mathrm{e}^{-0{,}5t} \\
+  &= 10(2 - t)\,\mathrm{e}^{-0{,}5t}.
+  \end{aligned}
+  $$
+
+  > **4. Démarche.** L’exponentielle est toujours positive : le signe de $C'(t)$ est celui de $2 - t$.
+
+  **Étape 1 : signe.** $C'(t) > 0$ si $t < 2$, $C'(2) = 0$, et $C'(t) < 0$ si $t > 2$.
+
+  **Étape 2 : maximum.** $C(2) = 20 \times 2 \times \mathrm{e}^{-0{,}5 \times 2} = 40\,\mathrm{e}^{-1} = \dfrac{40}{\mathrm{e}} \approx 14{,}7$.
 
   $$
   \begin{array}{|c|ccccc|}
@@ -71,11 +96,17 @@ correction: |
   \end{array}
   $$
 
-  La concentration est maximale $2$ heures après l’injection, et vaut alors $\dfrac{40}{\mathrm{e}} \approx 14,7\,\text{mg/L}$.
+  **Conclusion.** La concentration est maximale $2$ heures après l’injection. Elle vaut alors environ $14{,}7\,\text{mg/L}$.
 
-  **5.** Le programme part de $t = 2$, où $C(2) \approx 14,7 \geq 5$, et avance par pas de $0,01$ heure tant que $C(t) \geq 5$. Il affiche le premier instant (au centième près) après le pic où la concentration passe sous $5\,\text{mg/L}$.
+  > **5. Démarche.** On traduit la condition de la boucle, puis on utilise les variations de $C$ pour interpréter l’arrêt.
 
-  On part de $t = 2$ car, avant le pic, la concentration est aussi inférieure à $5$ pendant un court moment (juste après l’injection) : en partant de $0$, la boucle s’arrêterait tout de suite. Sur $\interfo{2}{+\infty}$, $C$ est décroissante, donc une fois sous $5$, la concentration y reste.
+  **Étape 1 : ce que fait le programme.** Il part de $t = 2$ et avance de $0{,}01$ heure tant que $C(t) \geq 5$. Il affiche donc le premier instant (au centième) après le pic où la concentration passe sous $5\,\text{mg/L}$.
 
-  On a $C(6,52) \approx 5,006 \geq 5$ et $C(6,53) \approx 4,989 < 5$. Le médicament cesse d’être efficace entre $6,52$ et $6,53$ heures après l’injection, soit environ $6$ h $31$ min.
+  **Étape 2 : pourquoi partir de $2$ ?** Juste après l’injection, la concentration est encore inférieure à $5$ : en partant de $t = 0$, la boucle s’arrêterait tout de suite. À partir de $t = 2$, $C$ est décroissante : une fois passée sous $5$, elle y reste.
+
+  **Étape 3 : résultat.** $C(6{,}52) \approx 5{,}006 \geq 5$ et $C(6{,}53) \approx 4{,}989 < 5$. De plus, $0{,}52 \times 60 \approx 31$ minutes.
+
+  **Conclusion.** Le médicament cesse d’être efficace environ $6$ h $31$ min après l’injection : il faut prévoir une nouvelle dose avant ce moment.
+
+  **À retenir.** Les croissances comparées expliquent la forme de la courbe : la concentration monte tant que $t$ est petit, puis l’exponentielle décroissante l’emporte.
 ---

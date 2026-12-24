@@ -26,27 +26,65 @@ indices:
 correction: |
   > **1. Démarche.** On écrit $\overrightarrow{AM}$ comme combinaison des trois arêtes issues de $A$ ; les coefficients sont les coordonnées.
 
-  $A(0\,;\,0\,;\,0)$, $B(1\,;\,0\,;\,0)$, $C(1\,;\,1\,;\,0)$, $D(0\,;\,1\,;\,0)$, $E(0\,;\,0\,;\,1)$, $F(1\,;\,0\,;\,1)$, $G(1\,;\,1\,;\,1)$, $H(0\,;\,1\,;\,1)$. Par exemple $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$, d’où $C(1\,;\,1\,;\,0)$.
+  **Étape 1 : un exemple.** $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD} = 1\,\overrightarrow{AB} + 1\,\overrightarrow{AD} + 0\,\overrightarrow{AE}$, donc $C(1\,;\,1\,;\,0)$. De même, $\overrightarrow{AG} = \overrightarrow{AB} + \overrightarrow{AD} + \overrightarrow{AE}$ donne $G(1\,;\,1\,;\,1)$.
+
+  **Étape 2 : tous les sommets.**
+
+  | Face du bas | Face du haut |
+  | --- | --- |
+  | $A(0\,;\,0\,;\,0)$ | $E(0\,;\,0\,;\,1)$ |
+  | $B(1\,;\,0\,;\,0)$ | $F(1\,;\,0\,;\,1)$ |
+  | $C(1\,;\,1\,;\,0)$ | $G(1\,;\,1\,;\,1)$ |
+  | $D(0\,;\,1\,;\,0)$ | $H(0\,;\,1\,;\,1)$ |
+
+  *Remarque :* un sommet du haut a les mêmes deux premières coordonnées que le sommet situé en dessous de lui.
 
   > **2. Démarche.** Chaque point est le milieu d’un segment dont on connaît les extrémités : on fait la moyenne des coordonnées.
 
-  1. $I$ milieu de $[EG]$ : $I\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,1\right)$.
-  2. $J$ milieu de $[BG]$ : $J\left(1\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
-  3. $K$ milieu de $[CD]$ : $K\left(\dfrac{1}{2}\,;\,1\,;\,0\right)$.
-  4. $\Omega$ milieu de $[AG]$ : $\Omega\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+  **2.a.** $I$ est le milieu de la diagonale $[EG]$, avec $E(0\,;\,0\,;\,1)$ et $G(1\,;\,1\,;\,1)$ :
+
+  $$
+  I\left(\frac{0 + 1}{2}\,;\,\frac{0 + 1}{2}\,;\,\frac{1 + 1}{2}\right), \qquad \text{soit } I\left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,1\right).
+  $$
+
+  **2.b.** $J$ est le milieu de la diagonale $[BG]$, avec $B(1\,;\,0\,;\,0)$ et $G(1\,;\,1\,;\,1)$ : $J\left(1\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+
+  **2.c.** $K$ est le milieu de $[CD]$, avec $C(1\,;\,1\,;\,0)$ et $D(0\,;\,1\,;\,0)$ : $K\left(\dfrac{1}{2}\,;\,1\,;\,0\right)$.
+
+  **2.d.** $\Omega$ est le milieu de $[AG]$, avec $A(0\,;\,0\,;\,0)$ et $G(1\,;\,1\,;\,1)$ : $\Omega\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
 
   > **3. Démarche.** Coordonnées « extrémité moins origine », puis formule de la norme (le repère est orthonormé).
 
-  $\overrightarrow{IJ}\left(1 - \dfrac{1}{2}\,;\,\dfrac{1}{2} - \dfrac{1}{2}\,;\,\dfrac{1}{2} - 1\right)$, soit $\overrightarrow{IJ}\left(\dfrac{1}{2}\,;\,0\,;\,-\dfrac{1}{2}\right)$. Donc
+  **Étape 1 : coordonnées du vecteur.**
 
   $$
-  IJ = \sqrt{\frac{1}{4} + 0 + \frac{1}{4}} = \sqrt{\frac{1}{2}} = \frac{\sqrt{2}}{2}.
+  \overrightarrow{IJ}\left(1 - \frac{1}{2}\,;\,\frac{1}{2} - \frac{1}{2}\,;\,\frac{1}{2} - 1\right), \qquad \text{soit } \overrightarrow{IJ}\left(\frac{1}{2}\,;\,0\,;\,-\frac{1}{2}\right).
+  $$
+
+  **Étape 2 : longueur.** Le repère est orthonormé :
+
+  $$
+  \begin{aligned}
+  IJ &= \sqrt{\left(\frac{1}{2}\right)^2 + 0^2 + \left(-\frac{1}{2}\right)^2} \\
+  &= \sqrt{\frac{1}{4} + \frac{1}{4}} \\
+  &= \sqrt{\frac{1}{2}} \\
+  &= \frac{\sqrt{2}}{2}.
+  \end{aligned}
   $$
 
   > **4. Démarche.** On calcule le milieu de chaque segment et on vérifie qu’on retrouve les coordonnées de $\Omega$.
 
-  - Milieu de $[EC]$ : $\left(\dfrac{0 + 1}{2}\,;\,\dfrac{0 + 1}{2}\,;\,\dfrac{1 + 0}{2}\right) = \left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ : c’est $\Omega$.
-  - $K'$ est le milieu de $[AC]$ : $K'\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$. Le milieu de $[IK']$ est $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ : c’est encore $\Omega$.
+  **Étape 1 : milieu de $[EC]$.** Avec $E(0\,;\,0\,;\,1)$ et $C(1\,;\,1\,;\,0)$ :
+
+  $$
+  \left(\frac{0 + 1}{2}\,;\,\frac{0 + 1}{2}\,;\,\frac{1 + 0}{2}\right) = \left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,\frac{1}{2}\right).
+  $$
+
+  Ce sont les coordonnées de $\Omega$.
+
+  **Étape 2 : milieu de $[IK']$.** $K'$ est le milieu de $[AC]$, donc $K'\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$. Avec $I\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,1\right)$, le milieu de $[IK']$ a pour coordonnées $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+
+  **Conclusion.** $\Omega$ est le milieu de $[EC]$ et de $[IK']$.
 
   **À retenir.** Dans le repère $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ d’un cube, les coordonnées des sommets sont des $0$ et des $1$. Les milieux et les centres de faces s’obtiennent en faisant la moyenne des coordonnées, et les longueurs avec $\sqrt{x^2 + y^2 + z^2}$ car le repère est orthonormé.
 ---

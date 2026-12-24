@@ -52,51 +52,80 @@ correction: |
 
   > **3. Démarche.** Vecteurs directeurs non colinéaires (donc pas parallèles), puis système d’intersection sans solution (donc pas sécantes).
 
-  $\vec{d_a}(0\,;\,1\,;\,a)$ et $\vec{d_{a'}}(0\,;\,1\,;\,a')$ ne sont pas colinéaires : leurs deuxièmes coordonnées sont égales à $1$, donc s’ils étaient colinéaires ils seraient égaux, et l’on aurait $a = a'$. Les droites ne sont pas parallèles.
+  **Étape 1 : les droites ne sont pas parallèles.** Leurs vecteurs directeurs sont $\vec{d_a}(0\,;\,1\,;\,a)$ et $\vec{d_{a'}}(0\,;\,1\,;\,a')$. Leurs deuxièmes coordonnées sont égales à $1$. S’ils étaient colinéaires, ils seraient donc égaux, et on aurait $a = a'$ : c’est faux.
 
-  Un point commun s’écrirait $(a\,;\,t\,;\,at)$ et $(a'\,;\,t'\,;\,a't')$ ; en égalant les abscisses, le système d’intersection contient l’équation $a = a'$, qui est fausse puisque $a \neq a'$. Le système n’a pas de solution : les droites ne sont pas sécantes. Deux droites coplanaires sont parallèles ou sécantes : $D_a$ et $D_{a'}$ ne sont donc pas coplanaires.
+  **Étape 2 : les droites ne sont pas sécantes.** Un point commun s’écrirait $(a\,;\,t\,;\,at)$ et $(a'\,;\,t'\,;\,a't')$, avec
+
+  $$
+  \begin{cases} a = a' \\ t = t' \\ at = a't' \end{cases}
+  $$
+
+  La première équation est fausse, donc ce système n’a pas de solution.
+
+  **Conclusion.** Deux droites coplanaires sont parallèles ou sécantes. $D_a$ et $D_{a'}$ ne sont ni l’un ni l’autre : elles ne sont pas coplanaires.
 
   > **4. Démarche.** Chaque droite $\Delta_b$ rencontre toutes les droites $D_a$ (question 2) : il y en a une pour chaque réel $b$.
 
-  D’après la question 3, $D_0$, $D_1$ et $D_2$ sont deux à deux non coplanaires. D’après la question 2, pour tout réel $b$, la droite $\Delta_b$ rencontre $D_0$ en $(0\,;\,b\,;\,0)$, $D_1$ en $(1\,;\,b\,;\,b)$ et $D_2$ en $(2\,;\,b\,;\,2b)$. Les droites $\Delta_b$ sont deux à deux distinctes (elles ne contiennent pas le même point de $D_0$) : il y en a une infinité. La surface $\mathcal{S}$ est engendrée par une droite qui glisse en s’appuyant sur $D_0$, $D_1$ et $D_2$.
+  **Étape 1 : les trois droites.** D’après la question 3, $D_0$, $D_1$ et $D_2$ sont deux à deux non coplanaires.
+
+  **Étape 2 : des droites qui les rencontrent toutes.** D’après la question 2, pour tout réel $b$, la droite $\Delta_b$ rencontre :
+
+  - $D_0$ en $(0\,;\,b\,;\,0)$ ;
+  - $D_1$ en $(1\,;\,b\,;\,b)$ ;
+  - $D_2$ en $(2\,;\,b\,;\,2b)$.
+
+  **Étape 3 : il y en a une infinité.** Si $b \neq b'$, les droites $\Delta_b$ et $\Delta_{b'}$ ne coupent pas $D_0$ au même point : elles sont distinctes.
+
+  **Conclusion.** Il existe une infinité de droites qui rencontrent à la fois $D_0$, $D_1$ et $D_2$. La surface $\mathcal{S}$ est engendrée par une droite qui glisse en s’appuyant sur ces trois droites.
 
   > **5. Démarche.** On écrit un point quelconque de $d$ et on traduit l’équation $z = xy$, en développant le produit.
 
   Un point de $d$ s’écrit $M(x_0 + \alpha t\,;\,y_0 + \beta t\,;\,x_0y_0 + \gamma t)$, $t \in \R$. Il est dans $\mathcal{S}$ si et seulement si
 
   $$
-  x_0y_0 + \gamma t = (x_0 + \alpha t)(y_0 + \beta t) = x_0y_0 + \left(\alpha y_0 + \beta x_0\right)t + \alpha\beta\,t^2,
+  \begin{aligned}
+  x_0y_0 + \gamma t &= (x_0 + \alpha t)(y_0 + \beta t) \\
+  &= x_0y_0 + \left(\alpha y_0 + \beta x_0\right)t + \alpha\beta\,t^2,
+  \end{aligned}
   $$
 
   c’est-à-dire $\alpha\beta\,t^2 + \left(\alpha y_0 + \beta x_0 - \gamma\right)t = 0$. La droite $d$ est incluse dans $\mathcal{S}$ si et seulement si cette égalité est vraie pour tout réel $t$.
 
   > **6. Démarche.** On pose $A = \alpha\beta$ et $B = \alpha y_0 + \beta x_0 - \gamma$ : l’égalité $At^2 + Bt = 0$ pour $t = 1$ et $t = -1$ donne $A + B = 0$ et $A - B = 0$.
 
-  Si l’égalité est vraie pour tout $t$, elle l’est pour $t = 1$ et $t = -1$. En additionnant les deux équations ($L_1 \leftarrow L_1 + L_2$) :
+  **Étape 1 : choisir deux valeurs de $t$.** Si l’égalité est vraie pour tout $t$, elle l’est pour $t = 1$ et $t = -1$. En additionnant les deux équations ($L_1 \leftarrow L_1 + L_2$) :
 
   $$
-  \begin{cases} A + B = 0 \\ A - B = 0 \end{cases}
-  \iff
-  \begin{cases} 2A = 0 \\ A - B = 0 \end{cases}
-  \iff
-  \begin{cases} A = 0 \\ B = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} A + B = 0 \\ A - B = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} 2A = 0 \\ A - B = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} A = 0 \\ B = 0 \end{cases}
+  \end{aligned}
   $$
 
-  Réciproquement, si $A = B = 0$, l’égalité est vraie pour tout $t$. Donc $d \subset \mathcal{S}$ si et seulement si $\alpha\beta = 0$ et $\gamma = \alpha y_0 + \beta x_0$.
+  **Étape 2 : réciproque.** Réciproquement, si $A = B = 0$, l’égalité est vraie pour tout $t$. Donc $d \subset \mathcal{S}$ si et seulement si $\alpha\beta = 0$ et $\gamma = \alpha y_0 + \beta x_0$.
 
   > **7. Démarche.** $\alpha\beta = 0$ laisse deux cas ; dans chacun, le vecteur directeur est déterminé à un coefficient près, donc la droite est unique.
+
+  **Étape 1 : les deux cas.**
 
   - Si $\alpha = 0$ : $\gamma = \beta x_0$ et $\vec{w} = \beta\,(0\,;\,1\,;\,x_0)$, avec $\beta \neq 0$ car $\vec{w} \neq \vec{0}$. La droite passe par $P$ et est dirigée par $(0\,;\,1\,;\,x_0)$ : c’est $D_{x_0}$.
   - Si $\beta = 0$ : $\gamma = \alpha y_0$ et $\vec{w} = \alpha\,(1\,;\,0\,;\,y_0)$, avec $\alpha \neq 0$. C’est la droite passant par $P$ dirigée par $(1\,;\,0\,;\,y_0)$ : c’est $\Delta_{y_0}$.
 
-  Ces deux droites sont distinctes, puisque leurs vecteurs directeurs ne sont pas colinéaires. Par chaque point $P$ de $\mathcal{S}$ passent donc exactement deux droites incluses dans $\mathcal{S}$ : $D_{x_0}$ et $\Delta_{y_0}$, l’une de chaque famille.
+  **Conclusion.** Ces deux droites sont distinctes, puisque leurs vecteurs directeurs ne sont pas colinéaires. Par chaque point $P$ de $\mathcal{S}$ passent donc exactement deux droites incluses dans $\mathcal{S}$ : $D_{x_0}$ et $\Delta_{y_0}$, l’une de chaque famille.
 
   > **8. Démarche.** On vérifie que $P$ est sur $\mathcal{S}$, puis on applique la question 7 avec $x_0 = 2$ et $y_0 = -3$.
 
   $2 \times (-3) = -6$ : $P \in \mathcal{S}$. Les deux droites sont $D_2$ et $\Delta_{-3}$ :
 
   $$
-  D_2 : \begin{cases} x = 2 \\ y = t \\ z = 2t \end{cases} \ (t \in \R) \qquad \text{et} \qquad \Delta_{-3} : \begin{cases} x = s \\ y = -3 \\ z = -3s \end{cases} \ (s \in \R).
+  D_2 : \begin{cases} x = 2 \\ y = t \\ z = 2t \end{cases} \ (t \in \R)
+  $$
+
+  et
+
+  $$
+  \Delta_{-3} : \begin{cases} x = s \\ y = -3 \\ z = -3s \end{cases} \ (s \in \R).
   $$
 
   On retrouve $P$ pour $t = -3$ et pour $s = 2$.

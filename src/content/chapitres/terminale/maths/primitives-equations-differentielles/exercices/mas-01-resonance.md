@@ -47,7 +47,10 @@ correction: |
   Si $y(x) = k\,\mathrm{e}^{bx}$, alors $y'(x) = kb\,\mathrm{e}^{bx}$, et $y$ est solution de $(E_b)$ si et seulement si, pour tout réel $x$ :
 
   $$
-  kb\,\mathrm{e}^{bx} = ak\,\mathrm{e}^{bx} + \mathrm{e}^{bx} \iff k(b - a) = 1,
+  \begin{aligned}
+  & kb\,\mathrm{e}^{bx} = ak\,\mathrm{e}^{bx} + \mathrm{e}^{bx} \\
+  \iff\ & k(b - a) = 1,
+  \end{aligned}
   $$
 
   en divisant par $\mathrm{e}^{bx} > 0$. Comme $b \neq a$ : $k = \dfrac{1}{b - a}$.
@@ -72,34 +75,62 @@ correction: |
 
   > **4. Démarche.** Même calcul qu’à la question 1, avec $b = a$ : l’identification mène à une égalité impossible.
 
-  Si $y(x) = k\,\mathrm{e}^{ax}$, alors $y'(x) - ay(x) = ak\,\mathrm{e}^{ax} - ak\,\mathrm{e}^{ax} = 0$. Pour être solution, il faudrait $0 = \mathrm{e}^{ax}$ pour tout $x$, ce qui est impossible car $\mathrm{e}^{ax} > 0$. Les fonctions $k\,\mathrm{e}^{ax}$ sont toutes solutions de l’équation sans second membre : elles ne peuvent pas « produire » le second membre $\mathrm{e}^{ax}$.
+  **Étape 1 : calcul de $y' - ay$.** Si $y(x) = k\,\mathrm{e}^{ax}$, alors $y'(x) = ak\,\mathrm{e}^{ax}$, donc
+
+  $$
+  \begin{aligned}
+  y'(x) - ay(x) &= ak\,\mathrm{e}^{ax} - ak\,\mathrm{e}^{ax} \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Étape 2 : comparaison avec le second membre.** Pour que $y$ soit solution, il faudrait $0 = \mathrm{e}^{ax}$ pour tout $x$. C’est impossible, car une exponentielle est strictement positive.
+
+  **Conclusion.** Aucune fonction $x \mapsto k\,\mathrm{e}^{ax}$ n’est solution. Ces fonctions sont toutes solutions de l’équation sans second membre $y' = ay$ : elles ne peuvent pas « produire » le second membre $\mathrm{e}^{ax}$.
 
   > **5. Démarche.** On dérive le produit $z = y \times \mathrm{e}^{-ax}$ et on fait apparaître $y' - ay$.
 
-  $z$ est dérivable comme produit de fonctions dérivables, et :
+  **Étape 1 : dérivée de $z$.** $z(x) = y(x)\,\mathrm{e}^{-ax}$ est un produit de fonctions dérivables :
 
   $$
-  z'(x) = y'(x)\,\mathrm{e}^{-ax} - a\,y(x)\,\mathrm{e}^{-ax} = \big(y'(x) - a\,y(x)\big)\,\mathrm{e}^{-ax}.
+  \begin{aligned}
+  z'(x) &= y'(x)\,\mathrm{e}^{-ax} - a\,y(x)\,\mathrm{e}^{-ax} \\
+  &= \big(y'(x) - a\,y(x)\big)\,\mathrm{e}^{-ax}.
+  \end{aligned}
   $$
 
-  Donc $z'(x) = 1 \iff y'(x) - a\,y(x) = \mathrm{e}^{ax}$, en multipliant ou en divisant par $\mathrm{e}^{-ax} > 0$. Ainsi, $y$ est solution de $(E_a)$ si et seulement si $z'(x) = 1$ pour tout réel $x$.
+  **Étape 2 : équivalence.** On multiplie par $\mathrm{e}^{ax}$, qui n’est jamais nul :
+
+  $$
+  \begin{aligned}
+  & z'(x) = 1 \\
+  \iff\ & \big(y'(x) - a\,y(x)\big)\,\mathrm{e}^{-ax} = 1 \\
+  \iff\ & y'(x) - a\,y(x) = \mathrm{e}^{ax}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $y$ est solution de $(E_a)$ si et seulement si $z'(x) = 1$ pour tout réel $x$.
 
   > **6. Démarche.** Les fonctions de dérivée $1$ sont les primitives de la fonction constante $1$ ; on revient ensuite à $y = z\,\mathrm{e}^{ax}$.
 
-  $z' = 1$ sur $\R$ si et seulement si $z(x) = x + C$, avec $C \in \R$ (deux primitives diffèrent d’une constante). Comme $y(x) = z(x)\,\mathrm{e}^{ax}$, les solutions de $(E_a)$ sont les fonctions :
+  **Étape 1 : trouver $z$, puis $y$.** $z' = 1$ sur $\R$ si et seulement si $z(x) = x + C$, avec $C \in \R$ (deux primitives diffèrent d’une constante). Comme $y(x) = z(x)\,\mathrm{e}^{ax}$, les solutions de $(E_a)$ sont les fonctions :
 
   $$
   x \mapsto (x + C)\,\mathrm{e}^{ax}, \qquad C \in \R.
   $$
 
-  Celle qui s’annule en $0$ correspond à $C = 0$ : c’est $x \mapsto x\,\mathrm{e}^{ax}$. C’est exactement la limite obtenue à la question 3 : la solution du cas « résonant » est la limite des solutions des cas voisins. Le facteur $x$ qui apparaît vient de la dérivée de $t \mapsto \mathrm{e}^{tx}$.
+  **Étape 2 : la solution qui s’annule en $0$.** Celle qui s’annule en $0$ correspond à $C = 0$ : c’est $x \mapsto x\,\mathrm{e}^{ax}$. C’est exactement la limite obtenue à la question 3 : la solution du cas « résonant » est la limite des solutions des cas voisins. Le facteur $x$ qui apparaît vient de la dérivée de $t \mapsto \mathrm{e}^{tx}$.
 
   > **7. Démarche.** Avec $a = -1$, on pose $z(x) = y(x)\,\mathrm{e}^{x}$ : le calcul de la question 5 donne $z' = 2x$.
 
   Pour $y$ dérivable, on pose $z(x) = y(x)\,\mathrm{e}^{x}$. Alors $z'(x) = \big(y'(x) + y(x)\big)\,\mathrm{e}^{x}$, donc :
 
   $$
-  y' = -y + 2x\,\mathrm{e}^{-x} \iff y' + y = 2x\,\mathrm{e}^{-x} \iff z'(x) = 2x \text{ pour tout } x.
+  \begin{aligned}
+  & y' = -y + 2x\,\mathrm{e}^{-x} \\
+  \iff\ & y' + y = 2x\,\mathrm{e}^{-x} \\
+  \iff\ & z'(x) = 2x \text{ pour tout } x.
+  \end{aligned}
   $$
 
   Donc $z(x) = x^2 + C$ et $y(x) = (x^2 + C)\,\mathrm{e}^{-x}$. La condition $y(0) = 1$ donne $C = 1$ : $f(x) = (x^2 + 1)\,\mathrm{e}^{-x}$.
@@ -112,32 +143,64 @@ correction: |
 
   > **9. Démarche.** $f$ vérifie l’équation, donc $f' = -f + 2x\,\mathrm{e}^{-x}$ : on remplace et on reconnaît une identité remarquable.
 
+  **Étape 1 : dérivée.**
+
   $$
-  f'(x) = -(x^2 + 1)\,\mathrm{e}^{-x} + 2x\,\mathrm{e}^{-x} = -(x^2 - 2x + 1)\,\mathrm{e}^{-x} = -(x - 1)^2\,\mathrm{e}^{-x}.
+  \begin{aligned}
+  f'(x) &= -(x^2 + 1)\,\mathrm{e}^{-x} + 2x\,\mathrm{e}^{-x} \\
+  &= -(x^2 - 2x + 1)\,\mathrm{e}^{-x} \\
+  &= -(x - 1)^2\,\mathrm{e}^{-x}.
+  \end{aligned}
   $$
 
-  Pour tout réel $x$, $f'(x) \leq 0$, avec égalité seulement en $x = 1$. Donc $f$ est strictement décroissante sur $\R$, de $+\infty$ à $0$.
+  **Étape 2 : variations.** Pour tout réel $x$, $f'(x) \leq 0$, avec égalité seulement en $x = 1$. Donc $f$ est strictement décroissante sur $\R$, de $+\infty$ à $0$.
 
   | $x$ | $-\infty$ | | $1$ | | $+\infty$ |
   | --- | --- | --- | --- | --- | --- |
   | $f'(x)$ | | $-$ | $0$ | $-$ | |
   | $f$ | $+\infty$ | $\searrow$ | $\dfrac{2}{\mathrm{e}}$ | $\searrow$ | $0$ |
 
-  Au point d’abscisse $1$, la tangente est horizontale ($f'(1) = 0$), mais $f$ n’y a **pas** d’extremum : la dérivée s’annule sans changer de signe.
+  **Conclusion.** Au point d’abscisse $1$, la tangente est horizontale ($f'(1) = 0$), mais $f$ n’y a **pas** d’extremum : la dérivée s’annule sans changer de signe.
 
   > **10. Démarche.** On dérive $f'(x) = -(x - 1)^2\,\mathrm{e}^{-x}$ comme un produit, on factorise par $(x - 1)\,\mathrm{e}^{-x}$, puis on étudie le signe.
 
-  $$
-  f''(x) = -2(x - 1)\,\mathrm{e}^{-x} + (x - 1)^2\,\mathrm{e}^{-x} = (x - 1)(x - 1 - 2)\,\mathrm{e}^{-x} = (x - 1)(x - 3)\,\mathrm{e}^{-x}.
-  $$
-
-  Comme $\mathrm{e}^{-x} > 0$, $f''(x)$ a le signe du trinôme $(x - 1)(x - 3)$ : positif à l’extérieur des racines, négatif entre elles. Donc $f$ est convexe sur $\interof{-\infty}{1}$, concave sur $\interff{1}{3}$ et convexe sur $\interfo{3}{+\infty}$. $f''$ s’annule en changeant de signe en $1$ et en $3$ : la courbe a deux points d’inflexion, d’abscisses $1$ et $3$. En $1$, la tangente horizontale traverse la courbe, ce qui explique la question 9.
-
-  Au point d’abscisse $3$ : $f(3) = 10\,\mathrm{e}^{-3}$ et $f'(3) = -4\,\mathrm{e}^{-3}$. La tangente a pour équation $y = -4\,\mathrm{e}^{-3}(x - 3) + 10\,\mathrm{e}^{-3}$, soit :
+  **Étape 1 : dérivée seconde.** On dérive le produit $f'(x) = -(x - 1)^2\,\mathrm{e}^{-x}$, puis on factorise :
 
   $$
-  y = \mathrm{e}^{-3}(22 - 4x).
+  \begin{aligned}
+  f''(x) &= -2(x - 1)\,\mathrm{e}^{-x} + (x - 1)^2\,\mathrm{e}^{-x} \\
+  &= (x - 1)(x - 1 - 2)\,\mathrm{e}^{-x} \\
+  &= (x - 1)(x - 3)\,\mathrm{e}^{-x}.
+  \end{aligned}
   $$
+
+  **Étape 2 : signe et convexité.** Comme $\mathrm{e}^{-x} > 0$, $f''(x)$ a le signe du trinôme $(x - 1)(x - 3)$, positif à l’extérieur de ses racines $1$ et $3$ :
+
+  $$
+  \begin{array}{|c|ccccccc|}
+  \hline
+  x & -\infty & & 1 & & 3 & & +\infty \\
+  \hline
+  f''(x) & & + & 0 & - & 0 & + & \\
+  \hline
+  f & & \text{convexe} & & \text{concave} & & \text{convexe} & \\
+  \hline
+  \end{array}
+  $$
+
+  **Étape 3 : points d’inflexion.** $f''$ s’annule en changeant de signe en $1$ et en $3$ : la courbe a deux points d’inflexion, d’abscisses $1$ et $3$. En $1$, la tangente horizontale traverse la courbe, ce qui explique la question 9.
+
+  **Étape 4 : tangente au point d’abscisse $3$.** On a $f(3) = 10\,\mathrm{e}^{-3}$ et $f'(3) = -(3 - 1)^2\,\mathrm{e}^{-3} = -4\,\mathrm{e}^{-3}$. L’équation est
+
+  $$
+  \begin{aligned}
+  y &= -4\,\mathrm{e}^{-3}(x - 3) + 10\,\mathrm{e}^{-3} \\
+  &= \mathrm{e}^{-3}(-4x + 12 + 10) \\
+  &= \mathrm{e}^{-3}(22 - 4x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $f$ est convexe sur $\interof{-\infty}{1}$, concave sur $\interff{1}{3}$ et convexe sur $\interfo{3}{+\infty}$. La tangente au point d’inflexion d’abscisse $3$ a pour équation $y = \mathrm{e}^{-3}(22 - 4x)$.
 
   **À retenir.** Pour résoudre $y' = ay + g(x)$ quand la forme habituelle échoue, on pose $z = y\,\mathrm{e}^{-ax}$ : l’équation devient $z' = g(x)\,\mathrm{e}^{-ax}$, et il suffit de trouver une primitive. Quand une fonction vérifie une équation différentielle, on lit sa dérivée directement dans l’équation, sans dériver son expression.
 ---

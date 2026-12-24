@@ -25,19 +25,63 @@ indices:
 correction: |
   > **1. Démarche.** Deux épreuves indépendantes : on construit l’arbre (urne $U_1$, puis urne $U_2$), et on multiplie les probabilités le long des chemins.
 
-  1. Premier niveau : $R$ avec $\dfrac{3}{5}$, $N$ avec $\dfrac{2}{5}$. Second niveau, depuis chaque nœud : $R$ avec $\dfrac{1}{5}$, $N$ avec $\dfrac{4}{5}$ (le résultat du premier tirage ne change pas le second).
-  2. $P(R\,;\,R) = \dfrac{3}{5} \times \dfrac{1}{5} = \dfrac{3}{25}$.
-  3. $P(R\,;\,R) + P(N\,;\,N) = \dfrac{3}{25} + \dfrac{2}{5} \times \dfrac{4}{5} = \dfrac{3}{25} + \dfrac{8}{25} = \dfrac{11}{25}$.
-  4. $1 - P(N\,;\,N) = 1 - \dfrac{8}{25} = \dfrac{17}{25}$.
+  **1.a.** Le résultat du premier tirage ne change pas le second : les branches du second niveau portent toujours $\dfrac{1}{5}$ (rouge) et $\dfrac{4}{5}$ (noire).
+
+  $$
+  \begin{array}{ccccc}
+   & & & \overset{\frac{1}{5}}{\nearrow} & R \\
+   & & R & & \\
+   & \overset{\frac{3}{5}}{\nearrow} & & \underset{\frac{4}{5}}{\searrow} & N \\
+  \bullet & & & & \\
+   & \underset{\frac{2}{5}}{\searrow} & & \overset{\frac{1}{5}}{\nearrow} & R \\
+   & & N & & \\
+   & & & \underset{\frac{4}{5}}{\searrow} & N \\
+  \end{array}
+  $$
+
+  **1.b.** On multiplie le long du chemin : $P(R\,;\,R) = \dfrac{3}{5} \times \dfrac{1}{5} = \dfrac{3}{25}$.
+
+  **1.c.** Deux chemins conviennent, deux rouges ou deux noires :
+
+  $$
+  \begin{aligned}
+  P(R\,;\,R) + P(N\,;\,N) &= \frac{3}{25} + \frac{2}{5} \times \frac{4}{5} \\
+  &= \frac{3}{25} + \frac{8}{25} \\
+  &= \frac{11}{25}.
+  \end{aligned}
+  $$
+
+  **1.d.** Le contraire de « au moins une rouge » est « deux noires » :
+
+  $$
+  1 - P(N\,;\,N) = 1 - \frac{8}{25} = \frac{17}{25}.
+  $$
 
   > **2. Démarche.** Trois lancers indépendants : produit des probabilités. « Au moins un » : complémentaire de « aucun ».
 
-  1. $\left(\dfrac{1}{6}\right)^3 = \dfrac{1}{216}$.
-  2. $\left(\dfrac{5}{6}\right)^3 = \dfrac{125}{216} \approx 0,579$, donc la probabilité d’au moins un $6$ est $1 - \dfrac{125}{216} = \dfrac{91}{216} \approx 0,421$.
+  **2.a.** La probabilité d’un $6$ est $\dfrac{1}{6}$ à chaque lancer, et les lancers sont indépendants : $\left(\dfrac{1}{6}\right)^3 = \dfrac{1}{216}$.
+
+  **2.b.** La probabilité de ne pas obtenir de $6$ à un lancer est $\dfrac{5}{6}$.
+
+  - Aucun $6$ : $\left(\dfrac{5}{6}\right)^3 = \dfrac{125}{216} \approx 0{,}579$.
+  - Au moins un $6$ : $1 - \dfrac{125}{216} = \dfrac{91}{216} \approx 0{,}421$.
 
   > **3. Démarche.** On vérifie qu’il y a deux issues (succès / échec), on calcule la probabilité du succès, puis on applique les formules de la loi de Bernoulli.
 
-  L’expérience n’a que deux issues : « multiple de $3$ » (obtenir $3$ ou $6$) ou non. C’est une épreuve de Bernoulli de paramètre $p = \dfrac{2}{6} = \dfrac{1}{3}$. La variable associée $X$ vérifie $E(X) = \dfrac{1}{3}$ et $V(X) = \dfrac{1}{3} \times \dfrac{2}{3} = \dfrac{2}{9}$.
+  **Étape 1 : deux issues.** On obtient un multiple de $3$ (c’est-à-dire $3$ ou $6$), ou bien on n’en obtient pas. C’est une épreuve de Bernoulli.
+
+  **Étape 2 : paramètre.** Deux faces sur six conviennent : $p = \dfrac{2}{6} = \dfrac{1}{3}$.
+
+  **Étape 3 : espérance et variance.**
+
+  $$
+  \begin{aligned}
+  E(X) &= p = \frac{1}{3} \\
+  V(X) &= p(1 - p) = \frac{1}{3} \times \frac{2}{3} = \frac{2}{9}
+  \end{aligned}
+  $$
+
+  **Conclusion.** C’est une épreuve de Bernoulli de paramètre $\dfrac{1}{3}$, d’espérance $\dfrac{1}{3}$ et de variance $\dfrac{2}{9}$.
 
   **À retenir.** Pour des épreuves indépendantes, la probabilité d’une issue est le produit des probabilités de ses résultats. Une épreuve de Bernoulli de paramètre $p$ a une variable associée d’espérance $p$ et de variance $p(1 - p)$.
 ---

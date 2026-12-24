@@ -36,7 +36,20 @@ indices:
 correction: |
   > **1. Démarche.** Calcul direct, puis lecture du reste modulo $100$.
 
-  $7^2 = 49$ et $7^4 = 49^2 = 2\,401 = 24 \times 100 + 1$, donc $7^4 \equiv 1\;[100]$.
+  **Étape 1 : $7^2$.** $7^2 = 49$.
+
+  **Étape 2 : $7^4$.**
+
+  $$
+  \begin{aligned}
+  7^4 &= \left(7^2\right)^2 \\
+  &= 49^2 \\
+  &= 2\,401 \\
+  &= 24 \times 100 + 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le reste de $7^4$ dans la division par $100$ est $1$, donc $7^4 \equiv 1\;[100]$.
 
   > **2. Démarche.** On élève la congruence de la question 1 à la puissance $q$, puis on multiplie par $7^r$ ; ensuite, division euclidienne de $2026$ par $4$.
 
@@ -68,7 +81,11 @@ correction: |
   Soit $n \geq 2$. D’après la question 5, $T_{n-1} \equiv 3\;[4]$ : il existe un entier naturel $q$ tel que $T_{n-1} = 4q + 3$. D’après la question 2,
 
   $$
-  T_n = 7^{T_{n-1}} = 7^{4q + 3} \equiv 7^3 = 343 \equiv 43\;[100].
+  \begin{aligned}
+  T_n &= 7^{T_{n-1}} \\
+  &= 7^{4q + 3} \equiv 7^3 \\
+  &= 343 \equiv 43\;[100].
+  \end{aligned}
   $$
 
   Les deux derniers chiffres de $T_n$ sont $43$, quel que soit $n \geq 2$.

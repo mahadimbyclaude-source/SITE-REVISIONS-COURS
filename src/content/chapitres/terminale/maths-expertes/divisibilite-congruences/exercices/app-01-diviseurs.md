@@ -20,23 +20,60 @@ indices:
 correction: |
   > **1. Démarche.** On cherche les produits $d \times d' = 36$ avec $d \leq d'$, ce qui donne les diviseurs par paires.
 
-  $36 = 1 \times 36 = 2 \times 18 = 3 \times 12 = 4 \times 9 = 6 \times 6$. Les diviseurs positifs de $36$ sont $1, 2, 3, 4, 6, 9, 12, 18, 36$.
+  **Étape 1 : paires de diviseurs.**
 
-  Dans $\Z$, il faut ajouter leurs opposés : $\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 9, \pm 12, \pm 18, \pm 36$ (soit $18$ diviseurs).
+  $$
+  \begin{aligned}
+  36 &= 1 \times 36 \\
+  &= 2 \times 18 \\
+  &= 3 \times 12 \\
+  &= 4 \times 9 \\
+  &= 6 \times 6
+  \end{aligned}
+  $$
+
+  Le nombre $5$ ne divise pas $36$, et après $6 \times 6$ les paires se répètent dans l’autre sens.
+
+  **Étape 2 : diviseurs positifs.** $1$, $2$, $3$, $4$, $6$, $9$, $12$, $18$ et $36$.
+
+  **Étape 3 : diviseurs dans $\Z$.** On ajoute leurs opposés : $-1$, $-2$, $-3$, $-4$, $-6$, $-9$, $-12$, $-18$ et $-36$.
+
+  **Conclusion.** $36$ a $9$ diviseurs positifs et $18$ diviseurs dans $\Z$.
 
   > **2. Démarche.** Même méthode par paires.
 
-  $72 = 1 \times 72 = 2 \times 36 = 3 \times 24 = 4 \times 18 = 6 \times 12 = 8 \times 9$. Cela donne $6$ paires de diviseurs distincts, soit $12$ diviseurs positifs : $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.
+  **Étape 1 : paires de diviseurs.**
+
+  $$
+  \begin{aligned}
+  72 &= 1 \times 72 = 2 \times 36 = 3 \times 24 \\
+  &= 4 \times 18 = 6 \times 12 = 8 \times 9
+  \end{aligned}
+  $$
+
+  **Étape 2 : comptage.** Il y a $6$ paires de diviseurs distincts, donc $6 \times 2 = 12$ diviseurs.
+
+  **Conclusion.** $72$ a $12$ diviseurs positifs : $1$, $2$, $3$, $4$, $6$, $8$, $9$, $12$, $18$, $24$, $36$ et $72$.
 
   > **3. Démarche.** On traduit la condition : $n - 2$ appartient à l’ensemble des diviseurs de $7$ dans $\Z$, puis on en déduit $n$.
 
-  Les diviseurs de $7$ dans $\Z$ sont $-7$, $-1$, $1$, $7$. Donc $n - 2 \in \{-7, -1, 1, 7\}$, soit $n \in \{-5, 1, 3, 9\}$.
+  **Étape 1 : diviseurs de $7$ dans $\Z$.** Ce sont $-7$, $-1$, $1$ et $7$.
+
+  **Étape 2 : valeurs de $n$.** $n - 2$ est l’un de ces nombres, et $n = (n - 2) + 2$ :
+
+  | $n - 2$ | $-7$ | $-1$ | $1$ | $7$ |
+  | --- | --- | --- | --- | --- |
+  | $n$ | $-5$ | $1$ | $3$ | $9$ |
+
+  **Conclusion.** Les entiers cherchés sont $-5$, $1$, $3$ et $9$.
 
   > **4. Démarche.** On écrit $a = 6k$ et on fait apparaître les facteurs voulus.
 
-  Si $a = 6k$ avec $k \in \Z$, alors $a = 3 \times (2k)$ avec $2k \in \Z$ : $3 \mid a$. Et $2a = 12k$ : $12 \mid 2a$.
+  **Étape 1 : définition.** $6 \mid a$, donc il existe $k \in \Z$ tel que $a = 6k$.
 
-  Conclusion : $36$ a $9$ diviseurs positifs ($18$ dans $\Z$), $72$ en a $12$, les entiers cherchés à la question 3 sont $-5$, $1$, $3$, $9$, et si $6 \mid a$ alors $3 \mid a$ et $12 \mid 2a$.
+  **Étape 2 : divisibilité par $3$.** $a = 6k = 3 \times (2k)$, avec $2k \in \Z$. Donc $3 \mid a$.
+
+  **Étape 3 : divisibilité de $2a$ par $12$.** $2a = 2 \times 6k = 12k$, avec $k \in \Z$. Donc $12 \mid 2a$.
 
   **À retenir.** Pour démontrer une divisibilité, on revient à la définition : on écrit $b = ka$ et on exhibe l’entier qui convient. Les diviseurs se cherchent par paires $d \times \dfrac{N}{d} = N$.
 ---

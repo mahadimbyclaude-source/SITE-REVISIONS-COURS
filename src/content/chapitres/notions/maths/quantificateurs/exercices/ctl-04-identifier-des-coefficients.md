@@ -45,81 +45,179 @@ indices:
 correction: |
   > **1. Démarche.** Un « pour tout » peut être appliqué à n’importe quelle valeur : chaque valeur de $x$ donne une équation.
 
-  Avec $x = 0$, $x = 1$ et $x = -1$, on obtient un système. On remplace la deuxième équation par $L_2 - L_1$, la troisième par $L_3 - L_1$, puis on additionne les deux dernières :
+  **Étape 1 : trois valeurs.** L’égalité est vraie pour tout réel $x$. Elle l’est donc pour $x = 0$, $x = 1$ et $x = -1$ :
+
+  - $x = 0$ donne $c = 0$ ;
+  - $x = 1$ donne $a + b + c = 0$ ;
+  - $x = -1$ donne $a - b + c = 0$.
+
+  **Étape 2 : résolution.** On remplace $c$ par $0$, puis on additionne les deux dernières équations :
 
   $$
-  \begin{cases} c = 0 \\ a + b + c = 0 \\ a - b + c = 0 \end{cases}
-  \iff
-  \begin{cases} c = 0 \\ a + b = 0 \\ a - b = 0 \end{cases}
-  \iff
-  \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases}
-  \iff
-  \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} c = 0 \\ a + b = 0 \\ a - b = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  \end{aligned}
   $$
+
+  **Conclusion.** $a = b = c = 0$.
 
   > **2. Démarche.** On cherche un contre-exemple.
 
-  Non : avec $a = 1$, $b = 0$, $c = -1$, on a $1^2 - 1 = 0$, donc il existe $x$ tel que $ax^2 + bx + c = 0$, mais $a$, $b$, $c$ ne sont pas tous nuls.
+  On cherche un contre-exemple. Avec $a = 1$, $b = 0$ et $c = -1$, l’expression est $x^2 - 1$. Elle s’annule pour $x = 1$, donc la condition est vérifiée. Pourtant, $a$ et $c$ ne sont pas nuls.
+
+  **Conclusion.** Non, cette condition ne suffit pas.
 
   > **3. Démarche.** On écrit le système donné par les trois valeurs.
 
-  Avec $x = 0$, $x = 1$ et $x = 2$ : $c = 0$, $a + b + c = 0$ et $4a + 2b + c = 0$. On remplace $c$ par $0$, puis la troisième équation par $L_3 - 2L_2$ :
+  **Étape 1 : trois équations.**
+
+  - $x = 0$ donne $c = 0$ ;
+  - $x = 1$ donne $a + b + c = 0$ ;
+  - $x = 2$ donne $4a + 2b + c = 0$.
+
+  **Étape 2 : résolution.** On remplace $c$ par $0$, puis $L_3$ par $L_3 - 2L_2$ :
 
   $$
-  \begin{cases} c = 0 \\ a + b = 0 \\ 4a + 2b = 0 \end{cases}
-  \iff
-  \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases}
-  \iff
-  \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} c = 0 \\ a + b = 0 \\ 4a + 2b = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 0 \\ a + b = 0 \\ 2a = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = 0 \\ b = 0 \\ c = 0 \end{cases}
+  \end{aligned}
   $$
+
+  **Conclusion.** Ces trois valeurs suffisent pour conclure que $a = b = c = 0$.
 
   > **4. Démarche.** On se ramène à la question 1.
 
-  Si $\forall x \in \R,\ ax^2 + bx + c = a'x^2 + b'x + c'$, alors $\forall x \in \R,\ (a - a')x^2 + (b - b')x + (c - c') = 0$. D’après la question 1, $a - a' = b - b' = c - c' = 0$.
+  **Étape 1 : se ramener à zéro.** On met tout dans le même membre. Pour tout réel $x$ :
+
+  $$
+  (a - a')x^2 + (b - b')x + (c - c') = 0.
+  $$
+
+  **Étape 2 : question 1.** Les trois coefficients de cette expression sont nuls :
+
+  $$
+  a - a' = 0, \quad b - b' = 0 \quad \text{et} \quad c - c' = 0.
+  $$
+
+  **Conclusion.** $a = a'$, $b = b'$ et $c = c'$.
 
   > **5. Démarche.** On développe, puis on identifie les coefficients grâce à la question 4.
 
-  $a(x - 1)^2 + b(x - 1) + c = ax^2 + (b - 2a)x + (a - b + c)$. Par identification avec $x^2 = 1x^2 + 0x + 0$ :
+  **Étape 1 : développement.**
 
   $$
-  \begin{cases} a = 1 \\ b - 2a = 0 \\ a - b + c = 0 \end{cases}
-  \iff
-  \begin{cases} a = 1 \\ b = 2 \\ 1 - 2 + c = 0 \end{cases}
-  \iff
-  \begin{cases} a = 1 \\ b = 2 \\ c = 1 \end{cases}
+  \begin{aligned}
+  &\ a(x - 1)^2 + b(x - 1) + c \\
+  =&\ a(x^2 - 2x + 1) + bx - b + c \\
+  =&\ ax^2 + (b - 2a)x + (a - b + c).
+  \end{aligned}
   $$
 
-  Vérification : $(x - 1)^2 + 2(x - 1) + 1 = \big((x - 1) + 1\big)^2 = x^2$.
+  **Étape 2 : identification.** Cette expression est égale à $1x^2 + 0x + 0$ pour tout réel $x$. D’après la question 4, les coefficients sont égaux :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} a = 1 \\ b - 2a = 0 \\ a - b + c = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = 1 \\ b = 2 \\ 1 - 2 + c = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = 1 \\ b = 2 \\ c = 1 \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** $a = 1$, $b = 2$ et $c = 1$.
+
+  *Vérification :* $(x - 1)^2 + 2(x - 1) + 1 = \big((x - 1) + 1\big)^2 = x^2$.
 
   > **6.a. Démarche.** On multiplie par le dénominateur commun, qui n’est pas nul.
 
-  Pour $x \neq \pm\dfrac{1}{2}$, en multipliant par $(2x - 1)(2x + 1) \neq 0$, l’égalité équivaut à $1 = a(2x + 1) + b(2x - 1)$, soit $2(a + b)x + (a - b) = 1$.
+  **Étape 1 : multiplication.** Pour $x \neq -\dfrac{1}{2}$ et $x \neq \dfrac{1}{2}$, le produit $(2x - 1)(2x + 1)$ n’est pas nul. En multipliant les deux membres par ce produit, on obtient une égalité équivalente :
+
+  $$
+  1 = a(2x + 1) + b(2x - 1).
+  $$
+
+  **Étape 2 : développement.**
+
+  $$
+  \begin{aligned}
+  & a(2x + 1) + b(2x - 1) \\
+  =\ & 2ax + a + 2bx - b \\
+  =\ & 2(a + b)x + (a - b).
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’égalité équivaut à $2(a + b)x + (a - b) = 1$.
 
   > **6.b. Démarche.** L’égalité doit être vraie pour tout $x \neq \pm\dfrac{1}{2}$ : on l’écrit pour $x = 0$ et $x = 1$.
 
-  $x = 0$ donne $a - b = 1$ ; $x = 1$ donne $2(a + b) + a - b = 1$. On remplace la deuxième équation par $L_2 - L_1$, puis on additionne et on soustrait :
+  **Étape 1 : deux valeurs de $x$.** L’égalité doit être vraie pour $x = 0$ et pour $x = 1$ :
+
+  - $x = 0$ donne $a - b = 1$ ;
+  - $x = 1$ donne $2(a + b) + (a - b) = 1$.
+
+  **Étape 2 : résolution.** On remplace la seconde équation par $L_2 - L_1$ :
 
   $$
-  \begin{cases} a - b = 1 \\ 2(a + b) + a - b = 1 \end{cases}
-  \iff
-  \begin{cases} a - b = 1 \\ 2(a + b) = 0 \end{cases}
-  \iff
-  \begin{cases} a = \dfrac{1}{2} \\[4pt] b = -\dfrac{1}{2} \end{cases}
+  \begin{aligned}
+  & \begin{cases} a - b = 1 \\ 2(a + b) + (a - b) = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a - b = 1 \\ a + b = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = \dfrac{1}{2} \\[4pt] b = -\dfrac{1}{2} \end{cases}
+  \end{aligned}
   $$
 
-  Réciproquement, avec ces valeurs, $2(a + b)x + (a - b) = 0 + 1 = 1$ pour tout $x$ : elles conviennent.
+  **Étape 3 : réciproque.** Avec ces valeurs, $a + b = 0$ et $a - b = 1$. Donc $2(a + b)x + (a - b) = 1$ pour tout $x$ : elles conviennent.
+
+  **Conclusion.** $a = \dfrac{1}{2}$ et $b = -\dfrac{1}{2}$.
 
   > **7. Démarche.** On écrit chaque terme comme une différence, puis on télescope.
 
-  D’après la question 6 :
+  **Étape 1 : décomposition.** D’après la question 6, avec $x = k$ :
 
   $$
-  S_n = \frac{1}{2}\sum_{k=1}^{n} \left(\frac{1}{2k - 1} - \frac{1}{2k + 1}\right) = \frac{1}{2}\left(1 - \frac{1}{2n + 1}\right) = \frac{1}{2} \times \frac{2n}{2n + 1} = \frac{n}{2n + 1}.
+  \begin{aligned}
+  & \frac{1}{(2k - 1)(2k + 1)} \\
+  =\ & \frac{1}{2}\left(\frac{1}{2k - 1} - \frac{1}{2k + 1}\right).
+  \end{aligned}
   $$
+
+  **Étape 2 : télescopage.** On écrit les termes :
+
+  $$
+  S_n = \frac{1}{2}\left[\left(1 - \frac{1}{3}\right) + \left(\frac{1}{3} - \frac{1}{5}\right) + \cdots + \left(\frac{1}{2n - 1} - \frac{1}{2n + 1}\right)\right].
+  $$
+
+  Les fractions intermédiaires s’annulent deux à deux :
+
+  $$
+  \begin{aligned}
+  S_n &= \frac{1}{2}\left(1 - \frac{1}{2n + 1}\right) \\
+  &= \frac{1}{2} \times \frac{2n}{2n + 1} \\
+  &= \frac{n}{2n + 1}.
+  \end{aligned}
+  $$
+
+  *Vérification :* pour $n = 1$, $S_1 = \dfrac{1}{1 \times 3} = \dfrac{1}{3}$, et la formule donne $\dfrac{1}{3}$.
 
   > **8. Démarche.** On écrit la phrase, on résout l’inéquation, puis on vérifie que tous les rangs suivants conviennent.
 
-  La phrase s’écrit $\exists N \in \N,\ \forall n \geq N,\ S_n > 0,49$. Pour $n \geq 1$ : $\dfrac{n}{2n + 1} > 0,49 \iff n > 0,98n + 0,49 \iff 0,02n > 0,49 \iff n > 24,5$. Donc $N = 25$ convient : pour tout $n \geq 25$, $S_n > 0,49$.
+  **Étape 1 : écriture.** $\exists N \in \N,\ \forall n \geq N,\ S_n > 0{,}49$.
+
+  **Étape 2 : inéquation.** Pour $n \geq 1$, $2n + 1 > 0$ :
+
+  $$
+  \begin{aligned}
+  & \frac{n}{2n + 1} > 0{,}49 \\
+  \iff\ & n > 0{,}49(2n + 1) \\
+  \iff\ & n > 0{,}98n + 0{,}49 \\
+  \iff\ & 0{,}02n > 0{,}49 \\
+  \iff\ & n > 24{,}5.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $N = 25$ convient : pour tout $n \geq 25$, on a $n > 24{,}5$, donc $S_n > 0{,}49$.
 
   **À retenir.** Une égalité vraie « pour tout $x$ » peut être appliquée à des valeurs bien choisies : on obtient un système qui donne les coefficients. Il reste ensuite à vérifier que les valeurs trouvées conviennent.
 ---

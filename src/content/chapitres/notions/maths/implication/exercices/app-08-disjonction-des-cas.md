@@ -19,25 +19,52 @@ indices:
 correction: |
   > **1. Démarche.** Tout entier est pair ou impair : on traite les deux cas.
 
-  - Si $n$ est pair : $n^2$ et $3n$ sont pairs, donc $n^2 + 3n$ est pair et $n^2 + 3n + 5$ est impair.
-  - Si $n$ est impair : $n^2$ et $3n$ sont impairs, leur somme est paire, et $n^2 + 3n + 5$ est impair.
+  Soit $n$ un entier naturel. Il est pair ou impair.
 
-  Dans les deux cas, $n^2 + 3n + 5$ est impair.
+  **Cas 1 : $n$ est pair.** $n^2$ et $3n$ sont pairs, donc $n^2 + 3n$ est pair. En ajoutant $5$, qui est impair, on obtient un nombre impair.
+
+  **Cas 2 : $n$ est impair.** $n^2$ et $3n$ sont impairs. La somme de deux nombres impairs est paire, donc $n^2 + 3n$ est pair. En ajoutant $5$, on obtient un nombre impair.
+
+  **Conclusion.** Dans tous les cas, $n^2 + 3n + 5$ est impair.
 
   > **2. Démarche.** On découpe $\R$ en trois intervalles sur lesquels on sait enlever les valeurs absolues.
 
-  - Si $x \leq -1$ : $|x - 1| + |x + 1| = (1 - x) + (-x - 1) = -2x \geq 2$.
-  - Si $-1 < x < 1$ : $|x - 1| + |x + 1| = (1 - x) + (x + 1) = 2 \geq 2$.
-  - Si $x \geq 1$ : $|x - 1| + |x + 1| = (x - 1) + (x + 1) = 2x \geq 2$.
+  **Étape 1 : choix des cas.** $x - 1$ change de signe en $1$, et $x + 1$ change de signe en $-1$ : il y a trois cas.
 
-  Les trois cas couvrent tous les réels : l’inégalité est vraie pour tout $x$.
+  **Étape 2 : étude de chaque cas.**
+
+  - Si $x \leq -1$ : $|x - 1| + |x + 1| = (1 - x) + (-x - 1) = -2x$. Or $x \leq -1$, donc $-2x \geq 2$.
+  - Si $-1 < x < 1$ : $|x - 1| + |x + 1| = (1 - x) + (x + 1) = 2$.
+  - Si $x \geq 1$ : $|x - 1| + |x + 1| = (x - 1) + (x + 1) = 2x$. Or $x \geq 1$, donc $2x \geq 2$.
+
+  **Conclusion.** Les trois cas couvrent tous les réels : $|x - 1| + |x + 1| \geq 2$ pour tout réel $x$.
 
   > **3. Démarche.** On sépare selon le signe de $2x - 1$, on résout dans chaque cas, et on garde seulement les solutions qui sont dans le cas étudié.
 
-  - Si $x \geq \dfrac{1}{2}$ : l’équation devient $2x - 1 = x + 1$, soit $x = 2$, qui vérifie bien $x \geq \dfrac{1}{2}$.
-  - Si $x < \dfrac{1}{2}$ : elle devient $1 - 2x = x + 1$, soit $x = 0$, qui vérifie bien $x < \dfrac{1}{2}$.
+  **Étape 1 : choix des cas.** $2x - 1$ change de signe en $\dfrac{1}{2}$.
 
-  Vérification : $|{-1}| = 1 = 0 + 1$ et $|3| = 3 = 2 + 1$. L’ensemble des solutions est $\{0\,;\,2\}$.
+  **Cas 1 : $x \geq \dfrac{1}{2}$.** Alors $|2x - 1| = 2x - 1$ :
+
+  $$
+  2x - 1 = x + 1 \iff x = 2.
+  $$
+
+  $2 \geq \dfrac{1}{2}$ : cette valeur convient.
+
+  **Cas 2 : $x < \dfrac{1}{2}$.** Alors $|2x - 1| = 1 - 2x$ :
+
+  $$
+  \begin{aligned}
+  1 - 2x = x + 1 &\iff -3x = 0 \\
+  &\iff x = 0.
+  \end{aligned}
+  $$
+
+  $0 < \dfrac{1}{2}$ : cette valeur convient.
+
+  **Conclusion.** L’ensemble des solutions est $\{0\,;\,2\}$.
+
+  *Vérification :* $|2 \times 0 - 1| = 1 = 0 + 1$ et $|2 \times 2 - 1| = 3 = 2 + 1$.
 
   **À retenir.** Les cas doivent couvrir toutes les situations possibles. Une solution trouvée dans un cas n’est valable que si elle appartient à ce cas.
 ---

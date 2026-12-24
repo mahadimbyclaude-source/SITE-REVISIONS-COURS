@@ -48,10 +48,12 @@ correction: |
 
   > **2. Démarche.** On partage les parties convenables de $\{1, \ldots, n + 2\}$ en deux catégories, selon qu’elles contiennent $n + 2$ ou non, et on compte chacune (principe additif).
 
+  **Étape 1 : séparer les parties selon qu’elles contiennent ou non $n + 2$.**
+
   - Les parties qui ne contiennent pas $n + 2$ sont exactement les parties de $\{1, \ldots, n + 1\}$ sans entiers consécutifs : il y en a $a_{n+1}$.
   - Une partie qui contient $n + 2$ ne contient pas $n + 1$. Si on lui retire $n + 2$, on obtient une partie de $\{1, \ldots, n\}$ sans entiers consécutifs. Inversement, ajouter $n + 2$ à une telle partie donne une partie convenable de $\{1, \ldots, n + 2\}$, puisque $n + 1$ n’y est pas. Il y en a donc $a_n$.
 
-  Ainsi $a_{n+2} = a_{n+1} + a_n$. C’est la relation de la suite de Fibonacci ($1, 1, 2, 3, 5, 8, \ldots$), décalée : $a_n$ est le $(n + 2)$-ième nombre de Fibonacci.
+  **Conclusion.** $a_{n+2} = a_{n+1} + a_n$. C’est la relation de la suite de Fibonacci ($1, 1, 2, 3, 5, 8, \ldots$), décalée : $a_n$ est le $(n + 2)$-ième nombre de Fibonacci.
 
   > **3. Démarche.** On applique la relation à partir de $a_1 = 2$ et $a_2 = 3$.
 
@@ -62,51 +64,77 @@ correction: |
   Comme la partie ne contient pas deux entiers consécutifs et que $x_i < x_{i+1}$ sont entiers, $x_{i+1} - x_i \geq 2$. Donc :
 
   $$
-  y_{i+1} - y_i = \big(x_{i+1} - i\big) - \big(x_i - (i - 1)\big) = x_{i+1} - x_i - 1 \geq 1.
+  \begin{aligned}
+  y_{i+1} - y_i &= \big(x_{i+1} - i\big) - \big(x_i - (i - 1)\big) \\
+  &= x_{i+1} - x_i - 1 \geq 1.
+  \end{aligned}
   $$
 
   De plus $y_1 = x_1 \geq 1$, et $y_k = x_k - (k - 1) \leq n - k + 1$. Donc $1 \leq y_1 < y_2 < \cdots < y_k \leq n - k + 1$.
 
   > **5. Démarche.** On écrit la transformation inverse $x_i = y_i + (i - 1)$ et on vérifie que la partie obtenue convient.
 
-  Soit $\{y_1, \ldots, y_k\}$ une partie de $\{1, \ldots, n - k + 1\}$, avec $y_1 < \cdots < y_k$. Si une partie $\{x_1, \ldots, x_k\}$ lui est associée, alors nécessairement $x_i = y_i + (i - 1)$ : elle est unique. Réciproquement, posons $x_i = y_i + (i - 1)$. Alors :
+  **Étape 1 : une seule partie possible.** Soit $\{y_1, \ldots, y_k\}$ une partie de $\{1, \ldots, n - k + 1\}$, avec $y_1 < \cdots < y_k$. Si une partie $\{x_1, \ldots, x_k\}$ lui est associée, alors nécessairement $x_i = y_i + (i - 1)$ : elle est unique. Réciproquement, posons $x_i = y_i + (i - 1)$. Alors :
+
+  **Étape 2 : cette partie convient.**
 
   - $x_{i+1} - x_i = y_{i+1} - y_i + 1 \geq 2$ : les $x_i$ sont rangés dans l’ordre croissant, et deux d’entre eux ne sont jamais consécutifs ;
   - $x_1 = y_1 \geq 1$ et $x_k = y_k + k - 1 \leq n$.
 
-  $\{x_1, \ldots, x_k\}$ est donc une partie à $k$ éléments de $\{1, \ldots, n\}$ sans entiers consécutifs, et $\{y_1, \ldots, y_k\}$ lui est associée.
+  **Conclusion.** $\{x_1, \ldots, x_k\}$ est donc une partie à $k$ éléments de $\{1, \ldots, n\}$ sans entiers consécutifs, et $\{y_1, \ldots, y_k\}$ lui est associée.
 
   > **6. Démarche.** On a une bijection entre deux ensembles : ils ont le même nombre d’éléments.
 
-  Les questions 4 et 5 montrent que l’on a une bijection entre les parties à $k$ éléments de $\{1, \ldots, n\}$ sans entiers consécutifs et les parties à $k$ éléments de $\{1, \ldots, n - k + 1\}$. Ces dernières sont au nombre de $\dbinom{n - k + 1}{k}$.
+  **Étape 1 : dénombrement.** D’après les questions 4 et 5, on a une bijection entre :
 
-  Si $2k > n + 1$, alors $k > n - k + 1$ et $\dbinom{n - k + 1}{k} = 0$ : il est impossible de placer $k$ entiers non consécutifs dans $\{1, \ldots, n\}$. En effet, ils occupent au moins $k + (k - 1) = 2k - 1$ places, car il faut un trou entre deux d’entre eux, et $2k - 1 > n$.
+  - les parties à $k$ éléments de $\{1, \ldots, n\}$ sans entiers consécutifs ;
+  - les parties à $k$ éléments de $\{1, \ldots, n - k + 1\}$.
+
+  Ces deux ensembles ont donc le même nombre d’éléments. Le second en a $\dbinom{n - k + 1}{k}$.
+
+  **Étape 2 : cas $2k > n + 1$.** Alors $k > n - k + 1$, donc $\dbinom{n - k + 1}{k} = 0$ : il n’existe aucune partie de ce type.
+
+  **Étape 3 : explication directe.** Pour placer $k$ entiers non consécutifs, il faut laisser au moins un trou entre deux voisins, soit $k - 1$ trous. Ils occupent donc au moins
+
+  $$
+  k + (k - 1) = 2k - 1 \text{ places},
+  $$
+
+  et $2k - 1 > n$ : c’est impossible.
+
+  **Conclusion.** Il y a $\dbinom{n - k + 1}{k}$ parties à $k$ éléments sans entiers consécutifs, et aucune si $2k > n + 1$.
 
   > **7. Démarche.** On additionne selon le nombre d’éléments (principe additif), avec $k = 0$ pour la partie vide.
 
-  La partie vide compte pour $1 = \dbinom{n + 1}{0}$. Donc :
+  **Étape 1 : additionner selon le nombre d’éléments.** La partie vide compte pour $1 = \dbinom{n + 1}{0}$. Donc :
 
   $$
   a_n = \sum_{k=0}^{n} \binom{n - k + 1}{k},
   $$
 
-  où seuls les termes avec $2k \leq n + 1$ sont non nuls. Pour $n = 10$ ($k \leq 5$) :
+  Seuls les termes avec $2k \leq n + 1$ sont non nuls.
+
+  **Étape 2 : cas $n = 10$.** On a alors $k \leq 5$ :
 
   $$
-  \binom{11}{0} + \binom{10}{1} + \binom{9}{2} + \binom{8}{3} + \binom{7}{4} + \binom{6}{5} = 1 + 10 + 36 + 56 + 35 + 6 = 144.
+  \begin{aligned}
+  & \binom{11}{0} + \binom{10}{1} + \binom{9}{2} + \binom{8}{3} + \binom{7}{4} + \binom{6}{5} \\
+  =\ & 1 + 10 + 36 + 56 + 35 + 6 \\
+  =\ & 144.
+  \end{aligned}
   $$
 
-  On retrouve $a_{10} = 144$. Les nombres de Fibonacci s’obtiennent donc en additionnant les coefficients binomiaux le long des « diagonales montantes » du triangle de Pascal.
+  **Conclusion.** On retrouve $a_{10} = 144$. Les nombres de Fibonacci s’obtiennent donc en additionnant les coefficients binomiaux le long des « diagonales montantes » du triangle de Pascal.
 
   > **8. Démarche.** Équiprobabilité : on compte les tirages favorables avec la question 6 ($n = 49$, $k = 6$).
 
-  Il y a $\dbinom{49}{6} = 13\,983\,816$ tirages possibles, et $\dbinom{49 - 6 + 1}{6} = \dbinom{44}{6} = 7\,059\,052$ tirages sans numéros consécutifs. La probabilité cherchée est :
+  **Étape 1 : compter les tirages.** Il y a $\dbinom{49}{6} = 13\,983\,816$ tirages possibles, et $\dbinom{49 - 6 + 1}{6} = \dbinom{44}{6} = 7\,059\,052$ tirages sans numéros consécutifs. La probabilité cherchée est :
 
   $$
   \frac{\binom{44}{6}}{\binom{49}{6}} \approx 0{,}505.
   $$
 
-  Un tirage sur deux, environ, contient au moins deux numéros consécutifs ($1 - 0{,}505 \approx 0{,}495$). C’est beaucoup plus que ce que l’intuition suggère : les joueurs qui évitent les numéros consécutifs, les croyant rares, se trompent.
+  **Étape 2 : interpréter.** Un tirage sur deux, environ, contient au moins deux numéros consécutifs ($1 - 0{,}505 \approx 0{,}495$). C’est beaucoup plus que ce que l’intuition suggère : les joueurs qui évitent les numéros consécutifs, les croyant rares, se trompent.
 
   **À retenir.** Pour compter des parties soumises à une contrainte, on peut établir une relation de récurrence en distinguant selon que le plus grand élément est dans la partie ou non, ou construire une bijection qui « supprime » la contrainte, ici en resserrant les éléments.
 ---

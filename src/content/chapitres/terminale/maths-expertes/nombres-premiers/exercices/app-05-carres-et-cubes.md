@@ -21,19 +21,58 @@ indices:
 correction: |
   > **1. Démarche.** On rend chaque exposant pair en ajoutant le moins possible.
 
-  Dans $540 = 2^2 \times 3^3 \times 5$, les exposants de $3$ et de $5$ sont impairs. Le plus petit $k$ est $k = 3 \times 5 = 15$ : $540 \times 15 = 2^2 \times 3^4 \times 5^2 = (2 \times 3^2 \times 5)^2 = 90^2$.
+  **Étape 1 : exposants à corriger.** Dans $540 = 2^2 \times 3^3 \times 5^1$, les exposants de $3$ et de $5$ sont impairs. Il faut au moins un facteur $3$ et un facteur $5$ de plus : $k = 3 \times 5 = 15$.
 
-  Il est bien minimal : si $540k$ est un carré, l’exposant de $3$ et celui de $5$ dans $540k$ sont pairs, donc $k$ contient au moins un facteur $3$ et un facteur $5$, et $k \geq 15$.
+  **Étape 2 : vérification.**
+
+  $$
+  \begin{aligned}
+  540 \times 15 &= 2^2 \times 3^4 \times 5^2 \\
+  &= \left(2 \times 3^2 \times 5\right)^2 \\
+  &= 90^2.
+  \end{aligned}
+  $$
+
+  **Étape 3 : $k$ est le plus petit.** Si $540k$ est un carré, les exposants de $3$ et de $5$ y sont pairs. Donc $k$ contient au moins un facteur $3$ et un facteur $5$ : $k \geq 15$.
+
+  **Conclusion.** $k = 15$, et la racine carrée de $540 \times 15$ est $90$.
 
   > **2. Démarche.** On complète chaque exposant jusqu’au multiple de $3$ suivant.
 
-  Il faut $2^3$, $3^3$ et $5^3$ : on multiplie par $2 \times 5^2 = 50$. Ainsi $540 \times 50 = 2^3 \times 3^3 \times 5^3 = 30^3 = 27\,000$, et $m = 50$ est minimal par le même raisonnement sur les exposants.
+  **Étape 1 : exposants à corriger.** Dans un cube, tous les exposants sont des multiples de $3$ :
+
+  | Facteur | Exposant dans $540$ | Multiple de $3$ suivant | À ajouter |
+  | --- | --- | --- | --- |
+  | $2$ | $2$ | $3$ | $1$ |
+  | $3$ | $3$ | $3$ | $0$ |
+  | $5$ | $1$ | $3$ | $2$ |
+
+  Le plus petit $m$ est donc $m = 2^1 \times 5^2 = 50$.
+
+  **Étape 2 : vérification.**
+
+  $$
+  \begin{aligned}
+  540 \times 50 &= 2^3 \times 3^3 \times 5^3 \\
+  &= (2 \times 3 \times 5)^3 \\
+  &= 30^3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $m = 50$, et $540 \times 50 = 27\,000$ est le cube de $30$.
 
   > **3. Démarche.** Par l’absurde, on compare la parité des exposants de $3$ des deux côtés d’une égalité d’entiers.
 
-  Supposons $\sqrt{540} = \dfrac{a}{b}$ avec $a$, $b$ entiers naturels non nuls. Alors $a^2 = 540b^2$. Dans la décomposition de $a^2$, l’exposant de $3$ est pair (le double de celui de $a$). Dans celle de $540b^2 = 2^2 \times 3^3 \times 5 \times b^2$, il vaut $3$ plus un nombre pair : il est impair. Par unicité de la décomposition, c’est impossible.
+  **Étape 1 : supposition.** On suppose que $\sqrt{540}$ est rationnel : $\sqrt{540} = \dfrac{a}{b}$, avec $a$ et $b$ entiers naturels non nuls. On élève au carré : $a^2 = 540b^2$.
 
-  Conclusion : $k = 15$ (avec $540 \times 15 = 90^2$), $m = 50$ (avec $540 \times 50 = 30^3$), et $\sqrt{540}$ est irrationnel.
+  **Étape 2 : exposant de $3$ dans chaque membre.**
+
+  - Dans $a^2$, il est pair : c’est le double de l’exposant de $3$ dans $a$.
+  - Dans $540b^2 = 2^2 \times 3^3 \times 5 \times b^2$, c’est $3$ plus un nombre pair : il est impair.
+
+  **Étape 3 : contradiction.** Un même entier aurait deux décompositions différentes, ce qui contredit l’unicité de la décomposition en facteurs premiers.
+
+  **Conclusion.** $\sqrt{540}$ n’est pas un nombre rationnel.
 
   **À retenir.** Dans la décomposition d’un carré, tous les exposants sont pairs ; dans celle d’un cube, ils sont multiples de $3$. L’unicité de la décomposition permet de prouver des irrationalités.
 ---

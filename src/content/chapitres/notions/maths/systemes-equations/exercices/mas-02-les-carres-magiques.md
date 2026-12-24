@@ -76,13 +76,36 @@ correction: |
 
   > **6. Démarche.** La somme de toutes les cases vaut $3s$ (question 1).
 
-  $1 + 2 + \cdots + 9 = \dfrac{9 \times 10}{2} = 45 = 3s$, donc $s = 15$ et $m = \dfrac{s}{3} = 5$.
+  **Étape 1 : somme de toutes les cases.** On utilise tous les entiers de $1$ à $9$ une seule fois :
+
+  $$
+  1 + 2 + \cdots + 9 = \frac{9 \times 10}{2} = 45.
+  $$
+
+  **Étape 2 : somme magique.** D’après la question 1, ce total vaut $3s$ : $3s = 45$, donc $s = 15$.
+
+  **Étape 3 : case centrale.** $m = \dfrac{s}{3} = \dfrac{15}{3} = 5$.
+
+  **Conclusion.** La somme magique est $15$ et la case centrale contient $5$.
 
   > **7. Démarche.** Les cases autres que le centre doivent valoir $1$, $2$, $3$, $4$, $6$, $7$, $8$, $9$, c’est-à-dire $5 \pm 1$, $5 \pm 2$, $5 \pm 3$, $5 \pm 4$.
 
-  Ces cases valent $5 \pm p$, $5 \pm q$, $5 \pm (p + q)$ et $5 \pm (p - q)$. Il faut donc que les quatre nombres $|p|$, $|q|$, $|p + q|$, $|p - q|$ soient $1$, $2$, $3$, $4$, dans un certain ordre.
+  **Étape 1 : ce que doivent valoir les cases.** Les huit cases autres que le centre contiennent $1$, $2$, $3$, $4$, $6$, $7$, $8$ et $9$, c’est-à-dire $5 \pm 1$, $5 \pm 2$, $5 \pm 3$ et $5 \pm 4$.
 
-  Alors $|p|$ et $|q|$ sont deux nombres distincts de $\{1\,;\,2\,;\,3\,;\,4\}$, et $|p + q|$, $|p - q|$ sont leur somme et leur différence (en valeur absolue). On teste : $\{1\,;\,2\}$ donne $3$ et $1$ (le $1$ est répété) ; $\{1\,;\,3\}$ donne $4$ et $2$, ce qui convient ; $\{1\,;\,4\}$ donne $5$ ; $\{2\,;\,3\}$ donne $5$ ; $\{2\,;\,4\}$ donne $6$ ; $\{3\,;\,4\}$ donne $7$. Seul $\{|p|\,;\,|q|\} = \{1\,;\,3\}$ convient.
+  **Étape 2 : traduction.** Ces cases valent aussi $5 \pm p$, $5 \pm q$, $5 \pm (p + q)$ et $5 \pm (p - q)$. Les quatre nombres $|p|$, $|q|$, $|p + q|$ et $|p - q|$ doivent donc être $1$, $2$, $3$ et $4$, dans un certain ordre.
+
+  **Étape 3 : on teste tous les cas.** $|p|$ et $|q|$ sont deux nombres distincts de $\{1\,;\,2\,;\,3\,;\,4\}$. Les nombres $|p + q|$ et $|p - q|$ sont alors leur somme et leur différence :
+
+  | $\{\lvert p\rvert\,;\,\lvert q\rvert\}$ | Somme | Différence | Convient ? |
+  | --- | --- | --- | --- |
+  | $\{1\,;\,2\}$ | $3$ | $1$ | non, $1$ est répété |
+  | $\{1\,;\,3\}$ | $4$ | $2$ | **oui** |
+  | $\{1\,;\,4\}$ | $5$ | $3$ | non, $5$ est trop grand |
+  | $\{2\,;\,3\}$ | $5$ | $1$ | non, $5$ est trop grand |
+  | $\{2\,;\,4\}$ | $6$ | $2$ | non, $6$ est trop grand |
+  | $\{3\,;\,4\}$ | $7$ | $1$ | non, $7$ est trop grand |
+
+  **Conclusion.** Seul $\{|p|\,;\,|q|\} = \{1\,;\,3\}$ convient.
 
   > **8. Démarche.** On compte les choix de signes et d’ordre pour $p$ et $q$.
 

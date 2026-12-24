@@ -22,11 +22,15 @@ indices:
 correction: |
   > **1. Démarche.** Trois points définissent un plan s’ils ne sont pas alignés, c’est-à-dire si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ne sont pas colinéaires.
 
-  $\overrightarrow{AB}(-1\,;\,2\,;\,0)$ et $\overrightarrow{AC}(-1\,;\,0\,;\,3)$. S’ils étaient colinéaires, on aurait $\overrightarrow{AC} = k\overrightarrow{AB}$ ; la deuxième coordonnée donnerait $0 = 2k$, soit $k = 0$, et la troisième $3 = 0$ : impossible. Les points ne sont pas alignés, ils définissent un plan.
+  **Étape 1 : vecteurs.** $\overrightarrow{AB}(-1\,;\,2\,;\,0)$ et $\overrightarrow{AC}(-1\,;\,0\,;\,3)$.
+
+  **Étape 2 : non-colinéarité.** Si $\overrightarrow{AC} = k\overrightarrow{AB}$, la deuxième coordonnée donne $0 = 2k$, donc $k = 0$. La troisième donne alors $3 = 0$ : impossible.
+
+  **Conclusion.** Les points $A$, $B$, $C$ ne sont pas alignés : ils définissent un plan.
 
   > **2. Démarche.** On cherche $a$ et $b$ tels que $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ : on résout avec deux équations et on teste la troisième.
 
-  $\overrightarrow{AD}(-2\,;\,2\,;\,3)$. Le système s’écrit
+  **Étape 1 : point $D$.** $\overrightarrow{AD}$ a pour coordonnées $(-2\,;\,2\,;\,3)$. L’égalité $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ s’écrit :
 
   $$
   \begin{cases} -2 = -a - b \\ 2 = 2a \\ 3 = 3b \end{cases}
@@ -34,34 +38,46 @@ correction: |
   \begin{cases} -2 = -a - b \\ a = 1 \\ b = 1 \end{cases}
   $$
 
-  Les deux dernières équations donnent $a = 1$ et $b = 1$ ; la première est vérifiée : $-1 - 1 = -2$. Le système a donc une solution. Donc $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$, et $D \in (ABC)$.
+  On teste la première équation : $-1 - 1 = -2$, elle est vérifiée. Donc $\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC}$ et $D \in (ABC)$.
 
-  $\overrightarrow{AD'}(1\,;\,2\,;\,3)$ : les deux dernières équations donnent encore $a = b = 1$, mais la première donnerait $1 = -2$ : faux. Donc $D' \notin (ABC)$.
+  **Étape 2 : point $D'$.** $\overrightarrow{AD'}$ a pour coordonnées $(1\,;\,2\,;\,3)$ :
+
+  $$
+  \begin{cases} 1 = -a - b \\ 2 = 2a \\ 3 = 3b \end{cases}
+  \iff
+  \begin{cases} 1 = -a - b \\ a = 1 \\ b = 1 \end{cases}
+  $$
+
+  La première équation devient $1 = -2$ : c’est faux. Le système n’a pas de solution.
+
+  **Conclusion.** $D$ appartient au plan $(ABC)$, mais $D'$ n’y appartient pas.
 
   > **3. Démarche.** Même méthode ; cette fois, on utilise les deux équations sans inconnue $z$ pour trouver $a$ et $b$, puis la troisième donne $z$.
 
-  $\overrightarrow{AE}(0\,;\,1\,;\,z)$ :
+  **Étape 1 : système.** $\overrightarrow{AE}$ a pour coordonnées $(0\,;\,1\,;\,z)$. $E \in (ABC)$ si et seulement s’il existe $a$ et $b$ tels que $\overrightarrow{AE} = a\overrightarrow{AB} + b\overrightarrow{AC}$ :
 
   $$
-  \begin{cases} 0 = -a - b \\ 1 = 2a \\ z = 3b \end{cases}
-  \iff
-  \begin{cases} b = -a \\ a = \dfrac{1}{2} \\ z = 3b \end{cases}
-  \iff
-  \begin{cases} a = \dfrac{1}{2} \\ b = -\dfrac{1}{2} \\ z = -\dfrac{3}{2} \end{cases}
+  \begin{aligned}
+  & \begin{cases} 0 = -a - b \\ 1 = 2a \\ z = 3b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} b = -a \\ a = \dfrac{1}{2} \\ z = 3b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = \dfrac{1}{2} \\[4pt] b = -\dfrac{1}{2} \\[4pt] z = -\dfrac{3}{2} \end{cases}
+  \end{aligned}
   $$
 
-  La deuxième équation donne $a$, la première $b$, et la troisième $z$. Le point cherché est $E\left(1\,;\,1\,;\,-\dfrac{3}{2}\right)$.
+  **Étape 2 : ordre du calcul.** La deuxième équation donne $a$, puis la première donne $b$, et enfin la troisième donne $z$.
+
+  **Conclusion.** Le point cherché est $E\left(1\,;\,1\,;\,-\dfrac{3}{2}\right)$.
 
   > **4. Démarche.** $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires (la première coordonnée imposerait $k = 1$, puis $1 \neq 2$). On cherche donc si $\vec{w} = a\vec{u} + b\vec{v}$.
 
   On remplace la deuxième équation par sa différence avec la première ($L_2 \leftarrow L_2 - L_1$) :
 
   $$
-  \begin{cases} 1 = a + b \\ 3 = a + 2b \\ 5 = a + 3b \end{cases}
-  \iff
-  \begin{cases} a + b = 1 \\ b = 2 \\ a + 3b = 5 \end{cases}
-  \iff
-  \begin{cases} a = -1 \\ b = 2 \\ -1 + 3 \times 2 = 5 \end{cases}
+  \begin{aligned}
+  & \begin{cases} 1 = a + b \\ 3 = a + 2b \\ 5 = a + 3b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a + b = 1 \\ b = 2 \\ a + 3b = 5 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = -1 \\ b = 2 \\ -1 + 3 \times 2 = 5 \end{cases}
+  \end{aligned}
   $$
 
   La troisième équation est vérifiée : le système a une solution, $a = -1$ et $b = 2$. Donc $\vec{w} = -\vec{u} + 2\vec{v}$ : les trois vecteurs sont coplanaires.

@@ -40,35 +40,97 @@ indices:
 correction: |
   > **1. Démarche.** On additionne chaque ligne et on cherche une régularité.
 
-  Ligne $1$ : $1$. Ligne $2$ : $3 + 5 = 8$. Ligne $3$ : $7 + 9 + 11 = 27$. Ligne $4$ : $13 + 15 + 17 + 19 = 64$. On obtient $1^3$, $2^3$, $3^3$, $4^3$ : la somme de la ligne $n$ semble valoir $n^3$.
+  | Ligne | Somme | Cube |
+  | --- | --- | --- |
+  | $1$ | $1$ | $1^3$ |
+  | $2$ | $3 + 5 = 8$ | $2^3$ |
+  | $3$ | $7 + 9 + 11 = 27$ | $3^3$ |
+  | $4$ | $13 + 15 + 17 + 19 = 64$ | $4^3$ |
+
+  **Conclusion.** Il semble que la somme des nombres de la ligne $n$ soit égale à $n^3$.
 
   > **2. Démarche.** La ligne $k$ contient $k$ nombres ; on additionne pour $k$ de $1$ à $n$.
 
-  Les lignes $1$ à $n$ contiennent $\displaystyle\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$ nombres impairs.
+  La ligne $k$ contient $k$ nombres. On additionne pour $k$ allant de $1$ à $n$ :
+
+  $$
+  \sum_{k=1}^{n} k = \frac{n(n + 1)}{2}.
+  $$
+
+  **Conclusion.** Les lignes $1$ à $n$ contiennent $\dfrac{n(n + 1)}{2}$ nombres impairs.
 
   > **3. Démarche.** Le dernier nombre de la ligne $n$ est le $N$-ième impair, avec $N$ le nombre trouvé à la question 2 ; le premier vient juste après le dernier de la ligne $n - 1$.
 
-  Avec $N = \dfrac{n(n + 1)}{2}$, le dernier nombre de la ligne $n$ vaut $2N - 1 = n(n + 1) - 1 = n^2 + n - 1$.
+  **Étape 1 : dernier nombre.** Les nombres impairs sont rangés dans l’ordre. Le dernier de la ligne $n$ est donc le $N$-ième nombre impair, avec $N = \dfrac{n(n + 1)}{2}$ :
 
-  La ligne $n$ contient $n$ nombres qui se suivent de $2$ en $2$ : le premier vaut $n^2 + n - 1 - 2(n - 1) = n^2 - n + 1$. (Pour $n = 4$ : $13$ et $19$.)
+  $$
+  \begin{aligned}
+  2N - 1 &= n(n + 1) - 1 \\
+  &= n^2 + n - 1.
+  \end{aligned}
+  $$
+
+  **Étape 2 : premier nombre.** La ligne $n$ contient $n$ nombres, qui vont de $2$ en $2$. Du premier au dernier, il y a $n - 1$ écarts de $2$ :
+
+  $$
+  \begin{aligned}
+  & n^2 + n - 1 - 2(n - 1) \\
+  =\ & n^2 + n - 1 - 2n + 2 \\
+  =\ & n^2 - n + 1.
+  \end{aligned}
+  $$
+
+  *Vérification :* pour $n = 4$, on obtient $16 - 4 + 1 = 13$ et $16 + 4 - 1 = 19$.
 
   > **4. Démarche.** Les nombres de la ligne $n$ forment une suite arithmétique : nombre de termes fois moyenne du premier et du dernier.
 
+  Les nombres de la ligne $n$ sont $n$ termes consécutifs d’une suite arithmétique de raison $2$. Leur somme est le nombre de termes, multiplié par la moyenne du premier et du dernier :
+
   $$
-  n \times \frac{(n^2 - n + 1) + (n^2 + n - 1)}{2} = n \times \frac{2n^2}{2} = n^3.
+  \begin{aligned}
+  & n \times \frac{(n^2 - n + 1) + (n^2 + n - 1)}{2} \\
+  =\ & n \times \frac{2n^2}{2} \\
+  =\ & n^3.
+  \end{aligned}
   $$
+
+  **Conclusion.** La somme des nombres de la ligne $n$ est bien $n^3$.
 
   > **5. Démarche.** On calcule la somme de tous les nombres des lignes $1$ à $n$ ligne par ligne, puis d’un seul coup comme somme des premiers impairs.
 
-  Ligne par ligne, d’après la question 4 : la somme vaut $\displaystyle\sum_{k=1}^{n} k^3$.
+  **Étape 1 : ligne par ligne.** D’après la question 4, la somme de la ligne $k$ est $k^3$. La somme de tous les nombres est donc $\displaystyle\sum_{k=1}^{n} k^3$.
 
-  D’un seul coup : ce sont les $N$ premiers impairs, avec $N = \dfrac{n(n + 1)}{2}$, donc leur somme vaut $N^2 = \left(\dfrac{n(n + 1)}{2}\right)^2$. Les deux résultats sont égaux, d’où la formule.
+  **Étape 2 : d’un seul coup.** Ces nombres sont les $N$ premiers nombres impairs, avec $N = \dfrac{n(n + 1)}{2}$. Leur somme est donc $N^2$.
+
+  **Conclusion.** On a calculé la même somme de deux façons :
+
+  $$
+  \sum_{k=1}^{n} k^3 = \left(\frac{n(n + 1)}{2}\right)^2.
+  $$
 
   > **6. Démarche.** On trouve le rang $m$ de $2\,027$ parmi les impairs, puis la première ligne $n$ dont le dernier nombre a un rang au moins égal à $m$.
 
-  $2m - 1 = 2\,027$ donne $m = 1\,014$ : c’est le $1\,014$-ième nombre impair. Les lignes $1$ à $44$ contiennent $\dfrac{44 \times 45}{2} = 990$ nombres, et les lignes $1$ à $45$ en contiennent $\dfrac{45 \times 46}{2} = 1\,035 \geq 1\,014$. Donc $2\,027$ est dans la ligne $45$, à la place $1\,014 - 990 = 24$.
+  **Étape 1 : rang de $2\,027$ parmi les impairs.**
 
-  Vérification : la ligne $45$ commence par $45^2 - 45 + 1 = 1\,981$, et $1\,981 + 2 \times 23 = 2\,027$.
+  $$
+  \begin{aligned}
+  2m - 1 = 2\,027 &\iff 2m = 2\,028 \\
+  &\iff m = 1\,014.
+  \end{aligned}
+  $$
+
+  **Étape 2 : numéro de la ligne.**
+
+  - Les lignes $1$ à $44$ contiennent $\dfrac{44 \times 45}{2} = 990$ nombres : ce n’est pas assez.
+  - Les lignes $1$ à $45$ contiennent $\dfrac{45 \times 46}{2} = 1\,035$ nombres : c’est suffisant.
+
+  Donc $2\,027$ est dans la ligne $45$.
+
+  **Étape 3 : place dans la ligne.** $1\,014 - 990 = 24$.
+
+  **Conclusion.** $2\,027$ est le $24$-ième nombre de la ligne $45$.
+
+  *Vérification :* la ligne $45$ commence par $45^2 - 45 + 1 = 1\,981$, et $1\,981 + 2 \times 23 = 2\,027$.
 
   **À retenir.** Compter les mêmes objets de deux façons différentes donne une égalité : c’est une méthode très efficace pour démontrer une formule de somme.
 ---

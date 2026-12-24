@@ -29,51 +29,138 @@ indices:
 correction: |
   > **1. Démarche.** Coordonnées des sommets (des $0$ et des $1$), puis moyenne des coordonnées pour chaque milieu.
 
-  $I\left(\dfrac{1}{2}\,;\,0\,;\,0\right)$, $P\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$, $J\left(1\,;\,1\,;\,\dfrac{1}{2}\right)$, $L\left(\dfrac{1}{2}\,;\,1\,;\,1\right)$, $K\left(0\,;\,\dfrac{1}{2}\,;\,1\right)$, $N\left(0\,;\,0\,;\,\dfrac{1}{2}\right)$ et $\Omega\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+  **Étape 1 : sommets utiles.** $A(0\,;\,0\,;\,0)$, $B(1\,;\,0\,;\,0)$, $C(1\,;\,1\,;\,0)$, $E(0\,;\,0\,;\,1)$, $G(1\,;\,1\,;\,1)$ et $H(0\,;\,1\,;\,1)$.
+
+  **Étape 2 : milieux.**
+
+  | Point | Milieu de | Coordonnées |
+  | --- | --- | --- |
+  | $I$ | $[AB]$ | $\left(\dfrac{1}{2}\,;\,0\,;\,0\right)$ |
+  | $P$ | $[BC]$ | $\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$ |
+  | $J$ | $[CG]$ | $\left(1\,;\,1\,;\,\dfrac{1}{2}\right)$ |
+  | $L$ | $[GH]$ | $\left(\dfrac{1}{2}\,;\,1\,;\,1\right)$ |
+  | $K$ | $[HE]$ | $\left(0\,;\,\dfrac{1}{2}\,;\,1\right)$ |
+  | $N$ | $[EA]$ | $\left(0\,;\,0\,;\,\dfrac{1}{2}\right)$ |
+  | $\Omega$ | $[AG]$ | $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ |
 
   > **2. Démarche.** On calcule le milieu de chaque segment et on compare avec $\Omega$.
 
-  - Milieu de $[IL]$ : $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
-  - Milieu de $[PK]$ : $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
-  - Milieu de $[JN]$ : $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+  **Milieu de $[IL]$.**
 
-  Dans les trois cas, on obtient $\Omega$.
+  $$
+  \left(\frac{\frac{1}{2} + \frac{1}{2}}{2}\,;\,\frac{0 + 1}{2}\,;\,\frac{0 + 1}{2}\right) = \left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,\frac{1}{2}\right).
+  $$
+
+  **Milieu de $[PK]$.**
+
+  $$
+  \left(\frac{1 + 0}{2}\,;\,\frac{\frac{1}{2} + \frac{1}{2}}{2}\,;\,\frac{0 + 1}{2}\right) = \left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,\frac{1}{2}\right).
+  $$
+
+  **Milieu de $[JN]$.**
+
+  $$
+  \left(\frac{1 + 0}{2}\,;\,\frac{1 + 0}{2}\,;\,\frac{\frac{1}{2} + \frac{1}{2}}{2}\right) = \left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,\frac{1}{2}\right).
+  $$
+
+  **Conclusion.** Dans les trois cas, on obtient $\Omega$.
 
   > **3. Démarche.** Coordonnées « extrémité moins origine », puis calcul de la différence.
 
-  $\overrightarrow{\Omega I}\left(0\,;\,-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$, $\overrightarrow{\Omega P}\left(\dfrac{1}{2}\,;\,0\,;\,-\dfrac{1}{2}\right)$ et $\overrightarrow{\Omega J}\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$. On a bien $\overrightarrow{\Omega P} - \overrightarrow{\Omega I} = \left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right) = \overrightarrow{\Omega J}$.
+  **Étape 1 : coordonnées.**
+
+  $$
+  \begin{aligned}
+  \overrightarrow{\Omega I}&\left(0\,;\,-\frac{1}{2}\,;\,-\frac{1}{2}\right) \\
+  \overrightarrow{\Omega P}&\left(\frac{1}{2}\,;\,0\,;\,-\frac{1}{2}\right) \\
+  \overrightarrow{\Omega J}&\left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,0\right)
+  \end{aligned}
+  $$
+
+  **Étape 2 : différence.** Les coordonnées de $\overrightarrow{\Omega P} - \overrightarrow{\Omega I}$ sont :
+
+  $$
+  \left(\frac{1}{2} - 0\,;\,0 + \frac{1}{2}\,;\,-\frac{1}{2} + \frac{1}{2}\right) = \left(\frac{1}{2}\,;\,\frac{1}{2}\,;\,0\right).
+  $$
+
+  **Conclusion.** On a bien $\overrightarrow{\Omega J} = \overrightarrow{\Omega P} - \overrightarrow{\Omega I}$.
 
   > **4. Démarche.** Tous les points sont dans le plan $\left(\Omega\,;\,\overrightarrow{\Omega I},\overrightarrow{\Omega P}\right)$ si chaque vecteur $\overrightarrow{\Omega M}$ est une combinaison de $\overrightarrow{\Omega I}$ et $\overrightarrow{\Omega P}$ (qui ne sont pas colinéaires : la première coordonnée de $\overrightarrow{\Omega I}$ est nulle, pas celle de $\overrightarrow{\Omega P}$).
 
-  - $\overrightarrow{\Omega I}$ et $\overrightarrow{\Omega P}$ : évident.
-  - $\overrightarrow{\Omega J} = \overrightarrow{\Omega P} - \overrightarrow{\Omega I}$ (question 3).
-  - $\Omega$ est le milieu de $[IL]$, $[PK]$ et $[JN]$ : $\overrightarrow{\Omega L} = -\overrightarrow{\Omega I}$, $\overrightarrow{\Omega K} = -\overrightarrow{\Omega P}$ et $\overrightarrow{\Omega N} = -\overrightarrow{\Omega J} = \overrightarrow{\Omega I} - \overrightarrow{\Omega P}$.
+  **Étape 1 : deux vecteurs directeurs.** $\overrightarrow{\Omega I}$ et $\overrightarrow{\Omega P}$ ne sont pas colinéaires : la première coordonnée de l’un est nulle, pas celle de l’autre. Avec le point $\Omega$, ils définissent un plan $\mathcal{P}$, qui contient $I$ et $P$.
 
-  Les six points appartiennent donc au plan passant par $\Omega$ et dirigé par $\overrightarrow{\Omega I}$ et $\overrightarrow{\Omega P}$ : ils sont coplanaires.
+  **Étape 2 : point $J$.** $\overrightarrow{\Omega J} = \overrightarrow{\Omega P} - \overrightarrow{\Omega I}$ (question 3), donc $J \in \mathcal{P}$.
+
+  **Étape 3 : points $L$, $K$ et $N$.** $\Omega$ est le milieu de $[IL]$, $[PK]$ et $[JN]$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{\Omega L} &= -\overrightarrow{\Omega I} \\
+  \overrightarrow{\Omega K} &= -\overrightarrow{\Omega P} \\
+  \overrightarrow{\Omega N} &= -\overrightarrow{\Omega J} = \overrightarrow{\Omega I} - \overrightarrow{\Omega P}
+  \end{aligned}
+  $$
+
+  Ces trois vecteurs sont des combinaisons linéaires de $\overrightarrow{\Omega I}$ et $\overrightarrow{\Omega P}$, donc $L$, $K$ et $N$ sont dans $\mathcal{P}$.
+
+  **Conclusion.** Les six points $I$, $P$, $J$, $L$, $K$, $N$ sont coplanaires.
 
   > **5. Démarche.** On calcule les coordonnées de chaque vecteur côté, puis sa norme (le repère est orthonormé).
 
-  $\overrightarrow{IP}\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$, $\overrightarrow{PJ}\left(0\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$, $\overrightarrow{JL}\left(-\dfrac{1}{2}\,;\,0\,;\,\dfrac{1}{2}\right)$, $\overrightarrow{LK}\left(-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\,;\,0\right)$, $\overrightarrow{KN}\left(0\,;\,-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$, $\overrightarrow{NI}\left(\dfrac{1}{2}\,;\,0\,;\,-\dfrac{1}{2}\right)$.
+  **Étape 1 : coordonnées des côtés.**
 
-  Chacun a deux coordonnées égales à $\pm\dfrac{1}{2}$ et une nulle, donc une norme égale à $\sqrt{\dfrac{1}{4} + \dfrac{1}{4}} = \dfrac{\sqrt{2}}{2}$. L’hexagone $IPJLKN$ est plan et ses six côtés ont la même longueur. (On peut montrer qu’il est régulier.)
+  | Vecteur | Coordonnées |
+  | --- | --- |
+  | $\overrightarrow{IP}$ | $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$ |
+  | $\overrightarrow{PJ}$ | $\left(0\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ |
+  | $\overrightarrow{JL}$ | $\left(-\dfrac{1}{2}\,;\,0\,;\,\dfrac{1}{2}\right)$ |
+  | $\overrightarrow{LK}$ | $\left(-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\,;\,0\right)$ |
+  | $\overrightarrow{KN}$ | $\left(0\,;\,-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ |
+  | $\overrightarrow{NI}$ | $\left(\dfrac{1}{2}\,;\,0\,;\,-\dfrac{1}{2}\right)$ |
+
+  **Étape 2 : longueurs.** Chaque vecteur a une coordonnée nulle et deux coordonnées égales à $\dfrac{1}{2}$ ou à $-\dfrac{1}{2}$. Le repère est orthonormé, donc chaque longueur est :
+
+  $$
+  \sqrt{\frac{1}{4} + \frac{1}{4}} = \sqrt{\frac{1}{2}} = \frac{\sqrt{2}}{2}.
+  $$
+
+  **Conclusion.** L’hexagone $IPJLKN$ est plan et ses six côtés ont la même longueur, $\dfrac{\sqrt{2}}{2}$. (On peut montrer qu’il est régulier.)
 
   > **6. Démarche.** Un point et un vecteur directeur : $E$ et $\overrightarrow{EC}$.
 
-  $E(0\,;\,0\,;\,1)$ et $\overrightarrow{EC}(1\,;\,1\,;\,-1)$, donc $(EC) : x = t$, $y = t$, $z = 1 - t$ ($t \in \R$). Pour $t = \dfrac{1}{2}$, on obtient $\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ : $\Omega \in (EC)$.
+  **Étape 1 : représentation paramétrique.** La droite passe par $E(0\,;\,0\,;\,1)$ et a pour vecteur directeur $\overrightarrow{EC}(1\,;\,1\,;\,-1)$ :
+
+  $$
+  (EC) : \begin{cases} x = t \\ y = t \\ z = 1 - t \end{cases} \qquad (t \in \R).
+  $$
+
+  **Étape 2 : point $\Omega$.** Pour $t = \dfrac{1}{2}$, on obtient $x = \dfrac{1}{2}$, $y = \dfrac{1}{2}$ et $z = 1 - \dfrac{1}{2} = \dfrac{1}{2}$.
+
+  **Conclusion.** Ce sont les coordonnées de $\Omega$ : $\Omega \in (EC)$.
 
   > **7. Démarche.** Les vecteurs directeurs ne sont pas colinéaires ; on cherche un point commun avec deux paramètres distincts.
 
-  $\overrightarrow{IJ}\left(\dfrac{1}{2}\,;\,1\,;\,\dfrac{1}{2}\right)$, non colinéaire à $\overrightarrow{EC}$ (deuxième et troisième coordonnées de signes contraires pour l’un, pas pour l’autre). $(IJ) : x = \dfrac{1}{2} + \dfrac{s}{2}$, $y = s$, $z = \dfrac{s}{2}$. Le système
+  **Étape 1 : vecteurs directeurs.** $\overrightarrow{IJ}\left(\dfrac{1}{2}\,;\,1\,;\,\dfrac{1}{2}\right)$ et $\overrightarrow{EC}(1\,;\,1\,;\,-1)$. Les coordonnées du premier sont toutes positives, celles du second n’ont pas toutes le même signe : ils ne sont pas colinéaires. Les droites ne sont pas parallèles.
+
+  **Étape 2 : représentation de $(IJ)$.** Avec le point $I$ et un autre paramètre $s$ :
 
   $$
-  \begin{cases} \dfrac{1}{2} + \dfrac{s}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases}
-  \iff
-  \begin{cases} \dfrac{1}{2} + \dfrac{t}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases}
-  \iff
-  \begin{cases} t = 1 \\[4pt] s = 1 \\[4pt] \dfrac{1}{2} = 0 \end{cases}
+  (IJ) : \begin{cases} x = \dfrac{1}{2} + \dfrac{s}{2} \\[4pt] y = s \\[4pt] z = \dfrac{s}{2} \end{cases} \qquad (s \in \R).
   $$
 
-  donne, avec les deux premières équations, $\dfrac{1}{2} + \dfrac{t}{2} = t$, soit $t = s = 1$. La troisième devient alors $\dfrac{1}{2} = 0$ : faux, le système n’a pas de solution. Les droites $(IJ)$ et $(EC)$ ne sont pas sécantes ; elles sont non coplanaires.
+  **Étape 3 : recherche d’un point commun.**
+
+  $$
+  \begin{aligned}
+  & \begin{cases} \dfrac{1}{2} + \dfrac{s}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases} \\[6pt]
+  \iff\ & \begin{cases} \dfrac{1}{2} + \dfrac{t}{2} = t \\[4pt] s = t \\[4pt] \dfrac{s}{2} = 1 - t \end{cases} \\[6pt]
+  \iff\ & \begin{cases} t = 1 \\[4pt] s = 1 \\[4pt] \dfrac{1}{2} = 0 \end{cases}
+  \end{aligned}
+  $$
+
+  Les deux premières équations donnent $t = s = 1$. La troisième devient $\dfrac{1}{2} = 0$ : c’est faux, le système n’a pas de solution.
+
+  **Conclusion.** Non : les droites $(IJ)$ et $(EC)$ ne sont pas sécantes. Comme elles ne sont pas parallèles, elles sont non coplanaires.
 
   **À retenir.** Pour montrer que plusieurs points sont coplanaires, on exprime tous les vecteurs issus d’un même point comme combinaisons de deux vecteurs non colinéaires. Les coordonnées permettent ensuite de calculer des longueurs (repère orthonormé) et d’étudier des positions relatives.
 ---

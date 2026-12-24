@@ -40,7 +40,19 @@ indices:
 correction: |
   > **1. Démarche.** $f_n$ est continue et strictement croissante sur $\interff{0}{1}$, et change de signe entre $0$ et $1$ : on applique le corollaire du théorème des valeurs intermédiaires.
 
-  $f_n$ est une fonction polynôme, donc continue et dérivable, et $f_n'(x) = nx^{n-1} + 1 \geq 1 > 0$ sur $\interff{0}{1}$ : $f_n$ est strictement croissante. De plus $f_n(0) = -1 < 0$ et $f_n(1) = 1 > 0$. D’après le corollaire du théorème des valeurs intermédiaires, l’équation $f_n(x) = 0$ admet une unique solution $\alpha_n$ dans $\interff{0}{1}$. Comme $f_n(0) \neq 0$ et $f_n(1) \neq 0$, on a $0 < \alpha_n < 1$.
+  **Étape 1 : variations.** $f_n$ est une fonction polynôme : elle est continue et dérivable. Pour $x \in \interff{0}{1}$ :
+
+  $$
+  f_n'(x) = nx^{n-1} + 1 \geq 1 > 0,
+  $$
+
+  donc $f_n$ est strictement croissante sur $\interff{0}{1}$.
+
+  **Étape 2 : valeurs aux bornes.** $f_n(0) = -1 < 0$ et $f_n(1) = 1 + 1 - 1 = 1 > 0$.
+
+  **Étape 3 : corollaire du théorème des valeurs intermédiaires.** $f_n$ est continue et strictement croissante sur $\interff{0}{1}$, et $0$ est compris entre $f_n(0)$ et $f_n(1)$. L’équation $f_n(x) = 0$ a donc une unique solution $\alpha_n$ dans $\interff{0}{1}$.
+
+  **Conclusion.** Cette solution n’est ni $0$ ni $1$, car $f_n(0) \neq 0$ et $f_n(1) \neq 0$ : on a $0 < \alpha_n < 1$.
 
   > **2. Démarche.** Une fonction strictement croissante qui s’annule en $\alpha_n$ est négative avant et positive après.
 
@@ -57,7 +69,11 @@ correction: |
   Comme $f_n(\alpha_n) = 0$, $\alpha_n - 1 = -\alpha_n^n$. Donc :
 
   $$
-  f_{n+1}(\alpha_n) = \alpha_n^{n+1} + \alpha_n - 1 = \alpha_n^{n+1} - \alpha_n^n = \alpha_n^n(\alpha_n - 1).
+  \begin{aligned}
+  f_{n+1}(\alpha_n) &= \alpha_n^{n+1} + \alpha_n - 1 \\
+  &= \alpha_n^{n+1} - \alpha_n^n \\
+  &= \alpha_n^n(\alpha_n - 1).
+  \end{aligned}
   $$
 
   Comme $0 < \alpha_n < 1$, $\alpha_n^n > 0$ et $\alpha_n - 1 < 0$ : $f_{n+1}(\alpha_n) < 0$. D’après la question 2 appliquée à $f_{n+1}$, cela signifie que $\alpha_n < \alpha_{n+1}$. La suite $(\alpha_n)$ est strictement croissante.
@@ -91,16 +107,29 @@ correction: |
   > **8.b. Démarche.** On calcule $f_n$ en ce point et on compare $\mathrm{e}^{-\sqrt{n}}$ à $\dfrac{1}{\sqrt{n}}$.
 
   $$
-  f_n\left(1 - \frac{1}{\sqrt{n}}\right) = \left(1 - \frac{1}{\sqrt{n}}\right)^n + 1 - \frac{1}{\sqrt{n}} - 1 \leq \mathrm{e}^{-\sqrt{n}} - \frac{1}{\sqrt{n}}.
+  \begin{aligned}
+  f_n\left(1 - \frac{1}{\sqrt{n}}\right) &= \left(1 - \frac{1}{\sqrt{n}}\right)^n + 1 - \frac{1}{\sqrt{n}} - 1 \\
+  &\leq \mathrm{e}^{-\sqrt{n}} - \frac{1}{\sqrt{n}}.
+  \end{aligned}
   $$
 
   Avec $y = \sqrt{n}$ : $\mathrm{e}^{\sqrt{n}} > \sqrt{n} > 0$, donc, en passant aux inverses, $\mathrm{e}^{-\sqrt{n}} < \dfrac{1}{\sqrt{n}}$. Ainsi $f_n\left(1 - \dfrac{1}{\sqrt{n}}\right) < 0$.
 
   > **8.c. Démarche.** La question 2 traduit le signe de $f_n$ en position par rapport à $\alpha_n$ ; on conclut avec les gendarmes.
 
-  Le réel $1 - \dfrac{1}{\sqrt{n}}$ est dans $\interff{0}{1}$ et $f_n$ y est strictement négative : d’après la question 2, $1 - \dfrac{1}{\sqrt{n}} < \alpha_n$. On a donc $1 - \dfrac{1}{\sqrt{n}} < \alpha_n < 1$. Comme $\dfrac{1}{\sqrt{n}}$ tend vers $0$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} \alpha_n = 1$, sans raisonnement par l’absurde.
+  **Étape 1 : position de $1 - \dfrac{1}{\sqrt{n}}$.** Ce réel est dans $\interff{0}{1}$, et $f_n$ y est strictement négative d’après 8.b. D’après la question 2, il est donc strictement inférieur à $\alpha_n$ :
 
-  Pour $n = 100$ : $1 - \dfrac{1}{10} = 0{,}9 < \alpha_{100} \approx 0{,}9666 < 1$. L’encadrement indique aussi que l’écart $1 - \alpha_n$ est au plus $\dfrac{1}{\sqrt{n}}$.
+  $$
+  1 - \frac{1}{\sqrt{n}} < \alpha_n < 1.
+  $$
+
+  **Étape 2 : limite.** Quand $n$ tend vers $+\infty$, $\dfrac{1}{\sqrt{n}}$ tend vers $0$, donc $1 - \dfrac{1}{\sqrt{n}}$ tend vers $1$.
+
+  **Conclusion.** D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} \alpha_n = 1$. On n’a pas eu besoin d’un raisonnement par l’absurde.
+
+  *Vérification pour $n = 100$ :* $1 - \dfrac{1}{10} = 0{,}9 < \alpha_{100} \approx 0{,}9666 < 1$.
+
+  *Remarque :* l’encadrement montre aussi que l’écart $1 - \alpha_n$ est au plus $\dfrac{1}{\sqrt{n}}$.
 
   **À retenir.** Quand une suite est définie par des solutions d’équations ($\alpha_n$ solution de $f_n(x) = 0$), on la compare à elle-même en calculant le **signe de $f_{n+1}(\alpha_n)$**. Pour encadrer $\alpha_n$, il suffit de trouver un point où $f_n$ est négative et un point où elle est positive : avec la monotonie de $f_n$, on sait de quel côté de $\alpha_n$ chacun se trouve.
 ---

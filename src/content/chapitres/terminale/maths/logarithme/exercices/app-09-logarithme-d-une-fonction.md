@@ -22,21 +22,32 @@ indices:
 correction: |
   > **1. Démarche.** Pour que $f$ soit définie, ce qui est dans le logarithme doit être strictement positif. La forme canonique montre que c’est toujours le cas.
 
-  $(x - 2)^2 + 1 = x^2 - 4x + 4 + 1 = x^2 - 4x + 5$. Un carré étant positif, $x^2 - 4x + 5 \geq 1 > 0$ pour tout réel $x$. La fonction $u : x \mapsto x^2 - 4x + 5$ est dérivable et strictement positive sur $\R$, donc $f = \ln(u)$ est définie et dérivable sur $\R$.
+  **Étape 1 : forme canonique.** On développe :
+
+  $$
+  \begin{aligned}
+  (x - 2)^2 + 1 &= x^2 - 4x + 4 + 1 \\
+  &= x^2 - 4x + 5.
+  \end{aligned}
+  $$
+
+  **Étape 2 : signe.** Un carré est positif, donc $(x - 2)^2 + 1 \geq 1 > 0$ pour tout réel $x$.
+
+  **Conclusion.** La fonction $u : x \mapsto x^2 - 4x + 5$ est dérivable et strictement positive sur $\R$, donc $f = \ln(u)$ est définie et dérivable sur $\R$.
 
   > **2. Démarche.** On applique $\big(\ln(u)\big)' = \dfrac{u'}{u}$. Le dénominateur $u(x)$ est strictement positif, donc $f'$ a le signe de $u'$ : $f$ a les mêmes variations que $u$.
+
+  **Étape 1 : dérivée.** Avec $u(x) = x^2 - 4x + 5$ et $u'(x) = 2x - 4$ :
 
   $$
   f'(x) = \frac{2x - 4}{x^2 - 4x + 5}.
   $$
 
-  Le dénominateur est strictement positif, donc $f'(x)$ a le signe de $2x - 4$ : négatif pour $x < 2$, positif pour $x > 2$. La fonction $f$ est décroissante sur $\interof{-\infty}{2}$ et croissante sur $\interfo{2}{+\infty}$.
+  **Étape 2 : signe.** Le dénominateur est strictement positif, donc $f'(x)$ a le signe de $2x - 4$, qui s’annule en $2$ : négatif pour $x < 2$, positif pour $x > 2$.
 
-  Son minimum est $f(2) = \ln(4 - 8 + 5) = \ln 1 = 0$.
+  **Étape 3 : minimum.** $f(2) = \ln(4 - 8 + 5) = \ln 1 = 0$.
 
-  > **3. Démarche.** C’est une limite de composée : on calcule la limite de l’intérieur $u(x)$, puis celle de $\ln$ en ce point.
-
-  En $+\infty$ comme en $-\infty$, $u(x) = x^2 - 4x + 5$ se comporte comme $x^2$ et tend vers $+\infty$. Comme $\lim\limits_{X \to +\infty} \ln X = +\infty$, par composition $\lim\limits_{x \to \pm\infty} f(x) = +\infty$.
+  **Conclusion.** $f$ est décroissante sur $\interof{-\infty}{2}$ et croissante sur $\interfo{2}{+\infty}$. Son minimum est $0$, atteint en $2$.
 
   $$
   \begin{array}{|c|ccccc|}
@@ -52,13 +63,30 @@ correction: |
   \end{array}
   $$
 
+  Les limites du tableau sont calculées à la question 3.
+
+  > **3. Démarche.** C’est une limite de composée : on calcule la limite de l’intérieur $u(x)$, puis celle de $\ln$ en ce point.
+
+  **Étape 1 : limite de l’intérieur.** Pour $x \neq 0$, $u(x) = x^2\left(1 - \dfrac{4}{x} + \dfrac{5}{x^2}\right)$. La parenthèse tend vers $1$ et $x^2$ tend vers $+\infty$, en $+\infty$ comme en $-\infty$. Donc $u(x)$ tend vers $+\infty$.
+
+  **Étape 2 : limite du logarithme.** $\lim\limits_{X \to +\infty} \ln X = +\infty$.
+
+  **Conclusion.** Par composition, $\lim\limits_{x \to -\infty} f(x) = +\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+
   > **4. Démarche.** On compare deux logarithmes : ils sont égaux si et seulement si les nombres sont égaux. On obtient une équation du second degré.
 
+  **Étape 1 : supprimer les logarithmes.**
+
   $$
-  f(x) = \ln 2 \iff x^2 - 4x + 5 = 2 \iff x^2 - 4x + 3 = 0 \iff (x - 1)(x - 3) = 0.
+  \begin{aligned}
+  f(x) = \ln 2 &\iff x^2 - 4x + 5 = 2 \\
+  &\iff x^2 - 4x + 3 = 0.
+  \end{aligned}
   $$
 
-  Les solutions sont $1$ et $3$ (pas de condition à vérifier, puisque $f$ est définie sur $\R$). Elles sont symétriques par rapport à $2$, ce qui est cohérent avec le tableau.
+  **Étape 2 : résolution.** $\Delta = (-4)^2 - 4 \times 3 = 4$, donc $x = \dfrac{4 - 2}{2} = 1$ ou $x = \dfrac{4 + 2}{2} = 3$.
+
+  **Conclusion.** Les solutions sont $1$ et $3$. Il n’y a pas de condition à vérifier, car $f$ est définie sur $\R$. Elles sont symétriques par rapport à $2$, ce qui est cohérent avec le tableau.
 
   **À retenir.** Pour $f = \ln(u)$, la dérivée $\dfrac{u'}{u}$ a le signe de $u'$ quand $u > 0$ : $\ln(u)$ a les mêmes variations que $u$. Les limites se calculent par composition : d’abord la limite de $u$, puis celle de $\ln$.
 ---

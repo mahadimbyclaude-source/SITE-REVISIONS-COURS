@@ -39,14 +39,32 @@ indices:
 correction: |
   > **1. Démarche.** $X_1$ est pair si et seulement si $X_1 = 0$ ; $X_2$ est pair si $X_2 = 0$ ou $X_2 = 2$.
 
-  $q_1 = P(X_1 = 0) = 1 - p$. $q_2 = P(X_2 = 0) + P(X_2 = 2) = (1 - p)^2 + p^2 = 1 - 2p + 2p^2$.
+  **Étape 1 : $q_1$.** $X_1$ vaut $0$ ou $1$, donc il est pair seulement s’il vaut $0$ :
+
+  $$
+  q_1 = P(X_1 = 0) = 1 - p.
+  $$
+
+  **Étape 2 : $q_2$.** $X_2$ vaut $0$, $1$ ou $2$, donc il est pair s’il vaut $0$ ou $2$ :
+
+  $$
+  \begin{aligned}
+  q_2 &= P(X_2 = 0) + P(X_2 = 2) \\
+  &= (1 - p)^2 + p^2 \\
+  &= 1 - 2p + 2p^2.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On conditionne par la parité de $X_n$ ; l’épreuve numéro $n + 1$ est indépendante des précédentes.
 
   On note $A$ l’événement « $X_n$ est pair » et $S$ l’événement « la $(n + 1)$-ième épreuve est un succès ». $X_{n+1} = X_n + 1$ si $S$ est réalisé, $X_n$ sinon. Donc « $X_{n+1}$ est pair » $= \left(A \cap \overline{S}\right) \cup \left(\overline{A} \cap S\right)$, réunion d’événements incompatibles. Par indépendance :
 
   $$
-  q_{n+1} = q_n(1 - p) + (1 - q_n)p = q_n - 2p\,q_n + p = (1 - 2p)\,q_n + p.
+  \begin{aligned}
+  q_{n+1} &= q_n(1 - p) + (1 - q_n)p \\
+  &= q_n - 2p\,q_n + p \\
+  &= (1 - 2p)\,q_n + p.
+  \end{aligned}
   $$
 
   > **3. Démarche.** Suite arithmético-géométrique : on retranche le point fixe $\dfrac{1}{2}$ pour obtenir une suite géométrique.
@@ -54,41 +72,85 @@ correction: |
   Le réel $\dfrac{1}{2}$ vérifie $(1 - 2p) \times \dfrac{1}{2} + p = \dfrac{1}{2}$. Donc :
 
   $$
-  q_{n+1} - \frac{1}{2} = (1 - 2p)\,q_n + p - \left((1 - 2p) \times \frac{1}{2} + p\right) = (1 - 2p)\left(q_n - \frac{1}{2}\right).
+  \begin{aligned}
+  q_{n+1} - \frac{1}{2} &= (1 - 2p)\,q_n + p - \left((1 - 2p) \times \frac{1}{2} + p\right) \\
+  &= (1 - 2p)\left(q_n - \frac{1}{2}\right).
+  \end{aligned}
   $$
 
   La suite $\left(q_n - \dfrac{1}{2}\right)$ est géométrique de raison $1 - 2p$ et de premier terme $q_0 - \dfrac{1}{2} = \dfrac{1}{2}$. D’où $q_n = \dfrac{1}{2} + \dfrac{1}{2}(1 - 2p)^n$.
 
   > **4. Démarche.** Comme $0 < p < 1$, la raison $1 - 2p$ est strictement comprise entre $-1$ et $1$.
 
-  $0 < p < 1$ donne $-1 < 1 - 2p < 1$, donc $(1 - 2p)^n \to 0$ et $q_n \to \dfrac{1}{2}$ : après beaucoup d’épreuves, le nombre de succès a autant de chances d’être pair qu’impair.
+  **Étape 1 : limite de $q_n$.** $0 < p < 1$ donne $-1 < 1 - 2p < 1$, donc $(1 - 2p)^n \to 0$ et $q_n \to \dfrac{1}{2}$ : après beaucoup d’épreuves, le nombre de succès a autant de chances d’être pair qu’impair.
 
-  $q_n > \dfrac{1}{2}$ pour tout $n$ si et seulement si $(1 - 2p)^n > 0$ pour tout $n$, c’est-à-dire $1 - 2p > 0$ (si $1 - 2p < 0$, les puissances impaires sont négatives ; si $1 - 2p = 0$, elles sont nulles pour $n \geq 1$). C’est le cas si et seulement si $p < \dfrac{1}{2}$.
+  **Étape 2 : à quelle condition $q_n$ dépasse-t-il toujours $\dfrac{1}{2}$ ?** $q_n > \dfrac{1}{2}$ pour tout $n$ si et seulement si $(1 - 2p)^n > 0$ pour tout $n$, c’est-à-dire $1 - 2p > 0$ (si $1 - 2p < 0$, les puissances impaires sont négatives ; si $1 - 2p = 0$, elles sont nulles pour $n \geq 1$). C’est le cas si et seulement si $p < \dfrac{1}{2}$.
 
-  Pour $p = \dfrac{1}{2}$, $q_n = \dfrac{1}{2}$ dès $n = 1$ : avec une pièce équilibrée, la parité du nombre de « pile » est équilibrée dès le premier lancer.
+  **Étape 3 : cas où $p = \dfrac{1}{2}$.** Pour $p = \dfrac{1}{2}$, $q_n = \dfrac{1}{2}$ dès $n = 1$ : avec une pièce équilibrée, la parité du nombre de « pile » est équilibrée dès le premier lancer.
 
   > **5. Démarche.** On développe les deux puissances avec la formule du binôme ; en les additionnant, les termes d’indice impair s’éliminent.
 
+  **Étape 1 : deux développements par la formule du binôme.**
+
   $$
-  1 = \big((1 - p) + p\big)^n = \sum_{k=0}^{n} \binom{n}{k}p^k(1 - p)^{n-k} = \sum_{k=0}^{n} P(X_n = k),
+  \begin{aligned}
+  1 &= \big((1 - p) + p\big)^n \\
+  &= \sum_{k=0}^{n} \binom{n}{k}p^k(1 - p)^{n-k} \\
+  &= \sum_{k=0}^{n} P(X_n = k),
+  \end{aligned}
   $$
 
   $$
-  (1 - 2p)^n = \big((1 - p) - p\big)^n = \sum_{k=0}^{n} \binom{n}{k}(-p)^k(1 - p)^{n-k} = \sum_{k=0}^{n} (-1)^k\,P(X_n = k).
+  \begin{aligned}
+  (1 - 2p)^n &= \big((1 - p) - p\big)^n \\
+  &= \sum_{k=0}^{n} \binom{n}{k}(-p)^k(1 - p)^{n-k} \\
+  &= \sum_{k=0}^{n} (-1)^k\,P(X_n = k).
+  \end{aligned}
   $$
 
-  En additionnant, $1 + (-1)^k$ vaut $2$ pour $k$ pair et $0$ pour $k$ impair :
+  **Étape 2 : additionner.** En additionnant, $1 + (-1)^k$ vaut $2$ pour $k$ pair et $0$ pour $k$ impair :
 
   $$
-  1 + (1 - 2p)^n = 2\sum_{k \text{ pair}} P(X_n = k) = 2q_n, \qquad \text{donc} \qquad q_n = \frac{1}{2} + \frac{1}{2}(1 - 2p)^n.
+  \begin{aligned}
+  1 + (1 - 2p)^n &= 2\sum_{k \text{ pair}} P(X_n = k) \\
+  &= 2q_n,
+  \end{aligned}
+  $$
+
+  donc
+
+  $$
+  q_n = \frac{1}{2} + \frac{1}{2}(1 - 2p)^n.
   $$
 
   (En faisant la différence, on obtient de même $P(X_n \text{ impair}) = \dfrac{1}{2} - \dfrac{1}{2}(1 - 2p)^n$.)
 
   > **6. Démarche.** La lampe est allumée si et seulement si le nombre d’appuis est impair ; ce nombre suit la loi $\mathcal{B}(3\,;0{,}3)$.
 
-  - Avec la formule : $1 - q_3 = \dfrac{1}{2} - \dfrac{1}{2} \times 0{,}4^3 = 0{,}5 - 0{,}032 = 0{,}468$.
-  - Directement : $P(X_3 = 1) + P(X_3 = 3) = 3 \times 0{,}3 \times 0{,}7^2 + 0{,}3^3 = 0{,}441 + 0{,}027 = 0{,}468$.
+  Le nombre d’appuis suit la loi $\mathcal{B}(3\,;\,0{,}3)$, et la lampe est allumée si et seulement si ce nombre est impair. La probabilité cherchée est donc $1 - q_3$.
+
+  **Étape 1 : avec la formule.** On a $1 - 2p = 1 - 0{,}6 = 0{,}4$, donc
+
+  $$
+  \begin{aligned}
+  1 - q_3 &= \frac{1}{2} - \frac{1}{2} \times 0{,}4^3 \\
+  &= 0{,}5 - 0{,}032 \\
+  &= 0{,}468.
+  \end{aligned}
+  $$
+
+  **Étape 2 : directement.** Les valeurs impaires possibles sont $1$ et $3$ :
+
+  $$
+  \begin{aligned}
+  & P(X_3 = 1) + P(X_3 = 3) \\
+  =\ & 3 \times 0{,}3 \times 0{,}7^2 + 0{,}3^3 \\
+  =\ & 0{,}441 + 0{,}027 \\
+  =\ & 0{,}468.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux méthodes donnent la même probabilité : $0{,}468$.
 
   > **7.a. Démarche.** Le nombre $Y$ de bits modifiés suit la loi $\mathcal{B}(8\,;0{,}01)$. Un message modifié sans être détecté correspond à $Y$ pair et non nul.
 
@@ -97,7 +159,10 @@ correction: |
   Le contrôle ne signale rien si $Y$ est pair. L’erreur passe inaperçue si $Y$ est pair et $Y \neq 0$ :
 
   $$
-  P(Y \text{ pair}) - P(Y = 0) = \frac{1}{2} + \frac{1}{2} \times 0{,}98^8 - 0{,}99^8 \approx 0{,}925\,38 - 0{,}922\,74 \approx 0{,}002\,6.
+  \begin{aligned}
+  & P(Y \text{ pair}) - P(Y = 0) \\
+  =\ & \frac{1}{2} + \frac{1}{2} \times 0{,}98^8 - 0{,}99^8 \approx 0{,}925\,38 - 0{,}922\,74 \approx 0{,}002\,6.
+  \end{aligned}
   $$
 
   > **7.b. Démarche.** Probabilité conditionnelle : détecté sachant modifié.

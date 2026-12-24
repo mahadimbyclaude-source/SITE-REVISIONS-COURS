@@ -21,41 +21,75 @@ indices:
 correction: |
   > **1. Démarche.** Puissance d’une matrice diagonale.
 
-  $D^n = \begin{pmatrix} 2^n & 0 \\ 0 & (-1)^n \end{pmatrix}$, donc $D^{10} = \begin{pmatrix} 1024 & 0 \\ 0 & 1 \end{pmatrix}$.
+  Pour une matrice diagonale, on élève chaque coefficient de la diagonale à la puissance $n$ :
+
+  $$
+  D^n = \begin{pmatrix} 2^n & 0 \\ 0 & (-1)^n \end{pmatrix}.
+  $$
+
+  Pour $n = 10$, $2^{10} = 1\,024$ et $(-1)^{10} = 1$ :
+
+  $$
+  D^{10} = \begin{pmatrix} 1\,024 & 0 \\ 0 & 1 \end{pmatrix}.
+  $$
 
   > **2.a. Démarche.** Calcul direct.
 
-  $T^2 = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}$ et $T^3 = T^2 T = \begin{pmatrix} 1 & 9 \\ 0 & 1 \end{pmatrix}$.
+  $$
+  \begin{aligned}
+  T^2 &= \begin{pmatrix} 1 & 3 \\
+  0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\
+  0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3 + 3 \\
+  0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 6 \\
+  0 & 1 \end{pmatrix} \\
+  T^3 &= T^2 T \\
+  &= \begin{pmatrix} 1 & 6 \\
+  0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\
+  0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 9 \\
+  0 & 1 \end{pmatrix}
+  \end{aligned}
+  $$
 
   > **2.b. Démarche.** On conjecture à partir des premiers calculs, puis récurrence.
 
-  Conjecture : $T^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$.
+  **Étape 1 : conjecture.** Le coefficient en haut à droite prend les valeurs $3$, $6$, $9$. On conjecture que $T^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$.
 
-  *Initialisation.* $T^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ : la formule est vraie pour $n = 0$.
+  **Étape 2 : initialisation.** Pour $n = 0$, $T^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ : la formule est vraie.
 
-  *Hérédité.* Supposons la formule vraie au rang $n$. Alors
+  **Étape 3 : hérédité.** On suppose la formule vraie pour un certain entier $n$ :
 
   $$
-  T^{n+1} = T^n T = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3 + 3n \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3(n + 1) \\ 0 & 1 \end{pmatrix}.
+  \begin{aligned}
+  T^{n+1} &= T^n T \\
+  &= \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} \\
+  &= \begin{pmatrix} 1 & 3 + 3n \\ 0 & 1 \end{pmatrix} \\
+  &= \begin{pmatrix} 1 & 3(n + 1) \\ 0 & 1 \end{pmatrix}.
+  \end{aligned}
   $$
 
-  *Conclusion.* Pour tout entier naturel $n$, $T^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$.
+  La formule est vraie au rang $n + 1$.
+
+  **Conclusion.** Pour tout entier naturel $n$, $T^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$.
 
   > **3. Démarche.** Récurrence, en calculant soigneusement le coefficient en haut à droite.
 
-  *Initialisation.* $K^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, qui correspond à la formule pour $n = 0$.
+  **Étape 1 : initialisation.** Pour $n = 0$, $K^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, et la formule donne bien $2^0 = 1$ sur la diagonale et $0$ ailleurs.
 
-  *Hérédité.* Si $K^n = \begin{pmatrix} 2^n & n2^{n-1} \\ 0 & 2^n \end{pmatrix}$, alors
+  **Étape 2 : hérédité.** On suppose la formule vraie pour un certain entier $n$. Le coefficient en haut à droite de $K^n K$ est $2^n \times 1 + n2^{n-1} \times 2 = 2^n + n2^n$ :
 
   $$
-  K^{n+1} = K^n K = \begin{pmatrix} 2^{n+1} & 2^n + n2^{n} \\ 0 & 2^{n+1} \end{pmatrix} = \begin{pmatrix} 2^{n+1} & (n + 1)2^{n} \\ 0 & 2^{n+1} \end{pmatrix},
+  \begin{aligned}
+  K^{n+1} &= \begin{pmatrix} 2^n & n2^{n-1} \\ 0 & 2^n \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} \\
+  &= \begin{pmatrix} 2^{n+1} & 2^n + n2^n \\ 0 & 2^{n+1} \end{pmatrix} \\
+  &= \begin{pmatrix} 2^{n+1} & (n + 1)2^n \\ 0 & 2^{n+1} \end{pmatrix}.
+  \end{aligned}
   $$
 
-  ce qui est la formule au rang $n + 1$.
+  C’est la formule au rang $n + 1$.
 
-  *Conclusion.* La formule est vraie pour tout entier naturel $n$. Par exemple $K^3 = \begin{pmatrix} 8 & 12 \\ 0 & 8 \end{pmatrix}$.
+  **Conclusion.** La formule est vraie pour tout entier naturel $n$.
 
-  Conclusion : $D^n = \begin{pmatrix} 2^n & 0 \\ 0 & (-1)^n \end{pmatrix}$, $T^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$ et $K^n = \begin{pmatrix} 2^n & n2^{n-1} \\ 0 & 2^n \end{pmatrix}$.
+  *Exemple :* $K^3 = \begin{pmatrix} 8 & 3 \times 4 \\ 0 & 8 \end{pmatrix} = \begin{pmatrix} 8 & 12 \\ 0 & 8 \end{pmatrix}$.
 
   **À retenir.** Pour obtenir $A^n$, on calcule les premières puissances, on conjecture, puis on démontre par récurrence en écrivant $A^{n+1} = A^n A$.
 ---

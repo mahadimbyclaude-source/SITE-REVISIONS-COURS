@@ -25,22 +25,48 @@ indices:
 correction: |
   > **1. Démarche.** Un placement est une façon de ranger les six personnes : c’est une permutation. Pour la contrainte, on regroupe Inès et Tom en un bloc.
 
-  1. $6! = 720$ placements.
-  2. Le bloc « Inès et Tom » et les $4$ autres amis forment $5$ « objets » à ranger : $5! = 120$ façons. Dans le bloc, Inès peut être à gauche ou à droite de Tom : $2$ façons. Total : $120 \times 2 = 240$ placements.
+  **1.a.** On range $6$ personnes distinctes sur $6$ places : $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = 720$ placements.
+
+  **1.b.** **Étape 1 : le bloc.** Inès et Tom sont côte à côte : on les considère comme un seul « objet ». Avec les $4$ autres amis, il y a $5$ objets à ranger : $5! = 120$ façons.
+
+  **Étape 2 : dans le bloc.** Inès est à gauche de Tom, ou à droite : $2$ façons.
+
+  **Étape 3 : produit.** $120 \times 2 = 240$.
+
+  **Conclusion.** Il y a $720$ placements en tout, dont $240$ où Inès et Tom sont côte à côte.
 
   > **2. Démarche.** Les cinq lettres de PROBA sont distinctes : une anagramme est une permutation de ces lettres. Pour la contrainte, on choisit d’abord la première lettre.
 
-  $5! = 120$ anagrammes. Pour commencer par une voyelle, on choisit la première lettre parmi O et A ($2$ choix), puis on range les $4$ autres lettres ($4! = 24$ façons) : $2 \times 24 = 48$ anagrammes.
+  **Étape 1 : toutes les anagrammes.** On range $5$ lettres distinctes : $5! = 120$.
+
+  **Étape 2 : première lettre.** Les voyelles sont O et A : $2$ choix.
+
+  **Étape 3 : autres lettres.** On range les $4$ lettres restantes : $4! = 24$ façons. Donc $2 \times 24 = 48$.
+
+  **Conclusion.** PROBA a $120$ anagrammes, dont $48$ commencent par une voyelle.
 
   > **3. Démarche.** Avec des lettres numérotées, toutes distinctes, on sait compter (permutations). On regarde ensuite combien de mots numérotés se confondent quand on efface les numéros, et on divise.
 
-  1. Les six lettres numérotées sont distinctes : $6! = 720$ mots.
-  2. Fixons un mot, par exemple ANANAS. Les trois A occupent trois places : on peut y répartir les numéros $1$, $2$, $3$ de $3! = 6$ façons. De même, les numéros des deux N se répartissent de $2! = 2$ façons. Chaque mot correspond donc à $6 \times 2 = 12$ mots numérotés.
-  3. Le nombre d’anagrammes est $\dfrac{720}{12} = 60$.
+  **3.a.** Les six lettres numérotées sont distinctes : on peut former $6! = 720$ mots.
+
+  **3.b.** On fixe un mot, par exemple ANANAS.
+
+  - Les trois A occupent trois places : on y répartit les numéros $1$, $2$, $3$ de $3! = 6$ façons.
+  - Les deux N occupent deux places : on y répartit les numéros $1$, $2$ de $2! = 2$ façons.
+
+  Chaque mot correspond donc à $6 \times 2 = 12$ mots numérotés.
+
+  **3.c.** Chaque anagramme a été comptée $12$ fois : $\dfrac{720}{12} = 60$.
+
+  **Conclusion.** Le mot ANANAS possède $60$ anagrammes.
 
   > **4. Démarche.** On calcule le nombre de permutations, puis on convertit des secondes en jours.
 
-  $10! = 3\,628\,800$ permutations, donc $3\,628\,800$ secondes. Un jour dure $86\,400$ secondes, d’où $\dfrac{3\,628\,800}{86\,400} = 42$ jours.
+  **Étape 1 : nombre de permutations.** $10! = 3\,628\,800$, donc il faut $3\,628\,800$ secondes.
+
+  **Étape 2 : conversion.** Un jour dure $24 \times 60 \times 60 = 86\,400$ secondes, et $\dfrac{3\,628\,800}{86\,400} = 42$.
+
+  **Conclusion.** Il faut $42$ jours à l’ordinateur.
 
   **À retenir.** Ranger $n$ objets distincts : $n!$ façons. Avec des objets identiques, on compte comme s’ils étaient distincts, puis on divise par le nombre de façons de permuter les objets identiques entre eux.
 ---

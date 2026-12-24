@@ -22,29 +22,63 @@ indices:
 correction: |
   > **1. Démarche.** On met en facteur l’exponentielle de l’angle moitié, de façon à faire apparaître deux exponentielles conjuguées, puis on applique la formule d’Euler du cosinus.
 
+  On écrit $1 = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}} \times \mathrm{e}^{-\mathrm{i}\frac{\theta}{2}}$ et $\mathrm{e}^{\mathrm{i}\theta} = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}} \times \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}$ :
+
   $$
-  1 + \mathrm{e}^{\mathrm{i}\theta} = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\left(\mathrm{e}^{-\mathrm{i}\frac{\theta}{2}} + \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right) = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}} \times 2\cos\left(\frac{\theta}{2}\right).
+  \begin{aligned}
+  1 + \mathrm{e}^{\mathrm{i}\theta} &= \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\left(\mathrm{e}^{-\mathrm{i}\frac{\theta}{2}} + \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right) \\
+  &= \mathrm{e}^{\mathrm{i}\frac{\theta}{2}} \times 2\cos\left(\frac{\theta}{2}\right) \\
+  &= 2\cos\left(\frac{\theta}{2}\right)\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}.
+  \end{aligned}
   $$
+
+  La deuxième ligne vient de la formule d’Euler.
 
   > **2. Démarche.** On vérifie que le coefficient est strictement positif : on a alors une forme exponentielle.
 
-  Comme $\theta \in \interoo{-\pi}{\pi}$, $\dfrac{\theta}{2} \in \interoo{-\dfrac{\pi}{2}}{\dfrac{\pi}{2}}$, donc $\cos\dfrac{\theta}{2} > 0$. Ainsi $\left|1 + \mathrm{e}^{\mathrm{i}\theta}\right| = 2\cos\dfrac{\theta}{2}$ et $\arg\left(1 + \mathrm{e}^{\mathrm{i}\theta}\right) = \dfrac{\theta}{2}\;[2\pi]$.
+  **Étape 1 : signe du coefficient.** $-\pi < \theta < \pi$, donc $-\dfrac{\pi}{2} < \dfrac{\theta}{2} < \dfrac{\pi}{2}$ et $\cos\dfrac{\theta}{2} > 0$.
+
+  **Étape 2 : lecture.** L’écriture de la question 1 est de la forme $r\,\mathrm{e}^{\mathrm{i}\alpha}$ avec $r = 2\cos\dfrac{\theta}{2} > 0$ : c’est une forme exponentielle.
+
+  **Conclusion.** $\left|1 + \mathrm{e}^{\mathrm{i}\theta}\right| = 2\cos\dfrac{\theta}{2}$ et $\arg\left(1 + \mathrm{e}^{\mathrm{i}\theta}\right) = \dfrac{\theta}{2}\;[2\pi]$.
 
   > **3. Démarche.** On applique avec $\theta = \dfrac{2\pi}{3}$, puis on contrôle par la forme algébrique.
 
-  $1 + \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} = 2\cos\dfrac{\pi}{3}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} = 2 \times \dfrac{1}{2}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$.
+  **Étape 1 : application.** $\dfrac{2\pi}{3} \in \interoo{-\pi}{\pi}$. Avec $\theta = \dfrac{2\pi}{3}$, $\dfrac{\theta}{2} = \dfrac{\pi}{3}$ :
 
-  Vérification : $1 + \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} = 1 - \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\mathrm{i} = \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\mathrm{i}$, qui est bien $\mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$.
+  $$
+  \begin{aligned}
+  1 + \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} &= 2\cos\frac{\pi}{3}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} \\
+  &= 2 \times \frac{1}{2}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} \\
+  &= \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : vérification avec la forme algébrique.**
+
+  $$
+  \begin{aligned}
+  1 + \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} &= 1 - \frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i} \\
+  &= \frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}.
+  \end{aligned}
+  $$
+
+  C’est bien $\cos\dfrac{\pi}{3} + \mathrm{i}\sin\dfrac{\pi}{3} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$.
 
   > **4. Démarche.** Même factorisation ; cette fois on reconnaît la formule d’Euler du sinus : $\mathrm{e}^{\mathrm{i}a} - \mathrm{e}^{-\mathrm{i}a} = 2\mathrm{i}\sin a$.
 
+  **Étape 1 : factorisation.** Comme $\mathrm{e}^{-\mathrm{i}a} - \mathrm{e}^{\mathrm{i}a} = -2\mathrm{i}\sin a$ :
+
   $$
-  1 - \mathrm{e}^{\mathrm{i}\theta} = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\left(\mathrm{e}^{-\mathrm{i}\frac{\theta}{2}} - \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right) = \mathrm{e}^{\mathrm{i}\frac{\theta}{2}} \times \left(-2\mathrm{i}\sin\frac{\theta}{2}\right).
+  \begin{aligned}
+  1 - \mathrm{e}^{\mathrm{i}\theta} &= \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\left(\mathrm{e}^{-\mathrm{i}\frac{\theta}{2}} - \mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right) \\
+  &= -2\mathrm{i}\sin\left(\frac{\theta}{2}\right)\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}.
+  \end{aligned}
   $$
 
-  En passant au module, avec $|-2\mathrm{i}| = 2$ et $\left|\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right| = 1$ : $\left|1 - \mathrm{e}^{\mathrm{i}\theta}\right| = 2\left|\sin\dfrac{\theta}{2}\right|$.
+  **Étape 2 : module.** $|-2\mathrm{i}| = 2$ et $\left|\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}\right| = 1$.
 
-  Conclusion : pour $\theta \in \interoo{-\pi}{\pi}$, $1 + \mathrm{e}^{\mathrm{i}\theta}$ a pour module $2\cos\dfrac{\theta}{2}$ et pour argument $\dfrac{\theta}{2}$ ; $1 + \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$ ; et $\left|1 - \mathrm{e}^{\mathrm{i}\theta}\right| = 2\left|\sin\dfrac{\theta}{2}\right|$.
+  **Conclusion.** $\left|1 - \mathrm{e}^{\mathrm{i}\theta}\right| = 2\left|\sin\dfrac{\theta}{2}\right|$. La valeur absolue est nécessaire : $\sin\dfrac{\theta}{2}$ est négatif quand $\theta < 0$.
 
   **À retenir.** La technique de l’angle moitié — factoriser par $\mathrm{e}^{\mathrm{i}\frac{\theta}{2}}$ — transforme une somme d’exponentielles en un produit. Géométriquement, $\left|1 - \mathrm{e}^{\mathrm{i}\theta}\right|$ est la longueur d’une corde du cercle unité.
 ---

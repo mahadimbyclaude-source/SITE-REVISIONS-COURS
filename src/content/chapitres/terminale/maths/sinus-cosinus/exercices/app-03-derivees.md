@@ -24,21 +24,44 @@ indices:
 correction: |
   > **Démarche générale.** On repère la forme de chaque fonction, ce qui donne la formule à appliquer, puis on simplifie. On n’oublie pas le facteur $u'$ des composées, ni le signe $-$ de la dérivée de $\cos$.
 
-  **1.** C’est $\sin(u)$ avec $u(x) = 3x - \dfrac{\pi}{4}$ et $u'(x) = 3$ : $f_1'(x) = 3\cos\left(3x - \dfrac{\pi}{4}\right)$.
+  **1.** **Forme :** $\sin(u)$, avec $u(x) = 3x - \dfrac{\pi}{4}$ et $u'(x) = 3$. **Formule :** $(\sin u)' = u'\cos u$.
 
-  **2.** C’est $u^2$ avec $u(x) = \cos x$ et $u'(x) = -\sin x$ : $f_2'(x) = 2 \times (-\sin x) \times \cos x = -2\sin x\cos x$.
+  **Conclusion.** $f_1'(x) = 3\cos\left(3x - \dfrac{\pi}{4}\right)$.
 
-  **3.** C’est un produit : $f_3'(x) = 1 \times \cos x + x \times (-\sin x) = \cos x - x\sin x$.
+  **2.** **Forme :** $u^2$, avec $u(x) = \cos x$ et $u'(x) = -\sin x$. **Formule :** $\left(u^2\right)' = 2u'u$.
 
-  **4.** C’est un quotient, avec $u(x) = \sin x$, $v(x) = 2 + \cos x$ (qui ne s’annule pas car $\cos x \geq -1$), $u'(x) = \cos x$ et $v'(x) = -\sin x$ :
+  **Conclusion.** $f_2'(x) = 2 \times (-\sin x) \times \cos x = -2\sin x\cos x$.
+
+  **3.** **Forme :** produit $uv$, avec $u(x) = x$, $u'(x) = 1$, $v(x) = \cos x$ et $v'(x) = -\sin x$. **Formule :** $(uv)' = u'v + uv'$.
 
   $$
-  f_4'(x) = \frac{\cos x(2 + \cos x) - \sin x \times (-\sin x)}{(2 + \cos x)^2} = \frac{2\cos x + \cos^2 x + \sin^2 x}{(2 + \cos x)^2} = \frac{2\cos x + 1}{(2 + \cos x)^2}.
+  \begin{aligned}
+  f_3'(x) &= 1 \times \cos x + x \times (-\sin x) \\
+  &= \cos x - x\sin x.
+  \end{aligned}
   $$
 
-  **5.** C’est $\mathrm{e}^u$ avec $u(x) = \sin x$ : $f_5'(x) = \cos x\,\mathrm{e}^{\sin x}$.
+  **4.** **Forme :** quotient $\dfrac{u}{v}$, avec $u(x) = \sin x$, $u'(x) = \cos x$, $v(x) = 2 + \cos x$ et $v'(x) = -\sin x$. Le dénominateur ne s’annule pas, car $\cos x \geq -1$ donne $2 + \cos x \geq 1$.
 
-  **6.** C’est $\ln(u)$ avec $u(x) = 2 + \cos x \geq 1 > 0$ et $u'(x) = -\sin x$ : $f_6'(x) = -\dfrac{\sin x}{2 + \cos x}$.
+  **Formule :** $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.
+
+  $$
+  \begin{aligned}
+  f_4'(x) &= \frac{\cos x(2 + \cos x) - \sin x \times (-\sin x)}{(2 + \cos x)^2} \\
+  &= \frac{2\cos x + \cos^2 x + \sin^2 x}{(2 + \cos x)^2} \\
+  &= \frac{2\cos x + 1}{(2 + \cos x)^2}.
+  \end{aligned}
+  $$
+
+  À la dernière ligne, on a utilisé $\cos^2 x + \sin^2 x = 1$.
+
+  **5.** **Forme :** $\mathrm{e}^u$, avec $u(x) = \sin x$ et $u'(x) = \cos x$. **Formule :** $\left(\mathrm{e}^u\right)' = u'\mathrm{e}^u$.
+
+  **Conclusion.** $f_5'(x) = \cos x\,\mathrm{e}^{\sin x}$.
+
+  **6.** **Forme :** $\ln(u)$, avec $u(x) = 2 + \cos x$ et $u'(x) = -\sin x$. On a $u(x) \geq 1 > 0$, donc $f_6$ est bien définie et dérivable sur $\R$. **Formule :** $(\ln u)' = \dfrac{u'}{u}$.
+
+  **Conclusion.** $f_6'(x) = \dfrac{-\sin x}{2 + \cos x} = -\dfrac{\sin x}{2 + \cos x}$.
 
   **À retenir.** Les dérivées des fonctions trigonométriques se combinent avec toutes les formules connues (produit, quotient, composée). Après le calcul, pense à simplifier avec $\cos^2 x + \sin^2 x = 1$.
 ---

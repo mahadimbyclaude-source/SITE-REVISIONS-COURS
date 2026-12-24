@@ -24,27 +24,58 @@ indices:
 correction: |
   > **1. Démarche.** On traduit, puis on raisonne sur un réel quelconque.
 
-  « Pour tout réel $x$, $x^2 + 1$ est strictement positif. » Vraie : pour tout réel $x$, $x^2 \geq 0$, donc $x^2 + 1 \geq 1 > 0$.
+  **Traduction.** « Pour tout réel $x$, le nombre $x^2 + 1$ est strictement positif. »
+
+  **Justification.** Soit $x$ un réel quelconque. Un carré est positif : $x^2 \geq 0$. On ajoute $1$ : $x^2 + 1 \geq 1 > 0$.
+
+  **Conclusion.** La proposition est vraie.
 
   > **2. Démarche.** Pour réfuter un « il existe », il faut traiter tous les réels.
 
-  « Il existe un réel dont le carré vaut $-1$. » Fausse : pour tout réel $x$, $x^2 \geq 0 > -1$.
+  **Traduction.** « Il existe un réel dont le carré est égal à $-1$. »
+
+  **Justification.** Soit $x$ un réel quelconque. On a $x^2 \geq 0 > -1$, donc $x^2 \neq -1$. Aucun réel ne convient.
+
+  **Conclusion.** La proposition est fausse.
 
   > **3. Démarche.** On traite $n = 0$ à part, puis un entier $n \geq 1$ quelconque.
 
-  « Tout entier naturel est inférieur ou égal à son carré. » Vraie : pour $n = 0$, $0 \geq 0$ ; pour $n \geq 1$, $n^2 = n \times n \geq n \times 1 = n$.
+  **Traduction.** « Le carré de tout entier naturel est supérieur ou égal à cet entier. »
+
+  **Justification.** On distingue deux cas :
+
+  - si $n = 0$, alors $0^2 = 0 \geq 0$ ;
+  - si $n \geq 1$, on multiplie cette inégalité par $n > 0$ : $n \times n \geq n \times 1$, c’est-à-dire $n^2 \geq n$.
+
+  **Conclusion.** La proposition est vraie.
 
   > **4. Démarche.** Il suffit d’un exemple.
 
-  « Il existe un entier naturel dont le carré est égal à son double. » Vraie : $n = 2$ convient, car $2^2 = 4 = 2 \times 2$ (et $n = 0$ aussi).
+  **Traduction.** « Il existe un entier naturel dont le carré est égal à son double. »
+
+  **Justification.** Pour $n = 2$, $n^2 = 4$ et $2n = 4$ : cet entier convient.
+
+  **Conclusion.** La proposition est vraie.
+
+  *Remarque :* $n = 0$ convient aussi, mais un seul exemple suffit.
 
   > **5. Démarche.** On cherche un contre-exemple parmi les nombres négatifs.
 
-  « Pour tout réel $x$, $2x$ est supérieur ou égal à $x$. » Fausse : pour $x = -1$, $2x = -2 < -1$.
+  **Traduction.** « Pour tout réel $x$, le double de $x$ est supérieur ou égal à $x$. »
+
+  **Justification.** Pour $x = -1$, $2x = -2$. Or $-2 < -1$ : l’inégalité est fausse pour ce réel. C’est un contre-exemple.
+
+  **Conclusion.** La proposition est fausse.
 
   > **6. Démarche.** On résout l’équation pour compter ses solutions.
 
-  « Il existe un unique réel dont le carré vaut $4$. » Fausse : $x^2 = 4$ a deux solutions, $-2$ et $2$. En revanche, $\exists x \in \R,\ x^2 = 4$ est vraie.
+  **Traduction.** « Il existe un unique réel dont le carré est égal à $4$. »
+
+  **Justification.** $x^2 = 4 \iff (x = -2 \text{ ou } x = 2)$ : il y a deux solutions, pas une seule.
+
+  **Conclusion.** La proposition est fausse.
+
+  *Remarque :* sans le « ! », la proposition $\exists x \in \R,\ x^2 = 4$ est vraie.
 
   **À retenir.** Pour décider, on se demande : faut-il un exemple (« il existe ») ou un raisonnement sur un élément quelconque (« pour tout ») ? Et pour réfuter, c’est l’inverse.
 ---

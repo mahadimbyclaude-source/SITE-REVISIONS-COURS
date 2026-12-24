@@ -34,19 +34,34 @@ indices:
 correction: |
   > **1. Démarche.** `all` donne un « pour tout », `any` un « il existe ».
 
-  test1 : $\forall n \in \{0, \ldots, 999\}$, le reste de $n^2$ par $4$ vaut $0$ ou $1$. test2 : $\exists n \in \{0, \ldots, 999\},\ n^3 + n = 130$. test3 : $\forall n \in \{0, \ldots, 999\},\ n^2 + 1 > 2n$.
+  `all` correspond à « pour tout », et `any` à « il existe » :
+
+  - **test1** : $\forall n \in \{0, 1, \ldots, 999\}$, le reste de la division de $n^2$ par $4$ est $0$ ou $1$ ;
+  - **test2** : $\exists n \in \{0, 1, \ldots, 999\},\ n^3 + n = 130$ ;
+  - **test3** : $\forall n \in \{0, 1, \ldots, 999\},\ n^2 + 1 > 2n$.
 
   > **2. Démarche.** On démontre ou on réfute chaque propriété à la main.
 
-  - test1 renvoie `True` : si $n = 2k$, $n^2 = 4k^2$ (reste $0$) ; si $n = 2k + 1$, $n^2 = 4k^2 + 4k + 1$ (reste $1$).
-  - test2 renvoie `True` : $5^3 + 5 = 125 + 5 = 130$.
-  - test3 renvoie `False` : pour $n = 1$, $n^2 + 1 = 2$ n’est pas strictement supérieur à $2n = 2$.
+  **test1.** On distingue deux cas :
+
+  - si $n = 2k$, alors $n^2 = 4k^2$ : le reste est $0$ ;
+  - si $n = 2k + 1$, alors $n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1$ : le reste est $1$.
+
+  La condition est toujours vraie : `test1()` renvoie `True`.
+
+  **test2.** Pour $n = 5$, $5^3 + 5 = 125 + 5 = 130$. La condition est vraie au moins une fois : `test2()` renvoie `True`.
+
+  **test3.** Pour $n = 1$, $n^2 + 1 = 2$ et $2n = 2$. L’inégalité stricte $2 > 2$ est fausse : `test3()` renvoie `False`.
 
   > **3. Démarche.** Un « il existe » trouvé ou un contre-exemple trouvé valent pour $\N$ ; un « pour tout » testé sur $1000$ valeurs ne prouve rien pour les autres.
 
-  - test1 : le programme ne prouve rien au-delà de $999$, mais la démonstration de la question 2 vaut pour tout $n \in \N$.
-  - test2 : $n = 5$ est un entier naturel, donc $\exists n \in \N,\ n^3 + n = 130$ est démontré.
-  - test3 : $n = 1$ est un contre-exemple, donc $\forall n \in \N,\ n^2 + 1 > 2n$ est fausse. En revanche, $n^2 + 1 - 2n = (n - 1)^2 > 0$ pour $n \neq 1$.
+  **test1.** Le programme teste seulement $1\,000$ valeurs : il ne prouve rien pour les autres. En revanche, la démonstration de la question 2 est valable pour tout $n$. La propriété est donc vraie sur $\N$.
+
+  **test2.** L’exemple $n = 5$ est un entier naturel. La propriété « il existe » est donc vraie sur $\N$.
+
+  **test3.** Le contre-exemple $n = 1$ est un entier naturel. La propriété « pour tout » est donc fausse sur $\N$.
+
+  *Remarque :* $n^2 + 1 - 2n = (n - 1)^2$, qui est strictement positif pour tout $n \neq 1$. L’entier $1$ est donc le seul contre-exemple.
 
   **À retenir.** Un programme peut trouver un exemple ou un contre-exemple, mais il ne démontre pas un « pour tout » sur un ensemble infini.
 ---

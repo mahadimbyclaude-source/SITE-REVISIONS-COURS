@@ -22,29 +22,60 @@ indices:
 correction: |
   > **1. Démarche.** On dérive et on compare la dérivée à $0$ grâce à l’encadrement du sinus.
 
-  $f'(x) = 1 - \sin x$. Comme $\sin x \leq 1$, on a $f'(x) \geq 0$ pour tout réel $x$ : la fonction $f$ est croissante sur $\R$.
+  **Étape 1 : dérivée.** $f'(x) = 1 - \sin x$.
 
-  La dérivée ne s’annule qu’en des points isolés (les $\dfrac{\pi}{2} + 2k\pi$), donc $f$ est même strictement croissante.
+  **Étape 2 : signe.** Pour tout réel $x$, $\sin x \leq 1$, donc $f'(x) \geq 0$.
+
+  **Conclusion.** $f$ est croissante sur $\R$.
+
+  *Remarque :* $f'$ ne s’annule qu’en des points isolés (les $\dfrac{\pi}{2} + 2k\pi$), donc $f$ est même strictement croissante.
 
   > **2. Démarche.** $\cos x$ n’a pas de limite en l’infini, mais il est compris entre $-1$ et $1$ : on encadre $f(x)$ par deux fonctions affines, puis on utilise les théorèmes de comparaison.
 
-  Comme $-1 \leq \cos x \leq 1$, en ajoutant $x$ : $x - 1 \leq f(x) \leq x + 1$.
+  **Étape 1 : encadrement.** Pour tout réel $x$, $-1 \leq \cos x \leq 1$. On ajoute $x$ : $x - 1 \leq f(x) \leq x + 1$.
 
-  En $+\infty$ : $f(x) \geq x - 1$ et $\lim\limits_{x \to +\infty} (x - 1) = +\infty$, donc $\lim\limits_{x \to +\infty} f(x) = +\infty$. En $-\infty$ : $f(x) \leq x + 1$ et $\lim\limits_{x \to -\infty} (x + 1) = -\infty$, donc $\lim\limits_{x \to -\infty} f(x) = -\infty$.
+  **Étape 2 : limite en $+\infty$.** $f(x) \geq x - 1$, et $x - 1$ tend vers $+\infty$. Par comparaison, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+
+  **Étape 3 : limite en $-\infty$.** $f(x) \leq x + 1$, et $x + 1$ tend vers $-\infty$. Par comparaison, $\lim\limits_{x \to -\infty} f(x) = -\infty$.
 
   > **3. Démarche.** La position d’une courbe par rapport à une droite se lit sur le signe de la différence. Ici la différence est $\cos x$, qui change de signe sans cesse.
 
-  $f(x) - x = \cos x$. La courbe $\mathcal{C}$ est au-dessus de $D$ là où $\cos x > 0$ (par exemple sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$), en dessous là où $\cos x < 0$, et elle coupe $D$ aux points d’abscisse $\dfrac{\pi}{2} + k\pi$. La courbe oscille donc autour de $D$, entre les droites $y = x - 1$ et $y = x + 1$.
+  **Étape 1 : différence avec $D$.** $f(x) - x = \cos x$. La position dépend du signe de $\cos x$ :
 
-  $\mathcal{C}$ touche la droite $y = x + 1$ quand $\cos x = 1$, c’est-à-dire aux points d’abscisse $2k\pi$ ($k \in \Z$).
+  - $\mathcal{C}$ est au-dessus de $D$ là où $\cos x > 0$, par exemple sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ ;
+  - $\mathcal{C}$ est en dessous de $D$ là où $\cos x < 0$, par exemple sur $\interoo{\frac{\pi}{2}}{\frac{3\pi}{2}}$ ;
+  - $\mathcal{C}$ coupe $D$ là où $\cos x = 0$, aux points d’abscisse $\dfrac{\pi}{2} + k\pi$, avec $k \in \Z$.
+
+  **Étape 2 : droite d’équation $y = x + 1$.**
+
+  $$
+  \begin{aligned}
+  & f(x) = x + 1 \\
+  \iff\ & \cos x = 1 \\
+  \iff\ & x = 2k\pi, \quad k \in \Z.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\mathcal{C}$ oscille autour de $D$, entre les droites d’équations $y = x - 1$ et $y = x + 1$. Elle touche cette dernière aux points d’abscisse $2k\pi$, avec $k \in \Z$.
 
   > **4. Démarche.** $f$ est continue et strictement croissante sur $\R$, de $-\infty$ à $+\infty$ : le corollaire du théorème des valeurs intermédiaires donne une unique solution. Pour la localiser, on cherche deux valeurs où $f$ change de signe.
 
-  $f$ est continue, strictement croissante sur $\R$, avec $\lim\limits_{-\infty} f = -\infty$ et $\lim\limits_{+\infty} f = +\infty$ : l’équation $f(x) = 0$ a une unique solution $\alpha$.
+  **Étape 1 : existence et unicité.** $f$ est continue et strictement croissante sur $\R$, de limites $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$. Le nombre $0$ est compris entre ces limites. D’après le corollaire du théorème des valeurs intermédiaires, l’équation $f(x) = 0$ a une unique solution $\alpha$ sur $\R$.
 
-  De plus $f(-1) = -1 + \cos 1 \approx -0,46 < 0$ et $f(0) = 1 > 0$, donc $\alpha \in \interff{-1}{0}$.
+  **Étape 2 : localisation.**
 
-  À la calculatrice, $f(-0,74) \approx -0,0015 < 0$ et $f(-0,73) \approx 0,015 > 0$, donc $-0,74 < \alpha < -0,73$.
+  $$
+  \begin{aligned}
+  f(-1) &= -1 + \cos 1 \approx -0{,}46 < 0 \\
+  f(0) &= 0 + 1 = 1 > 0
+  \end{aligned}
+  $$
+
+  Donc $\alpha \in \interff{-1}{0}$.
+
+  **Étape 3 : balayage.** À la calculatrice (en radians), $f(-0{,}74) \approx -0{,}0015 < 0$ et $f(-0{,}73) \approx 0{,}015 > 0$.
+
+  **Conclusion.** $-0{,}74 < \alpha < -0{,}73$.
 
   **À retenir.** Quand une fonction contient $\cos x$ ou $\sin x$ ajouté à autre chose, on l’encadre avec $-1 \leq \cos x \leq 1$ : cela donne les limites par comparaison et la position par rapport à une droite. Une fonction strictement croissante de $-\infty$ à $+\infty$ prend chaque valeur exactement une fois.
 ---

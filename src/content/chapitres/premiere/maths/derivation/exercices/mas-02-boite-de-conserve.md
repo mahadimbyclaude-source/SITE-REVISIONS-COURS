@@ -39,20 +39,30 @@ correction: |
   $\pi r^2 h = 1000$ donne $h = \dfrac{1000}{\pi r^2}$. L’aire totale est celle des deux disques plus l’aire latérale :
 
   $$
-  S(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + 2\pi r \times \frac{1000}{\pi r^2} = 2\pi r^2 + \frac{2000}{r}.
+  \begin{aligned}
+  S(r) &= 2\pi r^2 + 2\pi r h \\
+  &= 2\pi r^2 + 2\pi r \times \frac{1000}{\pi r^2} \\
+  &= 2\pi r^2 + \frac{2000}{r}.
+  \end{aligned}
   $$
 
   > **2. Démarche.** On dérive terme à terme, puis on réduit au même dénominateur et on factorise par $4\pi$.
 
   $$
-  S'(r) = 4\pi r - \frac{2000}{r^2} = \frac{4\pi r^3 - 2000}{r^2} = \frac{4\pi\left(r^3 - \dfrac{500}{\pi}\right)}{r^2},
+  \begin{aligned}
+  S'(r) &= 4\pi r - \frac{2000}{r^2} \\
+  &= \frac{4\pi r^3 - 2000}{r^2} \\
+  &= \frac{4\pi\left(r^3 - \dfrac{500}{\pi}\right)}{r^2},
+  \end{aligned}
   $$
 
   car $4\pi \times \dfrac{500}{\pi} = 2000$.
 
   > **3. Démarche.** Comme $4\pi > 0$ et $r^2 > 0$, le signe de $S'(r)$ est celui de $r^3 - r_0^3$. La croissance de la fonction cube permet de comparer $r^3$ et $r_0^3$.
 
-  La fonction cube étant strictement croissante : si $0 < r < r_0$, alors $r^3 < r_0^3$ et $S'(r) < 0$ ; si $r > r_0$, alors $r^3 > r_0^3$ et $S'(r) > 0$.
+  **Étape 1 : signe de $S'(r)$.** La fonction cube étant strictement croissante : si $0 < r < r_0$, alors $r^3 < r_0^3$ et $S'(r) < 0$ ; si $r > r_0$, alors $r^3 > r_0^3$ et $S'(r) > 0$.
+
+  **Étape 2 : tableau de variations.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -67,12 +77,17 @@ correction: |
   \end{array}
   $$
 
-  $S$ est minimale en $r_0$. Comme $\dfrac{500}{\pi} \approx 159{,}15$, que $5{,}41^3 \approx 158{,}34$ et que $5{,}42^3 \approx 159{,}22$, on a $5{,}41 < r_0 < 5{,}42$, et $r_0 \approx 5{,}42$ cm.
+  **Étape 3 : minimum et valeur approchée.** $S$ est minimale en $r_0$. Comme $\dfrac{500}{\pi} \approx 159{,}15$, que $5{,}41^3 \approx 158{,}34$ et que $5{,}42^3 \approx 159{,}22$, on a $5{,}41 < r_0 < 5{,}42$, et $r_0 \approx 5{,}42$ cm.
 
   > **4. Démarche.** On calcule $h$ et $S(r_0)$ en utilisant uniquement la relation $\pi r_0^3 = 500$.
 
   $$
-  h_0 = \frac{1000}{\pi r_0^2} = \frac{1000\, r_0}{\pi r_0^3} = \frac{1000\, r_0}{500} = 2r_0.
+  \begin{aligned}
+  h_0 &= \frac{1000}{\pi r_0^2} \\
+  &= \frac{1000\, r_0}{\pi r_0^3} \\
+  &= \frac{1000\, r_0}{500} \\
+  &= 2r_0.
+  \end{aligned}
   $$
 
   La hauteur est égale au diamètre $2r_0$ : la boîte optimale est aussi haute que large.
@@ -80,7 +95,10 @@ correction: |
   De même, $2000 = 4\pi r_0^3$, donc $\dfrac{2000}{r_0} = 4\pi r_0^2$ et
 
   $$
-  S(r_0) = 2\pi r_0^2 + 4\pi r_0^2 = 6\pi r_0^2 \approx 553{,}6 \text{ cm}^2.
+  \begin{aligned}
+  S(r_0) &= 2\pi r_0^2 + 4\pi r_0^2 \\
+  &= 6\pi r_0^2 \approx 553{,}6 \text{ cm}^2.
+  \end{aligned}
   $$
 
   > **5. Démarche.** On calcule $S(5)$, puis l’écart relatif. Pour expliquer sa petitesse, on utilise $S'(r_0) = 0$.
@@ -92,31 +110,77 @@ correction: |
   > **6. Démarche.** Chaque disque consomme maintenant un carré entier de côté $2r$.
 
   $$
-  M(r) = 2 \times (2r)^2 + 2\pi r h = 8r^2 + \frac{2000}{r}.
+  \begin{aligned}
+  M(r) &= 2 \times (2r)^2 + 2\pi r h \\
+  &= 8r^2 + \frac{2000}{r}.
+  \end{aligned}
   $$
 
   > **7. Démarche.** Même méthode qu’en partie A : on dérive, on réduit au même dénominateur, et on compare $r^3$ à $125 = 5^3$.
 
-  $$
-  M'(r) = 16r - \frac{2000}{r^2} = \frac{16r^3 - 2000}{r^2} = \frac{16\left(r^3 - 125\right)}{r^2}.
-  $$
-
-  Comme la fonction cube est strictement croissante, $r^3 < 125 = 5^3 \iff r < 5$. Donc $M'(r) < 0$ sur $\interoo{0}{5}$ et $M'(r) > 0$ sur $\interoo{5}{+\infty}$ : $M$ est décroissante sur $\interof{0}{5}$, croissante sur $\interfo{5}{+\infty}$, et minimale en $r = 5$.
+  **Étape 1 : dérivée de $M$.**
 
   $$
-  h = \frac{1000}{25\pi} = \frac{40}{\pi} \approx 12{,}73 \text{ cm}
-  \qquad\text{et}\qquad
+  \begin{aligned}
+  M'(r) &= 16r - \frac{2000}{r^2} \\
+  &= \frac{16r^3 - 2000}{r^2} \\
+  &= \frac{16\left(r^3 - 125\right)}{r^2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : signe.** Comme $r^2 > 0$, $M'(r)$ a le signe de $r^3 - 125$. La fonction cube est strictement croissante et $125 = 5^3$ :
+
+  $$
+  \begin{aligned}
+  r^3 < 125 &\iff r^3 < 5^3 \\
+  &\iff r < 5.
+  \end{aligned}
+  $$
+
+  Donc $M'(r) < 0$ sur $\interoo{0}{5}$ et $M'(r) > 0$ sur $\interoo{5}{+\infty}$.
+
+  **Étape 3 : minimum.** $M$ est décroissante sur $\interof{0}{5}$, puis croissante sur $\interfo{5}{+\infty}$ : elle est minimale en $r = 5$. La hauteur et la quantité de métal correspondantes sont
+
+  $$
+  h = \frac{1000}{25\pi} = \frac{40}{\pi} \approx 12{,}73 \text{ cm},
+  $$
+
+  $$
   M(5) = 200 + 400 = 600 \text{ cm}^2.
   $$
 
-  Pour la boîte de la partie A, $M(r_0) = 8r_0^2 + \dfrac{2000}{r_0} \approx 604{,}0 \text{ cm}^2$ : elle consomme environ $4 \text{ cm}^2$ de plus. En tenant compte des chutes, la boîte optimale est plus haute ($h \approx 2{,}55\,r$ au lieu de $2r$), comme beaucoup de boîtes du commerce.
+  **Étape 4 : comparaison avec la partie A.** Pour le rayon $r_0$ de la partie A :
+
+  $$
+  M(r_0) = 8r_0^2 + \frac{2000}{r_0} \approx 604{,}0 \text{ cm}^2.
+  $$
+
+  **Conclusion.** En tenant compte des chutes, la boîte la plus économique a pour rayon $5$ cm et pour hauteur environ $12{,}73$ cm. Celle de la partie A consomme environ $4 \text{ cm}^2$ de plus. La nouvelle boîte est plus haute ($h \approx 2{,}55\,r$ au lieu de $2r$), comme beaucoup de boîtes du commerce.
 
   > **8. Démarche.** On reprend les calculs avec $V$ au lieu de $1000$, et on utilise encore uniquement la relation qui caractérise le rayon optimal.
 
-  - Partie A : $S(r) = 2\pi r^2 + \dfrac{2V}{r}$ et $S'(r) = \dfrac{4\pi r^3 - 2V}{r^2}$. Comme précédemment, $S$ est minimale pour le rayon $r$ tel que $\pi r^3 = \dfrac{V}{2}$. Alors $h = \dfrac{V}{\pi r^2} = \dfrac{V r}{\pi r^3} = \dfrac{V r}{\frac{V}{2}} = 2r$.
-  - Partie B : $M(r) = 8r^2 + \dfrac{2V}{r}$ et $M'(r) = \dfrac{16r^3 - 2V}{r^2}$. $M$ est minimale pour le rayon $r$ tel que $r^3 = \dfrac{V}{8}$. Alors $h = \dfrac{V r}{\pi r^3} = \dfrac{V r}{\pi \times \dfrac{V}{8}} = \dfrac{8}{\pi}r$.
+  **Étape 1 : partie A avec un volume $V$.** On a $S(r) = 2\pi r^2 + \dfrac{2V}{r}$ et $S'(r) = \dfrac{4\pi r^3 - 2V}{r^2}$. Comme précédemment, $S$ est minimale pour le rayon $r$ tel que $4\pi r^3 = 2V$, c’est-à-dire $\pi r^3 = \dfrac{V}{2}$. Pour ce rayon, on multiplie le numérateur et le dénominateur de $h$ par $r$ :
 
-  Dans les deux cas, le rapport $\dfrac{h}{r}$ ne dépend pas du volume : une boîte de $5$ litres optimale a la même forme qu’une boîte de $1$ litre, en plus grand.
+  $$
+  \begin{aligned}
+  h &= \frac{V}{\pi r^2} \\
+  &= \frac{Vr}{\pi r^3} \\
+  &= Vr \times \frac{2}{V} \\
+  &= 2r.
+  \end{aligned}
+  $$
+
+  **Étape 2 : partie B avec un volume $V$.** On a $M(r) = 8r^2 + \dfrac{2V}{r}$ et $M'(r) = \dfrac{16r^3 - 2V}{r^2}$. $M$ est minimale pour le rayon $r$ tel que $16r^3 = 2V$, c’est-à-dire $r^3 = \dfrac{V}{8}$. Pour ce rayon :
+
+  $$
+  \begin{aligned}
+  h &= \frac{Vr}{\pi r^3} \\
+  &= \frac{Vr}{\pi} \times \frac{8}{V} \\
+  &= \frac{8}{\pi}\,r.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le rapport $\dfrac{h}{r}$ vaut $2$ dans la partie A et $\dfrac{8}{\pi}$ dans la partie B : il ne dépend pas du volume. Une boîte optimale de $5$ litres a la même forme qu’une boîte optimale de $1$ litre, en plus grand.
 
   **À retenir.** Dans un problème d’optimisation, on utilise la contrainte (ici le volume) pour n’avoir plus qu’une variable, puis on étudie les variations. Quand on ne sait pas calculer exactement la valeur où l’extremum est atteint (ici $r_0^3 = \dfrac{500}{\pi}$), on travaille avec la **relation qui la caractérise** : c’est elle qui donne $h = 2r_0$ sans aucune valeur approchée.
 ---

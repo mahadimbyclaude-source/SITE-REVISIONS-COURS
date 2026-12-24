@@ -22,27 +22,57 @@ indices:
 correction: |
   > **1. Démarche.** On compare $\operatorname{PGCD}(6\,;\,9)$ et le second membre.
 
-  $\operatorname{PGCD}(6\,;\,9) = 3$ divise $6x + 9y$ pour tous entiers $x$, $y$, mais $3$ ne divise pas $5$. L’équation n’a pas de solution entière.
+  **Étape 1 : divisibilité du premier membre.** $6x + 9y = 3(2x + 3y)$ : pour tous entiers $x$ et $y$, ce nombre est un multiple de $3$.
+
+  **Étape 2 : comparaison.** $5$ n’est pas un multiple de $3$.
+
+  **Conclusion.** L’équation $6x + 9y = 5$ n’a pas de solution entière.
 
   > **2.a. Démarche.** On remplace.
 
-  $5 \times 2 + 3 \times (-1) = 10 - 3 = 7$ : $(2\,;\,-1)$ est solution.
+  $5 \times 2 + 3 \times (-1) = 10 - 3 = 7$.
+
+  **Conclusion.** $(2\,;\,-1)$ est une solution de $(E)$.
 
   > **2.b. Démarche.** On soustrait les deux égalités membre à membre.
 
-  Si $5x + 3y = 7$ et $5 \times 2 + 3 \times (-1) = 7$, alors $5(x - 2) + 3(y + 1) = 0$, soit $5(x - 2) = -3(y + 1)$.
+  On écrit les deux égalités, puis on les soustrait membre à membre :
+
+  $$
+  \begin{cases} 5x + 3y = 7 \\ 5 \times 2 + 3 \times (-1) = 7 \end{cases}
+  $$
+
+  $$
+  5(x - 2) + 3(y + 1) = 0.
+  $$
+
+  **Conclusion.** $5(x - 2) = -3(y + 1)$.
 
   > **2.c. Démarche.** Le théorème de Gauss donne la forme de $x$, puis on en déduit $y$ et on vérifie.
 
-  $3$ divise $5(x - 2)$ et $\operatorname{PGCD}(3\,;\,5) = 1$, donc $3 \mid x - 2$ : $x = 2 + 3k$ avec $k \in \Z$. Alors $5 \times 3k = -3(y + 1)$, d’où $y + 1 = -5k$ et $y = -1 - 5k$.
+  **Étape 1 : forme de $x$.** D’après la question 2.b, $3$ divise $5(x - 2)$. Comme $\operatorname{PGCD}(3\,;\,5) = 1$, le théorème de Gauss donne $3 \mid x - 2$ : $x = 2 + 3k$, avec $k \in \Z$.
 
-  Réciproquement, $5(2 + 3k) + 3(-1 - 5k) = 10 + 15k - 3 - 15k = 7$. Les solutions sont les couples $(2 + 3k\,;\,-1 - 5k)$, $k \in \Z$.
+  **Étape 2 : valeur de $y$.** On remplace $x - 2$ par $3k$ :
+
+  $$
+  \begin{aligned}
+  5 \times 3k &= -3(y + 1) \\
+  y + 1 &= -5k \\
+  y &= -1 - 5k
+  \end{aligned}
+  $$
+
+  **Étape 3 : réciproque.** $5(2 + 3k) + 3(-1 - 5k) = 10 + 15k - 3 - 15k = 7$.
+
+  **Conclusion.** Les solutions de $(E)$ sont les couples $(2 + 3k\,;\,-1 - 5k)$, avec $k \in \Z$.
 
   > **2.d. Démarche.** On traduit les deux conditions sur $k$.
 
-  $x > 0 \iff 2 + 3k > 0 \iff k > -\dfrac{2}{3}$, soit $k \geq 0$. $y > 0 \iff -1 - 5k > 0 \iff k < -\dfrac{1}{5}$, soit $k \leq -1$. Aucun entier $k$ ne vérifie les deux conditions.
+  **Étape 1 : condition sur $x$.** $2 + 3k > 0 \iff k > -\dfrac{2}{3}$. Comme $k$ est entier, $k \geq 0$.
 
-  Conclusion : $6x + 9y = 5$ n’a pas de solution ; les solutions de $(E)$ sont les $(2 + 3k\,;\,-1 - 5k)$ avec $k \in \Z$, et aucune n’a ses deux coordonnées strictement positives.
+  **Étape 2 : condition sur $y$.** $-1 - 5k > 0 \iff k < -\dfrac{1}{5}$. Comme $k$ est entier, $k \leq -1$.
+
+  **Conclusion.** Aucun entier $k$ ne vérifie les deux conditions : $(E)$ n’a pas de solution avec $x$ et $y$ strictement positifs.
 
   **À retenir.** Pour $ax + by = c$ avec $\operatorname{PGCD}(a\,;\,b) = 1$ : une solution particulière, une soustraction, le théorème de Gauss, et une vérification. La solution générale est $(x_0 + bk\,;\,y_0 - ak)$.
 ---

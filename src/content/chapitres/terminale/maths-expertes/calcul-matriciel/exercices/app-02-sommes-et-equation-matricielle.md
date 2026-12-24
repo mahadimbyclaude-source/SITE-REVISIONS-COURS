@@ -24,29 +24,54 @@ indices:
 correction: |
   > **1. Démarche.** Somme et multiplication par un réel se font coefficient par coefficient.
 
-  $$
-  A + B = \begin{pmatrix} 3 & 3 \\ -2 & 4 \end{pmatrix}, \qquad 2A - 3B = \begin{pmatrix} 4 - 3 & -2 - 12 \\ 0 + 6 & 6 - 3 \end{pmatrix} = \begin{pmatrix} 1 & -14 \\ 6 & 3 \end{pmatrix},
-  $$
+  **Somme $A + B$.** On additionne les coefficients place par place :
 
   $$
-  -\frac{1}{2}B = \begin{pmatrix} -0,5 & -2 \\ 1 & -0,5 \end{pmatrix}.
+  A + B = \begin{pmatrix} 2 + 1 & -1 + 4 \\ 0 - 2 & 3 + 1 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ -2 & 4 \end{pmatrix}.
+  $$
+
+  **Combinaison $2A - 3B$.** On multiplie d’abord chaque matrice par son réel :
+
+  $$
+  \begin{aligned}
+  2A - 3B &= \begin{pmatrix} 4 & -2 \\ 0 & 6 \end{pmatrix} - \begin{pmatrix} 3 & 12 \\ -6 & 3 \end{pmatrix} \\
+  &= \begin{pmatrix} 1 & -14 \\ 6 & 3 \end{pmatrix}.
+  \end{aligned}
+  $$
+
+  **Produit par $-\dfrac{1}{2}$.** On multiplie chaque coefficient de $B$ par $-0{,}5$ :
+
+  $$
+  -\frac{1}{2}B = \begin{pmatrix} -0{,}5 & -2 \\ 1 & -0{,}5 \end{pmatrix}.
   $$
 
   > **2. Démarche.** On isole $X$ avec les règles de calcul usuelles, valables pour la somme et la multiplication par un réel.
 
-  $2X + A = B \iff 2X = B - A \iff X = \dfrac{1}{2}(B - A)$. Or $B - A = \begin{pmatrix} -1 & 5 \\ -2 & -2 \end{pmatrix}$, donc
+  **Étape 1 : isoler $X$.**
 
   $$
-  X = \begin{pmatrix} -0,5 & 2,5 \\ -1 & -1 \end{pmatrix}.
+  \begin{aligned}
+  2X + A = B &\iff 2X = B - A \\
+  &\iff X = \frac{1}{2}(B - A).
+  \end{aligned}
   $$
 
-  Vérification : $2X + A = \begin{pmatrix} -1 & 5 \\ -2 & -2 \end{pmatrix} + \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 4 \\ -2 & 1 \end{pmatrix} = B$.
+  **Étape 2 : calcul.**
+
+  $$
+  \begin{aligned}
+  B - A &= \begin{pmatrix} 1 - 2 & 4 + 1 \\ -2 - 0 & 1 - 3 \end{pmatrix} = \begin{pmatrix} -1 & 5 \\ -2 & -2 \end{pmatrix} \\
+  X &= \begin{pmatrix} -0{,}5 & 2{,}5 \\ -1 & -1 \end{pmatrix}
+  \end{aligned}
+  $$
+
+  *Vérification :* $2X + A = \begin{pmatrix} -1 & 5 \\ -2 & -2 \end{pmatrix} + \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 4 \\ -2 & 1 \end{pmatrix} = B$.
 
   > **3. Démarche.** On compare les tailles.
 
-  $A$ est de taille $2 \times 2$ et $C$ de taille $2 \times 3$ : elles n’ont pas la même taille, donc $A + C$ n’est pas défini.
+  $A$ est de taille $2 \times 2$, alors que $C$ est de taille $2 \times 3$.
 
-  Conclusion : $2A - 3B = \begin{pmatrix} 1 & -14 \\ 6 & 3 \end{pmatrix}$, $X = \begin{pmatrix} -0,5 & 2,5 \\ -1 & -1 \end{pmatrix}$, et $A + C$ n’existe pas.
+  **Conclusion.** Les deux matrices n’ont pas la même taille : on ne peut pas calculer $A + C$.
 
   **À retenir.** On ne peut additionner que des matrices de même taille. Les équations du type $kX + A = B$ se résolvent comme des équations du premier degré.
 ---

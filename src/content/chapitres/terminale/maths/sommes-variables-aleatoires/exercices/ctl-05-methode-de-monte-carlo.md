@@ -47,29 +47,86 @@ indices:
 correction: |
   > **1. Démarche.** On minore la somme qui définit la variance en ne gardant que certains termes (tous positifs), puis on minore chacun d’eux par $\delta^2$.
 
-  $V = \displaystyle\sum_{i=1}^{r} p_i\,(y_i - \mu)^2$ est une somme de termes positifs ; en supprimant les termes tels que $|y_i - \mu| < \delta$, on obtient une somme plus petite. Dans les termes restants, $(y_i - \mu)^2 \geq \delta^2$, donc
+  **Étape 1 : supprimer des termes.** $V = \displaystyle\sum_{i=1}^{r} p_i(y_i - \mu)^2$ est une somme de termes positifs. Si l’on supprime les termes tels que $|y_i - \mu| < \delta$, la somme diminue (ou reste égale) :
 
   $$
-  V \geq \sum_{|y_i - \mu| \geq \delta} p_i\,\delta^2 = \delta^2 \sum_{|y_i - \mu| \geq \delta} p_i = \delta^2\,P\big(|Y - \mu| \geq \delta\big).
+  V \geq \sum_{|y_i - \mu| \geq \delta} p_i\,(y_i - \mu)^2.
   $$
 
-  En divisant par $\delta^2 > 0$, on obtient l’inégalité de Bienaymé-Tchebychev.
+  **Étape 2 : minorer les termes restants.** Pour ces indices, $|y_i - \mu| \geq \delta$, donc $(y_i - \mu)^2 \geq \delta^2$ :
+
+  $$
+  \begin{aligned}
+  V &\geq \sum_{|y_i - \mu| \geq \delta} p_i\,\delta^2 \\
+  &\geq \delta^2 \sum_{|y_i - \mu| \geq \delta} p_i \\
+  &\geq \delta^2\,P\big(|Y - \mu| \geq \delta\big).
+  \end{aligned}
+  $$
+
+  La dernière somme est bien la probabilité que $Y$ s’écarte de $\mu$ d’au moins $\delta$.
+
+  **Conclusion.** On divise par $\delta^2 > 0$ : $P\big(|Y - \mu| \geq \delta\big) \leq \dfrac{V}{\delta^2}$.
 
   > **2. Démarche.** On applique la question 1 à la variable $M_n$ (qui prend un nombre fini de valeurs), d’espérance $\mu$ et de variance $\dfrac{V}{n}$.
 
-  $P\big(|M_n - \mu| \geq \delta\big) \leq \dfrac{V(M_n)}{\delta^2} = \dfrac{V}{n\,\delta^2}$.
+  **Étape 1 : espérance et variance de $M_n$.** C’est la moyenne d’un échantillon de taille $n$ : $E(M_n) = \mu$ et $V(M_n) = \dfrac{V}{n}$.
+
+  **Étape 2 : application de la question 1 à $M_n$.** Cette variable prend un nombre fini de valeurs :
+
+  $$
+  P\big(|M_n - \mu| \geq \delta\big) \leq \frac{V(M_n)}{\delta^2} = \frac{V}{n\,\delta^2}.
+  $$
 
   > **3. Démarche.** $Q$ est le domaine sous la courbe de $x \mapsto \sqrt{1 - x^2}$ entre $0$ et $1$ ; on reconnaît un quart de disque de rayon $1$.
 
-  $\mathrm{Aire}(Q) = \displaystyle\int_0^1 \sqrt{1 - x^2}\,\mathrm{d}x$. Pour $x \in \interff{0}{1}$, $y = \sqrt{1 - x^2}$ équivaut à $x^2 + y^2 = 1$ avec $y \geq 0$ : la courbe est un quart de cercle de rayon $1$, et l’aire vaut $\dfrac{\pi \times 1^2}{4} = \dfrac{\pi}{4}$.
+  **Étape 1 : intégrale.** Dans le carré, $y \geq 0$, donc $x^2 + y^2 \leq 1 \iff y \leq \sqrt{1 - x^2}$. $Q$ est le domaine sous la courbe de $x \mapsto \sqrt{1 - x^2}$ entre $0$ et $1$ :
+
+  $$
+  \mathrm{Aire}(Q) = \int_0^1 \sqrt{1 - x^2}\,\mathrm{d}x.
+  $$
+
+  **Étape 2 : figure.** $y = \sqrt{1 - x^2}$ équivaut à $x^2 + y^2 = 1$ avec $y \geq 0$ : la courbe est un quart de cercle de rayon $1$, et $Q$ est un quart de disque.
+
+  **Conclusion.** $\mathrm{Aire}(Q) = \dfrac{\pi \times 1^2}{4} = \dfrac{\pi}{4}$.
 
   > **4. Démarche.** Chaque tirage donne une variable de Bernoulli de paramètre $p = \mathrm{Aire}(Q)$ ; $F_n$ est la moyenne de l’échantillon, et $4F_n$ une transformation linéaire.
 
-  Notons $X_i = 1$ si le $i$-ème point est dans $Q$, $0$ sinon : $P(X_i = 1) = p = \dfrac{\pi}{4}$. Les $X_i$ sont indépendantes, et $F_n = \dfrac{X_1 + \dots + X_n}{n}$, donc $E(F_n) = p$ et $V(F_n) = \dfrac{p(1 - p)}{n}$. Ainsi $E(4F_n) = 4p = \pi$ et $V(4F_n) = 16V(F_n) = \dfrac{16\,p(1 - p)}{n}$.
+  **Étape 1 : variables de Bernoulli.** On note $X_i = 1$ si le $i$-ème point est dans $Q$, et $0$ sinon. $P(X_i = 1) = \mathrm{Aire}(Q) = \dfrac{\pi}{4} = p$, et les $X_i$ sont indépendantes.
 
-  > **5. Démarche.** On majore $p(1 - p)$ par $\dfrac{1}{4}$, puis on applique Bienaymé-Tchebychev à $4F_n$ avec $\delta = 0,01$.
+  **Étape 2 : fréquence.** $F_n$ est la moyenne de cet échantillon : $E(F_n) = p$ et $V(F_n) = \dfrac{p(1 - p)}{n}$.
 
-  $V(4F_n) \leq \dfrac{16}{4n} = \dfrac{4}{n}$, donc $P\big(|4F_n - \pi| \geq 0,01\big) \leq \dfrac{4}{n \times 0,0001} = \dfrac{40\,000}{n}$. Il suffit que $\dfrac{40\,000}{n} \leq 0,05$, soit $n \geq 800\,000$ points.
+  **Étape 3 : multiplication par $4$.**
+
+  $$
+  \begin{aligned}
+  E(4F_n) &= 4p = 4 \times \frac{\pi}{4} = \pi \\
+  V(4F_n) &= 4^2\,V(F_n) = \frac{16\,p(1 - p)}{n}
+  \end{aligned}
+  $$
+
+  > **5. Démarche.** On majore $p(1 - p)$ par $\dfrac{1}{4}$, puis on applique Bienaymé-Tchebychev à $4F_n$ avec $\delta = 0{,}01$.
+
+  **Étape 1 : majoration de la variance.** $p(1 - p) \leq \dfrac{1}{4}$, donc $V(4F_n) \leq \dfrac{16}{4n} = \dfrac{4}{n}$.
+
+  **Étape 2 : Bienaymé-Tchebychev avec $\delta = 0{,}01$.**
+
+  $$
+  \begin{aligned}
+  P\big(|4F_n - \pi| \geq 0{,}01\big) &\leq \frac{4}{n \times 0{,}0001} \\
+  &\leq \frac{40\,000}{n}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : nombre de points.**
+
+  $$
+  \begin{aligned}
+  \frac{40\,000}{n} \leq 0{,}05 &\iff n \geq \frac{40\,000}{0{,}05} \\
+  &\iff n \geq 800\,000.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Avec $800\,000$ points, l’erreur est inférieure à $0{,}01$ avec une probabilité d’au moins $0{,}95$.
 
   > **6. Démarche.** Le point est dans $Q$ si $u^2 + w^2 \leq 1$ ; la fonction renvoie $4$ fois la fréquence.
 
@@ -86,7 +143,22 @@ correction: |
 
   > **7. Démarche.** Même idée : la courbe de $f : x \mapsto \mathrm{e}^{-x^2}$ reste dans le carré, et l’aire sous la courbe vaut $I$. La fréquence des points sous la courbe a pour espérance $I$ et pour variance $\dfrac{I(1 - I)}{n} \leq \dfrac{1}{4n}$.
 
-  On tire $n$ points $(u\,;\,w)$ et l’on compte ceux qui vérifient $w \leq \mathrm{e}^{-u^2}$ ; leur fréquence $G_n$ estime $I$. On a $P\big(|G_n - I| \geq 0,01\big) \leq \dfrac{1}{4n \times 0,0001} = \dfrac{2\,500}{n}$, qui est inférieur ou égal à $0,05$ dès que $n \geq 50\,000$. (On obtient environ $0,747$ ; on avait montré dans le chapitre sur le calcul intégral que $\dfrac{2}{3} \leq I \leq 1$.)
+  **Étape 1 : méthode.** Comme $0 \leq \mathrm{e}^{-x^2} \leq 1$ sur $\interff{0}{1}$, la courbe reste dans le carré, et l’aire sous la courbe est $I$. On tire $n$ points $(u\,;\,w)$ au hasard et on compte ceux qui vérifient $w \leq \mathrm{e}^{-u^2}$. Leur fréquence $G_n$ est une valeur approchée de $I$.
+
+  **Étape 2 : espérance et variance.** $E(G_n) = I$ et $V(G_n) = \dfrac{I(1 - I)}{n} \leq \dfrac{1}{4n}$.
+
+  **Étape 3 : nombre de points.**
+
+  $$
+  \begin{aligned}
+  P\big(|G_n - I| \geq 0{,}01\big) &\leq \frac{1}{4n \times 0{,}0001} \\
+  &\leq \frac{2\,500}{n}.
+  \end{aligned}
+  $$
+
+  Il suffit que $\dfrac{2\,500}{n} \leq 0{,}05$, c’est-à-dire $n \geq 50\,000$.
+
+  **Conclusion.** $50\,000$ points suffisent. (On obtient environ $0{,}747$ ; on avait montré dans le chapitre sur le calcul intégral que $\dfrac{2}{3} \leq I \leq 1$.)
 
   **À retenir.** La méthode de Monte-Carlo estime une aire, donc une intégrale, par la fréquence de points aléatoires qui tombent dans le domaine. La loi des grands nombres justifie la méthode, et l’inégalité de concentration indique combien de points utiliser pour une précision donnée.
 ---

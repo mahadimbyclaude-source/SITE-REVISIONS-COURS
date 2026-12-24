@@ -36,41 +36,154 @@ indices:
 correction: |
   > **1. Démarche.** On fait deux combinaisons, chacune éliminant une inconnue.
 
-  $dL_1 - bL_2$ : $(ad - bc)x + (bd - bd)y = ed - bf$, soit $(ad - bc)x = ed - bf$. Comme $ad - bc \neq 0$, $x = \dfrac{ed - bf}{ad - bc}$.
+  **Étape 1 : éliminer $y$.** On calcule $dL_1 - bL_2$ :
 
-  $aL_2 - cL_1$ : $(ad - bc)y = af - ce$, d’où $y = \dfrac{af - ce}{ad - bc}$.
+  $$
+  \begin{aligned}
+  d(ax + by) - b(cx + dy) &= de - bf \\
+  (ad - bc)x + (bd - bd)y &= ed - bf \\
+  (ad - bc)x &= ed - bf
+  \end{aligned}
+  $$
+
+  **Étape 2 : éliminer $x$.** On calcule $aL_2 - cL_1$ :
+
+  $$
+  \begin{aligned}
+  a(cx + dy) - c(ax + by) &= af - ce \\
+  (ac - ac)x + (ad - bc)y &= af - ce \\
+  (ad - bc)y &= af - ce
+  \end{aligned}
+  $$
+
+  **Conclusion.** $ad - bc \neq 0$, donc on peut diviser :
+
+  $$
+  x = \frac{ed - bf}{ad - bc} \quad \text{et} \quad y = \frac{af - ce}{ad - bc}.
+  $$
 
   > **2. Démarche.** On remplace dans $ax + by$ et on vérifie qu’on trouve $e$.
 
-  $a \times \dfrac{ed - bf}{ad - bc} + b \times \dfrac{af - ce}{ad - bc} = \dfrac{aed - abf + abf - bce}{ad - bc} = \dfrac{e(ad - bc)}{ad - bc} = e$. (Le calcul est le même pour la seconde équation.)
+  **Première équation.** On remplace $x$ et $y$ dans $ax + by$ :
+
+  $$
+  \begin{aligned}
+  ax + by &= \frac{a(ed - bf) + b(af - ce)}{ad - bc} \\
+  &= \frac{aed - abf + abf - bce}{ad - bc} \\
+  &= \frac{e(ad - bc)}{ad - bc} \\
+  &= e.
+  \end{aligned}
+  $$
+
+  **Seconde équation.** Le même calcul donne $cx + dy = f$.
+
+  **Conclusion.** Ce couple est bien solution, et d’après la question 1 c’est la seule.
 
   > **3. Démarche.** On calcule $ad - bc$, puis on factorise le trinôme.
 
-  $(m - 1)(m - 2) - 2 \times 3 = m^2 - 3m + 2 - 6 = m^2 - 3m - 4$. Ses racines sont $-1$ et $4$ ($\Delta = 9 + 16 = 25$), donc $m^2 - 3m - 4 = (m - 4)(m + 1)$.
+  **Étape 1 : déterminant.**
+
+  $$
+  \begin{aligned}
+  ad - bc &= (m - 1)(m - 2) - 2 \times 3 \\
+  &= m^2 - 3m + 2 - 6 \\
+  &= m^2 - 3m - 4.
+  \end{aligned}
+  $$
+
+  **Étape 2 : factorisation.** On développe l’expression proposée :
+
+  $$
+  \begin{aligned}
+  (m - 4)(m + 1) &= m^2 + m - 4m - 4 \\
+  &= m^2 - 3m - 4.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le déterminant est bien $(m - 4)(m + 1)$.
 
   > **4. Démarche.** Le déterminant est non nul : on applique les formules de la partie A, puis on simplifie par $m - 4$.
 
+  **Étape 1 : le déterminant n’est pas nul.** $m \neq 4$ et $m \neq -1$ : on peut utiliser les formules de la partie A, avec $a = m - 1$, $b = 2$, $c = 3$, $d = m - 2$ et $e = f = 1$.
+
+  **Étape 2 : calcul de $x$.** On simplifie par $m - 4 \neq 0$ :
+
   $$
-  x = \frac{1 \times (m - 2) - 2 \times 1}{(m - 4)(m + 1)} = \frac{m - 4}{(m - 4)(m + 1)} = \frac{1}{m + 1}, \qquad y = \frac{(m - 1) \times 1 - 3 \times 1}{(m - 4)(m + 1)} = \frac{1}{m + 1}.
+  \begin{aligned}
+  x &= \frac{1 \times (m - 2) - 2 \times 1}{(m - 4)(m + 1)} \\
+  &= \frac{m - 4}{(m - 4)(m + 1)} \\
+  &= \frac{1}{m + 1}.
+  \end{aligned}
   $$
 
-  Vérification pour $m = 0$ : $\begin{cases} -x + 2y = 1 \\ 3x - 2y = 1 \end{cases}$ a pour solution $(1\,;\,1)$, et $\dfrac{1}{0 + 1} = 1$.
+  **Étape 3 : calcul de $y$.**
+
+  $$
+  \begin{aligned}
+  y &= \frac{(m - 1) \times 1 - 3 \times 1}{(m - 4)(m + 1)} \\
+  &= \frac{m - 4}{(m - 4)(m + 1)} \\
+  &= \frac{1}{m + 1}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’unique solution est $\left(\dfrac{1}{m + 1}\,;\,\dfrac{1}{m + 1}\right)$.
+
+  *Vérification :* pour $m = 0$, le système est $\begin{cases} -x + 2y = 1 \\ 3x - 2y = 1 \end{cases}$. Sa solution est $(1\,;\,1)$, et $\dfrac{1}{0 + 1} = 1$.
 
   > **5. Démarche.** On remplace $m$ par $4$ et on compare les équations.
 
-  $(S_4) : \begin{cases} 3x + 2y = 1 \\ 3x + 2y = 1 \end{cases}$ : les deux équations sont identiques. Les solutions sont les couples $\left(t\,;\,\dfrac{1 - 3t}{2}\right)$ avec $t \in \R$ : il y en a une infinité.
+  On remplace $m$ par $4$ :
+
+  $$
+  \begin{cases} 3x + 2y = 1 \\ 3x + 2y = 1 \end{cases}
+  $$
+
+  Les deux équations sont identiques. Il reste une seule condition : $y = \dfrac{1 - 3x}{2}$.
+
+  **Conclusion.** $(S_4)$ a une infinité de solutions : les couples $\left(t\,;\,\dfrac{1 - 3t}{2}\right)$, avec $t \in \R$.
 
   > **6. Démarche.** On remplace $m$ par $-1$.
 
-  $(S_{-1}) : \begin{cases} -2x + 2y = 1 \\ 3x - 3y = 1 \end{cases}$, c’est-à-dire $x - y = -\dfrac{1}{2}$ et $x - y = \dfrac{1}{3}$ : c’est impossible. $(S_{-1})$ n’a aucune solution.
+  On remplace $m$ par $-1$, puis on divise la première équation par $-2$ et la seconde par $3$ :
+
+  $$
+  \begin{cases} -2x + 2y = 1 \\ 3x - 3y = 1 \end{cases}
+  \iff
+  \begin{cases} x - y = -\dfrac{1}{2} \\[4pt] x - y = \dfrac{1}{3} \end{cases}
+  $$
+
+  Le nombre $x - y$ ne peut pas avoir deux valeurs différentes.
+
+  **Conclusion.** $(S_{-1})$ n’a aucune solution.
 
   > **7. Démarche.** Chaque équation est celle d’une droite : on traduit le nombre de solutions en position relative.
 
-  Pour $m \notin \{-1\,;\,4\}$, les deux droites sont sécantes, au point $\left(\dfrac{1}{m + 1}\,;\,\dfrac{1}{m + 1}\right)$, qui est sur la droite d’équation $y = x$. Pour $m = 4$, elles sont confondues. Pour $m = -1$, elles sont parallèles et distinctes.
+  Chaque équation est celle d’une droite, et les solutions du système sont les points communs :
+
+  | Valeur de $m$ | Nombre de solutions | Position des droites |
+  | --- | --- | --- |
+  | $m \neq 4$ et $m \neq -1$ | une seule | sécantes |
+  | $m = 4$ | une infinité | confondues |
+  | $m = -1$ | aucune | parallèles et distinctes |
+
+  *Remarque :* quand les droites sont sécantes, leur point commun a ses deux coordonnées égales : il est sur la droite d’équation $y = x$.
 
   > **8. Démarche.** On écrit la condition $x + y = 1$ avec la solution trouvée à la question 4 (pour $m = 4$, il y a une infinité de solutions, donc on l’exclut).
 
-  $\dfrac{2}{m + 1} = 1 \iff m + 1 = 2 \iff m = 1$. Vérification : $(S_1) : \begin{cases} 2y = 1 \\ 3x - y = 1 \end{cases}$ donne $y = \dfrac{1}{2}$ et $x = \dfrac{1}{2}$, et $x + y = 1$.
+  **Étape 1 : condition.** Pour $m \neq 4$ et $m \neq -1$, la solution est unique. On remplace $x$ et $y$ dans $x + y = 1$ :
+
+  $$
+  \begin{aligned}
+  & \frac{1}{m + 1} + \frac{1}{m + 1} = 1 \\
+  \iff\ & \frac{2}{m + 1} = 1 \\
+  \iff\ & m + 1 = 2 \\
+  \iff\ & m = 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La valeur cherchée est $m = 1$.
+
+  *Vérification :* $(S_1)$ s’écrit $\begin{cases} 2y = 1 \\ 3x - y = 1 \end{cases}$. On obtient $y = \dfrac{1}{2}$ et $x = \dfrac{1}{2}$, et $x + y = 1$.
 
   **À retenir.** Pour discuter un système avec paramètre : on factorise le déterminant, on résout le cas général avec les formules, puis on traite à part chaque valeur qui annule le déterminant.
 ---

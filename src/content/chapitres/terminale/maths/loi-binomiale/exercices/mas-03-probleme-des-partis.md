@@ -48,16 +48,47 @@ correction: |
 
   > **2. Démarche.** Jouer des parties en trop ne change pas le vainqueur : on montre que $Y \geq a$ entraîne la victoire d’Anne, et $Y \leq a - 1$ celle de Bruno.
 
-  - Si $Y \geq a$ : Bruno gagne au plus $(a + b - 1) - a = b - 1$ des parties fictives, donc il n’atteint jamais les $b$ victoires qui lui manquent, alors qu’Anne atteint ses $a$ victoires à un moment. Anne est donc la première à gagner : elle gagne le jeu.
-  - Si $Y \leq a - 1$ : Anne n’atteint jamais ses $a$ victoires, et Bruno gagne au moins $b$ parties. Bruno gagne le jeu.
+  **Étape 1 : si $Y \geq a$.** Anne atteint à un moment les $a$ victoires qui lui manquent. Bruno gagne au plus
 
-  Ainsi, Anne gagne le jeu si et seulement si $Y \geq a$. Les $a + b - 1$ parties fictives sont des épreuves de Bernoulli indépendantes de même paramètre $p$ : $Y$ suit la loi $\mathcal{B}(a + b - 1\,;p)$, et $E(a, b) = P(Y \geq a)$.
+  $$
+  (a + b - 1) - a = b - 1
+  $$
+
+  parties fictives : il n’atteint jamais ses $b$ victoires. Anne gagne donc le jeu.
+
+  **Étape 2 : si $Y \leq a - 1$.** Anne n’atteint jamais ses $a$ victoires. Bruno gagne au moins
+
+  $$
+  (a + b - 1) - (a - 1) = b
+  $$
+
+  parties : il gagne le jeu.
+
+  **Étape 3 : loi de $Y$.** Les $a + b - 1$ parties fictives sont des épreuves de Bernoulli indépendantes et de même paramètre $p$. $Y$ compte les succès d’Anne, donc $Y$ suit la loi $\mathcal{B}(a + b - 1\,;\,p)$.
+
+  **Conclusion.** Anne gagne le jeu si et seulement si $Y \geq a$, donc $E(a, b) = P(Y \geq a)$.
 
   > **3.a. Démarche.** Au score de $4$ à $2$ en $5$ parties gagnantes, il manque $a = 1$ partie à Anne et $b = 3$ à Bruno : $Y$ suit $\mathcal{B}\left(3\,;\dfrac{1}{2}\right)$.
 
-  $E(1, 3) = P(Y \geq 1) = 1 - P(Y = 0) = 1 - \left(\dfrac{1}{2}\right)^3 = \dfrac{7}{8}$.
+  **Étape 1 : modélisation.** Au score de $4$ à $2$ en $5$ parties gagnantes, il manque $a = 1$ partie à Anne et $b = 3$ à Bruno. Comme $a + b - 1 = 3$, $Y$ suit la loi $\mathcal{B}\left(3\,;\,\dfrac{1}{2}\right)$.
 
-  Le partage équitable donne à Anne $\dfrac{7}{8} \times 64 = 56$ pistoles et à Bruno $\dfrac{1}{8} \times 64 = 8$ pistoles.
+  **Étape 2 : probabilité.** On passe par l’événement contraire :
+
+  $$
+  \begin{aligned}
+  E(1, 3) &= P(Y \geq 1) \\
+  &= 1 - P(Y = 0) \\
+  &= 1 - \left(\frac{1}{2}\right)^3 \\
+  &= \frac{7}{8}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : partage.**
+
+  - Anne : $\dfrac{7}{8} \times 64 = 56$ pistoles.
+  - Bruno : $\dfrac{1}{8} \times 64 = 8$ pistoles.
+
+  **Conclusion.** Le partage équitable donne $56$ pistoles à Anne et $8$ à Bruno.
 
   > **3.b. Démarche.** On partage $64$ dans le rapport $4$ à $2$.
 
@@ -66,12 +97,23 @@ correction: |
   > **4. Démarche.** $Y$ suit $\mathcal{B}\left(4\,;\dfrac{1}{2}\right)$ et l’on calcule $P(Y \geq 2)$.
 
   $$
-  E(2, 3) = P(Y \geq 2) = \frac{\binom{4}{2} + \binom{4}{3} + \binom{4}{4}}{2^4} = \frac{6 + 4 + 1}{16} = \frac{11}{16}.
+  \begin{aligned}
+  E(2, 3) &= P(Y \geq 2) \\
+  &= \frac{\binom{4}{2} + \binom{4}{3} + \binom{4}{4}}{2^4} \\
+  &= \frac{6 + 4 + 1}{16} \\
+  &= \frac{11}{16}.
+  \end{aligned}
   $$
 
   > **5. Démarche.** Formule des probabilités totales, selon le résultat de la prochaine partie, en utilisant l’indépendance des parties.
 
-  Si Anne gagne la prochaine partie (probabilité $p$), il lui manque $a - 1$ parties et toujours $b$ à Bruno ; comme les parties suivantes sont indépendantes de celle-ci, sa probabilité de gagner devient $E(a - 1, b)$ (égale à $1$ si $a - 1 = 0$). Si elle la perd (probabilité $1 - p$), elle devient $E(a, b - 1)$ (égale à $0$ si $b - 1 = 0$). La formule des probabilités totales donne :
+  On distingue deux cas selon le résultat de la prochaine partie. Les parties suivantes en sont indépendantes.
+
+  **Étape 1 : Anne gagne la prochaine partie** (probabilité $p$). Il lui manque alors $a - 1$ parties, et toujours $b$ à Bruno. Sa probabilité de gagner le jeu devient $E(a - 1, b)$, qui vaut $1$ si $a - 1 = 0$.
+
+  **Étape 2 : Anne perd la prochaine partie** (probabilité $1 - p$). Il lui manque toujours $a$ parties, et $b - 1$ à Bruno. Sa probabilité de gagner le jeu devient $E(a, b - 1)$, qui vaut $0$ si $b - 1 = 0$.
+
+  **Conclusion.** D’après la formule des probabilités totales :
 
   $$
   E(a, b) = p\,E(a - 1, b) + (1 - p)\,E(a, b - 1).
@@ -79,31 +121,68 @@ correction: |
 
   > **6. Démarche.** On remplit le tableau ligne par ligne : chaque case est la moyenne de la case « au-dessus » ($a - 1$) et de la case « à gauche » ($b - 1$).
 
+  **Étape 1 : la règle.** Avec $p = \dfrac{1}{2}$, la formule de la question 5 devient
+
+  $$
+  E(a, b) = \frac{1}{2}\big(E(a - 1, b) + E(a, b - 1)\big).
+  $$
+
+  Chaque case est la moyenne de la case au-dessus et de la case à gauche, avec $E(0, b) = 1$ et $E(a, 0) = 0$.
+
+  **Étape 2 : quelques calculs.**
+
+  - $E(1, 1) = \dfrac{1}{2}(1 + 0) = \dfrac{1}{2}$ ;
+  - $E(1, 2) = \dfrac{1}{2}\left(1 + \dfrac{1}{2}\right) = \dfrac{3}{4}$ ;
+  - $E(2, 2) = \dfrac{1}{2}\left(\dfrac{3}{4} + \dfrac{1}{4}\right) = \dfrac{1}{2}$ ;
+  - $E(2, 3) = \dfrac{1}{2}\left(\dfrac{7}{8} + \dfrac{1}{2}\right) = \dfrac{11}{16}$.
+
+  **Étape 3 : le tableau complet.**
+
   | | $b = 1$ | $b = 2$ | $b = 3$ |
   | --- | --- | --- | --- |
   | $a = 1$ | $\dfrac{1}{2}$ | $\dfrac{3}{4}$ | $\dfrac{7}{8}$ |
   | $a = 2$ | $\dfrac{1}{4}$ | $\dfrac{1}{2}$ | $\dfrac{11}{16}$ |
   | $a = 3$ | $\dfrac{1}{8}$ | $\dfrac{5}{16}$ | $\dfrac{1}{2}$ |
 
-  Par exemple $E(1, 1) = \dfrac{1}{2}(1 + 0)$, $E(1, 2) = \dfrac{1}{2}\left(1 + \dfrac{1}{2}\right) = \dfrac{3}{4}$, $E(2, 2) = \dfrac{1}{2}\left(\dfrac{3}{4} + \dfrac{1}{4}\right) = \dfrac{1}{2}$ et $E(2, 3) = \dfrac{1}{2}\left(E(1, 3) + E(2, 2)\right) = \dfrac{1}{2}\left(\dfrac{7}{8} + \dfrac{1}{2}\right) = \dfrac{11}{16}$. On retrouve la valeur de la question 4, ainsi que $E(1, 3) = \dfrac{7}{8}$.
+  **Conclusion.** On retrouve $E(1, 3) = \dfrac{7}{8}$ (question 3) et $E(2, 3) = \dfrac{11}{16}$ (question 4).
 
   > **7. Démarche.** $Y$ suit $\mathcal{B}(4\,;0{,}6)$ et l’on calcule $P(Y \geq 3)$.
 
-  $E(3, 2) = P(Y = 3) + P(Y = 4) = 4 \times 0{,}6^3 \times 0{,}4 + 0{,}6^4 = 0{,}345\,6 + 0{,}129\,6 = 0{,}475\,2$.
+  **Étape 1 : modélisation.** Il manque $a = 3$ parties à Anne et $b = 2$ à Bruno. Comme $a + b - 1 = 4$, $Y$ suit la loi $\mathcal{B}(4\,;\,0{,}6)$.
 
-  Bien qu’Anne soit plus forte, c’est Bruno qui est favori : il a une partie d’avance, et cela compte davantage que l’écart de niveau.
+  **Étape 2 : calcul.**
+
+  $$
+  \begin{aligned}
+  E(3, 2) &= P(Y = 3) + P(Y = 4) \\
+  &= 4 \times 0{,}6^3 \times 0{,}4 + 0{,}6^4 \\
+  &= 0{,}345\,6 + 0{,}129\,6 \\
+  &= 0{,}475\,2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Cette probabilité est inférieure à $0{,}5$ : bien qu’Anne soit plus forte, c’est Bruno qui est favori. Il a une partie d’avance, et cela compte davantage que l’écart de niveau.
 
   > **8.a. Démarche.** Même calcul qu’en 7 avec $p$ quelconque.
 
-  $E(3, 2) = P(Y \geq 3) = 4p^3(1 - p) + p^4 = 4p^3 - 3p^4$.
+  Comme à la question 7, $Y$ suit la loi $\mathcal{B}(4\,;\,p)$ :
+
+  $$
+  \begin{aligned}
+  E(3, 2) &= P(Y = 3) + P(Y = 4) \\
+  &= 4p^3(1 - p) + p^4 \\
+  &= 4p^3 - 4p^4 + p^4 \\
+  &= 4p^3 - 3p^4.
+  \end{aligned}
+  $$
 
   > **8.b. Démarche.** On étudie $g(p) = 4p^3 - 3p^4$ sur $\interff{0}{1}$ : elle est continue et strictement croissante, de $0$ à $1$. Le théorème des valeurs intermédiaires (version strictement monotone) donne l’existence et l’unicité, puis on balaie à la calculatrice.
 
-  $g'(p) = 12p^2 - 12p^3 = 12p^2(1 - p) > 0$ sur $\interoo{0}{1}$ : $g$ est continue et strictement croissante sur $\interff{0}{1}$, avec $g(0) = 0$ et $g(1) = 1$. Comme $\dfrac{1}{2} \in \interff{0}{1}$, il existe un unique $p_0 \in \interoo{0}{1}$ tel que $g(p_0) = \dfrac{1}{2}$.
+  **Étape 1 : existence et unicité.** $g'(p) = 12p^2 - 12p^3 = 12p^2(1 - p) > 0$ sur $\interoo{0}{1}$ : $g$ est continue et strictement croissante sur $\interff{0}{1}$, avec $g(0) = 0$ et $g(1) = 1$. Comme $\dfrac{1}{2} \in \interff{0}{1}$, il existe un unique $p_0 \in \interoo{0}{1}$ tel que $g(p_0) = \dfrac{1}{2}$.
 
-  À la calculatrice : $g(0{,}61) \approx 0{,}492\,5 < \dfrac{1}{2}$ et $g(0{,}62) \approx 0{,}510\,0 > \dfrac{1}{2}$, donc $0{,}61 < p_0 < 0{,}62$ (en fait $p_0 \approx 0{,}614$).
+  **Étape 2 : encadrement.** À la calculatrice : $g(0{,}61) \approx 0{,}492\,5 < \dfrac{1}{2}$ et $g(0{,}62) \approx 0{,}510\,0 > \dfrac{1}{2}$, donc $0{,}61 < p_0 < 0{,}62$ (en fait $p_0 \approx 0{,}614$).
 
-  Pour être favorite avec une partie de retard ($3$ contre $2$), Anne doit gagner chaque partie avec une probabilité supérieure à environ $0{,}614$.
+  **Conclusion.** Pour être favorite avec une partie de retard ($3$ contre $2$), Anne doit gagner chaque partie avec une probabilité supérieure à environ $0{,}614$.
 
   **À retenir.** Pour calculer la probabilité de gagner un jeu « en un nombre fixé de victoires », on peut imaginer que l’on joue toutes les parties possibles : le vainqueur ne change pas, et l’on se ramène à une loi binomiale. Un conditionnement par la prochaine partie donne une relation de récurrence, qui permet de vérifier le résultat.
 ---

@@ -55,23 +55,59 @@ correction: |
 
   > **3. Démarche.** On remplace $d = 0$, puis on élimine $c$ avec la deuxième équation.
 
-  Avec $c = 1 - a - b$ : la troisième équation devient $6a + 2b = 3$, et la quatrième $24a + 6b = 11$. En retranchant $3$ fois la première de ces deux équations à la seconde : $6a = 2$, donc $a = \dfrac{1}{3}$, puis $b = \dfrac{1}{2}$ et $c = 1 - \dfrac{1}{3} - \dfrac{1}{2} = \dfrac{1}{6}$. Donc
+  **Étape 1 : résoudre le système.** On remplace $c$ par $1 - a - b$ dans les deux dernières équations. On remplace ensuite la seconde par $L_2 - 3L_1$ :
 
   $$
-  Q(n) = \frac{n^3}{3} + \frac{n^2}{2} + \frac{n}{6} = \frac{2n^3 + 3n^2 + n}{6} = \frac{n(2n^2 + 3n + 1)}{6} = \frac{n(n + 1)(2n + 1)}{6}.
+  \begin{aligned}
+  & \begin{cases} 6a + 2b = 3 \\ 24a + 6b = 11 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} 6a + 2b = 3 \\ 6a = 2 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} b = \dfrac{1}{2} \\[4pt] a = \dfrac{1}{3} \end{cases}
+  \end{aligned}
   $$
+
+  Donc $c = 1 - \dfrac{1}{3} - \dfrac{1}{2} = \dfrac{1}{6}$.
+
+  **Étape 2 : factoriser.** On met tout au même dénominateur :
+
+  $$
+  \begin{aligned}
+  Q(n) &= \frac{n^3}{3} + \frac{n^2}{2} + \frac{n}{6} \\
+  &= \frac{2n^3 + 3n^2 + n}{6} \\
+  &= \frac{n(2n^2 + 3n + 1)}{6} \\
+  &= \frac{n(n + 1)(2n + 1)}{6}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La formule cherchée est $Q(n) = \dfrac{n(n + 1)(2n + 1)}{6}$.
 
   > **4. Démarche.** On développe $Q(x - 1)$ et on soustrait.
 
   $Q(x - 1) = \dfrac{(x - 1)^3}{3} + \dfrac{(x - 1)^2}{2} + \dfrac{x - 1}{6}$. Or $x^3 - (x - 1)^3 = 3x^2 - 3x + 1$ et $x^2 - (x - 1)^2 = 2x - 1$, donc
 
   $$
-  Q(x) - Q(x - 1) = \frac{3x^2 - 3x + 1}{3} + \frac{2x - 1}{2} + \frac{1}{6} = x^2 - x + \frac{1}{3} + x - \frac{1}{2} + \frac{1}{6} = x^2.
+  \begin{aligned}
+  Q(x) - Q(x - 1) &= \frac{3x^2 - 3x + 1}{3} + \frac{2x - 1}{2} + \frac{1}{6} \\
+  &= x^2 - x + \frac{1}{3} + x - \frac{1}{2} + \frac{1}{6} \\
+  &= x^2.
+  \end{aligned}
   $$
 
   > **5. Démarche.** On somme l’égalité de la question 4 : à gauche, la somme est télescopique.
 
-  $\displaystyle\sum_{k=1}^{n} k^2 = \sum_{k=1}^{n} \big(Q(k) - Q(k - 1)\big) = Q(n) - Q(0) = Q(n)$, car $Q(0) = 0$. Donc $S(n) = Q(n)$ pour tout $n \geq 1$, sans avoir rien admis.
+  **Étape 1 : somme des égalités.** On additionne l’égalité $Q(k) - Q(k - 1) = k^2$ de la question 4 pour $k$ allant de $1$ à $n$ :
+
+  $$
+  \begin{aligned}
+  \sum_{k=1}^{n} k^2 &= \sum_{k=1}^{n} \big(Q(k) - Q(k - 1)\big) \\
+  &= Q(n) - Q(0).
+  \end{aligned}
+  $$
+
+  La somme est télescopique : les termes $Q(1)$, …, $Q(n - 1)$ se simplifient.
+
+  **Étape 2 : valeur en $0$.** Comme $Q(0) = 0$, il reste $\displaystyle\sum_{k=1}^{n} k^2 = Q(n)$.
+
+  **Conclusion.** $S(n) = Q(n)$ pour tout $n \geq 1$. Cette fois, on n’a rien admis.
 
   > **6. Démarche.** On écrit les quatre conditions, puis on résout comme à la question 3, avec des seconds membres nuls.
 
@@ -79,7 +115,11 @@ correction: |
 
   > **7. Démarche.** On considère la différence de deux solutions.
 
-  Si $Q_1$ et $Q_2$ sont deux fonctions polynômes de degré au plus $3$ qui prennent les mêmes valeurs en $0$, $1$, $2$, $3$, alors $R = Q_1 - Q_2$ est de degré au plus $3$ et s’annule en $0$, $1$, $2$, $3$. D’après la question 6, tous ses coefficients sont nuls : $Q_1 = Q_2$. Le système de la question 2 a donc une unique solution, et $Q$ est la seule fonction qui convient.
+  **Étape 1 : la différence de deux solutions.** Soit $Q_1$ et $Q_2$ deux fonctions polynômes de degré au plus $3$ qui prennent les mêmes valeurs en $0$, $1$, $2$ et $3$. On pose $R = Q_1 - Q_2$.
+
+  **Étape 2 : $R$ est nulle.** $R$ est de degré au plus $3$ et s’annule en $0$, $1$, $2$ et $3$. D’après la question 6, tous ses coefficients sont nuls, donc $Q_1 = Q_2$.
+
+  **Conclusion.** Le système de la question 2 a une unique solution, et $Q$ est la seule fonction polynôme de degré au plus $3$ qui convient.
 
   **À retenir.** Une fonction polynôme de degré au plus $3$ est déterminée par ses valeurs en $4$ points : trouver ses coefficients revient à résoudre un système. Pour démontrer une formule de somme ainsi devinée, le télescopage suffit.
 ---

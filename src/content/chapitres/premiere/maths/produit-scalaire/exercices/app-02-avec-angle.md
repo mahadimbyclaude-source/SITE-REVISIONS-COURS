@@ -19,11 +19,33 @@ indices:
     Plus précis : $\cos 60^\circ = \dfrac{1}{2}$, $\cos 120^\circ = -\dfrac{1}{2}$ et $\cos 90^\circ = 0$.
 
 correction: |
-  On utilise la formule $\overrightarrow{AB} \cdot \overrightarrow{AC} = AB \times AC \times \cos\widehat{BAC}$, avec $AB \times AC = 4 \times 3 = 12$.
+  > **1. Démarche.** On connaît deux longueurs et l’angle entre les deux vecteurs : on utilise $\overrightarrow{AB} \cdot \overrightarrow{AC} = AB \times AC \times \cos\widehat{BAC}$.
 
-  **1.** $\overrightarrow{AB} \cdot \overrightarrow{AC} = 12 \times \cos 60^\circ = 12 \times \dfrac{1}{2} = 6$.
+  On sait que $\cos 60^\circ = \dfrac{1}{2}$. Donc
 
-  **2.** $\overrightarrow{AB} \cdot \overrightarrow{AC} = 12 \times \cos 120^\circ = 12 \times \left(-\dfrac{1}{2}\right) = -6$.
+  $$
+  \begin{aligned}
+  \overrightarrow{AB} \cdot \overrightarrow{AC} &= 4 \times 3 \times \cos 60^\circ \\
+  &= 12 \times \frac{1}{2} \\
+  &= 6.
+  \end{aligned}
+  $$
 
-  **3.** $\overrightarrow{AB} \cdot \overrightarrow{AC} = 12 \times \cos 90^\circ = 0$. Le produit scalaire est nul, donc les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont orthogonaux (ce que l'on savait déjà puisque l'angle vaut $90^\circ$) : le triangle $ABC$ est **rectangle en $A$**.
+  > **2. Démarche.** Même formule. Pour un angle obtus, le cosinus est négatif : $\cos(180^\circ - \theta) = -\cos\theta$.
+
+  $\cos 120^\circ = \cos(180^\circ - 60^\circ) = -\cos 60^\circ = -\dfrac{1}{2}$. Donc
+
+  $$
+  \overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \times 3 \times \left(-\frac{1}{2}\right) = -6.
+  $$
+
+  > **3. Démarche.** Même formule, avec $\cos 90^\circ = 0$.
+
+  $$
+  \overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \times 3 \times 0 = 0.
+  $$
+
+  **Conclusion.** Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont orthogonaux : le triangle $ABC$ est rectangle en $A$.
+
+  **À retenir.** Le signe du produit scalaire renseigne sur l’angle : positif si l’angle est aigu, nul s’il est droit, négatif s’il est obtus. Les deux vecteurs doivent partir du **même point**, sinon l’angle n’est pas le bon.
 ---

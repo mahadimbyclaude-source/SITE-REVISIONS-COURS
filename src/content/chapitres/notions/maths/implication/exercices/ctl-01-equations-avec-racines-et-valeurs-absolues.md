@@ -31,45 +31,107 @@ indices:
 correction: |
   > **1. Démarche.** On démontre le sens direct, puis la réciproque.
 
-  Si $\sqrt{A} = B$ : une racine carrée est positive, donc $B \geq 0$, et en élevant au carré, $A = B^2$.
+  **Sens direct.** On suppose que $\sqrt{A} = B$. Une racine carrée est positive, donc $B \geq 0$. En élevant au carré, $\left(\sqrt{A}\right)^2 = B^2$, c’est-à-dire $A = B^2$.
 
-  Réciproquement, si $B \geq 0$ et $A = B^2$ : $\sqrt{A} = \sqrt{B^2} = |B| = B$, car $B \geq 0$.
+  **Réciproque.** On suppose que $B \geq 0$ et $A = B^2$. Alors :
+
+  $$
+  \begin{aligned}
+  \sqrt{A} &= \sqrt{B^2} \\
+  &= |B| \\
+  &= B,
+  \end{aligned}
+  $$
+
+  car $B \geq 0$.
+
+  **Conclusion.** Les deux implications sont vraies : $\sqrt{A} = B \iff (B \geq 0 \text{ et } A = B^2)$.
 
   > **2. Démarche.** Même méthode, avec $|A| = A$ ou $|A| = -A$ selon le signe de $A$.
 
-  Si $|A| = B$ : une valeur absolue est positive, donc $B \geq 0$ ; et $|A|$ vaut $A$ ou $-A$, donc $A = B$ ou $A = -B$.
+  **Sens direct.** On suppose que $|A| = B$. Une valeur absolue est positive, donc $B \geq 0$. De plus, $|A|$ est égal à $A$ ou à $-A$ :
 
-  Réciproquement, si $B \geq 0$ et $A = B$ : $|A| = |B| = B$. Si $B \geq 0$ et $A = -B$ : $|A| = |{-B}| = |B| = B$.
+  - si $|A| = A$, alors $A = B$ ;
+  - si $|A| = -A$, alors $-A = B$, donc $A = -B$.
+
+  **Réciproque.** On suppose que $B \geq 0$, et que $A = B$ ou $A = -B$. Deux nombres opposés ont la même valeur absolue, donc dans les deux cas $|A| = |B| = B$, car $B \geq 0$.
+
+  **Conclusion.** $|A| = B \iff \big(B \geq 0 \text{ et } (A = B \text{ ou } A = -B)\big)$.
 
   > **3. Démarche.** On applique la question 1, ce qui garde des équivalences.
 
-  Pour $x \geq -\dfrac{3}{2}$ :
+  **Étape 1 : existence.** La racine existe si $2x + 3 \geq 0$, c’est-à-dire $x \geq -\dfrac{3}{2}$.
+
+  **Étape 2 : résolution.** On applique la question 1, avec $A = 2x + 3$ et $B = x$ :
 
   $$
-  \sqrt{2x + 3} = x \iff \big(x \geq 0 \text{ et } 2x + 3 = x^2\big) \iff \big(x \geq 0 \text{ et } (x - 3)(x + 1) = 0\big) \iff x = 3.
+  \begin{aligned}
+  &\ \sqrt{2x + 3} = x \\
+  \iff&\ x \geq 0 \text{ et } 2x + 3 = x^2 \\
+  \iff&\ x \geq 0 \text{ et } x^2 - 2x - 3 = 0 \\
+  \iff&\ x \geq 0 \text{ et } (x - 3)(x + 1) = 0 \\
+  \iff&\ x \geq 0 \text{ et } (x = 3 \text{ ou } x = -1) \\
+  \iff&\ x = 3.
+  \end{aligned}
   $$
 
-  L’ensemble des solutions est $\{3\}$. Vérification : $\sqrt{9} = 3$.
+  **Conclusion.** L’ensemble des solutions est $\{3\}$.
+
+  *Vérification :* $\sqrt{2 \times 3 + 3} = \sqrt{9} = 3$.
 
   > **4.a. Démarche.** On refait le calcul de l’élève.
 
-  En élevant au carré : $x + 5 = x^2 - 2x + 1$, soit $x^2 - 3x - 4 = 0$, soit $(x - 4)(x + 1) = 0$ : $x = 4$ ou $x = -1$. Il a utilisé l’implication « $\sqrt{x + 5} = x - 1 \Rightarrow x + 5 = (x - 1)^2$ », dont la réciproque est fausse.
+  **Étape 1 : son calcul.** Il élève les deux membres au carré :
+
+  $$
+  \begin{aligned}
+  x + 5 &= (x - 1)^2 \\
+  x + 5 &= x^2 - 2x + 1 \\
+  0 &= x^2 - 3x - 4 \\
+  0 &= (x - 4)(x + 1)
+  \end{aligned}
+  $$
+
+  Il trouve $x = 4$ ou $x = -1$.
+
+  **Étape 2 : l’implication utilisée.** « $\sqrt{x + 5} = x - 1 \Rightarrow x + 5 = (x - 1)^2$ ». Elle est vraie, mais sa réciproque est fausse.
+
+  **Conclusion.** Les deux valeurs trouvées sont les seules solutions **possibles** : il reste à les vérifier.
 
   > **4.b. Démarche.** On vérifie chaque valeur dans l’équation de départ, puis on résout avec la question 1.
 
-  Pour $x = 4$ : $\sqrt{9} = 3 = 4 - 1$, cela convient. Pour $x = -1$ : $\sqrt{4} = 2$, mais $x - 1 = -2$ : cela ne convient pas. Correctement :
+  **Étape 1 : vérification des deux valeurs.**
+
+  - Pour $x = 4$ : $\sqrt{9} = 3$ et $4 - 1 = 3$. Cette valeur convient.
+  - Pour $x = -1$ : $\sqrt{4} = 2$ et $-1 - 1 = -2$. Cette valeur ne convient pas.
+
+  **Étape 2 : résolution correcte.** On applique la question 1, avec $B = x - 1$. La condition $x - 1 \geq 0$ équivaut à $x \geq 1$ :
 
   $$
-  \sqrt{x + 5} = x - 1 \iff \big(x \geq 1 \text{ et } (x - 4)(x + 1) = 0\big) \iff x = 4.
+  \begin{aligned}
+  &\ \sqrt{x + 5} = x - 1 \\
+  \iff&\ x \geq 1 \text{ et } x + 5 = (x - 1)^2 \\
+  \iff&\ x \geq 1 \text{ et } (x = 4 \text{ ou } x = -1) \\
+  \iff&\ x = 4.
+  \end{aligned}
   $$
+
+  **Conclusion.** L’ensemble des solutions est $\{4\}$.
 
   > **5. Démarche.** On applique la question 2, puis on garde les valeurs qui vérifient la condition de signe.
 
-  $|x - 2| = 2x + 1 \iff \big(2x + 1 \geq 0 \text{ et } (x - 2 = 2x + 1 \text{ ou } x - 2 = -2x - 1)\big)$.
+  **Étape 1 : équivalence.** On applique la question 2, avec $A = x - 2$ et $B = 2x + 1$. L’équation équivaut à $2x + 1 \geq 0$, et $x - 2 = 2x + 1$ ou $x - 2 = -(2x + 1)$.
 
-  $x - 2 = 2x + 1$ donne $x = -3$, mais alors $2x + 1 = -5 < 0$ : on l’élimine. $x - 2 = -2x - 1$ donne $3x = 1$, soit $x = \dfrac{1}{3}$, et $2x + 1 = \dfrac{5}{3} \geq 0$ : elle convient.
+  **Étape 2 : condition de signe.** $2x + 1 \geq 0 \iff x \geq -\dfrac{1}{2}$.
 
-  L’ensemble des solutions est $\left\{\dfrac{1}{3}\right\}$. Vérification : $\left|\dfrac{1}{3} - 2\right| = \dfrac{5}{3}$ et $\dfrac{2}{3} + 1 = \dfrac{5}{3}$.
+  **Étape 3 : les deux équations.**
+
+  - $x - 2 = 2x + 1 \iff x = -3$. Or $-3 < -\dfrac{1}{2}$ : on élimine cette valeur.
+  - $x - 2 = -2x - 1 \iff 3x = 1 \iff x = \dfrac{1}{3}$. Or $\dfrac{1}{3} \geq -\dfrac{1}{2}$ : cette valeur convient.
+
+  **Conclusion.** L’ensemble des solutions est $\left\{\dfrac{1}{3}\right\}$.
+
+  *Vérification :* $\left|\dfrac{1}{3} - 2\right| = \dfrac{5}{3}$ et $2 \times \dfrac{1}{3} + 1 = \dfrac{5}{3}$.
 
   **À retenir.** Les équivalences $\sqrt{A} = B \iff (B \geq 0 \text{ et } A = B^2)$ et $|A| = B \iff \big(B \geq 0 \text{ et } A = \pm B\big)$ évitent d’ajouter de fausses solutions : la condition $B \geq 0$ fait le tri.
 ---

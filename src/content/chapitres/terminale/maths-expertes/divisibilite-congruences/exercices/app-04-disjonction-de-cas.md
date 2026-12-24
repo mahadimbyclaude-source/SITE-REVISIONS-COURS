@@ -19,24 +19,43 @@ indices:
 correction: |
   > **1. Démarche.** Il n’y a que trois restes possibles dans la division par $3$ : on traite les trois cas.
 
-  - Si $n = 3q$, le facteur $n$ est multiple de $3$.
-  - Si $n = 3q + 1$, alors $n + 2 = 3q + 3 = 3(q + 1)$ est multiple de $3$.
-  - Si $n = 3q + 2$, alors $n + 1 = 3(q + 1)$ est multiple de $3$.
+  | Reste de $n$ | Écriture | Facteur multiple de $3$ |
+  | --- | --- | --- |
+  | $0$ | $n = 3q$ | $n = 3q$ |
+  | $1$ | $n = 3q + 1$ | $n + 2 = 3q + 3 = 3(q + 1)$ |
+  | $2$ | $n = 3q + 2$ | $n + 1 = 3q + 3 = 3(q + 1)$ |
 
-  Dans tous les cas, un des facteurs est divisible par $3$, donc le produit aussi.
+  **Conclusion.** Dans les trois cas, l’un des facteurs est divisible par $3$, donc le produit $n(n + 1)(n + 2)$ aussi.
 
   > **2. Démarche.** On sépare pairs et impairs, puis on développe le carré.
 
-  - Si $n = 2m$, $n^2 = 4m^2$, de la forme $4k$.
-  - Si $n = 2m + 1$, $n^2 = 4m^2 + 4m + 1 = 4\left(m^2 + m\right) + 1$, de la forme $4k + 1$.
+  **Étape 1 : $n$ pair.** $n = 2m$, donc $n^2 = 4m^2$ : c’est de la forme $4k$, avec $k = m^2$.
+
+  **Étape 2 : $n$ impair.** $n = 2m + 1$ :
+
+  $$
+  \begin{aligned}
+  n^2 &= 4m^2 + 4m + 1 \\
+  &= 4\left(m^2 + m\right) + 1.
+  \end{aligned}
+  $$
+
+  C’est de la forme $4k + 1$, avec $k = m^2 + m$.
+
+  **Conclusion.** Le carré d’un entier est toujours de la forme $4k$ ou $4k + 1$.
 
   > **3. Démarche.** D’après la question 2, chaque carré a pour reste $0$ ou $1$ modulo $4$ : on liste les sommes possibles.
 
-  Si $a^2$ et $b^2$ ont pour restes $0$ ou $1$, alors $a^2 + b^2$ a pour reste $0 + 0 = 0$, $0 + 1 = 1$ ou $1 + 1 = 2$ dans la division par $4$, jamais $3$. Un entier de la forme $4k + 3$ n’est donc jamais la somme de deux carrés.
+  **Étape 1 : restes possibles.** D’après la question 2, $a^2$ et $b^2$ ont pour restes $0$ ou $1$ dans la division par $4$. Pour la somme :
 
-  Exemple : $7$, $11$, $15$, $19$… ne sont pas des sommes de deux carrés.
+  | Reste de $a^2$ | Reste de $b^2$ | Reste de $a^2 + b^2$ |
+  | --- | --- | --- |
+  | $0$ | $0$ | $0$ |
+  | $0$ | $1$ | $1$ |
+  | $1$ | $0$ | $1$ |
+  | $1$ | $1$ | $2$ |
 
-  Conclusion : $n(n + 1)(n + 2)$ est toujours multiple de $3$, un carré est de la forme $4k$ ou $4k + 1$, et un entier de la forme $4k + 3$ n’est jamais somme de deux carrés.
+  **Conclusion.** Le reste $3$ n’apparaît jamais : un entier de la forme $4k + 3$ n’est jamais la somme de deux carrés d’entiers. C’est le cas par exemple de $7$, $11$, $15$ et $19$.
 
   **À retenir.** Quand une propriété dépend du reste de $n$ dans la division par $p$, on fait une disjonction de cas : $n = pq$, $pq + 1$, …, $pq + (p - 1)$. Les cas couvrent tous les entiers.
 ---

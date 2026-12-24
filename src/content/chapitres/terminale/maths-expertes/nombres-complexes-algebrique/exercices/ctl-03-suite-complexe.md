@@ -34,47 +34,109 @@ indices:
 correction: |
   > **1. Démarche.** On applique la relation de récurrence, en développant à chaque étape.
 
-  $z_1 = \dfrac{1 + \mathrm{i}}{2} \times 4 = 2 + 2\mathrm{i}$.
-
-  $z_2 = \dfrac{1 + \mathrm{i}}{2}(2 + 2\mathrm{i}) = (1 + \mathrm{i})^2 = 2\mathrm{i}$.
-
-  $z_3 = \dfrac{1 + \mathrm{i}}{2} \times 2\mathrm{i} = \mathrm{i} + \mathrm{i}^2 = -1 + \mathrm{i}$.
+  $$
+  \begin{aligned}
+  z_1 &= \frac{1 + \mathrm{i}}{2} \times 4 = 2(1 + \mathrm{i}) = 2 + 2\mathrm{i} \\
+  z_2 &= \frac{1 + \mathrm{i}}{2} \times 2(1 + \mathrm{i}) = (1 + \mathrm{i})^2 = 2\mathrm{i} \\
+  z_3 &= \frac{1 + \mathrm{i}}{2} \times 2\mathrm{i} = \mathrm{i}(1 + \mathrm{i}) = -1 + \mathrm{i}
+  \end{aligned}
+  $$
 
   > **2. Démarche.** Le module d’un produit est le produit des modules : on « passe au module » dans la relation de récurrence.
 
-  $\left|\dfrac{1 + \mathrm{i}}{2}\right| = \dfrac{|1 + \mathrm{i}|}{2} = \dfrac{\sqrt{2}}{2}$. Donc, pour tout $n$,
+  **Étape 1 : module du coefficient.**
 
   $$
-  r_{n+1} = |z_{n+1}| = \left|\frac{1 + \mathrm{i}}{2}\right| \times |z_n| = \frac{\sqrt{2}}{2}\,r_n.
+  \left|\frac{1 + \mathrm{i}}{2}\right| = \frac{|1 + \mathrm{i}|}{2} = \frac{\sqrt{2}}{2}.
   $$
 
-  La suite $(r_n)$ est géométrique de raison $\dfrac{\sqrt{2}}{2}$ et de premier terme $r_0 = |4| = 4$, donc $r_n = 4\left(\dfrac{\sqrt{2}}{2}\right)^n$.
+  **Étape 2 : relation de récurrence.** Pour tout $n$ :
+
+  $$
+  \begin{aligned}
+  r_{n+1} &= |z_{n+1}| \\
+  &= \left|\frac{1 + \mathrm{i}}{2}\right| \times |z_n| \\
+  &= \frac{\sqrt{2}}{2}\,r_n.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $(r_n)$ est géométrique de raison $\dfrac{\sqrt{2}}{2}$ et de premier terme $r_0 = |4| = 4$. Pour tout $n$, $r_n = 4\left(\dfrac{\sqrt{2}}{2}\right)^n$.
 
   > **3. Démarche.** Limite d’une suite géométrique : $q^n \to 0$ lorsque $0 \leq q < 1$.
 
-  Comme $0 < \dfrac{\sqrt{2}}{2} < 1$, $\lim\limits_{n \to +\infty} \left(\dfrac{\sqrt{2}}{2}\right)^n = 0$, donc $\lim\limits_{n \to +\infty} r_n = 0$. Les nombres $z_n$ « se rapprochent » de $0$.
+  **Étape 1 : limite de la puissance.** $0 < \dfrac{\sqrt{2}}{2} < 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{\sqrt{2}}{2}\right)^n = 0$.
+
+  **Conclusion.** $\lim\limits_{n \to +\infty} r_n = 0$ : les nombres $z_n$ se rapprochent de $0$.
 
   > **4. Démarche.** On isole la puissance, on applique $\ln$ (strictement croissante), puis on divise par un logarithme négatif, ce qui change le sens.
 
+  **Étape 1 : inéquation.** $\ln$ est strictement croissante :
+
   $$
-  4\left(\frac{\sqrt{2}}{2}\right)^n < 0,01 \iff \left(\frac{\sqrt{2}}{2}\right)^n < 0,0025 \iff n\ln\left(\frac{\sqrt{2}}{2}\right) < \ln 0,0025 \iff n > \frac{\ln 0,0025}{\ln\left(\frac{\sqrt{2}}{2}\right)} \approx 17,3.
+  \begin{aligned}
+  & 4\left(\frac{\sqrt{2}}{2}\right)^n < 0{,}01 \\
+  \iff\ & \left(\frac{\sqrt{2}}{2}\right)^n < 0{,}0025 \\
+  \iff\ & n\ln\left(\frac{\sqrt{2}}{2}\right) < \ln(0{,}0025) \\
+  \iff\ & n > \frac{\ln(0{,}0025)}{\ln\left(\frac{\sqrt{2}}{2}\right)}.
+  \end{aligned}
   $$
 
-  Le plus petit entier est $n = 18$. Vérification : $r_{17} \approx 0,0110$ et $r_{18} = 4 \times \dfrac{1}{2^9} = 0,0078125$.
+  À la dernière ligne, le sens change car $\ln\left(\dfrac{\sqrt{2}}{2}\right) < 0$.
+
+  **Étape 2 : valeur approchée.** Ce quotient est environ égal à $17{,}3$.
+
+  **Conclusion.** Le plus petit entier est $n = 18$.
+
+  *Vérification :* $r_{17} \approx 0{,}0110$ et $r_{18} \approx 0{,}0078$.
 
   > **5. Démarche.** On calcule $\left(\dfrac{1 + \mathrm{i}}{2}\right)^2$ d’abord, puis on l’élève à la puissance $4$. Ensuite on applique huit fois la relation de récurrence.
 
-  $\left(\dfrac{1 + \mathrm{i}}{2}\right)^2 = \dfrac{2\mathrm{i}}{4} = \dfrac{\mathrm{i}}{2}$, donc $\left(\dfrac{1 + \mathrm{i}}{2}\right)^8 = \left(\dfrac{\mathrm{i}}{2}\right)^4 = \dfrac{\mathrm{i}^4}{16} = \dfrac{1}{16}$.
+  **Étape 1 : carré.**
 
-  Par une récurrence immédiate, $z_{n+k} = \left(\dfrac{1 + \mathrm{i}}{2}\right)^k z_n$ ; avec $k = 8$ : $z_{n+8} = \dfrac{1}{16}\,z_n$. En particulier $z_8 = \dfrac{z_0}{16} = \dfrac{1}{4}$.
+  $$
+  \begin{aligned}
+  \left(\frac{1 + \mathrm{i}}{2}\right)^2 &= \frac{(1 + \mathrm{i})^2}{4} \\
+  &= \frac{2\mathrm{i}}{4} \\
+  &= \frac{\mathrm{i}}{2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : puissance $8$.**
+
+  $$
+  \begin{aligned}
+  \left(\frac{1 + \mathrm{i}}{2}\right)^8 &= \left(\frac{\mathrm{i}}{2}\right)^4 \\
+  &= \frac{\mathrm{i}^4}{2^4} \\
+  &= \frac{1}{16}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : relation entre $z_{n+8}$ et $z_n$.** Passer de $z_n$ à $z_{n+8}$, c’est multiplier huit fois par $\dfrac{1 + \mathrm{i}}{2}$ :
+
+  $$
+  z_{n+8} = \left(\frac{1 + \mathrm{i}}{2}\right)^8 z_n = \frac{1}{16}\,z_n.
+  $$
+
+  **Conclusion.** Avec $n = 0$ : $z_8 = \dfrac{z_0}{16} = \dfrac{4}{16} = \dfrac{1}{4}$.
 
   > **6. Démarche.** On calcule les huit premiers termes, puis on utilise $z_{n+8} = \dfrac{z_n}{16}$ : multiplier par le réel $\dfrac{1}{16}$ ne change pas le fait d’être réel ou non.
 
-  Avec $z_{n+2} = \dfrac{\mathrm{i}}{2} z_n$ : $z_4 = \dfrac{\mathrm{i}}{2} \times 2\mathrm{i} = -1$, $z_5 = \dfrac{\mathrm{i}}{2}(-1 + \mathrm{i}) = -\dfrac{1}{2} - \dfrac{1}{2}\mathrm{i}$, $z_6 = -\dfrac{\mathrm{i}}{2}$, $z_7 = \dfrac{\mathrm{i}}{2} z_5 = \dfrac{1}{4} - \dfrac{1}{4}\mathrm{i}$.
+  **Étape 1 : huit premiers termes.** D’après la question 5, $z_{n+2} = \dfrac{\mathrm{i}}{2}\,z_n$ :
 
-  Parmi $z_0, \dots, z_7$, seuls $z_0 = 4$ et $z_4 = -1$ sont réels. Comme $z_{n+8}$ est réel si et seulement si $z_n$ l’est, $z_n$ est réel si et seulement si le reste de $n$ dans la division par $8$ vaut $0$ ou $4$, c’est-à-dire si et seulement si $n$ est un multiple de $4$.
+  | $n$ | $z_n$ | Réel ? |
+  | --- | --- | --- |
+  | $0$ | $4$ | oui |
+  | $1$ | $2 + 2\mathrm{i}$ | non |
+  | $2$ | $2\mathrm{i}$ | non |
+  | $3$ | $-1 + \mathrm{i}$ | non |
+  | $4$ | $-1$ | oui |
+  | $5$ | $-\dfrac{1}{2} - \dfrac{1}{2}\mathrm{i}$ | non |
+  | $6$ | $-\dfrac{1}{2}\mathrm{i}$ | non |
+  | $7$ | $\dfrac{1}{4} - \dfrac{1}{4}\mathrm{i}$ | non |
 
-  Conclusion : $r_n = 4\left(\dfrac{\sqrt{2}}{2}\right)^n$ tend vers $0$, $r_n < 0,01$ dès $n = 18$, $z_8 = \dfrac{1}{4}$, et $z_n$ est réel exactement pour $n$ multiple de $4$.
+  **Étape 2 : termes suivants.** $z_{n+8} = \dfrac{1}{16}\,z_n$. Multiplier par le réel non nul $\dfrac{1}{16}$ ne change pas le fait d’être réel ou non : le tableau se répète tous les $8$ rangs.
+
+  **Conclusion.** $z_n$ est réel si et seulement si le reste de $n$ dans la division par $8$ est $0$ ou $4$, c’est-à-dire si et seulement si $n$ est un multiple de $4$.
 
   **À retenir.** Pour une suite $z_{n+1} = q\,z_n$ avec $q$ complexe, la suite des modules est géométrique réelle de raison $|q|$ : on retrouve les outils des suites et du logarithme. On verra avec la forme exponentielle que multiplier par $\dfrac{1 + \mathrm{i}}{2}$ fait « tourner » d’un huitième de tour, ce qui explique la périodicité de $8$.
 ---

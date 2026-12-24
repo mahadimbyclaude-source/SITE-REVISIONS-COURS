@@ -19,18 +19,42 @@ indices:
     Plus précis : $f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3)$. Cherche les racines de $x^2 - 4x + 3$.
 
 correction: |
-  **1.** La fonction $f$ est dérivable sur $\R$ et $f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3)$. Le trinôme $x^2 - 4x + 3$ a pour racines $1$ et $3$, donc
+  > **1. Démarche.** On dérive, on met $3$ en facteur, puis on factorise le trinôme avec la somme et le produit des racines.
+
+  $f$ est dérivable sur $\R$ et
+
+  $$
+  \begin{aligned}
+  f'(x) &= 3x^2 - 12x + 9 \\
+  &= 3(x^2 - 4x + 3).
+  \end{aligned}
+  $$
+
+  On cherche deux nombres de somme $4$ et de produit $3$ : ce sont $1$ et $3$. Donc
 
   $$
   f'(x) = 3(x - 1)(x - 3).
   $$
 
-  **2.** La tangente à $\mathcal{C}$ au point d'abscisse $a$ est horizontale si et seulement si son coefficient directeur $f'(a)$ est nul. On résout $f'(x) = 0$ : $x = 1$ ou $x = 3$. On calcule $f(1) = 1 - 6 + 9 = 4$ et $f(3) = 27 - 54 + 27 = 0$.
+  > **2. Démarche.** Le coefficient directeur de la tangente au point d’abscisse $x$ est $f'(x)$. La tangente est horizontale si et seulement si ce nombre est nul.
 
-  Les points où la tangente est horizontale sont $A(1\,;\,4)$ et $B(3\,;\,0)$.
+  **Étape 1 : abscisses.** $f'(x) = 0 \iff x = 1$ ou $x = 3$.
 
-  **3.** L'équation de la tangente au point d'abscisse $a$ est $y = f'(a)(x - a) + f(a)$. Avec $f'(a) = 0$, elle se réduit à $y = f(a)$ :
+  **Étape 2 : ordonnées.** On les calcule avec $f$, et non avec $f'$ :
 
-  - en $A$ : $y = 4$ ;
-  - en $B$ : $y = 0$ (l'axe des abscisses).
+  $$
+  \begin{aligned}
+  f(1) &= 1 - 6 + 9 = 4 \\
+  f(3) &= 27 - 54 + 27 = 0
+  \end{aligned}
+  $$
+
+  **Conclusion.** La tangente est horizontale aux points $A(1\,;\,4)$ et $B(3\,;\,0)$.
+
+  > **3. Démarche.** Dans la formule $y = f'(a)(x - a) + f(a)$, on remplace $f'(a)$ par $0$ : il reste $y = f(a)$.
+
+  - Au point $A$ : $y = 0 \times (x - 1) + 4$, soit $y = 4$.
+  - Au point $B$ : $y = 0 \times (x - 3) + 0$, soit $y = 0$. Cette tangente est l’axe des abscisses.
+
+  **À retenir.** Tangente horizontale, dérivée nulle : ces deux expressions disent la même chose. Une droite horizontale a une équation de la forme $y = k$, sans $x$.
 ---

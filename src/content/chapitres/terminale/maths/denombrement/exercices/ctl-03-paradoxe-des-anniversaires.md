@@ -37,19 +37,43 @@ indices:
 correction: |
   > **1. Démarche.** Chaque élève a $365$ dates possibles, avec répétitions possibles, et la liste est ordonnée : $n$-uplets.
 
-  $365^n$ listes, toutes équiprobables d’après les hypothèses.
+  Chaque élève a $365$ dates possibles, et il y a $n$ élèves :
+
+  $$
+  \underbrace{365 \times 365 \times \dots \times 365}_{n \text{ facteurs}} = 365^n.
+  $$
+
+  **Conclusion.** $365^n$ listes sont possibles, toutes équiprobables d’après les hypothèses.
 
   > **2. Démarche.** Dates toutes différentes et ordre important : $n$-uplets d’éléments distincts.
 
-  $365 \times 364 \times \dots \times (365 - n + 1) = \dfrac{365!}{(365 - n)!}$ listes.
+  **Étape 1 : choix successifs.** $365$ dates possibles pour le premier élève, $364$ pour le deuxième, $363$ pour le troisième… Pour le dernier, $n - 1$ dates sont déjà prises : il en reste $365 - (n - 1) = 365 - n + 1$.
+
+  **Conclusion.** Il y a $365 \times 364 \times \dots \times (365 - n + 1)$ listes de dates toutes différentes.
 
   > **3. Démarche.** On calcule la probabilité de l’événement contraire « toutes les dates sont différentes » (cas favorables sur cas possibles), puis on passe au complémentaire.
 
-  La probabilité que les $n$ dates soient différentes vaut $\dfrac{365 \times 364 \times \dots \times (365 - n + 1)}{365^n}$, d’où la formule de $p_n$.
+  **Étape 1 : événement contraire.** Le contraire de « au moins deux élèves ont le même anniversaire » est « toutes les dates sont différentes ».
+
+  **Étape 2 : sa probabilité.** Les listes sont équiprobables, donc on divise le résultat de la question 2 par celui de la question 1 :
+
+  $$
+  1 - p_n = \frac{365 \times 364 \times \dots \times (365 - n + 1)}{365^n}.
+  $$
+
+  **Conclusion.** $p_n = 1 - \dfrac{365 \times 364 \times \dots \times (365 - n + 1)}{365^n}$.
 
   > **4. Démarche.** Le numérateur et le dénominateur ont chacun $n$ facteurs : on les associe deux par deux.
 
-  $\dfrac{365 \times 364 \times \dots \times (365 - n + 1)}{365 \times 365 \times \dots \times 365} = \dfrac{365}{365} \times \dfrac{364}{365} \times \dots \times \dfrac{365 - n + 1}{365}$. Pour $k$ allant de $0$ à $n - 1$, le facteur numéro $k$ vaut $\dfrac{365 - k}{365}$ :
+  **Étape 1 : produit de fractions.** $365^n$ est un produit de $n$ facteurs, comme le numérateur. On les associe deux par deux :
+
+  $$
+  1 - p_n = \frac{365}{365} \times \frac{364}{365} \times \dots \times \frac{365 - n + 1}{365}.
+  $$
+
+  **Étape 2 : facteur numéro $k$.** Dans la boucle, $k$ va de $0$ à $n - 1$. Pour $k = 0$, le facteur est $\dfrac{365}{365}$ ; pour $k = 1$, c’est $\dfrac{364}{365}$. En général, c’est $\dfrac{365 - k}{365}$.
+
+  **Conclusion.**
 
   ```python
   def p(n):
@@ -61,17 +85,42 @@ correction: |
 
   > **5. Démarche.** Passer de $n$ à $n + 1$ élèves multiplie la probabilité « toutes différentes » par un facteur inférieur à $1$.
 
-  $1 - p_{n+1} = (1 - p_n) \times \dfrac{365 - n}{365} \leq 1 - p_n$, donc $p_{n+1} \geq p_n$ : la suite est croissante. Comme $p_{22} < 0,5 < p_{23}$, le plus petit nombre d’élèves est $23$. C’est le « paradoxe » : avec seulement $23$ personnes, une coïncidence d’anniversaires est plus probable que l’inverse.
+  **Étape 1 : sens de variation.** Quand on ajoute un élève, on ajoute un facteur au produit :
+
+  $$
+  1 - p_{n+1} = (1 - p_n) \times \frac{365 - n}{365}.
+  $$
+
+  Ce facteur est inférieur à $1$, donc $1 - p_{n+1} \leq 1 - p_n$, c’est-à-dire $p_{n+1} \geq p_n$. La suite $(p_n)$ est croissante.
+
+  **Étape 2 : seuil.** $p_{22} \approx 0{,}476 < 0{,}5$ et $p_{23} \approx 0{,}507 > 0{,}5$. Comme la suite est croissante, $p_n < 0{,}5$ pour tout $n \leq 22$.
+
+  **Conclusion.** Il suffit de $23$ élèves. C’est le « paradoxe » : avec seulement $23$ personnes, une coïncidence est déjà plus probable que l’absence de coïncidence.
 
   > **6. Démarche.** On calcule la probabilité qu’aucune des $m$ personnes ne partage **mon** anniversaire (chacune a $364$ dates « autorisées » sur $365$), puis on résout une inéquation.
 
-  On veut $1 - \left(\dfrac{364}{365}\right)^m > 0,5$, soit $\left(\dfrac{364}{365}\right)^m < 0,5$. En appliquant $\ln$ (croissante) puis en divisant par $\ln\dfrac{364}{365} < 0$ :
+  **Étape 1 : mise en inéquation.** Chacune des $m$ personnes a $364$ chances sur $365$ de ne pas être née le même jour que moi. La probabilité qu’aucune ne partage mon anniversaire est $\left(\dfrac{364}{365}\right)^m$. On veut donc :
 
   $$
-  m > \frac{\ln 0,5}{\ln\frac{364}{365}} \approx 252,7.
+  \begin{aligned}
+  & 1 - \left(\frac{364}{365}\right)^m > 0{,}5 \\
+  \iff\ & \left(\frac{364}{365}\right)^m < 0{,}5.
+  \end{aligned}
   $$
 
-  Il faut donc $253$ personnes. La différence vient de ce que, dans le paradoxe, on accepte une coïncidence entre **n’importe quelle paire** d’élèves : avec $23$ élèves, il y a déjà $\dbinom{23}{2} = 253$ paires, autant d’occasions de coïncidence que les $253$ personnes comparées à moi.
+  **Étape 2 : résolution.** On applique $\ln$, qui est croissante, puis on divise par $\ln\dfrac{364}{365} < 0$, ce qui change le sens :
+
+  $$
+  \begin{aligned}
+  & m\ln\frac{364}{365} < \ln 0{,}5 \\
+  \iff\ & m > \frac{\ln 0{,}5}{\ln\frac{364}{365}} \\
+  \iff\ & m > 252{,}6\dots
+  \end{aligned}
+  $$
+
+  **Étape 3 : comparaison.** Dans le paradoxe, on accepte une coïncidence entre **n’importe quelle paire** d’élèves. Avec $23$ élèves, il y a $\dbinom{23}{2} = \dfrac{23 \times 22}{2} = 253$ paires.
+
+  **Conclusion.** Il faut $253$ personnes pour trouver quelqu’un né le même jour que moi, contre $23$ élèves pour une coïncidence quelconque : ces $23$ élèves forment déjà $253$ paires, donc $253$ occasions de coïncidence.
 
   **À retenir.** Pour « au moins deux éléments égaux », on passe au contraire « tous différents », qu’on dénombre par des $n$-uplets d’éléments distincts. Le nombre de paires, $\dbinom{n}{2}$, croît beaucoup plus vite que $n$ : c’est ce qui rend les coïncidences si fréquentes.
 ---

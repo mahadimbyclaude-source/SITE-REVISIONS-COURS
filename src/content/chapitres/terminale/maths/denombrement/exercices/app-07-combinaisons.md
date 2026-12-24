@@ -21,23 +21,68 @@ indices:
 correction: |
   > **Démarche générale.** Un comité, une paire, une grille de loto, un triangle sont des **ensembles** d’éléments : l’ordre ne compte pas et il n’y a pas de répétition. On compte des combinaisons.
 
-  **1.** $\dbinom{15}{4} = \dfrac{15 \times 14 \times 13 \times 12}{4 \times 3 \times 2 \times 1} = 1\,365$ comités.
+  **1.** On choisit un groupe de $4$ personnes parmi $15$, sans ordre :
 
-  **2.** Une poignée de main est une paire de personnes : $\dbinom{20}{2} = \dfrac{20 \times 19}{2} = 190$ poignées de main.
+  $$
+  \begin{aligned}
+  \binom{15}{4} &= \frac{15 \times 14 \times 13 \times 12}{4 \times 3 \times 2 \times 1} \\
+  &= \frac{32\,760}{24} \\
+  &= 1\,365.
+  \end{aligned}
+  $$
 
-  **3.** $\dbinom{49}{6} = \dfrac{49 \times 48 \times 47 \times 46 \times 45 \times 44}{720} = 13\,983\,816$ grilles.
+  **Conclusion.** $1\,365$ comités sont possibles.
 
-  **4.** Trois points non alignés définissent un triangle, et deux ensembles de trois points différents donnent deux triangles différents : $\dbinom{8}{3} = \dfrac{8 \times 7 \times 6}{6} = 56$ triangles.
+  **2.** Une poignée de main correspond à une paire de personnes (« Léa serre la main de Tom » et « Tom serre la main de Léa », c’est la même) :
+
+  $$
+  \binom{20}{2} = \frac{20 \times 19}{2} = 190.
+  $$
+
+  **Conclusion.** $190$ poignées de main sont échangées.
+
+  **3.** Une grille est un ensemble de $6$ numéros, sans ordre. On divise par $6! = 720$ :
+
+  $$
+  \begin{aligned}
+  \binom{49}{6} &= \frac{49 \times 48 \times 47 \times 46 \times 45 \times 44}{720} \\
+  &= 13\,983\,816.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Il existe $13\,983\,816$ grilles, soit presque $14$ millions.
+
+  **4.** Un triangle est déterminé par l’ensemble de ses trois sommets. Trois points choisis ne sont jamais alignés, donc chaque choix donne un triangle, et deux choix différents donnent deux triangles différents :
+
+  $$
+  \begin{aligned}
+  \binom{8}{3} &= \frac{8 \times 7 \times 6}{3 \times 2 \times 1} \\
+  &= \frac{336}{6} \\
+  &= 56.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Il y a $56$ triangles.
 
   > **5. Démarche.** Un segment qui joint deux sommets correspond à une paire de sommets. Parmi eux, les $n$ côtés ne sont pas des diagonales.
 
-  Il y a $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$ segments joignant deux sommets, dont $n$ côtés. Le nombre de diagonales est donc
+  **Étape 1 : tous les segments.** Le nombre de segments joignant deux sommets est $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$.
+
+  **Étape 2 : on retire les côtés.** Le polygone a $n$ côtés :
 
   $$
-  \frac{n(n - 1)}{2} - n = \frac{n(n - 1) - 2n}{2} = \frac{n(n - 3)}{2}.
+  \begin{aligned}
+  \frac{n(n - 1)}{2} - n &= \frac{n(n - 1) - 2n}{2} \\
+  &= \frac{n(n - 1 - 2)}{2} \\
+  &= \frac{n(n - 3)}{2}.
+  \end{aligned}
   $$
 
-  Pour un décagone : $\dfrac{10 \times 7}{2} = 35$ diagonales. (Vérification avec un carré : $\dfrac{4 \times 1}{2} = 2$ diagonales.)
+  **Étape 3 : décagone.** Avec $n = 10$ : $\dfrac{10 \times 7}{2} = 35$.
+
+  **Conclusion.** Un polygone à $n$ côtés possède $\dfrac{n(n - 3)}{2}$ diagonales, et un décagone en a $35$.
+
+  *Vérification :* pour un carré, $\dfrac{4 \times 1}{2} = 2$ diagonales.
 
   **À retenir.** Dès qu’on choisit un **groupe** (sans ordre, sans répétition), on compte des combinaisons $\dbinom{n}{k}$. En particulier, le nombre de paires dans un ensemble à $n$ éléments est $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$.
 ---

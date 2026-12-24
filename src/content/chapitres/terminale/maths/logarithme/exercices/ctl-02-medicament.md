@@ -45,53 +45,112 @@ correction: |
 
   > **1. Démarche.** Une perte d’un même pourcentage à chaque étape se traduit par une multiplication par un même coefficient : c’est une suite géométrique.
 
-  Perdre $20\,\%$ revient à multiplier par $1 - 0,2 = 0,8$ : $q_{n+1} = 0,8\,q_n$. La suite $(q_n)$ est géométrique de raison $0,8$ et de premier terme $10$, donc $q_n = 10 \times 0,8^n$.
-
-  > **2. Démarche.** On traduit la question par une inéquation, on isole $0,8^n$, puis on applique $\ln$ pour obtenir $n$. On divise par $\ln 0,8$, qui est négatif : le sens change.
+  **Étape 1 : coefficient.** Perdre $20\,\%$, c’est garder $80\,\%$, donc multiplier par $1 - 0{,}2 = 0{,}8$ :
 
   $$
-  10 \times 0,8^n < 1 \iff 0,8^n < 0,1 \iff n\ln 0,8 < \ln 0,1 \iff n > \frac{\ln 0,1}{\ln 0,8} \approx 10,3.
+  q_{n+1} = 0{,}8\,q_n.
   $$
 
-  La quantité devient inférieure à $1$ mL au bout de $11$ heures.
+  **Conclusion.** $(q_n)$ est géométrique de raison $0{,}8$ et de premier terme $q_0 = 10$, donc $q_n = 10 \times 0{,}8^n$.
+
+  > **2. Démarche.** On traduit la question par une inéquation, on isole $0{,}8^n$, puis on applique $\ln$ pour obtenir $n$. On divise par $\ln 0{,}8$, qui est négatif : le sens change.
+
+  $$
+  \begin{aligned}
+  10 \times 0{,}8^n < 1 &\iff 0{,}8^n < 0{,}1 \\
+  &\iff n\ln 0{,}8 < \ln 0{,}1 \\
+  &\iff n > \frac{\ln 0{,}1}{\ln 0{,}8}.
+  \end{aligned}
+  $$
+
+  Or $\dfrac{\ln 0{,}1}{\ln 0{,}8} \approx 10{,}3$.
+
+  **Conclusion.** La quantité devient inférieure à $1$ mL au bout de $11$ heures.
 
   > **3. Démarche.** On résout $q_n \leq 5$ de la même façon, puis on vérifie avec les termes $q_3$ et $q_4$.
 
-  $q_n \leq 5 \iff 0,8^n \leq 0,5 \iff n \geq \dfrac{\ln 0,5}{\ln 0,8} \approx 3,1$. Le plus petit entier est $4$.
+  **Étape 1 : inéquation.** La moitié de $10$ mL est $5$ mL :
 
-  Vérification : $q_3 = 10 \times 0,512 = 5,12 > 5$ et $q_4 = 10 \times 0,4096 = 4,096 \leq 5$.
+  $$
+  \begin{aligned}
+  q_n \leq 5 &\iff 0{,}8^n \leq 0{,}5 \\
+  &\iff n \geq \frac{\ln 0{,}5}{\ln 0{,}8}.
+  \end{aligned}
+  $$
+
+  Or $\dfrac{\ln 0{,}5}{\ln 0{,}8} \approx 3{,}1$ : le plus petit entier est $4$.
+
+  **Étape 2 : vérification.**
+
+  $$
+  \begin{aligned}
+  q_3 &= 10 \times 0{,}512 = 5{,}12 > 5 \\
+  q_4 &= 10 \times 0{,}4096 = 4{,}096 \leq 5
+  \end{aligned}
+  $$
+
+  **Conclusion.** La quantité est inférieure ou égale à la moitié de la quantité initiale au bout de $4$ heures, mais pas avant.
 
   **Partie B.**
 
-  > **4. Démarche.** On décrit ce qui se passe pendant une heure, dans l’ordre de l’énoncé : d’abord l’élimination (multiplication par $0,8$), puis l’injection (ajout de $2$).
+  > **4. Démarche.** On décrit ce qui se passe pendant une heure, dans l’ordre de l’énoncé : d’abord l’élimination (multiplication par $0{,}8$), puis l’injection (ajout de $2$).
 
-  Partant de $u_n$, il reste $0,8\,u_n$ après élimination, puis $0,8\,u_n + 2$ après l’injection : $u_{n+1} = 0,8\,u_n + 2$.
+  **Étape 1 : une heure de traitement.** On part de $u_n$. Après l’élimination de $20\,\%$, il reste $0{,}8\,u_n$. Après l’injection de $2$ mL, il y a $0{,}8\,u_n + 2$.
 
-  $u_1 = 0,8 \times 4 + 2 = 5,2$ et $u_2 = 0,8 \times 5,2 + 2 = 6,16$.
+  **Étape 2 : premiers termes.**
+
+  $$
+  \begin{aligned}
+  u_1 &= 0{,}8 \times 4 + 2 = 5{,}2 \\
+  u_2 &= 0{,}8 \times 5{,}2 + 2 = 6{,}16
+  \end{aligned}
+  $$
+
+  **Conclusion.** $u_{n+1} = 0{,}8\,u_n + 2$, $u_1 = 5{,}2$ et $u_2 = 6{,}16$.
 
   > **5. Démarche.** Pour montrer que $(v_n)$ est géométrique, on exprime $v_{n+1}$ en fonction de $v_n$. On termine en revenant à $u_n = v_n + 10$.
 
-  Pour tout $n \in \N$ :
+  **Étape 1 : $(v_n)$ est géométrique.** Pour tout $n \in \N$ :
 
   $$
-  v_{n+1} = u_{n+1} - 10 = 0,8\,u_n + 2 - 10 = 0,8\,u_n - 8 = 0,8\,(u_n - 10) = 0,8\,v_n.
+  \begin{aligned}
+  v_{n+1} &= u_{n+1} - 10 \\
+  &= 0{,}8\,u_n + 2 - 10 \\
+  &= 0{,}8\,u_n - 8 \\
+  &= 0{,}8\,(u_n - 10) \\
+  &= 0{,}8\,v_n.
+  \end{aligned}
   $$
 
-  La suite $(v_n)$ est géométrique de raison $0,8$ et de premier terme $v_0 = 4 - 10 = -6$. Donc $v_n = -6 \times 0,8^n$ et $u_n = v_n + 10 = 10 - 6 \times 0,8^n$.
+  **Étape 2 : expression de $v_n$.** La raison est $0{,}8$ et le premier terme est $v_0 = 4 - 10 = -6$, donc $v_n = -6 \times 0{,}8^n$.
+
+  **Conclusion.** Comme $u_n = v_n + 10$, on a $u_n = 10 - 6 \times 0{,}8^n$.
+
+  *Vérification :* $10 - 6 \times 0{,}8 = 5{,}2 = u_1$.
 
   > **6. Démarche.** On utilise la limite de référence : $q^n \to 0$ quand $-1 < q < 1$. Puis on applique les opérations sur les limites.
 
-  Comme $0 < 0,8 < 1$, $\lim\limits_{n \to +\infty} 0,8^n = 0$, donc $\lim\limits_{n \to +\infty} u_n = 10$. À long terme, la quantité de médicament dans le sang se stabilise autour de $10$ mL.
+  **Étape 1 : limite.** $0 < 0{,}8 < 1$, donc $0{,}8^n$ tend vers $0$. Alors $6 \times 0{,}8^n$ tend aussi vers $0$.
 
-  > **7. Démarche.** On résout l’inéquation $u_n > 9,5$ en isolant $0,8^n$, puis en appliquant $\ln$.
+  **Conclusion.** $\lim\limits_{n \to +\infty} u_n = 10$. À long terme, la quantité de médicament dans le sang se stabilise autour de $10$ mL : chaque heure, l’injection de $2$ mL compense alors exactement les $20\,\%$ éliminés.
+
+  > **7. Démarche.** On résout l’inéquation $u_n > 9{,}5$ en isolant $0{,}8^n$, puis en appliquant $\ln$.
 
   $$
-  10 - 6 \times 0,8^n > 9,5 \iff 6 \times 0,8^n < 0,5 \iff 0,8^n < \frac{1}{12} \iff n > \frac{\ln\frac{1}{12}}{\ln 0,8} \approx 11,1.
+  \begin{aligned}
+  u_n > 9{,}5 &\iff 10 - 6 \times 0{,}8^n > 9{,}5 \\
+  &\iff 6 \times 0{,}8^n < 0{,}5 \\
+  &\iff 0{,}8^n < \frac{1}{12} \\
+  &\iff n\ln 0{,}8 < -\ln 12 \\
+  &\iff n > \frac{-\ln 12}{\ln 0{,}8}.
+  \end{aligned}
   $$
 
-  Le traitement est efficace à partir de $12$ heures.
+  Or $\dfrac{-\ln 12}{\ln 0{,}8} \approx 11{,}1$.
 
-  > **8. Démarche.** La boucle tourne tant que le traitement n’est pas efficace, c’est-à-dire tant que $u \leq 9,5$. À chaque tour, on applique la relation de récurrence.
+  **Conclusion.** Le traitement est efficace à partir de $12$ heures.
+
+  > **8. Démarche.** La boucle tourne tant que le traitement n’est pas efficace, c’est-à-dire tant que $u \leq 9{,}5$. À chaque tour, on applique la relation de récurrence.
 
   ```python
   n = 0

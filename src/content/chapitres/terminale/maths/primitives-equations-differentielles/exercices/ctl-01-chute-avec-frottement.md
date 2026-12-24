@@ -34,40 +34,100 @@ indices:
 correction: |
   > **1. Démarche.** On reconnaît une équation $y' = ay + b$. On calcule la solution constante $-\dfrac{b}{a}$, on écrit toutes les solutions, puis la condition initiale fixe la constante.
 
-  Avec $a = -0,2$ et $b = 9,8$ : $-\dfrac{b}{a} = \dfrac{9,8}{0,2} = 49$. Les solutions sont les fonctions $t \mapsto C\mathrm{e}^{-0,2t} + 49$, $C \in \R$.
+  **Étape 1 : toutes les solutions.** $a = -0{,}2$ et $b = 9{,}8$, donc la solution constante est $-\dfrac{b}{a} = \dfrac{9{,}8}{0{,}2} = 49$. Les solutions sont $t \mapsto C\mathrm{e}^{-0{,}2t} + 49$, avec $C \in \R$.
 
-  La condition $v(0) = 0$ donne $C + 49 = 0$, soit $C = -49$. Donc $v(t) = 49 - 49\,\mathrm{e}^{-0,2t} = 49\left(1 - \mathrm{e}^{-0,2t}\right)$.
+  **Étape 2 : condition initiale.** $v(0) = 0$ donne $C + 49 = 0$, donc $C = -49$.
 
-  > **2. Démarche.** On dérive l’expression obtenue pour les variations. La limite découle de celle de $\mathrm{e}^{-0,2t}$.
-
-  $v'(t) = 49 \times 0,2\,\mathrm{e}^{-0,2t} = 9,8\,\mathrm{e}^{-0,2t} > 0$ : la vitesse est strictement croissante.
-
-  $\lim\limits_{t \to +\infty} \mathrm{e}^{-0,2t} = 0$, donc $\lim\limits_{t \to +\infty} v(t) = 49$. La vitesse se rapproche d’une vitesse limite de $49$ m/s, soit $49 \times 3,6 \approx 176$ km/h, sans jamais la dépasser.
-
-  > **3. Démarche.** On traduit « $95\,\%$ de la vitesse limite » par une inéquation, on isole l’exponentielle, puis on applique $\ln$.
+  **Conclusion.**
 
   $$
   \begin{aligned}
-  49\left(1 - \mathrm{e}^{-0,2t}\right) \geq 0,95 \times 49 &\iff \mathrm{e}^{-0,2t} \leq 0,05 \\
-  &\iff -0,2t \leq \ln 0,05 \iff t \geq 5\ln 20 \approx 15,0.
+  v(t) &= 49 - 49\,\mathrm{e}^{-0{,}2t} \\
+  &= 49\left(1 - \mathrm{e}^{-0{,}2t}\right).
   \end{aligned}
   $$
 
-  On a divisé par $-0,2 < 0$ en changeant le sens, et utilisé $-\ln 0,05 = \ln 20$. La vitesse atteint $95\,\%$ de sa limite au bout d’environ $15$ secondes.
+  > **2. Démarche.** On dérive l’expression obtenue pour les variations. La limite découle de celle de $\mathrm{e}^{-0{,}2t}$.
+
+  **Étape 1 : variations.** La dérivée de $\mathrm{e}^{-0{,}2t}$ est $-0{,}2\,\mathrm{e}^{-0{,}2t}$ :
+
+  $$
+  \begin{aligned}
+  v'(t) &= -49 \times (-0{,}2)\,\mathrm{e}^{-0{,}2t} \\
+  &= 9{,}8\,\mathrm{e}^{-0{,}2t} > 0.
+  \end{aligned}
+  $$
+
+  La vitesse est strictement croissante sur $\interfo{0}{+\infty}$.
+
+  **Étape 2 : limite.** $\mathrm{e}^{-0{,}2t}$ tend vers $0$, donc $v(t)$ tend vers $49 \times (1 - 0) = 49$.
+
+  **Étape 3 : conversion.** $49 \times 3{,}6 = 176{,}4$ km/h.
+
+  **Conclusion.** La vitesse augmente et se rapproche d’une vitesse limite de $49$ m/s, soit environ $176$ km/h, sans jamais la dépasser.
+
+  > **3. Démarche.** On traduit « $95\,\%$ de la vitesse limite » par une inéquation, on isole l’exponentielle, puis on applique $\ln$.
+
+  **Étape 1 : inéquation.** On cherche $t$ tel que $v(t) \geq 0{,}95 \times 49$ :
+
+  $$
+  \begin{aligned}
+  & 49\left(1 - \mathrm{e}^{-0{,}2t}\right) \geq 0{,}95 \times 49 \\
+  \iff\ & 1 - \mathrm{e}^{-0{,}2t} \geq 0{,}95 \\
+  \iff\ & \mathrm{e}^{-0{,}2t} \leq 0{,}05 \\
+  \iff\ & -0{,}2t \leq \ln 0{,}05 \\
+  \iff\ & t \geq -\frac{\ln 0{,}05}{0{,}2}.
+  \end{aligned}
+  $$
+
+  À la dernière ligne, on a divisé par $-0{,}2 < 0$ : le sens change.
+
+  **Étape 2 : simplification.** $-\ln 0{,}05 = \ln 20$ et $\dfrac{1}{0{,}2} = 5$, donc $t \geq 5\ln 20 \approx 15{,}0$.
+
+  **Conclusion.** La vitesse atteint $95\,\%$ de sa valeur limite au bout d’environ $15$ secondes.
 
   > **4. Démarche.** On cherche toutes les primitives de $v$, puis celle qui s’annule en $0$.
 
-  Une primitive de $49$ est $49t$, et une primitive de $\mathrm{e}^{-0,2t}$ est $\dfrac{\mathrm{e}^{-0,2t}}{-0,2} = -5\,\mathrm{e}^{-0,2t}$. Les primitives de $v$ sont donc $t \mapsto 49t + 245\,\mathrm{e}^{-0,2t} + C$.
+  **Étape 1 : toutes les primitives de $v$.** On écrit $v(t) = 49 - 49\,\mathrm{e}^{-0{,}2t}$. Une primitive de $\mathrm{e}^{-0{,}2t}$ est $\dfrac{\mathrm{e}^{-0{,}2t}}{-0{,}2} = -5\,\mathrm{e}^{-0{,}2t}$ :
 
-  $d(0) = 245 + C = 0$ donne $C = -245$, d’où $d(t) = 49t + 245\,\mathrm{e}^{-0,2t} - 245$.
+  $$
+  \begin{aligned}
+  d(t) &= 49t - 49 \times \left(-5\,\mathrm{e}^{-0{,}2t}\right) + C \\
+  &= 49t + 245\,\mathrm{e}^{-0{,}2t} + C.
+  \end{aligned}
+  $$
+
+  **Étape 2 : calcul de $C$.** $d(0) = 0$ donne $245 + C = 0$, donc $C = -245$.
+
+  **Conclusion.** $d(t) = 49t + 245\,\mathrm{e}^{-0{,}2t} - 245$.
 
   > **5. Démarche.** On évalue $d$ et $v$ en $t = 10$.
 
-  $d(10) = 490 + 245\,\mathrm{e}^{-2} - 245 = 245 + 245\,\mathrm{e}^{-2} \approx 278$ m, et $v(10) = 49\left(1 - \mathrm{e}^{-2}\right) \approx 42,4$ m/s.
+  **Étape 1 : distance.**
+
+  $$
+  \begin{aligned}
+  d(10) &= 49 \times 10 + 245\,\mathrm{e}^{-2} - 245 \\
+  &= 245 + 245\,\mathrm{e}^{-2} \\
+  &\approx 278.
+  \end{aligned}
+  $$
+
+  **Étape 2 : vitesse.** $v(10) = 49\left(1 - \mathrm{e}^{-2}\right) \approx 42{,}4$.
+
+  **Conclusion.** À l’ouverture, le parachutiste a parcouru environ $278$ m, et sa vitesse est d’environ $42{,}4$ m/s (soit à peu près $153$ km/h).
 
   > **6. Démarche.** On calcule la différence entre $d(t)$ et la fonction affine proposée : il ne reste qu’une exponentielle qui tend vers $0$.
 
-  $d(t) - (49t - 245) = 245\,\mathrm{e}^{-0,2t}$, qui tend vers $0$ en $+\infty$. La courbe de $d$ admet la droite d’équation $y = 49t - 245$ comme asymptote : au bout d’un certain temps, le parachutiste tombe pratiquement à vitesse constante ($49$ m/s), avec un « retard » de $245$ m sur un objet qui aurait eu cette vitesse dès le départ.
+  **Étape 1 : différence.** On développe et on simplifie :
+
+  $$
+  d(t) - (49t - 245) = 245\,\mathrm{e}^{-0{,}2t}.
+  $$
+
+  **Étape 2 : limite.** $\mathrm{e}^{-0{,}2t}$ tend vers $0$ en $+\infty$, donc cette différence aussi.
+
+  **Conclusion.** La droite d’équation $y = 49t - 245$ est asymptote à la courbe de $d$ en $+\infty$. Au bout d’un certain temps, le parachutiste tombe pratiquement à la vitesse constante de $49$ m/s, avec un « retard » de $245$ m sur un objet qui aurait eu cette vitesse dès le départ.
 
   **À retenir.** Une équation $y' = ay + b$ avec $a < 0$ modélise une grandeur qui tend vers un équilibre $-\dfrac{b}{a}$ (ici la vitesse limite). La position s’obtient ensuite comme primitive de la vitesse, la position initiale fixant la constante.
 ---

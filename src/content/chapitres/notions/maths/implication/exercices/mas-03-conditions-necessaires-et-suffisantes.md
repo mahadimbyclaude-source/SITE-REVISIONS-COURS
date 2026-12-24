@@ -38,7 +38,16 @@ indices:
 correction: |
   > **1. Démarche.** On développe le membre de droite.
 
-  $\left(x + \dfrac{b}{2}\right)^2 - \dfrac{\Delta}{4} = x^2 + bx + \dfrac{b^2}{4} - \dfrac{b^2 - 4c}{4} = x^2 + bx + c = f(x)$.
+  Pour tout réel $x$, avec $\Delta = b^2 - 4c$ :
+
+  $$
+  \begin{aligned}
+  \left(x + \frac{b}{2}\right)^2 - \frac{\Delta}{4} &= x^2 + bx + \frac{b^2}{4} - \frac{b^2 - 4c}{4} \\
+  &= x^2 + bx + \frac{b^2 - b^2 + 4c}{4} \\
+  &= x^2 + bx + c \\
+  &= f(x).
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On démontre la réciproque directement, et le sens direct par contraposée.
 
@@ -48,7 +57,19 @@ correction: |
 
   > **3. Démarche.** On applique la question 2 avec $b = m$ et $c = m + 3$.
 
-  $\Delta = m^2 - 4(m + 3) = m^2 - 4m - 12 = (m - 6)(m + 2)$. Donc la condition équivaut à $(m - 6)(m + 2) < 0$, c’est-à-dire $-2 < m < 6$.
+  **Étape 1 : discriminant.** Ici $b = m$ et $c = m + 3$ :
+
+  $$
+  \begin{aligned}
+  \Delta &= m^2 - 4(m + 3) \\
+  &= m^2 - 4m - 12 \\
+  &= (m - 6)(m + 2).
+  \end{aligned}
+  $$
+
+  **Étape 2 : condition.** D’après la question 2, elle équivaut à $\Delta < 0$, c’est-à-dire $(m - 6)(m + 2) < 0$. Ce trinôme en $m$ a pour racines $-2$ et $6$, et il est négatif entre ses racines.
+
+  **Conclusion.** La condition cherchée est $-2 < m < 6$.
 
   > **4. Démarche.** Un trinôme qui a deux racines se factorise ; on identifie les coefficients.
 
@@ -70,13 +91,27 @@ correction: |
 
   > **8. Démarche.** On écrit les trois conditions de la question 6 en fonction de $m$, puis on prend leur intersection.
 
-  Ici $b = -2m$ et $c = m + 2$, et $\Delta = 4m^2 - 4(m + 2) = 4(m^2 - m - 2) = 4(m - 2)(m + 1)$.
+  **Étape 1 : discriminant.** Ici $b = -2m$ et $c = m + 2$ :
 
-  - $\Delta > 0 \iff (m < -1 \text{ ou } m > 2)$ ;
-  - $b < 0 \iff m > 0$ ;
+  $$
+  \begin{aligned}
+  \Delta &= (-2m)^2 - 4(m + 2) \\
+  &= 4(m^2 - m - 2) \\
+  &= 4(m - 2)(m + 1).
+  \end{aligned}
+  $$
+
+  **Étape 2 : les trois conditions.**
+
+  - $\Delta > 0$ si et seulement si $m < -1$ ou $m > 2$ ;
+  - $b < 0 \iff -2m < 0 \iff m > 0$ ;
   - $c > 0 \iff m > -2$.
 
-  Les trois conditions sont vraies en même temps si et seulement si $m > 2$. Pour $m = 3$ : $x^2 - 6x + 5 = (x - 1)(x - 5)$, de solutions $1$ et $5$, qui sont bien distinctes et positives.
+  **Étape 3 : intersection.** La deuxième condition impose $m > 0$, ce qui élimine $m < -1$. Il reste $m > 2$, et la troisième condition est alors vérifiée.
+
+  **Conclusion.** Les deux solutions sont distinctes et strictement positives si et seulement si $m > 2$.
+
+  *Vérification pour $m = 3$ :* $x^2 - 6x + 5 = (x - 1)(x - 5)$ a pour solutions $1$ et $5$, qui sont bien distinctes et positives.
 
   **À retenir.** Une condition nécessaire et suffisante se démontre en deux sens. Pour montrer qu’une condition n’est pas suffisante, un contre-exemple suffit.
 ---

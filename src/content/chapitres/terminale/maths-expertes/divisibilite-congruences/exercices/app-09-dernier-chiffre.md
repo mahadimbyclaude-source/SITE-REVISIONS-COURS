@@ -20,21 +20,61 @@ indices:
 correction: |
   > **1. Démarche.** On écrit $N$ à l’aide de son chiffre des unités et on reconnaît une division euclidienne.
 
-  Si $a_0$ est le chiffre des unités de $N$, alors $N = 10q + a_0$, où $q$ est le nombre formé par les autres chiffres. Comme $0 \leq a_0 < 10$, c’est la division euclidienne de $N$ par $10$ : $a_0$ est le reste.
+  **Étape 1 : écriture de $N$.** On note $a_0$ le chiffre des unités et $q$ le nombre formé par les autres chiffres : $N = 10q + a_0$. Par exemple, $347 = 10 \times 34 + 7$.
+
+  **Étape 2 : condition sur le reste.** $a_0$ est un chiffre, donc $0 \leq a_0 < 10$.
+
+  **Conclusion.** C’est la division euclidienne de $N$ par $10$ : le chiffre des unités est le reste.
 
   > **2. Démarche.** On multiplie par $7$ et on ne garde que le reste à chaque étape.
 
-  $7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \times 7 = 63 \equiv 3$, $7^4 \equiv 3 \times 7 = 21 \equiv 1\;[10]$.
+  On multiplie par $7$ le reste précédent, puis on réduit modulo $10$ :
+
+  $$
+  \begin{aligned}
+  7^1 &\equiv 7\;[10] \\
+  7^2 &= 49 \equiv 9\;[10] \\
+  7^3 &\equiv 9 \times 7 = 63 \equiv 3\;[10] \\
+  7^4 &\equiv 3 \times 7 = 21 \equiv 1\;[10]
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les restes sont $7$, $9$, $3$ et $1$.
 
   > **3. Démarche.** Comme $7^4 \equiv 1\;[10]$, on divise $2026$ par $4$.
 
-  $2026 = 4 \times 506 + 2$, donc $7^{2026} = \left(7^4\right)^{506} \times 7^2 \equiv 1 \times 49 \equiv 9\;[10]$. Le chiffre des unités de $7^{2026}$ est $9$.
+  **Étape 1 : division de l’exposant.** $7^4 \equiv 1\;[10]$ et $2026 = 4 \times 506 + 2$ :
+
+  $$
+  \begin{aligned}
+  7^{2026} &= \left(7^4\right)^{506} \times 7^2 \\
+  &\equiv 1^{506} \times 9\;[10] \\
+  &\equiv 9\;[10].
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le chiffre des unités de $7^{2026}$ est $9$.
 
   > **4. Démarche.** On cherche le cycle des puissances de $3$ modulo $10$.
 
-  $3^1 \equiv 3$, $3^2 = 9$, $3^3 = 27 \equiv 7$, $3^4 = 81 \equiv 1\;[10]$. Et $2027 = 4 \times 506 + 3$, donc $3^{2027} \equiv 3^3 \equiv 7\;[10]$. Le chiffre des unités de $3^{2027}$ est $7$.
+  **Étape 1 : restes des premières puissances.**
 
-  Conclusion : $7^{2026}$ se termine par $9$ et $3^{2027}$ par $7$.
+  $$
+  \begin{aligned}
+  3^1 &\equiv 3\;[10] \\
+  3^2 &\equiv 9\;[10] \\
+  3^3 &= 27 \equiv 7\;[10] \\
+  3^4 &\equiv 7 \times 3 = 21 \equiv 1\;[10]
+  \end{aligned}
+  $$
+
+  **Étape 2 : division de l’exposant.** $2027 = 4 \times 506 + 3$ :
+
+  $$
+  3^{2027} = \left(3^4\right)^{506} \times 3^3 \equiv 3^3 \equiv 7\;[10].
+  $$
+
+  **Conclusion.** Le chiffre des unités de $3^{2027}$ est $7$.
 
   **À retenir.** Le dernier chiffre d’un entier est son reste modulo $10$. Les restes des puissances successives finissent toujours par se répéter : on cherche la longueur du cycle, puis on divise l’exposant par cette longueur.
 ---

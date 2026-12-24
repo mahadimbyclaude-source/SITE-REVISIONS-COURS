@@ -36,47 +36,97 @@ indices:
 correction: |
   > **1. Démarche.** On reconnaît une forme $\dfrac{u'}{u}$ avec $u(x) = 1 + x > 0$.
 
-  $I_0 = \displaystyle\int_0^1 \frac{1}{1 + x}\,\mathrm{d}x = \Big[\ln(1 + x)\Big]_0^1 = \ln 2$.
+  Pour $n = 0$, $x^0 = 1$. Donc :
+
+  $$
+  \begin{aligned}
+  I_0 &= \int_0^1 \frac{1}{1 + x}\,\mathrm{d}x \\
+  &= \Big[\ln(1 + x)\Big]_0^1 \\
+  &= \ln 2 - \ln 1 = \ln 2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $I_0 = \ln 2$.
 
   > **2. Démarche.** On ne sait pas calculer $I_n$ directement, mais la somme $I_n + I_{n+1}$ se simplifie par linéarité : le facteur $1 + x$ apparaît au numérateur.
 
+  **Étape 1 : calcul de la somme.** On regroupe, on factorise $x^n$, puis on simplifie par $1 + x \neq 0$ :
+
   $$
-  I_n + I_{n+1} = \int_0^1 \frac{x^n + x^{n+1}}{1 + x}\,\mathrm{d}x = \int_0^1 \frac{x^n(1 + x)}{1 + x}\,\mathrm{d}x = \int_0^1 x^n\,\mathrm{d}x = \left[\frac{x^{n+1}}{n + 1}\right]_0^1 = \frac{1}{n + 1}.
+  \begin{aligned}
+  I_n + I_{n+1} &= \int_0^1 \frac{x^n + x^{n+1}}{1 + x}\,\mathrm{d}x \\
+  &= \int_0^1 \frac{x^n(1 + x)}{1 + x}\,\mathrm{d}x \\
+  &= \int_0^1 x^n\,\mathrm{d}x \\
+  &= \left[\frac{x^{n+1}}{n + 1}\right]_0^1 \\
+  &= \frac{1}{n + 1}.
+  \end{aligned}
   $$
 
-  Avec $n = 0$ : $I_1 = 1 - I_0 = 1 - \ln 2$. Avec $n = 1$ : $I_2 = \dfrac{1}{2} - I_1 = \ln 2 - \dfrac{1}{2}$.
+  **Étape 2 : $I_1$.** Avec $n = 0$, $I_0 + I_1 = 1$, donc $I_1 = 1 - \ln 2$.
+
+  **Étape 3 : $I_2$.** Avec $n = 1$, $I_1 + I_2 = \dfrac{1}{2}$, donc $I_2 = \dfrac{1}{2} - (1 - \ln 2) = \ln 2 - \dfrac{1}{2}$.
+
+  **Conclusion.** $I_n + I_{n+1} = \dfrac{1}{n + 1}$, $I_1 = 1 - \ln 2$ et $I_2 = \ln 2 - \dfrac{1}{2}$.
 
   > **3. Démarche.** Pour comparer $I_{n+1}$ et $I_n$, on compare les fonctions intégrées sur $\interff{0}{1}$, puis on utilise la croissance de l’intégrale (bornes $0 \leq 1$).
 
-  Pour $x \in \interff{0}{1}$, $x^{n+1} = x \times x^n \leq x^n$ (car $0 \leq x \leq 1$ et $x^n \geq 0$), donc $\dfrac{x^{n+1}}{1 + x} \leq \dfrac{x^n}{1 + x}$. Par croissance de l’intégrale, $I_{n+1} \leq I_n$ : la suite est décroissante.
+  **Étape 1 : décroissance.** Soit $x \in \interff{0}{1}$. On multiplie $x \leq 1$ par $x^n \geq 0$ : $x^{n+1} \leq x^n$. On divise par $1 + x > 0$ :
 
-  De plus, la fonction intégrée est positive sur $\interff{0}{1}$, donc $I_n \geq 0$ par positivité.
+  $$
+  \frac{x^{n+1}}{1 + x} \leq \frac{x^n}{1 + x}.
+  $$
 
-  La suite $(I_n)$ est décroissante et minorée par $0$ : elle converge (théorème de convergence monotone).
+  Par croissance de l’intégrale, $I_{n+1} \leq I_n$.
+
+  **Étape 2 : positivité.** Sur $\interff{0}{1}$, $\dfrac{x^n}{1 + x} \geq 0$ et $0 \leq 1$, donc $I_n \geq 0$.
+
+  **Conclusion.** La suite $(I_n)$ est décroissante et minorée par $0$ : elle converge. On ne connaît pas encore sa limite.
 
   > **4. Démarche.** On majore $\dfrac{1}{1 + x}$ par $1$, puis on intègre l’inégalité. L’encadrement obtenu permet d’appliquer le théorème des gendarmes.
 
-  Pour $x \in \interff{0}{1}$, $1 + x \geq 1$, donc $\dfrac{x^n}{1 + x} \leq x^n$. En intégrant :
+  **Étape 1 : majoration.** Pour $x \in \interff{0}{1}$, $1 + x \geq 1$, donc $\dfrac{1}{1 + x} \leq 1$ et $\dfrac{x^n}{1 + x} \leq x^n$. On intègre :
 
   $$
-  0 \leq I_n \leq \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}.
+  I_n \leq \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}.
   $$
 
-  Comme $\dfrac{1}{n + 1} \to 0$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} I_n = 0$.
+  **Étape 2 : limite.** On a donc $0 \leq I_n \leq \dfrac{1}{n + 1}$, et $\dfrac{1}{n + 1}$ tend vers $0$.
+
+  **Conclusion.** D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} I_n = 0$.
 
   > **5. Démarche.** On combine la relation de la question 2 et la décroissance : dans une somme de deux termes, le plus grand est au moins la moitié de la somme, et le plus petit au plus la moitié.
 
-  La suite décroît, donc $I_{n+1} \leq I_n$, et $\dfrac{1}{n + 1} = I_n + I_{n+1} \leq 2I_n$ : $I_n \geq \dfrac{1}{2(n + 1)}$.
+  **Étape 1 : minoration.** La suite décroît, donc $I_{n+1} \leq I_n$. On ajoute $I_n$ :
 
-  Pour $n \geq 1$, on applique la question 2 au rang $n - 1$ : $I_{n-1} + I_n = \dfrac{1}{n}$. Comme $I_n \leq I_{n-1}$, $2I_n \leq I_{n-1} + I_n = \dfrac{1}{n}$ : $I_n \leq \dfrac{1}{2n}$.
+  $$
+  \begin{aligned}
+  \frac{1}{n + 1} &= I_n + I_{n+1} \\
+  &\leq 2I_n, \ \text{donc}\ I_n \\
+  &\geq \frac{1}{2(n + 1)}.
+  \end{aligned}
+  $$
 
-  En multipliant par $n > 0$ :
+  **Étape 2 : majoration.** Pour $n \geq 1$, la question 2 au rang $n - 1$ donne $I_{n-1} + I_n = \dfrac{1}{n}$. Comme $I_n \leq I_{n-1}$ :
+
+  $$
+  2I_n \leq I_{n-1} + I_n = \frac{1}{n}, \ \text{donc}\ I_n \leq \frac{1}{2n}.
+  $$
+
+  **Étape 3 : multiplication par $n > 0$.**
 
   $$
   \frac{n}{2(n + 1)} \leq n\,I_n \leq \frac{1}{2}.
   $$
 
-  Or $\dfrac{n}{2(n + 1)} = \dfrac{1}{2\left(1 + \frac{1}{n}\right)} \to \dfrac{1}{2}$. Par le théorème des gendarmes, $\lim\limits_{n \to +\infty} n\,I_n = \dfrac{1}{2}$ : pour $n$ grand, $I_n \approx \dfrac{1}{2n}$.
+  **Étape 4 : limite.** On divise le numérateur et le dénominateur par $n$ :
+
+  $$
+  \frac{n}{2(n + 1)} = \frac{1}{2\left(1 + \frac{1}{n}\right)},
+  $$
+
+  qui tend vers $\dfrac{1}{2}$.
+
+  **Conclusion.** D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} n\,I_n = \dfrac{1}{2}$ : pour $n$ grand, $I_n \approx \dfrac{1}{2n}$.
 
   > **6. Démarche.** On part de $I_0 = \ln 2$ et on applique $n$ fois la relation $I_{k+1} = \dfrac{1}{k + 1} - I_k$.
 

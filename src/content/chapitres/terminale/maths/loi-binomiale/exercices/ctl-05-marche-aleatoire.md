@@ -37,63 +37,160 @@ indices:
 correction: |
   > **1. Démarche.** On reconnaît un schéma de Bernoulli, puis on exprime la position avec le nombre d’avancées et de reculs.
 
-  Les $m$ lancers sont identiques, indépendants, et le succès « pile » a la probabilité $\dfrac{1}{2}$ : $X_m$ suit $\mathcal{B}\left(m\,;\,\dfrac{1}{2}\right)$. Le pion avance $X_m$ fois et recule $m - X_m$ fois, donc $S_m = X_m - (m - X_m) = 2X_m - m$.
+  **Étape 1 : loi de $X_m$.** Un lancer est une épreuve de Bernoulli de succès « pile », de probabilité $\dfrac{1}{2}$. On répète $m$ fois l’épreuve, de façon identique et indépendante, et $X_m$ compte les succès : $X_m$ suit la loi $\mathcal{B}\left(m\,;\,\dfrac{1}{2}\right)$.
+
+  **Étape 2 : position.** Le pion avance $X_m$ fois d’une unité et recule $m - X_m$ fois d’une unité :
+
+  $$
+  S_m = X_m - (m - X_m) = 2X_m - m.
+  $$
 
   > **2. Démarche.** $S_m$ est une fonction affine de $X_m$.
 
-  $E(S_m) = 2 \times \dfrac{m}{2} - m = 0$ et $V(S_m) = 4V(X_m) = 4 \times m \times \dfrac{1}{4} = m$. En moyenne, le pion reste autour de l’origine, mais sa dispersion augmente : l’écart-type $\sqrt{m}$ grandit avec le nombre d’étapes.
+  **Étape 1 : espérance.** $E(X_m) = \dfrac{m}{2}$, donc :
+
+  $$
+  \begin{aligned}
+  E(S_m) &= 2E(X_m) - m \\
+  &= 2 \times \frac{m}{2} - m \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Étape 2 : variance.** $V(X_m) = m \times \dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{m}{4}$, et $V(aX + b) = a^2V(X)$ :
+
+  $$
+  V(S_m) = 2^2 \times \frac{m}{4} = m.
+  $$
+
+  **Conclusion.** En moyenne, le pion reste autour de l’origine. Mais son écart-type $\sqrt{m}$ grandit avec le nombre d’étapes : sa position est de plus en plus dispersée.
 
   > **3. Démarche.** $2X_m$ est pair.
 
-  $S_m - m = 2X_m - 2m$ est pair, donc $S_m$ et $m$ ont la même parité. Si $S_m = 0$ (pair), alors $m$ est pair.
+  **Étape 1 : parité.** $S_m = 2X_m - m$, donc $S_m + m = 2X_m$ est pair. Deux entiers dont la somme est paire ont la même parité.
+
+  **Étape 2 : retour à l’origine.** Si $S_m = 0$, alors $S_m$ est pair, donc $m$ est pair.
+
+  **Conclusion.** $S_m$ et $m$ ont la même parité : un retour à l’origine n’est possible qu’après un nombre pair d’étapes.
 
   > **4. Démarche.** Le pion est à l’origine après $2n$ étapes s’il a fait autant d’avancées que de reculs, c’est-à-dire $n$ « pile ».
 
-  $u_n = P(X_{2n} = n) = \dbinom{2n}{n}\left(\dfrac{1}{2}\right)^n\left(\dfrac{1}{2}\right)^n = \dfrac{1}{4^n}\dbinom{2n}{n}$.
+  **Étape 1 : traduction.** Après $2n$ étapes, $S_{2n} = 0 \iff 2X_{2n} - 2n = 0 \iff X_{2n} = n$.
 
-  $u_1 = \dfrac{2}{4} = 0,5$ ; $u_2 = \dfrac{6}{16} = 0,375$ ; $u_5 = \dfrac{252}{1\,024} \approx 0,246$.
+  **Étape 2 : loi binomiale.**
+
+  $$
+  \begin{aligned}
+  u_n &= P(X_{2n} = n) \\
+  &= \binom{2n}{n}\left(\frac{1}{2}\right)^n\left(\frac{1}{2}\right)^n \\
+  &= \frac{1}{2^{2n}}\binom{2n}{n} \\
+  &= \frac{1}{4^n}\binom{2n}{n}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : valeurs.**
+
+  $$
+  \begin{aligned}
+  u_1 &= \frac{1}{4}\binom{2}{1} = \frac{2}{4} = 0{,}5 \\
+  u_2 &= \frac{1}{16}\binom{4}{2} = \frac{6}{16} = 0{,}375 \\
+  u_5 &= \frac{1}{1\,024}\binom{10}{5} = \frac{252}{1\,024} \approx 0{,}246
+  \end{aligned}
+  $$
 
   > **5. Démarche.** On écrit le quotient avec des factorielles et on simplifie.
 
+  **Étape 1 : factorielles.** $\dbinom{2n}{n} = \dfrac{(2n)!}{(n!)^2}$ et $\dbinom{2n + 2}{n + 1} = \dfrac{(2n + 2)!}{\big((n + 1)!\big)^2}$. De plus, $\dfrac{4^n}{4^{n+1}} = \dfrac{1}{4}$.
+
+  **Étape 2 : quotient.** On utilise $(2n + 2)! = (2n + 2)(2n + 1) \times (2n)!$ et $(n + 1)! = (n + 1) \times n!$ :
+
   $$
-  \frac{u_{n+1}}{u_n} = \frac{1}{4} \times \frac{(2n + 2)!}{(n + 1)!^2} \times \frac{n!^2}{(2n)!} = \frac{1}{4} \times \frac{(2n + 2)(2n + 1)}{(n + 1)^2} = \frac{2(n + 1)(2n + 1)}{4(n + 1)^2} = \frac{2n + 1}{2n + 2}.
+  \begin{aligned}
+  \frac{u_{n+1}}{u_n} &= \frac{1}{4} \times \frac{(2n + 2)(2n + 1)}{(n + 1)^2} \\
+  &= \frac{2(n + 1)(2n + 1)}{4(n + 1)^2} \\
+  &= \frac{2n + 1}{2(n + 1)} \\
+  &= \frac{2n + 1}{2n + 2}.
+  \end{aligned}
   $$
 
-  Ce quotient est strictement inférieur à $1$ et $u_n > 0$, donc $u_{n+1} < u_n$ : la suite $(u_n)$ est strictement décroissante.
+  **Étape 3 : sens de variation.** Ce quotient est strictement inférieur à $1$, et $u_n > 0$, donc $u_{n+1} < u_n$.
+
+  **Conclusion.** La suite $(u_n)$ est strictement décroissante.
 
   > **6. Démarche.** Récurrence : on relie $(2n + 3)u_{n+1}^2$ à $(2n + 1)u_n^2$ grâce à la question 5.
 
-  *Inégalité préliminaire* : $(2n + 1)(2n + 3) = 4n^2 + 8n + 3 \leq 4n^2 + 8n + 4 = (2n + 2)^2$.
-
-  *Initialisation* : pour $n = 1$, $3u_1^2 = 3 \times 0,25 = 0,75 \leq 1$.
-
-  *Hérédité* : supposons $(2n + 1)u_n^2 \leq 1$ pour un entier $n \geq 1$. D’après la question 5,
+  **Étape 1 : inégalité préliminaire.**
 
   $$
-  (2n + 3)u_{n+1}^2 = (2n + 3)u_n^2\,\frac{(2n + 1)^2}{(2n + 2)^2} = (2n + 1)u_n^2 \times \frac{(2n + 1)(2n + 3)}{(2n + 2)^2} \leq 1 \times 1 = 1.
+  \begin{aligned}
+  (2n + 1)(2n + 3) &= 4n^2 + 8n + 3 \\
+  (2n + 2)^2 &= 4n^2 + 8n + 4
+  \end{aligned}
   $$
 
-  *Conclusion* : pour tout $n \geq 1$, $(2n + 1)u_n^2 \leq 1$.
+  Donc $(2n + 1)(2n + 3) \leq (2n + 2)^2$.
+
+  **Étape 2 : initialisation.** Pour $n = 1$ : $(2 \times 1 + 1)u_1^2 = 3 \times 0{,}25 = 0{,}75 \leq 1$. C’est vrai.
+
+  **Étape 3 : hérédité.** On suppose que $(2n + 1)u_n^2 \leq 1$ pour un certain $n \geq 1$. On veut montrer que $(2n + 3)u_{n+1}^2 \leq 1$. D’après la question 5, $u_{n+1} = u_n \times \dfrac{2n + 1}{2n + 2}$, donc :
+
+  $$
+  \begin{aligned}
+  & (2n + 3)u_{n+1}^2 \\
+  =\ & (2n + 3)\,u_n^2 \times \frac{(2n + 1)^2}{(2n + 2)^2} \\
+  =\ & (2n + 1)u_n^2 \times \frac{(2n + 1)(2n + 3)}{(2n + 2)^2}.
+  \end{aligned}
+  $$
+
+  Le premier facteur est inférieur ou égal à $1$ (hypothèse de récurrence), le second aussi (étape 1). Leur produit est donc inférieur ou égal à $1$.
+
+  **Conclusion.** Pour tout $n \geq 1$, $(2n + 1)u_n^2 \leq 1$.
 
   > **7. Démarche.** On en tire une majoration de $u_n$ (positif) qui tend vers $0$, puis on applique les gendarmes.
 
-  $0 < u_n \leq \dfrac{1}{\sqrt{2n + 1}}$, et $\dfrac{1}{\sqrt{2n + 1}} \to 0$ : par le théorème des gendarmes, $\lim\limits_{n \to +\infty} u_n = 0$. Pour $n = 50$ : $u_{50} \leq \dfrac{1}{\sqrt{101}} < \dfrac{1}{\sqrt{100}} = 0,1$.
+  **Étape 1 : majoration de $u_n$.** $u_n^2 \leq \dfrac{1}{2n + 1}$ et $u_n > 0$, donc :
 
-  Interprétation : après $100$ lancers, il y a moins de $10$ % de chances d’avoir exactement autant de « pile » que de « face », même si $50$ est la valeur la plus probable de $X_{100}$. (Le calcul direct donne $u_{50} = \dfrac{1}{4^{50}}\dbinom{100}{50} \approx 0,080$.)
+  $$
+  0 < u_n \leq \frac{1}{\sqrt{2n + 1}}.
+  $$
+
+  **Étape 2 : limite.** $\dfrac{1}{\sqrt{2n + 1}}$ tend vers $0$. D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} u_n = 0$.
+
+  **Étape 3 : cas $n = 50$.**
+
+  $$
+  u_{50} \leq \frac{1}{\sqrt{101}} < \frac{1}{\sqrt{100}} = 0{,}1.
+  $$
+
+  **Conclusion.** $(u_n)$ tend vers $0$ et $u_{50} < 0{,}1$. Après $100$ lancers, il y a moins de $10$ % de chances d’avoir exactement autant de « pile » que de « face », même si $50$ est la valeur la plus probable de $X_{100}$. (Le calcul direct donne $u_{50} \approx 0{,}080$.)
 
   > **8. Démarche.** Même récurrence, avec l’inégalité inverse $(2n + 1)^2 \geq 4n(n + 1)$.
 
-  *Initialisation* : $4 \times 1 \times u_1^2 = 4 \times 0,25 = 1 \geq 1$.
+  **Étape 1 : inégalité préliminaire.** $(2n + 1)^2 = 4n^2 + 4n + 1 \geq 4n^2 + 4n = 4n(n + 1)$.
 
-  *Hérédité* : si $4n\,u_n^2 \geq 1$, alors
+  **Étape 2 : initialisation.** Pour $n = 1$ : $4 \times 1 \times u_1^2 = 4 \times 0{,}25 = 1 \geq 1$. C’est vrai.
+
+  **Étape 3 : hérédité.** On suppose que $4n\,u_n^2 \geq 1$ pour un certain $n \geq 1$. Comme $(2n + 2)^2 = 4(n + 1)^2$ :
 
   $$
-  4(n + 1)u_{n+1}^2 = 4(n + 1)u_n^2\,\frac{(2n + 1)^2}{4(n + 1)^2} = 4n\,u_n^2 \times \frac{(2n + 1)^2}{4n(n + 1)} \geq 1,
+  \begin{aligned}
+  4(n + 1)u_{n+1}^2 &= 4(n + 1)\,u_n^2 \times \frac{(2n + 1)^2}{4(n + 1)^2} \\
+  &= u_n^2 \times \frac{(2n + 1)^2}{n + 1} \\
+  &= 4n\,u_n^2 \times \frac{(2n + 1)^2}{4n(n + 1)}.
+  \end{aligned}
   $$
 
-  car $(2n + 1)^2 = 4n^2 + 4n + 1 \geq 4n^2 + 4n = 4n(n + 1)$.
+  Les deux facteurs sont supérieurs ou égaux à $1$, donc leur produit aussi. La propriété est vraie pour tout $n \geq 1$.
 
-  On obtient l’encadrement $\dfrac{1}{2\sqrt{n}} \leq u_n \leq \dfrac{1}{\sqrt{2n + 1}}$ : $u_n$ tend vers $0$, mais lentement, à peu près comme $\dfrac{1}{\sqrt{n}}$.
+  **Étape 4 : encadrement.** $u_n^2 \geq \dfrac{1}{4n}$ et $u_n > 0$, donc $u_n \geq \dfrac{1}{2\sqrt{n}}$.
+
+  **Conclusion.** Pour tout $n \geq 1$ :
+
+  $$
+  \frac{1}{2\sqrt{n}} \leq u_n \leq \frac{1}{\sqrt{2n + 1}}.
+  $$
+
+  $u_n$ tend vers $0$, mais lentement, à peu près comme $\dfrac{1}{\sqrt{n}}$.
 
   **À retenir.** Une marche aléatoire se ramène à une loi binomiale : la position est une fonction affine du nombre de succès. L’étude d’une probabilité qui dépend de $n$ mobilise les suites : quotient de termes consécutifs pour les variations, récurrence pour les encadrements.
 ---

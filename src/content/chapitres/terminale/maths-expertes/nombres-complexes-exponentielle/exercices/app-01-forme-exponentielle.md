@@ -18,19 +18,39 @@ indices:
 correction: |
   > **1. Démarche.** Pour chaque nombre, on calcule le module $r$, puis on cherche $\theta$ tel que $\cos\theta = \dfrac{a}{r}$ et $\sin\theta = \dfrac{b}{r}$.
 
-  - $-3$ : module $3$, argument $\pi$, donc $-3 = 3\,\mathrm{e}^{\mathrm{i}\pi}$.
-  - $2\mathrm{i}$ : module $2$, argument $\dfrac{\pi}{2}$, donc $2\mathrm{i} = 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$.
-  - $1 - \mathrm{i}$ : module $\sqrt{2}$, $\cos\theta = \dfrac{\sqrt{2}}{2}$ et $\sin\theta = -\dfrac{\sqrt{2}}{2}$, donc $1 - \mathrm{i} = \sqrt{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}}$.
-  - $-\sqrt{3} + \mathrm{i}$ : module $2$, $\cos\theta = -\dfrac{\sqrt{3}}{2}$ et $\sin\theta = \dfrac{1}{2}$, donc $-\sqrt{3} + \mathrm{i} = 2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}$.
-  - $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\mathrm{i}$ : module $1$, $\cos\theta = -\dfrac{1}{2}$ et $\sin\theta = -\dfrac{\sqrt{3}}{2}$, donc ce nombre vaut $\mathrm{e}^{-\mathrm{i}\frac{2\pi}{3}}$.
+  On note $\theta$ un argument :
+
+  | Nombre | Module $r$ | $\cos\theta$ | $\sin\theta$ | Forme exponentielle |
+  | --- | --- | --- | --- | --- |
+  | $-3$ | $3$ | $-1$ | $0$ | $3\,\mathrm{e}^{\mathrm{i}\pi}$ |
+  | $2\mathrm{i}$ | $2$ | $0$ | $1$ | $2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$ |
+  | $1 - \mathrm{i}$ | $\sqrt{2}$ | $\dfrac{\sqrt{2}}{2}$ | $-\dfrac{\sqrt{2}}{2}$ | $\sqrt{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}}$ |
+  | $-\sqrt{3} + \mathrm{i}$ | $2$ | $-\dfrac{\sqrt{3}}{2}$ | $\dfrac{1}{2}$ | $2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}$ |
+  | $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\mathrm{i}$ | $1$ | $-\dfrac{1}{2}$ | $-\dfrac{\sqrt{3}}{2}$ | $\mathrm{e}^{-\mathrm{i}\frac{2\pi}{3}}$ |
+
+  *Détail d’un calcul :* pour $-\sqrt{3} + \mathrm{i}$, $r = \sqrt{3 + 1} = 2$. On cherche $\theta$ tel que $\cos\theta = -\dfrac{\sqrt{3}}{2}$ et $\sin\theta = \dfrac{1}{2}$ : $\theta = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ convient.
 
   > **2. Démarche.** On remplace $\mathrm{e}^{\mathrm{i}\theta}$ par $\cos\theta + \mathrm{i}\sin\theta$ et on utilise les valeurs remarquables.
 
-  $2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} = 2\left(\dfrac{\sqrt{3}}{2} + \dfrac{1}{2}\mathrm{i}\right) = \sqrt{3} + \mathrm{i}$.
+  **Premier nombre.**
 
-  $4\,\mathrm{e}^{-\mathrm{i}\frac{3\pi}{4}} = 4\left(-\dfrac{\sqrt{2}}{2} - \dfrac{\sqrt{2}}{2}\mathrm{i}\right) = -2\sqrt{2} - 2\sqrt{2}\,\mathrm{i}$.
+  $$
+  \begin{aligned}
+  2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} &= 2\left(\cos\frac{\pi}{6} + \mathrm{i}\sin\frac{\pi}{6}\right) \\
+  &= 2\left(\frac{\sqrt{3}}{2} + \frac{1}{2}\mathrm{i}\right) \\
+  &= \sqrt{3} + \mathrm{i}.
+  \end{aligned}
+  $$
 
-  Conclusion : $-3 = 3\,\mathrm{e}^{\mathrm{i}\pi}$, $2\mathrm{i} = 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$, $1 - \mathrm{i} = \sqrt{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}}$, $-\sqrt{3} + \mathrm{i} = 2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}$, $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{2\pi}{3}}$ ; et $2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{6}} = \sqrt{3} + \mathrm{i}$, $4\,\mathrm{e}^{-\mathrm{i}\frac{3\pi}{4}} = -2\sqrt{2} - 2\sqrt{2}\,\mathrm{i}$.
+  **Second nombre.**
+
+  $$
+  \begin{aligned}
+  4\,\mathrm{e}^{-\mathrm{i}\frac{3\pi}{4}} &= 4\left(\cos\left(-\frac{3\pi}{4}\right) + \mathrm{i}\sin\left(-\frac{3\pi}{4}\right)\right) \\
+  &= 4\left(-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}\mathrm{i}\right) \\
+  &= -2\sqrt{2} - 2\sqrt{2}\,\mathrm{i}.
+  \end{aligned}
+  $$
 
   **À retenir.** La forme exponentielle est une écriture compacte de la forme trigonométrique : $r\,\mathrm{e}^{\mathrm{i}\theta} = r(\cos\theta + \mathrm{i}\sin\theta)$. Le coefficient $r$ doit être strictement positif.
 ---

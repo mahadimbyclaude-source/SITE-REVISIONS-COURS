@@ -26,45 +26,106 @@ indices:
     Pour l’aire avec $H$ : $H$ milieu de $[BC]$, $\text{aire} = \dfrac{1}{2} \times BC \times AH$ car $(AH)$ est une hauteur dans un triangle isocèle en $A$.
 
 correction: |
-  **1.** On a $\overrightarrow{AB}(4\,;\,1)$, $\overrightarrow{AC}(1\,;\,4)$ et $\overrightarrow{BC}(-3\,;\,3)$. Donc
+  > **1. Démarche.** On calcule les coordonnées des trois vecteurs, puis leurs normes. On compare ensuite les longueurs.
+
+  $\overrightarrow{AB}$ a pour coordonnées $(4\,;\,1)$, $\overrightarrow{AC}$ $(1\,;\,4)$ et $\overrightarrow{BC}$ $(-3\,;\,3)$. Donc
 
   $$
-  AB = \sqrt{16 + 1} = \sqrt{17}, \qquad AC = \sqrt{1 + 16} = \sqrt{17}, \qquad BC = \sqrt{9 + 9} = \sqrt{18} = 3\sqrt{2}.
+  \begin{aligned}
+  AB &= \sqrt{4^2 + 1^2} = \sqrt{17} \\
+  AC &= \sqrt{1^2 + 4^2} = \sqrt{17} \\
+  BC &= \sqrt{(-3)^2 + 3^2} = \sqrt{18} = 3\sqrt{2}
+  \end{aligned}
   $$
 
-  Comme $AB = AC$ et $BC \neq AB$, le triangle $ABC$ est **isocèle en $A$** (mais pas équilatéral).
+  **Conclusion.** $AB = AC$ et $BC$ est différent : le triangle $ABC$ est **isocèle en $A$**, mais pas équilatéral.
 
-  **2.** $\overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \times 1 + 1 \times 4 = 8$. D'autre part, $\overrightarrow{AB} \cdot \overrightarrow{AC} = AB \times AC \times \cos\widehat{BAC} = 17\cos\widehat{BAC}$. On en déduit
+  > **2. Démarche.** On calcule le produit scalaire avec les coordonnées, puis on l’écrit avec les longueurs et l’angle. En égalant les deux, on obtient le cosinus.
+
+  **Étape 1 : avec les coordonnées.** $\overrightarrow{AB} \cdot \overrightarrow{AC} = 4 \times 1 + 1 \times 4 = 8$.
+
+  **Étape 2 : avec l’angle.**
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AB} \cdot \overrightarrow{AC} &= AB \times AC \times \cos\widehat{BAC} \\
+  &= \sqrt{17} \times \sqrt{17} \times \cos\widehat{BAC} \\
+  &= 17\cos\widehat{BAC}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : on compare.** $17\cos\widehat{BAC} = 8$, donc
 
   $$
   \cos\widehat{BAC} = \frac{8}{17}.
   $$
 
-  **3.** Par le théorème d'Al-Kashi :
+  > **3. Démarche.** On calcule $BC^2$ avec le théorème d’Al-Kashi et on vérifie que l’on retrouve $18$.
 
   $$
-  BC^2 = AB^2 + AC^2 - 2\,AB \times AC \times \cos\widehat{BAC} = 17 + 17 - 2 \times 17 \times \frac{8}{17} = 34 - 16 = 18.
+  \begin{aligned}
+  BC^2 &= AB^2 + AC^2 - 2 \times AB \times AC \times \cos\widehat{BAC} \\
+  &= 17 + 17 - 2 \times 17 \times \frac{8}{17} \\
+  &= 34 - 16 \\
+  &= 18.
+  \end{aligned}
   $$
 
-  On retrouve $BC^2 = 18$, ce qui confirme le résultat.
+  **Conclusion.** On retrouve $BC^2 = 18$ : le résultat de la question 2 est confirmé.
 
-  **4.** La hauteur issue de $A$ est la droite passant par $A(1\,;\,1)$ et perpendiculaire à $(BC)$ : elle a pour vecteur normal $\overrightarrow{BC}(-3\,;\,3)$. Un point $M(x\,;\,y)$ lui appartient si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{BC} = 0$ :
+  > **4. Démarche.** La hauteur issue de $A$ passe par $A$ et est perpendiculaire à $(BC)$ : $\overrightarrow{BC}$ en est donc un vecteur normal.
 
-  $$
-  -3(x - 1) + 3(y - 1) = 0 \iff -3x + 3y = 0 \iff y = x.
-  $$
-
-  **5.** *Première méthode.* Le milieu de $[BC]$ est $H\left(\dfrac{5 + 2}{2}\,;\,\dfrac{2 + 5}{2}\right) = H\left(\dfrac{7}{2}\,;\,\dfrac{7}{2}\right)$. Il appartient bien à la droite $y = x$. Comme le triangle est isocèle en $A$, la médiane $(AH)$ est aussi la hauteur issue de $A$. On a $\overrightarrow{AH}\left(\dfrac{5}{2}\,;\,\dfrac{5}{2}\right)$ donc $AH = \dfrac{5\sqrt{2}}{2}$, et
+  Un point $M(x\,;\,y)$ est sur cette hauteur si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{BC} = 0$, avec $\overrightarrow{AM}$ de coordonnées $(x - 1\,;\,y - 1)$ :
 
   $$
-  \mathcal{A} = \frac{1}{2} \times BC \times AH = \frac{1}{2} \times 3\sqrt{2} \times \frac{5\sqrt{2}}{2} = \frac{1}{2} \times \frac{30}{2} = \frac{15}{2}.
+  \begin{aligned}
+  & -3(x - 1) + 3(y - 1) = 0 \\
+  \iff\ & -3x + 3 + 3y - 3 = 0 \\
+  \iff\ & -3x + 3y = 0 \\
+  \iff\ & y = x.
+  \end{aligned}
   $$
 
-  *Deuxième méthode.* Avec la formule du déterminant :
+  **Conclusion.** La hauteur issue de $A$ a pour équation $y = x$.
+
+  > **5. Démarche.** Première façon : base $\times$ hauteur, divisé par $2$. Dans un triangle isocèle en $A$, la hauteur issue de $A$ passe par le milieu de $[BC]$. Seconde façon : la formule donnée.
+
+  **Première méthode, étape 1 : le milieu $H$.**
 
   $$
-  \mathcal{A} = \frac{1}{2}\left|x_{\overrightarrow{AB}}\,y_{\overrightarrow{AC}} - y_{\overrightarrow{AB}}\,x_{\overrightarrow{AC}}\right| = \frac{1}{2}\left|4 \times 4 - 1 \times 1\right| = \frac{15}{2}.
+  H\left(\frac{5 + 2}{2}\,;\,\frac{2 + 5}{2}\right) = H\left(\frac{7}{2}\,;\,\frac{7}{2}\right).
   $$
 
-  Les deux méthodes donnent la même aire : $\dfrac{15}{2} = 7,5$ unités d'aire.
+  Ce point vérifie $y = x$ : il est bien sur la hauteur.
+
+  **Première méthode, étape 2 : la hauteur $AH$.** $\overrightarrow{AH}$ a pour coordonnées $\left(\dfrac{5}{2}\,;\,\dfrac{5}{2}\right)$, donc
+
+  $$
+  AH = \sqrt{\frac{25}{4} + \frac{25}{4}} = \sqrt{\frac{50}{4}} = \frac{5\sqrt{2}}{2}.
+  $$
+
+  **Première méthode, étape 3 : l’aire.**
+
+  $$
+  \begin{aligned}
+  \mathcal{A} &= \frac{BC \times AH}{2} \\
+  &= \frac{1}{2} \times 3\sqrt{2} \times \frac{5\sqrt{2}}{2} \\
+  &= \frac{30}{4} \\
+  &= \frac{15}{2}.
+  \end{aligned}
+  $$
+
+  **Seconde méthode.** Avec $\overrightarrow{AB}(4\,;\,1)$ et $\overrightarrow{AC}(1\,;\,4)$ :
+
+  $$
+  \begin{aligned}
+  \mathcal{A} &= \frac{1}{2}\left|4 \times 4 - 1 \times 1\right| \\
+  &= \frac{1}{2} \times 15 \\
+  &= \frac{15}{2}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux méthodes donnent la même aire : $\dfrac{15}{2} = 7{,}5$ unités d’aire.
+
+  **À retenir.** Calculer un produit scalaire de deux façons (coordonnées, puis longueurs et angle) est la méthode standard pour trouver un angle. Et une hauteur se traite toujours avec un vecteur normal.
 ---

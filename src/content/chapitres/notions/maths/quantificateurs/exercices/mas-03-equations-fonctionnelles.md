@@ -46,9 +46,10 @@ correction: |
   On remplace la seconde ligne par $2L_2 - L_1$, car $2(1 - x)^2 - x^2 = x^2 - 4x + 2$ :
 
   $$
-  \begin{cases} A + 2B = x^2 \\ 2A + B = (1 - x)^2 \end{cases}
-  \iff
-  \begin{cases} A + 2B = x^2 \\ 3A = x^2 - 4x + 2 \end{cases}
+  \begin{aligned}
+  & \begin{cases} A + 2B = x^2 \\ 2A + B = (1 - x)^2 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} A + 2B = x^2 \\ 3A = x^2 - 4x + 2 \end{cases}
+  \end{aligned}
   $$
 
   Donc $f(x) = \dfrac{x^2 - 4x + 2}{3}$.
@@ -58,7 +59,11 @@ correction: |
   Pour cette fonction, $f(1 - x) = \dfrac{(1 - x)^2 - 4(1 - x) + 2}{3} = \dfrac{x^2 + 2x - 1}{3}$, donc
 
   $$
-  f(x) + 2f(1 - x) = \frac{x^2 - 4x + 2 + 2x^2 + 4x - 2}{3} = \frac{3x^2}{3} = x^2.
+  \begin{aligned}
+  f(x) + 2f(1 - x) &= \frac{x^2 - 4x + 2 + 2x^2 + 4x - 2}{3} \\
+  &= \frac{3x^2}{3} \\
+  &= x^2.
+  \end{aligned}
   $$
 
   Elle convient : c’est l’unique solution. La vérification est nécessaire, car la question 1 a seulement établi une condition nécessaire : sans elle, il pourrait n’y avoir aucune solution (comme à la question 3).

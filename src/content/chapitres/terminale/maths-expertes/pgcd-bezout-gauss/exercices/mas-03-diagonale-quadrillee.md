@@ -40,11 +40,23 @@ correction: |
 
   > **2. Démarche.** Si $x$ et $y$ sont entiers, $a'$ divise $b'x$ et est premier avec $b'$ : le théorème de Gauss donne $a' \mid x$.
 
-  On sait que $\operatorname{PGCD}(a', b') = 1$. Soit $M(x\,;\,y)$ un point de $[OP]$ à coordonnées entières : $a'$ divise $b'x$ et est premier avec $b'$, donc, d’après le théorème de Gauss, $a'$ divise $x$. On écrit $x = ka'$ ; alors $a'y = b'ka'$, donc $y = kb'$. La condition $0 \leq x \leq a = da'$ donne $0 \leq k \leq d$.
+  **Étape 1 : forme des coordonnées.** Soit $M(x\,;\,y)$ un point de $[OP]$ à coordonnées entières. Il vérifie $b'x = a'y$, donc $a'$ divise $b'x$. Or $\operatorname{PGCD}(a', b') = 1$ : d’après le théorème de Gauss, $a'$ divise $x$. On écrit $x = ka'$, avec $k$ entier. Alors
 
-  Réciproquement, les points $(ka'\,;\,kb')$ pour $0 \leq k \leq d$ vérifient $b'x = a'y$ et $0 \leq x \leq a$. Il y en a $d + 1$, dont $d - 1$ strictement entre $O$ et $P$.
+  $$
+  a'y = b'ka',
+  \qquad\text{donc}\qquad
+  y = kb'.
+  $$
+
+  **Étape 2 : valeurs de $k$.** Comme $M$ est sur le segment, $0 \leq x \leq a$, c’est-à-dire $0 \leq ka' \leq da'$, donc $0 \leq k \leq d$.
+
+  **Étape 3 : réciproque.** Pour $0 \leq k \leq d$, le point $(ka'\,;\,kb')$ a des coordonnées entières, vérifie $b'x = a'y$ et $0 \leq x \leq a$ : il est sur $[OP]$.
+
+  **Conclusion.** Les points à coordonnées entières de $[OP]$ sont les points $(ka'\,;\,kb')$, pour $k$ de $0$ à $d$. Il y en a $d + 1$, dont $d - 1$ strictement entre $O$ et $P$.
 
   > **3. Démarche.** On compte les traversées de verticales et d’horizontales, en repérant les traversées doubles, qui ont lieu aux points entiers intérieurs.
+
+  **Étape 1 : compter les traversées.**
 
   - La diagonale va de $x = 0$ à $x = a$ de façon continue et croissante : elle traverse une fois chacune des $a - 1$ droites verticales $x = 1, \ldots, a - 1$.
   - De même, elle traverse une fois chacune des $b - 1$ droites horizontales.
@@ -70,9 +82,25 @@ correction: |
 
   > **7. Démarche.** On traduit chaque condition sur $d$.
 
-  $a + b - d = a + b - 1 \iff d = 1$ : la diagonale traverse $a + b - 1$ cases si et seulement si $a$ et $b$ sont premiers entre eux.
+  D’après la question 4, la diagonale traverse $a + b - d$ cases, avec $d = \operatorname{PGCD}(a, b)$.
 
-  Supposons $a \geq b$. $a + b - d = a \iff d = b$, c’est-à-dire $b$ divise $a$. La diagonale traverse $\max(a, b)$ cases si et seulement si l’un des deux nombres divise l’autre (par exemple, un carré $n \times n$ : sa diagonale traverse $n$ cases).
+  **Étape 1 : $a + b - 1$ cases.**
+
+  $$
+  a + b - d = a + b - 1 \iff d = 1.
+  $$
+
+  La diagonale traverse $a + b - 1$ cases si et seulement si $a$ et $b$ sont premiers entre eux.
+
+  **Étape 2 : $\max(a, b)$ cases.** On suppose $a \geq b$, donc $\max(a, b) = a$ :
+
+  $$
+  a + b - d = a \iff d = b.
+  $$
+
+  Or $\operatorname{PGCD}(a, b) = b$ signifie que $b$ divise $a$.
+
+  **Conclusion.** La diagonale traverse $\max(a, b)$ cases si et seulement si l’un des deux nombres divise l’autre. Par exemple, la diagonale d’un carré $n \times n$ traverse $n$ cases.
 
   **À retenir.** Les points à coordonnées entières de la droite $bx = ay$ se décrivent avec le théorème de Gauss, après avoir divisé $a$ et $b$ par leur PGCD : ce sont les multiples de $(a'\,;\,b')$.
 ---

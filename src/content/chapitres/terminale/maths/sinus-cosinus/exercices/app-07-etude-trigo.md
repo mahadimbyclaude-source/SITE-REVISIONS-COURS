@@ -22,26 +22,76 @@ indices:
 correction: |
   > **1. Démarche.** On vérifie $f(x + 2\pi) = f(x)$ et $f(-x) = -f(x)$. La période permet de se limiter à $\interff{-\pi}{\pi}$, puis l’imparité à $\interff{0}{\pi}$.
 
-  $f(x + 2\pi) = 2\sin(x + 2\pi) + \sin(2x + 4\pi) = 2\sin x + \sin(2x) = f(x)$ : $f$ est $2\pi$-périodique.
+  **Étape 1 : période.** Pour tout réel $x$ :
 
-  $f(-x) = 2\sin(-x) + \sin(-2x) = -2\sin x - \sin(2x) = -f(x)$ : $f$ est impaire.
+  $$
+  \begin{aligned}
+  f(x + 2\pi) &= 2\sin(x + 2\pi) + \sin(2x + 4\pi) \\
+  &= 2\sin x + \sin(2x) \\
+  &= f(x).
+  \end{aligned}
+  $$
 
-  Il suffit d’étudier $f$ sur $\interff{-\pi}{\pi}$ (une période), et même sur $\interff{0}{\pi}$ : la courbe sur $\interff{-\pi}{0}$ s’obtient par symétrie par rapport à l’origine.
+  $f$ est périodique de période $2\pi$.
+
+  **Étape 2 : parité.** Le sinus est impair :
+
+  $$
+  \begin{aligned}
+  f(-x) &= 2\sin(-x) + \sin(-2x) \\
+  &= -2\sin x - \sin(2x) \\
+  &= -f(x).
+  \end{aligned}
+  $$
+
+  $f$ est impaire.
+
+  **Conclusion.** La période permet de se limiter à $\interff{-\pi}{\pi}$. L’imparité permet de se limiter à $\interff{0}{\pi}$ : la courbe sur $\interff{-\pi}{0}$ s’obtient par symétrie par rapport à l’origine.
 
   > **2. Démarche.** On dérive, puis on remplace $\cos(2x)$ par la formule admise pour n’avoir plus que $\cos x$ : on obtient un trinôme en $\cos x$, que l’on factorise.
 
+  **Étape 1 : dérivée.** La dérivée de $\sin(2x)$ est $2\cos(2x)$. On remplace ensuite $\cos(2x)$ par $2\cos^2 x - 1$ :
+
   $$
-  f'(x) = 2\cos x + 2\cos(2x) = 2\cos x + 2\left(2\cos^2 x - 1\right) = 2\left(2\cos^2 x + \cos x - 1\right).
+  \begin{aligned}
+  f'(x) &= 2\cos x + 2\cos(2x) \\
+  &= 2\cos x + 2\left(2\cos^2 x - 1\right) \\
+  &= 2\left(2\cos^2 x + \cos x - 1\right).
+  \end{aligned}
   $$
 
-  Or $(2\cos x - 1)(\cos x + 1) = 2\cos^2 x + 2\cos x - \cos x - 1 = 2\cos^2 x + \cos x - 1$. Donc $f'(x) = 2(2\cos x - 1)(\cos x + 1)$.
+  **Étape 2 : développement de l’expression donnée.**
+
+  $$
+  \begin{aligned}
+  &\ (2\cos x - 1)(\cos x + 1) \\
+  =&\ 2\cos^2 x + 2\cos x - \cos x - 1 \\
+  =&\ 2\cos^2 x + \cos x - 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Pour tout réel $x$, $f'(x) = 2(2\cos x - 1)(\cos x + 1)$.
 
   > **3. Démarche.** On étudie le signe de chaque facteur sur $\interff{0}{\pi}$, puis on calcule les valeurs exactes de $f$ aux points remarquables.
 
-  - $\cos x + 1 \geq 0$, avec égalité seulement en $\pi$.
-  - $\cos$ est strictement décroissante sur $\interff{0}{\pi}$ et $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$, donc $2\cos x - 1 > 0$ sur $\interfo{0}{\frac{\pi}{3}}$ et $< 0$ sur $\interof{\frac{\pi}{3}}{\pi}$.
+  **Étape 1 : signe de chaque facteur sur $\interff{0}{\pi}$.**
 
-  Valeurs : $f(0) = 0$, $f(\pi) = 0$ et $f\left(\dfrac{\pi}{3}\right) = 2 \times \dfrac{\sqrt{3}}{2} + \sin\dfrac{2\pi}{3} = \sqrt{3} + \dfrac{\sqrt{3}}{2} = \dfrac{3\sqrt{3}}{2}$.
+  - $\cos x \geq -1$, donc $\cos x + 1 \geq 0$, avec égalité seulement en $\pi$.
+  - $\cos$ est strictement décroissante sur $\interff{0}{\pi}$ et $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$ : $2\cos x - 1 > 0$ sur $\interfo{0}{\frac{\pi}{3}}$ et $2\cos x - 1 < 0$ sur $\interof{\frac{\pi}{3}}{\pi}$.
+
+  $f'(x)$ a donc le signe de $2\cos x - 1$.
+
+  **Étape 2 : valeurs.** $f(0) = 0$, $f(\pi) = 0$ et :
+
+  $$
+  \begin{aligned}
+  f\left(\frac{\pi}{3}\right) &= 2\sin\frac{\pi}{3} + \sin\frac{2\pi}{3} \\
+  &= 2 \times \frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2} \\
+  &= \frac{3\sqrt{3}}{2}.
+  \end{aligned}
+  $$
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -59,7 +109,13 @@ correction: |
 
   > **4. Démarche.** Sur $\interff{0}{\pi}$, le maximum se lit dans le tableau. Sur $\interff{-\pi}{0}$, $f$ prend des valeurs négatives ou nulles (par imparité). On conclut avec la périodicité.
 
-  Sur $\interff{0}{\pi}$, le maximum vaut $\dfrac{3\sqrt{3}}{2} \approx 2,6$. Sur $\interff{-\pi}{0}$, $f(x) = -f(-x) \leq 0$. Le maximum de $f$ sur $\interff{-\pi}{\pi}$, donc sur $\R$ par périodicité, est $\dfrac{3\sqrt{3}}{2}$, atteint pour $x = \dfrac{\pi}{3} + 2k\pi$ avec $k \in \Z$.
+  **Étape 1 : sur $\interff{0}{\pi}$.** D’après le tableau, le maximum est $\dfrac{3\sqrt{3}}{2}$, atteint en $\dfrac{\pi}{3}$, et $f(x) \geq 0$.
+
+  **Étape 2 : sur $\interff{-\pi}{0}$.** $f$ est impaire, donc $f(x) = -f(-x) \leq 0$ : le maximum n’est pas atteint sur cet intervalle.
+
+  **Étape 3 : sur $\R$.** $f$ est périodique de période $2\pi$ : elle reprend les mêmes valeurs sur chaque période.
+
+  **Conclusion.** Le maximum de $f$ sur $\R$ est $\dfrac{3\sqrt{3}}{2} \approx 2{,}6$, atteint pour $x = \dfrac{\pi}{3} + 2k\pi$, avec $k \in \Z$.
 
   **À retenir.** Pour étudier une fonction trigonométrique, on réduit l’intervalle avec la période et la parité, puis on factorise la dérivée. Une dérivée qui ne contient que $\cos x$ (ou que $\sin x$) se traite comme un trinôme en $\cos x$.
 ---

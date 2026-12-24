@@ -20,21 +20,41 @@ indices:
     Plus précis : $\cos x = \cos\alpha$ donne $x = \alpha$ ou $x = -\alpha$ ; $\sin x = \sin\alpha$ donne $x = \alpha$ ou $x = \pi - \alpha$ (à $2\pi$ près).
 
 correction: |
-  Pour chaque équation, on cherche un angle $\alpha$ connu qui convient, puis on utilise les symétries du cercle trigonométrique et on garde les solutions de l'intervalle.
+  > **1. Démarche.** On cherche un angle connu dont le cosinus vaut $\dfrac{\sqrt{3}}{2}$. Deux points du cercle ont la même abscisse : ils sont symétriques par rapport à l’axe horizontal, donc $\cos x = \cos\alpha$ donne $x = \alpha$ ou $x = -\alpha$, à $2\pi$ près.
 
-  **1.** On a $\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$. L'équation $\cos x = \cos\dfrac{\pi}{6}$ a pour solutions $x = \dfrac{\pi}{6}$ ou $x = -\dfrac{\pi}{6}$ (à $2\pi$ près), qui sont toutes deux dans $\interof{-\pi}{\pi}$.
+  $\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$, donc les solutions sont, à $2\pi$ près, $\dfrac{\pi}{6}$ et $-\dfrac{\pi}{6}$. Ces deux valeurs sont dans $\interof{-\pi}{\pi}$.
 
-  $S = \left\{-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right\}$.
+  **Conclusion.** $S = \left\{-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right\}$.
 
-  **2.** On a $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$. L'équation $\sin x = \sin\dfrac{\pi}{6}$ a pour solutions $x = \dfrac{\pi}{6}$ ou $x = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ (à $2\pi$ près), qui sont dans $\interfo{0}{2\pi}$.
+  > **2. Démarche.** Deux points du cercle ont la même ordonnée s’ils sont symétriques par rapport à l’axe vertical : $\sin x = \sin\alpha$ donne $x = \alpha$ ou $x = \pi - \alpha$, à $2\pi$ près.
 
-  $S = \left\{\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right\}$.
+  $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$, donc les solutions sont, à $2\pi$ près, $\dfrac{\pi}{6}$ et $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$. Elles sont dans $\interfo{0}{2\pi}$.
 
-  **3.** On a $\cos\dfrac{2\pi}{3} = -\dfrac{1}{2}$. Les solutions de $\cos x = \cos\dfrac{2\pi}{3}$ sont $x = \dfrac{2\pi}{3}$ ou $x = -\dfrac{2\pi}{3}$ (à $2\pi$ près). Dans $\interfo{0}{2\pi}$, on remplace $-\dfrac{2\pi}{3}$ par $-\dfrac{2\pi}{3} + 2\pi = \dfrac{4\pi}{3}$.
+  **Conclusion.** $S = \left\{\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right\}$.
 
-  $S = \left\{\dfrac{2\pi}{3}\,;\,\dfrac{4\pi}{3}\right\}$.
+  > **3. Démarche.** Même règle qu’à la question 1, avec un cosinus négatif. À la fin, on vérifie que les solutions sont dans l’intervalle demandé, ici $\interfo{0}{2\pi}$.
 
-  **4.** On a $\sin\left(-\dfrac{\pi}{4}\right) = -\dfrac{\sqrt{2}}{2}$. Les solutions de $\sin x = \sin\left(-\dfrac{\pi}{4}\right)$ sont $x = -\dfrac{\pi}{4}$ ou $x = \pi - \left(-\dfrac{\pi}{4}\right) = \dfrac{5\pi}{4}$ (à $2\pi$ près). Or $\dfrac{5\pi}{4} \notin \interof{-\pi}{\pi}$ : on le remplace par $\dfrac{5\pi}{4} - 2\pi = -\dfrac{3\pi}{4}$.
+  **Étape 1 : solutions à $2\pi$ près.** $\cos\dfrac{2\pi}{3} = -\dfrac{1}{2}$, donc $x = \dfrac{2\pi}{3}$ ou $x = -\dfrac{2\pi}{3}$.
 
-  $S = \left\{-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{4}\right\}$.
+  **Étape 2 : intervalle.** $-\dfrac{2\pi}{3}$ n’est pas dans $\interfo{0}{2\pi}$ : on ajoute un tour.
+
+  $$
+  -\frac{2\pi}{3} + 2\pi = \frac{-2\pi + 6\pi}{3} = \frac{4\pi}{3}.
+  $$
+
+  **Conclusion.** $S = \left\{\dfrac{2\pi}{3}\,;\,\dfrac{4\pi}{3}\right\}$.
+
+  > **4. Démarche.** Même règle qu’à la question 2, sur l’intervalle $\interof{-\pi}{\pi}$.
+
+  **Étape 1 : solutions à $2\pi$ près.** $\sin\left(-\dfrac{\pi}{4}\right) = -\dfrac{\sqrt{2}}{2}$, donc $x = -\dfrac{\pi}{4}$ ou $x = \pi - \left(-\dfrac{\pi}{4}\right) = \dfrac{5\pi}{4}$.
+
+  **Étape 2 : intervalle.** $\dfrac{5\pi}{4}$ est supérieur à $\pi$ : on retire un tour.
+
+  $$
+  \frac{5\pi}{4} - 2\pi = \frac{5\pi - 8\pi}{4} = -\frac{3\pi}{4}.
+  $$
+
+  **Conclusion.** $S = \left\{-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{4}\right\}$.
+
+  **À retenir.** Même cosinus : $x = \alpha$ ou $x = -\alpha$. Même sinus : $x = \alpha$ ou $x = \pi - \alpha$. Les solutions dépendent de l’intervalle : on ajoute ou on retire $2\pi$ pour y entrer.
 ---

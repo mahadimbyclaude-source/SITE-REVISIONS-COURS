@@ -24,20 +24,66 @@ indices:
 correction: |
   > **1. Démarche.** $X_i$ ne prend que les valeurs $0$ et $1$ : c’est une variable de Bernoulli.
 
-  $X_i$ suit la loi de Bernoulli de paramètre $\dfrac{1}{6}$ : $E(X_i) = \dfrac{1}{6}$ et $V(X_i) = \dfrac{1}{6} \times \dfrac{5}{6} = \dfrac{5}{36}$.
+  **Étape 1 : loi.** $X_i$ vaut $1$ si le lancer donne $6$, avec la probabilité $\dfrac{1}{6}$, et $0$ sinon : $X_i$ suit la loi de Bernoulli de paramètre $\dfrac{1}{6}$.
+
+  **Étape 2 : espérance et variance.**
+
+  $$
+  \begin{aligned}
+  E(X_i) &= p = \frac{1}{6} \\
+  V(X_i) &= p(1 - p) = \frac{1}{6} \times \frac{5}{6} = \frac{5}{36}
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On écrit le compteur comme une somme, puis linéarité de l’espérance (toujours) et additivité des variances (grâce à l’indépendance des lancers).
 
-  $X = X_1 + X_2 + \dots + X_{60}$. Par linéarité, $E(X) = 60 \times \dfrac{1}{6} = 10$. Les lancers étant indépendants, les variables $X_i$ le sont aussi, donc $V(X) = 60 \times \dfrac{5}{36} = \dfrac{25}{3} \approx 8,33$.
+  **Étape 1 : décomposition.** Chaque $6$ obtenu ajoute $1$ au total, donc $X = X_1 + X_2 + \dots + X_{60}$.
+
+  **Étape 2 : espérance.** Par linéarité (toujours vraie) :
+
+  $$
+  E(X) = 60 \times \frac{1}{6} = 10.
+  $$
+
+  **Étape 3 : variance.** Les lancers sont indépendants, donc les $X_i$ aussi. Leurs variances s’ajoutent :
+
+  $$
+  V(X) = 60 \times \frac{5}{36} = \frac{25}{3} \approx 8{,}33.
+  $$
 
   > **3. Démarche.** On reconnaît un schéma de Bernoulli et on compare avec $np$ et $np(1 - p)$.
 
-  $X$ suit $\mathcal{B}\left(60\,;\,\dfrac{1}{6}\right)$ : $np = 10$ et $np(1 - p) = 60 \times \dfrac{1}{6} \times \dfrac{5}{6} = \dfrac{25}{3}$. C’est cohérent. $\sigma(X) = \sqrt{\dfrac{25}{3}} \approx 2,89$.
+  **Étape 1 : loi.** On répète $60$ fois, de façon identique et indépendante, une épreuve de Bernoulli de succès « obtenir $6$ ». $X$ compte les succès : $X$ suit la loi $\mathcal{B}\left(60\,;\,\dfrac{1}{6}\right)$.
+
+  **Étape 2 : formules de la loi binomiale.**
+
+  $$
+  \begin{aligned}
+  np &= 60 \times \frac{1}{6} = 10 \\
+  np(1 - p) &= 10 \times \frac{5}{6} = \frac{25}{3}
+  \end{aligned}
+  $$
+
+  On retrouve les résultats de la question 2.
+
+  **Conclusion.** $\sigma(X) = \sqrt{\dfrac{25}{3}} \approx 2{,}89$.
 
   > **4. Démarche.** $X$ et $Y$ sont indépendantes : on additionne espérances et variances. Puis on interprète $X + Y$ comme un nombre de succès.
 
-  1. $E(Y) = \dfrac{40}{6}$ et $V(Y) = 40 \times \dfrac{5}{36}$, donc $E(X + Y) = \dfrac{100}{6} = \dfrac{50}{3}$ et $V(X + Y) = 100 \times \dfrac{5}{36} = \dfrac{125}{9}$.
-  2. $X + Y$ compte les succès dans $100$ épreuves de Bernoulli identiques et indépendantes de paramètre $\dfrac{1}{6}$ : $X + Y$ suit $\mathcal{B}\left(100\,;\,\dfrac{1}{6}\right)$, d’espérance $\dfrac{100}{6}$ et de variance $100 \times \dfrac{1}{6} \times \dfrac{5}{6}$. C’est cohérent.
+  **4.a.** $Y$ suit la loi $\mathcal{B}\left(40\,;\,\dfrac{1}{6}\right)$, donc $E(Y) = \dfrac{40}{6}$ et $V(Y) = 40 \times \dfrac{5}{36}$. $X$ et $Y$ sont indépendantes :
+
+  $$
+  \begin{aligned}
+  E(X + Y) &= \frac{60}{6} + \frac{40}{6} \\
+  &= \frac{100}{6} \\
+  &= \frac{50}{3} \\
+  V(X + Y) &= (60 + 40) \times \frac{5}{36} \\
+  &= \frac{500}{36} \\
+  &= \frac{125}{9}
+  \end{aligned}
+  $$
+
+  **4.b.** $X + Y$ compte les $6$ obtenus en $100$ lancers identiques et indépendants : $X + Y$ suit la loi $\mathcal{B}\left(100\,;\,\dfrac{1}{6}\right)$. Son espérance est $100 \times \dfrac{1}{6} = \dfrac{50}{3}$, et sa variance est $100 \times \dfrac{1}{6} \times \dfrac{5}{6} = \dfrac{125}{9}$ : c’est cohérent.
 
   **À retenir.** Une variable binomiale est la somme de $n$ variables de Bernoulli indépendantes : c’est ce qui donne $E(X) = np$ et $V(X) = np(1 - p)$. La somme de deux binomiales indépendantes de même paramètre $p$ est encore binomiale.
 ---

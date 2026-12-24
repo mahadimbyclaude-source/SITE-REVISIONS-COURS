@@ -35,24 +35,63 @@ indices:
 correction: |
   > **1. Démarche.** Schéma de Bernoulli sous l’hypothèse, puis formules de l’espérance et de l’écart-type.
 
-  Interroger un client est une épreuve de Bernoulli de succès « satisfait », de probabilité $0,9$ ; elle est répétée $200$ fois de façon identique et indépendante. $X$ suit $\mathcal{B}(200\,;\,0,9)$, avec $E(X) = 180$ et $\sigma(X) = \sqrt{200 \times 0,9 \times 0,1} = \sqrt{18} \approx 4,24$.
+  **Étape 1 : loi.** On interroge un client : le succès est « il est satisfait », de probabilité $0{,}9$ si l’entreprise dit vrai. On répète l’épreuve $200$ fois, de façon identique et indépendante. $X$ suit la loi $\mathcal{B}(200\,;\,0{,}9)$.
+
+  **Étape 2 : espérance et écart-type.**
+
+  $$
+  \begin{aligned}
+  E(X) &= 200 \times 0{,}9 \\
+  &= 180 \\
+  \sigma(X) &= \sqrt{200 \times 0{,}9 \times 0{,}1} \\
+  &= \sqrt{18} \approx 4{,}24
+  \end{aligned}
+  $$
+
+  **Conclusion.** On attend en moyenne $180$ clients satisfaits, avec un écart-type d’environ $4{,}24$.
 
   > **2. Démarche.** Lecture du tableau.
 
-  $P(X \leq 170) \approx 0,0163 \leq 0,025 < P(X \leq 171) \approx 0,0271$, donc $a = 171$. $P(X \leq 187) \approx 0,9680 < 0,975 \leq P(X \leq 188) \approx 0,9832$, donc $b = 188$. L’intervalle de fluctuation est $\interff{171}{188}$.
+  **Entier $a$.** $P(X \leq 170) \approx 0{,}0163$ ne dépasse pas $0{,}025$, mais $P(X \leq 171) \approx 0{,}0271$ le dépasse. Donc $a = 171$.
+
+  **Entier $b$.** $P(X \leq 187) \approx 0{,}9680$ n’atteint pas $0{,}975$, mais $P(X \leq 188) \approx 0{,}9832$ l’atteint. Donc $b = 188$.
+
+  **Conclusion.** L’intervalle de fluctuation au seuil de $95$ % est $\interff{171}{188}$.
 
   > **3. Démarche.** On compare l’observation à l’intervalle.
 
-  $170 \notin \interff{171}{188}$ : on rejette l’hypothèse. L’association peut mettre en doute l’affirmation de l’entreprise, avec un risque d’erreur inférieur à $5$ % (le risque de rejeter l’affirmation alors qu’elle est vraie).
+  **Étape 1 : comparaison.** On a observé $170$ clients satisfaits, et $170$ n’appartient pas à $\interff{171}{188}$.
 
-  > **4. Démarche.** Même méthode avec la loi $\mathcal{B}(50\,;\,0,9)$.
+  **Conclusion.** On rejette l’hypothèse : l’association peut mettre en doute l’affirmation de l’entreprise. Le risque de se tromper, c’est-à-dire de rejeter l’affirmation alors qu’elle est vraie, est inférieur à $5$ %.
 
-  1. $P(Y \leq 40) \approx 0,0245 \leq 0,025 < P(Y \leq 41) \approx 0,0579$, donc $a = 41$ ; $P(Y \leq 48) \approx 0,9662 < 0,975 \leq P(Y \leq 49) \approx 0,9948$, donc $b = 49$. L’intervalle est $\interff{41}{49}$.
-  2. $42 \in \interff{41}{49}$ : la seconde association ne peut pas rejeter l’affirmation de l’entreprise.
+  > **4. Démarche.** Même méthode avec la loi $\mathcal{B}(50\,;\,0{,}9)$.
+
+  **4.a.** On procède comme à la question 2.
+
+  - $P(Y \leq 40) \approx 0{,}0245 \leq 0{,}025$ et $P(Y \leq 41) \approx 0{,}0579 > 0{,}025$, donc $a = 41$.
+  - $P(Y \leq 48) \approx 0{,}9662 < 0{,}975$ et $P(Y \leq 49) \approx 0{,}9948 \geq 0{,}975$, donc $b = 49$.
+
+  L’intervalle de fluctuation de $Y$ est $\interff{41}{49}$.
+
+  **4.b.** $42$ appartient à $\interff{41}{49}$ : la seconde association ne peut pas rejeter l’affirmation de l’entreprise.
 
   > **5. Démarche.** On compare la précision des deux enquêtes à l’aide de l’écart-type de la **proportion** observée $\dfrac{X}{n}$, qui vaut $\dfrac{\sigma(X)}{n} = \sqrt{\dfrac{p(1 - p)}{n}}$.
 
-  Pour $n = 200$, cet écart-type vaut $\sqrt{\dfrac{0,09}{200}} \approx 0,021$ ; pour $n = 50$, il vaut $\sqrt{\dfrac{0,09}{50}} \approx 0,042$, deux fois plus. Avec un petit échantillon, la proportion observée fluctue beaucoup : un écart de $6$ points ($84$ % au lieu de $90$ %) peut s’expliquer par le hasard. Avec un échantillon plus grand, le même écart devient significatif. Plus l’échantillon est grand, plus le test est capable de détecter un écart.
+  **Étape 1 : écart-type de la proportion.** Il vaut $\sqrt{\dfrac{p(1 - p)}{n}}$, avec $p(1 - p) = 0{,}9 \times 0{,}1 = 0{,}09$ :
+
+  $$
+  \begin{aligned}
+  n = 200 &: \quad \sqrt{\frac{0{,}09}{200}} \approx 0{,}021 \\
+  n = 50 &: \quad \sqrt{\frac{0{,}09}{50}} \approx 0{,}042
+  \end{aligned}
+  $$
+
+  **Étape 2 : interprétation.** L’écart observé est de $6$ points ($84$ % au lieu de $90$ %).
+
+  - Avec $50$ clients, il représente moins d’un écart-type et demi : il peut s’expliquer par le hasard.
+  - Avec $200$ clients, il représente presque trois écarts-types : il devient significatif.
+
+  **Conclusion.** Plus l’échantillon est grand, moins la proportion observée fluctue, et plus le test est capable de détecter un écart.
 
   **À retenir.** Pour tester une proportion annoncée $p$, on compare le nombre de succès observé à un intervalle de fluctuation calculé avec $\mathcal{B}(n\,;\,p)$. Une même proportion observée peut être compatible avec l’hypothèse pour un petit échantillon et incompatible pour un grand.
 ---

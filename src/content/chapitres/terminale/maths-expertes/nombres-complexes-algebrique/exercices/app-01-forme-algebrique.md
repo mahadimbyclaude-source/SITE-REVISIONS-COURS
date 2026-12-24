@@ -22,31 +22,83 @@ indices:
 correction: |
   > **1. Démarche.** On lit la forme algébrique $a + \mathrm{i}b$ : la partie réelle est $a$, la partie imaginaire est le **réel** $b$, sans le $\mathrm{i}$.
 
-  $\operatorname{Re}(z_1) = 3$ et $\operatorname{Im}(z_1) = -2$ ; $\operatorname{Re}(z_2) = -1$ et $\operatorname{Im}(z_2) = 4$.
+  | Nombre | Partie réelle | Partie imaginaire |
+  | --- | --- | --- |
+  | $z_1 = 3 - 2\mathrm{i}$ | $\operatorname{Re}(z_1) = 3$ | $\operatorname{Im}(z_1) = -2$ |
+  | $z_2 = -1 + 4\mathrm{i}$ | $\operatorname{Re}(z_2) = -1$ | $\operatorname{Im}(z_2) = 4$ |
+
+  *Attention :* la partie imaginaire de $z_1$ est $-2$, et non $-2\mathrm{i}$.
 
   > **2. Démarche.** Pour une somme, on ajoute les parties réelles entre elles et les parties imaginaires entre elles.
 
-  $z_1 + z_2 = (3 - 1) + \mathrm{i}(-2 + 4) = 2 + 2\mathrm{i}$.
+  **Première somme.**
 
-  $z_1 - 2z_2 = 3 - 2\mathrm{i} + 2 - 8\mathrm{i} = 5 - 10\mathrm{i}$.
+  $$
+  \begin{aligned}
+  z_1 + z_2 &= (3 - 2\mathrm{i}) + (-1 + 4\mathrm{i}) \\
+  &= (3 - 1) + \mathrm{i}(-2 + 4) \\
+  &= 2 + 2\mathrm{i}.
+  \end{aligned}
+  $$
+
+  **Deuxième calcul.** On multiplie d’abord $z_2$ par $-2$ :
+
+  $$
+  \begin{aligned}
+  z_1 - 2z_2 &= 3 - 2\mathrm{i} - 2(-1 + 4\mathrm{i}) \\
+  &= 3 - 2\mathrm{i} + 2 - 8\mathrm{i} \\
+  &= 5 - 10\mathrm{i}.
+  \end{aligned}
+  $$
 
   > **3. Démarche.** On développe le produit terme à terme, puis on remplace $\mathrm{i}^2$ par $-1$ avant de regrouper.
 
+  **Premier produit.**
+
   $$
-  z_1 z_2 = (3 - 2\mathrm{i})(-1 + 4\mathrm{i}) = -3 + 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 = -3 + 14\mathrm{i} + 8 = 5 + 14\mathrm{i}.
+  \begin{aligned}
+  z_1 z_2 &= (3 - 2\mathrm{i})(-1 + 4\mathrm{i}) \\
+  &= -3 + 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 \\
+  &= -3 + 14\mathrm{i} + 8 \\
+  &= 5 + 14\mathrm{i}.
+  \end{aligned}
   $$
 
-  $\mathrm{i}z_1 = 3\mathrm{i} - 2\mathrm{i}^2 = 2 + 3\mathrm{i}$, donc $\mathrm{i}z_1 + z_2 = 2 + 3\mathrm{i} - 1 + 4\mathrm{i} = 1 + 7\mathrm{i}$.
+  À la troisième ligne, on a remplacé $-8\mathrm{i}^2$ par $8$, car $\mathrm{i}^2 = -1$.
+
+  **Deuxième calcul.**
+
+  $$
+  \begin{aligned}
+  \mathrm{i}z_1 + z_2 &= 3\mathrm{i} - 2\mathrm{i}^2 + (-1 + 4\mathrm{i}) \\
+  &= 3\mathrm{i} + 2 - 1 + 4\mathrm{i} \\
+  &= 1 + 7\mathrm{i}.
+  \end{aligned}
+  $$
 
   > **4. Démarche.** On utilise les identités remarquables $(a - b)^2$ et $(a + b)^2$, valables dans $\C$.
 
+  **Carré de $z_1$.** Avec $(a - b)^2 = a^2 - 2ab + b^2$ :
+
   $$
-  z_1^2 = 9 - 12\mathrm{i} + 4\mathrm{i}^2 = 5 - 12\mathrm{i},
-  \qquad
-  z_2^2 = 1 - 8\mathrm{i} + 16\mathrm{i}^2 = -15 - 8\mathrm{i}.
+  \begin{aligned}
+  z_1^2 &= (3 - 2\mathrm{i})^2 \\
+  &= 9 - 12\mathrm{i} + 4\mathrm{i}^2 \\
+  &= 9 - 12\mathrm{i} - 4 \\
+  &= 5 - 12\mathrm{i}.
+  \end{aligned}
   $$
 
-  Conclusion : $z_1 + z_2 = 2 + 2\mathrm{i}$, $z_1 - 2z_2 = 5 - 10\mathrm{i}$, $z_1 z_2 = 5 + 14\mathrm{i}$, $\mathrm{i}z_1 + z_2 = 1 + 7\mathrm{i}$, $z_1^2 = 5 - 12\mathrm{i}$ et $z_2^2 = -15 - 8\mathrm{i}$.
+  **Carré de $z_2$.** Avec $(a + b)^2 = a^2 + 2ab + b^2$ :
+
+  $$
+  \begin{aligned}
+  z_2^2 &= (-1 + 4\mathrm{i})^2 \\
+  &= 1 - 8\mathrm{i} + 16\mathrm{i}^2 \\
+  &= 1 - 8\mathrm{i} - 16 \\
+  &= -15 - 8\mathrm{i}.
+  \end{aligned}
+  $$
 
   **À retenir.** On calcule dans $\C$ comme dans $\R$, avec une seule règle en plus : $\mathrm{i}^2 = -1$. Une forme algébrique se termine toujours par un regroupement « partie réelle $+ \, \mathrm{i} \times$ partie imaginaire ».
 ---

@@ -26,19 +26,53 @@ indices:
     Plus précis : $P_F(D) = \dfrac{P(F \cap D)}{P(F)}$ revient à diviser les effectifs : parmi les filles, combien sont demi-pensionnaires.
 
 correction: |
-  L'élève est choisi au hasard parmi $400$ : on est dans une situation d'équiprobabilité, donc la probabilité d'un événement est l'effectif correspondant divisé par $400$.
+  > **1. Démarche.** L’élève est choisi au hasard : chaque élève a la même chance d’être choisi. La probabilité d’un événement est donc $\dfrac{\text{nombre d’élèves concernés}}{\text{nombre total d’élèves}}$. On lit les effectifs dans le tableau.
 
-  **1.** Il y a $240$ filles, $220$ demi-pensionnaires et $150$ filles demi-pensionnaires. Donc
-
-  $$
-  P(F) = \frac{240}{400} = \frac{3}{5}, \qquad P(D) = \frac{220}{400} = \frac{11}{20}, \qquad P(F \cap D) = \frac{150}{400} = \frac{3}{8}.
-  $$
-
-  **2.** Par définition de la probabilité conditionnelle :
+  - Il y a $240$ filles sur $400$ élèves (total de la ligne « Filles ») :
 
   $$
-  P_F(D) = \frac{P(F \cap D)}{P(F)} = \frac{150}{240} = \frac{5}{8}, \qquad P_D(F) = \frac{P(F \cap D)}{P(D)} = \frac{150}{220} = \frac{15}{22}.
+  P(F) = \frac{240}{400} = \frac{3}{5} = 0{,}6.
   $$
 
-  *Interprétation.* $P_F(D) = \dfrac{5}{8}$ : parmi les filles, $\dfrac{5}{8}$ sont demi-pensionnaires. $P_D(F) = \dfrac{15}{22}$ : parmi les demi-pensionnaires, $\dfrac{15}{22}$ sont des filles. Les deux résultats sont différents : en général, $P_F(D) \neq P_D(F)$.
+  - Il y a $220$ demi-pensionnaires sur $400$ élèves (total de la colonne) :
+
+  $$
+  P(D) = \frac{220}{400} = \frac{11}{20} = 0{,}55.
+  $$
+
+  - $F \cap D$ signifie « fille **et** demi-pensionnaire » : c’est la case à l’intersection, $150$.
+
+  $$
+  P(F \cap D) = \frac{150}{400} = \frac{3}{8} = 0{,}375.
+  $$
+
+  > **2. Démarche.** $P_F(D)$ se lit « probabilité de $D$ **sachant** $F$ » : on se limite aux filles. On utilise la définition $P_F(D) = \dfrac{P(F \cap D)}{P(F)}$. Pour $P_D(F)$, on se limite aux demi-pensionnaires.
+
+  **Étape 1 : $P_F(D)$.**
+
+  $$
+  \begin{aligned}
+  P_F(D) &= \frac{P(F \cap D)}{P(F)} \\
+  &= \frac{\frac{150}{400}}{\frac{240}{400}} \\
+  &= \frac{150}{240} \\
+  &= \frac{5}{8}.
+  \end{aligned}
+  $$
+
+  *Interprétation :* parmi les **filles**, $\dfrac{5}{8}$ sont demi-pensionnaires, soit $62{,}5\ \%$.
+
+  **Étape 2 : $P_D(F)$.**
+
+  $$
+  \begin{aligned}
+  P_D(F) &= \frac{P(F \cap D)}{P(D)} \\
+  &= \frac{\frac{150}{400}}{\frac{220}{400}} \\
+  &= \frac{150}{220} \\
+  &= \frac{15}{22}.
+  \end{aligned}
+  $$
+
+  *Interprétation :* parmi les **demi-pensionnaires**, $\dfrac{15}{22}$ sont des filles, soit environ $68\ \%$.
+
+  **À retenir.** $P_F(D)$ et $P_D(F)$ ont le même numérateur, mais pas le même dénominateur : ce sont deux probabilités différentes. Le mot « parmi » de l’énoncé indique toujours l’événement qui est en indice.
 ---

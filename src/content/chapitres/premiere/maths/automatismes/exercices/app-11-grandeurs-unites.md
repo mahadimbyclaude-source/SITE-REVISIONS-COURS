@@ -18,19 +18,47 @@ indices:
     Plus précis : $V = \pi R^2 h$. Pour l’échelle, multiplie la distance sur la carte par $25\,000$ puis convertis.
 
 correction: |
-  **1.** On a $1\ \text{km} = 1000\ \text{m}$ et $1\ \text{h} = 3600\ \text{s}$, donc
+  > **1. Démarche.** On convertit séparément la distance et la durée : $1$ km $= 1\,000$ m et $1$ h $= 3\,600$ s.
+
+  Rouler à $90$ km/h, c’est parcourir $90$ km $= 90\,000$ m en $1$ h $= 3\,600$ s. En une seconde, on parcourt donc
 
   $$
-  90\ \text{km/h} = \frac{90 \times 1000}{3600}\ \text{m/s} = 25\ \text{m/s}.
+  \frac{90\,000}{3\,600} = \frac{900}{36} = 25~\text{m}.
   $$
 
-  **2.** La consommation est proportionnelle à la distance : $6{,}5$ L pour $100$ km. Pour $280$ km, c'est $\dfrac{280}{100} = 2{,}8$ fois plus, soit $2{,}8 \times 6{,}5 = 18{,}2$ L.
+  **Conclusion.** $90$ km/h $= 25$ m/s. *Astuce :* pour passer des km/h aux m/s, on divise par $3{,}6$.
 
-  **3.** À l'échelle $\dfrac{1}{25\,000}$, une longueur réelle est $25\,000$ fois plus grande que sur la carte : $4 \times 25\,000 = 100\,000$ cm. Comme $100\,000$ cm $= 1000$ m $= 1$ km, la distance réelle est de **1 km**.
+  > **2. Démarche.** La consommation est proportionnelle à la distance. On cherche par combien la distance est multipliée, et on multiplie la consommation par le même nombre.
 
-  **4.** Le volume d'un cylindre est $V = \pi R^2 h$ :
+  Pour passer de $100$ km à $280$ km, on multiplie par $\dfrac{280}{100} = 2{,}8$. La consommation est donc
 
   $$
-  V = \pi \times 3^2 \times 10 = 90\pi\ \text{cm}^3.
+  6{,}5 \times 2{,}8 = 18{,}2.
   $$
+
+  **Conclusion.** La voiture consomme $18{,}2$ L pour $280$ km. *Calcul mental :* $6{,}5 \times 2{,}8 = 6{,}5 \times 3 - 6{,}5 \times 0{,}2 = 19{,}5 - 1{,}3$.
+
+  > **3. Démarche.** Une échelle de $\dfrac{1}{25\,000}$ signifie que $1$ cm sur la carte représente $25\,000$ cm en réalité. On calcule en centimètres, puis on convertit.
+
+  $$
+  4 \times 25\,000 = 100\,000~\text{cm}.
+  $$
+
+  Or $1$ km $= 1\,000$ m $= 100\,000$ cm.
+
+  **Conclusion.** La distance réelle est de $1$ km.
+
+  > **4. Démarche.** Le volume d’un cylindre est l’aire de sa base (un disque) multipliée par sa hauteur : $V = \pi R^2 h$. « Valeur exacte » signifie que l’on garde $\pi$ dans la réponse.
+
+  $$
+  \begin{aligned}
+  V &= \pi \times 3^2 \times 10 \\
+  &= \pi \times 9 \times 10 \\
+  &= 90\pi.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le volume est de $90\pi~\text{cm}^3$, soit environ $283~\text{cm}^3$.
+
+  **À retenir.** Dans un problème de grandeurs, on écrit les unités à chaque étape et on vérifie que le résultat est vraisemblable : par exemple, une voiture qui roule à $25$ m/s parcourt bien une centaine de mètres en $4$ secondes.
 ---

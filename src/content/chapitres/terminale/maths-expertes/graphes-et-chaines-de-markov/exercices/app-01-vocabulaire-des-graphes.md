@@ -25,29 +25,39 @@ indices:
 correction: |
   > **1. Démarche.** On compte les sommets, puis, pour chaque sommet, les arêtes qui le contiennent.
 
-  $G$ est d’ordre $6$. Les degrés sont :
+  **Étape 1 : ordre.** $G$ a $6$ sommets : il est d’ordre $6$.
+
+  **Étape 2 : degrés.** Pour chaque sommet, on compte les arêtes qui le contiennent. Par exemple, $2$ appartient à $\{1, 2\}$, $\{2, 3\}$ et $\{2, 4\}$ : son degré est $3$.
 
   | Sommet | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
   | --- | --- | --- | --- | --- | --- | --- |
   | Degré | $2$ | $3$ | $3$ | $3$ | $2$ | $1$ |
 
-  La somme des degrés vaut $14 = 2 \times 7$, le double du nombre d’arêtes.
+  **Étape 3 : somme des degrés.** $2 + 3 + 3 + 3 + 2 + 1 = 14 = 2 \times 7$.
+
+  **Conclusion.** La somme des degrés est bien le double du nombre d’arêtes.
 
   > **2. Démarche.** On cherche deux sommets non adjacents, puis on vérifie que tous les sommets sont reliés.
 
-  $G$ n’est pas complet : par exemple, $1$ et $6$ ne sont pas adjacents.
+  **Étape 1 : complet ?** Dans un graphe complet, deux sommets distincts sont toujours adjacents. Or $1$ et $6$ ne le sont pas : $G$ n’est pas complet.
 
-  Il est connexe : la chaîne $1 - 2 - 4 - 5 - 6$ passe par $1$, $2$, $4$, $5$, $6$, et $3$ est adjacent à $1$. Deux sommets quelconques sont donc reliés par une chaîne (en passant par cette chaîne).
+  **Étape 2 : connexe ?** La chaîne $1 - 2 - 4 - 5 - 6$ passe par cinq sommets, et le sixième, $3$, est adjacent à $1$. Deux sommets quelconques sont donc reliés par une chaîne.
+
+  **Conclusion.** $G$ est connexe, mais il n’est pas complet.
 
   > **3. Démarche.** On suit les arêtes.
 
-  $1 - 3 - 4 - 5 - 6$ est une chaîne de longueur $4$ (quatre arêtes) de $1$ à $6$. Et $1 - 2 - 4 - 3 - 1$ est un cycle de longueur $4$ : ses arêtes $\{1, 2\}$, $\{2, 4\}$, $\{4, 3\}$, $\{3, 1\}$ sont distinctes.
+  **Chaîne.** $1 - 3 - 4 - 5 - 6$ utilise les arêtes $\{1, 3\}$, $\{3, 4\}$, $\{4, 5\}$ et $\{5, 6\}$ : c’est une chaîne de longueur $4$ de $1$ à $6$.
+
+  **Cycle.** $1 - 2 - 4 - 3 - 1$ utilise les arêtes $\{1, 2\}$, $\{2, 4\}$, $\{4, 3\}$ et $\{3, 1\}$. Elles sont distinctes, et le départ est aussi l’arrivée : c’est un cycle de longueur $4$.
 
   > **4. Démarche.** On compare au nombre d’arêtes d’un graphe complet d’ordre $6$.
 
-  Un graphe complet d’ordre $6$ a $\dfrac{6 \times 5}{2} = 15$ arêtes. Il faudrait en ajouter $15 - 7 = 8$.
+  **Étape 1 : graphe complet d’ordre $6$.** Il a $\dfrac{6 \times 5}{2} = 15$ arêtes.
 
-  Conclusion : $G$ est d’ordre $6$, de degrés $2, 3, 3, 3, 2, 1$, connexe mais pas complet ; il lui manque $8$ arêtes pour l’être.
+  **Étape 2 : différence.** $G$ a $7$ arêtes, et $15 - 7 = 8$.
+
+  **Conclusion.** Il faudrait ajouter $8$ arêtes.
 
   **À retenir.** La somme des degrés vaut le double du nombre d’arêtes ; c’est un contrôle rapide quand on compte des degrés.
 ---

@@ -22,31 +22,64 @@ indices:
     Pour la question 3, remplace $\sin^2 x$ par $1 - \cos^2 x$ pour obtenir une équation en $\cos x$ seulement.
 
 correction: |
-  **1.** On pose $X = \cos x$, avec $X \in \interff{-1}{1}$. L'équation devient $2X^2 - X - 1 = 0$. Son discriminant est $\Delta = 1 + 8 = 9$, d'où les racines
+  > **1. Démarche.** L’équation contient $\cos^2 x$ et $\cos x$ : on pose $X = \cos x$ pour obtenir une équation du second degré. On n’oublie pas que $-1 \leq X \leq 1$, puis on revient à $x$.
+
+  **Étape 1 : équation en $X$.** $2X^2 - X - 1 = 0$, avec $\Delta = (-1)^2 - 4 \times 2 \times (-1) = 1 + 8 = 9$ et $\sqrt{\Delta} = 3$. Donc
 
   $$
-  X_1 = \frac{1 - 3}{4} = -\frac{1}{2} \qquad\text{et}\qquad X_2 = \frac{1 + 3}{4} = 1,
+  \begin{aligned}
+  X_1 &= \frac{1 - 3}{2 \times 2} = -\frac{1}{2} \\
+  X_2 &= \frac{1 + 3}{2 \times 2} = 1
+  \end{aligned}
   $$
 
-  toutes deux dans $\interff{-1}{1}$. On revient à $x$ sur $\interof{-\pi}{\pi}$ :
+  Ces deux valeurs sont dans $\interff{-1}{1}$ : elles sont possibles.
+
+  **Étape 2 : retour à $x$, sur $\interof{-\pi}{\pi}$.**
 
   - $\cos x = 1$ donne $x = 0$ ;
-  - $\cos x = -\dfrac{1}{2}$ donne $x = \dfrac{2\pi}{3}$ ou $x = -\dfrac{2\pi}{3}$.
+  - $\cos x = -\dfrac{1}{2} = \cos\dfrac{2\pi}{3}$ donne $x = \dfrac{2\pi}{3}$ ou $x = -\dfrac{2\pi}{3}$.
 
-  $S = \left\{-\dfrac{2\pi}{3}\,;\,0\,;\,\dfrac{2\pi}{3}\right\}$.
+  **Conclusion.** $S = \left\{-\dfrac{2\pi}{3}\,;\,0\,;\,\dfrac{2\pi}{3}\right\}$.
 
-  **2.** On pose $X = \sin x$. L'inéquation devient $2X^2 + X - 1 \leq 0$. On factorise : $2X^2 + X - 1 = (2X - 1)(X + 1)$, trinôme de coefficient dominant positif et de racines $-1$ et $\dfrac{1}{2}$. Il est négatif ou nul entre ses racines : $-1 \leq X \leq \dfrac{1}{2}$. Comme $\sin x \geq -1$ pour tout $x$, la condition équivaut à $\sin x \leq \dfrac{1}{2}$.
+  > **2. Démarche.** On pose $X = \sin x$, on étudie le signe du trinôme en $X$, puis on traduit la condition sur $X$ en une condition sur $x$ avec le cercle.
 
-  Sur $\interff{0}{2\pi}$, on a $\sin x \leq \dfrac{1}{2}$ pour
+  **Étape 1 : racines du trinôme.** Pour $2X^2 + X - 1$, $\Delta = 1^2 - 4 \times 2 \times (-1) = 9$, donc les racines sont
 
   $$
-  x \in \left[0\,;\,\frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}\,;\,2\pi\right].
+  \begin{aligned}
+  X_1 &= \frac{-1 - 3}{4} = -1 \\
+  X_2 &= \frac{-1 + 3}{4} = \frac{1}{2}
+  \end{aligned}
   $$
 
-  **3.** Comme $\sin^2 x = 1 - \cos^2 x$, l'équation s'écrit $2(1 - \cos^2 x) - \cos x - 1 = 0$, soit $-2\cos^2 x - \cos x + 1 = 0$, c'est-à-dire $2\cos^2 x + \cos x - 1 = 0$. Avec $X = \cos x$ : $(2X - 1)(X + 1) = 0$, donc $X = \dfrac{1}{2}$ ou $X = -1$. Sur $\interfo{0}{2\pi}$ :
+  **Étape 2 : condition sur $X$.** Le coefficient de $X^2$ est positif : le trinôme est négatif ou nul entre ses racines, donc pour $-1 \leq X \leq \dfrac{1}{2}$.
 
-  - $\cos x = \dfrac{1}{2}$ donne $x = \dfrac{\pi}{3}$ ou $x = \dfrac{5\pi}{3}$ ;
-  - $\cos x = -1$ donne $x = \pi$.
+  **Étape 3 : retour à $x$.** La condition $-1 \leq \sin x$ est toujours vraie. Il reste $\sin x \leq \dfrac{1}{2}$. Sur $\interff{0}{2\pi}$, $\sin x = \dfrac{1}{2}$ pour $x = \dfrac{\pi}{6}$ et $x = \dfrac{5\pi}{6}$. Entre ces deux valeurs, le point est au-dessus de la droite $y = \dfrac{1}{2}$ : on garde donc le reste du cercle.
 
-  $S = \left\{\dfrac{\pi}{3}\,;\,\pi\,;\,\dfrac{5\pi}{3}\right\}$.
+  **Conclusion.** $S = \interff{0}{\dfrac{\pi}{6}} \cup \interff{\dfrac{5\pi}{6}}{2\pi}$.
+
+  > **3. Démarche.** L’équation mélange sinus et cosinus. On remplace $\sin^2 x$ par $1 - \cos^2 x$ pour n’avoir plus que des cosinus.
+
+  **Étape 1 : tout en cosinus.**
+
+  $$
+  \begin{aligned}
+  & 2\sin^2 x - \cos x - 1 = 0 \\
+  \iff\ & 2(1 - \cos^2 x) - \cos x - 1 = 0 \\
+  \iff\ & -2\cos^2 x - \cos x + 1 = 0 \\
+  \iff\ & 2\cos^2 x + \cos x - 1 = 0.
+  \end{aligned}
+  $$
+
+  **Étape 2 : équation en $X = \cos x$.** On retrouve le trinôme $2X^2 + X - 1$ de la question 2, dont les racines sont $-1$ et $\dfrac{1}{2}$.
+
+  **Étape 3 : retour à $x$, sur $\interfo{0}{2\pi}$.**
+
+  - $\cos x = -1$ donne $x = \pi$ ;
+  - $\cos x = \dfrac{1}{2} = \cos\dfrac{\pi}{3}$ donne $x = \dfrac{\pi}{3}$ ou, à $2\pi$ près, $x = -\dfrac{\pi}{3}$, c’est-à-dire $x = -\dfrac{\pi}{3} + 2\pi = \dfrac{5\pi}{3}$.
+
+  **Conclusion.** $S = \left\{\dfrac{\pi}{3}\,;\,\pi\,;\,\dfrac{5\pi}{3}\right\}$.
+
+  **À retenir.** Quand on pose $X = \cos x$ ou $X = \sin x$, les valeurs de $X$ en dehors de $\interff{-1}{1}$ sont à rejeter. S’il y a du sinus et du cosinus, on remplace celui qui est **au carré** avec $\cos^2 x + \sin^2 x = 1$.
 ---

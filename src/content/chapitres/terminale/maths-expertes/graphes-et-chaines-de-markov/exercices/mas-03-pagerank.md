@@ -49,14 +49,14 @@ correction: |
 
   > **2. Démarche.** On écrit $\pi P = \pi$ coordonnée par coordonnée, on exprime tout en fonction de $\pi_1$, puis on normalise.
 
-  $\pi P = \pi$ s’écrit $\pi_3 = \pi_1$, $\frac{1}{2}\pi_1 = \pi_2$ et $\frac{1}{2}\pi_1 + \pi_2 = \pi_3$ (cette dernière est alors automatiquement vérifiée). Avec la condition de somme :
+  **Étape 1 : résoudre le système.** $\pi P = \pi$ s’écrit $\pi_3 = \pi_1$, $\frac{1}{2}\pi_1 = \pi_2$ et $\frac{1}{2}\pi_1 + \pi_2 = \pi_3$ (cette dernière est alors automatiquement vérifiée). Avec la condition de somme :
 
   $$
-  \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \pi_1 + \pi_2 + \pi_3 = 1 \end{cases}
-  \iff
-  \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \dfrac{5}{2}\pi_1 = 1 \end{cases}
-  \iff
-  \begin{cases} \pi_1 = \dfrac{2}{5} \\[4pt] \pi_2 = \dfrac{1}{5} \\[4pt] \pi_3 = \dfrac{2}{5} \end{cases}
+  \begin{aligned}
+  & \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \pi_1 + \pi_2 + \pi_3 = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} \pi_3 = \pi_1 \\[4pt] \pi_2 = \dfrac{1}{2}\pi_1 \\[4pt] \dfrac{5}{2}\pi_1 = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} \pi_1 = \dfrac{2}{5} \\[4pt] \pi_2 = \dfrac{1}{5} \\[4pt] \pi_3 = \dfrac{2}{5} \end{cases}
+  \end{aligned}
   $$
 
   Donc :
@@ -65,7 +65,7 @@ correction: |
   \pi = \begin{pmatrix} \frac{2}{5} & \frac{1}{5} & \frac{2}{5} \end{pmatrix}.
   $$
 
-  Les pages $1$ et $3$ sont ex æquo, devant la page $2$.
+  **Conclusion.** Les pages $1$ et $3$ sont ex æquo, devant la page $2$.
 
   > **3. Démarche.** On regarde ce que devient l’internaute s’il arrive sur une telle page.
 
@@ -73,7 +73,26 @@ correction: |
 
   > **4. Démarche.** Formule des probabilités totales selon que l’internaute clique ou se téléporte.
 
-  Depuis la page $i$, l’internaute va en page $j$ avec probabilité $0{,}8\,p_{ij} + 0{,}2 \times \frac{1}{3}$ : il clique (probabilité $0{,}8$) et suit le lien vers $j$, ou il se téléporte (probabilité $0{,}2$) et tombe sur $j$ (probabilité $\frac{1}{3}$). Donc $G = 0{,}8\,P + \frac{0{,}2}{3}J$, avec $\frac{0{,}2}{3} = \frac{1}{15}$ et $0{,}8 = \frac{12}{15}$ :
+  **Étape 1 : probabilité d’aller de $i$ en $j$.** L’internaute peut aller de la page $i$ à la page $j$ de deux façons :
+
+  - il clique (probabilité $0{,}8$) et suit le lien vers $j$ (probabilité $p_{ij}$) ;
+  - il se téléporte (probabilité $0{,}2$) et tombe sur $j$ (probabilité $\dfrac{1}{3}$).
+
+  D’après la formule des probabilités totales, cette probabilité vaut $0{,}8\,p_{ij} + 0{,}2 \times \dfrac{1}{3}$.
+
+  **Étape 2 : écriture matricielle.** Comme $\dfrac{0{,}2}{3} = \dfrac{1}{15}$ :
+
+  $$
+  G = 0{,}8\,P + \frac{1}{15}J.
+  $$
+
+  **Étape 3 : coefficients.** On écrit $0{,}8 = \dfrac{12}{15}$. Un coefficient $0$, $\dfrac{1}{2}$ ou $1$ de $P$ donne donc, dans $G$ :
+
+  - $0 + \dfrac{1}{15} = \dfrac{1}{15}$ ;
+  - $\dfrac{6}{15} + \dfrac{1}{15} = \dfrac{7}{15}$ ;
+  - $\dfrac{12}{15} + \dfrac{1}{15} = \dfrac{13}{15}$.
+
+  **Conclusion.**
 
   $$
   G = \begin{pmatrix} \frac{1}{15} & \frac{7}{15} & \frac{7}{15} \\ \frac{1}{15} & \frac{1}{15} & \frac{13}{15} \\ \frac{13}{15} & \frac{1}{15} & \frac{1}{15} \end{pmatrix}.
@@ -85,13 +104,33 @@ correction: |
 
   > **6. Démarche.** On écrit les trois équations, on exprime $p_2$ puis $p_3$ en fonction de $p_1$, et on reporte dans la première.
 
-  $pP = \begin{pmatrix} p_3 & \frac{1}{2}p_1 & \frac{1}{2}p_1 + p_2 \end{pmatrix}$. L’équation de la question 5 donne :
+  **Étape 1 : le système.** On a $pP = \begin{pmatrix} p_3 & \frac{1}{2}p_1 & \frac{1}{2}p_1 + p_2 \end{pmatrix}$. L’équation de la question 5 donne
 
   $$
   \begin{cases} p_1 = 0{,}8\,p_3 + \frac{1}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}4\,p_1 + 0{,}8\,p_2 + \frac{1}{15} \end{cases}
   $$
 
-  En reportant $p_2$ dans la troisième équation : $p_3 = 0{,}4\,p_1 + 0{,}32\,p_1 + \frac{0{,}8}{15} + \frac{1}{15} = 0{,}72\,p_1 + 0{,}12$. Puis, en reportant $p_3$ dans la première : $p_1 = 0{,}8(0{,}72\,p_1 + 0{,}12) + \frac{1}{15} = 0{,}576\,p_1 + 0{,}096 + \frac{1}{15}$, soit $0{,}424\,p_1 = \frac{1{,}44 + 1}{15} = \frac{2{,}44}{15}$. Le système équivaut donc à
+  **Étape 2 : $p_3$ en fonction de $p_1$.** On reporte $p_2$ dans la troisième équation :
+
+  $$
+  \begin{aligned}
+  p_3 &= 0{,}4\,p_1 + 0{,}8\left(0{,}4\,p_1 + \frac{1}{15}\right) + \frac{1}{15} \\
+  &= 0{,}72\,p_1 + \frac{1{,}8}{15} \\
+  &= 0{,}72\,p_1 + 0{,}12.
+  \end{aligned}
+  $$
+
+  **Étape 3 : équation en $p_1$.** On reporte $p_3$ dans la première équation :
+
+  $$
+  \begin{aligned}
+  & p_1 = 0{,}8(0{,}72\,p_1 + 0{,}12) + \frac{1}{15} \\
+  \iff\ & p_1 = 0{,}576\,p_1 + 0{,}096 + \frac{1}{15} \\
+  \iff\ & 0{,}424\,p_1 = \frac{2{,}44}{15}.
+  \end{aligned}
+  $$
+
+  **Étape 4 : résolution.** Le système équivaut à
 
   $$
   \begin{cases} 0{,}424\,p_1 = \frac{2{,}44}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}72\,p_1 + 0{,}12 \end{cases}
@@ -99,39 +138,68 @@ correction: |
   \begin{cases} p_1 = \frac{61}{159} \\[4pt] p_2 = \frac{35}{159} \\[4pt] p_3 = \frac{63}{159} \end{cases}
   $$
 
-  En effet, $p_1 = \frac{2{,}44}{6{,}36} = \frac{61}{159}$, puis $p_2 = \frac{2}{5} \times \frac{61}{159} + \frac{1}{15} = \frac{122 + 53}{795} = \frac{35}{159}$ et $p_3 = 0{,}72 \times \frac{61}{159} + 0{,}12 = \frac{43{,}92 + 19{,}08}{159} = \frac{63}{159}$. Ces nombres sont positifs et de somme $1$. La distribution invariante est
+  Détail des calculs :
+
+  - $p_1 = \dfrac{2{,}44}{6{,}36} = \dfrac{61}{159}$ ;
+  - $p_2 = \dfrac{2}{5} \times \dfrac{61}{159} + \dfrac{1}{15} = \dfrac{122 + 53}{795} = \dfrac{35}{159}$ ;
+  - $p_3 = 0{,}72 \times \dfrac{61}{159} + 0{,}12 = \dfrac{43{,}92 + 19{,}08}{159} = \dfrac{63}{159}$.
+
+  *Vérification :* ces nombres sont positifs, et $61 + 35 + 63 = 159$, donc leur somme vaut $1$.
+
+  **Conclusion.** La distribution invariante est
 
   $$
   \begin{pmatrix} \frac{61}{159} & \frac{35}{159} & \frac{63}{159} \end{pmatrix} \approx \begin{pmatrix} 0{,}384 & 0{,}220 & 0{,}396 \end{pmatrix}.
   $$
 
-  Classement : page $3$, puis page $1$, puis page $2$. La téléportation départage les pages $1$ et $3$ : la page $3$ reçoit tout le « vote » de la page $2$ et la moitié de celui de la page $1$.
+  Le classement est : page $3$, puis page $1$, puis page $2$. La téléportation départage les pages $1$ et $3$ : la page $3$ reçoit tout le « vote » de la page $2$ et la moitié de celui de la page $1$.
 
   > **7. Démarche.** On interprète la limite de $\pi_n$ comme une proportion de temps.
 
-  Après un grand nombre d’étapes, la probabilité que l’internaute soit sur la page $3$ est proche de $0{,}396$, quelle que soit la page de départ : à long terme, il passe environ $39{,}6$ % de son temps sur la page $3$, $38{,}4$ % sur la page $1$ et $22{,}0$ % sur la page $2$. Ce score mesure la « popularité » d’une page : une page est bien classée si des pages bien classées pointent vers elle.
+  **Étape 1 : ce que dit la limite.** Après un grand nombre d’étapes, la probabilité que l’internaute soit sur une page donnée est proche de la coordonnée correspondante de la distribution invariante, quelle que soit la page de départ.
+
+  **Étape 2 : proportion de temps.** À long terme, il passe donc environ :
+
+  - $39{,}6\,\%$ de son temps sur la page $3$ ;
+  - $38{,}4\,\%$ sur la page $1$ ;
+  - $22{,}0\,\%$ sur la page $2$.
+
+  **Conclusion.** Ce score mesure la « popularité » d’une page : une page est bien classée si des pages bien classées pointent vers elle.
 
   > **8. Démarche.** On écrit $P'$, puis on reprend la méthode de la question 6.
 
-  La page $2$ a maintenant deux liens :
+  **Étape 1 : nouvelle matrice.** La page $2$ a maintenant deux liens :
 
   $$
   P' = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & 0 & \frac{1}{2} \\ 1 & 0 & 0 \end{pmatrix}.
   $$
 
-  Les équations deviennent
+  **Étape 2 : nouveau système.**
 
   $$
   \begin{cases} p_1 = 0{,}4\,p_2 + 0{,}8\,p_3 + \frac{1}{15} \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}4\,p_1 + 0{,}4\,p_2 + \frac{1}{15} \end{cases}
   $$
 
-  Avec $p_2 = 0{,}4\,p_1 + \frac{1}{15}$, la troisième donne $p_3 = 0{,}56\,p_1 + \frac{1{,}4}{15}$. La première donne alors
+  **Étape 3 : $p_3$ en fonction de $p_1$.** On reporte $p_2$ dans la troisième équation :
 
   $$
-  p_1 = 0{,}16\,p_1 + \frac{0{,}4}{15} + 0{,}448\,p_1 + \frac{1{,}12}{15} + \frac{1}{15}, \qquad \text{soit} \qquad 0{,}392\,p_1 = \frac{2{,}52}{15} = 0{,}168.
+  \begin{aligned}
+  p_3 &= 0{,}4\,p_1 + 0{,}4\left(0{,}4\,p_1 + \frac{1}{15}\right) + \frac{1}{15} \\
+  &= 0{,}56\,p_1 + \frac{1{,}4}{15}.
+  \end{aligned}
   $$
 
-  Le système équivaut donc à
+  **Étape 4 : équation en $p_1$.** On reporte $p_2$ et $p_3$ dans la première équation :
+
+  $$
+  \begin{aligned}
+  & p_1 = 0{,}16\,p_1 + \frac{0{,}4}{15} + 0{,}448\,p_1 + \frac{1{,}12}{15} + \frac{1}{15} \\
+  \iff\ & 0{,}392\,p_1 = \frac{2{,}52}{15} \\
+  \iff\ & 0{,}392\,p_1 = 0{,}168.
+  \end{aligned}
+  $$
+
+  **Étape 5 : résolution.** Le système équivaut à
 
   $$
   \begin{cases} 0{,}392\,p_1 = 0{,}168 \\[4pt] p_2 = 0{,}4\,p_1 + \frac{1}{15} \\[4pt] p_3 = 0{,}56\,p_1 + \frac{1{,}4}{15} \end{cases}
@@ -139,13 +207,21 @@ correction: |
   \begin{cases} p_1 = \frac{3}{7} \\[4pt] p_2 = \frac{5}{21} \\[4pt] p_3 = \frac{1}{3} \end{cases}
   $$
 
-  car $p_1 = \frac{0{,}168}{0{,}392} = \frac{3}{7}$, $p_2 = \frac{2}{5} \times \frac{3}{7} + \frac{1}{15} = \frac{18 + 7}{105} = \frac{5}{21}$, et $p_3 = 0{,}56 \times \frac{3}{7} + \frac{1{,}4}{15} = \frac{3{,}6 + 1{,}4}{15} = \frac{1}{3}$ (on retrouve bien $p_1 + p_2 + p_3 = 1$).
+  Détail des calculs :
+
+  - $p_1 = \dfrac{0{,}168}{0{,}392} = \dfrac{3}{7}$ ;
+  - $p_2 = \dfrac{2}{5} \times \dfrac{3}{7} + \dfrac{1}{15} = \dfrac{18 + 7}{105} = \dfrac{5}{21}$ ;
+  - $p_3 = 0{,}56 \times \dfrac{3}{7} + \dfrac{1{,}4}{15} = \dfrac{3{,}6 + 1{,}4}{15} = \dfrac{1}{3}$.
+
+  *Vérification :* $\dfrac{3}{7} + \dfrac{5}{21} + \dfrac{1}{3} = \dfrac{9 + 5 + 7}{21} = 1$.
+
+  **Conclusion.** La nouvelle distribution invariante est
 
   $$
   \begin{pmatrix} \frac{3}{7} & \frac{5}{21} & \frac{1}{3} \end{pmatrix} \approx \begin{pmatrix} 0{,}429 & 0{,}238 & 0{,}333 \end{pmatrix}.
   $$
 
-  La page $1$ passe en tête, la page $3$ recule à la deuxième place. Surprise : la page $2$ améliore aussi son propre score (de $0{,}220$ à $0{,}238$), car le lien qu’elle donne à la page $1$ lui revient en partie, la page $1$ pointant vers elle.
+  La page $1$ passe en tête, et la page $3$ recule à la deuxième place. Surprise : la page $2$ améliore aussi son propre score (de $0{,}220$ à $0{,}238$). Le lien qu’elle donne à la page $1$ lui revient en partie, car la page $1$ pointe vers elle.
 
   **À retenir.** Le score d’une page est la probabilité invariante d’une chaîne de Markov : on la trouve en résolvant $\pi G = \pi$ avec la somme des coefficients égale à $1$. Ajouter une petite probabilité de « téléportation » rend tous les coefficients strictement positifs, ce qui garantit l’unicité de la distribution invariante et la convergence.
 ---

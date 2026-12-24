@@ -16,15 +16,55 @@ indices:
     De $u_5$ à $u_{15}$, il y a $15 - 5 + 1$ termes. Pour $T$, observe que $1024 = 2^{10}$ et factorise par $2$.
 
 correction: |
-  **1.** La somme $S$ va de $u_5$ à $u_{15}$ : elle comporte $15 - 5 + 1 = 11$ termes. La suite $(u_n)$ est arithmétique de raison $3$, avec $u_5 = 3 \times 5 + 1 = 16$ et $u_{15} = 3 \times 15 + 1 = 46$. Donc
+  > **1. Démarche.** $(u_n)$ est arithmétique, car $u_n = 3n + 1$ est de la forme $u_0 + nr$, avec $r = 3$. On applique la formule « nombre de termes $\times$ moyenne du premier et du dernier », en comptant bien à partir de $u_5$.
+
+  **Étape 1 : nombre de termes.** De $u_5$ à $u_{15}$, il y a $15 - 5 + 1 = 11$ termes.
+
+  **Étape 2 : premier et dernier termes de la somme.**
 
   $$
-  S = 11 \times \frac{u_5 + u_{15}}{2} = 11 \times \frac{16 + 46}{2} = 11 \times 31 = 341.
+  u_5 = 3 \times 5 + 1 = 16,
   $$
 
-  **2.** On a $2 = 2^1$, $4 = 2^2$, $\ldots$, $1024 = 2^{10}$. On factorise par $2$ pour se ramener à une somme de puissances commençant à $2^0$ :
+  $$
+  u_{15} = 3 \times 15 + 1 = 46.
+  $$
+
+  **Étape 3 : somme.**
 
   $$
-  T = 2\,(1 + 2 + 4 + \cdots + 2^9) = 2 \times \frac{1 - 2^{10}}{1 - 2} = 2 \times 1023 = 2046.
+  \begin{aligned}
+  S &= 11 \times \frac{u_5 + u_{15}}{2} \\
+  &= 11 \times \frac{16 + 46}{2} \\
+  &= 11 \times 31 \\
+  &= 341.
+  \end{aligned}
   $$
+
+  **Conclusion.** $S = 341$.
+
+  > **2. Démarche.** Les termes sont des puissances de $2$, mais la somme commence à $2$ et non à $1$. On factorise par $2$ pour se ramener à la formule du cours, qui commence à $q^0 = 1$.
+
+  **Étape 1 : on reconnaît les puissances.** $2 = 2^1$, $4 = 2^2$, $8 = 2^3$, …, $1\,024 = 2^{10}$.
+
+  **Étape 2 : on factorise par $2$.** Chaque exposant diminue de $1$ :
+
+  $$
+  T = 2 \times (1 + 2 + 2^2 + \cdots + 2^9).
+  $$
+
+  **Étape 3 : on applique la formule** avec $q = 2$ et $n = 9$ :
+
+  $$
+  \begin{aligned}
+  T &= 2 \times \frac{1 - 2^{10}}{1 - 2} \\
+  &= 2 \times \frac{1 - 1\,024}{-1} \\
+  &= 2 \times 1\,023 \\
+  &= 2\,046.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $T = 2\,046$.
+
+  **À retenir.** Quand une somme géométrique ne commence pas à $1$, on met son premier terme en facteur. On peut aussi retenir la formule générale : $\text{premier terme} \times \dfrac{1 - q^{\text{nombre de termes}}}{1 - q}$.
 ---

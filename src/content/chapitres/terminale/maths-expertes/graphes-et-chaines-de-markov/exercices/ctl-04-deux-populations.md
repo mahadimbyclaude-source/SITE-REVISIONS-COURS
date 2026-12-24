@@ -45,59 +45,172 @@ correction: |
 
   > **1. Démarche.** On lit les coefficients sur les relations de récurrence.
 
+  **Étape 1 : matrices.** On lit les coefficients dans les relations de récurrence :
+
   $$
-  A = \begin{pmatrix} 0,6 & 0,2 \\ 0,2 & 0,6 \end{pmatrix}, \qquad B = \begin{pmatrix} 6 \\ 12 \end{pmatrix}.
+  A = \begin{pmatrix} 0{,}6 & 0{,}2 \\ 0{,}2 & 0{,}6 \end{pmatrix}, \qquad B = \begin{pmatrix} 6 \\ 12 \end{pmatrix}.
   $$
 
-  $U_1 = \begin{pmatrix} 12 + 4 + 6 \\ 4 + 12 + 12 \end{pmatrix} = \begin{pmatrix} 22 \\ 28 \end{pmatrix}$ et $U_2 = \begin{pmatrix} 13,2 + 5,6 + 6 \\ 4,4 + 16,8 + 12 \end{pmatrix} = \begin{pmatrix} 24,8 \\ 33,2 \end{pmatrix}$.
+  **Étape 2 : $U_1$.** $x_0 = y_0 = 20$ :
+
+  $$
+  U_1 = \begin{pmatrix} 12 + 4 + 6 \\ 4 + 12 + 12 \end{pmatrix} = \begin{pmatrix} 22 \\ 28 \end{pmatrix}.
+  $$
+
+  **Étape 3 : $U_2$.**
+
+  $$
+  U_2 = \begin{pmatrix} 13{,}2 + 5{,}6 + 6 \\ 4{,}4 + 16{,}8 + 12 \end{pmatrix} = \begin{pmatrix} 24{,}8 \\ 33{,}2 \end{pmatrix}.
+  $$
 
   > **2. Démarche.** $C = AC + B \iff (I_2 - A)C = B$ ; on inverse $I_2 - A$.
 
-  $I_2 - A = \begin{pmatrix} 0,4 & -0,2 \\ -0,2 & 0,4 \end{pmatrix}$, de déterminant $0,16 - 0,04 = 0,12 \neq 0$. Donc
+  **Étape 1 : isoler $C$.** $C = AC + B \iff C - AC = B \iff (I_2 - A)C = B$.
+
+  **Étape 2 : inverser $I_2 - A$.** $I_2 - A = \begin{pmatrix} 0{,}4 & -0{,}2 \\ -0{,}2 & 0{,}4 \end{pmatrix}$. Son déterminant est $0{,}16 - 0{,}04 = 0{,}12 \neq 0$ : elle est inversible.
+
+  **Étape 3 : calcul.**
 
   $$
-  C = \frac{1}{0,12}\begin{pmatrix} 0,4 & 0,2 \\ 0,2 & 0,4 \end{pmatrix}\begin{pmatrix} 6 \\ 12 \end{pmatrix} = \frac{1}{0,12}\begin{pmatrix} 4,8 \\ 6 \end{pmatrix} = \begin{pmatrix} 40 \\ 50 \end{pmatrix}.
+  \begin{aligned}
+  C &= \frac{1}{0{,}12}\begin{pmatrix} 0{,}4 & 0{,}2 \\ 0{,}2 & 0{,}4 \end{pmatrix}\begin{pmatrix} 6 \\ 12 \end{pmatrix} \\
+  &= \frac{1}{0{,}12}\begin{pmatrix} 4{,}8 \\ 6 \end{pmatrix} \\
+  &= \begin{pmatrix} 40 \\ 50 \end{pmatrix}.
+  \end{aligned}
   $$
 
-  Vérification : $AC + B = \begin{pmatrix} 24 + 10 + 6 \\ 8 + 30 + 12 \end{pmatrix} = \begin{pmatrix} 40 \\ 50 \end{pmatrix}$. $C$ est un **état stable** : si les effectifs valaient $4000$ et $5000$ oiseaux, ils resteraient constants.
+  **Conclusion.** $C$ est un **état stable** : avec $4\,000$ oiseaux dans la réserve $1$ et $5\,000$ dans la réserve $2$, les effectifs resteraient constants.
+
+  *Vérification :* $AC + B = \begin{pmatrix} 24 + 10 + 6 \\ 8 + 30 + 12 \end{pmatrix} = \begin{pmatrix} 40 \\ 50 \end{pmatrix}$.
 
   **Partie B.**
 
   > **3. Démarche.** Inverse d’une matrice $2 \times 2$, puis produit en deux étapes.
 
-  $\det(Q) = -1 - 1 = -2$, donc $Q^{-1} = -\dfrac{1}{2}\begin{pmatrix} -1 & -1 \\ -1 & 1 \end{pmatrix} = \dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+  **Étape 1 : inverse de $Q$.** $\det(Q) = 1 \times (-1) - 1 \times 1 = -2 \neq 0$ :
 
-  $AQ = \begin{pmatrix} 0,8 & 0,4 \\ 0,8 & -0,4 \end{pmatrix}$, puis $Q^{-1}AQ = \dfrac{1}{2}\begin{pmatrix} 1,6 & 0 \\ 0 & 0,8 \end{pmatrix} = \begin{pmatrix} 0,8 & 0 \\ 0 & 0,4 \end{pmatrix} = D$.
+  $$
+  Q^{-1} = -\frac{1}{2}\begin{pmatrix} -1 & -1 \\ -1 & 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  $$
+
+  **Étape 2 : produit $AQ$.**
+
+  $$
+  \begin{aligned}
+  AQ &= \begin{pmatrix} 0{,}6 + 0{,}2 & 0{,}6 - 0{,}2 \\ 0{,}2 + 0{,}6 & 0{,}2 - 0{,}6 \end{pmatrix} \\
+  &= \begin{pmatrix} 0{,}8 & 0{,}4 \\ 0{,}8 & -0{,}4 \end{pmatrix}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : produit $Q^{-1}AQ$.**
+
+  $$
+  \begin{aligned}
+  Q^{-1}AQ &= \frac{1}{2}\begin{pmatrix} 0{,}8 + 0{,}8 & 0{,}4 - 0{,}4 \\ 0{,}8 - 0{,}8 & 0{,}4 + 0{,}4 \end{pmatrix} \\
+  &= \begin{pmatrix} 0{,}8 & 0 \\ 0 & 0{,}4 \end{pmatrix}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $Q^{-1}AQ = D$.
 
   > **4. Démarche.** On multiplie à gauche par $Q$ et à droite par $Q^{-1}$, puis récurrence.
 
-  $QDQ^{-1} = QQ^{-1}AQQ^{-1} = A$. Par récurrence (comme en cours), $A^n = QD^nQ^{-1}$ : si $A^n = QD^nQ^{-1}$, alors $A^{n+1} = QD^nQ^{-1}QDQ^{-1} = QD^{n+1}Q^{-1}$. On obtient
+  **Étape 1 : isoler $A$.** On multiplie $D = Q^{-1}AQ$ à gauche par $Q$ et à droite par $Q^{-1}$ :
 
   $$
-  A^n = \frac{1}{2}\begin{pmatrix} 0,8^n + 0,4^n & 0,8^n - 0,4^n \\ 0,8^n - 0,4^n & 0,8^n + 0,4^n \end{pmatrix}.
+  QDQ^{-1} = \left(QQ^{-1}\right)A\left(QQ^{-1}\right) = A.
+  $$
+
+  **Étape 2 : récurrence.** Pour $n = 0$, $QD^0Q^{-1} = QQ^{-1} = I_2 = A^0$. Si $A^n = QD^nQ^{-1}$, alors :
+
+  $$
+  \begin{aligned}
+  A^{n+1} &= QD^n\left(Q^{-1}Q\right)DQ^{-1} \\
+  &= QD^{n+1}Q^{-1}.
+  \end{aligned}
+  $$
+
+  Donc $A^n = QD^nQ^{-1}$ pour tout entier naturel $n$.
+
+  **Étape 3 : calcul.** $D^n = \begin{pmatrix} 0{,}8^n & 0 \\ 0 & 0{,}4^n \end{pmatrix}$, donc $QD^n = \begin{pmatrix} 0{,}8^n & 0{,}4^n \\ 0{,}8^n & -0{,}4^n \end{pmatrix}$. On multiplie par $Q^{-1}$ :
+
+  $$
+  A^n = \frac{1}{2}\begin{pmatrix} 0{,}8^n + 0{,}4^n & 0{,}8^n - 0{,}4^n \\ 0{,}8^n - 0{,}4^n & 0{,}8^n + 0{,}4^n \end{pmatrix}.
   $$
 
   **Partie C.**
 
   > **5. Démarche.** On pose $V_n = U_n - C$ et on montre que $V_{n+1} = AV_n$.
 
-  $V_{n+1} = AU_n + B - (AC + B) = A(U_n - C) = AV_n$, donc $V_n = A^nV_0$ par récurrence, soit $U_n = A^n(U_0 - C) + C$.
+  **Étape 1 : suite auxiliaire.** On pose $V_n = U_n - C$ :
+
+  $$
+  \begin{aligned}
+  V_{n+1} &= U_{n+1} - C \\
+  &= (AU_n + B) - (AC + B) \\
+  &= A(U_n - C) \\
+  &= AV_n.
+  \end{aligned}
+  $$
+
+  **Étape 2 : récurrence.** $V_0 = A^0V_0$, et si $V_n = A^nV_0$, alors $V_{n+1} = A \times A^nV_0 = A^{n+1}V_0$. Donc $V_n = A^nV_0$ pour tout $n$.
+
+  **Conclusion.** $U_n = V_n + C = A^n(U_0 - C) + C$.
 
   > **6. Démarche.** On calcule $A^n(U_0 - C)$ avec $U_0 - C = \begin{pmatrix} -20 \\ -30 \end{pmatrix}$.
 
-  Première ligne : $\dfrac{1}{2}\left[(0,8^n + 0,4^n)(-20) + (0,8^n - 0,4^n)(-30)\right] = \dfrac{1}{2}\left[-50 \times 0,8^n + 10 \times 0,4^n\right] = -25 \times 0,8^n + 5 \times 0,4^n$.
+  **Étape 1 : $U_0 - C$.** $U_0 - C = \begin{pmatrix} 20 - 40 \\ 20 - 50 \end{pmatrix} = \begin{pmatrix} -20 \\ -30 \end{pmatrix}$.
 
-  Deuxième ligne : $\dfrac{1}{2}\left[(0,8^n - 0,4^n)(-20) + (0,8^n + 0,4^n)(-30)\right] = -25 \times 0,8^n - 5 \times 0,4^n$.
+  **Étape 2 : première ligne de $A^n(U_0 - C)$.**
 
-  Donc $x_n = 40 - 25 \times 0,8^n + 5 \times 0,4^n$ et $y_n = 50 - 25 \times 0,8^n - 5 \times 0,4^n$. Contrôle pour $n = 1$ : $40 - 20 + 2 = 22$ et $50 - 20 - 2 = 28$.
+  $$
+  \begin{aligned}
+  &\ \frac{1}{2}\Big(-20(0{,}8^n + 0{,}4^n) - 30(0{,}8^n - 0{,}4^n)\Big) \\
+  =&\ \frac{1}{2}\left(-50 \times 0{,}8^n + 10 \times 0{,}4^n\right) \\
+  =&\ -25 \times 0{,}8^n + 5 \times 0{,}4^n.
+  \end{aligned}
+  $$
+
+  **Étape 3 : seconde ligne.**
+
+  $$
+  \begin{aligned}
+  &\ \frac{1}{2}\Big(-20(0{,}8^n - 0{,}4^n) - 30(0{,}8^n + 0{,}4^n)\Big) \\
+  =&\ \frac{1}{2}\left(-50 \times 0{,}8^n - 10 \times 0{,}4^n\right) \\
+  =&\ -25 \times 0{,}8^n - 5 \times 0{,}4^n.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On ajoute $C$ :
+
+  $$
+  \begin{aligned}
+  x_n &= 40 - 25 \times 0{,}8^n + 5 \times 0{,}4^n \\
+  y_n &= 50 - 25 \times 0{,}8^n - 5 \times 0{,}4^n
+  \end{aligned}
+  $$
+
+  *Vérification :* pour $n = 1$, $40 - 20 + 2 = 22$ et $50 - 20 - 2 = 28$.
 
   > **7. Démarche.** Limites de suites géométriques, puis signe de la différence de deux termes consécutifs.
 
-  Comme $0,8$ et $0,4$ sont dans $\interoo{0}{1}$, $0,8^n$ et $0,4^n$ tendent vers $0$ : $x_n$ tend vers $40$ et $y_n$ vers $50$. Les effectifs se stabilisent vers $4000$ et $5000$ oiseaux.
+  **Étape 1 : limites.** $0 < 0{,}8 < 1$ et $0 < 0{,}4 < 1$, donc $0{,}8^n$ et $0{,}4^n$ tendent vers $0$. Ainsi $x_n$ tend vers $40$ et $y_n$ vers $50$ : les effectifs se stabilisent vers $4\,000$ et $5\,000$ oiseaux.
 
-  $x_{n+1} - x_n = -25 \times 0,8^n(0,8 - 1) + 5 \times 0,4^n(0,4 - 1) = 5 \times 0,8^n - 3 \times 0,4^n = 0,4^n\left(5 \times 2^n - 3\right)$. Comme $2^n \geq 1$, $5 \times 2^n - 3 \geq 2 > 0$ : $(x_n)$ est croissante.
+  **Étape 2 : différence de deux termes consécutifs.** $0{,}8^{n+1} - 0{,}8^n = -0{,}2 \times 0{,}8^n$ et $0{,}4^{n+1} - 0{,}4^n = -0{,}6 \times 0{,}4^n$ :
 
-  Conclusion : $U_n = A^n(U_0 - C) + C$ avec $C = \begin{pmatrix} 40 \\ 50 \end{pmatrix}$ ; $x_n = 40 - 25 \times 0,8^n + 5 \times 0,4^n$ croît vers $40$, et $y_n = 50 - 25 \times 0,8^n - 5 \times 0,4^n$ tend vers $50$.
+  $$
+  \begin{aligned}
+  x_{n+1} - x_n &= -25 \times (-0{,}2) \times 0{,}8^n + 5 \times (-0{,}6) \times 0{,}4^n \\
+  &= 5 \times 0{,}8^n - 3 \times 0{,}4^n \\
+  &= 0{,}4^n\left(5 \times 2^n - 3\right).
+  \end{aligned}
+  $$
+
+  À la dernière ligne, on a utilisé $0{,}8^n = (2 \times 0{,}4)^n = 2^n \times 0{,}4^n$.
+
+  **Étape 3 : signe.** $2^n \geq 1$, donc $5 \times 2^n - 3 \geq 2 > 0$. De plus $0{,}4^n > 0$.
+
+  **Conclusion.** Pour tout $n$, $x_{n+1} - x_n > 0$ : la suite $(x_n)$ est croissante, et elle tend vers $40$.
 
   **À retenir.** Pour $U_{n+1} = AU_n + B$, on cherche l’état stable $C$, on se ramène à $V_{n+1} = AV_n$, et on calcule $A^n$ grâce à une écriture $A = QDQ^{-1}$. Si les coefficients diagonaux de $D$ sont dans $\interoo{-1}{1}$, la suite converge vers l’état stable.
 ---

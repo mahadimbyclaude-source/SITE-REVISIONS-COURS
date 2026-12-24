@@ -21,21 +21,57 @@ indices:
 correction: |
   > **1. Démarche.** Une distance est le module de la différence des affixes.
 
-  $AB = |3 + 4\mathrm{i}| = \sqrt{9 + 16} = 5$, $AC = |-4 + 3\mathrm{i}| = \sqrt{16 + 9} = 5$ et $BC = |-7 - \mathrm{i}| = \sqrt{49 + 1} = \sqrt{50} = 5\sqrt{2}$.
+  $$
+  \begin{aligned}
+  AB &= |z_B - z_A| \\
+  &= |3 + 4\mathrm{i}| \\
+  &= \sqrt{9 + 16} \\
+  &= 5 \\
+  AC &= |z_C - z_A| \\
+  &= |-4 + 3\mathrm{i}| \\
+  &= \sqrt{16 + 9} \\
+  &= 5 \\
+  BC &= |z_C - z_B| \\
+  &= |-7 - \mathrm{i}| \\
+  &= \sqrt{49 + 1} \\
+  &= \sqrt{50} \\
+  &= 5\sqrt{2}
+  \end{aligned}
+  $$
 
   > **2. Démarche.** Deux côtés égaux donnent un triangle isocèle ; la réciproque du théorème de Pythagore permet de détecter un angle droit.
 
-  $AB = AC$, donc $ABC$ est isocèle en $A$. De plus $AB^2 + AC^2 = 25 + 25 = 50 = BC^2$ : d’après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$.
+  **Étape 1 : triangle isocèle.** $AB = AC = 5$ : le triangle est isocèle en $A$.
 
-  Le triangle $ABC$ est rectangle isocèle en $A$.
+  **Étape 2 : angle droit.** Le plus grand côté est $[BC]$ :
+
+  $$
+  \begin{aligned}
+  BC^2 &= 50 \\
+  AB^2 + AC^2 &= 25 + 25 = 50
+  \end{aligned}
+  $$
+
+  D’après la réciproque du théorème de Pythagore, le triangle est rectangle en $A$.
+
+  **Conclusion.** Le triangle $ABC$ est rectangle isocèle en $A$.
 
   > **3. Démarche.** Dans un triangle rectangle, l’hypoténuse est un diamètre du cercle circonscrit.
 
-  $\Omega$ est le milieu de $[BC]$ : $z_\Omega = \dfrac{(4 + 5\mathrm{i}) + (-3 + 4\mathrm{i})}{2} = \dfrac{1}{2} + \dfrac{9}{2}\mathrm{i}$. Le rayon vaut $\dfrac{BC}{2} = \dfrac{5\sqrt{2}}{2}$.
+  **Étape 1 : centre.** Dans un triangle rectangle, l’hypoténuse est un diamètre du cercle circonscrit. $\Omega$ est donc le milieu de $[BC]$ :
 
-  Contrôle : $\Omega A = \left|z_A - z_\Omega\right| = \left|\dfrac{1}{2} - \dfrac{7}{2}\mathrm{i}\right| = \sqrt{\dfrac{1}{4} + \dfrac{49}{4}} = \sqrt{\dfrac{50}{4}} = \dfrac{5\sqrt{2}}{2}$.
+  $$
+  \begin{aligned}
+  z_\Omega &= \frac{(4 + 5\mathrm{i}) + (-3 + 4\mathrm{i})}{2} \\
+  &= \frac{1}{2} + \frac{9}{2}\mathrm{i}.
+  \end{aligned}
+  $$
 
-  Conclusion : $ABC$ est rectangle isocèle en $A$, et son cercle circonscrit a pour centre le point d’affixe $\dfrac{1}{2} + \dfrac{9}{2}\mathrm{i}$ et pour rayon $\dfrac{5\sqrt{2}}{2}$.
+  **Étape 2 : rayon.** $\dfrac{BC}{2} = \dfrac{5\sqrt{2}}{2}$.
+
+  **Conclusion.** Le cercle circonscrit a pour centre le point d’affixe $\dfrac{1}{2} + \dfrac{9}{2}\mathrm{i}$ et pour rayon $\dfrac{5\sqrt{2}}{2}$.
+
+  *Vérification :* $\Omega A = \left|\dfrac{1}{2} - \dfrac{7}{2}\mathrm{i}\right| = \sqrt{\dfrac{1}{4} + \dfrac{49}{4}} = \sqrt{\dfrac{50}{4}} = \dfrac{5\sqrt{2}}{2}$.
 
   **À retenir.** Dans le plan complexe, $AB = |z_B - z_A|$ : toutes les méthodes de Seconde sur les distances (Pythagore, triangle isocèle, cercle) s’appliquent avec le module.
 ---

@@ -22,33 +22,65 @@ indices:
 correction: |
   > **1.a. Démarche.** On applique $\ln$ aux deux membres. Comme $\ln$ est strictement croissante, le sens de l’inégalité est conservé.
 
-  $\mathrm{e}^x > 4 \iff x > \ln 4$. Comme $\ln 4 = 2\ln 2$, l’ensemble des solutions est $\interoo{2\ln 2}{+\infty}$.
+  $$
+  \mathrm{e}^x > 4 \iff x > \ln 4.
+  $$
+
+  On peut simplifier : $\ln 4 = \ln\left(2^2\right) = 2\ln 2$.
+
+  **Conclusion.** L’ensemble des solutions est $\interoo{2\ln 2}{+\infty}$.
 
   > **1.b. Démarche.** On cherche d’abord l’ensemble de définition, puis on écrit $0$ comme un logarithme ($0 = \ln 1$) pour comparer deux logarithmes.
 
-  L’inéquation a un sens si $3 - x > 0$, soit $x < 3$. Pour $x < 3$ :
+  **Étape 1 : ensemble de définition.** Il faut $3 - x > 0$, soit $x < 3$.
+
+  **Étape 2 : résolution.** Pour $x < 3$ :
 
   $$
-  \ln(3 - x) \geq \ln 1 \iff 3 - x \geq 1 \iff x \leq 2.
+  \begin{aligned}
+  \ln(3 - x) \geq 0 &\iff \ln(3 - x) \geq \ln 1 \\
+  &\iff 3 - x \geq 1 \\
+  &\iff x \leq 2.
+  \end{aligned}
   $$
 
-  En tenant compte de la condition $x < 3$, l’ensemble des solutions est $\interof{-\infty}{2}$.
+  **Étape 3 : les deux conditions.** Si $x \leq 2$, alors $x < 3$ est automatiquement vrai.
+
+  **Conclusion.** L’ensemble des solutions est $\interof{-\infty}{2}$.
 
   > **1.c. Démarche.** Deux logarithmes, donc deux conditions. Sur l’ensemble de définition, comparer les logarithmes revient à comparer les nombres.
 
-  L’inéquation a un sens si $x > 0$ et $4 - x > 0$, c’est-à-dire sur $\interoo{0}{4}$. Pour $0 < x < 4$ :
+  **Étape 1 : ensemble de définition.** Il faut $x > 0$ et $4 - x > 0$, soit $0 < x < 4$.
+
+  **Étape 2 : résolution.** Pour $x \in \interoo{0}{4}$, $\ln$ étant strictement croissante :
 
   $$
-  \ln x > \ln(4 - x) \iff x > 4 - x \iff x > 2.
+  \begin{aligned}
+  \ln x > \ln(4 - x) &\iff x > 4 - x \\
+  &\iff 2x > 4 \\
+  &\iff x > 2.
+  \end{aligned}
   $$
 
-  L’ensemble des solutions est $\interoo{2}{4}$.
+  **Étape 3 : les deux conditions.** Il faut à la fois $0 < x < 4$ et $x > 2$.
+
+  **Conclusion.** L’ensemble des solutions est $\interoo{2}{4}$.
 
   > **1.d. Démarche.** On isole l’exponentielle, puis on applique $\ln$. Attention au signe $-$ devant $x$ : on change le sens en multipliant par $-1$.
 
-  $1 - 2\,\mathrm{e}^{-x} \geq 0 \iff \mathrm{e}^{-x} \leq \dfrac{1}{2} \iff -x \leq \ln\left(\dfrac{1}{2}\right) = -\ln 2 \iff x \geq \ln 2$.
+  $$
+  \begin{aligned}
+  1 - 2\,\mathrm{e}^{-x} \geq 0 &\iff 2\,\mathrm{e}^{-x} \leq 1 \\
+  &\iff \mathrm{e}^{-x} \leq \frac{1}{2} \\
+  &\iff -x \leq \ln\left(\frac{1}{2}\right) \\
+  &\iff -x \leq -\ln 2 \\
+  &\iff x \geq \ln 2.
+  \end{aligned}
+  $$
 
-  L’ensemble des solutions est $\interfo{\ln 2}{+\infty}$.
+  À la dernière ligne, on a multiplié par $-1$ : le sens change.
+
+  **Conclusion.** L’ensemble des solutions est $\interfo{\ln 2}{+\infty}$.
 
   > **2. Démarche.** $f(x)$ est un produit : on étudie le signe de chaque facteur, puis on applique la règle des signes dans un tableau. Le signe de $\ln x$ est à connaître : négatif avant $1$, positif après.
 

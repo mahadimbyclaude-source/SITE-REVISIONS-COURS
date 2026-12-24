@@ -22,27 +22,48 @@ indices:
 correction: |
   > **1. Démarche.** On applique les trois définitions.
 
-  - Réciproque : « si les diagonales d’un quadrilatère sont perpendiculaires, alors c’est un losange ».
-  - Contraposée : « si les diagonales d’un quadrilatère ne sont pas perpendiculaires, alors ce n’est pas un losange ».
-  - Négation : « il existe un losange dont les diagonales ne sont pas perpendiculaires ».
+  On note $P$ : « le quadrilatère est un losange », et $Q$ : « ses diagonales sont perpendiculaires ».
+
+  - **Réciproque** ($Q \Rightarrow P$) : « si les diagonales d’un quadrilatère sont perpendiculaires, alors c’est un losange ».
+  - **Contraposée** ($\text{non}(Q) \Rightarrow \text{non}(P)$) : « si les diagonales d’un quadrilatère ne sont pas perpendiculaires, alors ce n’est pas un losange ».
+  - **Négation** ($P$ et $\text{non}(Q)$) : « il existe un losange dont les diagonales ne sont pas perpendiculaires ».
 
   > **2. Démarche.** La contraposée a la même valeur de vérité que $(P)$, la négation la valeur contraire.
 
-  La contraposée est vraie, et la négation est fausse.
+  **Contraposée.** Elle a la même valeur de vérité que $(P)$ : elle est vraie.
+
+  **Négation.** Elle a la valeur de vérité contraire : elle est fausse.
+
+  *Remarque :* on ne peut rien dire de la réciproque sans l’étudier.
 
   > **3. Démarche.** On vérifie que les diagonales sont perpendiculaires, puis on compare deux côtés consécutifs.
 
-  $A$ et $C$ ont pour abscisse $0$ : $(AC)$ est l’axe des ordonnées. $B$ et $D$ ont pour ordonnée $0$ : $(BD)$ est l’axe des abscisses. Les diagonales sont donc perpendiculaires.
+  **Étape 1 : diagonales.** $A$ et $C$ ont pour abscisse $0$ : $(AC)$ est l’axe des ordonnées. $B$ et $D$ ont pour ordonnée $0$ : $(BD)$ est l’axe des abscisses. Le repère est orthonormé, donc les diagonales sont perpendiculaires.
 
-  Mais $AB = \sqrt{1^2 + 2^2} = \sqrt{5}$ et $BC = \sqrt{1^2 + 3^2} = \sqrt{10}$ : deux côtés consécutifs n’ont pas la même longueur, donc $ABCD$ n’est pas un losange (c’est un « cerf-volant »). C’est un contre-exemple : la réciproque de $(P)$ est fausse.
+  **Étape 2 : longueurs de deux côtés.**
+
+  $$
+  \begin{aligned}
+  AB &= \sqrt{(-1 - 0)^2 + (0 - 2)^2} \\
+  &= \sqrt{5} \\
+  BC &= \sqrt{(0 + 1)^2 + (-3 - 0)^2} \\
+  &= \sqrt{10}
+  \end{aligned}
+  $$
+
+  $AB \neq BC$ : $ABCD$ n’est pas un losange.
+
+  **Conclusion.** Ce quadrilatère a des diagonales perpendiculaires, mais ce n’est pas un losange. C’est un contre-exemple : la réciproque de $(P)$ est fausse.
 
   > **4. Démarche.** Même travail avec une proposition qui dépend d’un réel $x$.
 
-  - Réciproque : $\forall x \in \R,\ x^2 > 4 \Rightarrow x > 2$. Fausse ($x = -3$).
-  - Contraposée : $\forall x \in \R,\ x^2 \leq 4 \Rightarrow x \leq 2$. Vraie, comme la proposition de départ.
-  - Négation : $\exists x \in \R,\ x > 2 \text{ et } x^2 \leq 4$. Fausse.
+  **Valeur de vérité de la proposition.** Si $x > 2$, alors $x > 0$, donc $x^2 > 2x$. Or $2x > 4$, donc $x^2 > 4$ : elle est vraie.
 
-  La proposition de départ est vraie : si $x > 2$, alors $x > 0$ et $x^2 = x \times x > 2 \times 2 = 4$.
+  | Phrase | Écriture | Vraie ou fausse ? |
+  | --- | --- | --- |
+  | Réciproque | $\forall x \in \R,\ x^2 > 4 \Rightarrow x > 2$ | fausse, avec $x = -3$ |
+  | Contraposée | $\forall x \in \R,\ x^2 \leq 4 \Rightarrow x \leq 2$ | vraie, comme la proposition |
+  | Négation | $\exists x \in \R,\ x > 2 \text{ et } x^2 \leq 4$ | fausse |
 
   **À retenir.** Réciproque et contraposée sont deux implications ; la négation n’en est pas une : c’est l’affirmation qu’il existe un contre-exemple.
 ---

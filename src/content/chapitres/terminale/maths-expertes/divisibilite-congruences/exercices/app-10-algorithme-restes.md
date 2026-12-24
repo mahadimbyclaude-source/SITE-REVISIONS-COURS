@@ -32,25 +32,43 @@ indices:
 correction: |
   > **1. Démarche.** On multiplie par $2$ à chaque étape et on réduit modulo $11$.
 
+  **Étape 1 : méthode.** On multiplie par $2$ le reste précédent. Si le résultat dépasse $10$, on enlève $11$. Par exemple, $2 \times 8 = 16$ donne $16 - 11 = 5$.
+
+  **Étape 2 : résultats.**
+
   | $k$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
   | $2^k \equiv \dots\;[11]$ | $2$ | $4$ | $8$ | $5$ | $10$ | $9$ | $7$ | $3$ | $6$ | $1$ |
 
-  Par exemple $2^4 = 16 \equiv 5$ et $2^5 \equiv 10$, puis $2^6 \equiv 20 \equiv 9\;[11]$.
-
   > **2. Démarche.** On suit la boucle : elle s’arrête dès que le reste vaut $1$, et `k` est l’exposant correspondant.
 
-  La variable `r` prend successivement les valeurs du tableau ; elle vaut $1$ pour la première fois quand $k = 10$. L’appel renvoie $10$ : c’est le plus petit entier $k \geq 1$ tel que $2^k \equiv 1\;[11]$.
+  **Étape 1 : déroulement.** Au départ, `k` vaut $1$ et `r` vaut $2$. À chaque passage, `r` prend la valeur suivante du tableau et `k` augmente de $1$. La boucle s’arrête quand `r` vaut $1$ pour la première fois, c’est-à-dire quand $k = 10$.
+
+  **Conclusion.** L’appel renvoie $10$ : c’est le plus petit entier $k \geq 1$ tel que $2^k \equiv 1\;[11]$.
 
   > **3. Démarche.** On utilise $2^{10} \equiv 1\;[11]$ et la division de $2026$ par $10$.
 
-  $2026 = 10 \times 202 + 6$, donc $2^{2026} = \left(2^{10}\right)^{202} \times 2^6 \equiv 2^6 \equiv 9\;[11]$. Le reste est $9$.
+  **Étape 1 : division de l’exposant.** $2^{10} \equiv 1\;[11]$ et $2026 = 10 \times 202 + 6$ :
+
+  $$
+  \begin{aligned}
+  2^{2026} &= \left(2^{10}\right)^{202} \times 2^6 \\
+  &\equiv 1^{202} \times 2^6\;[11] \\
+  &\equiv 9\;[11].
+  \end{aligned}
+  $$
+
+  La valeur de $2^6$ modulo $11$ se lit dans le tableau.
+
+  **Conclusion.** Le reste de la division de $2^{2026}$ par $11$ est $9$.
 
   > **4. Démarche.** On regarde si le reste $1$ peut apparaître.
 
-  $2^1 \equiv 2$, $2^2 = 4$, et pour $k \geq 3$, $2^k = 8 \times 2^{k-3} \equiv 0\;[8]$. Le reste ne vaut jamais $1$ : la condition `r != 1` reste toujours vraie et la boucle ne s’arrête pas.
+  **Étape 1 : restes de $2^k$ modulo $8$.** $2^1 \equiv 2$ et $2^2 \equiv 4\;[8]$. Pour $k \geq 3$, $2^k = 8 \times 2^{k-3} \equiv 0\;[8]$.
 
-  Conclusion : `ordre(2, 11)` renvoie $10$, le reste de $2^{2026}$ modulo $11$ est $9$, et `ordre(2, 8)` boucle indéfiniment car aucune puissance de $2$ n’est congrue à $1$ modulo $8$.
+  **Étape 2 : condition de la boucle.** Le reste n’est jamais $1$, donc la condition `r != 1` est toujours vraie.
+
+  **Conclusion.** La boucle `while` ne s’arrête jamais, car aucune puissance de $2$ n’est congrue à $1$ modulo $8$.
 
   **À retenir.** Un programme qui réduit modulo $n$ à chaque étape calcule des restes de puissances sans jamais manipuler de grands nombres. Avant d’écrire une boucle `while`, il faut s’assurer qu’elle se termine : ici, seulement si une puissance de $a$ vaut $1$ modulo $n$.
 ---

@@ -27,47 +27,97 @@ indices:
     Pour la dernière question, utilise le tableau : sur $\interff{-1}{2}$, $f$ décroît de $\dfrac{5}{\mathrm{e}}$ à $-\mathrm{e}^{2}$ ; sur $\interfo{2}{+\infty}$, elle croît de $-\mathrm{e}^{2}$ vers $+\infty$. Regarde aussi le signe de $f$ sur $\interof{-\infty}{-1}$.
 
 correction: |
-  **1.** La fonction $f$ est dérivable sur $\R$. On pose $u(x) = x^2 - 3x + 1$ et $v(x) = \mathrm{e}^{x}$, donc $u'(x) = 2x - 3$ et $v'(x) = \mathrm{e}^{x}$. Alors
+  > **1. Démarche.** $f$ est un produit : on utilise $(uv)' = u'v + uv'$, on factorise par $\mathrm{e}^x$, puis on factorise le trinôme obtenu.
+
+  **Étape 1 : on pose $u$ et $v$.** $u(x) = x^2 - 3x + 1$, donc $u'(x) = 2x - 3$ ; $v(x) = \mathrm{e}^x$, donc $v'(x) = \mathrm{e}^x$.
+
+  **Étape 2 : dérivée.** $f$ est dérivable sur $\R$ et
 
   $$
-  f'(x) = (2x - 3)\,\mathrm{e}^{x} + (x^2 - 3x + 1)\,\mathrm{e}^{x} = (x^2 - x - 2)\,\mathrm{e}^{x}.
+  \begin{aligned}
+  f'(x) &= (2x - 3)\,\mathrm{e}^{x} + (x^2 - 3x + 1)\,\mathrm{e}^{x} \\
+  &= (2x - 3 + x^2 - 3x + 1)\,\mathrm{e}^{x} \\
+  &= (x^2 - x - 2)\,\mathrm{e}^{x}.
+  \end{aligned}
   $$
 
-  Or $x^2 - x - 2 = (x - 2)(x + 1)$ (racines $2$ et $-1$), d'où $f'(x) = (x - 2)(x + 1)\,\mathrm{e}^{x}$.
+  **Étape 3 : factorisation.** On développe la forme demandée : $(x - 2)(x + 1) = x^2 + x - 2x - 2 = x^2 - x - 2$. C’est bien le trinôme trouvé.
 
-  **2.** Comme $\mathrm{e}^{x} > 0$, $f'(x)$ a le signe du trinôme $(x - 2)(x + 1)$, de coefficient dominant positif : positif pour $x < -1$ ou $x > 2$, négatif entre $-1$ et $2$. Les extremums sont
+  **Conclusion.** Pour tout réel $x$, $f'(x) = (x - 2)(x + 1)\,\mathrm{e}^{x}$.
+
+  > **2. Démarche.** Comme $\mathrm{e}^x > 0$, le signe de $f'(x)$ est celui du trinôme $(x - 2)(x + 1)$. On en déduit les variations, puis on calcule les extremums.
+
+  **Étape 1 : signe de $f'(x)$.** Le trinôme a pour racines $-1$ et $2$, et son coefficient dominant est $1 > 0$ : il est positif à l’extérieur des racines et négatif entre elles.
+
+  **Étape 2 : valeurs exactes des extremums.**
 
   $$
-  f(-1) = (1 + 3 + 1)\,\mathrm{e}^{-1} = \frac{5}{\mathrm{e}} \qquad\text{et}\qquad f(2) = (4 - 6 + 1)\,\mathrm{e}^{2} = -\mathrm{e}^{2}.
+  \begin{aligned}
+  f(-1) &= (1 + 3 + 1)\,\mathrm{e}^{-1} = \frac{5}{\mathrm{e}} \\
+  f(2) &= (4 - 6 + 1)\,\mathrm{e}^{2} = -\mathrm{e}^{2}
+  \end{aligned}
   $$
 
+  **Étape 3 : tableau.**
+
   $$
-  \begin{array}{c|ccccccc}
-  x & -\infty & & -1 & & 2 & & +\infty \\ \hline
-  f'(x) & & + & 0 & - & 0 & + & \\ \hline
-  f & & \nearrow & \frac{5}{\mathrm{e}} & \searrow & -\mathrm{e}^{2} & \nearrow &
+  \begin{array}{|c|ccccccc|}
+  \hline
+  x & -\infty & & -1 & & 2 & & +\infty \\
+  \hline
+  f'(x) & & + & 0 & - & 0 & + & \\
+  \hline
+   & & & \dfrac{5}{\mathrm{e}} & & & & \\
+  f & & \nearrow & & \searrow & & \nearrow & \\
+   & & & & & -\mathrm{e}^{2} & & \\
+  \hline
   \end{array}
   $$
 
-  **3.** On a $f(0) = 1 \times \mathrm{e}^{0} = 1$ et $f'(0) = (0 - 2)(0 + 1)\mathrm{e}^{0} = -2$. La tangente au point d'abscisse $0$ a pour équation
+  **Conclusion.** $f$ admet un maximum local $\dfrac{5}{\mathrm{e}}$ en $-1$ et un minimum local $-\mathrm{e}^2$ en $2$.
+
+  > **3. Démarche.** On applique $y = f'(a)(x - a) + f(a)$ avec $a = 0$.
+
+  $f(0) = (0 - 0 + 1)\,\mathrm{e}^0 = 1$ et $f'(0) = (0 - 2)(0 + 1)\,\mathrm{e}^0 = -2$. Donc
 
   $$
-  y = f'(0)(x - 0) + f(0) = -2x + 1.
+  y = -2(x - 0) + 1 = -2x + 1.
   $$
 
-  **4.** Comme $\mathrm{e}^{x} > 0$, on a $f(x) = 0$ si et seulement si $x^2 - 3x + 1 = 0$. Le discriminant est $\Delta = 9 - 4 = 5 > 0$, et les racines sont
+  **Conclusion.** La tangente a pour équation $y = -2x + 1$.
+
+  > **4. Démarche.** L’exponentielle est strictement positive : $f(x)$ s’annule et change de signe exactement comme le trinôme $x^2 - 3x + 1$.
+
+  **Étape 1 : racines.** $f(x) = 0 \iff x^2 - 3x + 1 = 0$, car $\mathrm{e}^x \neq 0$. On calcule $\Delta = (-3)^2 - 4 \times 1 \times 1 = 5 > 0$. Donc
 
   $$
-  x_1 = \frac{3 - \sqrt{5}}{2} \qquad\text{et}\qquad x_2 = \frac{3 + \sqrt{5}}{2}.
+  \begin{aligned}
+  x_1 &= \frac{3 - \sqrt{5}}{2} \approx 0{,}38 \\
+  x_2 &= \frac{3 + \sqrt{5}}{2} \approx 2{,}62
+  \end{aligned}
   $$
 
-  Le signe de $f(x)$ est celui de $x^2 - 3x + 1$, de coefficient dominant positif : $f(x) > 0$ pour $x < x_1$ ou $x > x_2$, $f(x) < 0$ pour $x_1 < x < x_2$ et $f(x) = 0$ en $x_1$ et $x_2$.
+  **Étape 2 : signe.** Le coefficient de $x^2$ est positif :
 
-  **5.** On cherche le nombre de solutions de $f(x) = -1$ en raisonnant sur chaque intervalle de monotonie.
+  $$
+  \begin{array}{|c|ccccccc|}
+  \hline
+  x & -\infty & & x_1 & & x_2 & & +\infty \\
+  \hline
+  f(x) & & + & 0 & - & 0 & + & \\
+  \hline
+  \end{array}
+  $$
 
-  - Sur $\interof{-\infty}{-1}$ : on a $x < x_1 \approx 0,38$, donc $f(x) > 0 > -1$. Il n'y a pas de solution.
-  - Sur $\interff{-1}{2}$ : $f$ est continue et strictement décroissante de $\dfrac{5}{\mathrm{e}} > 0$ à $-\mathrm{e}^{2} < -1$. Comme $-1$ est compris entre ces deux valeurs, il y a exactement une solution (théorème des valeurs intermédiaires pour une fonction strictement monotone).
-  - Sur $\interfo{2}{+\infty}$ : $f$ est continue et strictement croissante de $-\mathrm{e}^{2}$ vers $+\infty$, et $-1 > -\mathrm{e}^{2}$. Il y a exactement une solution.
+  **Conclusion.** $f(x) = 0$ a deux solutions, $x_1$ et $x_2$. $f$ est strictement négative entre elles et strictement positive à l’extérieur.
 
-  L'équation $f(x) = -1$ possède donc **2 solutions**.
+  > **5. Démarche.** On compte les solutions de $f(x) = -1$ sur chaque intervalle où $f$ est monotone, en comparant $-1$ aux valeurs du tableau.
+
+  - **Sur $\interof{-\infty}{-1}$ :** ces nombres sont inférieurs à $x_1$, donc $f(x) > 0$ d’après la question 4. L’égalité $f(x) = -1$ est impossible : aucune solution.
+  - **Sur $\interff{-1}{2}$ :** $f$ décroît strictement de $\dfrac{5}{\mathrm{e}} \approx 1{,}84$ à $-\mathrm{e}^2 \approx -7{,}39$. La courbe est d’un seul tenant et $-1$ est compris entre ces deux valeurs : $f$ prend la valeur $-1$ exactement une fois.
+  - **Sur $\interfo{2}{+\infty}$ :** $f$ croît strictement à partir de $-\mathrm{e}^2 < -1$, et elle dépasse $-1$, car $f(3) = \mathrm{e}^3 > 0$. Elle prend donc la valeur $-1$ exactement une fois.
+
+  **Conclusion.** L’équation $f(x) = -1$ possède **deux solutions**. *Remarque :* on justifiera « la courbe est d’un seul tenant » en Terminale, avec la continuité et le théorème des valeurs intermédiaires.
+
+  **À retenir.** Pour une fonction de la forme $f(x) = P(x)\,\mathrm{e}^x$, le facteur $\mathrm{e}^x$ ne change ni les racines ni le signe. Pour compter les solutions d’une équation $f(x) = k$, on raisonne intervalle par intervalle sur le tableau de variations.
 ---

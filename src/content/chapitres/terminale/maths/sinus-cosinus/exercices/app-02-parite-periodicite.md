@@ -22,21 +22,74 @@ indices:
 correction: |
   > **Démarche générale.** Pour la parité, on calcule $f(-x)$ avec $\cos(-x) = \cos x$ et $\sin(-x) = -\sin x$. Pour la période, on vérifie $f(x + T) = f(x)$. Une période $T$ permet d’étudier la fonction sur un intervalle de longueur $T$ ; la parité permet ensuite d’en garder la moitié.
 
-  **1.** $f(-x) = \sin(-2x) = -\sin(2x) = -f(x)$ : $f$ est **impaire**. Et $f(x + \pi) = \sin(2x + 2\pi) = \sin(2x) = f(x)$ : $f$ est périodique de période $\pi$.
+  **1.** **Étape 1 : parité.** Pour tout réel $x$ :
 
-  On peut l’étudier sur $\interff{-\frac{\pi}{2}}{\frac{\pi}{2}}$ (longueur $\pi$), puis, par imparité, sur $\interff{0}{\frac{\pi}{2}}$.
+  $$
+  \begin{aligned}
+  f(-x) &= \sin(-2x) \\
+  &= -\sin(2x) \\
+  &= -f(x).
+  \end{aligned}
+  $$
 
-  **2.** $g(-x) = \cos(-3x) + 1 = \cos(3x) + 1 = g(x)$ : $g$ est **paire**. Et $g\left(x + \dfrac{2\pi}{3}\right) = \cos(3x + 2\pi) + 1 = g(x)$ : période $\dfrac{2\pi}{3}$.
+  $f$ est **impaire**.
 
-  On peut l’étudier sur $\interff{0}{\frac{\pi}{3}}$.
+  **Étape 2 : période.** $f(x + \pi) = \sin(2x + 2\pi) = \sin(2x) = f(x)$ : $f$ est périodique de période $\pi$.
 
-  **3.** $h(-x) = (-x)\sin(-x) = (-x)(-\sin x) = x\sin x = h(x)$ : $h$ est **paire**. Elle n’est pas périodique (par exemple, $h\left(\dfrac{\pi}{2} + 2k\pi\right) = \dfrac{\pi}{2} + 2k\pi$ devient aussi grand qu’on veut).
+  **Étape 3 : intervalle d’étude.** La période permet de se limiter à un intervalle de longueur $\pi$, par exemple $\interff{-\frac{\pi}{2}}{\frac{\pi}{2}}$. L’imparité permet d’en garder la moitié.
 
-  On peut l’étudier sur $\interfo{0}{+\infty}$ et compléter par symétrie par rapport à l’axe des ordonnées.
+  **Conclusion.** Il suffit d’étudier $f$ sur $\interff{0}{\frac{\pi}{2}}$.
 
-  **4.** $k(x + 2\pi) = \sin x + \cos x = k(x)$ : $k$ est périodique de période $2\pi$. Pour la parité : $k\left(\dfrac{\pi}{2}\right) = 1 + 0 = 1$ et $k\left(-\dfrac{\pi}{2}\right) = -1 + 0 = -1$. Comme $k\left(-\dfrac{\pi}{2}\right) \neq k\left(\dfrac{\pi}{2}\right)$, $k$ n’est pas paire. Et $k(0) = 1 \neq 0$, alors qu’une fonction impaire définie en $0$ vérifie $k(0) = -k(0)$, soit $k(0) = 0$ : $k$ n’est pas impaire.
+  **2.** **Étape 1 : parité.** Pour tout réel $x$ :
 
-  On l’étudie sur un intervalle de longueur $2\pi$, par exemple $\interff{-\pi}{\pi}$.
+  $$
+  \begin{aligned}
+  g(-x) &= \cos(-3x) + 1 \\
+  &= \cos(3x) + 1 \\
+  &= g(x).
+  \end{aligned}
+  $$
+
+  $g$ est **paire**.
+
+  **Étape 2 : période.** On cherche $T$ tel que $3T = 2\pi$, donc $T = \dfrac{2\pi}{3}$ :
+
+  $$
+  \begin{aligned}
+  g\left(x + \frac{2\pi}{3}\right) &= \cos(3x + 2\pi) + 1 \\
+  &= \cos(3x) + 1 \\
+  &= g(x).
+  \end{aligned}
+  $$
+
+  **Étape 3 : intervalle d’étude.** La période permet de se limiter à $\interff{-\frac{\pi}{3}}{\frac{\pi}{3}}$, et la parité à sa moitié.
+
+  **Conclusion.** $g$ est paire, de période $\dfrac{2\pi}{3}$ : il suffit de l’étudier sur $\interff{0}{\frac{\pi}{3}}$.
+
+  **3.** **Étape 1 : parité.** Pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  h(-x) &= (-x)\sin(-x) \\
+  &= (-x)(-\sin x) \\
+  &= x\sin x \\
+  &= h(x).
+  \end{aligned}
+  $$
+
+  $h$ est **paire**.
+
+  **Étape 2 : période.** $h$ n’est pas périodique. En effet, pour $k \in \N$, $h\left(\dfrac{\pi}{2} + 2k\pi\right) = \dfrac{\pi}{2} + 2k\pi$, qui devient aussi grand qu’on veut. Une fonction continue et périodique est bornée : ce n’est pas le cas de $h$.
+
+  **Conclusion.** On étudie $h$ sur $\interfo{0}{+\infty}$, puis on complète par symétrie par rapport à l’axe des ordonnées.
+
+  **4.** **Étape 1 : période.** $k(x + 2\pi) = \sin(x + 2\pi) + \cos(x + 2\pi) = \sin x + \cos x = k(x)$ : $k$ est périodique de période $2\pi$.
+
+  **Étape 2 : $k$ n’est pas paire.** $k\left(\dfrac{\pi}{2}\right) = 1 + 0 = 1$ et $k\left(-\dfrac{\pi}{2}\right) = -1 + 0 = -1$. Ces deux valeurs sont différentes.
+
+  **Étape 3 : $k$ n’est pas impaire.** Une fonction impaire définie en $0$ vérifie $k(0) = -k(0)$, donc $k(0) = 0$. Or $k(0) = 0 + 1 = 1$.
+
+  **Conclusion.** $k$ n’est ni paire ni impaire. On l’étudie sur un intervalle de longueur $2\pi$, par exemple $\interff{-\pi}{\pi}$.
 
   **À retenir.** La période de $x \mapsto \cos(\omega x)$ ou $\sin(\omega x)$ est $\dfrac{2\pi}{\omega}$. Pour prouver une parité, on fait un calcul général ; pour prouver qu’une fonction n’est ni paire ni impaire, un contre-exemple suffit.
 ---

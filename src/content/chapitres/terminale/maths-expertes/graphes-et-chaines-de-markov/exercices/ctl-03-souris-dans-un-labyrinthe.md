@@ -42,66 +42,107 @@ correction: |
 
   > **1. Démarche.** On traduit chaque porte par une arête et on compte.
 
-  $G$ a pour sommets $1, 2, 3, 4$ et pour arêtes $\{1, 2\}$, $\{1, 3\}$, $\{2, 3\}$, $\{3, 4\}$. Degrés : $d_1 = 2$, $d_2 = 2$, $d_3 = 3$, $d_4 = 1$.
+  **Étape 1 : graphe.** $G$ a pour sommets $1$, $2$, $3$ et $4$, et pour arêtes $\{1, 2\}$, $\{1, 3\}$, $\{2, 3\}$ et $\{3, 4\}$.
+
+  **Étape 2 : degrés.** Le degré d’une pièce est son nombre de portes :
+
+  | Pièce | $1$ | $2$ | $3$ | $4$ |
+  | --- | --- | --- | --- | --- |
+  | Voisines | $2$, $3$ | $1$, $3$ | $1$, $2$, $4$ | $3$ |
+  | Degré | $2$ | $2$ | $3$ | $1$ |
 
   > **2. Démarche.** Depuis une pièce de degré $d$, chaque pièce voisine est atteinte avec la probabilité $\dfrac{1}{d}$.
+
+  Les portes d’une pièce sont équiprobables : depuis une pièce de degré $d$, chaque pièce voisine est atteinte avec la probabilité $\dfrac{1}{d}$.
 
   $$
   P = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} & 0 \\ \frac{1}{2} & 0 & \frac{1}{2} & 0 \\ \frac{1}{3} & \frac{1}{3} & 0 & \frac{1}{3} \\ 0 & 0 & 1 & 0 \end{pmatrix}.
   $$
 
-  Chaque ligne a bien pour somme $1$.
+  *Vérification :* chaque ligne a pour somme $1$.
 
   **Partie B.**
 
   > **3. Démarche.** $\pi_0 = \begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}$ et $\pi_{n+1} = \pi_nP$.
 
-  $\pi_1$ est la première ligne de $P$ : $\pi_1 = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}$. Puis
+  **Étape 1 : $\pi_1$.** $\pi_0 = \begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}$, donc $\pi_1$ est la première ligne de $P$ :
 
   $$
-  \pi_2 = \pi_1P = \begin{pmatrix} \frac{1}{4} + \frac{1}{6} & \frac{1}{6} & \frac{1}{4} & \frac{1}{6} \end{pmatrix} = \begin{pmatrix} \frac{5}{12} & \frac{1}{6} & \frac{1}{4} & \frac{1}{6} \end{pmatrix}.
+  \pi_1 = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}.
   $$
 
-  (La somme vaut bien $\dfrac{5 + 2 + 3 + 2}{12} = 1$.)
+  **Étape 2 : $\pi_2 = \pi_1P$.**
+
+  - pièce $1$ : $\dfrac{1}{2} \times \dfrac{1}{2} + \dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{4} + \dfrac{1}{6} = \dfrac{5}{12}$ ;
+  - pièce $2$ : $\dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{6}$ ;
+  - pièce $3$ : $\dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$ ;
+  - pièce $4$ : $\dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{6}$.
+
+  **Conclusion.** $\pi_2 = \begin{pmatrix} \frac{5}{12} & \frac{1}{6} & \frac{1}{4} & \frac{1}{6} \end{pmatrix}$.
+
+  *Vérification :* $\dfrac{5 + 2 + 3 + 2}{12} = 1$.
 
   > **4. Démarche.** On n’entre dans la pièce $4$ que depuis la pièce $3$ : on utilise la probabilité d’être en $3$ à l’instant $2$.
 
-  La probabilité d’être dans la pièce $4$ à l’instant $3$ est $P(X_2 = 3) \times \dfrac{1}{3} = \dfrac{1}{4} \times \dfrac{1}{3} = \dfrac{1}{12}$. C’est aussi le quatrième coefficient de $\pi_3 = \pi_2P$, qui vaut $\dfrac{1}{4} \times \dfrac{1}{3}$ car seule la ligne $3$ de $P$ a un coefficient non nul dans la colonne $4$.
+  **Étape 1 : entrer dans la pièce $4$.** La seule porte de la pièce $4$ donne sur la pièce $3$. Pour être en $4$ à l’instant $3$, il faut être en $3$ à l’instant $2$, puis choisir la bonne porte parmi trois.
+
+  **Étape 2 : calcul.** D’après la question 3, la probabilité d’être en $3$ à l’instant $2$ est $\dfrac{1}{4}$ :
+
+  $$
+  P(X_3 = 4) = \frac{1}{4} \times \frac{1}{3} = \frac{1}{12}.
+  $$
+
+  **Conclusion.** La probabilité cherchée est $\dfrac{1}{12}$.
 
   **Partie C.**
 
   > **5. Démarche.** On calcule $\pi P$ avec $s = 8$, soit $\pi = \begin{pmatrix} \frac{2}{8} & \frac{2}{8} & \frac{3}{8} & \frac{1}{8} \end{pmatrix}$.
 
-  Les coefficients de $\pi P$ sont :
+  **Étape 1 : écriture de $\pi$.** $s = 2 + 2 + 3 + 1 = 8$, donc $\pi = \begin{pmatrix} \frac{2}{8} & \frac{2}{8} & \frac{3}{8} & \frac{1}{8} \end{pmatrix}$. Ses coefficients sont positifs, et leur somme est $1$.
+
+  **Étape 2 : calcul de $\pi P$.**
 
   - colonne $1$ : $\dfrac{2}{8} \times \dfrac{1}{2} + \dfrac{3}{8} \times \dfrac{1}{3} = \dfrac{1}{8} + \dfrac{1}{8} = \dfrac{2}{8}$ ;
-  - colonne $2$ : $\dfrac{2}{8} \times \dfrac{1}{2} + \dfrac{3}{8} \times \dfrac{1}{3} = \dfrac{2}{8}$ ;
+  - colonne $2$ : $\dfrac{2}{8} \times \dfrac{1}{2} + \dfrac{3}{8} \times \dfrac{1}{3} = \dfrac{1}{8} + \dfrac{1}{8} = \dfrac{2}{8}$ ;
   - colonne $3$ : $\dfrac{2}{8} \times \dfrac{1}{2} + \dfrac{2}{8} \times \dfrac{1}{2} + \dfrac{1}{8} \times 1 = \dfrac{3}{8}$ ;
   - colonne $4$ : $\dfrac{3}{8} \times \dfrac{1}{3} = \dfrac{1}{8}$.
 
-  Donc $\pi P = \pi$, et $\pi$ a des coefficients positifs de somme $1$ : c’est une distribution invariante.
+  **Conclusion.** $\pi P = \pi$ : $\pi$ est une distribution invariante.
 
   > **6. Démarche.** On suppose $\pi P = \pi$ et on exprime tout en fonction de $z$.
 
-  Les colonnes $4$, $1$ et $2$ de $\pi P = \pi$ (celle de la colonne $3$ s’en déduit), avec la condition de somme, forment un système. On remplace la troisième ligne par $L_2 - L_3$ : $x - y = \dfrac{y - x}{2}$, donc $\dfrac{3}{2}(x - y) = 0$, soit $x = y$.
+  **Étape 1 : équations.** On pose $\pi = \begin{pmatrix} x & y & z & t \end{pmatrix}$ et on suppose $\pi P = \pi$ :
+
+  - colonne $4$ : $t = \dfrac{z}{3}$ ;
+  - colonne $1$ : $x = \dfrac{y}{2} + \dfrac{z}{3}$ ;
+  - colonne $2$ : $y = \dfrac{x}{2} + \dfrac{z}{3}$.
+
+  L’équation de la colonne $3$ se déduit des autres.
+
+  **Étape 2 : $x = y$.** On soustrait les équations des colonnes $1$ et $2$ : $x - y = \dfrac{y - x}{2}$, donc $\dfrac{3}{2}(x - y) = 0$ et $x = y$.
+
+  **Étape 3 : tout en fonction de $z$.** Avec $y = x$, la colonne $1$ donne $\dfrac{x}{2} = \dfrac{z}{3}$, donc $x = \dfrac{2z}{3}$. On ajoute la condition de somme :
 
   $$
-  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{y}{2} + \dfrac{z}{3} \\[4pt] y = \dfrac{x}{2} + \dfrac{z}{3} \\[4pt] x + y + z + t = 1 \end{cases}
-  \iff
-  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{x}{2} + \dfrac{z}{3} \\[4pt] y = x \\[4pt] x + y + z + t = 1 \end{cases}
-  \iff
-  \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{2z}{3} \\[4pt] y = \dfrac{2z}{3} \\[4pt] \dfrac{8z}{3} = 1 \end{cases}
-  \iff
-  \begin{cases} t = \dfrac{1}{8} \\[4pt] x = \dfrac{2}{8} \\[4pt] y = \dfrac{2}{8} \\[4pt] z = \dfrac{3}{8} \end{cases}
+  \begin{aligned}
+  & \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{2z}{3} \\[4pt] y = \dfrac{2z}{3} \\[4pt] x + y + z + t = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} t = \dfrac{z}{3} \\[4pt] x = \dfrac{2z}{3} \\[4pt] y = \dfrac{2z}{3} \\[4pt] \dfrac{8z}{3} = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} t = \dfrac{1}{8} \\[4pt] x = \dfrac{2}{8} \\[4pt] y = \dfrac{2}{8} \\[4pt] z = \dfrac{3}{8} \end{cases}
+  \end{aligned}
   $$
 
-  Le système a une unique solution : la distribution invariante est unique.
+  **Conclusion.** Le système a une seule solution : la distribution invariante est unique.
 
   > **7. Démarche.** On interprète la distribution invariante comme une proportion de temps à long terme.
 
-  À long terme, la souris passe dans chaque pièce une proportion du temps proportionnelle au nombre de portes de cette pièce : $37,5$ % dans la pièce $3$, $25$ % dans chacune des pièces $1$ et $2$, $12,5$ % dans la pièce $4$.
+  La distribution invariante décrit la proportion du temps passé dans chaque pièce à long terme :
 
-  Conclusion : $\pi_2 = \begin{pmatrix} \frac{5}{12} & \frac{1}{6} & \frac{1}{4} & \frac{1}{6} \end{pmatrix}$, la souris est en pièce $4$ à l’instant $3$ avec la probabilité $\dfrac{1}{12}$, et l’unique distribution invariante est $\begin{pmatrix} \frac{1}{4} & \frac{1}{4} & \frac{3}{8} & \frac{1}{8} \end{pmatrix}$, proportionnelle aux degrés.
+  | Pièce | $1$ | $2$ | $3$ | $4$ |
+  | --- | --- | --- | --- | --- |
+  | Nombre de portes | $2$ | $2$ | $3$ | $1$ |
+  | Part du temps | $25$ % | $25$ % | $37{,}5$ % | $12{,}5$ % |
+
+  **Conclusion.** À long terme, le temps passé dans une pièce est proportionnel à son nombre de portes.
 
   **À retenir.** Pour une marche aléatoire sur un graphe non orienté (passage équiprobable vers chaque voisin), la distribution invariante est proportionnelle aux degrés des sommets.
 ---

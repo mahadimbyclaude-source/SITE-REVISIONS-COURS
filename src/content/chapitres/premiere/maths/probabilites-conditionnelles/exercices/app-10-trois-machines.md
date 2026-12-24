@@ -19,21 +19,51 @@ indices:
     Plus précis : $P(D) = P(M_1) \, P_{M_1}(D) + P(M_2) \, P_{M_2}(D) + P(M_3) \, P_{M_3}(D)$ et $P_D(M_i) = \dfrac{P(M_i \cap D)}{P(D)}$.
 
 correction: |
-  **1.** Les événements $M_1$, $M_2$ et $M_3$ sont incompatibles et leur réunion est l'univers : ils forment une partition. D'après la formule des probabilités totales,
+  > **1. Démarche.** Une pièce défectueuse peut venir de l’une des trois machines : il y a trois chemins qui mènent à $D$. On additionne leurs probabilités.
+
+  **Étape 1 : traduction.** $P(M_1) = 0{,}5$, $P(M_2) = 0{,}3$, $P(M_3) = 0{,}2$ ; $P_{M_1}(D) = 0{,}02$, $P_{M_2}(D) = 0{,}03$, $P_{M_3}(D) = 0{,}05$.
+
+  **Étape 2 : probabilité de chaque chemin.**
+
+  - $P(M_1 \cap D) = 0{,}5 \times 0{,}02 = 0{,}010$ ;
+  - $P(M_2 \cap D) = 0{,}3 \times 0{,}03 = 0{,}009$ ;
+  - $P(M_3 \cap D) = 0{,}2 \times 0{,}05 = 0{,}010$.
+
+  **Étape 3 : somme.** Chaque pièce vient d’une machine et d’une seule : $M_1$, $M_2$ et $M_3$ forment une partition de l’univers. D’après la formule des probabilités totales :
 
   $$
-  P(D) = P(M_1)\,P_{M_1}(D) + P(M_2)\,P_{M_2}(D) + P(M_3)\,P_{M_3}(D) = 0{,}5 \times 0{,}02 + 0{,}3 \times 0{,}03 + 0{,}2 \times 0{,}05.
+  \begin{aligned}
+  P(D) &= 0{,}010 + 0{,}009 + 0{,}010 \\
+  &= 0{,}029.
+  \end{aligned}
   $$
 
-  Donc $P(D) = 0{,}010 + 0{,}009 + 0{,}010 = 0{,}029$.
+  **Conclusion.** $2{,}9\ \%$ des pièces sont défectueuses.
 
-  **2.** On cherche $P_D(M_1)$ :
+  > **2. Démarche.** On sait que la pièce est défectueuse et on cherche sa machine : c’est $P_D(M_1)$.
 
   $$
-  P_D(M_1) = \frac{P(M_1 \cap D)}{P(D)} = \frac{0{,}5 \times 0{,}02}{0{,}029} = \frac{0{,}010}{0{,}029} = \frac{10}{29} \approx 0{,}34.
+  \begin{aligned}
+  P_D(M_1) &= \frac{P(M_1 \cap D)}{P(D)} \\
+  &= \frac{0{,}010}{0{,}029} \\
+  &= \frac{10}{29} \approx 0{,}34.
+  \end{aligned}
   $$
 
-  **3.** On calcule de même $P_D(M_2) = \dfrac{0{,}009}{0{,}029} = \dfrac{9}{29}$ et $P_D(M_3) = \dfrac{0{,}010}{0{,}029} = \dfrac{10}{29}$. On vérifie que $\dfrac{10}{29} + \dfrac{9}{29} + \dfrac{10}{29} = 1$.
+  **Conclusion.** La probabilité que la pièce vienne de $M_1$ est $\dfrac{10}{29}$, soit environ $34\ \%$.
 
-  Les machines $M_1$ et $M_3$ sont à égalité, avec la probabilité $\dfrac{10}{29}$ chacune, et $M_2$ est moins probable ($\dfrac{9}{29}$). Il n'y a donc pas de machine unique la plus probable. Remarque : $M_3$ ne produit que $20\ \%$ des pièces, mais ses pièces sont plus souvent défectueuses.
+  > **3. Démarche.** On calcule la même probabilité pour les deux autres machines, puis on compare.
+
+  $$
+  \begin{aligned}
+  P_D(M_2) &= \frac{0{,}009}{0{,}029} = \frac{9}{29} \approx 0{,}31 \\
+  P_D(M_3) &= \frac{0{,}010}{0{,}029} = \frac{10}{29} \approx 0{,}34
+  \end{aligned}
+  $$
+
+  *Vérification :* $\dfrac{10}{29} + \dfrac{9}{29} + \dfrac{10}{29} = 1$.
+
+  **Conclusion.** $M_1$ et $M_3$ sont à égalité, avec $\dfrac{10}{29}$ chacune : il n’y a pas une seule machine la plus probable. $M_1$ produit beaucoup de pièces avec peu de défauts, $M_3$ en produit peu avec beaucoup de défauts, et les deux effets se compensent.
+
+  **À retenir.** Quand il y a trois cas au lieu de deux, la méthode est la même : on additionne trois chemins au lieu de deux. Pour savoir d’où vient une pièce défectueuse, il faut tenir compte à la fois du taux de défauts et de la part de production.
 ---

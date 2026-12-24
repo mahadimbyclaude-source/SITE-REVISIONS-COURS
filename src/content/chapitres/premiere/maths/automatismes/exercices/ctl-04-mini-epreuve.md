@@ -37,39 +37,126 @@ indices:
     Plus précis : pour la 8, factorise $f'(x) = 3(x - 1)(x + 1)$ et utilise le signe d’un trinôme de coefficient dominant positif.
 
 correction: |
-  **1.** $25\ \%$ de $2{,}4$ : $0{,}25 \times 2{,}4 = 0{,}6$.
-
-  **2.** On met au même dénominateur $6$ : $\dfrac{1}{3} + \dfrac{1}{6} = \dfrac{2}{6} + \dfrac{1}{6} = \dfrac{3}{6} = \dfrac{1}{2}$.
-
-  **3.** $(-2)^3 = -8$ et $3^2 = 9$, donc $(-2)^3 + 3^2 = -8 + 9 = 1$.
-
-  **4.** On simplifie chaque racine : $\sqrt{45} = \sqrt{9 \times 5} = 3\sqrt{5}$ et $\sqrt{20} = \sqrt{4 \times 5} = 2\sqrt{5}$. Donc $\sqrt{45} - \sqrt{20} = 3\sqrt{5} - 2\sqrt{5} = \sqrt{5}$.
-
-  **5.** $(x + 3)^2 - x^2 = x^2 + 6x + 9 - x^2 = 6x + 9$.
-
-  **6.** $2x^2 - 8 = 0 \iff x^2 = 4 \iff x = 2$ ou $x = -2$. $S = \{-2\,;\,2\}$.
-
-  **7.** La fonction $f$ est dérivable sur $\R$ et $f'(x) = 3x^2 - 3$.
-
-  **8.** On factorise : $f'(x) = 3(x^2 - 1) = 3(x - 1)(x + 1)$. C'est un trinôme de coefficient dominant positif de racines $-1$ et $1$ : il est positif à l'extérieur de $[-1\,;\,1]$ et négatif entre. On calcule $f(-1) = -1 + 3 = 2$ et $f(1) = 1 - 3 = -2$.
+  > **1. Démarche.** $25\ \% = \dfrac{1}{4}$ : prendre $25\ \%$ d’un nombre, c’est le diviser par $4$.
 
   $$
-  \begin{array}{c|ccccccc}
-  x & -\infty & & -1 & & 1 & & +\infty \\ \hline
-  f'(x) & & + & 0 & - & 0 & + & \\ \hline
-  f & & \nearrow & 2 & \searrow & -2 & \nearrow &
+  2{,}4 \div 4 = 0{,}6.
+  $$
+
+  > **2. Démarche.** On réduit au même dénominateur, ici $6$.
+
+  $$
+  \frac{1}{3} + \frac{1}{6} = \frac{2}{6} + \frac{1}{6} = \frac{3}{6} = \frac{1}{2}.
+  $$
+
+  > **3. Démarche.** On calcule d’abord les puissances. Le cube d’un nombre négatif est négatif.
+
+  $(-2)^3 = (-2) \times (-2) \times (-2) = -8$ et $3^2 = 9$. Donc
+
+  $$
+  (-2)^3 + 3^2 = -8 + 9 = 1.
+  $$
+
+  > **4. Démarche.** On simplifie chaque racine pour faire apparaître la même, $\sqrt{5}$.
+
+  $\sqrt{45} = \sqrt{9 \times 5} = 3\sqrt{5}$ et $\sqrt{20} = \sqrt{4 \times 5} = 2\sqrt{5}$. Donc
+
+  $$
+  \sqrt{45} - \sqrt{20} = 3\sqrt{5} - 2\sqrt{5} = \sqrt{5}.
+  $$
+
+  > **5. Démarche.** On développe le carré avec $(a + b)^2 = a^2 + 2ab + b^2$, puis on réduit.
+
+  $$
+  \begin{aligned}
+  (x + 3)^2 - x^2 &= x^2 + 6x + 9 - x^2 \\
+  &= 6x + 9.
+  \end{aligned}
+  $$
+
+  > **6. Démarche.** Il n’y a pas de terme en $x$ : on isole $x^2$, sans calculer de discriminant. Une équation $x^2 = k$, avec $k > 0$, a deux solutions.
+
+  $$
+  \begin{aligned}
+  & 2x^2 - 8 = 0 \\
+  \iff\ & 2x^2 = 8 \\
+  \iff\ & x^2 = 4 \\
+  \iff\ & x = -2 \ \text{ ou } \ x = 2.
+  \end{aligned}
+  $$
+
+  Donc $S = \{-2\,;\,2\}$.
+
+  > **7. Démarche.** On dérive terme à terme : $(x^3)' = 3x^2$ et $(3x)' = 3$.
+
+  $f$ est une fonction polynôme, dérivable sur $\R$, et $f'(x) = 3x^2 - 3$.
+
+  > **8. Démarche.** On factorise $f'(x)$ pour trouver son signe, puis on en déduit les variations de $f$.
+
+  **Étape 1 : signe de $f'$.** $f'(x) = 3(x^2 - 1) = 3(x - 1)(x + 1)$. C’est un trinôme de racines $-1$ et $1$, de coefficient dominant $3 > 0$ : il est positif à l’extérieur des racines et négatif entre elles.
+
+  **Étape 2 : valeurs aux racines.** $f(-1) = (-1)^3 - 3 \times (-1) = -1 + 3 = 2$ et $f(1) = 1 - 3 = -2$.
+
+  **Étape 3 : tableau de variations.**
+
+  $$
+  \begin{array}{|c|ccccccc|}
+  \hline
+  x & -\infty & & -1 & & 1 & & +\infty \\
+  \hline
+  f'(x) & & + & 0 & - & 0 & + & \\
+  \hline
+   & & & 2 & & & & \\
+  f & & \nearrow & & \searrow & & \nearrow & \\
+   & & & & & -2 & & \\
+  \hline
   \end{array}
   $$
 
-  La fonction $f$ admet un maximum local égal à $2$ en $x = -1$ et un minimum local égal à $-2$ en $x = 1$.
+  $f$ admet un maximum local égal à $2$ en $x = -1$ et un minimum local égal à $-2$ en $x = 1$.
 
-  **9.** Pour une suite géométrique, $u_n = u_0 \times q^n$. Donc $u_6 = 64 \times \left(\dfrac{1}{2}\right)^6 = 64 \times \dfrac{1}{64} = 1$.
+  > **9. Démarche.** Pour une suite géométrique, $u_n = u_0 \times q^n$. On reconnaît ensuite que $64 = 2^6$.
 
-  **10.** Par définition de la probabilité conditionnelle : $P_A(B) = \dfrac{P(A \cap B)}{P(A)} = \dfrac{0{,}2}{0{,}5} = 0{,}4$.
+  $$
+  u_6 = 64 \times \left(\frac{1}{2}\right)^6 = 2^6 \times \frac{1}{2^6} = 1.
+  $$
 
-  **11.** On calcule le produit scalaire : $\vec{u} \cdot \vec{v} = 2 \times 1 + (-1) \times 2 = 0$. Le produit scalaire est nul, donc les vecteurs $\vec{u}$ et $\vec{v}$ sont **orthogonaux**.
+  > **10. Démarche.** On applique la définition de la probabilité conditionnelle : on divise par la probabilité de l’événement qui est supposé réalisé, ici $A$.
 
-  **12.** $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$ et $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$, donc la somme vaut $1$.
+  $$
+  \begin{aligned}
+  P_A(B) &= \frac{P(A \cap B)}{P(A)} \\
+  &= \frac{0{,}2}{0{,}5} \\
+  &= \frac{2}{5} \\
+  &= 0{,}4.
+  \end{aligned}
+  $$
 
-  **13.** On utilise $\left(\mathrm{e}^{ax}\right)' = a\,\mathrm{e}^{ax}$ : $h'(x) = 3\,\mathrm{e}^{3x}$.
+  > **11. Démarche.** Dans un repère orthonormé, deux vecteurs sont orthogonaux si et seulement si leur produit scalaire $xx' + yy'$ est nul.
+
+  $$
+  \begin{aligned}
+  \vec{u} \cdot \vec{v} &= 2 \times 1 + (-1) \times 2 \\
+  &= 2 - 2 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  Le produit scalaire est nul : **oui**, $\vec{u}$ et $\vec{v}$ sont orthogonaux.
+
+  > **12. Démarche.** Ce sont des valeurs remarquables à connaître par cœur.
+
+  $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$ et $\sin\dfrac{\pi}{6} = \dfrac{1}{2}$, donc
+
+  $$
+  \cos\frac{\pi}{3} + \sin\frac{\pi}{6} = \frac{1}{2} + \frac{1}{2} = 1.
+  $$
+
+  > **13. Démarche.** On utilise $\left(\mathrm{e}^{ax}\right)' = a\,\mathrm{e}^{ax}$, avec $a = 3$.
+
+  $$
+  h'(x) = 3\,\mathrm{e}^{3x}.
+  $$
+
+  **À retenir.** Dans une épreuve d’automatismes, on commence par les questions que l’on sait faire tout de suite et on revient ensuite sur les autres. Une question comme la 8 demande plus de temps : mieux vaut la garder pour la fin.
 ---

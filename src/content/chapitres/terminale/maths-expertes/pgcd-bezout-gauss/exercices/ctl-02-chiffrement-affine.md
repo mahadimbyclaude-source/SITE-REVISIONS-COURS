@@ -36,6 +36,10 @@ indices:
 correction: |
   > **1. Démarche.** Pour chaque lettre, on calcule $11x + 8$ puis son reste modulo $26$.
 
+  **Étape 1 : exemple.** Pour M, $x = 12$ : $11 \times 12 + 8 = 140 = 5 \times 26 + 10$. Le reste est $10$, donc M est remplacé par K.
+
+  **Étape 2 : toutes les lettres.**
+
   | Lettre | M | A | T | H | S |
   | --- | --- | --- | --- | --- | --- |
   | $x$ | $12$ | $0$ | $19$ | $7$ | $18$ |
@@ -43,21 +47,44 @@ correction: |
   | $y$ | $10$ | $8$ | $9$ | $7$ | $24$ |
   | Lettre chiffrée | K | I | J | H | Y |
 
-  Par exemple $140 = 5 \times 26 + 10$. Le mot MATHS est chiffré en KIJHY.
+  **Conclusion.** MATHS est chiffré en KIJHY.
 
   > **2. Démarche.** Calcul direct.
 
-  $11 \times 19 = 209 = 8 \times 26 + 1$, donc $11 \times 19 \equiv 1\;[26]$ : $19$ est un inverse de $11$ modulo $26$.
+  $11 \times 19 = 209 = 8 \times 26 + 1$.
+
+  **Conclusion.** $11 \times 19 \equiv 1\;[26]$ : $19$ est un inverse de $11$ modulo $26$.
 
   > **3. Démarche.** On isole $x$ en multipliant par l’inverse de $11$ ; pour l’équivalence, on fait les deux sens.
 
-  Si $y \equiv 11x + 8\;[26]$, alors $19y \equiv 209x + 152 \equiv x + 152\;[26]$. Donc $x \equiv 19y - 152\;[26]$. Or $-152 = -6 \times 26 + 4$, donc $x \equiv 19y + 4\;[26]$.
+  **Sens direct.** On suppose que $y \equiv 11x + 8\;[26]$ et on multiplie par $19$ :
 
-  Réciproquement, si $x \equiv 19y + 4\;[26]$, alors $11x + 8 \equiv 209y + 44 + 8 = 209y + 52 \equiv y + 0\;[26]$, car $209 \equiv 1$ et $52 = 2 \times 26$.
+  $$
+  \begin{aligned}
+  19y &\equiv 209x + 152\;[26] \\
+  &\equiv x + 152\;[26]
+  \end{aligned}
+  $$
+
+  Donc $x \equiv 19y - 152\;[26]$. Or $-152 = -6 \times 26 + 4$, donc $x \equiv 19y + 4\;[26]$.
+
+  **Réciproque.** On suppose que $x \equiv 19y + 4\;[26]$. Comme $209 \equiv 1$ et $52 = 2 \times 26 \equiv 0\;[26]$ :
+
+  $$
+  \begin{aligned}
+  11x + 8 &\equiv 209y + 44 + 8\;[26] \\
+  &\equiv y + 52\;[26] \\
+  &\equiv y\;[26].
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux congruences sont équivalentes.
 
   > **4. Démarche.** La question 3 montre que $x$ se retrouve à partir de $y$ : deux lettres de même chiffrement sont identiques. On déchiffre avec $x \equiv 19y + 4\;[26]$.
 
-  Si deux lettres $x$ et $x'$ ont le même chiffrement $y$, alors $x \equiv 19y + 4 \equiv x'\;[26]$, et comme $0 \leq x, x' \leq 25$, $x = x'$.
+  **Étape 1 : deux lettres différentes.** On suppose que deux lettres de numéros $x$ et $x'$ ont le même chiffrement $y$. D’après la question 3, $x \equiv 19y + 4 \equiv x'\;[26]$. Comme $x$ et $x'$ sont compris entre $0$ et $25$, $x = x'$. Deux lettres différentes sont donc toujours chiffrées par deux lettres différentes.
+
+  **Étape 2 : déchiffrement.** On calcule le reste de $19y + 4$ dans la division par $26$. Par exemple, pour R, $19 \times 17 + 4 = 327 = 12 \times 26 + 15$.
 
   | Lettre chiffrée | A | B | R | A | N | J |
   | --- | --- | --- | --- | --- | --- | --- |
@@ -66,15 +93,20 @@ correction: |
   | $x$ | $4$ | $23$ | $15$ | $4$ | $17$ | $19$ |
   | Lettre claire | E | X | P | E | R | T |
 
-  Par exemple $327 = 12 \times 26 + 15$. Le mot déchiffré est EXPERT.
+  **Conclusion.** ABRANJ se déchiffre en EXPERT.
 
   > **5. Démarche.** On calcule les deux chiffrements et on explique le problème avec le PGCD.
 
-  A ($x = 0$) donne $8$ ; N ($x = 13$) donne $12 \times 13 + 8 = 164 = 6 \times 26 + 8$, soit $8$ aussi. Les deux lettres sont chiffrées en I.
+  **Étape 1 : les deux chiffrements.**
 
-  Le message ne peut donc pas être déchiffré sans ambiguïté. La cause : $\operatorname{PGCD}(12\,;\,26) = 2 \neq 1$, donc $12$ n’a pas d’inverse modulo $26$ (si $12a' \equiv 1\;[26]$, alors $12a' - 26m = 1$ et $2$ diviserait $1$). On a d’ailleurs $12 \times 13 = 156 = 6 \times 26 \equiv 0\;[26]$.
+  - Pour A, $x = 0$ : $12 \times 0 + 8 = 8$, donc A est chiffré en I.
+  - Pour N, $x = 13$ : $12 \times 13 + 8 = 164 = 6 \times 26 + 8$, donc N est aussi chiffré en I.
 
-  Conclusion : MATHS devient KIJHY, ABRANJ se déchiffre en EXPERT, et un chiffrement affine $y \equiv ax + b\;[26]$ n’est utilisable que si $a$ est premier avec $26$.
+  **Étape 2 : conséquence.** Quand on reçoit un I, on ne peut pas savoir s’il vient de A ou de N : le message ne peut pas être déchiffré sans ambiguïté.
+
+  **Étape 3 : cause.** $\operatorname{PGCD}(12\,;\,26) = 2 \neq 1$. Si $12$ avait un inverse $a'$ modulo $26$, on aurait $12a' - 26m = 1$ avec $m$ entier, et $2$ diviserait $1$ : c’est impossible.
+
+  **Conclusion.** Ce chiffrement n’est pas utilisable. Un chiffrement $y \equiv ax + b\;[26]$ ne l’est que si $a$ est premier avec $26$.
 
   **À retenir.** Une clé de chiffrement affine $x \mapsto ax + b$ modulo $n$ est décodable si et seulement si $a$ a un inverse modulo $n$, c’est-à-dire si $\operatorname{PGCD}(a\,;\,n) = 1$ (théorème de Bézout). Le déchiffrement s’obtient en multipliant par cet inverse.
 ---

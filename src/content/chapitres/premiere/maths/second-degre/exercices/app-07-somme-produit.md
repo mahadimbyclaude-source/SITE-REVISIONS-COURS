@@ -13,23 +13,53 @@ indices:
   - |
     $x_1 x_2 = \dfrac{c}{a}$ et $x_1 + x_2 = -\dfrac{b}{a}$. Pour la 2, deux nombres de somme $S$ et de produit $P$ sont les solutions de $x^2 - Sx + P = 0$.
 correction: |
-  **1.** $5 \times 1^2 - 3 \times 1 - 2 = 5 - 3 - 2 = 0$ : $1$ est bien solution.
+  > **1. Démarche.** On vérifie qu’un nombre est solution en remplaçant $x$ par ce nombre. Ensuite, quand on connaît une racine d’un trinôme, le **produit des racines** $\dfrac{c}{a}$ donne l’autre sans calculer $\Delta$.
 
-  Le produit des solutions vaut $\dfrac{c}{a} = -\dfrac{2}{5}$. Avec $x_1 = 1$, on obtient $x_2 = -\dfrac{2}{5}$.
-
-  Vérification avec la somme : $1 - \dfrac{2}{5} = \dfrac{3}{5}$, et on a bien $-\dfrac{b}{a} = \dfrac{3}{5}$.
-
-  **2.** On cherche deux réels $x$ et $y$ qui vérifient le système ci-dessous. On le résout par substitution, en remplaçant $y$ par $7 - x$ dans la seconde équation :
+  **Étape 1 : $1$ est solution.** On remplace $x$ par $1$ :
 
   $$
-  \begin{cases} x + y = 7 \\ xy = 10 \end{cases}
-  \iff
-  \begin{cases} y = 7 - x \\ x(7 - x) = 10 \end{cases}
-  \iff
-  \begin{cases} y = 7 - x \\ x^2 - 7x + 10 = 0 \end{cases}
+  5 \times 1^2 - 3 \times 1 - 2 = 5 - 3 - 2 = 0.
   $$
 
-  On reconnaît l’équation dont les solutions ont pour somme $7$ et pour produit $10$. $\Delta = 49 - 40 = 9$ et $\sqrt{9} = 3$, d’où $x = \dfrac{7 - 3}{2} = 2$ ou $x = \dfrac{7 + 3}{2} = 5$, puis $y = 5$ ou $y = 2$.
+  Donc $1$ est bien solution de l’équation.
 
-  Les deux nombres sont $2$ et $5$ : en effet $2 + 5 = 7$ et $2 \times 5 = 10$.
+  **Étape 2 : l’autre solution.** Ici $a = 5$, $b = -3$ et $c = -2$. Si $x_1$ et $x_2$ sont les solutions, alors
+
+  $$
+  x_1 \times x_2 = \frac{c}{a} = \frac{-2}{5} = -\frac{2}{5}.
+  $$
+
+  Avec $x_1 = 1$, on obtient $1 \times x_2 = -\dfrac{2}{5}$.
+
+  **Conclusion.** L’autre solution est $x_2 = -\dfrac{2}{5}$.
+
+  *Vérification avec la somme :* on doit avoir $x_1 + x_2 = -\dfrac{b}{a} = \dfrac{3}{5}$, et en effet $1 - \dfrac{2}{5} = \dfrac{5}{5} - \dfrac{2}{5} = \dfrac{3}{5}$.
+
+  > **2. Démarche.** On traduit les deux conditions par un système. Par substitution, on se ramène à une équation du second degré.
+
+  **Étape 1 : mise en équation.** On cherche deux réels $x$ et $y$ tels que $x + y = 7$ et $xy = 10$. De la première équation, on tire $y = 7 - x$, que l’on remplace dans la seconde :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} x + y = 7 \\ xy = 10 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = 7 - x \\ x(7 - x) = 10 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = 7 - x \\ x^2 - 7x + 10 = 0 \end{cases}
+  \end{aligned}
+  $$
+
+  En effet, $x(7 - x) = 10 \iff 7x - x^2 = 10 \iff x^2 - 7x + 10 = 0$.
+
+  **Étape 2 : résolution.** $\Delta = (-7)^2 - 4 \times 1 \times 10 = 49 - 40 = 9 > 0$ et $\sqrt{\Delta} = 3$. Donc
+
+  $$
+  x = \frac{7 - 3}{2} = 2 \quad \text{ou} \quad x = \frac{7 + 3}{2} = 5.
+  $$
+
+  **Étape 3 : calcul de $y$.** Si $x = 2$, alors $y = 7 - 2 = 5$. Si $x = 5$, alors $y = 7 - 5 = 2$. On trouve les mêmes nombres dans les deux cas.
+
+  **Conclusion.** Les deux nombres cherchés sont $2$ et $5$.
+
+  *Vérification :* $2 + 5 = 7$ et $2 \times 5 = 10$.
+
+  **À retenir.** Si un trinôme a deux racines, leur somme est $-\dfrac{b}{a}$ et leur produit est $\dfrac{c}{a}$. Réciproquement, deux nombres de somme $s$ et de produit $p$ sont les solutions de l’équation $x^2 - sx + p = 0$.
 ---

@@ -23,21 +23,49 @@ indices:
 correction: |
   > **1. Démarche.** On nie chaque partie, puis on les échange.
 
-  - **a.** « Si le sol n’est pas mouillé, alors il ne pleut pas. »
-  - **b.** « $n$ pair $\Rightarrow$ $n^2$ pair ».
-  - **c.** « $x^2 = 1 \Rightarrow x = 1$ ».
+  La contraposée de « $P \Rightarrow Q$ » est « $\text{non}(Q) \Rightarrow \text{non}(P)$ ».
+
+  **1.a.** « Si le sol n’est pas mouillé, alors il ne pleut pas. »
+
+  **1.b.** La négation de « impair » est « pair » : « $n$ pair $\Rightarrow$ $n^2$ pair ».
+
+  **1.c.** La négation de « $\neq$ » est « $=$ » : « $x^2 = 1 \Rightarrow x = 1$ ».
 
   > **2. Démarche.** Une implication et sa contraposée sont vraies ou fausses en même temps.
 
-  La contraposée « $x^2 = 1 \Rightarrow x = 1$ » est fausse : $x = -1$ vérifie $x^2 = 1$ mais $x \neq 1$. Donc **c** est fausse aussi. On le vérifie directement : $x = -1$ vérifie $x \neq 1$, mais $x^2 = 1$.
+  **Étape 1 : la contraposée.** « $x^2 = 1 \Rightarrow x = 1$ » est fausse : pour $x = -1$, $x^2 = 1$, mais $x \neq 1$.
+
+  **Étape 2 : l’implication.** Une implication et sa contraposée ont la même valeur de vérité.
+
+  **Conclusion.** L’implication **c** est fausse.
+
+  *Vérification :* $x = -1$ vérifie $x \neq 1$, et pourtant $x^2 = 1$.
 
   > **3. Démarche.** On démontre « $n$ pair $\Rightarrow$ $n^2$ pair », plus facile car « pair » donne une écriture de $n$.
 
-  Supposons $n$ pair : $n = 2k$ avec $k$ entier. Alors $n^2 = 4k^2 = 2(2k^2)$ est pair. La contraposée est vraie, donc **b** est vraie.
+  **Étape 1 : la contraposée.** On démontre « $n$ pair $\Rightarrow$ $n^2$ pair ».
+
+  **Étape 2 : démonstration.** On suppose que $n$ est pair : $n = 2k$, avec $k$ entier. Alors :
+
+  $$
+  \begin{aligned}
+  n^2 &= (2k)^2 \\
+  &= 4k^2 \\
+  &= 2 \times (2k^2).
+  \end{aligned}
+  $$
+
+  $2k^2$ est un entier, donc $n^2$ est pair.
+
+  **Conclusion.** La contraposée est vraie, donc l’implication « $n^2$ impair $\Rightarrow$ $n$ impair » est vraie.
 
   > **4. Démarche.** La contraposée est « si $a \leq 1$ et $b \leq 1$, alors $a + b \leq 2$ ».
 
-  Supposons $a \leq 1$ et $b \leq 1$. En additionnant ces inégalités, $a + b \leq 2$. La contraposée est démontrée, donc l’implication de départ est vraie.
+  **Étape 1 : la contraposée.** La négation de « $a > 1$ ou $b > 1$ » est « $a \leq 1$ et $b \leq 1$ ». La négation de « $a + b > 2$ » est « $a + b \leq 2$ ». La contraposée est donc : « si $a \leq 1$ et $b \leq 1$, alors $a + b \leq 2$ ».
+
+  **Étape 2 : démonstration.** On suppose que $a \leq 1$ et $b \leq 1$. On additionne ces deux inégalités : $a + b \leq 2$.
+
+  **Conclusion.** La contraposée est vraie, donc : si $a + b > 2$, alors $a > 1$ ou $b > 1$.
 
   **À retenir.** On passe par la contraposée quand la négation de la conclusion donne une information plus facile à utiliser que l’hypothèse.
 ---

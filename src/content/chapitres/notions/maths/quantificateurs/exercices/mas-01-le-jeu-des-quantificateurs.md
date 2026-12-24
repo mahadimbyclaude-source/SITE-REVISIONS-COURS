@@ -50,51 +50,153 @@ indices:
 correction: |
   > **1. Démarche.** On cherche un $x$ qui n’a pas de racine carrée.
 
-  Fausse : pour $x = -1$, aucun réel $y$ ne vérifie $y^2 = -1$.
+  Pour montrer qu’une phrase qui commence par « pour tout » est fausse, il suffit d’un contre-exemple.
+
+  **Contre-exemple.** On prend $x = -1$. Un carré est positif ou nul, donc aucun réel $y$ ne vérifie $y^2 = -1$.
+
+  **Conclusion.** La proposition 1 est **fausse**.
 
   > **2. Démarche.** On cherche un $y$ qui marche pour tous les $x$.
 
-  Vraie : $y = 1$ convient, car $x \times 1 = x$ pour tout réel $x$.
+  **Étape 1 : proposer un $y$.** On prend $y = 1$. Ce choix ne dépend pas de $x$.
+
+  **Étape 2 : vérifier pour tous les $x$.** Pour tout réel $x$, $xy = x \times 1 = x$.
+
+  **Conclusion.** La proposition 2 est **vraie**.
 
   > **3. Démarche.** $\varepsilon$ est donné d’abord ; on choisit $n$ en fonction de $\varepsilon$.
 
-  Vraie. Soit $\varepsilon > 0$, et $n$ un entier tel que $n > \dfrac{1}{\varepsilon}$ ; alors $n > 0$, donc $n \in \N^*$, et $\dfrac{1}{n} < \varepsilon$ (on multiplie $\dfrac{1}{\varepsilon} < n$ par $\dfrac{\varepsilon}{n} > 0$).
+  **Étape 1 : choisir $n$.** Soit $\varepsilon > 0$. On admet qu’il existe un entier naturel $n$ tel que $n > \dfrac{1}{\varepsilon}$. Comme $\dfrac{1}{\varepsilon} > 0$, on a $n > 0$, donc $n \in \N^*$.
+
+  **Étape 2 : vérifier.** On multiplie l’inégalité $\dfrac{1}{\varepsilon} < n$ par $\dfrac{\varepsilon}{n} > 0$ :
+
+  $$
+  \frac{1}{n} < \varepsilon.
+  $$
+
+  **Conclusion.** La proposition 3 est **vraie**. L’entier $n$ dépend de $\varepsilon$ : plus $\varepsilon$ est petit, plus $n$ est grand.
 
   > **4. Démarche.** On montre la négation : $\forall n \in \N^*,\ \exists \varepsilon > 0,\ \dfrac{1}{n} \geq \varepsilon$.
 
-  Fausse. Soit $n \in \N^*$ ; pour $\varepsilon = \dfrac{1}{n} > 0$, on n’a pas $\dfrac{1}{n} < \varepsilon$. Aucun $n$ ne convient pour tous les $\varepsilon$.
+  **Étape 1 : fixer $n$.** Soit $n \in \N^*$ quelconque.
+
+  **Étape 2 : trouver un $\varepsilon$ qui pose problème.** On prend $\varepsilon = \dfrac{1}{n}$, qui est strictement positif. On a $\dfrac{1}{n} = \varepsilon$, donc l’inégalité stricte $\dfrac{1}{n} < \varepsilon$ est fausse.
+
+  **Conclusion.** Aucun entier $n$ ne convient pour tous les $\varepsilon$ : la proposition 4 est **fausse**. On a seulement échangé les deux quantificateurs de la proposition 3.
 
   > **5. Démarche.** On minore $y^2 - 2y$ par un nombre qui ne dépend pas de $y$.
 
-  Vraie. Pour tout réel $y$, $y^2 - 2y = (y - 1)^2 - 1 \geq -1$. Donc $x = -1$ convient.
+  **Étape 1 : minorer $y^2 - 2y$.** On met l’expression sous forme canonique. Pour tout réel $y$ :
+
+  $$
+  \begin{aligned}
+  y^2 - 2y &= (y - 1)^2 - 1 \\
+  &\geq -1,
+  \end{aligned}
+  $$
+
+  car un carré est positif ou nul.
+
+  **Étape 2 : choisir $x$.** On prend $x = -1$, qui ne dépend pas de $y$. D’après l’étape 1, $x \leq y^2 - 2y$ pour tout réel $y$.
+
+  **Conclusion.** La proposition 5 est **vraie**.
 
   > **6. Démarche.** Pour $x$ donné, on choisit $y$ pour que $x + y$ soit inférieur à tous les carrés.
 
-  Vraie. Soit $x \in \R$ et $y = -x$. Pour tout réel $z$, $x + y = 0 \leq z^2$.
+  **Étape 1 : choisir $y$.** Soit $x \in \R$. On prend $y = -x$ : ce choix peut dépendre de $x$, mais pas de $z$.
+
+  **Étape 2 : vérifier pour tous les $z$.** Pour tout réel $z$ :
+
+  $$
+  x + y = 0 \leq z^2.
+  $$
+
+  **Conclusion.** La proposition 6 est **vraie**.
 
   > **7. Démarche.** Pour chaque $x$, le nombre $c$ peut dépendre de $x$.
 
-  Soit $x \in \R$ ; $c = f(x)$ convient. Donc (ii) est vraie pour toute fonction : elle ne dit rien du tout.
+  Soit $x \in \R$. On prend $c = f(x)$ : on a bien $f(x) = c$.
+
+  **Conclusion.** (ii) est vraie pour toute fonction $f$. Le nombre $c$ peut changer avec $x$ : cette phrase ne dit donc rien de particulier sur $f$.
 
   > **8. Démarche.** On montre les deux implications.
 
-  Si (i) est vraie, avec un réel $c$ : pour tous réels $x$ et $y$, $f(x) = c = f(y)$, donc (iii) est vraie. Si (iii) est vraie, posons $c = f(0)$ : pour tout réel $x$, $f(x) = f(0) = c$ (on applique (iii) avec $y = 0$), donc (i) est vraie.
+  **Étape 1 : si (i) est vraie, alors (iii) est vraie.** Il existe un réel $c$ tel que $f(x) = c$ pour tout réel $x$. Soit $x$ et $y$ deux réels :
+
+  $$
+  f(x) = c
+  \qquad\text{et}\qquad
+  f(y) = c,
+  $$
+
+  donc $f(x) = f(y)$. La proposition (iii) est vraie.
+
+  **Étape 2 : si (iii) est vraie, alors (i) est vraie.** On pose $c = f(0)$. Soit $x$ un réel. On applique (iii) avec $y = 0$ :
+
+  $$
+  f(x) = f(0) = c.
+  $$
+
+  Le réel $c$ ne dépend pas de $x$ : la proposition (i) est vraie.
+
+  **Conclusion.** (i) et (iii) sont équivalentes : les deux disent que $f$ est constante.
 
   > **9. Démarche.** On échange les quantificateurs et on nie l’égalité.
 
-  Négation de (i) : $\forall c \in \R,\ \exists x \in \R,\ f(x) \neq c$. Négation de (iii) : $\exists x \in \R,\ \exists y \in \R,\ f(x) \neq f(y)$. Les deux disent que $f$ n’est pas constante.
+  On change chaque $\forall$ en $\exists$, chaque $\exists$ en $\forall$, et $=$ en $\neq$.
+
+  - Négation de (i) : $\forall c \in \R,\ \exists x \in \R,\ f(x) \neq c$.
+  - Négation de (iii) : $\exists x \in \R,\ \exists y \in \R,\ f(x) \neq f(y)$.
+
+  **Conclusion.** Les deux négations disent que $f$ n’est pas constante.
 
   > **10. Démarche.** Pour $\varepsilon$ donné, on cherche un rang $N$ qui dépend de $\varepsilon$.
 
-  Soit $\varepsilon > 0$, et $N$ un entier tel que $N > \dfrac{1}{\varepsilon}$. Pour tout $n \geq N$ : $n + 1 > N > \dfrac{1}{\varepsilon}$, donc $|u_n| = \dfrac{1}{n + 1} < \varepsilon$. La suite tend vers $0$.
+  **Étape 1 : choisir $N$.** Soit $\varepsilon > 0$. On prend un entier naturel $N$ tel que $N > \dfrac{1}{\varepsilon}$.
+
+  **Étape 2 : vérifier pour tout $n \geq N$.** Soit $n \geq N$. Alors
+
+  $$
+  n + 1 > N > \frac{1}{\varepsilon}.
+  $$
+
+  Ces nombres sont strictement positifs, donc on peut passer aux inverses, ce qui change le sens :
+
+  $$
+  |u_n| = \frac{1}{n + 1} < \varepsilon.
+  $$
+
+  **Conclusion.** La suite $(u_n)$ tend vers $0$.
 
   > **11. Démarche.** On nie, puis on trouve un $\varepsilon$ que la suite ne respecte jamais.
 
-  La négation s’écrit $\exists \varepsilon > 0,\ \forall N \in \N,\ \exists n \geq N,\ |u_n| \geq \varepsilon$. Pour $(v_n)$, prenons $\varepsilon = \dfrac{1}{2}$ : soit $N \in \N$, alors $n = N$ convient, car $|v_N| = 1 \geq \dfrac{1}{2}$. Donc $(v_n)$ ne tend pas vers $0$.
+  **Étape 1 : écrire la négation.** On échange les quantificateurs, et $<$ devient $\geq$ :
+
+  $$
+  \exists \varepsilon > 0,\ \forall N \in \N,\ \exists n \geq N,\ |u_n| \geq \varepsilon.
+  $$
+
+  **Étape 2 : l’appliquer à $(v_n)$.** On prend $\varepsilon = \dfrac{1}{2}$. Soit $N \in \N$. On prend $n = N$ : on a bien $n \geq N$, et
+
+  $$
+  |v_n| = \left|(-1)^N\right| = 1 \geq \frac{1}{2}.
+  $$
+
+  **Conclusion.** La suite $(v_n)$ ne tend pas vers $0$.
 
   > **12. Démarche.** On raisonne par l’absurde, sur un $n \geq N$ quelconque.
 
-  Soit $n \geq N$. Si $u_n \neq 0$, alors $\varepsilon = |u_n| > 0$, et l’hypothèse donne $|u_n| < |u_n|$ : c’est impossible. Donc $u_n = 0$. En échangeant « $\exists N$ » et « $\forall \varepsilon$ », on obtient une propriété beaucoup plus forte : la suite est nulle à partir du rang $N$.
+  **Étape 1 : raisonnement par l’absurde.** Soit $n \geq N$. On suppose que $u_n \neq 0$.
+
+  **Étape 2 : choisir $\varepsilon$.** On prend $\varepsilon = |u_n|$, qui est strictement positif. L’hypothèse est vraie pour tous les $\varepsilon > 0$, donc pour celui-là :
+
+  $$
+  |u_n| < \varepsilon = |u_n|.
+  $$
+
+  Un nombre n’est pas strictement inférieur à lui-même : c’est impossible.
+
+  **Conclusion.** $u_n = 0$ pour tout $n \geq N$. En échangeant « $\exists N$ » et « $\forall \varepsilon$ », on obtient une propriété beaucoup plus forte : la suite est nulle à partir du rang $N$.
 
   **À retenir.** Dans une phrase quantifiée, chaque variable introduite par $\exists$ peut dépendre de toutes celles introduites avant elle, et seulement de celles-là. Échanger $\forall$ et $\exists$ change le sens.
 ---

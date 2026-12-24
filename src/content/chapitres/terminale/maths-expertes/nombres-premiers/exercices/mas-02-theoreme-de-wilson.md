@@ -53,17 +53,53 @@ correction: |
 
   > **3. Démarche.** $a' = a$ équivaut à $a^2 \equiv 1$, c’est-à-dire à $p \mid (a - 1)(a + 1)$ ; on utilise le lemme d’Euclide.
 
-  $a' = a \iff a^2 \equiv 1\;[p] \iff p \mid (a - 1)(a + 1)$. Comme $p$ est premier, cela équivaut à $p \mid a - 1$ ou $p \mid a + 1$. Avec $1 \leq a \leq p - 1$ : $0 \leq a - 1 \leq p - 2$, donc $p \mid a - 1 \iff a = 1$ ; et $2 \leq a + 1 \leq p$, donc $p \mid a + 1 \iff a = p - 1$.
+  **Étape 1 : traduire $a' = a$.**
+
+  $$
+  \begin{aligned}
+  a' = a &\iff a^2 \equiv 1\;[p] \\
+  &\iff p \text{ divise } a^2 - 1 \\
+  &\iff p \text{ divise } (a - 1)(a + 1).
+  \end{aligned}
+  $$
+
+  **Étape 2 : utiliser que $p$ est premier.** D’après le lemme d’Euclide, cela équivaut à « $p$ divise $a - 1$ » ou « $p$ divise $a + 1$ ».
+
+  **Étape 3 : les deux cas**, avec $1 \leq a \leq p - 1$.
+
+  - $0 \leq a - 1 \leq p - 2$ : le seul multiple de $p$ possible est $0$, donc $a = 1$.
+  - $2 \leq a + 1 \leq p$ : le seul multiple de $p$ possible est $p$, donc $a = p - 1$.
+
+  **Conclusion.** $a' = a$ si et seulement si $a = 1$ ou $a = p - 1$.
 
   > **4. Démarche.** Les nombres de $2$ à $p - 2$ se répartissent en paires $\{a, a'\}$ avec $a \neq a'$ ; chaque paire a un produit congru à $1$.
 
-  D’après les questions 2 et 3, chaque $a \in \{2, \ldots, p - 2\}$ a un inverse $a'$ dans le même ensemble (car $a' \neq 1$ et $a' \neq p - 1$, sinon $a$ serait l’inverse de $1$ ou de $p - 1$, c’est-à-dire $1$ ou $p - 1$), et $a' \neq a$. De plus l’inverse de $a'$ est $a$. Les éléments de $\{2, \ldots, p - 2\}$ se regroupent donc en paires $\{a, a'\}$ de produit $aa' \equiv 1$, et
+  **Étape 1 : former des paires.** Soit $a \in \{2, \ldots, p - 2\}$ et $a'$ son inverse.
+
+  - D’après la question 3, $a' \neq a$.
+  - $a'$ est aussi dans $\{2, \ldots, p - 2\}$ : si $a'$ valait $1$ ou $p - 1$, son inverse $a$ vaudrait $1$ ou $p - 1$.
+  - L’inverse de $a'$ est $a$.
+
+  Les éléments de $\{2, \ldots, p - 2\}$ se regroupent donc en paires $\{a, a'\}$ telles que $aa' \equiv 1\;[p]$.
+
+  **Étape 2 : produit des paires.** On multiplie toutes ces paires :
 
   $$
-  2 \times 3 \times \cdots \times (p - 2) \equiv 1\;[p], \qquad \text{puis} \qquad (p - 1)! \equiv 1 \times 1 \times (p - 1) \equiv -1\;[p].
+  2 \times 3 \times \cdots \times (p - 2) \equiv 1\;[p].
   $$
 
-  Pour $p = 2$ : $1! = 1 \equiv -1\;[2]$, le résultat est encore vrai.
+  **Étape 3 : factorielle.** Il reste les facteurs $1$ et $p - 1$ :
+
+  $$
+  \begin{aligned}
+  (p - 1)! &\equiv 1 \times 1 \times (p - 1)\;[p] \\
+  &\equiv -1\;[p].
+  \end{aligned}
+  $$
+
+  **Étape 4 : cas $p = 2$.** $1! = 1 \equiv -1\;[2]$ : le résultat est encore vrai.
+
+  **Conclusion.** Si $p$ est premier, alors $(p - 1)! \equiv -1\;[p]$.
 
   > **5. Démarche.** On cherche, pour chaque $a$ de $2$ à $9$, le nombre $a'$ tel que $aa' \equiv 1\;[11]$.
 
@@ -71,14 +107,31 @@ correction: |
 
   > **6. Démarche.** Par l’absurde : un diviseur $d$ de $n$ avec $1 < d < n$ divise $(n - 1)!$ et diviserait $(n - 1)! + 1$.
 
-  Soit $d$ un diviseur de $n$ tel que $1 < d < n$. Alors $d \leq n - 1$, donc $d$ est l’un des facteurs de $(n - 1)!$ : $d$ divise $(n - 1)!$. Si l’on avait $(n - 1)! \equiv -1\;[n]$, $n$ diviserait $(n - 1)! + 1$, donc $d$ aussi, et $d$ diviserait $\left((n - 1)! + 1\right) - (n - 1)! = 1$ : impossible car $d > 1$. Avec la partie B, le théorème de Wilson est démontré.
+  On raisonne par l’absurde : on suppose que $n$ n’est pas premier et que $(n - 1)! \equiv -1\;[n]$.
+
+  **Étape 1 : $d$ divise $(n - 1)!$.** Comme $n$ n’est pas premier, il a un diviseur $d$ tel que $1 < d < n$. Alors $2 \leq d \leq n - 1$, donc $d$ est l’un des facteurs de $(n - 1)!$.
+
+  **Étape 2 : $d$ divise $(n - 1)! + 1$.** D’après l’hypothèse, $n$ divise $(n - 1)! + 1$. Comme $d$ divise $n$, $d$ divise aussi $(n - 1)! + 1$.
+
+  **Étape 3 : contradiction.** $d$ divise la différence
+
+  $$
+  \left((n - 1)! + 1\right) - (n - 1)! = 1.
+  $$
+
+  C’est impossible, car $d > 1$.
+
+  **Conclusion.** Si $(n - 1)! \equiv -1\;[n]$, alors $n$ est premier. Avec la partie B, le théorème de Wilson est démontré.
 
   > **7. Démarche.** On associe les facteurs $j$ et $p - j$ pour $j$ de $1$ à $2k$ : $p - 1 = 4k$ facteurs, donc $2k$ paires, de produit $j(p - j) \equiv -j^2$.
 
   $p - 1 = 4k$, donc $(p - 1)! = \displaystyle\prod_{j=1}^{2k} j(p - j)$, car lorsque $j$ va de $1$ à $2k$, $p - j$ va de $p - 1 = 4k$ à $p - 2k = 2k + 1$. Or $j(p - j) \equiv -j^2\;[p]$. Donc
 
   $$
-  -1 \equiv (p - 1)! \equiv \prod_{j=1}^{2k}\left(-j^2\right) = (-1)^{2k}\left(\prod_{j=1}^{2k} j\right)^2 = \left((2k)!\right)^2\;[p].
+  \begin{aligned}
+  -1 \equiv (p - 1)! \equiv \prod_{j=1}^{2k}\left(-j^2\right) &= (-1)^{2k}\left(\prod_{j=1}^{2k} j\right)^2 \\
+  &= \left((2k)!\right)^2\;[p].
+  \end{aligned}
   $$
 
   > **8. Démarche.** $13 = 4 \times 3 + 1$, donc $k = 3$ et $(2k)! = 6!$.
@@ -87,13 +140,16 @@ correction: |
 
   > **9. Démarche.** Par l’absurde : on calcule $x^{p-1}$ de deux façons, avec $p - 1 = 2(2k + 1)$.
 
-  Supposons $x^2 \equiv -1\;[p]$. Alors $p$ ne divise pas $x$ (sinon $0 \equiv -1$). Le petit théorème de Fermat donne $x^{p-1} \equiv 1\;[p]$. Mais $p - 1 = 4k + 2 = 2(2k + 1)$, donc
+  **Étape 1 : raisonner par l’absurde.** Supposons $x^2 \equiv -1\;[p]$. Alors $p$ ne divise pas $x$ (sinon $0 \equiv -1$). Le petit théorème de Fermat donne $x^{p-1} \equiv 1\;[p]$. Mais $p - 1 = 4k + 2 = 2(2k + 1)$, donc
 
   $$
-  x^{p-1} = \left(x^2\right)^{2k+1} \equiv (-1)^{2k+1} = -1\;[p].
+  \begin{aligned}
+  x^{p-1} &= \left(x^2\right)^{2k+1} \equiv (-1)^{2k+1} \\
+  &= -1\;[p].
+  \end{aligned}
   $$
 
-  On aurait $1 \equiv -1\;[p]$, donc $p$ diviserait $2$, ce qui est faux puisque $p \geq 3$. Ainsi, $-1$ est un carré modulo $p$ quand $p \equiv 1\;[4]$, et n’en est pas un quand $p \equiv 3\;[4]$.
+  **Étape 2 : contradiction.** On aurait $1 \equiv -1\;[p]$, donc $p$ diviserait $2$, ce qui est faux puisque $p \geq 3$. Ainsi, $-1$ est un carré modulo $p$ quand $p \equiv 1\;[4]$, et n’en est pas un quand $p \equiv 3\;[4]$.
 
   **À retenir.** Modulo un nombre premier $p$, tout nombre non multiple de $p$ a un inverse (théorème de Bézout), et seuls $1$ et $-1$ sont leurs propres inverses. Regrouper les facteurs d’un produit par paires est une technique efficace pour calculer modulo $p$.
 ---

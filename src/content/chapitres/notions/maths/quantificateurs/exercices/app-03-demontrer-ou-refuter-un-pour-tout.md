@@ -24,27 +24,74 @@ indices:
 correction: |
   > **1. Démarche.** On étudie le signe de la différence $x^2 - x$ pour un $x \geq 1$ quelconque.
 
-  Vraie. Soit $x \geq 1$ : $x^2 - x = x(x - 1)$, avec $x > 0$ et $x - 1 \geq 0$, donc $x^2 - x \geq 0$.
+  **Étape 1 : élément quelconque.** Soit $x$ un réel tel que $x \geq 1$.
+
+  **Étape 2 : signe de la différence.** $x^2 - x = x(x - 1)$. Or $x > 0$ et $x - 1 \geq 0$, donc $x(x - 1) \geq 0$.
+
+  **Conclusion.** $x^2 \geq x$ pour tout $x \geq 1$ : la proposition est vraie.
 
   > **2. Démarche.** $\sqrt{x^2}$ est toujours positif : on teste un réel négatif.
 
-  Fausse : pour $x = -1$, $\sqrt{(-1)^2} = \sqrt{1} = 1 \neq -1$. (En fait, $\sqrt{x^2} = |x|$.)
+  **Étape 1 : contre-exemple.** Pour $x = -1$ :
+
+  $$
+  \sqrt{(-1)^2} = \sqrt{1} = 1 \neq -1.
+  $$
+
+  **Conclusion.** La proposition est fausse.
+
+  *Remarque :* l’égalité correcte est $\sqrt{x^2} = |x|$.
 
   > **3. Démarche.** On écrit la forme canonique.
 
-  Vraie. Soit $x \in \R$ : $x^2 - 6x + 10 = (x - 3)^2 + 1 \geq 1 > 0$.
+  **Étape 1 : élément quelconque.** Soit $x$ un réel.
+
+  **Étape 2 : forme canonique.**
+
+  $$
+  \begin{aligned}
+  x^2 - 6x + 10 &= (x - 3)^2 - 9 + 10 \\
+  &= (x - 3)^2 + 1.
+  \end{aligned}
+  $$
+
+  Or $(x - 3)^2 \geq 0$, donc $x^2 - 6x + 10 \geq 1 > 0$.
+
+  **Conclusion.** La proposition est vraie.
 
   > **4. Démarche.** On teste les petites valeurs de $n$.
 
-  Fausse : pour $n = 2$, $2^2 = 4$ et $2^2 = 4$, donc $2^n > n^2$ est faux (il y a égalité). Pour $n = 3$, c’est même l’inverse : $2^3 = 8 < 9$.
+  **Étape 1 : essais.**
+
+  | $n$ | $0$ | $1$ | $2$ | $3$ |
+  | --- | --- | --- | --- | --- |
+  | $2^n$ | $1$ | $2$ | $4$ | $8$ |
+  | $n^2$ | $0$ | $1$ | $4$ | $9$ |
+
+  **Étape 2 : contre-exemple.** Pour $n = 3$, $8 < 9$ : l’inégalité $2^n > n^2$ est fausse.
+
+  **Conclusion.** La proposition est fausse.
+
+  *Remarque :* $n = 2$ est aussi un contre-exemple, car les deux nombres sont égaux.
 
   > **5. Démarche.** On teste avec des valeurs simples ; il suffit d’un couple $(a\,;\,b)$.
 
-  Fausse : pour $a = b = 1$, $(1 + 1)^2 = 4$ alors que $1^2 + 1^2 = 2$. (L’identité correcte est $(a + b)^2 = a^2 + 2ab + b^2$.)
+  **Étape 1 : contre-exemple.** Pour $a = 1$ et $b = 1$ :
+
+  - $(a + b)^2 = 2^2 = 4$ ;
+  - $a^2 + b^2 = 1 + 1 = 2$.
+
+  **Conclusion.** $4 \neq 2$ : la proposition est fausse.
+
+  *Remarque :* l’identité correcte est $(a + b)^2 = a^2 + 2ab + b^2$.
 
   > **6. Démarche.** On factorise et on reconnaît le produit de deux entiers consécutifs.
 
-  Vraie. Soit $n \in \N$ : $n^2 - n = n(n - 1)$. Parmi les deux entiers consécutifs $n - 1$ et $n$, l’un est pair, donc leur produit est pair.
+  **Étape 1 : élément quelconque.** Soit $n$ un entier naturel.
+
+  **Étape 2 : factorisation.** $n^2 - n = n(n - 1)$ : c’est le produit de deux entiers consécutifs. L’un des deux est pair, donc leur produit est pair.
+
+  **Conclusion.** $n^2 - n$ est pair pour tout entier naturel $n$ : la proposition est vraie.
 
   **À retenir.** Un « pour tout » se démontre sur un élément quelconque ; il se réfute avec un seul contre-exemple, qu’on vérifie par un calcul explicite.
 ---

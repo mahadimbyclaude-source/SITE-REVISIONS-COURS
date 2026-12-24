@@ -22,29 +22,91 @@ indices:
 correction: |
   > **1. Démarche.** On calcule le produit scalaire et les normes avec les coordonnées, puis on isole $\cos\theta$ dans la formule $\vec{u} \cdot \vec{v} = \|\vec{u}\| \times \|\vec{v}\| \times \cos\theta$.
 
-  $\vec{u} \cdot \vec{v} = 1 \times 3 + (-2) \times 1 + 2 \times (-1) = -1$, $\|\vec{u}\| = \sqrt{1 + 4 + 4} = 3$ et $\|\vec{v}\| = \sqrt{9 + 1 + 1} = \sqrt{11}$. Donc
+  **Étape 1 : produit scalaire.**
 
   $$
-  \cos\theta = \frac{-1}{3\sqrt{11}} \approx -0,1005, \qquad \theta \approx 95,8°.
+  \begin{aligned}
+  \vec{u} \cdot \vec{v} &= 1 \times 3 + (-2) \times 1 + 2 \times (-1) \\
+  &= 3 - 2 - 2 \\
+  &= -1.
+  \end{aligned}
   $$
 
-  Le produit scalaire est négatif : l’angle est obtus.
+  **Étape 2 : normes.**
+
+  $$
+  \begin{aligned}
+  \|\vec{u}\| &= \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} = 3 \\
+  \|\vec{v}\| &= \sqrt{3^2 + 1^2 + (-1)^2} = \sqrt{11}
+  \end{aligned}
+  $$
+
+  **Étape 3 : angle.**
+
+  $$
+  \begin{aligned}
+  \cos\theta &= \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \times \|\vec{v}\|} \\
+  &= \frac{-1}{3\sqrt{11}} \approx -0{,}1005.
+  \end{aligned}
+  $$
+
+  **Conclusion.** À la calculatrice, $\theta \approx 95{,}8°$. Le produit scalaire est négatif : il est normal que l’angle soit obtus.
 
   > **2. Démarche.** On calcule le produit scalaire et on regarde s’il est nul.
 
-  $\vec{u} \cdot \vec{w} = 2 - 2 + 0 = 0$ : les vecteurs sont orthogonaux.
+  $$
+  \begin{aligned}
+  \vec{u} \cdot \vec{w} &= 1 \times 2 + (-2) \times 1 + 2 \times 0 \\
+  &= 2 - 2 + 0 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le produit scalaire est nul : $\vec{u}$ et $\vec{w}$ sont orthogonaux.
 
   > **3. Démarche.** On écrit que le produit scalaire est nul, ce qui donne une équation en $m$.
 
-  $\vec{u} \cdot \vec{t} = m - 2m + 2 = 2 - m$. Il est nul si et seulement si $m = 2$.
+  **Étape 1 : produit scalaire en fonction de $m$.**
+
+  $$
+  \begin{aligned}
+  \vec{u} \cdot \vec{t} &= 1 \times m + (-2) \times m + 2 \times 1 \\
+  &= 2 - m.
+  \end{aligned}
+  $$
+
+  **Étape 2 : équation.** $2 - m = 0 \iff m = 2$.
+
+  **Conclusion.** Les vecteurs $\vec{u}$ et $\vec{t}$ sont orthogonaux si et seulement si $m = 2$.
 
   > **4. Démarche.** L’angle $\widehat{BAC}$ est l’angle entre les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
 
-  $\overrightarrow{AB}(1\,;\,-2\,;\,2)$ et $\overrightarrow{AC}(2\,;\,1\,;\,-1)$, donc $\overrightarrow{AB} \cdot \overrightarrow{AC} = 2 - 2 - 2 = -2$, $AB = 3$ et $AC = \sqrt{6}$. Ainsi
+  **Étape 1 : coordonnées.** « Extrémité moins origine » :
 
   $$
-  \cos\widehat{BAC} = \frac{-2}{3\sqrt{6}} \approx -0,2722, \qquad \widehat{BAC} \approx 105,8°.
+  \begin{aligned}
+  \overrightarrow{AB}&(2 - 1\,;\,-2 - 0\,;\,4 - 2) = (1\,;\,-2\,;\,2) \\
+  \overrightarrow{AC}&(3 - 1\,;\,1 - 0\,;\,1 - 2) = (2\,;\,1\,;\,-1)
+  \end{aligned}
   $$
+
+  **Étape 2 : produit scalaire et longueurs.**
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AB} \cdot \overrightarrow{AC} &= 2 - 2 - 2 = -2 \\
+  AB &= \sqrt{1 + 4 + 4} = 3 \\
+  AC &= \sqrt{4 + 1 + 1} = \sqrt{6}
+  \end{aligned}
+  $$
+
+  **Étape 3 : angle.**
+
+  $$
+  \cos\widehat{BAC} = \frac{-2}{3\sqrt{6}} \approx -0{,}2722.
+  $$
+
+  **Conclusion.** $\widehat{BAC} \approx 105{,}8°$.
 
   **À retenir.** Dans un repère orthonormé de l’espace, le produit scalaire se calcule avec $xx' + yy' + zz'$. Il donne l’orthogonalité (produit nul) et les angles grâce à $\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \times \|\vec{v}\|}$.
 ---

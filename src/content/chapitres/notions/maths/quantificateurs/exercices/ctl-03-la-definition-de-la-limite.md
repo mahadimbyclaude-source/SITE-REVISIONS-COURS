@@ -38,19 +38,49 @@ indices:
 correction: |
   > **1. Démarche.** On lit les quantificateurs dans l’ordre.
 
-  « Pour tout réel $A$, il existe un rang $N$ à partir duquel tous les termes de la suite sont strictement supérieurs à $A$. » Autrement dit : aussi grand que soit $A$, la suite finit par dépasser $A$ et ne redescend plus en dessous.
+  On lit les quantificateurs dans l’ordre : pour tout réel $A$, il existe un rang $N$, tel que pour tout $n$ à partir de ce rang, $u_n > A$.
+
+  **Conclusion.** « Pour tout réel $A$, tous les termes de la suite sont strictement supérieurs à $A$ à partir d’un certain rang. »
+
+  *Remarque :* aussi grand que soit $A$, la suite finit par le dépasser, et elle ne redescend plus en dessous.
 
   > **2.a. Démarche.** On résout l’inéquation $u_n > 100$.
 
-  $3n - 5 > 100 \iff n > 35$. Avec $N = 36$, tous les $n \geq 36$ vérifient $u_n > 100$.
+  **Étape 1 : inéquation.**
+
+  $$
+  \begin{aligned}
+  3n - 5 > 100 &\iff 3n > 105 \\
+  &\iff n > 35.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $N = 36$ convient : pour tout $n \geq 36$, $u_n > 100$.
 
   > **2.b. Démarche.** On fixe $A$ quelconque ; le rang $N$ est choisi en fonction de $A$.
 
-  Soit $n \geq N$. Alors $n > \dfrac{A + 5}{3}$, donc $3n > A + 5$, soit $u_n = 3n - 5 > A$. Pour tout réel $A$, on a trouvé un rang $N$ qui convient : $(u_n)$ tend vers $+\infty$.
+  **Étape 1 : inégalité.** Soit $n$ un entier tel que $n \geq N$. Comme $N > \dfrac{A + 5}{3}$ :
+
+  $$
+  \begin{aligned}
+  n > \frac{A + 5}{3} &\iff 3n > A + 5 \\
+  &\iff 3n - 5 > A.
+  \end{aligned}
+  $$
+
+  Donc $u_n > A$ pour tout $n \geq N$.
+
+  **Conclusion.** Pour tout réel $A$, on a trouvé un rang $N$ qui convient : $(u_n)$ tend vers $+\infty$.
 
   > **3.a. Démarche.** On calcule, puis on nie la définition.
 
-  $v_0 = 0$, $v_1 = -1$, $v_2 = 2$, $v_3 = -3$, $v_4 = 4$, $v_5 = -5$. La négation s’écrit
+  **Étape 1 : premiers termes.**
+
+  | $n$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | $v_n$ | $0$ | $-1$ | $2$ | $-3$ | $4$ | $-5$ |
+
+  **Étape 2 : négation.** On échange les trois quantificateurs, et $>$ devient $\leq$ :
 
   $$
   \exists A \in \R,\ \forall N \in \N,\ \exists n \geq N,\ v_n \leq A.
@@ -58,27 +88,79 @@ correction: |
 
   > **3.b. Démarche.** Avec $A = 0$, il faut trouver, au-delà de n’importe quel rang, un terme négatif.
 
-  Soit $N \in \N$. L’entier $n = 2N + 1$ est impair et $n \geq N$, donc $v_n = -(2N + 1) \leq 0$. Ainsi, pour $A = 0$, à partir de n’importe quel rang, il y a un terme inférieur ou égal à $A$ : $(v_n)$ ne tend pas vers $+\infty$.
+  **Étape 1 : ce qu’il faut trouver.** On prend $A = 0$. Pour tout rang $N$, on cherche un indice $n \geq N$ tel que $v_n \leq 0$.
+
+  **Étape 2 : choix de $n$.** Soit $N$ un entier naturel quelconque. On pose $n = 2N + 1$. Cet entier est impair, et $n \geq N$. Donc :
+
+  $$
+  \begin{aligned}
+  v_n &= (-1)^{2N+1}(2N + 1) \\
+  &= -(2N + 1) \leq 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La phrase de la question 3.a est démontrée : $(v_n)$ ne tend pas vers $+\infty$.
 
   > **3.c. Démarche.** On montre $\forall M \in \R,\ \exists n \in \N,\ v_n > M$ avec un indice pair.
 
-  Soit $M \in \R$ et $k$ un entier tel que $k > |M|$ (il en existe un). Alors $k \geq 1$, et pour $n = 2k$, $v_n = 2k \geq k > |M| \geq M$. La suite n’est pas majorée.
+  **Étape 1 : ce qu’il faut montrer.** $\forall M \in \R,\ \exists n \in \N,\ v_n > M$.
+
+  **Étape 2 : choix de $n$.** Soit $M$ un réel quelconque. Il existe un entier naturel $k$ tel que $k > |M|$. On pose $n = 2k$, qui est pair :
+
+  $$
+  v_n = 2k \geq k > |M| \geq M.
+  $$
+
+  **Conclusion.** Aucun réel $M$ ne majore la suite : $(v_n)$ n’est pas majorée.
 
   > **4.a. Démarche.** On calcule.
 
-  $w_0 = 5$, $w_1 = -4$, $w_2 = 7$, $w_3 = -2$, $w_4 = 9$, $w_5 = 0$.
+  Si $n$ est pair, $w_n = n + 5$. Si $n$ est impair, $w_n = n - 5$ :
+
+  | $n$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | $w_n$ | $5$ | $-4$ | $7$ | $-2$ | $9$ | $0$ |
 
   > **4.b. Démarche.** On minore $(-1)^n$ par $-1$, puis on applique la définition comme à la question 2.
 
-  Pour tout $n$, $(-1)^n \geq -1$, donc $w_n \geq n - 5$. Soit $A \in \R$ et $N$ un entier strictement supérieur à $A + 5$. Pour tout $n \geq N$ : $w_n \geq n - 5 \geq N - 5 > A$. Donc $(w_n)$ tend vers $+\infty$.
+  **Étape 1 : minoration.** Pour tout entier $n$, $(-1)^n \geq -1$. On multiplie par $5$, puis on ajoute $n$ : $w_n \geq n - 5$.
+
+  **Étape 2 : limite.** Soit $A$ un réel quelconque, et $N$ un entier naturel strictement supérieur à $A + 5$. Pour tout $n \geq N$ :
+
+  $$
+  w_n \geq n - 5 \geq N - 5 > A.
+  $$
+
+  **Conclusion.** Pour tout réel $A$, on a trouvé un rang $N$ qui convient : $(w_n)$ tend vers $+\infty$.
 
   > **4.c. Démarche.** On nie « $\exists N \in \N,\ \forall n \geq N,\ w_{n+1} \geq w_n$ », puis on cherche, après chaque rang, une descente.
 
-  La phrase s’écrit $\forall N \in \N,\ \exists n \geq N,\ w_{n+1} < w_n$. Si $n$ est pair, $w_{n+1} - w_n = 1 + 5\big((-1)^{n+1} - (-1)^n\big) = 1 - 10 = -9 < 0$. Soit $N \in \N$ : $n = 2N$ est pair et $n \geq N$, donc $w_{n+1} < w_n$.
+  **Étape 1 : écriture.** « $(w_n)$ est croissante à partir d’un certain rang » s’écrit $\exists N \in \N,\ \forall n \geq N,\ w_{n+1} \geq w_n$. On nie cette phrase :
+
+  $$
+  \forall N \in \N,\ \exists n \geq N,\ w_{n+1} < w_n.
+  $$
+
+  **Étape 2 : différence pour $n$ pair.** Si $n$ est pair, $n + 1$ est impair :
+
+  $$
+  \begin{aligned}
+  w_{n+1} - w_n &= (n + 1 - 5) - (n + 5) \\
+  &= -9.
+  \end{aligned}
+  $$
+
+  Donc $w_{n+1} < w_n$.
+
+  **Étape 3 : choix de $n$.** Soit $N$ un entier naturel quelconque. L’entier $n = 2N$ est pair, et $n \geq N$. D’après l’étape 2, $w_{n+1} < w_n$.
+
+  **Conclusion.** $(w_n)$ n’est croissante à partir d’aucun rang.
 
   > **4.d. Démarche.** La suite $(w_n)$ est un contre-exemple.
 
-  La phrase est fausse : $(w_n)$ tend vers $+\infty$, mais elle n’est croissante à partir d’aucun rang.
+  La suite $(w_n)$ tend vers $+\infty$ (question 4.b), mais elle n’est croissante à partir d’aucun rang (question 4.c). C’est un contre-exemple.
+
+  **Conclusion.** La phrase est fausse.
 
   **À retenir.** Dans la définition de la limite, $N$ dépend de $A$ : on le construit à partir de $A$. Pour nier une phrase à trois quantificateurs, on les échange tous les trois.
 ---

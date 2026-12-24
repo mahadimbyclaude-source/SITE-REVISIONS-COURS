@@ -47,6 +47,8 @@ correction: |
       return comb(n, k) * p**k * (1 - p)**(n - k)
   ```
 
+  **Lecture du code.** La formule est $P(X = k) = \dbinom{n}{k}p^k(1 - p)^{n - k}$. Chaque facteur se traduit ainsi : `comb(n, k)` pour le coefficient binomial, `p**k` pour $p^k$, et `(1 - p)**(n - k)` pour $(1 - p)^{n - k}$.
+
   > **2. Démarche.** On additionne les probabilités $P(X = i)$ pour $i$ de $0$ à $k$, avec une boucle et un accumulateur.
 
   ```python
@@ -56,6 +58,12 @@ correction: |
           total = total + proba(n, p, i)
       return total
   ```
+
+  **Lecture du code.**
+
+  - `total` part de $0$ : aucune probabilité n’est encore additionnée.
+  - `range(k + 1)` donne les entiers de $0$ à $k$ : il faut écrire `k + 1`, car la borne finale est exclue.
+  - À la fin de la boucle, `total` contient $P(X = 0) + P(X = 1) + \dots + P(X = k)$, c’est-à-dire $P(X \leq k)$.
 
   > **3. Démarche.** On teste $k = 0, 1, 2, \dots$ et on s’arrête dès que la probabilité cumulée atteint le seuil : la boucle continue tant qu’elle est strictement inférieure à $s$.
 
@@ -67,11 +75,15 @@ correction: |
       return k
   ```
 
-  Comme $P(X \leq 8) \approx 0,9421 < 0,95$ et $P(X \leq 9) \approx 0,9755 \geq 0,95$, la fonction renvoie $9$.
+  Comme $P(X \leq 8) \approx 0{,}9421 < 0{,}95$ et $P(X \leq 9) \approx 0{,}9755 \geq 0{,}95$, la fonction renvoie $9$.
 
   > **4. Démarche.** On vérifie que chaque passage dans la boucle simule une épreuve de Bernoulli de paramètre $p$, et que la variable `succes` compte les succès.
 
-  `random()` renvoie un nombre au hasard dans $\interfo{0}{1}$ ; il est inférieur à $p$ avec la probabilité $p$. Chaque passage dans la boucle simule donc une épreuve de Bernoulli de paramètre $p$, et les $n$ passages sont indépendants. La variable `succes` compte les succès : la fonction renvoie une réalisation d’une variable de loi $\mathcal{B}(n\,;\,p)$.
+  **Étape 1 : un passage dans la boucle.** `random()` renvoie un nombre au hasard dans $\interfo{0}{1}$. Il est strictement inférieur à $p$ avec la probabilité $p$. Un passage simule donc une épreuve de Bernoulli de paramètre $p$.
+
+  **Étape 2 : toute la boucle.** Il y a $n$ passages, identiques et indépendants : on simule un schéma de Bernoulli. La variable `succes` augmente de $1$ à chaque succès.
+
+  **Conclusion.** La fonction renvoie le nombre de succès en $n$ épreuves : c’est une réalisation d’une variable aléatoire de loi $\mathcal{B}(n\,;\,p)$.
 
   **À retenir.** En Python, $P(X = k)$ se calcule avec `comb`, $P(X \leq k)$ avec une boucle d’accumulation, un seuil avec une boucle `while`, et une simulation en comptant les tirages `random() < p`.
 ---

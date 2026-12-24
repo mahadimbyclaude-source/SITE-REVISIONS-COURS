@@ -22,32 +22,56 @@ indices:
 correction: |
   > **1. Démarche.** On impose que $p$ vérifie l’équation, puis on identifie les coefficients : deux fonctions affines sont égales pour tout $x$ si et seulement si elles ont le même coefficient directeur et la même ordonnée à l’origine.
 
-  $p'(x) = m$ et $2p(x) - 4x = (2m - 4)x + 2q$. L’égalité $m = (2m - 4)x + 2q$ pour tout réel $x$ équivaut à :
+  **Étape 1 : remplacement dans l’équation.** $p'(x) = m$, et :
 
   $$
-  \begin{cases} 2m - 4 = 0 \\ 2q = m \end{cases}
-  \iff
-  \begin{cases} m = 2 \\ 2q = 2 \end{cases}
-  \iff
-  \begin{cases} m = 2 \\ q = 1 \end{cases}
+  \begin{aligned}
+  2p(x) - 4x &= 2mx + 2q - 4x \\
+  &= (2m - 4)x + 2q.
+  \end{aligned}
   $$
 
-  La fonction $p(x) = 2x + 1$ est une solution particulière de $(E)$. Vérification : $p'(x) = 2$ et $2(2x + 1) - 4x = 2$.
+  **Étape 2 : identification.** On veut $m = (2m - 4)x + 2q$ pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} 2m - 4 = 0 \\ 2q = m \end{cases} \\[6pt]
+  \iff\ & \begin{cases} m = 2 \\ 2q = 2 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} m = 2 \\ q = 1 \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** La fonction $p(x) = 2x + 1$ est une solution particulière de $(E)$.
+
+  *Vérification :* $p'(x) = 2$ et $2(2x + 1) - 4x = 2$.
 
   > **2. Démarche.** On applique le théorème du cours : solutions de $(E)$ = solution particulière + solutions de l’équation $y' = 2y$ (sans second membre).
 
-  Les solutions de $y' = 2y$ sont les $x \mapsto C\mathrm{e}^{2x}$. Les solutions de $(E)$ sont donc les fonctions $x \mapsto 2x + 1 + C\mathrm{e}^{2x}$, $C \in \R$.
+  **Étape 1 : équation sans second membre.** Les solutions de $y' = 2y$ sont les fonctions $x \mapsto C\mathrm{e}^{2x}$, avec $C \in \R$.
+
+  **Étape 2 : solutions de $(E)$.** On leur ajoute la solution particulière $p$.
+
+  **Conclusion.** Les solutions de $(E)$ sont les fonctions $x \mapsto 2x + 1 + C\mathrm{e}^{2x}$, avec $C \in \R$.
 
   > **3. Démarche.** On applique la condition initiale à la solution **générale** (et non à $p$ seule).
 
-  $y(0) = 1 + C = 3$ donne $C = 2$ : la solution cherchée est $x \mapsto 2x + 1 + 2\mathrm{e}^{2x}$.
+  **Étape 1 : condition initiale.** $y(0) = 2 \times 0 + 1 + C\mathrm{e}^0 = 1 + C$. On veut $1 + C = 3$, donc $C = 2$.
+
+  **Conclusion.** La solution de $(E)$ qui vaut $3$ en $0$ est $x \mapsto 2x + 1 + 2\mathrm{e}^{2x}$.
 
   > **4. Démarche.** On étudie la limite de $2x + 1 + C\mathrm{e}^{2x}$ en $+\infty$ selon le signe de $C$. Pour $C < 0$, il y a une forme indéterminée, que l’on lève en factorisant par $\mathrm{e}^{2x}$.
 
-  - Si $C \geq 0$ : $2x + 1 \to +\infty$ et $C\mathrm{e}^{2x} \geq 0$, donc la solution tend vers $+\infty$.
-  - Si $C < 0$ : on écrit $2x + 1 + C\mathrm{e}^{2x} = \mathrm{e}^{2x}\left(\dfrac{2x + 1}{\mathrm{e}^{2x}} + C\right)$. Par croissances comparées, la fraction tend vers $0$, donc la parenthèse tend vers $C < 0$ et la solution tend vers $-\infty$.
+  **Cas $C \geq 0$.** $2x + 1$ tend vers $+\infty$ et $C\mathrm{e}^{2x} \geq 0$, donc la solution tend vers $+\infty$.
 
-  Aucune solution n’a de limite finie en $+\infty$.
+  **Cas $C < 0$.** $2x + 1$ tend vers $+\infty$ et $C\mathrm{e}^{2x}$ tend vers $-\infty$ : c’est une forme indéterminée. On factorise par $\mathrm{e}^{2x}$ :
+
+  $$
+  2x + 1 + C\mathrm{e}^{2x} = \mathrm{e}^{2x}\left(\frac{2x + 1}{\mathrm{e}^{2x}} + C\right).
+  $$
+
+  Par croissances comparées, $\dfrac{2x + 1}{\mathrm{e}^{2x}}$ tend vers $0$, donc la parenthèse tend vers $C < 0$. Comme $\mathrm{e}^{2x}$ tend vers $+\infty$, la solution tend vers $-\infty$.
+
+  **Conclusion.** Aucune solution de $(E)$ n’a de limite finie en $+\infty$.
 
   **À retenir.** Pour $y' = ay + f$, on cherche une solution particulière de la même forme que $f$ (ici affine), en identifiant les coefficients. Toutes les solutions s’obtiennent en ajoutant $C\mathrm{e}^{ax}$, et la condition initiale s’applique à cette solution générale.
 ---

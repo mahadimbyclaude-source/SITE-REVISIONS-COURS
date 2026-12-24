@@ -39,25 +39,37 @@ correction: |
   La fonction racine carrée est dérivable sur $\interoo{0}{+\infty}$, et $4 - x > 0$ pour $x < 4$ : $x \mapsto \sqrt{4 - x}$ est dérivable sur $\interfo{0}{4}$, de dérivée $x \mapsto -\dfrac{1}{2\sqrt{4 - x}}$. Donc
 
   $$
-  f'(x) = 1 \times \sqrt{4 - x} + x \times \left(-\frac{1}{2\sqrt{4 - x}}\right) = \frac{2(4 - x) - x}{2\sqrt{4 - x}} = \frac{8 - 3x}{2\sqrt{4 - x}}.
+  \begin{aligned}
+  f'(x) &= 1 \times \sqrt{4 - x} + x \times \left(-\frac{1}{2\sqrt{4 - x}}\right) \\
+  &= \frac{2(4 - x) - x}{2\sqrt{4 - x}} \\
+  &= \frac{8 - 3x}{2\sqrt{4 - x}}.
+  \end{aligned}
   $$
 
   > **2. Démarche.** Le dénominateur est positif : le signe de $f'(x)$ est celui de $8 - 3x$. On calcule la valeur du maximum.
 
-  $f'(x) > 0$ pour $x < \dfrac{8}{3}$ et $f'(x) < 0$ pour $\dfrac{8}{3} < x < 4$ : $f$ est croissante sur $\interff{0}{\frac{8}{3}}$ et décroissante sur $\interff{\frac{8}{3}}{4}$, avec $f(0) = f(4) = 0$ et
+  **Étape 1 : variations de $f$.** $f'(x) > 0$ pour $x < \dfrac{8}{3}$ et $f'(x) < 0$ pour $\dfrac{8}{3} < x < 4$ : $f$ est croissante sur $\interff{0}{\frac{8}{3}}$ et décroissante sur $\interff{\frac{8}{3}}{4}$, avec $f(0) = f(4) = 0$ et
 
   $$
-  f\left(\frac{8}{3}\right) = \frac{8}{3}\sqrt{\frac{4}{3}} = \frac{8}{3} \times \frac{2}{\sqrt{3}} = \frac{16}{3\sqrt{3}} = \frac{16\sqrt{3}}{9} \approx 3{,}08.
+  \begin{aligned}
+  f\left(\frac{8}{3}\right) &= \frac{8}{3}\sqrt{\frac{4}{3}} \\
+  &= \frac{8}{3} \times \frac{2}{\sqrt{3}} \\
+  &= \frac{16}{3\sqrt{3}} \\
+  &= \frac{16\sqrt{3}}{9} \approx 3{,}08.
+  \end{aligned}
   $$
 
-  Le rectangle d’aire maximale a pour largeur $\dfrac{8}{3}$ et pour hauteur $\sqrt{\dfrac{4}{3}} = \dfrac{2\sqrt{3}}{3}$ ; son aire vaut $\dfrac{16\sqrt{3}}{9}$.
+  **Conclusion.** Le rectangle d’aire maximale a pour largeur $\dfrac{8}{3}$ et pour hauteur $\sqrt{\dfrac{4}{3}} = \dfrac{2\sqrt{3}}{3}$ ; son aire vaut $\dfrac{16\sqrt{3}}{9}$.
 
   > **3.a. Démarche.** On calcule le taux de variation entre $4$ et $4 + h$, en écrivant $h = -\left(\sqrt{-h}\right)^2$ pour simplifier.
 
   $f(4) = 0$ et $f(4 + h) = (4 + h)\sqrt{-h}$. Comme $h = -\left(\sqrt{-h}\right)^2$ :
 
   $$
-  \frac{f(4 + h) - f(4)}{h} = \frac{(4 + h)\sqrt{-h}}{-\left(\sqrt{-h}\right)^2} = -\frac{4 + h}{\sqrt{-h}}.
+  \begin{aligned}
+  \frac{f(4 + h) - f(4)}{h} &= \frac{(4 + h)\sqrt{-h}}{-\left(\sqrt{-h}\right)^2} \\
+  &= -\frac{4 + h}{\sqrt{-h}}.
+  \end{aligned}
   $$
 
   > **3.b. Démarche.** Quand $h$ se rapproche de $0$, le numérateur se rapproche de $4$ et le dénominateur de $0$ (en restant positif).
@@ -78,12 +90,28 @@ correction: |
   Pour $x \in \interff{0}{4}$, $x\sqrt{4 - x} \geq 0$ et $3 > 0$, donc
 
   $$
-  x\sqrt{4 - x} = 3 \iff x^2(4 - x) = 9 \iff -x^3 + 4x^2 - 9 = 0 \iff x^3 - 4x^2 + 9 = 0.
+  \begin{aligned}
+  & x\sqrt{4 - x} = 3 \\
+  \iff\ & x^2(4 - x) = 9 \\
+  \iff\ & -x^3 + 4x^2 - 9 = 0 \\
+  \iff\ & x^3 - 4x^2 + 9 = 0.
+  \end{aligned}
   $$
 
   > **5.b. Démarche.** On factorise par $(x - 3)$, on résout le trinôme restant, et on ne garde que les solutions de $\interff{0}{4}$.
 
-  $27 - 36 + 9 = 0$, donc $3$ est solution. On cherche $a$, $b$, $c$ tels que $x^3 - 4x^2 + 9 = (x - 3)(ax^2 + bx + c) = ax^3 + (b - 3a)x^2 + (c - 3b)x - 3c$ pour tout $x$. En identifiant les coefficients avec ceux de $x^3 - 4x^2 + 0x + 9$ :
+  **Étape 1 : une solution évidente.** Pour $x = 3$ : $27 - 36 + 9 = 0$, donc $3$ est solution et on peut factoriser par $(x - 3)$.
+
+  **Étape 2 : factorisation.** On cherche $a$, $b$, $c$ tels que, pour tout $x$,
+
+  $$
+  \begin{aligned}
+  x^3 - 4x^2 + 9 &= (x - 3)(ax^2 + bx + c) \\
+  &= ax^3 + (b - 3a)x^2 + (c - 3b)x - 3c.
+  \end{aligned}
+  $$
+
+  On identifie les coefficients avec ceux de $x^3 - 4x^2 + 0x + 9$ :
 
   $$
   \begin{cases} a = 1 \\ b - 3a = -4 \\ c - 3b = 0 \\ -3c = 9 \end{cases}
@@ -91,16 +119,34 @@ correction: |
   \begin{cases} a = 1 \\ b = -1 \\ c = -3 \\ c = -3 \end{cases}
   $$
 
-  Les équations sont compatibles, donc $x^3 - 4x^2 + 9 = (x - 3)(x^2 - x - 3)$. Le trinôme $x^2 - x - 3$ a pour discriminant $13$ et pour racines $\dfrac{1 - \sqrt{13}}{2} \approx -1{,}30$, à rejeter car négative, et $\dfrac{1 + \sqrt{13}}{2} \approx 2{,}30$, qui est dans $\interff{0}{4}$.
+  Les équations sont compatibles, donc $x^3 - 4x^2 + 9 = (x - 3)(x^2 - x - 3)$.
 
-  Les solutions sont $\dfrac{1 + \sqrt{13}}{2}$ et $3$. C’est cohérent avec la question 4 : $0 < 3 < \dfrac{16\sqrt{3}}{9}$, donc deux solutions, l’une avant $\dfrac{8}{3} \approx 2{,}67$ et l’autre après.
+  **Étape 3 : le trinôme $x^2 - x - 3$.** Son discriminant est $1 + 12 = 13$, donc ses racines sont
+
+  $$
+  \frac{1 - \sqrt{13}}{2} \approx -1{,}30
+  $$
+
+  et
+
+  $$
+  \frac{1 + \sqrt{13}}{2} \approx 2{,}30.
+  $$
+
+  La première est négative : on la rejette. La seconde est dans $\interff{0}{4}$.
+
+  **Conclusion.** Les solutions sont $\dfrac{1 + \sqrt{13}}{2}$ et $3$. C’est cohérent avec la question 4 : $0 < 3 < \dfrac{16\sqrt{3}}{9}$, donc il y a deux solutions, l’une avant $\dfrac{8}{3} \approx 2{,}67$ et l’autre après.
 
   > **6. Démarche.** On refait le calcul de la dérivée avec $a$ à la place de $4$, et on cherche où elle change de signe.
 
   Pour $f_a(x) = x\sqrt{a - x}$ sur $\interfo{0}{a}$ :
 
   $$
-  f_a'(x) = \sqrt{a - x} - \frac{x}{2\sqrt{a - x}} = \frac{2(a - x) - x}{2\sqrt{a - x}} = \frac{2a - 3x}{2\sqrt{a - x}}.
+  \begin{aligned}
+  f_a'(x) &= \sqrt{a - x} - \frac{x}{2\sqrt{a - x}} \\
+  &= \frac{2(a - x) - x}{2\sqrt{a - x}} \\
+  &= \frac{2a - 3x}{2\sqrt{a - x}}.
+  \end{aligned}
   $$
 
   $f_a$ est croissante sur $\interff{0}{\frac{2a}{3}}$ et décroissante sur $\interff{\frac{2a}{3}}{a}$ : le maximum est atteint pour une largeur $x = \dfrac{2a}{3}$, les deux tiers de $a$, quelle que soit la valeur de $a$.

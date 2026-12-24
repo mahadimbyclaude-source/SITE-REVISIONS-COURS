@@ -40,15 +40,27 @@ indices:
 correction: |
   > **1. Démarche.** On remplace l’égalité des longueurs par l’égalité de leurs carrés, on l’écrit en coordonnées, puis on fait apparaître une forme canonique.
 
-  Les longueurs étant positives, $MA = 2MB \iff MA^2 = 4MB^2$ :
+  **Étape 1 : passer aux carrés.** Les longueurs sont positives, donc $MA = 2MB \iff MA^2 = 4MB^2$. En coordonnées :
 
   $$
-  x^2 + y^2 = 4\left[(x - 3)^2 + y^2\right] \iff x^2 + y^2 = 4x^2 - 24x + 36 + 4y^2 \iff 3x^2 + 3y^2 - 24x + 36 = 0.
+  \begin{aligned}
+  & x^2 + y^2 = 4\left[(x - 3)^2 + y^2\right] \\
+  \iff\ & x^2 + y^2 = 4x^2 - 24x + 36 + 4y^2 \\
+  \iff\ & 3x^2 + 3y^2 - 24x + 36 = 0.
+  \end{aligned}
   $$
 
-  En divisant par $3$ : $x^2 - 8x + y^2 + 12 = 0 \iff (x - 4)^2 - 16 + y^2 + 12 = 0 \iff (x - 4)^2 + y^2 = 4$.
+  **Étape 2 : faire apparaître l’équation d’un cercle.** On divise par $3$, puis on écrit $x^2 - 8x = (x - 4)^2 - 16$ :
 
-  $\Gamma$ est le cercle de centre $\Omega(4 \,;\, 0)$ et de rayon $2$.
+  $$
+  \begin{aligned}
+  & x^2 - 8x + y^2 + 12 = 0 \\
+  \iff\ & (x - 4)^2 - 16 + y^2 + 12 = 0 \\
+  \iff\ & (x - 4)^2 + y^2 = 4.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\Gamma$ est le cercle de centre $\Omega(4 \,;\, 0)$ et de rayon $\sqrt{4} = 2$.
 
   > **2. Démarche.** On calcule les distances, puis les coordonnées des vecteurs.
 
@@ -58,23 +70,54 @@ correction: |
 
   > **3. Démarche.** On insère $I$ dans $\overrightarrow{MA}$ et $\overrightarrow{MB}$ avec la relation de Chasles, et les termes « parasites » s’annulent grâce à la question 2. Même chose avec $J$.
 
-  $$
-  \overrightarrow{MA} + 2\overrightarrow{MB} = \overrightarrow{MI} + \overrightarrow{IA} + 2\overrightarrow{MI} + 2\overrightarrow{IB} = 3\overrightarrow{MI} + \left(\overrightarrow{IA} + 2\overrightarrow{IB}\right) = 3\overrightarrow{MI}.
-  $$
+  **Étape 1 : relation de Chasles avec le point $I$.**
 
   $$
-  \overrightarrow{MA} - 2\overrightarrow{MB} = \overrightarrow{MJ} + \overrightarrow{JA} - 2\overrightarrow{MJ} - 2\overrightarrow{JB} = -\overrightarrow{MJ} + \left(\overrightarrow{JA} - 2\overrightarrow{JB}\right) = -\overrightarrow{MJ}.
+  \begin{aligned}
+  \overrightarrow{MA} + 2\overrightarrow{MB} &= \overrightarrow{MI} + \overrightarrow{IA} + 2\overrightarrow{MI} + 2\overrightarrow{IB} \\
+  &= 3\overrightarrow{MI} + \left(\overrightarrow{IA} + 2\overrightarrow{IB}\right) \\
+  &= 3\overrightarrow{MI}.
+  \end{aligned}
   $$
+
+  **Étape 2 : relation de Chasles avec le point $J$.**
+
+  $$
+  \begin{aligned}
+  \overrightarrow{MA} - 2\overrightarrow{MB} &= \overrightarrow{MJ} + \overrightarrow{JA} - 2\overrightarrow{MJ} - 2\overrightarrow{JB} \\
+  &= -\overrightarrow{MJ} + \left(\overrightarrow{JA} - 2\overrightarrow{JB}\right) \\
+  &= -\overrightarrow{MJ}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\overrightarrow{MA} + 2\overrightarrow{MB} = 3\overrightarrow{MI}$ et $\overrightarrow{MA} - 2\overrightarrow{MB} = -\overrightarrow{MJ}$.
 
   > **4. Démarche.** On écrit $MA^2 - 4MB^2$ comme une différence de deux carrés scalaires, on factorise, puis on utilise la question 3.
 
+  **Étape 1 : factorisation.** On utilise $\vec{u}^{\,2} - \vec{v}^{\,2} = (\vec{u} - \vec{v}) \cdot (\vec{u} + \vec{v})$ avec $\vec{u} = \overrightarrow{MA}$ et $\vec{v} = 2\overrightarrow{MB}$ :
+
   $$
-  MA^2 - 4MB^2 = \left\|\overrightarrow{MA}\right\|^2 - \left\|2\overrightarrow{MB}\right\|^2 = \left(\overrightarrow{MA} - 2\overrightarrow{MB}\right) \cdot \left(\overrightarrow{MA} + 2\overrightarrow{MB}\right) = \left(-\overrightarrow{MJ}\right) \cdot 3\overrightarrow{MI} = -3\,\overrightarrow{MI} \cdot \overrightarrow{MJ}.
+  \begin{aligned}
+  MA^2 - 4MB^2 &= \left\|\overrightarrow{MA}\right\|^2 - \left\|2\overrightarrow{MB}\right\|^2 \\
+  &= \left(\overrightarrow{MA} - 2\overrightarrow{MB}\right) \cdot \left(\overrightarrow{MA} + 2\overrightarrow{MB}\right) \\
+  &= \left(-\overrightarrow{MJ}\right) \cdot 3\overrightarrow{MI} \\
+  &= -3\,\overrightarrow{MI} \cdot \overrightarrow{MJ}.
+  \end{aligned}
   $$
 
-  Donc $MA = 2MB \iff MA^2 - 4MB^2 = 0 \iff \overrightarrow{MI} \cdot \overrightarrow{MJ} = 0$. D’après le cours, c’est l’équation du **cercle de diamètre $[IJ]$**.
+  **Étape 2 : traduction de $MA = 2MB$.**
 
-  Son centre est le milieu de $[IJ]$, $(4 \,;\, 0)$, et son rayon $\dfrac{IJ}{2} = 2$ : on retrouve bien le résultat de la partie A, sans aucun calcul de coordonnées de $M$.
+  $$
+  \begin{aligned}
+  & MA = 2MB \\
+  \iff\ & MA^2 - 4MB^2 = 0 \\
+  \iff\ & \overrightarrow{MI} \cdot \overrightarrow{MJ} = 0.
+  \end{aligned}
+  $$
+
+  D’après le cours, l’ensemble des points $M$ tels que $\overrightarrow{MI} \cdot \overrightarrow{MJ} = 0$ est le **cercle de diamètre $[IJ]$**.
+
+  **Conclusion.** $\Gamma$ est le cercle de diamètre $[IJ]$. Son centre est le milieu de $[IJ]$, $(4 \,;\, 0)$, et son rayon est $\dfrac{IJ}{2} = 2$ : on retrouve le résultat de la partie A, sans calculer avec les coordonnées de $M$.
 
   > **5. Démarche.** La base $[AB]$ est fixe ; l’aire est maximale quand la hauteur, c’est-à-dire la distance de $M$ à l’axe des abscisses, est maximale.
 
@@ -88,15 +131,34 @@ correction: |
 
   > **7. Démarche.** On cherche $I'$ et $J'$ sur l’axe des abscisses, puis on reprend exactement les questions 3 et 4 avec le coefficient $3$.
 
-  Avec $I'(x \,;\, 0)$ : $\overrightarrow{I'A} + 3\overrightarrow{I'B}$ a pour abscisse $-x + 3(3 - x) = 9 - 4x$, nulle pour $x = \dfrac{9}{4}$. Avec $J'(x \,;\, 0)$ : $-x - 3(3 - x) = 2x - 9$, nul pour $x = \dfrac{9}{2}$. Donc $I'\left(\dfrac{9}{4} \,;\, 0\right)$ et $J'\left(\dfrac{9}{2} \,;\, 0\right)$.
-
-  Comme en 3 : $\overrightarrow{MA} + 3\overrightarrow{MB} = 4\overrightarrow{MI'}$ et $\overrightarrow{MA} - 3\overrightarrow{MB} = -2\overrightarrow{MJ'}$. Donc
+  **Étape 1 : le point $I'$.** On cherche $I'(x \,;\, 0)$ tel que $\overrightarrow{I'A} + 3\overrightarrow{I'B} = \vec{0}$. L’abscisse de ce vecteur est
 
   $$
-  MA^2 - 9MB^2 = \left(\overrightarrow{MA} - 3\overrightarrow{MB}\right) \cdot \left(\overrightarrow{MA} + 3\overrightarrow{MB}\right) = -8\,\overrightarrow{MI'} \cdot \overrightarrow{MJ'}.
+  -x + 3(3 - x) = 9 - 4x.
   $$
 
-  L’ensemble cherché est le cercle de diamètre $[I'J']$ : centre $\left(\dfrac{27}{8} \,;\, 0\right)$, rayon $\dfrac{1}{2}\left(\dfrac{9}{2} - \dfrac{9}{4}\right) = \dfrac{9}{8}$.
+  Elle est nulle pour $x = \dfrac{9}{4}$, donc $I'\left(\dfrac{9}{4} \,;\, 0\right)$.
+
+  **Étape 2 : le point $J'$.** On cherche $J'(x \,;\, 0)$ tel que $\overrightarrow{J'A} - 3\overrightarrow{J'B} = \vec{0}$. L’abscisse de ce vecteur est
+
+  $$
+  -x - 3(3 - x) = 2x - 9.
+  $$
+
+  Elle est nulle pour $x = \dfrac{9}{2}$, donc $J'\left(\dfrac{9}{2} \,;\, 0\right)$.
+
+  **Étape 3 : transformer $MA^2 - 9MB^2$.** Comme en 3 : $\overrightarrow{MA} + 3\overrightarrow{MB} = 4\overrightarrow{MI'}$ et $\overrightarrow{MA} - 3\overrightarrow{MB} = -2\overrightarrow{MJ'}$. Donc
+
+  $$
+  \begin{aligned}
+  MA^2 - 9MB^2 &= \left(\overrightarrow{MA} - 3\overrightarrow{MB}\right) \cdot \left(\overrightarrow{MA} + 3\overrightarrow{MB}\right) \\
+  &= -8\,\overrightarrow{MI'} \cdot \overrightarrow{MJ'}.
+  \end{aligned}
+  $$
+
+  Ce produit scalaire est nul si et seulement si $M$ est sur le cercle de diamètre $[I'J']$.
+
+  **Conclusion.** L’ensemble cherché est le cercle de diamètre $[I'J']$ : son centre est $\left(\dfrac{27}{8} \,;\, 0\right)$ et son rayon $\dfrac{1}{2}\left(\dfrac{9}{2} - \dfrac{9}{4}\right) = \dfrac{9}{8}$.
 
   **À retenir.** Pour transformer une condition sur des **distances** en condition sur des **vecteurs**, on passe aux carrés, puis on factorise $\|\vec{u}\|^2 - \|\vec{v}\|^2 = (\vec{u} - \vec{v}) \cdot (\vec{u} + \vec{v})$. La relation de Chasles, en insérant un point bien choisi, simplifie ensuite les sommes de vecteurs.
 ---

@@ -38,7 +38,17 @@ indices:
 correction: |
   > **1. Démarche.** Les exposants s’ajoutent quand on multiplie des décompositions ; on itère sur les $n$ facteurs de $n!$.
 
-  Si $a = p^{\alpha}a_1$ et $b = p^{\beta}b_1$ avec $a_1$, $b_1$ non divisibles par $p$, alors $ab = p^{\alpha + \beta}a_1b_1$, et $p$ ne divise pas $a_1b_1$ (un nombre premier qui divise un produit divise l’un des facteurs). Donc $v_p(ab) = v_p(a) + v_p(b)$. Par récurrence sur le nombre de facteurs, $v_p(n!) = v_p(1) + v_p(2) + \cdots + v_p(n)$.
+  **Étape 1 : pour un produit de deux nombres.** On écrit $a = p^{\alpha}a_1$ et $b = p^{\beta}b_1$, où $a_1$ et $b_1$ ne sont pas divisibles par $p$, donc $v_p(a) = \alpha$ et $v_p(b) = \beta$. Alors
+
+  $$
+  ab = p^{\alpha + \beta}a_1b_1.
+  $$
+
+  $p$ ne divise pas $a_1b_1$, car un nombre premier qui divise un produit divise l’un des facteurs. Donc $v_p(ab) = \alpha + \beta = v_p(a) + v_p(b)$.
+
+  **Étape 2 : pour $n!$.** On a $n! = 1 \times 2 \times \cdots \times n$. On applique l’étape 1 à chaque nouveau facteur (récurrence sur le nombre de facteurs).
+
+  **Conclusion.** $v_p(n!) = v_p(1) + v_p(2) + \cdots + v_p(n)$.
 
   > **2. Démarche.** On écrit la liste des multiples de $p^k$ inférieurs ou égaux à $n$ et on encadre le dernier.
 
@@ -46,12 +56,12 @@ correction: |
 
   > **3. Démarche.** Double comptage des couples $(m, k)$ avec $p^k \mid m$.
 
-  Soit $\mathcal{N}$ le nombre de couples $(m, k)$ tels que $1 \leq m \leq n$, $k \geq 1$ et $p^k \mid m$.
+  **Étape 1 : compter les mêmes couples de deux façons.** Soit $\mathcal{N}$ le nombre de couples $(m, k)$ tels que $1 \leq m \leq n$, $k \geq 1$ et $p^k \mid m$.
 
   - À $m$ fixé, les $k$ qui conviennent sont $1, 2, \ldots, v_p(m)$ : il y en a $v_p(m)$. Donc $\mathcal{N} = \displaystyle\sum_{m=1}^{n} v_p(m) = v_p(n!)$.
   - À $k$ fixé, les $m$ qui conviennent sont les multiples de $p^k$ : il y en a $\left\lfloor \frac{n}{p^k} \right\rfloor$. Donc $\mathcal{N} = \displaystyle\sum_{k \geq 1} \left\lfloor \frac{n}{p^k} \right\rfloor$.
 
-  D’où la formule de Legendre.
+  **Conclusion.** La formule de Legendre.
 
   > **4. Démarche.** Un nombre se termine par $z$ zéros si et seulement si $10^z$ le divise et $10^{z+1}$ ne le divise pas ; on traduit avec les exposants de $2$ et $5$.
 
@@ -75,11 +85,23 @@ correction: |
 
   > **8. Démarche.** Pour $2 \leq k \leq 1\,001$, $k$ divise $1\,001!$, donc divise $1\,001! + k$, qui est strictement plus grand que $k$.
 
-  Soit $k$ un entier tel que $2 \leq k \leq 1\,001$. $k$ est l’un des facteurs de $1\,001!$, donc $k$ divise $1\,001! + k$. Comme $1 < k < 1\,001! + k$, ce nombre a un diviseur autre que $1$ et lui-même : il n’est pas premier. Les entiers $1\,001! + 2, \ldots, 1\,001! + 1\,001$ forment une plage de $1\,000$ nombres consécutifs sans nombre premier.
+  **Étape 1 : un diviseur de $1\,001! + k$.** Soit $k$ un entier tel que $2 \leq k \leq 1\,001$. $k$ est l’un des facteurs de $1\,001!$, donc $k$ divise $1\,001!$. Il divise aussi $k$, donc il divise la somme $1\,001! + k$.
+
+  **Étape 2 : ce nombre n’est pas premier.** Comme $1 < k < 1\,001! + k$, le nombre $1\,001! + k$ a un diviseur différent de $1$ et de lui-même.
+
+  **Étape 3 : compter.** $k$ prend toutes les valeurs de $2$ à $1\,001$, soit $1\,000$ valeurs.
+
+  **Conclusion.** Les nombres $1\,001! + 2$, …, $1\,001! + 1\,001$ sont $1\,000$ entiers consécutifs, et aucun n’est premier.
 
   > **9. Démarche.** Par l’absurde : un nombre premier $p \leq n$ divise $n!$ ; s’il divisait aussi $n! + 1$, il diviserait $1$.
 
-  Soit $p$ un diviseur premier de $n! + 1$ (il en existe, car $n! + 1 \geq 3$). Si l’on avait $p \leq n$, $p$ diviserait $n!$, donc $(n! + 1) - n! = 1$ : impossible. Donc $p > n$, c’est-à-dire $p \geq n + 1$ ; et $p \leq n! + 1$ puisqu’il le divise. Il existe donc un nombre premier entre $n + 1$ et $n! + 1$. On retrouve qu’il y a une infinité de nombres premiers.
+  **Étape 1 : un diviseur premier.** $n! + 1 \geq 3$, donc ce nombre a au moins un diviseur premier $p$.
+
+  **Étape 2 : $p$ est strictement supérieur à $n$.** Si l’on avait $p \leq n$, $p$ serait l’un des facteurs de $n!$, donc $p$ diviserait $n!$. Il diviserait alors $(n! + 1) - n! = 1$ : c’est impossible. Donc $p \geq n + 1$.
+
+  **Étape 3 : majoration.** $p$ divise $n! + 1$, donc $p \leq n! + 1$.
+
+  **Conclusion.** Il existe un nombre premier compris entre $n + 1$ et $n! + 1$. Comme c’est vrai pour tout $n$, on retrouve qu’il y a une infinité de nombres premiers.
 
   **À retenir.** Pour trouver l’exposant de $p$ dans $n!$, on compte les multiples de $p$, puis ceux de $p^2$, de $p^3$, etc. : $v_p(n!) = \displaystyle\sum_{k \geq 1}\left\lfloor \frac{n}{p^k} \right\rfloor$. Les factorielles servent aussi à construire des nombres « loin » des nombres premiers ($n! + k$) ou divisibles par un grand nombre premier ($n! + 1$).
 ---

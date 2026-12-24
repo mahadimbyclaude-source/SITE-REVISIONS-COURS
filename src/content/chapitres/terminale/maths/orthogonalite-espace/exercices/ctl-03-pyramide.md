@@ -31,48 +31,121 @@ indices:
 correction: |
   > **1. Démarche.** Un carré est un parallélogramme avec deux côtés consécutifs de même longueur et perpendiculaires. Pour l’orthogonalité de $(SO)$, deux droites sécantes du plan suffisent.
 
-  $\overrightarrow{AB}(0\,;\,4\,;\,0) = \overrightarrow{DC}$, donc $ABCD$ est un parallélogramme. $\overrightarrow{AD}(-4\,;\,0\,;\,0)$, donc $AB = AD = 4$ et $\overrightarrow{AB} \cdot \overrightarrow{AD} = 0$ : c’est un carré. Le milieu de $[AC]$ est $(0\,;\,0\,;\,0)$ : son centre est $O$.
+  **Étape 1 : $ABCD$ est un parallélogramme.** $\overrightarrow{AB}(0\,;\,4\,;\,0)$ et $\overrightarrow{DC}(0\,;\,4\,;\,0)$ : ces vecteurs sont égaux.
 
-  $\overrightarrow{OS}(0\,;\,0\,;\,6)$ est orthogonal à $\overrightarrow{AB}$ et à $\overrightarrow{AD}$ (produits scalaires nuls), qui dirigent deux droites sécantes du plan $(ABC)$ : $(SO)$ est orthogonale à ce plan, et $SO = 6$ est la hauteur. Le volume vaut $\dfrac{1}{3} \times 16 \times 6 = 32$ cm³.
+  **Étape 2 : c’est un carré.** $\overrightarrow{AD}(-4\,;\,0\,;\,0)$, donc $AB = AD = 4$, et $\overrightarrow{AB} \cdot \overrightarrow{AD} = 0 + 0 + 0 = 0$. Deux côtés consécutifs sont égaux et perpendiculaires.
+
+  **Étape 3 : centre.** Le milieu de la diagonale $[AC]$ est $\left(\dfrac{2 - 2}{2}\,;\,\dfrac{-2 + 2}{2}\,;\,0\right) = (0\,;\,0\,;\,0)$ : le centre est $O$.
+
+  **Étape 4 : $(SO)$ est orthogonale au plan $(ABC)$.** $\overrightarrow{OS}(0\,;\,0\,;\,6)$, donc $\overrightarrow{OS} \cdot \overrightarrow{AB} = 0$ et $\overrightarrow{OS} \cdot \overrightarrow{AD} = 0$. $(SO)$ est orthogonale à deux droites sécantes du plan, $(AB)$ et $(AD)$ : elle est orthogonale au plan $(ABC)$.
+
+  **Étape 5 : volume.** La base a pour aire $4^2 = 16$ cm² et la hauteur est $SO = 6$ cm :
+
+  $$
+  V = \frac{1}{3} \times 16 \times 6 = 32\ \text{cm}^3.
+  $$
 
   > **2. Démarche.** $\vec{n}$ doit être orthogonal à deux vecteurs non colinéaires du plan ; puis la constante avec $S$.
 
-  $\overrightarrow{SA}(2\,;\,-2\,;\,-6)$ et $\overrightarrow{SB}(2\,;\,2\,;\,-6)$ ne sont pas colinéaires. $\vec{n} \cdot \overrightarrow{SA} = 6 + 0 - 6 = 0$ et $\vec{n} \cdot \overrightarrow{SB} = 6 + 0 - 6 = 0$ : $\vec{n}$ est normal à $(SAB)$.
+  **Étape 1 : vecteurs du plan.** $\overrightarrow{SA}(2\,;\,-2\,;\,-6)$ et $\overrightarrow{SB}(2\,;\,2\,;\,-6)$. Leurs premières coordonnées sont égales mais pas les deuxièmes : ils ne sont pas colinéaires.
 
-  Équation $3x + z + d = 0$, avec $S$ : $6 + d = 0$, donc $(SAB) : 3x + z - 6 = 0$ (on vérifie : $A$ donne $6 + 0 - 6 = 0$).
+  **Étape 2 : produits scalaires.**
+
+  $$
+  \begin{aligned}
+  \vec{n} \cdot \overrightarrow{SA} &= 3 \times 2 + 0 + 1 \times (-6) = 0 \\
+  \vec{n} \cdot \overrightarrow{SB} &= 3 \times 2 + 0 + 1 \times (-6) = 0
+  \end{aligned}
+  $$
+
+  $\vec{n}$ est donc normal au plan $(SAB)$.
+
+  **Étape 3 : équation.** Elle est de la forme $3x + z + d = 0$. Avec $S(0\,;\,0\,;\,6)$ : $6 + d = 0$, donc $d = -6$.
+
+  **Conclusion.** Le plan $(SAB)$ a pour équation $3x + z - 6 = 0$.
+
+  *Vérification :* $A(2\,;\,-2\,;\,0)$ donne $6 + 0 - 6 = 0$.
 
   > **3. Démarche.** Droite passant par $O$ dirigée par $\vec{n}$, puis intersection avec le plan.
 
-  Cette droite a pour représentation $x = 3t$, $y = 0$, $z = t$. Les coordonnées de $H$ vérifient le système formé par cette représentation et l’équation du plan ; on remplace $x$ et $z$ dans l’équation du plan :
+  **Étape 1 : droite orthogonale au plan passant par $O$.** Elle est dirigée par $\vec{n}(3\,;\,0\,;\,1)$ : $x = 3t$, $y = 0$, $z = t$.
+
+  **Étape 2 : intersection.** On remplace dans l’équation du plan : $3 \times 3t + t - 6 = 10t - 6$.
 
   $$
-  \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 3x + z - 6 = 0 \end{cases}
-  \iff
-  \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 10t - 6 = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 3x + z - 6 = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 3t \\ y = 0 \\ z = t \\ 10t - 6 = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} t = 0{,}6 \\ x = 1{,}8 \\ y = 0 \\ z = 0{,}6 \end{cases}
+  \end{aligned}
   $$
 
-  Donc $t = 0,6$ et $H(1,8\,;\,0\,;\,0,6)$. Alors $\overrightarrow{OH} = 0,6\,\vec{n}$ et
+  Donc $H(1{,}8\,;\,0\,;\,0{,}6)$.
+
+  **Étape 3 : distance.** $\overrightarrow{OH} = 0{,}6\,\vec{n}$, donc :
 
   $$
-  OH = 0,6\sqrt{9 + 0 + 1} = 0,6\sqrt{10} \approx 1,9\ \text{cm}.
+  \begin{aligned}
+  OH &= 0{,}6 \times \sqrt{9 + 0 + 1} \\
+  &= 0{,}6\sqrt{10} \approx 1{,}9\ \text{cm}.
+  \end{aligned}
   $$
+
+  **Conclusion.** $H(1{,}8\,;\,0\,;\,0{,}6)$ et $OH = 0{,}6\sqrt{10} \approx 1{,}9$ cm.
 
   > **4. Démarche.** On montre que $\overrightarrow{SH}$ est un multiple de $\overrightarrow{SI}$, avec un coefficient entre $0$ et $1$.
 
-  $I(2\,;\,0\,;\,0)$, $\overrightarrow{SI}(2\,;\,0\,;\,-6)$ et $\overrightarrow{SH}(1,8\,;\,0\,;\,-5,4) = 0,9\,\overrightarrow{SI}$. Comme $0 \leq 0,9 \leq 1$, le point $H$ est sur le segment $[SI]$.
+  **Étape 1 : coordonnées.** $I(2\,;\,0\,;\,0)$ est le milieu de $[AB]$, donc $\overrightarrow{SI}(2\,;\,0\,;\,-6)$ et $\overrightarrow{SH}(1{,}8\,;\,0\,;\,-5{,}4)$.
+
+  **Étape 2 : comparaison.** $0{,}9 \times 2 = 1{,}8$ et $0{,}9 \times (-6) = -5{,}4$, donc $\overrightarrow{SH} = 0{,}9\,\overrightarrow{SI}$.
+
+  **Conclusion.** Comme $0 \leq 0{,}9 \leq 1$, le point $H$ appartient au segment $[SI]$.
 
   > **5. Démarche.** Le triangle $SAB$ est isocèle en $S$, donc $[SI]$ en est une hauteur. Puis on calcule le volume de $OSAB$ avec deux couples base/hauteur.
 
-  $SI = \sqrt{4 + 0 + 36} = \sqrt{40} = 2\sqrt{10}$, donc l’aire de $SAB$ vaut $\dfrac{AB \times SI}{2} = \dfrac{4 \times 2\sqrt{10}}{2} = 4\sqrt{10}$ cm².
+  **Étape 1 : aire de $SAB$.** $SA = SB$, donc $SAB$ est isocèle en $S$ et la médiane $[SI]$ est aussi une hauteur. $SI = \sqrt{4 + 0 + 36} = \sqrt{40} = 2\sqrt{10}$, donc :
 
-  - Avec la base $OAB$ (le quart du carré, d’aire $4$) et la hauteur $SO = 6$ : $V = \dfrac{1}{3} \times 4 \times 6 = 8$ cm³.
-  - Avec la base $SAB$ et la hauteur $OH$ (car $(OH)$ est orthogonale au plan $(SAB)$) : $V = \dfrac{1}{3} \times 4\sqrt{10} \times 0,6\sqrt{10} = \dfrac{1}{3} \times 24 = 8$ cm³.
+  $$
+  \begin{aligned}
+  \text{aire}(SAB) &= \frac{AB \times SI}{2} \\
+  &= \frac{4 \times 2\sqrt{10}}{2} \\
+  &= 4\sqrt{10}\ \text{cm}^2.
+  \end{aligned}
+  $$
 
-  Les deux calculs concordent, et $8$ est bien le quart du volume de la pyramide (par symétrie).
+  **Étape 2 : volume avec la base $OAB$.** $OAB$ est le quart du carré, d’aire $4$ cm², et la hauteur est $SO = 6$ :
+
+  $$
+  V = \frac{1}{3} \times 4 \times 6 = 8\ \text{cm}^3.
+  $$
+
+  **Étape 3 : volume avec la base $SAB$.** $(OH)$ est orthogonale au plan $(SAB)$, donc la hauteur est $OH$ :
+
+  $$
+  \begin{aligned}
+  V &= \frac{1}{3} \times 4\sqrt{10} \times 0{,}6\sqrt{10} \\
+  &= \frac{1}{3} \times 2{,}4 \times 10 \\
+  &= 8\ \text{cm}^3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’aire de $SAB$ est $4\sqrt{10}$ cm², et les deux calculs donnent le même volume, $8$ cm³. C’est bien le quart du volume de la pyramide.
 
   > **6. Démarche.** Dans le triangle $SIO$ rectangle en $O$, on connaît les deux côtés de l’angle droit.
 
-  $SO = 6$ et $OI = 2$, donc $\tan\widehat{SIO} = \dfrac{6}{2} = 3$, et $\widehat{SIO} \approx 71,6°$. C’est l’inclinaison de la face $SAB$ par rapport à la base.
+  **Étape 1 : triangle rectangle.** $(SO)$ est orthogonale au plan $(ABC)$, donc à la droite $(OI)$ : le triangle $SIO$ est rectangle en $O$, avec $SO = 6$ et $OI = 2$.
+
+  **Étape 2 : tangente.**
+
+  $$
+  \begin{aligned}
+  \tan\widehat{SIO} &= \frac{SO}{OI} \\
+  &= \frac{6}{2} \\
+  &= 3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\widehat{SIO} \approx 71{,}6°$. C’est l’inclinaison de la face $SAB$ par rapport à la base.
 
   **À retenir.** Le projeté orthogonal d’un point sur un plan donne la hauteur d’un solide. Calculer un volume de deux façons (deux bases différentes) est un excellent moyen de vérifier une distance.
 ---

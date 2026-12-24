@@ -55,19 +55,46 @@ correction: |
 
   > **2. Démarche.** $L$ est le point fixe de la relation ($L = qL + D$). La suite $(u_n - L)$ est géométrique de raison $q$.
 
-  On a $qL + D = \dfrac{qD + D - qD}{1 - q} = L$. Donc, pour tout $n$ :
+  **Étape 1 : $L$ est un point fixe.** Avec $L = \dfrac{D}{1 - q}$ :
 
   $$
-  u_{n+1} - L = q\,u_n + D - (qL + D) = q\,(u_n - L).
+  \begin{aligned}
+  qL + D &= \frac{qD}{1 - q} + \frac{D(1 - q)}{1 - q} \\
+  &= \frac{qD + D - qD}{1 - q} \\
+  &= \frac{D}{1 - q} \\
+  &= L.
+  \end{aligned}
   $$
 
-  La suite $(u_n - L)$ est géométrique de raison $q$ et de premier terme $u_0 - L = D - \dfrac{D}{1 - q} = -\dfrac{qD}{1 - q} = -qL$. Donc $u_n - L = -qL \times q^n = -L\,q^{n+1}$, c’est-à-dire :
+  **Étape 2 : suite géométrique.** On soustrait $L = qL + D$ à $u_{n+1} = q\,u_n + D$ :
+
+  $$
+  \begin{aligned}
+  u_{n+1} - L &= q\,u_n + D - (qL + D) \\
+  &= q\,(u_n - L).
+  \end{aligned}
+  $$
+
+  La suite $(u_n - L)$ est géométrique de raison $q$. Son premier terme est
+
+  $$
+  \begin{aligned}
+  u_0 - L &= D - \frac{D}{1 - q} \\
+  &= \frac{D - qD - D}{1 - q} \\
+  &= -\frac{qD}{1 - q} \\
+  &= -qL.
+  \end{aligned}
+  $$
+
+  **Étape 3 : expression de $u_n$.** On a $u_n - L = -qL \times q^n = -L\,q^{n+1}$, donc
 
   $$
   u_n = L\left(1 - q^{n+1}\right).
   $$
 
-  Comme $k > 0$ et $T > 0$, $0 < q < 1$, donc $q^{n+1} \to 0$ et $u_n \to L$. La concentration juste avant l’injection suivante, $q\,u_n$, tend vers $qL$.
+  **Étape 4 : limites.** Comme $k > 0$ et $T > 0$, $0 < q < 1$, donc $q^{n+1}$ tend vers $0$ et $u_n$ tend vers $L$. La concentration juste avant l’injection suivante est $q\,u_n$ : elle tend vers $qL$.
+
+  **Conclusion.** Pour tout $n$, $u_n = L\left(1 - q^{n+1}\right)$, avec $\lim\limits_{n \to +\infty} u_n = L$ et $\lim\limits_{n \to +\infty} q\,u_n = qL$.
 
   > **3.a. Démarche.** On traduit la demi-vie : sans injection, $C(t + 6) = \dfrac{C(t)}{2}$.
 
@@ -77,62 +104,137 @@ correction: |
 
   > **3.b. Démarche.** On résout $u_n \geq 0{,}95\,L$ avec le logarithme, en faisant attention au sens de l’inégalité.
 
+  **Étape 1 : inéquation.** On divise par $L > 0$, puis on passe aux inverses de nombres strictement positifs, ce qui change le sens de l’inégalité :
+
   $$
-  u_n \geq 0{,}95\,L \iff 1 - \left(\frac{1}{2}\right)^{n+1} \geq 0{,}95 \iff \left(\frac{1}{2}\right)^{n+1} \leq 0{,}05 \iff 2^{n+1} \geq 20 \iff n + 1 \geq \frac{\ln 20}{\ln 2}.
+  \begin{aligned}
+  & u_n \geq 0{,}95\,L \\
+  \iff\ & 1 - \left(\frac{1}{2}\right)^{n+1} \geq 0{,}95 \\
+  \iff\ & \left(\frac{1}{2}\right)^{n+1} \leq 0{,}05 \\
+  \iff\ & 2^{n+1} \geq 20.
+  \end{aligned}
   $$
 
-  Or $\dfrac{\ln 20}{\ln 2} \approx 4{,}32$, donc il faut $n \geq 4$. Vérification : $u_3 = 8 \times \dfrac{15}{16} = 7{,}5 < 7{,}6$ et $u_4 = 8 \times \dfrac{31}{32} = 7{,}75 \geq 7{,}6$. C’est à partir de la **cinquième** injection, à l’instant $t = 24$ h, que l’on dépasse $95\,\%$ de $L$.
+  **Étape 2 : logarithme.** La fonction $\ln$ est croissante et $\ln 2 > 0$ :
+
+  $$
+  \begin{aligned}
+  2^{n+1} \geq 20 &\iff (n + 1)\ln 2 \geq \ln 20 \\
+  &\iff n + 1 \geq \frac{\ln 20}{\ln 2}.
+  \end{aligned}
+  $$
+
+  Or $\dfrac{\ln 20}{\ln 2} \approx 4{,}32$ et $n$ est entier, donc il faut $n + 1 \geq 5$, soit $n \geq 4$.
+
+  **Conclusion.** C’est à partir de la **cinquième** injection, à l’instant $t = 24$ h, que l’on dépasse $95\,\%$ de $L$.
+
+  *Vérification :* $u_3 = 8 \times \dfrac{15}{16} = 7{,}5 < 7{,}6$ et $u_4 = 8 \times \dfrac{31}{32} = 7{,}75 \geq 7{,}6$.
 
   > **4. Démarche.** On écrit les deux conditions comme un encadrement de $D$ ; il existe un $D$ convenable si et seulement si la borne inférieure ne dépasse pas la borne supérieure.
 
-  Comme $qL = \dfrac{qD}{1 - q}$ et $L = \dfrac{D}{1 - q}$, avec $0 < q < 1$ :
+  **Étape 1 : traduire les deux conditions sur $D$.** On a $L = \dfrac{D}{1 - q}$ et $qL = \dfrac{qD}{1 - q}$, avec $0 < q < 1$ :
+
+  - $m \leq qL \iff \dfrac{m(1 - q)}{q} \leq D$ ;
+  - $L \leq M \iff D \leq M(1 - q)$.
+
+  Il faut donc
 
   $$
-  m \leq qL \text{ et } L \leq M \iff \frac{m(1 - q)}{q} \leq D \leq M(1 - q).
+  \frac{m(1 - q)}{q} \leq D \leq M(1 - q).
   $$
 
-  Un tel $D$ existe si et seulement si $\dfrac{m(1 - q)}{q} \leq M(1 - q)$, c’est-à-dire, en divisant par $1 - q > 0$ : $\dfrac{m}{q} \leq M$, soit $\dfrac{1}{q} \leq \dfrac{M}{m}$. Or $\dfrac{1}{q} = \mathrm{e}^{kT}$ : la condition est $\mathrm{e}^{kT} \leq \dfrac{M}{m}$.
+  **Étape 2 : existence de $D$.** Un tel $D$ existe si et seulement si la borne inférieure ne dépasse pas la borne supérieure. On divise par $1 - q > 0$, puis par $m > 0$ :
 
-  Par croissance de $\ln$ : $kT \leq \ln\dfrac{M}{m}$, soit $T \leq T_{\max} = \dfrac{1}{k}\ln\dfrac{M}{m}$. Le rapport entre la concentration la plus haute et la plus basse vaut toujours $\mathrm{e}^{kT}$, quelle que soit la dose : seule la durée entre deux injections le règle.
+  $$
+  \begin{aligned}
+  & \frac{m(1 - q)}{q} \leq M(1 - q) \\
+  \iff\ & \frac{m}{q} \leq M \\
+  \iff\ & \frac{1}{q} \leq \frac{M}{m} \\
+  \iff\ & \mathrm{e}^{kT} \leq \frac{M}{m},
+  \end{aligned}
+  $$
+
+  car $\dfrac{1}{q} = \mathrm{e}^{kT}$.
+
+  **Étape 3 : condition sur $T$.** Par croissance de $\ln$, et comme $k > 0$ :
+
+  $$
+  \begin{aligned}
+  \mathrm{e}^{kT} \leq \frac{M}{m} &\iff kT \leq \ln\frac{M}{m} \\
+  &\iff T \leq \frac{1}{k}\ln\frac{M}{m}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On peut choisir une dose convenable si et seulement si $T \leq T_{\max} = \dfrac{1}{k}\ln\dfrac{M}{m}$. Le rapport entre la concentration la plus haute et la plus basse vaut toujours $\mathrm{e}^{kT}$, quelle que soit la dose : seule la durée entre deux injections le règle.
 
   > **5. Démarche.** Application numérique, puis encadrement de $D$ de la question 4.
 
-  $T_{\max} = \dfrac{6}{\ln 2}\ln 3 = \dfrac{6\ln 3}{\ln 2} \approx 9{,}51$ h, soit environ $9$ h $31$ min.
-
-  Avec $T = 8$ : $q = \mathrm{e}^{-8k} = 2^{-\frac{8}{6}} = 2^{-\frac{4}{3}} \approx 0{,}3969$. L’encadrement devient :
+  **Étape 1 : durée maximale.** Avec $k = \dfrac{\ln 2}{6}$, $m = 2$ et $M = 6$ :
 
   $$
-  \frac{2(1 - q)}{q} \leq D \leq 6(1 - q), \qquad \text{soit environ} \qquad 3{,}04 \leq D \leq 3{,}61.
+  \begin{aligned}
+  T_{\max} &= \frac{6}{\ln 2}\ln 3 \\
+  &= \frac{6\ln 3}{\ln 2} \approx 9{,}51 \text{ h},
+  \end{aligned}
   $$
 
-  Précisément, $\dfrac{2(1 - q)}{q} = 2\left(2^{\frac{4}{3}} - 1\right) \approx 3{,}0397$ et $6(1 - q) \approx 3{,}6189$ : en arrondissant vers l’intérieur de l’intervalle, il faut choisir $D$ entre $3{,}04$ et $3{,}61$ mg/L.
+  soit environ $9$ h $31$ min.
+
+  **Étape 2 : valeur de $q$ pour $T = 8$.**
+
+  $$
+  \begin{aligned}
+  q &= \mathrm{e}^{-8k} \\
+  &= 2^{-\frac{8}{6}} \\
+  &= 2^{-\frac{4}{3}} \approx 0{,}3969.
+  \end{aligned}
+  $$
+
+  **Étape 3 : encadrement de $D$.** D’après la question 4, $\dfrac{2(1 - q)}{q} \leq D \leq 6(1 - q)$, avec
+
+  $$
+  \frac{2(1 - q)}{q} = 2\left(2^{\frac{4}{3}} - 1\right) \approx 3{,}0397
+  $$
+
+  et
+
+  $$
+  6(1 - q) \approx 3{,}6189.
+  $$
+
+  **Conclusion.** Il faut choisir $D$ entre $3{,}04$ et $3{,}61$ mg/L, en arrondissant vers l’intérieur de l’intervalle.
 
   > **6. Démarche.** Équation $y' = ay + b$ du cours, avec $a = -k$ et $b = r$ : la solution constante est $\dfrac{r}{k}$.
 
   Les solutions de $C' = -kC + r$ sont les fonctions $t \mapsto K\,\mathrm{e}^{-kt} + \dfrac{r}{k}$, avec $K \in \R$. $C(0) = 0$ donne $K = -\dfrac{r}{k}$, donc :
 
   $$
-  C(t) = \frac{r}{k}\left(1 - \mathrm{e}^{-kt}\right) = \frac{D}{kT}\left(1 - \mathrm{e}^{-kt}\right).
+  \begin{aligned}
+  C(t) &= \frac{r}{k}\left(1 - \mathrm{e}^{-kt}\right) \\
+  &= \frac{D}{kT}\left(1 - \mathrm{e}^{-kt}\right).
+  \end{aligned}
   $$
 
   Comme $k > 0$, $\mathrm{e}^{-kt} \to 0$ et $C(t) \to \dfrac{D}{kT}$.
 
   > **7. Démarche.** Avec $x = kT > 0$, on a $q = \mathrm{e}^{-x}$ ; on divise par $D > 0$ et on se ramène à deux inégalités du type $\mathrm{e}^{t} \geq 1 + t$.
 
-  Il s’agit de montrer :
+  **Étape 1 : l’encadrement à démontrer.** Il s’agit de montrer :
 
   $$
   \frac{\mathrm{e}^{-x}}{1 - \mathrm{e}^{-x}} \leq \frac{1}{x} \leq \frac{1}{1 - \mathrm{e}^{-x}}.
   $$
 
-  Comme $x > 0$, $1 - \mathrm{e}^{-x} > 0$ : on peut multiplier par $x\left(1 - \mathrm{e}^{-x}\right) > 0$ sans changer le sens.
+  **Étape 2 : se ramener à $\mathrm{e}^{t} \geq 1 + t$.** Comme $x > 0$, $1 - \mathrm{e}^{-x} > 0$ : on peut multiplier par $x\left(1 - \mathrm{e}^{-x}\right) > 0$ sans changer le sens.
 
   - Inégalité de droite : elle équivaut à $1 - \mathrm{e}^{-x} \leq x$, soit $\mathrm{e}^{-x} \geq 1 - x$. C’est $\mathrm{e}^{t} \geq 1 + t$ avec $t = -x$.
   - Inégalité de gauche : elle équivaut à $x\,\mathrm{e}^{-x} \leq 1 - \mathrm{e}^{-x}$, soit, en multipliant par $\mathrm{e}^{x} > 0$ : $x \leq \mathrm{e}^{x} - 1$. C’est $\mathrm{e}^{t} \geq 1 + t$ avec $t = x$.
 
   (L’inégalité $\mathrm{e}^{t} \geq 1 + t$ traduit que la courbe de la fonction exponentielle, convexe, est au-dessus de sa tangente en $0$.)
 
-  Donc $qL \leq \dfrac{D}{kT} \leq L$ : la perfusion stabilise la concentration à un niveau compris entre le creux et le pic du régime des injections. Avec les valeurs de la question 3 ($q = \dfrac{1}{2}$, $L = 8$, $kT = \ln 2$) : $4 \leq \dfrac{4}{\ln 2} \approx 5{,}77 \leq 8$.
+  **Conclusion.** $qL \leq \dfrac{D}{kT} \leq L$ : la perfusion stabilise la concentration à un niveau compris entre le creux et le pic du régime des injections.
+
+  *Exemple :* avec les valeurs de la question 3 ($q = \dfrac{1}{2}$, $L = 8$, $kT = \ln 2$), on obtient $4 \leq \dfrac{4}{\ln 2} \approx 5{,}77 \leq 8$.
 
   **À retenir.** Une équation différentielle se résout morceau par morceau quand le phénomène est interrompu à intervalles réguliers : les valeurs au début de chaque morceau forment une suite, ici arithmético-géométrique. Pour comparer des expressions avec des exponentielles, on se ramène souvent à $\mathrm{e}^{t} \geq 1 + t$.
 ---

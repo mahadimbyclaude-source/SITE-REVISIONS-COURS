@@ -20,45 +20,77 @@ indices:
 correction: |
   > **1. Démarche.** On résout $\pi P = \pi$ avec la condition de somme.
 
-  Avec $\pi = \begin{pmatrix} x & y \end{pmatrix}$, $\pi P = \begin{pmatrix} 0,9x + 0,3y & 0,1x + 0,7y \end{pmatrix}$. L’égalité $\pi P = \pi$ équivaut à $0,9x + 0,3y = x$ (l’autre équation est équivalente). Avec la condition de somme $x + y = 1$, on obtient le système
+  **Étape 1 : produit.** On pose $\pi = \begin{pmatrix} x & y \end{pmatrix}$. Alors $\pi P = \begin{pmatrix} 0{,}9x + 0{,}3y & 0{,}1x + 0{,}7y \end{pmatrix}$.
+
+  **Étape 2 : système.** Les deux équations de $\pi P = \pi$ sont équivalentes : on en garde une, et on ajoute $x + y = 1$. La première donne $0{,}3y = 0{,}1x$, donc $x = 3y$ :
 
   $$
-  \begin{cases} 0{,}9x + 0{,}3y = x \\ x + y = 1 \end{cases}
-  \iff
-  \begin{cases} x = 3y \\ 3y + y = 1 \end{cases}
-  \iff
-  \begin{cases} x = 0{,}75 \\ y = 0{,}25 \end{cases}
+  \begin{aligned}
+  & \begin{cases} 0{,}9x + 0{,}3y = x \\ x + y = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 3y \\ 4y = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 0{,}75 \\ y = 0{,}25 \end{cases}
+  \end{aligned}
   $$
 
-  La distribution invariante est $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+  **Conclusion.** La distribution invariante est $\begin{pmatrix} 0{,}75 & 0{,}25 \end{pmatrix}$.
 
   > **2. Démarche.** Même méthode.
 
+  **Étape 1 : système.** Avec $\pi = \begin{pmatrix} x & y \end{pmatrix}$, le premier coefficient de $\pi Q$ est $0{,}6x + 0{,}2y$. L’équation $0{,}6x + 0{,}2y = x$ donne $0{,}2y = 0{,}4x$, donc $y = 2x$ :
+
   $$
-  \begin{cases} 0{,}6x + 0{,}2y = x \\ x + y = 1 \end{cases}
-  \iff
-  \begin{cases} y = 2x \\ x + 2x = 1 \end{cases}
-  \iff
-  \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{2}{3} \end{cases}
+  \begin{aligned}
+  & \begin{cases} 0{,}6x + 0{,}2y = x \\ x + y = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = 2x \\ 3x = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{2}{3} \end{cases}
+  \end{aligned}
   $$
 
-  La distribution invariante est $\begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
+  **Conclusion.** La distribution invariante est $\begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
 
   > **3. Démarche.** On identifie $a$ (probabilité de quitter le premier état) et $b$ (probabilité de quitter le second), puis $\pi = \begin{pmatrix} \frac{b}{a + b} & \frac{a}{a + b} \end{pmatrix}$.
 
-  Pour $P$ : $a = 0,1$ et $b = 0,3$, donc $\pi = \begin{pmatrix} \frac{0,3}{0,4} & \frac{0,1}{0,4} \end{pmatrix} = \begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+  $a$ est la probabilité de quitter le premier état, et $b$ celle de quitter le second :
 
-  Pour $Q$ : $a = 0,4$ et $b = 0,2$, donc $\pi = \begin{pmatrix} \frac{0,2}{0,6} & \frac{0,4}{0,6} \end{pmatrix} = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$.
+  | Matrice | $a$ | $b$ | $\dfrac{b}{a + b}$ | $\dfrac{a}{a + b}$ |
+  | --- | --- | --- | --- | --- |
+  | $P$ | $0{,}1$ | $0{,}3$ | $\dfrac{0{,}3}{0{,}4} = 0{,}75$ | $\dfrac{0{,}1}{0{,}4} = 0{,}25$ |
+  | $Q$ | $0{,}4$ | $0{,}2$ | $\dfrac{0{,}2}{0{,}6} = \dfrac{1}{3}$ | $\dfrac{0{,}4}{0{,}6} = \dfrac{2}{3}$ |
+
+  **Conclusion.** On retrouve les deux distributions invariantes.
 
   > **4. Démarche.** On traduit $\pi_{n+1} = \pi_nP$ sur le premier coefficient, puis on étudie la suite arithmético-géométrique obtenue.
 
-  $p_{n+1} = 0,9p_n + 0,3(1 - p_n) = 0,6p_n + 0,3$.
+  **Étape 1 : relation de récurrence.** On lit le premier coefficient de $\pi_{n+1} = \pi_nP$ :
 
-  Posons $w_n = p_n - 0,75$. Alors $w_{n+1} = 0,6p_n + 0,3 - 0,75 = 0,6(p_n - 0,75) = 0,6w_n$ : $(w_n)$ est géométrique de raison $0,6$ et de premier terme $w_0 = 0,25$. Donc $p_n = 0,75 + 0,25 \times 0,6^n$.
+  $$
+  \begin{aligned}
+  p_{n+1} &= 0{,}9p_n + 0{,}3(1 - p_n) \\
+  &= 0{,}9p_n + 0{,}3 - 0{,}3p_n \\
+  &= 0{,}6p_n + 0{,}3.
+  \end{aligned}
+  $$
 
-  Comme $0 < 0,6 < 1$, $0,6^n$ tend vers $0$ : $p_n$ tend vers $0,75$ et $\pi_n$ tend vers la distribution invariante $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+  **Étape 2 : suite auxiliaire.** On pose $w_n = p_n - 0{,}75$ :
 
-  Conclusion : les distributions invariantes sont $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$ pour $P$ et $\begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}$ pour $Q$ ; pour $P$, la distribution $\pi_n$ converge vers $\begin{pmatrix} 0,75 & 0,25 \end{pmatrix}$.
+  $$
+  \begin{aligned}
+  w_{n+1} &= 0{,}6p_n + 0{,}3 - 0{,}75 \\
+  &= 0{,}6p_n - 0{,}45 \\
+  &= 0{,}6(p_n - 0{,}75) \\
+  &= 0{,}6w_n.
+  \end{aligned}
+  $$
+
+  $(w_n)$ est géométrique de raison $0{,}6$ et de premier terme $w_0 = 1 - 0{,}75 = 0{,}25$. Donc $w_n = 0{,}25 \times 0{,}6^n$, et :
+
+  $$
+  p_n = 0{,}75 + 0{,}25 \times 0{,}6^n.
+  $$
+
+  **Étape 3 : limite.** $0 < 0{,}6 < 1$, donc $0{,}6^n$ tend vers $0$ et $p_n$ tend vers $0{,}75$.
+
+  **Conclusion.** Quand $n$ tend vers $+\infty$, $\pi_n$ tend vers la distribution invariante $\begin{pmatrix} 0{,}75 & 0{,}25 \end{pmatrix}$.
 
   **À retenir.** Pour une chaîne à deux états, la distribution invariante s’obtient avec une seule équation et la condition de somme $1$. La suite $(p_n)$ est arithmético-géométrique et converge vers le premier coefficient de la distribution invariante.
 ---

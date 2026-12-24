@@ -44,11 +44,11 @@ correction: |
 
   > **2. Démarche.** On enchaîne les fonctions de référence en suivant leur sens de variation : carré, inverse, opposé, exponentielle.
 
-  Si $0 < a < b$, alors $a^2 < b^2$ (carré croissant sur $\interfo{0}{+\infty}$), puis $\dfrac{1}{a^2} > \dfrac{1}{b^2}$ (inverse décroissante sur $\interoo{0}{+\infty}$), puis $-\dfrac{1}{a^2} < -\dfrac{1}{b^2}$, et enfin $f(a) < f(b)$ (exponentielle strictement croissante).
+  **Étape 1 : comparer deux images.** Si $0 < a < b$, alors $a^2 < b^2$ (carré croissant sur $\interfo{0}{+\infty}$), puis $\dfrac{1}{a^2} > \dfrac{1}{b^2}$ (inverse décroissante sur $\interoo{0}{+\infty}$), puis $-\dfrac{1}{a^2} < -\dfrac{1}{b^2}$, et enfin $f(a) < f(b)$ (exponentielle strictement croissante).
 
-  Donc $f$ est strictement croissante sur $\interoo{0}{+\infty}$ et, par parité, strictement décroissante sur $\interoo{-\infty}{0}$.
+  **Étape 2 : variations.** D’après l’étape 1, $f$ est strictement croissante sur $\interoo{0}{+\infty}$ et, par parité, strictement décroissante sur $\interoo{-\infty}{0}$.
 
-  Pour $x \neq 0$, $f(x) > 0$ car une exponentielle est strictement positive, et $-\dfrac{1}{x^2} < 0$ donne $f(x) < \mathrm{e}^0 = 1$.
+  **Étape 3 : encadrement.** Pour $x \neq 0$, $f(x) > 0$ car une exponentielle est strictement positive, et $-\dfrac{1}{x^2} < 0$ donne $f(x) < \mathrm{e}^0 = 1$.
 
   > **3. Démarche.** Limite d’une composée : la fonction intérieure tend vers $-\infty$.
 
@@ -58,13 +58,17 @@ correction: |
 
   > **4. Démarche.** On écrit le quotient en fonction de $X$, ce qui fait apparaître une limite de croissances comparées.
 
-  Pour $x \neq 0$, on pose $X = \dfrac{1}{x^2} > 0$. Alors $x^{2m} = \left(x^2\right)^m = \dfrac{1}{X^m}$ et :
+  **Étape 1 : changement de variable.** Pour $x \neq 0$, on pose $X = \dfrac{1}{x^2} > 0$. Alors $x^{2m} = \left(x^2\right)^m = \dfrac{1}{X^m}$ et :
 
   $$
-  \frac{f(x)}{x^{2m}} = \mathrm{e}^{-X} \times X^m = \frac{X^m}{\mathrm{e}^X} = \frac{1}{\dfrac{\mathrm{e}^X}{X^m}}.
+  \begin{aligned}
+  \frac{f(x)}{x^{2m}} &= \mathrm{e}^{-X} \times X^m \\
+  &= \frac{X^m}{\mathrm{e}^X} \\
+  &= \frac{1}{\dfrac{\mathrm{e}^X}{X^m}}.
+  \end{aligned}
   $$
 
-  Quand $x$ tend vers $0$, $X$ tend vers $+\infty$. Par croissances comparées, $\dfrac{\mathrm{e}^X}{X^m}$ tend vers $+\infty$, donc son inverse tend vers $0$. Par composition, $\lim\limits_{x \to 0} \dfrac{f(x)}{x^{2m}} = 0$.
+  **Étape 2 : croissances comparées.** Quand $x$ tend vers $0$, $X$ tend vers $+\infty$. Par croissances comparées, $\dfrac{\mathrm{e}^X}{X^m}$ tend vers $+\infty$, donc son inverse tend vers $0$. Par composition, $\lim\limits_{x \to 0} \dfrac{f(x)}{x^{2m}} = 0$.
 
   > **5. Démarche.** On distingue $n$ pair, déjà traité, et $n$ impair, que l’on ramène au cas pair.
 
@@ -79,15 +83,43 @@ correction: |
 
   > **7.a. Démarche.** On traduit la limite nulle avec la définition : l’intervalle $\interoo{-1}{1}$ contient $0$.
 
-  D’après la question 5, $\dfrac{f(x)}{x^{10}}$ tend vers $0$ quand $x$ tend vers $0$. L’intervalle ouvert $\interoo{-1}{1}$ contient $0$, donc il contient toutes les valeurs $\dfrac{f(x)}{x^{10}}$ dès que $x$ est assez proche de $0$ : il existe $\delta > 0$ tel que, pour $0 < \lvert x \rvert < \delta$, $\dfrac{f(x)}{x^{10}} < 1$. Comme $x^{10} > 0$ et $f(x) > 0$, on obtient $0 < f(x) < x^{10}$.
+  **Étape 1 : traduire la limite.** D’après la question 5, $\dfrac{f(x)}{x^{10}}$ tend vers $0$ quand $x$ tend vers $0$. L’intervalle ouvert $\interoo{-1}{1}$ contient $0$, donc il contient toutes les valeurs $\dfrac{f(x)}{x^{10}}$ dès que $x$ est assez proche de $0$. Autrement dit, il existe $\delta > 0$ tel que, pour $0 < \lvert x \rvert < \delta$ :
+
+  $$
+  \frac{f(x)}{x^{10}} < 1.
+  $$
+
+  **Étape 2 : conclure.** On multiplie par $x^{10} > 0$ : $f(x) < x^{10}$. De plus $f(x) > 0$, car c’est une exponentielle.
+
+  **Conclusion.** Pour $0 < \lvert x \rvert < \delta$, on a $0 < f(x) < x^{10}$.
 
   > **7.b. Démarche.** Calcul numérique.
 
-  $f\left(\dfrac{1}{2}\right) = \mathrm{e}^{-4} \approx 0{,}018$ et $\left(\dfrac{1}{2}\right)^{10} = \dfrac{1}{1024} \approx 0{,}001$. Donc $f\left(\dfrac{1}{2}\right) > \left(\dfrac{1}{2}\right)^{10}$ : l’inégalité est fausse en $\dfrac{1}{2}$, donc $\delta \leq \dfrac{1}{2}$. « Assez proche de $0$ » peut vouloir dire très proche.
+  **Étape 1 : les deux valeurs.**
+
+  $$
+  f\left(\frac{1}{2}\right) = \mathrm{e}^{-4} \approx 0{,}018,
+  $$
+
+  $$
+  \left(\frac{1}{2}\right)^{10} = \frac{1}{1024} \approx 0{,}001.
+  $$
+
+  **Étape 2 : comparaison.** On a $f\left(\dfrac{1}{2}\right) > \left(\dfrac{1}{2}\right)^{10}$ : l’inégalité de 7.a est fausse en $\dfrac{1}{2}$.
+
+  **Conclusion.** Le réel $\delta$ vérifie donc $\delta \leq \dfrac{1}{2}$. « Assez proche de $0$ » peut vouloir dire très proche.
 
   > **8. Démarche.** On calcule, puis on compare à la taille d’un pixel.
 
-  $f\left(\dfrac{1}{10}\right) = \mathrm{e}^{-100} \approx 3{,}7 \times 10^{-44}$. Sur un écran, un pixel représente au mieux quelques millièmes d’unité : tous les points de la courbe d’abscisse comprise entre $-\dfrac{1}{10}$ et $\dfrac{1}{10}$ sont affichés sur l’axe, alors que $f(x) > 0$ pour tout $x \neq 0$. La courbe « décolle » de l’axe plus lentement que celle de n’importe quelle fonction $x \mapsto x^n$.
+  **Étape 1 : calcul.**
+
+  $$
+  f\left(\frac{1}{10}\right) = \mathrm{e}^{-100} \approx 3{,}7 \times 10^{-44}.
+  $$
+
+  **Étape 2 : comparaison avec un pixel.** Sur un écran, un pixel représente au mieux quelques millièmes d’unité. Tous les points de la courbe d’abscisse comprise entre $-\dfrac{1}{10}$ et $\dfrac{1}{10}$ sont donc affichés sur l’axe des abscisses, alors que $f(x) > 0$ pour tout $x \neq 0$.
+
+  **Conclusion.** L’écran donne l’impression que $f$ est nulle autour de $0$, mais c’est faux. La courbe « décolle » de l’axe plus lentement que celle de n’importe quelle fonction $x \mapsto x^n$.
 
   **À retenir.** Pour une limite en $0$ qui mélange exponentielle et puissances, un changement de variable (ici $X = \dfrac{1}{x^2}$) ramène à une limite en $+\infty$, où les croissances comparées s’appliquent : $\mathrm{e}^X$ l’emporte sur toute puissance de $X$. Le nombre dérivé en $a$ est la limite du taux d’accroissement : en $0$, c’est la limite de $\dfrac{f(h) - f(0)}{h}$.
 ---

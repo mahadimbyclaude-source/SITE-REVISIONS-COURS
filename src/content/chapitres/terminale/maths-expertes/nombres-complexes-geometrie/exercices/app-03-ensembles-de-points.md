@@ -22,25 +22,53 @@ indices:
 correction: |
   > **1. Démarche.** On écrit $z - 2 + \mathrm{i} = z - (2 - \mathrm{i})$ pour faire apparaître le centre.
 
-  $|z - (2 - \mathrm{i})| = 3$ : l’ensemble est le cercle de centre le point $A$ d’affixe $2 - \mathrm{i}$ et de rayon $3$.
+  **Étape 1 : forme « $z$ moins une affixe ».** $z - 2 + \mathrm{i} = z - (2 - \mathrm{i})$. On note $A$ le point d’affixe $2 - \mathrm{i}$.
+
+  **Étape 2 : traduction.** $|z - z_A| = AM$, donc la condition s’écrit $AM = 3$.
+
+  **Conclusion.** L’ensemble est le cercle de centre $A(2 - \mathrm{i})$ et de rayon $3$.
 
   > **2. Démarche.** On écrit $z + \mathrm{i} = z - (-\mathrm{i})$ : on reconnaît l’égalité de deux distances.
 
-  Avec $B(1)$ et $C(-\mathrm{i})$, la condition s’écrit $BM = CM$ : l’ensemble est la médiatrice de $[BC]$.
+  **Étape 1 : traduction.** $z + \mathrm{i} = z - (-\mathrm{i})$. Avec $B(1)$ et $C(-\mathrm{i})$, la condition s’écrit $BM = CM$ : $M$ est équidistant de $B$ et de $C$. L’ensemble est la médiatrice de $[BC]$.
 
-  Pour la tracer : le milieu de $[BC]$ a pour affixe $\dfrac{1 - \mathrm{i}}{2}$, et $\overrightarrow{BC}$ a pour affixe $-1 - \mathrm{i}$. On peut aussi poser $z = x + \mathrm{i}y$ : $(x - 1)^2 + y^2 = x^2 + (y + 1)^2 \iff -2x + 1 = 2y + 1 \iff y = -x$. C’est la droite d’équation $y = -x$.
+  **Étape 2 : équation, pour la tracer.** On pose $z = x + \mathrm{i}y$ et on élève les distances au carré :
+
+  $$
+  \begin{aligned}
+  & (x - 1)^2 + y^2 = x^2 + (y + 1)^2 \\
+  \iff\ & x^2 - 2x + 1 + y^2 = x^2 + y^2 + 2y + 1 \\
+  \iff\ & -2x = 2y \\
+  \iff\ & y = -x.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble est la médiatrice de $[BC]$, c’est-à-dire la droite d’équation $y = -x$.
 
   > **3. Démarche.** On transforme $\overline{z} - \mathrm{i}$ en conjugué d’un nombre où $z$ apparaît sans barre, puis on utilise $\left|\overline{w}\right| = |w|$.
 
-  $\overline{z} - \mathrm{i} = \overline{z} + \overline{\mathrm{i}} = \overline{z + \mathrm{i}}$, donc $\left|\overline{z} - \mathrm{i}\right| = |z + \mathrm{i}| = |z - (-\mathrm{i})|$.
+  **Étape 1 : faire apparaître $z$ sans barre.** Comme $\overline{\mathrm{i}} = -\mathrm{i}$ :
 
-  La condition s’écrit $|z - (-\mathrm{i})| = 2$ : c’est le cercle de centre le point d’affixe $-\mathrm{i}$ et de rayon $2$.
+  $$
+  \overline{z} - \mathrm{i} = \overline{z} + \overline{\mathrm{i}} = \overline{z + \mathrm{i}}.
+  $$
+
+  **Étape 2 : module.** Un nombre et son conjugué ont le même module : $\left|\overline{z} - \mathrm{i}\right| = |z + \mathrm{i}| = |z - (-\mathrm{i})|$. La condition s’écrit $|z - (-\mathrm{i})| = 2$.
+
+  **Conclusion.** L’ensemble est le cercle de centre le point d’affixe $-\mathrm{i}$ et de rayon $2$.
 
   > **4. Démarche.** On factorise par $2$ et on utilise $|2w| = 2|w|$.
 
-  $|2z - 4\mathrm{i}| = |2(z - 2\mathrm{i})| = 2|z - 2\mathrm{i}|$. La condition équivaut à $|z - 2\mathrm{i}| = 3$ : c’est le cercle de centre le point d’affixe $2\mathrm{i}$ et de rayon $3$.
+  **Étape 1 : factorisation.**
 
-  Conclusion : on obtient le cercle de centre $2 - \mathrm{i}$ et de rayon $3$, la droite $y = -x$, le cercle de centre $-\mathrm{i}$ et de rayon $2$, et le cercle de centre $2\mathrm{i}$ et de rayon $3$.
+  $$
+  \begin{aligned}
+  |2z - 4\mathrm{i}| = 6 &\iff 2\,|z - 2\mathrm{i}| = 6 \\
+  &\iff |z - 2\mathrm{i}| = 3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble est le cercle de centre le point d’affixe $2\mathrm{i}$ et de rayon $3$.
 
   **À retenir.** Le module d’une différence est une distance : $|z - z_A| = AM$. Avant de conclure, il faut toujours mettre l’expression sous la forme « $z$ moins quelque chose », en se débarrassant d’un conjugué ou d’un coefficient devant $z$.
 ---

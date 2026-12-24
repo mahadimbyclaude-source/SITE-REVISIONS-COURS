@@ -32,35 +32,77 @@ indices:
 correction: |
   > **1. Démarche.** On compte les sommets et les liaisons de chaque ville.
 
-  $G$ est d’ordre $5$. Degrés : $A : 2$, $B : 3$, $C : 3$, $D : 2$, $E : 2$. Leur somme vaut $12 = 2 \times 6$, le double du nombre d’arêtes.
+  **Étape 1 : ordre.** Il y a cinq villes : $G$ est d’ordre $5$.
+
+  **Étape 2 : degrés.**
+
+  | Ville | $A$ | $B$ | $C$ | $D$ | $E$ |
+  | --- | --- | --- | --- | --- | --- |
+  | Voisins | $B$, $C$ | $A$, $C$, $D$ | $A$, $B$, $E$ | $B$, $E$ | $C$, $D$ |
+  | Degré | $2$ | $3$ | $3$ | $2$ | $2$ |
+
+  **Étape 3 : somme.** $2 + 3 + 3 + 2 + 2 = 12 = 2 \times 6$.
+
+  **Conclusion.** La somme des degrés est bien le double du nombre d’arêtes ($6$ liaisons).
 
   > **2. Démarche.** On cherche deux sommets non adjacents, puis une chaîne passant par tous les sommets.
 
-  $G$ n’est pas complet ($A$ et $D$ ne sont pas adjacents). Il est connexe : la chaîne $A - B - D - E - C$ passe par les cinq sommets, donc deux villes quelconques sont reliées.
+  **Étape 1 : complet ?** $A$ et $D$ ne sont pas adjacents : $G$ n’est pas complet.
+
+  **Étape 2 : connexe ?** La chaîne $A - B - D - E - C$ passe par les cinq sommets : deux villes quelconques sont reliées par une chaîne.
+
+  **Conclusion.** $G$ est connexe, mais il n’est pas complet.
 
   > **3. Démarche.** On met un $1$ pour chaque liaison, dans les deux cases symétriques.
+
+  On met un $1$ pour chaque liaison, dans les deux cases symétriques, car les bus roulent dans les deux sens :
 
   $$
   M = \begin{pmatrix} 0 & 1 & 1 & 0 & 0 \\ 1 & 0 & 1 & 1 & 0 \\ 1 & 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 1 & 1 & 0 \end{pmatrix}.
   $$
 
+  *Vérification :* $M$ est symétrique, et les sommes des lignes sont les degrés : $2$, $3$, $3$, $2$ et $2$.
+
   > **4.a. Démarche.** On interprète une chaîne fermée de longueur $2$.
 
-  Le coefficient diagonal de $M^2$ pour une ville compte les trajets « aller-retour » en deux liaisons, c’est-à-dire le nombre de voisins : c’est le **degré** de la ville. On retrouve $2, 3, 3, 2, 2$.
+  **Étape 1 : interprétation.** Un coefficient diagonal de $M^2$ compte les trajets de deux liaisons qui partent d’une ville et y reviennent.
+
+  **Étape 2 : comptage.** Un tel trajet est un aller-retour vers une ville voisine : il y en a autant que de voisins.
+
+  **Conclusion.** Les coefficients diagonaux de $M^2$ sont les **degrés** des villes : $2$, $3$, $3$, $2$ et $2$.
 
   > **4.b. Démarche.** On lit le coefficient ligne $B$, colonne $C$ de $M^3$, puis on cherche des chaînes.
 
-  Il vaut $6$. Par exemple : $B - A - B - C$, $B - C - B - C$, $B - C - A - C$, $B - C - E - C$, $B - D - E - C$, $B - D - B - C$ (ce sont d’ailleurs les six).
+  **Étape 1 : lecture.** Le coefficient de la ligne $B$ et de la colonne $C$ de $M^3$ est $6$.
+
+  **Conclusion.** Il y a $6$ trajets de trois liaisons de $B$ à $C$. Les voici tous (quatre suffisaient) :
+
+  - $B - A - B - C$ ;
+  - $B - C - B - C$ ;
+  - $B - D - B - C$ ;
+  - $B - C - A - C$ ;
+  - $B - C - E - C$ ;
+  - $B - D - E - C$.
 
   > **4.c. Démarche.** On interprète un coefficient diagonal nul de $M^3$.
 
-  Il n’existe aucun trajet de trois liaisons partant de $D$ et y revenant : $D$ n’appartient à aucun triangle. En effet, ses voisins $B$ et $E$ ne sont pas reliés.
+  **Étape 1 : interprétation.** Aucun trajet de trois liaisons ne part de $D$ pour y revenir.
+
+  **Conclusion.** $D$ n’appartient à aucun triangle. En effet, ses deux voisins, $B$ et $E$, ne sont pas reliés entre eux.
 
   > **5. Démarche.** Pour deux villes distinctes $i$ et $j$, la distance vaut $1$ si $m_{ij} \neq 0$, et au plus $2$ si le coefficient de $M^2$ est non nul.
 
-  Les couples non adjacents sont $\{A, D\}$, $\{A, E\}$, $\{B, E\}$, $\{C, D\}$. Les coefficients correspondants de $M^2$ valent $1$, $1$, $2$, $2$ : ils sont non nuls, donc ces villes sont reliées par une chaîne de longueur $2$. Toutes les autres paires sont adjacentes. Deux villes quelconques sont donc à distance au plus $2$.
+  **Étape 1 : villes adjacentes.** Si $m_{ij} = 1$, la distance entre les deux villes est $1$.
 
-  Conclusion : $G$ est connexe mais pas complet ; il y a $6$ trajets en trois liaisons de $B$ à $C$ ; $D$ n’est dans aucun triangle ; deux villes sont toujours à distance au plus $2$.
+  **Étape 2 : villes non adjacentes.** On lit le coefficient correspondant de $M^2$ :
+
+  | Couple | $\{A, D\}$ | $\{A, E\}$ | $\{B, E\}$ | $\{C, D\}$ |
+  | --- | --- | --- | --- | --- |
+  | Coefficient de $M^2$ | $1$ | $1$ | $2$ | $2$ |
+
+  Ces coefficients ne sont pas nuls : il existe dans chaque cas un trajet de deux liaisons, donc la distance est $2$.
+
+  **Conclusion.** Deux villes quelconques sont à distance au plus $2$.
 
   **À retenir.** Les puissances de la matrice d’adjacence comptent les chaînes : la diagonale de $M^2$ donne les degrés, celle de $M^3$ détecte les triangles, et un coefficient non nul de $M^k$ assure une chaîne de longueur $k$.
 ---

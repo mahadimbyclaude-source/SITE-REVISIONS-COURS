@@ -40,39 +40,77 @@ correction: |
 
   > **1. Démarche.** On regarde les restes possibles modulo $4$ d’un nombre impair.
 
-  Le reste modulo $4$ est $0$, $1$, $2$ ou $3$. Un nombre premier impair $p$ n’est pas pair, donc son reste n’est ni $0$ ni $2$ : $p \equiv 1$ ou $p \equiv 3\;[4]$. Exemples : $5, 13, 17$ sont congrus à $1$ ; $3, 7, 11$ sont congrus à $3$.
+  **Étape 1 : restes possibles.** Le reste de $p$ dans la division par $4$ est $0$, $1$, $2$ ou $3$. S’il était $0$ ou $2$, $p$ serait pair, ce qui est exclu.
+
+  **Conclusion.** $p \equiv 1$ ou $p \equiv 3\;[4]$.
+
+  *Exemples :* $5$, $13$ et $17$ sont congrus à $1$ modulo $4$ ; $3$, $7$ et $11$ sont congrus à $3$ modulo $4$.
 
   > **2. Démarche.** Produit de congruences, puis récurrence sur le nombre de facteurs.
 
-  Si $a \equiv 1$ et $b \equiv 1\;[4]$, alors $ab \equiv 1 \times 1 = 1\;[4]$.
+  **Étape 1 : deux facteurs.** Si $a \equiv 1\;[4]$ et $b \equiv 1\;[4]$, alors $ab \equiv 1 \times 1 \equiv 1\;[4]$.
 
-  Montrons par récurrence sur $r \geq 1$ la propriété : « tout produit de $r$ entiers congrus à $1$ modulo $4$ est congru à $1$ modulo $4$ ». Elle est vraie pour $r = 1$. Si elle est vraie au rang $r$, un produit de $r + 1$ tels entiers s’écrit $P \times a_{r+1}$ avec $P \equiv 1$ (hypothèse de récurrence) et $a_{r+1} \equiv 1$ : par le cas de deux facteurs, il est congru à $1$. La propriété est héréditaire, donc vraie pour tout $r \geq 1$.
+  **Étape 2 : propriété à démontrer.** Pour $r \geq 1$, on note $\mathcal{P}(r)$ : « tout produit de $r$ entiers congrus à $1$ modulo $4$ est congru à $1$ modulo $4$ ».
+
+  **Étape 3 : initialisation.** Pour $r = 1$, il n’y a qu’un facteur, congru à $1$ : $\mathcal{P}(1)$ est vraie.
+
+  **Étape 4 : hérédité.** On suppose $\mathcal{P}(r)$ vraie. Un produit de $r + 1$ tels entiers s’écrit $P \times a_{r+1}$, où $P$ est un produit de $r$ facteurs. Par hypothèse de récurrence, $P \equiv 1\;[4]$, et $a_{r+1} \equiv 1\;[4]$. D’après l’étape 1, leur produit est congru à $1$ : $\mathcal{P}(r + 1)$ est vraie.
+
+  **Conclusion.** Par récurrence, tout produit d’un nombre fini d’entiers congrus à $1$ modulo $4$ est congru à $1$ modulo $4$.
 
   > **3. Démarche.** On décompose l’entier et on raisonne par l’absurde sur ses facteurs premiers.
 
-  Soit $N \equiv 3\;[4]$. Il est impair (et $N \geq 3$), donc tous ses facteurs premiers sont impairs, congrus à $1$ ou $3$ modulo $4$. Si tous étaient congrus à $1$, leur produit $N$ (avec répétitions) serait congru à $1$ modulo $4$ d’après la question 2 : contradiction. Donc $N$ a un facteur premier congru à $3$ modulo $4$.
+  Soit $N$ un entier naturel tel que $N \equiv 3\;[4]$.
+
+  **Étape 1 : facteurs premiers de $N$.** $N$ est impair et $N \geq 3$. Tous ses facteurs premiers sont donc impairs. D’après la question 1, ils sont congrus à $1$ ou à $3$ modulo $4$.
+
+  **Étape 2 : raisonnement par l’absurde.** Si tous étaient congrus à $1$, leur produit $N$ serait congru à $1$ modulo $4$ d’après la question 2. Or $N \equiv 3\;[4]$ : c’est une contradiction.
+
+  **Conclusion.** $N$ a au moins un diviseur premier congru à $3$ modulo $4$.
 
   **Partie B.**
 
   > **4. Démarche.** Calcul modulo $4$.
 
-  $4p_1 \cdots p_k \equiv 0\;[4]$, donc $N \equiv -1 \equiv 3\;[4]$.
+  $4p_1 p_2 \cdots p_k$ est un multiple de $4$, donc :
+
+  $$
+  N \equiv 0 - 1 \equiv -1 \equiv 3\;[4].
+  $$
 
   > **5. Démarche.** On applique la question 3 à $N$ ; le facteur premier obtenu est l’un des $p_i$, qui divise alors $1$.
 
-  D’après la question 3, $N$ a un diviseur premier $q \equiv 3\;[4]$. Par hypothèse, $q$ est l’un des $p_i$. Alors $q$ divise $4p_1 \cdots p_k$ et $N$, donc leur différence $4p_1 \cdots p_k - N = 1$ : c’est impossible.
+  **Étape 1 : un diviseur premier de $N$.** $N \equiv 3\;[4]$. D’après la question 3, $N$ a un diviseur premier $q$ tel que $q \equiv 3\;[4]$. Par hypothèse, $q$ est l’un des nombres $p_1$, …, $p_k$.
 
-  L’hypothèse est donc fausse : il existe une infinité de nombres premiers congrus à $3$ modulo $4$.
+  **Étape 2 : contradiction.** $q$ divise $4p_1 \cdots p_k$ et $N$, donc il divise leur différence :
+
+  $$
+  4p_1 \cdots p_k - N = 1.
+  $$
+
+  Un nombre premier ne peut pas diviser $1$ : c’est une contradiction.
+
+  **Conclusion.** L’hypothèse est fausse : il existe une infinité de nombres premiers congrus à $3$ modulo $4$.
 
   > **6. Démarche.** Calcul, puis lecture des restes modulo $4$.
 
-  $N = 4 \times 231 - 1 = 923 = 13 \times 71$. On a $13 \equiv 1\;[4]$ et $71 = 4 \times 17 + 3 \equiv 3\;[4]$. Le nombre $71$ est premier ($\sqrt{71} < 9$ et il n’est divisible ni par $2$, $3$, $5$, ni $7$). On obtient le nombre premier $71$, congru à $3$ modulo $4$ et différent de $3$, $7$, $11$, comme le prévoit la démonstration.
+  **Étape 1 : calcul.** $3 \times 7 \times 11 = 231$, donc $N = 4 \times 231 - 1 = 923$.
+
+  **Étape 2 : décomposition.** $923 = 13 \times 71$. De plus, $71$ est premier : $\sqrt{71} < 9$, et $71$ n’est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$.
+
+  **Étape 3 : restes modulo $4$.** $13 = 4 \times 3 + 1 \equiv 1\;[4]$ et $71 = 4 \times 17 + 3 \equiv 3\;[4]$.
+
+  **Conclusion.** On obtient le nombre premier $71$, congru à $3$ modulo $4$. Il est différent de $3$, $7$ et $11$, comme le prévoit la démonstration.
 
   > **7. Démarche.** On calcule l’exemple et on cherche l’étape du raisonnement qui ne s’adapte pas.
 
-  $M = 4 \times 5 + 1 = 21 = 3 \times 7$. Les deux facteurs premiers sont congrus à $3$ modulo $4$ : $M$ est congru à $1$ modulo $4$ sans avoir de facteur premier congru à $1$. En effet, $3 \times 3 \equiv 1\;[4]$ : un produit de facteurs congrus à $3$ peut être congru à $1$. L’analogue de la question 3 est faux, et on ne peut pas conclure qu’un $p_i$ divise $M$.
+  **Étape 1 : calcul.** $M = 4 \times 5 + 1 = 21 = 3 \times 7$.
 
-  Conclusion : il existe une infinité de nombres premiers de la forme $4k + 3$ ; la même méthode ne prouve pas directement le résultat pour la forme $4k + 1$ (qui est vrai, mais demande un autre argument).
+  **Étape 2 : restes modulo $4$.** $21 \equiv 1\;[4]$, mais ses deux facteurs premiers, $3$ et $7$, sont congrus à $3$ modulo $4$.
+
+  **Étape 3 : ce qui échoue.** $3 \times 3 = 9 \equiv 1\;[4]$ : un produit de facteurs congrus à $3$ peut être congru à $1$. L’analogue de la question 3 est donc faux : $M$ n’a pas forcément de diviseur premier congru à $1$ modulo $4$. On ne peut pas dire qu’un $p_i$ divise $M$, et il n’y a pas de contradiction.
+
+  **Conclusion.** La méthode de la partie B ne s’applique pas aux nombres premiers congrus à $1$ modulo $4$. Le résultat est vrai dans ce cas aussi, mais il demande un autre argument.
 
   **À retenir.** La démonstration d’Euclide s’adapte en fabriquant un nombre $N$ qui n’est divisible par aucun des nombres premiers supposés en nombre fini, tout en ayant forcément un facteur premier du type voulu. C’est ce second point qui doit être justifié avec soin, ici par un calcul modulo $4$.
 ---

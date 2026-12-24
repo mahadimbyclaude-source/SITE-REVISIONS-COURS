@@ -22,21 +22,35 @@ indices:
 correction: |
   > **1. Démarche.** Coordonnées des sommets, puis moyenne pour les milieux, puis « extrémité moins origine ».
 
-  $B(1\,;\,0\,;\,0)$ et $C(1\,;\,1\,;\,0)$ donnent $K\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$ ; $G(1\,;\,1\,;\,1)$ et $H(0\,;\,1\,;\,1)$ donnent $L\left(\dfrac{1}{2}\,;\,1\,;\,1\right)$. Donc $\overrightarrow{KL}\left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,1\right)$.
+  **Étape 1 : point $K$.** $B(1\,;\,0\,;\,0)$ et $C(1\,;\,1\,;\,0)$, donc le milieu de $[BC]$ est $K\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$.
+
+  **Étape 2 : point $L$.** $G(1\,;\,1\,;\,1)$ et $H(0\,;\,1\,;\,1)$, donc le milieu de $[GH]$ est $L\left(\dfrac{1}{2}\,;\,1\,;\,1\right)$.
+
+  **Étape 3 : vecteur.**
+
+  $$
+  \overrightarrow{KL}\left(\frac{1}{2} - 1\,;\,1 - \frac{1}{2}\,;\,1 - 0\right), \qquad \text{soit } \overrightarrow{KL}\left(-\frac{1}{2}\,;\,\frac{1}{2}\,;\,1\right).
+  $$
 
   > **2. Démarche.** On cherche à écrire le vecteur directeur de la droite comme combinaison linéaire de deux vecteurs directeurs du plan : trois équations, deux inconnues.
 
-  $\overrightarrow{AC}(1\,;\,1\,;\,0)$ et $\overrightarrow{AH}(0\,;\,1\,;\,1)$, non colinéaires. L’égalité $\overrightarrow{KL} = a\overrightarrow{AC} + b\overrightarrow{AH}$ s’écrit
+  **Étape 1 : vecteurs directeurs du plan.** $\overrightarrow{AC}(1\,;\,1\,;\,0)$ et $\overrightarrow{AH}(0\,;\,1\,;\,1)$. Ils ne sont pas colinéaires : la première coordonnée de $\overrightarrow{AH}$ est nulle, pas celle de $\overrightarrow{AC}$.
+
+  **Étape 2 : système.** L’égalité $\overrightarrow{KL} = a\overrightarrow{AC} + b\overrightarrow{AH}$ s’écrit :
 
   $$
   \begin{cases} -\dfrac{1}{2} = a \\[4pt] \dfrac{1}{2} = a + b \\[4pt] 1 = b \end{cases}
+  \iff
+  \begin{cases} a = -\dfrac{1}{2} \\[4pt] \dfrac{1}{2} = -\dfrac{1}{2} + 1 \\[4pt] b = 1 \end{cases}
   $$
 
-  La première et la troisième équation donnent $a = -\dfrac{1}{2}$ et $b = 1$ ; la deuxième est vérifiée : $-\dfrac{1}{2} + 1 = \dfrac{1}{2}$. Donc $\overrightarrow{KL} = -\dfrac{1}{2}\overrightarrow{AC} + \overrightarrow{AH}$ : la droite $(KL)$ est parallèle au plan $(ACH)$.
+  La deuxième équation est vérifiée.
+
+  **Conclusion.** $\overrightarrow{KL} = -\dfrac{1}{2}\overrightarrow{AC} + \overrightarrow{AH}$ : la droite $(KL)$ est parallèle au plan $(ACH)$.
 
   > **3. Démarche.** Une droite parallèle à un plan y est contenue si et seulement si l’un de ses points est dans le plan. On teste $K$.
 
-  $K \in (ACH)$ si et seulement si $\overrightarrow{AK} = a\overrightarrow{AC} + b\overrightarrow{AH}$, avec $\overrightarrow{AK}\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$, c’est-à-dire s’il existe $a$ et $b$ tels que
+  **Étape 1 : système.** $\overrightarrow{AK}$ a pour coordonnées $\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$. $K \in (ACH)$ si et seulement s’il existe $a$ et $b$ tels que $\overrightarrow{AK} = a\overrightarrow{AC} + b\overrightarrow{AH}$ :
 
   $$
   \begin{cases} 1 = a \\[4pt] \dfrac{1}{2} = a + b \\[4pt] 0 = b \end{cases}
@@ -44,11 +58,17 @@ correction: |
   \begin{cases} a = 1 \\[4pt] \dfrac{1}{2} = 1 \\[4pt] b = 0 \end{cases}
   $$
 
-  La première équation donne $a = 1$, la troisième $b = 0$, et la deuxième devient $\dfrac{1}{2} = 1$ : faux. Le système n’a pas de solution, donc $K \notin (ACH)$ : la droite $(KL)$ est **strictement** parallèle au plan $(ACH)$.
+  La deuxième équation est fausse : le système n’a pas de solution, donc $K \notin (ACH)$.
+
+  **Conclusion.** Non : la droite $(KL)$ est **strictement** parallèle au plan $(ACH)$.
 
   > **4. Démarche.** On utilise la même caractérisation avec les vecteurs directeurs du plan $(ABF)$.
 
-  Toute combinaison $a\overrightarrow{AB} + b\overrightarrow{AE}$ a pour coordonnées $(a\,;\,0\,;\,b)$ : son ordonnée est nulle. Or l’ordonnée de $\overrightarrow{KL}$ vaut $\dfrac{1}{2} \neq 0$. Donc $(KL)$ n’est pas parallèle au plan $(ABF)$ : elle le coupe en un point.
+  **Étape 1 : vecteurs du plan $(ABF)$.** Il est dirigé par $\overrightarrow{AB}(1\,;\,0\,;\,0)$ et $\overrightarrow{AE}(0\,;\,0\,;\,1)$. Une combinaison $a\overrightarrow{AB} + b\overrightarrow{AE}$ a pour coordonnées $(a\,;\,0\,;\,b)$ : sa deuxième coordonnée est nulle.
+
+  **Étape 2 : comparaison.** La deuxième coordonnée de $\overrightarrow{KL}$ est $\dfrac{1}{2} \neq 0$ : ce vecteur n’est pas une combinaison linéaire de $\overrightarrow{AB}$ et $\overrightarrow{AE}$.
+
+  **Conclusion.** La droite $(KL)$ n’est pas parallèle au plan $(ABF)$ : elle le coupe en un point.
 
   **À retenir.** Une droite est parallèle à un plan si et seulement si son vecteur directeur est une combinaison linéaire de deux vecteurs directeurs du plan. Elle est contenue dans le plan si, de plus, l’un de ses points appartient au plan.
 ---

@@ -23,34 +23,76 @@ indices:
 correction: |
   > **1. Démarche.** Formule du nombre d’arêtes d’un graphe complet, puis matrice.
 
-  $K$ a $\dfrac{4 \times 3}{2} = 6$ arêtes. Deux sommets distincts sont toujours adjacents et il n’y a pas de boucle, donc
+  **Étape 1 : nombre d’arêtes.** Un graphe complet à $4$ sommets a $\dfrac{4 \times 3}{2} = 6$ arêtes.
+
+  **Étape 2 : matrice.** Deux sommets distincts sont toujours adjacents ($1$ hors de la diagonale), et il n’y a pas de boucle ($0$ sur la diagonale) :
 
   $$
-  M = \begin{pmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 1 & 1 & 1 & 0 \end{pmatrix} = J - I_4.
+  M = \begin{pmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 1 & 1 & 1 & 0 \end{pmatrix}.
   $$
+
+  **Étape 3 : lien avec $J$.** $J$ n’a que des $1$. Si l’on enlève $I_4$, on remplace les $1$ de la diagonale par des $0$.
+
+  **Conclusion.** $M = J - I_4$.
 
   > **2. Démarche.** Chaque coefficient de $J^2$ est le produit d’une ligne de $1$ par une colonne de $1$.
 
-  Chaque coefficient vaut $1 + 1 + 1 + 1 = 4$, donc $J^2 = 4J$.
+  Chaque coefficient de $J^2$ est le produit d’une ligne de quatre $1$ par une colonne de quatre $1$ : $1 + 1 + 1 + 1 = 4$.
+
+  **Conclusion.** Tous les coefficients de $J^2$ sont égaux à $4$ : $J^2 = 4J$.
 
   > **3. Démarche.** On développe, ce qui est permis car $J$ et $I_4$ commutent.
 
-  $M^2 = (J - I_4)^2 = J^2 - 2J + I_4 = 4J - 2J + I_4 = 2J + I_4$. Comme $J = M + I_4$, on obtient $M^2 = 2(M + I_4) + I_4 = 2M + 3I_4$.
+  **Étape 1 : développement.** $J$ et $I_4$ commutent, donc l’identité remarquable est valable :
+
+  $$
+  \begin{aligned}
+  M^2 &= (J - I_4)^2 \\
+  &= J^2 - 2J + I_4 \\
+  &= 4J - 2J + I_4 \\
+  &= 2J + I_4.
+  \end{aligned}
+  $$
+
+  **Étape 2 : retour à $M$.** $J = M + I_4$, donc :
+
+  $$
+  M^2 = 2(M + I_4) + I_4 = 2M + 3I_4.
+  $$
 
   > **4. Démarche.** On interprète les coefficients diagonaux et non diagonaux, puis on compte directement.
 
-  $M^2 = \begin{pmatrix} 3 & 2 & 2 & 2 \\ 2 & 3 & 2 & 2 \\ 2 & 2 & 3 & 2 \\ 2 & 2 & 2 & 3 \end{pmatrix}$.
+  **Étape 1 : matrice.** Avec $M^2 = 2M + 3I_4$ :
 
-  - Il y a $3$ chaînes fermées de longueur $2$ partant d’un sommet : on va vers l’un des $3$ autres sommets et on revient.
-  - Il y a $2$ chaînes de longueur $2$ entre deux sommets distincts $i$ et $j$ : on passe par l’un des $2$ sommets autres que $i$ et $j$.
+  $$
+  M^2 = \begin{pmatrix} 3 & 2 & 2 & 2 \\ 2 & 3 & 2 & 2 \\ 2 & 2 & 3 & 2 \\ 2 & 2 & 2 & 3 \end{pmatrix}.
+  $$
+
+  **Étape 2 : diagonale.** Il y a $3$ chaînes fermées de longueur $2$ partant d’un sommet.
+
+  *Vérification :* on va vers l’un des $3$ autres sommets, puis on revient.
+
+  **Étape 3 : hors de la diagonale.** Il y a $2$ chaînes de longueur $2$ entre deux sommets distincts.
+
+  *Vérification :* l’étape intermédiaire est l’un des $2$ autres sommets.
 
   > **5. Démarche.** On multiplie la relation par $M$ et on remplace $M^2$.
 
-  $M^3 = M(2M + 3I_4) = 2M^2 + 3M = 2(2M + 3I_4) + 3M = 7M + 6I_4$.
+  **Étape 1 : calcul de $M^3$.** On remplace deux fois $M^2$ par $2M + 3I_4$ :
 
-  Pour deux sommets distincts, le coefficient de $M$ vaut $1$ et celui de $I_4$ vaut $0$ : il y a $7$ chaînes de longueur $3$. (Sur la diagonale, on trouve $6$.)
+  $$
+  \begin{aligned}
+  M^3 &= M \times M^2 \\
+  &= M(2M + 3I_4) \\
+  &= 2M^2 + 3M \\
+  &= 2(2M + 3I_4) + 3M \\
+  &= 7M + 6I_4.
+  \end{aligned}
+  $$
 
-  Conclusion : $K$ a $6$ arêtes, $M^2 = 2M + 3I_4$, $M^3 = 7M + 6I_4$, et deux sommets distincts sont reliés par $2$ chaînes de longueur $2$ et $7$ chaînes de longueur $3$.
+  **Étape 2 : lecture.** Pour deux sommets distincts, le coefficient de $M$ est $1$ et celui de $I_4$ est $0$ : on obtient $7 \times 1 + 6 \times 0 = 7$.
+
+  **Conclusion.** Il y a $7$ chaînes de longueur $3$ entre deux sommets distincts.
 
   **À retenir.** Une relation polynomiale sur la matrice d’adjacence permet de calculer ses puissances sans tout recalculer, et donc de compter les chaînes de toutes longueurs.
 ---

@@ -37,57 +37,96 @@ correction: |
 
   > **1. Démarche.** On reconnaît l’égalité de deux distances : $M$ est équidistant de deux points.
 
-  Avec $P(2)$ et $Q(2\mathrm{i})$, la condition s’écrit $PM = QM$ : $\mathcal{E}_1$ est la médiatrice de $[PQ]$. Le milieu de $[PQ]$ a pour affixe $1 + \mathrm{i}$, et $O$ est équidistant de $P$ et $Q$ ; la médiatrice est donc la droite d’équation $y = x$.
+  **Étape 1 : traduction.** Avec $P(2)$ et $Q(2\mathrm{i})$, la condition s’écrit $PM = QM$ : $\mathcal{E}_1$ est la médiatrice de $[PQ]$.
+
+  **Étape 2 : équation.** Le milieu de $[PQ]$ a pour affixe $1 + \mathrm{i}$. L’origine $O$ est à la distance $2$ de $P$ et de $Q$. La médiatrice passe donc par $O(0\,;\,0)$ et par $(1\,;\,1)$.
+
+  **Conclusion.** $\mathcal{E}_1$ est la droite d’équation $y = x$.
 
   > **2.a. Démarche.** On écrit $Z$ comme un quotient de différences d’affixes, et on applique les résultats du cours sur le module et l’argument.
 
-  Pour $z \neq \mathrm{i}$ et $z \neq -1$ : $Z = \dfrac{z - z_A}{z - z_B}$, donc $|Z| = \dfrac{AM}{BM}$ et $\arg Z = \left(\overrightarrow{BM}, \overrightarrow{AM}\right)\;[2\pi]$.
+  **Étape 1 : écriture avec les affixes.** $z + 1 = z - (-1) = z - z_B$, donc $Z = \dfrac{z - z_A}{z - z_B}$.
+
+  **Étape 2 : module.** $|z - z_A| = AM$ et $|z - z_B| = BM$, donc $|Z| = \dfrac{AM}{BM}$.
+
+  **Étape 3 : argument.** $z - z_A$ est l’affixe de $\overrightarrow{AM}$ et $z - z_B$ celle de $\overrightarrow{BM}$, donc $\arg Z = \left(\overrightarrow{BM}, \overrightarrow{AM}\right)\;[2\pi]$.
 
   > **2.b. Démarche.** $Z$ est imaginaire pur non nul si et seulement si son argument vaut $\pm\dfrac{\pi}{2}$, c’est-à-dire si l’angle en $M$ du triangle $AMB$ est droit.
 
-  $Z$ est imaginaire pur non nul $\iff$ $M \neq A$, $M \neq B$ et $\left(\overrightarrow{BM}, \overrightarrow{AM}\right) = \dfrac{\pi}{2}\;[\pi]$ $\iff$ $M \neq A$, $M \neq B$ et $(MA) \perp (MB)$.
+  **Étape 1 : condition sur l’argument.** $Z$ est imaginaire pur non nul si et seulement si $M \neq A$, $M \neq B$ et $\left(\overrightarrow{BM}, \overrightarrow{AM}\right) = \dfrac{\pi}{2}\;[\pi]$, c’est-à-dire $(MA) \perp (MB)$.
 
-  Un point $M$ distinct de $A$ et $B$ voit $[AB]$ sous un angle droit si et seulement s’il est sur le cercle de diamètre $[AB]$. Donc $\mathcal{E}_2$ est le cercle de diamètre $[AB]$, privé des points $A$ et $B$. Son centre a pour affixe $\dfrac{-1 + \mathrm{i}}{2}$ et son rayon vaut $\dfrac{AB}{2} = \dfrac{\sqrt{2}}{2}$.
+  **Étape 2 : ensemble de points.** Un point $M$ distinct de $A$ et de $B$ voit le segment $[AB]$ sous un angle droit si et seulement s’il est sur le cercle de diamètre $[AB]$.
+
+  **Étape 3 : centre et rayon.** Le milieu de $[AB]$ a pour affixe $\dfrac{-1 + \mathrm{i}}{2}$, et $AB = |-1 - \mathrm{i}| = \sqrt{2}$.
+
+  **Conclusion.** $\mathcal{E}_2$ est le cercle de diamètre $[AB]$, de rayon $\dfrac{\sqrt{2}}{2}$, privé des points $A$ et $B$.
 
   > **2.c. Démarche.** On pose $z = x + \mathrm{i}y$, on multiplie par le conjugué du dénominateur, et on écrit que la partie réelle est nulle (et la partie imaginaire non nulle).
 
-  $$
-  Z = \frac{(z - \mathrm{i})\,\overline{(z + 1)}}{|z + 1|^2} = \frac{\big(x + \mathrm{i}(y - 1)\big)\big((x + 1) - \mathrm{i}y\big)}{(x + 1)^2 + y^2}.
-  $$
-
-  Le numérateur vaut $\left(x^2 + x + y^2 - y\right) + \mathrm{i}(y - x - 1)$ : en effet, la partie réelle est $x(x + 1) + y(y - 1)$ et la partie imaginaire $(y - 1)(x + 1) - xy = y - x - 1$.
-
-  $Z$ est imaginaire pur non nul si et seulement si $x^2 + x + y^2 - y = 0$ et $y - x - 1 \neq 0$. Or
+  **Étape 1 : forme algébrique.** On multiplie par le conjugué de $z + 1 = (x + 1) + \mathrm{i}y$ :
 
   $$
-  x^2 + x + y^2 - y = 0 \iff \left(x + \frac{1}{2}\right)^2 + \left(y - \frac{1}{2}\right)^2 = \frac{1}{2}.
+  Z = \frac{\big(x + \mathrm{i}(y - 1)\big)\big((x + 1) - \mathrm{i}y\big)}{(x + 1)^2 + y^2}.
   $$
 
-  C’est le cercle de centre $\left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ et de rayon $\dfrac{\sqrt{2}}{2}$. La droite $y = x + 1$ coupe ce cercle en $A(0\,;\,1)$ et $B(-1\,;\,0)$, qui sont donc exclus. On retrouve bien $\mathcal{E}_2$.
+  **Étape 2 : numérateur.**
+
+  - Partie réelle : $x(x + 1) + y(y - 1) = x^2 + x + y^2 - y$.
+  - Partie imaginaire : $(y - 1)(x + 1) - xy = y - x - 1$.
+
+  **Étape 3 : condition.** $Z$ est imaginaire pur non nul si et seulement si $x^2 + x + y^2 - y = 0$ et $y - x - 1 \neq 0$. La première équation s’écrit :
+
+  $$
+  \begin{aligned}
+  &\ x^2 + x + y^2 - y = 0 \\
+  \iff&\ \left(x + \frac{1}{2}\right)^2 - \frac{1}{4} + \left(y - \frac{1}{2}\right)^2 - \frac{1}{4} = 0 \\
+  \iff&\ \left(x + \frac{1}{2}\right)^2 + \left(y - \frac{1}{2}\right)^2 = \frac{1}{2}.
+  \end{aligned}
+  $$
+
+  C’est le cercle de centre $\left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ et de rayon $\dfrac{\sqrt{2}}{2}$.
+
+  **Étape 4 : points exclus.** La droite d’équation $y = x + 1$ passe par $A(0\,;\,1)$ et $B(-1\,;\,0)$, qui sont sur le cercle. Une droite coupe un cercle en deux points au plus : ce sont les seuls points à exclure.
+
+  **Conclusion.** On retrouve bien $\mathcal{E}_2$.
 
   **Partie B.**
 
   > **3. Démarche.** On veut minorer $|z - (3 + 4\mathrm{i})|$. On écrit $3 + 4\mathrm{i}$ comme une somme où apparaît $z - 3 - 4\mathrm{i}$, puis on applique l’inégalité triangulaire.
 
-  $3 + 4\mathrm{i} = (3 + 4\mathrm{i} - z) + z$, donc d’après l’inégalité triangulaire :
+  **Étape 1 : décomposition.** On écrit $3 + 4\mathrm{i} = (3 + 4\mathrm{i} - z) + z$.
+
+  **Étape 2 : inégalité triangulaire.** $|3 + 4\mathrm{i}| = \sqrt{9 + 16} = 5$ et $|z| = 1$ :
 
   $$
-  |3 + 4\mathrm{i}| \leq |3 + 4\mathrm{i} - z| + |z|, \qquad\text{soit}\qquad 5 \leq |z - 3 - 4\mathrm{i}| + 1.
+  \begin{aligned}
+  |3 + 4\mathrm{i}| &\leq |3 + 4\mathrm{i} - z| + |z| \\
+  5 &\leq |3 + 4\mathrm{i} - z| + 1
+  \end{aligned}
   $$
 
-  On a utilisé $|3 + 4\mathrm{i} - z| = |z - 3 - 4\mathrm{i}|$ (un nombre et son opposé ont le même module). Donc $|z - 3 - 4\mathrm{i}| \geq 4$.
+  **Étape 3 : conclusion.** Un nombre et son opposé ont le même module, donc $|3 + 4\mathrm{i} - z| = |z - 3 - 4\mathrm{i}|$.
+
+  **Conclusion.** $|z - 3 - 4\mathrm{i}| \geq 4$.
 
   > **4. Démarche.** Le point $M(z)$ est sur le cercle de centre $O$ et de rayon $1$, et $|z - 3 - 4\mathrm{i}|$ est la distance de $M$ à $P(3 + 4\mathrm{i})$. Le point du cercle le plus proche de $P$ est sur le segment $[OP]$.
 
-  On prend $z = \dfrac{3 + 4\mathrm{i}}{5} = \dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$, de module $\dfrac{5}{5} = 1$. Alors
+  **Étape 1 : choix de $z$.** On prend $z = \dfrac{3 + 4\mathrm{i}}{5} = \dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$. Son module est $\dfrac{|3 + 4\mathrm{i}|}{5} = \dfrac{5}{5} = 1$.
+
+  **Étape 2 : vérification de l’égalité.**
 
   $$
-  z - 3 - 4\mathrm{i} = \frac{3 + 4\mathrm{i}}{5} - (3 + 4\mathrm{i}) = -\frac{4}{5}(3 + 4\mathrm{i}), \qquad |z - 3 - 4\mathrm{i}| = \frac{4}{5} \times 5 = 4.
+  \begin{aligned}
+  z - 3 - 4\mathrm{i} &= \frac{1}{5}(3 + 4\mathrm{i}) - (3 + 4\mathrm{i}) \\
+  &= -\frac{4}{5}(3 + 4\mathrm{i})
+  \end{aligned}
   $$
 
-  Géométriquement, $OP = 5$ : le point du cercle unité le plus proche de $P$ est à la distance $5 - 1 = 4$ de $P$, sur le segment $[OP]$.
+  Donc $|z - 3 - 4\mathrm{i}| = \dfrac{4}{5} \times 5 = 4$.
 
-  Conclusion : $\mathcal{E}_1$ est la droite $y = x$, $\mathcal{E}_2$ est le cercle de diamètre $[AB]$ privé de $A$ et $B$, et la distance minimale entre un point du cercle unité et $P(3 + 4\mathrm{i})$ vaut $4$, atteinte pour $z = \dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$.
+  **Conclusion.** L’égalité est réalisée pour $z = \dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$.
+
+  *Interprétation :* $|z - 3 - 4\mathrm{i}|$ est la distance de $M(z)$ au point $P(3 + 4\mathrm{i})$, et $OP = 5$. Le point du cercle unité le plus proche de $P$ est sur le segment $[OP]$, à la distance $5 - 1 = 4$ de $P$.
 
   **À retenir.** Lire $\dfrac{z - z_A}{z - z_B}$ comme un rapport de distances et un angle orienté évite souvent les calculs. L’inégalité triangulaire sert à **minorer** ou **majorer** un module ; l’égalité a lieu quand les vecteurs sont colinéaires et de même sens.
 ---

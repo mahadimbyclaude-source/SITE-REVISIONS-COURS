@@ -32,39 +32,75 @@ indices:
 correction: |
   > **1. Démarche.** On calcule le reste, puis on utilise la contraposée du petit théorème de Fermat.
 
-  $2^4 = 16 \equiv 1\;[15]$ et $14 = 4 \times 3 + 2$, donc $2^{14} = \left(2^4\right)^3 \times 2^2 \equiv 4\;[15]$.
+  **Étape 1 : reste.** $2^4 = 16 \equiv 1\;[15]$ et $14 = 4 \times 3 + 2$ :
 
-  Si $15$ était premier, comme il ne divise pas $2$, on aurait $2^{14} \equiv 1\;[15]$. Ce n’est pas le cas : $15$ n’est pas premier (ce que l’on sait, $15 = 3 \times 5$, mais le test l’a montré sans le factoriser).
+  $$
+  \begin{aligned}
+  2^{14} &= \left(2^4\right)^3 \times 2^2 \\
+  &\equiv 1^3 \times 4\;[15] \\
+  &\equiv 4\;[15].
+  \end{aligned}
+  $$
 
-  > **2.a. Démarche.** On cherche un diviseur premier inférieur à $\sqrt{341} \approx 18,5$.
+  **Étape 2 : contraposée du théorème de Fermat.** Si $15$ était premier, comme il ne divise pas $2$, on aurait $2^{14} \equiv 1\;[15]$. Ce n’est pas le cas.
 
-  $341 = 11 \times 31$ : $341$ n’est pas premier.
+  **Conclusion.** Le reste est $4$, donc $15$ n’est pas premier. On l’a montré sans le factoriser.
+
+  > **2.a. Démarche.** On cherche un diviseur premier inférieur à $\sqrt{341} \approx 18{,}5$.
+
+  $\sqrt{341} \approx 18{,}5$ : on teste les nombres premiers jusqu’à $17$. On trouve $341 = 11 \times 31$.
+
+  **Conclusion.** $341$ n’est pas premier.
 
   > **2.b. Démarche.** On calcule $2^{10}$, puis on élève à la puissance $34$.
 
-  $2^{10} = 1024 = 3 \times 341 + 1$, donc $2^{10} \equiv 1\;[341]$. Comme $340 = 10 \times 34$, $2^{340} = \left(2^{10}\right)^{34} \equiv 1\;[341]$. Le reste est $1$.
+  **Étape 1 : puissance $10$.** $2^{10} = 1\,024 = 3 \times 341 + 1$, donc $2^{10} \equiv 1\;[341]$.
+
+  **Étape 2 : puissance $340$.** $340 = 10 \times 34$ :
+
+  $$
+  2^{340} = \left(2^{10}\right)^{34} \equiv 1^{34} \equiv 1\;[341].
+  $$
+
+  **Conclusion.** Le reste de $2^{340}$ dans la division par $341$ est $1$.
 
   > **2.c. Démarche.** On compare le résultat à ce que donnerait un nombre premier.
 
-  Le test en base $2$ donne $1$, exactement comme pour un nombre premier : il ne détecte pas que $341$ est composé. La réciproque du petit théorème de Fermat (« si $a^{n-1} \equiv 1\;[n]$, alors $n$ est premier ») est donc **fausse**. On dit que $341$ est un **pseudo-premier** en base $2$.
+  **Étape 1 : résultat du test.** Pour $n = 341$, le reste de $2^{n-1}$ est $1$, exactement comme pour un nombre premier.
+
+  **Conclusion.** Le test en base $2$ ne détecte pas que $341$ n’est pas premier. La réciproque du petit théorème de Fermat (« si $a^{n-1} \equiv 1\;[n]$, alors $n$ est premier ») est donc **fausse**. On dit que $341$ est un **pseudo-premier** en base $2$.
 
   > **3.a. Démarche.** $11$ est premier et ne divise pas $3$ : Fermat donne $3^{10} \equiv 1\;[11]$.
 
-  $340 = 10 \times 34$, donc $3^{340} = \left(3^{10}\right)^{34} \equiv 1\;[11]$.
+  $11$ est premier et ne divise pas $3$, donc $3^{10} \equiv 1\;[11]$. Comme $340 = 10 \times 34$ :
+
+  $$
+  3^{340} = \left(3^{10}\right)^{34} \equiv 1^{34} \equiv 1\;[11].
+  $$
+
+  **Conclusion.** Le reste est $1$.
 
   > **3.b. Démarche.** Calcul direct, puis Fermat modulo $31$ ($31$ premier, ne divise pas $3$).
 
-  $3^5 = 243 = 7 \times 31 + 26$, et $26 \equiv -5\;[31]$. Donc $3^{10} \equiv 25\;[31]$.
+  **Étape 1 : puissance $5$.** $3^5 = 243 = 7 \times 31 + 26$, et $26 - 31 = -5$. Donc $3^5 \equiv 26 \equiv -5\;[31]$.
 
-  Par Fermat, $3^{30} \equiv 1\;[31]$. Comme $340 = 30 \times 11 + 10$, $3^{340} \equiv 3^{10} \equiv 25\;[31]$.
+  **Étape 2 : puissance $10$.** $3^{10} = \left(3^5\right)^2 \equiv (-5)^2 = 25\;[31]$.
+
+  **Étape 3 : puissance $340$.** $31$ est premier et ne divise pas $3$, donc $3^{30} \equiv 1\;[31]$. Comme $340 = 30 \times 11 + 10$ :
+
+  $$
+  3^{340} = \left(3^{30}\right)^{11} \times 3^{10} \equiv 25\;[31].
+  $$
+
+  **Conclusion.** Le reste est $25$.
 
   > **3.c. Démarche.** Par l’absurde, on « descend » la congruence modulo $341$ en une congruence modulo $31$.
 
-  Si $3^{340} \equiv 1\;[341]$, alors $341$, donc aussi $31$, diviserait $3^{340} - 1$, et on aurait $3^{340} \equiv 1\;[31]$. Or $3^{340} \equiv 25\;[31]$. Donc $3^{340} \not\equiv 1\;[341]$.
+  **Étape 1 : supposition.** On suppose que $3^{340} \equiv 1\;[341]$ : $341$ divise $3^{340} - 1$. Comme $31$ divise $341$, $31$ divise aussi $3^{340} - 1$, donc $3^{340} \equiv 1\;[31]$.
 
-  Le test de Fermat en base $3$ prouve que $341$ n’est pas premier, alors que celui en base $2$ échouait.
+  **Étape 2 : contradiction.** D’après la question 3.b, $3^{340} \equiv 25\;[31]$, et $25 \not\equiv 1\;[31]$.
 
-  Conclusion : $341 = 11 \times 31$ passe le test de Fermat en base $2$ ($2^{340} \equiv 1\;[341]$) mais pas en base $3$ ; un test de Fermat réussi ne prouve pas qu’un nombre est premier.
+  **Conclusion.** $3^{340} \not\equiv 1\;[341]$. Le test de Fermat en base $3$ prouve que $341$ n’est pas premier, alors que le test en base $2$ échouait. Un test réussi ne prouve donc pas qu’un nombre est premier.
 
   **À retenir.** Le petit théorème de Fermat sert à prouver qu’un nombre **n’est pas** premier : s’il existe $a$ non multiple de $n$ avec $a^{n-1} \not\equiv 1\;[n]$, alors $n$ est composé. La réciproque est fausse.
 ---

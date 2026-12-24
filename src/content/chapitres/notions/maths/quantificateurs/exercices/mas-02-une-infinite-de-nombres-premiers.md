@@ -37,37 +37,98 @@ indices:
 correction: |
   > **1. Démarche.** On suppose le contraire et on trouve un diviseur de $N$ plus petit que $d$.
 
-  L’entier $N$ est un diviseur de lui-même supérieur ou égal à $2$, donc $d$ existe. Supposons que $d$ n’est pas premier : il a un diviseur $a$ avec $2 \leq a < d$. Comme $a$ divise $d$ et $d$ divise $N$, $a$ divise $N$. C’est un diviseur de $N$ supérieur ou égal à $2$ et plus petit que $d$ : c’est absurde. Donc $d$ est premier.
+  **Étape 1 : $d$ existe.** $N$ est un diviseur de lui-même, et $N \geq 2$. Il y a donc au moins un diviseur supérieur ou égal à $2$, et on peut prendre le plus petit.
+
+  **Étape 2 : raisonnement par l’absurde.** On suppose que $d$ n’est pas premier. Il a donc un diviseur $a$ tel que $2 \leq a < d$.
+
+  **Étape 3 : contradiction.** $a$ divise $d$ et $d$ divise $N$, donc $a$ divise $N$. C’est un diviseur de $N$ supérieur ou égal à $2$, et plus petit que $d$. C’est absurde, car $d$ est le plus petit.
+
+  **Conclusion.** $d$ est premier. Tout entier $N \geq 2$ a donc au moins un diviseur premier.
 
   > **2. Démarche.** On traduit, puis on échange les quantificateurs.
 
-  $\forall n \in \N,\ \exists p \text{ premier},\ p > n$. Négation : $\exists n \in \N,\ \forall p \text{ premier},\ p \leq n$, c’est-à-dire « tous les nombres premiers sont inférieurs à un même entier $n$ » : il n’y en aurait qu’un nombre fini.
+  **Étape 1 : la phrase.**
+
+  $$
+  \forall n \in \N,\ \exists p \text{ premier},\ p > n.
+  $$
+
+  **Étape 2 : sa négation.** On échange les quantificateurs, et $>$ devient $\leq$ :
+
+  $$
+  \exists n \in \N,\ \forall p \text{ premier},\ p \leq n.
+  $$
+
+  **Conclusion.** En français, la négation dit : « tous les nombres premiers sont inférieurs ou égaux à un même entier $n$ ». Il n’y en aurait alors qu’un nombre fini.
 
   > **3. Démarche.** Par l’absurde : si $p \leq n$, alors $p$ divise $1$.
 
-  $N \geq 2$, donc $N$ a un diviseur premier $p$ (partie A). Supposons $p \leq n$ : $p$ est l’un des facteurs $1$, $2$, …, $n$, donc $p$ divise $n!$. Comme $p$ divise aussi $N = n! + 1$, il divise $N - n! = 1$, ce qui est impossible car $p \geq 2$. Donc $p > n$.
+  **Étape 1 : $p$ existe.** $N = n! + 1 \geq 2$, donc $N$ a un diviseur premier $p$ d’après la partie A.
 
-  Ainsi, pour tout $n \geq 1$, il existe un nombre premier $p > n$ ; pour $n = 0$, $p = 2$ convient. La phrase de la question 2 est vraie : il y a une infinité de nombres premiers.
+  **Étape 2 : raisonnement par l’absurde.** On suppose que $p \leq n$. Alors $p$ est l’un des facteurs $1$, $2$, …, $n$ du produit $n!$, donc $p$ divise $n!$.
+
+  **Étape 3 : contradiction.** $p$ divise aussi $N$, donc il divise la différence
+
+  $$
+  N - n! = (n! + 1) - n! = 1.
+  $$
+
+  C’est impossible, car $p \geq 2$. Donc $p > n$.
+
+  **Conclusion.** Pour tout $n \geq 1$, il existe un nombre premier $p > n$. Pour $n = 0$, $p = 2$ convient. La phrase de la question 2 est vraie : il y a une infinité de nombres premiers.
 
   > **4. Démarche.** L’ordre des quantificateurs a changé : un même $p$ devrait dépasser tous les entiers.
 
-  Fausse : pour tout nombre premier $p$, l’entier $n = p$ ne vérifie pas $p > n$.
+  **Étape 1 : fixer $p$.** Soit $p$ un nombre premier quelconque.
+
+  **Étape 2 : trouver un entier qui pose problème.** On prend $n = p$. L’inégalité $p > n$ devient $p > p$ : elle est fausse.
+
+  **Conclusion.** La proposition est **fausse** : aucun nombre premier n’est plus grand que tous les entiers.
 
   > **5. Démarche.** On teste les premières valeurs.
 
-  Non : $1! + 1 = 2$, $2! + 1 = 3$ et $3! + 1 = 7$ sont premiers, mais $4! + 1 = 25 = 5^2$ ne l’est pas. (Son diviseur premier $5$ est bien plus grand que $4$, comme prévu par la question 3.)
+  On calcule les premières valeurs.
+
+  - $1! + 1 = 2$ est premier.
+  - $2! + 1 = 3$ est premier.
+  - $3! + 1 = 7$ est premier.
+  - $4! + 1 = 25 = 5^2$ n’est pas premier.
+
+  **Conclusion.** Non : $n = 4$ est un contre-exemple. Le diviseur premier $5$ de $25$ est bien plus grand que $4$, comme le prévoit la question 3.
 
   > **6. Démarche.** Chacun de ces entiers a un diviseur qui n’est ni $1$ ni lui-même.
 
-  Soit $j$ un entier avec $2 \leq j \leq k + 1$. L’entier $j$ est l’un des facteurs de $(k + 1)!$, donc il divise $(k + 1)!$, et il divise $j$ : il divise donc $(k + 1)! + j$. Comme $(k + 1)! + j > j \geq 2$, ce diviseur $j$ n’est ni $1$ ni le nombre lui-même : $(k + 1)! + j$ n’est pas premier.
+  **Étape 1 : un diviseur.** Ces entiers s’écrivent $(k + 1)! + j$, avec $2 \leq j \leq k + 1$. L’entier $j$ est l’un des facteurs de $(k + 1)!$, donc il divise $(k + 1)!$. Il divise aussi $j$. Il divise donc la somme $(k + 1)! + j$.
+
+  **Étape 2 : ce diviseur n’est ni $1$ ni le nombre lui-même.** En effet, $j \geq 2$ et $(k + 1)! + j > j$.
+
+  **Conclusion.** Aucun des $k$ entiers $(k + 1)! + 2$, …, $(k + 1)! + (k + 1)$ n’est premier.
 
   > **7. Démarche.** On écrit la phrase avec $m = (k + 1)! + 1$.
 
-  $\forall k \geq 1,\ \exists m \in \N$, les $k$ entiers $m + 1$, $m + 2$, …, $m + k$ ne sont pas premiers. Pour $k = 4$ : $5! = 120$, et $122 = 2 \times 61$, $123 = 3 \times 41$, $124 = 4 \times 31$, $125 = 5 \times 25$ ne sont pas premiers.
+  **Étape 1 : la phrase.** Pour tout entier $k \geq 1$, il existe un entier naturel $m$ tel que les $k$ entiers $m + 1$, $m + 2$, …, $m + k$ ne sont pas premiers :
+
+  $$
+  \forall k \geq 1,\ \exists m \in \N,\ \forall i \in \{1, \ldots, k\},\ m + i \text{ n’est pas premier}.
+  $$
+
+  D’après la question 6, $m = (k + 1)! + 1$ convient.
+
+  **Étape 2 : cas $k = 4$.** On a $5! = 120$, donc $m = 121$. Les quatre entiers suivants ne sont pas premiers :
+
+  - $122 = 2 \times 61$ ;
+  - $123 = 3 \times 41$ ;
+  - $124 = 4 \times 31$ ;
+  - $125 = 5 \times 25$.
+
+  **Conclusion.** On obtient bien $4$ entiers consécutifs non premiers, de $122$ à $125$.
 
   > **8. Démarche.** On compare précisément ce que disent les deux phrases.
 
-  Non : la partie B dit qu’il y a toujours un nombre premier plus loin, la partie C dit qu’il y a des intervalles sans nombre premier aussi longs qu’on veut. Les deux sont vraies : les nombres premiers ne s’arrêtent jamais, mais ils se raréfient.
+  - La partie B dit que, quel que soit l’entier choisi, il y a encore un nombre premier plus loin.
+  - La partie C dit qu’il existe des intervalles sans nombre premier aussi longs qu’on veut.
+
+  **Conclusion.** Il n’y a pas de contradiction. Après chaque trou, aussi long soit-il, on trouve encore des nombres premiers. Ils ne s’arrêtent jamais, mais ils peuvent être très éloignés les uns des autres.
 
   **À retenir.** « Il y a une infinité de » se traduit par $\forall n\ \exists p,\ p > n$. Le raisonnement par l’absurde est souvent le bon outil pour démontrer qu’un objet ne peut pas exister.
 ---

@@ -33,17 +33,22 @@ indices:
 correction: |
   > **1. Démarche.** On écrit les coordonnées de $P$ et $Q$ à l’aide de la direction de la droite, puis on exprime que $P$ est sur le mur $y = 1$ et $Q$ sur le mur $x = 3\sqrt{3}$.
 
-  La droite fait un angle $\theta$ avec l’horizontale : le point $P$, en haut à gauche, s’écrit $P(-OP\cos\theta \,;\, OP\sin\theta)$ et le point $Q$, en bas à droite, s’écrit $Q(OQ\cos\theta \,;\, -OQ\sin\theta)$.
+  **Étape 1 : coordonnées de $P$ et de $Q$.** La droite fait un angle $\theta$ avec l’horizontale : le point $P$, en haut à gauche, s’écrit $P(-OP\cos\theta \,;\, OP\sin\theta)$ et le point $Q$, en bas à droite, s’écrit $Q(OQ\cos\theta \,;\, -OQ\sin\theta)$.
+
+  **Étape 2 : longueurs $OP$ et $OQ$.**
 
   - $P$ est sur la droite $y = 1$ : $OP\sin\theta = 1$, donc $OP = \dfrac{1}{\sin\theta}$ (on a $\sin\theta > 0$).
   - $Q$ est sur la droite $x = 3\sqrt{3}$ : $OQ\cos\theta = 3\sqrt{3}$, donc $OQ = \dfrac{3\sqrt{3}}{\cos\theta}$ (on a $\cos\theta > 0$).
 
-  Comme $O$ est sur le segment $[PQ]$, $L(\theta) = OP + OQ = \dfrac{1}{\sin\theta} + \dfrac{3\sqrt{3}}{\cos\theta}$.
+  **Conclusion.** Comme $O$ est sur le segment $[PQ]$, $L(\theta) = OP + OQ = \dfrac{1}{\sin\theta} + \dfrac{3\sqrt{3}}{\cos\theta}$.
 
   > **2. Démarche.** On dérive avec $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$, puis on réduit au même dénominateur $\sin^2\theta\cos^2\theta$.
 
   $$
-  L'(\theta) = -\frac{\cos\theta}{\sin^2\theta} + 3\sqrt{3} \times \frac{\sin\theta}{\cos^2\theta} = \frac{-\cos^3\theta + 3\sqrt{3}\sin^3\theta}{\sin^2\theta\cos^2\theta}.
+  \begin{aligned}
+  L'(\theta) &= -\frac{\cos\theta}{\sin^2\theta} + 3\sqrt{3} \times \frac{\sin\theta}{\cos^2\theta} \\
+  &= \frac{-\cos^3\theta + 3\sqrt{3}\sin^3\theta}{\sin^2\theta\cos^2\theta}.
+  \end{aligned}
   $$
 
   > **3.a. Démarche.** On dérive $\psi$ : sur $\interoo{0}{\frac{\pi}{2}}$, le cosinus et le sinus sont positifs, donc $\psi$ est croissante. Elle s’annule en $\dfrac{\pi}{6}$.
@@ -54,9 +59,26 @@ correction: |
 
   > **3.b. Démarche.** Le dénominateur de $L'(\theta)$ est positif. Pour le numérateur, on compare $A^3$ et $B^3$ avec $A = \sqrt{3}\sin\theta$ et $B = \cos\theta$.
 
-  $\left(\sqrt{3}\right)^3 = 3\sqrt{3}$, donc $\left(\sqrt{3}\sin\theta\right)^3 = 3\sqrt{3}\sin^3\theta$. La fonction cube étant strictement croissante, $A^3 > B^3 \iff A > B$ et $A^3 = B^3 \iff A = B$ : le numérateur $A^3 - B^3$ a le même signe que $A - B = \psi(\theta)$. Comme $\sin^2\theta\cos^2\theta > 0$, $L'(\theta)$ a le signe de $\psi(\theta)$.
+  **Étape 1 : écrire le numérateur comme une différence de cubes.** On a $\left(\sqrt{3}\right)^3 = 3\sqrt{3}$, donc
+
+  $$
+  \begin{aligned}
+  3\sqrt{3}\sin^3\theta - \cos^3\theta &= \left(\sqrt{3}\sin\theta\right)^3 - \left(\cos\theta\right)^3 \\
+  &= A^3 - B^3.
+  \end{aligned}
+  $$
+
+  **Étape 2 : signe de $A^3 - B^3$.** La fonction cube est strictement croissante, donc $A^3 > B^3 \iff A > B$ et $A^3 = B^3 \iff A = B$. Ainsi $A^3 - B^3$ a le même signe que
+
+  $$
+  A - B = \sqrt{3}\sin\theta - \cos\theta = \psi(\theta).
+  $$
+
+  **Conclusion.** Comme $\sin^2\theta\cos^2\theta > 0$, $L'(\theta)$ a le même signe que $\psi(\theta)$.
 
   > **4. Démarche.** On reporte le signe trouvé en 3, puis on calcule le minimum $L\left(\dfrac{\pi}{6}\right)$ avec les valeurs remarquables.
+
+  **Étape 1 : tableau de variations.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -71,21 +93,42 @@ correction: |
   \end{array}
   $$
 
+  **Étape 2 : minimum.**
+
   $$
-  L\left(\frac{\pi}{6}\right) = \frac{1}{\frac{1}{2}} + \frac{3\sqrt{3}}{\frac{\sqrt{3}}{2}} = 2 + 6 = 8.
+  \begin{aligned}
+  L\left(\frac{\pi}{6}\right) &= \frac{1}{\frac{1}{2}} + \frac{3\sqrt{3}}{\frac{\sqrt{3}}{2}} \\
+  &= 2 + 6 \\
+  &= 8.
+  \end{aligned}
   $$
 
-  La plus petite des longueurs $L(\theta)$ vaut $8$ m : on peut faire passer une barre de longueur au plus $8$ m. Au moment le plus délicat, la barre fait un angle de $\dfrac{\pi}{6}$, soit $30^\circ$, avec l’horizontale.
+  **Conclusion.** La plus petite des longueurs $L(\theta)$ vaut $8$ m : on peut faire passer une barre de longueur au plus $8$ m. Au moment le plus délicat, la barre fait un angle de $\dfrac{\pi}{6}$, soit $30^\circ$, avec l’horizontale.
 
   > **5. Démarche.** Même méthode avec $L(\theta) = \dfrac{1}{\sin\theta} + \dfrac{1}{\cos\theta}$ : le signe de la dérivée est celui de $\sin\theta - \cos\theta$.
 
-  $L'(\theta) = \dfrac{\sin^3\theta - \cos^3\theta}{\sin^2\theta\cos^2\theta}$, qui a le signe de $\sin\theta - \cos\theta$. La fonction $\theta \mapsto \sin\theta - \cos\theta$ a pour dérivée $\cos\theta + \sin\theta > 0$ et s’annule en $\dfrac{\pi}{4}$ : $L$ est décroissante sur $\interof{0}{\frac{\pi}{4}}$, croissante sur $\interfo{\frac{\pi}{4}}{\frac{\pi}{2}}$, et
+  **Étape 1 : dérivée.**
 
   $$
-  L\left(\frac{\pi}{4}\right) = \frac{2}{\frac{\sqrt{2}}{2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2} \approx 2{,}83 \text{ m}.
+  L'(\theta) = \frac{\sin^3\theta - \cos^3\theta}{\sin^2\theta\cos^2\theta}.
   $$
 
-  Avec deux couloirs de $1$ m, on ne peut faire passer qu’une barre d’environ $2{,}83$ m, et le moment critique est à $45^\circ$, par symétrie.
+  Comme à la question 3.b, elle a le signe de $\sin\theta - \cos\theta$.
+
+  **Étape 2 : signe de $\sin\theta - \cos\theta$.** La fonction $\theta \mapsto \sin\theta - \cos\theta$ a pour dérivée $\cos\theta + \sin\theta$, qui est strictement positive sur $\interoo{0}{\frac{\pi}{2}}$. Elle est donc strictement croissante, et elle s’annule en $\dfrac{\pi}{4}$ : elle est négative avant, positive après.
+
+  **Étape 3 : minimum de $L$.** $L$ est décroissante sur $\interof{0}{\frac{\pi}{4}}$, puis croissante sur $\interfo{\frac{\pi}{4}}{\frac{\pi}{2}}$. Son minimum est
+
+  $$
+  \begin{aligned}
+  L\left(\frac{\pi}{4}\right) &= \frac{1}{\sin\frac{\pi}{4}} + \frac{1}{\cos\frac{\pi}{4}} \\
+  &= 2 \times \frac{2}{\sqrt{2}} \\
+  &= \frac{4}{\sqrt{2}} \\
+  &= 2\sqrt{2} \approx 2{,}83.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Avec deux couloirs de $1$ m, on ne peut faire passer qu’une barre d’environ $2{,}83$ m. Le moment critique est à $45^\circ$, ce qui était prévisible par symétrie.
 
   **À retenir.** Pour étudier le signe d’une différence de cubes $A^3 - B^3$, on utilise la stricte croissance de la fonction cube : elle a le même signe que $A - B$. Et quand le signe d’une expression trigonométrique n’est pas évident, on peut étudier ses variations : une fonction croissante qui s’annule en un point est négative avant et positive après.
 ---

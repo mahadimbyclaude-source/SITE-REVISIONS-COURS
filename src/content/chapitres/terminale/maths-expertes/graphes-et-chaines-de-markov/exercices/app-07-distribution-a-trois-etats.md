@@ -27,31 +27,51 @@ indices:
 correction: |
   > **1. Démarche.** Une ligne par case de départ ; on complète pour que chaque ligne ait pour somme $1$.
 
+  Il y a une ligne par case de départ. La probabilité manquante se trouve en complétant à $1$ : $0{,}5$ de la case $1$ vers la case $2$, $0{,}25$ de la case $2$ vers la case $3$, et $0{,}5$ de la case $3$ vers la case $2$.
+
   $$
-  P = \begin{pmatrix} 0,5 & 0,5 & 0 \\ 0,25 & 0,5 & 0,25 \\ 0 & 0,5 & 0,5 \end{pmatrix}.
+  P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0 & 0{,}5 & 0{,}5 \end{pmatrix}.
   $$
+
+  *Vérification :* chaque ligne a pour somme $1$.
 
   > **2. Démarche.** On multiplie la distribution à droite par $P$, étape par étape.
 
-  $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, donc $\pi_1 = \pi_0P = \begin{pmatrix} 0,5 & 0,5 & 0 \end{pmatrix}$ (première ligne de $P$). Puis
+  **Étape 1 : $\pi_1$.** Le pion part de la case $1$ : $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$. Le produit $\pi_0P$ est donc la première ligne de $P$ :
 
   $$
-  \pi_2 = \pi_1P = \begin{pmatrix} 0,25 + 0,125 & 0,25 + 0,25 & 0 + 0,125 \end{pmatrix} = \begin{pmatrix} 0,375 & 0,5 & 0,125 \end{pmatrix}.
+  \pi_1 = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \end{pmatrix}.
   $$
+
+  **Étape 2 : $\pi_2$.** On calcule les trois coefficients de $\pi_1P$ :
+
+  - case $1$ : $0{,}5 \times 0{,}5 + 0{,}5 \times 0{,}25 = 0{,}375$ ;
+  - case $2$ : $0{,}5 \times 0{,}5 + 0{,}5 \times 0{,}5 = 0{,}5$ ;
+  - case $3$ : $0{,}5 \times 0 + 0{,}5 \times 0{,}25 = 0{,}125$.
+
+  **Conclusion.** $\pi_2 = \begin{pmatrix} 0{,}375 & 0{,}5 & 0{,}125 \end{pmatrix}$.
+
+  *Vérification :* la somme est $0{,}375 + 0{,}5 + 0{,}125 = 1$.
 
   > **3. Démarche.** On lit le troisième coefficient des distributions.
 
-  Après deux étapes, la probabilité d’être sur la case $3$ est $0,125$ (chemin $1 \to 2 \to 3$, de probabilité $0,5 \times 0,25$). Après une étape, elle est nulle : depuis la case $1$, on ne peut pas atteindre directement la case $3$.
+  **Après deux étapes.** Le troisième coefficient de $\pi_2$ est $0{,}125$. Il correspond au seul chemin possible, $1 \to 2 \to 3$, de probabilité $0{,}5 \times 0{,}25 = 0{,}125$.
+
+  **Après une étape.** Le troisième coefficient de $\pi_1$ est $0$ : depuis la case $1$, on ne peut pas aller directement sur la case $3$.
+
+  **Conclusion.** La probabilité est $0{,}125$ après deux étapes, et le pion ne pouvait pas y être après une seule étape.
 
   > **4. Démarche.** On calcule $\pi P$ et on compare à $\pi$ ; on vérifie aussi que c’est une distribution.
 
-  $$
-  \pi P = \begin{pmatrix} 0,125 + 0,125 & 0,125 + 0,25 + 0,125 & 0,125 + 0,125 \end{pmatrix} = \begin{pmatrix} 0,25 & 0,5 & 0,25 \end{pmatrix} = \pi.
-  $$
+  **Étape 1 : $\pi$ est une distribution.** Ses coefficients sont positifs, et $0{,}25 + 0{,}5 + 0{,}25 = 1$.
 
-  Les coefficients de $\pi$ sont positifs et de somme $1$ : $\pi$ est une distribution invariante.
+  **Étape 2 : calcul de $\pi P$.**
 
-  Conclusion : $\pi_1 = \begin{pmatrix} 0,5 & 0,5 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0,375 & 0,5 & 0,125 \end{pmatrix}$, et $\begin{pmatrix} 0,25 & 0,5 & 0,25 \end{pmatrix}$ est invariante.
+  - case $1$ : $0{,}25 \times 0{,}5 + 0{,}5 \times 0{,}25 = 0{,}125 + 0{,}125 = 0{,}25$ ;
+  - case $2$ : $0{,}25 \times 0{,}5 + 0{,}5 \times 0{,}5 + 0{,}25 \times 0{,}5 = 0{,}5$ ;
+  - case $3$ : $0{,}5 \times 0{,}25 + 0{,}25 \times 0{,}5 = 0{,}25$.
+
+  **Conclusion.** $\pi P = \pi$ : $\pi$ est une distribution invariante.
 
   **À retenir.** Pour vérifier qu’une distribution est invariante, on calcule $\pi P$ et on constate que c’est $\pi$, sans oublier de contrôler que ses coefficients sont positifs de somme $1$.
 ---

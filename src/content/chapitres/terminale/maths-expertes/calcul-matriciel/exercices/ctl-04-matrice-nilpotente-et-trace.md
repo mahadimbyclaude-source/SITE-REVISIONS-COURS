@@ -44,73 +44,174 @@ correction: |
 
   > **1. Démarche.** Calcul direct, puis récurrence immédiate.
 
+  **Étape 1 : $N^2$.** Le seul coefficient non nul est celui de la ligne $1$ et de la colonne $3$ : $0 \times 3 + 2 \times 2 + 3 \times 0 = 4$.
+
   $$
-  N^2 = \begin{pmatrix} 0 & 0 & 4 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad N^3 = N^2N = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+  N^2 = \begin{pmatrix} 0 & 0 & 4 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
   $$
 
-  Pour $k \geq 3$, $N^k = N^3N^{k-3} = 0$. On dit que $N$ est **nilpotente**.
+  **Étape 2 : $N^3$.** Seul le $4$ de la ligne $1$ de $N^2$ peut intervenir, et il multiplie la ligne $3$ de $N$, qui est nulle :
+
+  $$
+  N^3 = N^2 \times N = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+  $$
+
+  **Conclusion.** Pour tout $k \geq 3$, $N^k = N^3 \times N^{k-3} = 0$. On dit que $N$ est **nilpotente**.
 
   > **2. Démarche.** Récurrence ; on développe $A^n(I_3 + N)$ et on utilise $N^3 = 0$.
 
-  *Initialisation.* Pour $n = 0$, $I_3 + 0 \times N + 0 \times N^2 = I_3 = A^0$.
+  **Étape 1 : initialisation.** Pour $n = 0$, $I_3 + 0 \times N + 0 \times N^2 = I_3 = A^0$ : la formule est vraie.
 
-  *Hérédité.* Supposons $A^n = I_3 + nN + \dfrac{n(n - 1)}{2}N^2$. Alors
-
-  $$
-  A^{n+1} = A^n(I_3 + N) = I_3 + nN + \frac{n(n - 1)}{2}N^2 + N + nN^2 + \frac{n(n - 1)}{2}N^3.
-  $$
-
-  Comme $N^3 = 0$ et $\dfrac{n(n - 1)}{2} + n = \dfrac{n(n + 1)}{2}$,
+  **Étape 2 : hérédité.** On suppose la formule vraie pour un certain entier $n$. On multiplie par $A = I_3 + N$ et on développe :
 
   $$
-  A^{n+1} = I_3 + (n + 1)N + \frac{(n + 1)n}{2}N^2,
+  \begin{aligned}
+  A^{n+1} &= A^n(I_3 + N) \\
+  &= I_3 + nN + \frac{n(n - 1)}{2}N^2 \\
+  &\quad + N + nN^2 + \frac{n(n - 1)}{2}N^3.
+  \end{aligned}
   $$
 
-  ce qui est la formule au rang $n + 1$.
+  Or $N^3 = 0$, et :
 
-  *Conclusion.* La formule est vraie pour tout entier naturel $n$.
+  $$
+  \begin{aligned}
+  \frac{n(n - 1)}{2} + n &= \frac{n^2 - n + 2n}{2} \\
+  &= \frac{(n + 1)n}{2}.
+  \end{aligned}
+  $$
+
+  Donc :
+
+  $$
+  A^{n+1} = I_3 + (n + 1)N + \frac{(n + 1)n}{2}N^2.
+  $$
+
+  C’est la formule au rang $n + 1$.
+
+  **Conclusion.** La formule est vraie pour tout entier naturel $n$.
 
   > **3. Démarche.** On additionne les trois matrices.
 
+  **Étape 1 : coefficients.** Le seul coefficient délicat est celui de la ligne $1$ et de la colonne $3$ :
+
   $$
-  A^n = \begin{pmatrix} 1 & 2n & 3n + 2n(n - 1) \\ 0 & 1 & 2n \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2n & 2n^2 + n \\ 0 & 1 & 2n \\ 0 & 0 & 1 \end{pmatrix}.
+  \begin{aligned}
+  3n + \frac{n(n - 1)}{2} \times 4 &= 3n + 2n(n - 1) \\
+  &= 2n^2 + n.
+  \end{aligned}
   $$
 
-  Pour $n = 10$ : $A^{10} = \begin{pmatrix} 1 & 20 & 210 \\ 0 & 1 & 20 \\ 0 & 0 & 1 \end{pmatrix}$.
+  Donc :
+
+  $$
+  A^n = \begin{pmatrix} 1 & 2n & 2n^2 + n \\ 0 & 1 & 2n \\ 0 & 0 & 1 \end{pmatrix}.
+  $$
+
+  **Étape 2 : cas $n = 10$.** $2n = 20$ et $2n^2 + n = 200 + 10 = 210$ :
+
+  $$
+  A^{10} = \begin{pmatrix} 1 & 20 & 210 \\ 0 & 1 & 20 \\ 0 & 0 & 1 \end{pmatrix}.
+  $$
 
   > **4. Démarche.** On développe ; $I_3$ et $N$ commutent.
 
-  $(I_3 + N)(I_3 - N + N^2) = I_3 - N + N^2 + N - N^2 + N^3 = I_3 + N^3 = I_3$.
+  **Étape 1 : développement.**
 
-  Donc $A$ est inversible et
+  $$
+  \begin{aligned}
+  &\ (I_3 + N)(I_3 - N + N^2) \\
+  =&\ I_3 - N + N^2 + N - N^2 + N^3 \\
+  =&\ I_3 + N^3 \\
+  =&\ I_3.
+  \end{aligned}
+  $$
+
+  **Étape 2 : inverse.** $A$ est donc inversible, et :
 
   $$
   A^{-1} = I_3 - N + N^2 = \begin{pmatrix} 1 & -2 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}.
   $$
 
-  Pour $n = -1$, la formule de la question 2 donne $I_3 - N + \dfrac{(-1)(-2)}{2}N^2 = I_3 - N + N^2 = A^{-1}$ : elle reste valable. De même, la formule de la question 3 donne pour $n = -1$ les coefficients $-2$ et $2 - 1 = 1$.
+  **Étape 3 : cas $n = -1$.** La formule de la question 2 donnerait :
+
+  $$
+  I_3 - N + \frac{(-1) \times (-2)}{2}N^2 = I_3 - N + N^2.
+  $$
+
+  **Conclusion.** C’est bien $A^{-1}$ : la formule est encore valable pour $n = -1$.
 
   **Partie B.**
 
   > **5. Démarche.** Calcul direct sur les coefficients diagonaux.
 
-  $M + M'$ a pour coefficients diagonaux $a + a'$ et $d + d'$, donc $\operatorname{tr}(M + M') = (a + d) + (a' + d')$. De même, $kM$ a pour coefficients diagonaux $ka$ et $kd$, donc $\operatorname{tr}(kM) = k(a + d)$.
+  On note $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ et $M' = \begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix}$.
+
+  **Somme.** Les coefficients diagonaux de $M + M'$ sont $a + a'$ et $d + d'$ :
+
+  $$
+  \begin{aligned}
+  \operatorname{tr}(M + M') &= (a + a') + (d + d') \\
+  &= (a + d) + (a' + d') \\
+  &= \operatorname{tr}(M) + \operatorname{tr}(M').
+  \end{aligned}
+  $$
+
+  **Produit par un réel.** Les coefficients diagonaux de $kM$ sont $ka$ et $kd$ :
+
+  $$
+  \begin{aligned}
+  \operatorname{tr}(kM) &= ka + kd \\
+  &= k(a + d) \\
+  &= k\operatorname{tr}(M).
+  \end{aligned}
+  $$
 
   > **6. Démarche.** On ne calcule que les coefficients diagonaux des deux produits.
 
-  Avec $M' = \begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix}$ : les coefficients diagonaux de $MM'$ sont $aa' + bc'$ et $cb' + dd'$, ceux de $M'M$ sont $a'a + b'c$ et $c'b + d'd$. Donc
+  **Étape 1 : coefficients diagonaux.**
+
+  | Produit | Ligne $1$, colonne $1$ | Ligne $2$, colonne $2$ |
+  | --- | --- | --- |
+  | $MM'$ | $aa' + bc'$ | $cb' + dd'$ |
+  | $M'M$ | $a'a + b'c$ | $c'b + d'd$ |
+
+  **Étape 2 : traces.** Les deux sommes sont formées des mêmes quatre termes :
 
   $$
-  \operatorname{tr}(MM') = aa' + bc' + cb' + dd' = \operatorname{tr}(M'M).
+  \begin{aligned}
+  \operatorname{tr}(MM') &= aa' + bc' + cb' + dd' \\
+  &= \operatorname{tr}(M'M).
+  \end{aligned}
   $$
 
-  Pourtant, en général $MM' \neq M'M$ : par exemple, avec $M = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ et $M' = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$, $MM' = \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix}$ et $M'M = \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}$, qui ont bien la même trace $8$.
+  **Étape 3 : exemple.** Avec $M = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ et $M' = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$ :
+
+  $$
+  \begin{aligned}
+  MM' &= \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix} \\
+  M'M &= \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}
+  \end{aligned}
+  $$
+
+  **Conclusion.** Ces deux produits sont différents, mais ils ont la même trace, $8$.
 
   > **7. Démarche.** Par l’absurde, on prend la trace des deux membres.
 
-  Si $MM' - M'M = I_2$, alors par la question 5, $\operatorname{tr}(MM') - \operatorname{tr}(M'M) = \operatorname{tr}(I_2) = 2$. Or, d’après la question 6, le membre de gauche vaut $0$. On obtiendrait $0 = 2$ : c’est impossible.
+  **Étape 1 : supposition.** On suppose qu’il existe $M$ et $M'$ telles que $MM' - M'M = I_2$. On prend la trace des deux membres.
 
-  Conclusion : $A^n = \begin{pmatrix} 1 & 2n & 2n^2 + n \\ 0 & 1 & 2n \\ 0 & 0 & 1 \end{pmatrix}$, $A^{-1} = I_3 - N + N^2$, et l’équation $MM' - M'M = I_2$ n’a pas de solution.
+  **Étape 2 : premier membre.** D’après les questions 5 et 6 :
+
+  $$
+  \begin{aligned}
+  \operatorname{tr}(MM' - M'M) &= \operatorname{tr}(MM') - \operatorname{tr}(M'M) \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Étape 3 : second membre.** $\operatorname{tr}(I_2) = 1 + 1 = 2$.
+
+  **Conclusion.** On obtiendrait $0 = 2$ : c’est impossible. Il n’existe aucun couple $(M, M')$ tel que $MM' - M'M = I_2$.
 
   **À retenir.** Si $N^3 = 0$, les puissances de $I_n + N$ ne font intervenir que $I_n$, $N$ et $N^2$. Un invariant comme la trace permet de prouver qu’une égalité matricielle est impossible sans calculer les produits.
 ---

@@ -44,15 +44,20 @@ indices:
 correction: |
   > **1. Démarche.** On exprime tout avec $\vec{b}$, $\vec{c}$, $\vec{d}$ et on développe : les termes s’annulent deux à deux.
 
+  **Étape 1 : développer les trois produits scalaires.**
+
   $$
   \begin{aligned}
-  \overrightarrow{AB} \cdot \overrightarrow{CD} &= \vec{b} \cdot \left(\vec{d} - \vec{c}\right) = \vec{b} \cdot \vec{d} - \vec{b} \cdot \vec{c}, \\
-  \overrightarrow{AC} \cdot \overrightarrow{DB} &= \vec{c} \cdot \left(\vec{b} - \vec{d}\right) = \vec{b} \cdot \vec{c} - \vec{c} \cdot \vec{d}, \\
-  \overrightarrow{AD} \cdot \overrightarrow{BC} &= \vec{d} \cdot \left(\vec{c} - \vec{b}\right) = \vec{c} \cdot \vec{d} - \vec{b} \cdot \vec{d}.
+  \overrightarrow{AB} \cdot \overrightarrow{CD} &= \vec{b} \cdot \left(\vec{d} - \vec{c}\right) \\
+  &= \vec{b} \cdot \vec{d} - \vec{b} \cdot \vec{c}, \\
+  \overrightarrow{AC} \cdot \overrightarrow{DB} &= \vec{c} \cdot \left(\vec{b} - \vec{d}\right) \\
+  &= \vec{b} \cdot \vec{c} - \vec{c} \cdot \vec{d}, \\
+  \overrightarrow{AD} \cdot \overrightarrow{BC} &= \vec{d} \cdot \left(\vec{c} - \vec{b}\right) \\
+  &= \vec{c} \cdot \vec{d} - \vec{b} \cdot \vec{d}.
   \end{aligned}
   $$
 
-  La somme est nulle. Cette relation est vraie pour quatre points quelconques, coplanaires ou non.
+  **Conclusion.** La somme est nulle. Cette relation est vraie pour quatre points quelconques, coplanaires ou non.
 
   > **2. Démarche.** Deux des trois produits scalaires sont nuls, donc le troisième aussi.
 
@@ -60,20 +65,56 @@ correction: |
 
   > **3. Démarche.** Chaque longueur au carré est le carré scalaire d’un vecteur exprimé avec $\vec{b}$, $\vec{c}$, $\vec{d}$ ; on développe.
 
-  $AC^2 = \|\vec{c}\|^2$, $AD^2 = \|\vec{d}\|^2$, $BD^2 = \|\vec{d} - \vec{b}\|^2 = \|\vec{d}\|^2 - 2\,\vec{b} \cdot \vec{d} + \|\vec{b}\|^2$ et $BC^2 = \|\vec{c} - \vec{b}\|^2 = \|\vec{c}\|^2 - 2\,\vec{b} \cdot \vec{c} + \|\vec{b}\|^2$. Donc :
+  **Étape 1 : les carrés des longueurs.**
+
+  - $AC^2 = \|\vec{c}\|^2$ et $AD^2 = \|\vec{d}\|^2$ ;
+  - $BD^2 = \|\vec{d} - \vec{b}\|^2 = \|\vec{d}\|^2 - 2\,\vec{b} \cdot \vec{d} + \|\vec{b}\|^2$ ;
+  - $BC^2 = \|\vec{c} - \vec{b}\|^2 = \|\vec{c}\|^2 - 2\,\vec{b} \cdot \vec{c} + \|\vec{b}\|^2$.
+
+  **Étape 2 : calculer l’expression.** Les carrés des normes s’éliminent :
 
   $$
-  AC^2 + BD^2 - AD^2 - BC^2 = -2\,\vec{b} \cdot \vec{d} + 2\,\vec{b} \cdot \vec{c} = 2\,\vec{b} \cdot \left(\vec{c} - \vec{d}\right) = 2\,\overrightarrow{AB} \cdot \overrightarrow{DC}.
+  \begin{aligned}
+  & AC^2 + BD^2 - AD^2 - BC^2 \\
+  =\ & -2\,\vec{b} \cdot \vec{d} + 2\,\vec{b} \cdot \vec{c} \\
+  =\ & 2\,\vec{b} \cdot \left(\vec{c} - \vec{d}\right) \\
+  =\ & 2\,\overrightarrow{AB} \cdot \overrightarrow{DC}.
+  \end{aligned}
   $$
 
   > **4. Démarche.** La question 3 donne la première équivalence ; on l’applique ensuite aux trois paires d’arêtes opposées, en échangeant le rôle des sommets.
 
-  $(AB) \perp (CD) \iff \overrightarrow{AB} \cdot \overrightarrow{DC} = 0 \iff AC^2 + BD^2 = AD^2 + BC^2$.
+  **Étape 1 : première équivalence.** D’après la question 3 :
 
-  En échangeant les rôles de $B$ et $C$ dans cette équivalence : $(AC) \perp (BD) \iff AB^2 + CD^2 = AD^2 + CB^2$. Ainsi :
+  $$
+  \begin{aligned}
+  & (AB) \perp (CD) \\
+  \iff\ & \overrightarrow{AB} \cdot \overrightarrow{DC} = 0 \\
+  \iff\ & AC^2 + BD^2 = AD^2 + BC^2.
+  \end{aligned}
+  $$
 
-  - si le tétraèdre est orthocentrique, $AC^2 + BD^2 = AD^2 + BC^2$ et $AB^2 + CD^2 = AD^2 + BC^2$ : les trois sommes sont égales ;
-  - réciproquement, si les trois sommes sont égales, $(AB) \perp (CD)$ et $(AC) \perp (BD)$, donc $(AD) \perp (BC)$ d’après la question 2.
+  **Étape 2 : deuxième équivalence.** On échange les rôles de $B$ et $C$ :
+
+  $$
+  \begin{aligned}
+  & (AC) \perp (BD) \\
+  \iff\ & AB^2 + CD^2 = AD^2 + BC^2.
+  \end{aligned}
+  $$
+
+  **Étape 3 : sens direct.** Si le tétraèdre est orthocentrique, les deux orthogonalités sont vraies. Donc $AC^2 + BD^2$ et $AB^2 + CD^2$ sont tous les deux égaux à $AD^2 + BC^2$ : les trois sommes sont égales.
+
+  **Étape 4 : réciproque.** Si les trois sommes sont égales, les étapes 1 et 2 donnent $(AB) \perp (CD)$ et $(AC) \perp (BD)$. D’après la question 2, on a alors aussi $(AD) \perp (BC)$ : le tétraèdre est orthocentrique.
+
+  **Conclusion.** Un tétraèdre est orthocentrique si et seulement si
+
+  $$
+  \begin{aligned}
+  AB^2 + CD^2 &= AC^2 + BD^2 \\
+  &= AD^2 + BC^2.
+  \end{aligned}
+  $$
 
   > **5. Démarche.** On teste la condition de la question 4.
 
@@ -83,9 +124,37 @@ correction: |
 
   > **6. Démarche.** Calcul de deux produits scalaires (la question 2 donne le troisième), puis des trois sommes de carrés.
 
-  $\overrightarrow{AB}(4\,;\,0\,;\,0)$, $\overrightarrow{CD}(0\,;\,-2\,;\,4)$ : $\overrightarrow{AB} \cdot \overrightarrow{CD} = 0$. $\overrightarrow{AC}(1\,;\,3\,;\,0)$, $\overrightarrow{BD}(-3\,;\,1\,;\,4)$ : $\overrightarrow{AC} \cdot \overrightarrow{BD} = -3 + 3 + 0 = 0$. D’après la question 2, $(AD) \perp (BC)$ (et en effet, $\overrightarrow{AD}(1\,;\,1\,;\,4) \cdot \overrightarrow{BC}(-3\,;\,3\,;\,0) = 0$).
+  **Étape 1 : première paire d’arêtes.** $\overrightarrow{AB}(4\,;\,0\,;\,0)$ et $\overrightarrow{CD}(0\,;\,-2\,;\,4)$ :
 
-  Avec les longueurs : $AB^2 + CD^2 = 16 + 20 = 36$, $AC^2 + BD^2 = 10 + 26 = 36$, $AD^2 + BC^2 = 18 + 18 = 36$.
+  $$
+  \begin{aligned}
+  \overrightarrow{AB} \cdot \overrightarrow{CD} &= 4 \times 0 + 0 \times (-2) + 0 \times 4 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Étape 2 : deuxième paire.** $\overrightarrow{AC}(1\,;\,3\,;\,0)$ et $\overrightarrow{BD}(-3\,;\,1\,;\,4)$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AC} \cdot \overrightarrow{BD} &= 1 \times (-3) + 3 \times 1 + 0 \times 4 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Étape 3 : troisième paire.** D’après la question 2, $(AD) \perp (BC)$. On le vérifie avec $\overrightarrow{AD}(1\,;\,1\,;\,4)$ et $\overrightarrow{BC}(-3\,;\,3\,;\,0)$ :
+
+  $$
+  \overrightarrow{AD} \cdot \overrightarrow{BC} = -3 + 3 + 0 = 0.
+  $$
+
+  **Étape 4 : les longueurs.**
+
+  - $AB^2 + CD^2 = 16 + 20 = 36$ ;
+  - $AC^2 + BD^2 = 10 + 26 = 36$ ;
+  - $AD^2 + BC^2 = 18 + 18 = 36$.
+
+  **Conclusion.** Le tétraèdre est orthocentrique, et les trois sommes de carrés sont bien égales, comme le prévoit la question 4.
 
   > **7. Démarche.** Le plan $z = 0$ a pour vecteur normal $\vec{k}$ ; le projeté de $D$ s’obtient en annulant sa cote.
 
@@ -93,10 +162,12 @@ correction: |
 
   > **8. Démarche.** Dans le plan $z = 0$, on écrit deux hauteurs du triangle et on cherche leur intersection.
 
+  **Étape 1 : équations de deux hauteurs.**
+
   - La hauteur issue de $C$ est perpendiculaire à $(AB)$, qui est l’axe des abscisses : c’est la droite $x = 1$ (dans le plan $z = 0$).
   - La hauteur issue de $A$ est perpendiculaire à $\overrightarrow{BC}(-3\,;\,3\,;\,0)$ : un point $M(x\,;\,y\,;\,0)$ y appartient si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{BC} = -3x + 3y = 0$, soit $y = x$.
 
-  Un point $M(x\,;\,y\,;\,0)$ est sur les deux hauteurs si et seulement si
+  **Étape 2 : intersection.** Un point $M(x\,;\,y\,;\,0)$ est sur les deux hauteurs si et seulement si
 
   $$
   \begin{cases} x = 1 \\ y = x \end{cases}
@@ -104,17 +175,21 @@ correction: |
   \begin{cases} x = 1 \\ y = 1 \end{cases}
   $$
 
-  Leur intersection est donc le point $(1\,;\,1\,;\,0)$ : l’orthocentre du triangle $ABC$ est $H$. Le pied de la hauteur issue de $D$ est l’orthocentre de la face opposée.
+  **Conclusion.** Leur intersection est donc le point $(1\,;\,1\,;\,0)$ : l’orthocentre du triangle $ABC$ est $H$. Le pied de la hauteur issue de $D$ est l’orthocentre de la face opposée.
 
   > **9. Démarche.** On décompose $\overrightarrow{AH} = \overrightarrow{AD} + \overrightarrow{DH}$ : le premier vecteur est orthogonal à $\overrightarrow{BC}$ par hypothèse, le second parce qu’il est normal au plan $(ABC)$.
 
-  $\overrightarrow{DH}$ est orthogonal au plan $(ABC)$, donc à tout vecteur de ce plan, en particulier à $\overrightarrow{BC}$ et à $\overrightarrow{CA}$. Le tétraèdre étant orthocentrique, $\overrightarrow{AD} \cdot \overrightarrow{BC} = 0$ et $\overrightarrow{BD} \cdot \overrightarrow{CA} = 0$. Donc :
+  **Étape 1 : deux produits scalaires nuls.** $\overrightarrow{DH}$ est orthogonal au plan $(ABC)$, donc à tout vecteur de ce plan, en particulier à $\overrightarrow{BC}$ et à $\overrightarrow{CA}$. Le tétraèdre étant orthocentrique, $\overrightarrow{AD} \cdot \overrightarrow{BC} = 0$ et $\overrightarrow{BD} \cdot \overrightarrow{CA} = 0$. Donc :
 
   $$
-  \overrightarrow{AH} \cdot \overrightarrow{BC} = \overrightarrow{AD} \cdot \overrightarrow{BC} + \overrightarrow{DH} \cdot \overrightarrow{BC} = 0, \qquad \overrightarrow{BH} \cdot \overrightarrow{CA} = \overrightarrow{BD} \cdot \overrightarrow{CA} + \overrightarrow{DH} \cdot \overrightarrow{CA} = 0.
+  \overrightarrow{AH} \cdot \overrightarrow{BC} = \overrightarrow{AD} \cdot \overrightarrow{BC} + \overrightarrow{DH} \cdot \overrightarrow{BC} = 0,
   $$
 
-  $H$ est dans le plan $(ABC)$, sur la hauteur issue de $A$ et sur la hauteur issue de $B$ du triangle $ABC$ (si $H = A$, il est évidemment sur la hauteur issue de $A$ ; de même pour $B$). C’est donc l’orthocentre de $ABC$.
+  $$
+  \overrightarrow{BH} \cdot \overrightarrow{CA} = \overrightarrow{BD} \cdot \overrightarrow{CA} + \overrightarrow{DH} \cdot \overrightarrow{CA} = 0.
+  $$
+
+  **Conclusion.** $H$ est dans le plan $(ABC)$, sur la hauteur issue de $A$ et sur la hauteur issue de $B$ du triangle $ABC$ (si $H = A$, il est évidemment sur la hauteur issue de $A$ ; de même pour $B$). C’est donc l’orthocentre de $ABC$.
 
   **À retenir.** Pour démontrer une relation entre des produits scalaires de l’espace, on exprime tous les vecteurs à partir d’un même point, par exemple $A$, puis on développe. Une longueur au carré est le carré scalaire d’un vecteur : c’est ce qui relie les orthogonalités aux longueurs.
 ---

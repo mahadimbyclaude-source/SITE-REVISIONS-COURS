@@ -36,67 +36,138 @@ indices:
 correction: |
   > **1. Démarche.** On décrit les deux premières étapes concrètement, à partir de l’énoncé, avant de chercher une formule générale.
 
-  À l’étape $0$ : $c_0 = 1$, $\ell_0 = 1$ et $A_0 = 1$.
+  **Étape 1 : étape $0$.** Il y a un seul carré plein, de côté $1$ m : $c_0 = 1$, $\ell_0 = 1$ et $A_0 = 1^2 = 1$.
 
-  À l’étape $1$ : le carré est partagé en $9$ carrés de côté $\dfrac{1}{3}$, et on en retire $1$. Donc $c_1 = 8$, $\ell_1 = \dfrac{1}{3}$ et $A_1 = 8 \times \left(\dfrac{1}{3}\right)^2 = \dfrac{8}{9}$.
+  **Étape 2 : étape $1$.** Le carré est partagé en $9$ carrés égaux, de côté $\dfrac{1}{3}$, et on retire celui du centre. Il reste $9 - 1 = 8$ carrés :
+
+  $$
+  c_1 = 8,
+  $$
+
+  $$
+  \ell_1 = \frac{1}{3},
+  $$
+
+  $$
+  \begin{aligned}
+  A_1 &= 8 \times \left(\frac{1}{3}\right)^2 \\
+  &= \frac{8}{9}.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** Pour un motif qui se répète, on regarde ce que devient **un seul** carré plein en passant à l’étape suivante. Ensuite, on applique ce constat à tous les carrés.
 
-  Chaque carré plein de l’étape $n$ est remplacé par $8$ carrés pleins à l’étape $n + 1$, donc $c_{n+1} = 8\,c_n$. La suite $(c_n)$ est géométrique de raison $8$ et de premier terme $c_0 = 1$ : $c_n = 8^n$.
+  **Étape 1 : la suite $(c_n)$.** Chaque carré plein de l’étape $n$ est remplacé par $8$ carrés pleins à l’étape $n + 1$ : pour tout $n \in \N$, $c_{n+1} = 8\,c_n$. La suite $(c_n)$ est donc géométrique de raison $8$ et de premier terme $c_0 = 1$ :
 
-  Le côté des nouveaux carrés est le tiers de celui des anciens, donc $\ell_{n+1} = \dfrac{1}{3}\,\ell_n$. La suite $(\ell_n)$ est géométrique de raison $\dfrac{1}{3}$ et de premier terme $\ell_0 = 1$ : $\ell_n = \left(\dfrac{1}{3}\right)^n$.
+  $$
+  c_n = 1 \times 8^n = 8^n.
+  $$
+
+  **Étape 2 : la suite $(\ell_n)$.** Le côté des nouveaux carrés est le tiers de celui des anciens : pour tout $n \in \N$, $\ell_{n+1} = \dfrac{1}{3}\,\ell_n$. La suite $(\ell_n)$ est donc géométrique de raison $\dfrac{1}{3}$ et de premier terme $\ell_0 = 1$ :
+
+  $$
+  \ell_n = 1 \times \left(\frac{1}{3}\right)^n = \left(\frac{1}{3}\right)^n.
+  $$
 
   > **3. Démarche.** Tous les carrés pleins ont la même taille, donc l’aire totale est le produit du nombre de carrés par l’aire d’un carré. On termine avec les règles de calcul sur les puissances.
 
-  Pour tout $n \in \N$ :
+  À l’étape $n$, il y a $c_n$ carrés pleins, chacun d’aire $\ell_n^2$. Pour tout $n \in \N$ :
 
   $$
-  A_n = c_n \times \ell_n^2 = 8^n \times \left(\frac{1}{3}\right)^{2n} = 8^n \times \left(\frac{1}{9}\right)^n = \left(\frac{8}{9}\right)^n.
+  \begin{aligned}
+  A_n &= c_n \times \ell_n^2 \\
+  &= 8^n \times \left(\left(\frac{1}{3}\right)^n\right)^2 \\
+  &= 8^n \times \left(\frac{1}{9}\right)^n \\
+  &= \left(\frac{8}{9}\right)^n.
+  \end{aligned}
   $$
+
+  À la troisième ligne, on a utilisé $\left(\left(\dfrac{1}{3}\right)^n\right)^2 = \left(\left(\dfrac{1}{3}\right)^2\right)^n = \left(\dfrac{1}{9}\right)^n$.
 
   > **4. Démarche.** $(A_n)$ est une suite géométrique : on utilise le tableau du cours (raison et signe du premier terme). Pour conjecturer, on calcule quelques termes de rang élevé.
 
-  La suite $(A_n)$ est géométrique de raison $\dfrac{8}{9}$, avec $0 < \dfrac{8}{9} < 1$, et de premier terme $A_0 = 1 > 0$ : elle est **décroissante**.
+  **Étape 1 : sens de variation.** $(A_n)$ est géométrique de raison $\dfrac{8}{9}$, avec $0 < \dfrac{8}{9} < 1$, et de premier terme $A_0 = 1 > 0$ : elle est **décroissante**.
 
-  Quand $n$ devient très grand, $c_n = 8^n$ devient aussi grand que l’on veut (par exemple $c_{10} = 1\,073\,741\,824$) : on conjecture $\lim\limits_{n \to +\infty} c_n = +\infty$. En revanche, $A_{50} \approx 0,003$ et $A_{100} \approx 0,000\,008$ : on conjecture $\lim\limits_{n \to +\infty} A_n = 0$.
+  **Étape 2 : conjecture pour $c_n$.** $c_n = 8^n$ devient très vite énorme : par exemple $c_{10} = 8^{10} = 1\,073\,741\,824$. On conjecture $\lim\limits_{n \to +\infty} c_n = +\infty$.
 
-  Le résultat est surprenant : il y a de plus en plus de carrés pleins, et pourtant leur aire totale se rapproche de $0$.
+  **Étape 3 : conjecture pour $A_n$.** À la calculatrice, $A_{50} \approx 0{,}003$ et $A_{100} \approx 0{,}000\,008$. On conjecture $\lim\limits_{n \to +\infty} A_n = 0$.
 
-  > **5. Démarche.** « Inférieure à $10\,\%$ de l’aire de départ » se traduit par $A_n < 0,1 \times A_0$, soit $A_n < 0,1$. La suite étant décroissante, il suffit de trouver le premier rang où elle passe sous $0,1$ : elle y reste ensuite.
+  **Conclusion.** Le résultat est surprenant : il y a de plus en plus de carrés pleins, et pourtant leur aire totale se rapproche de $0$. Les carrés rétrécissent plus vite que leur nombre n’augmente.
 
-  À la calculatrice : $A_{19} = \left(\dfrac{8}{9}\right)^{19} \approx 0,107 \geq 0,1$ et $A_{20} = \left(\dfrac{8}{9}\right)^{20} \approx 0,095 < 0,1$.
+  > **5. Démarche.** « Inférieure à $10\,\%$ de l’aire de départ » se traduit par $A_n < 0{,}1 \times A_0$, soit $A_n < 0{,}1$. La suite étant décroissante, il suffit de trouver le premier rang où elle passe sous $0{,}1$ : elle y reste ensuite.
 
-  C’est à l’étape $20$ que l’aire devient inférieure à $10\,\%$ de l’aire de départ.
+  **Étape 1 : traduction.** L’aire de départ est $A_0 = 1$, et $10\,\%$ de cette aire valent $0{,}1$. On cherche le premier entier $n$ tel que $A_n < 0{,}1$.
+
+  **Étape 2 : recherche à la calculatrice.**
+
+  - $A_{19} = \left(\dfrac{8}{9}\right)^{19} \approx 0{,}107$, qui est supérieur à $0{,}1$ ;
+  - $A_{20} = \left(\dfrac{8}{9}\right)^{20} \approx 0{,}095$, qui est inférieur à $0{,}1$.
+
+  Comme la suite $(A_n)$ est décroissante, tous les termes d’avant dépassent $0{,}1$, et tous ceux d’après restent en dessous.
+
+  **Conclusion.** C’est à l’étape $20$ que l’aire devient, pour la première fois, inférieure à $10\,\%$ de l’aire de départ.
 
   > **6. Démarche.** On compte les trous créés à chaque étape, puis on les additionne. La somme obtenue est une somme de puissances de $8$ : on reconnaît la somme des termes d’une suite géométrique.
 
-  En passant de l’étape $k$ à l’étape $k + 1$, on retire un carré central dans **chacun** des $c_k$ carrés pleins : on retire donc $c_k = 8^k$ carrés.
+  **Étape 1 : un passage.** En passant de l’étape $k$ à l’étape $k + 1$, on retire le carré central de **chacun** des carrés pleins de l’étape $k$. Il y en a $c_k = 8^k$, donc on retire $8^k$ carrés.
 
-  À l’issue de l’étape $n$, on a effectué les passages $0 \to 1$, $1 \to 2$, …, $(n - 1) \to n$, c’est-à-dire $n$ passages. Le nombre total de carrés retirés est donc :
+  **Étape 2 : tous les passages.** Pour arriver à l’étape $n$, on effectue les passages $0 \to 1$, $1 \to 2$, …, $(n - 1) \to n$, c’est-à-dire $n$ passages :
 
   $$
-  T_n = 1 + 8 + 8^2 + \cdots + 8^{n-1} = \frac{1 - 8^n}{1 - 8} = \frac{8^n - 1}{7}.
+  T_n = 8^0 + 8^1 + 8^2 + \cdots + 8^{n-1}.
   $$
 
-  On a appliqué la formule $1 + q + \cdots + q^{m} = \dfrac{1 - q^{m+1}}{1 - q}$ avec $q = 8$ et $m = n - 1$. Vérification : $T_1 = 1$ et $T_2 = 9$ (un grand trou, puis $8$ petits).
+  **Étape 3 : somme géométrique.** C’est la somme de $n$ termes d’une suite géométrique de raison $8$ et de premier terme $1$ :
 
-  Enfin $T_4 = \dfrac{8^4 - 1}{7} = \dfrac{4095}{7} = 585$.
+  $$
+  \begin{aligned}
+  T_n &= \frac{1 - 8^n}{1 - 8} \\
+  &= \frac{1 - 8^n}{-7} \\
+  &= \frac{8^n - 1}{7}.
+  \end{aligned}
+  $$
+
+  *Vérification :* $T_1 = \dfrac{7}{7} = 1$ et $T_2 = \dfrac{63}{7} = 9$ (un grand trou, puis $8$ petits).
+
+  **Étape 4 : $n = 4$.**
+
+  $$
+  \begin{aligned}
+  T_4 &= \frac{8^4 - 1}{7} \\
+  &= \frac{4\,095}{7} \\
+  &= 585.
+  \end{aligned}
+  $$
+
+  **Conclusion.** À l’issue de l’étape $n$, on a retiré $\dfrac{8^n - 1}{7}$ carrés ; à l’issue de l’étape $4$, on en a retiré $585$.
 
   > **7. Démarche.** On calcule l’aire d’un trou créé au passage $k \to k + 1$, on multiplie par le nombre de trous, puis on additionne sur tous les passages. On doit retrouver ce qui manque à l’aire de départ, c’est-à-dire $1 - A_n$ : c’est une vérification de cohérence.
 
-  Au passage $k \to k + 1$, on retire $8^k$ carrés de côté $\dfrac{\ell_k}{3} = \left(\dfrac{1}{3}\right)^{k+1}$, donc d’aire $\left(\dfrac{1}{9}\right)^{k+1}$ chacun. L’aire retirée vaut :
+  **Étape 1 : aire d’un trou.** Au passage de l’étape $k$ à l’étape $k + 1$, le côté d’un carré retiré est $\dfrac{\ell_k}{3} = \left(\dfrac{1}{3}\right)^{k+1}$, donc son aire est $\left(\dfrac{1}{9}\right)^{k+1}$.
+
+  **Étape 2 : aire retirée pendant ce passage.** On retire $8^k$ carrés (question 6) :
 
   $$
-  8^k \times \left(\frac{1}{9}\right)^{k+1} = \frac{1}{9} \times \frac{8^k}{9^k} = \frac{1}{9}\left(\frac{8}{9}\right)^k.
+  \begin{aligned}
+  8^k \times \left(\frac{1}{9}\right)^{k+1} &= 8^k \times \frac{1}{9^k} \times \frac{1}{9} \\
+  &= \frac{1}{9} \times \frac{8^k}{9^k} \\
+  &= \frac{1}{9}\left(\frac{8}{9}\right)^k.
+  \end{aligned}
   $$
 
-  L’aire totale retirée à l’issue de l’étape $n$ est la somme de ces aires pour $k$ allant de $0$ à $n - 1$. C’est une somme de $n$ termes d’une suite géométrique de raison $\dfrac{8}{9}$ :
+  **Étape 3 : aire totale retirée.** On additionne ces aires pour $k$ allant de $0$ à $n - 1$, et on met $\dfrac{1}{9}$ en facteur. On obtient une somme de $n$ termes d’une suite géométrique de raison $\dfrac{8}{9}$ :
 
   $$
-  \frac{1}{9}\left(1 + \frac{8}{9} + \cdots + \left(\frac{8}{9}\right)^{n-1}\right) = \frac{1}{9} \times \frac{1 - \left(\frac{8}{9}\right)^n}{1 - \frac{8}{9}} = \frac{1}{9} \times 9\left(1 - \left(\frac{8}{9}\right)^n\right) = 1 - A_n.
+  \begin{aligned}
+  & \frac{1}{9}\left(1 + \frac{8}{9} + \cdots + \left(\frac{8}{9}\right)^{n-1}\right) \\
+  =\ & \frac{1}{9} \times \frac{1 - \left(\frac{8}{9}\right)^n}{1 - \frac{8}{9}} \\
+  =\ & \frac{1}{9} \times \frac{1 - \left(\frac{8}{9}\right)^n}{\frac{1}{9}} \\
+  =\ & 1 - \left(\frac{8}{9}\right)^n \\
+  =\ & 1 - A_n.
+  \end{aligned}
   $$
 
-  On retrouve bien que l’aire retirée est l’aire de départ ($1$ m²) moins l’aire restante $A_n$.
+  **Conclusion.** L’aire totale retirée vaut $1 - A_n$ : c’est bien l’aire de départ ($1$ m²) moins l’aire restante $A_n$.
 
   **À retenir.** Dans un motif géométrique qui se répète, on suit ce qui arrive à un seul élément : « chaque carré en donne $8$ » et « le côté est divisé par $3$ » donnent des suites géométriques. Les totaux sur plusieurs étapes se calculent avec la somme des termes d’une suite géométrique, en comptant bien le nombre de termes.
 ---

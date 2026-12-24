@@ -27,17 +27,29 @@ indices:
     Question 6 : sur un intervalle où $f$ est convexe, la courbe est au-dessus de ses tangentes ; là où elle est concave, en dessous.
 
 correction: |
-  **1.** En $-\infty$ : $x + 1$ tend vers $-\infty$ et $-x$ vers $+\infty$, donc $\mathrm{e}^{-x}$ tend vers $+\infty$. Par produit, $\lim\limits_{x \to -\infty} f(x) = -\infty$.
+  > **1. Démarche.** En $-\infty$, on étudie chaque facteur. En $+\infty$, forme « $\infty \times 0$ » : on développe pour utiliser les croissances comparées.
 
-  En $+\infty$ : $f(x) = x\,\mathrm{e}^{-x} + \mathrm{e}^{-x}$. Par croissances comparées, $\lim\limits_{x \to +\infty} x\,\mathrm{e}^{-x} = 0$, et $\lim\limits_{x \to +\infty} \mathrm{e}^{-x} = 0$. Par somme, $\lim\limits_{x \to +\infty} f(x) = 0$ : l’axe des abscisses, d’équation $y = 0$, est **asymptote horizontale** à $\mathcal{C}$ en $+\infty$.
+  **Étape 1 : en $-\infty$.** $x + 1$ tend vers $-\infty$. Comme $-x$ tend vers $+\infty$, $\mathrm{e}^{-x}$ tend vers $+\infty$. Par produit, $\lim\limits_{x \to -\infty} f(x) = -\infty$.
 
-  **2.** Par produit, avec $u(x) = x + 1$ et $v(x) = \mathrm{e}^{-x}$ :
+  **Étape 2 : en $+\infty$.** $f(x) = x\,\mathrm{e}^{-x} + \mathrm{e}^{-x}$. Par croissances comparées, $x\,\mathrm{e}^{-x} = \dfrac{x}{\mathrm{e}^x}$ tend vers $0$, et $\mathrm{e}^{-x}$ aussi. Par somme, $\lim\limits_{x \to +\infty} f(x) = 0$.
+
+  **Conclusion.** L’axe des abscisses, d’équation $y = 0$, est asymptote horizontale à $\mathcal{C}$ en $+\infty$.
+
+  > **2. Démarche.** On dérive un produit, on factorise par $\mathrm{e}^{-x}$, puis on étudie le signe de $-x$.
+
+  **Étape 1 : dérivée.** Avec $u(x) = x + 1$ et $v(x) = \mathrm{e}^{-x}$, on a $u'(x) = 1$ et $v'(x) = -\mathrm{e}^{-x}$ :
 
   $$
-  f'(x) = 1 \times \mathrm{e}^{-x} + (x + 1) \times \left(-\mathrm{e}^{-x}\right) = \mathrm{e}^{-x}(1 - x - 1) = -x\,\mathrm{e}^{-x}.
+  \begin{aligned}
+  f'(x) &= 1 \times \mathrm{e}^{-x} + (x + 1) \times \left(-\mathrm{e}^{-x}\right) \\
+  &= \mathrm{e}^{-x}(1 - x - 1) \\
+  &= -x\,\mathrm{e}^{-x}.
+  \end{aligned}
   $$
 
-  Comme $\mathrm{e}^{-x} > 0$, $f'(x)$ a le signe de $-x$. De plus $f(0) = 1$.
+  **Étape 2 : signe et maximum.** $\mathrm{e}^{-x} > 0$, donc $f'(x)$ a le signe de $-x$ : positif avant $0$, négatif après. De plus, $f(0) = 1 \times \mathrm{e}^0 = 1$.
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -53,21 +65,54 @@ correction: |
   \end{array}
   $$
 
-  **3.** D’après le tableau, le maximum de $f$ sur $\R$ est $f(0) = 1$. Donc, pour tout réel $x$, $(x + 1)\,\mathrm{e}^{-x} \leq 1$. En multipliant par $\mathrm{e}^x > 0$, on obtient $x + 1 \leq \mathrm{e}^x$.
+  > **3. Démarche.** On traduit le maximum de $f$ par une inégalité, puis on fait disparaître $\mathrm{e}^{-x}$ en multipliant par $\mathrm{e}^x$.
 
-  **4.** On dérive $f'(x) = -x\,\mathrm{e}^{-x}$ comme un produit :
+  **Étape 1 : maximum.** D’après le tableau, pour tout réel $x$, $f(x) \leq 1$, c’est-à-dire $(x + 1)\,\mathrm{e}^{-x} \leq 1$.
+
+  **Étape 2 : multiplication.** $\mathrm{e}^x > 0$ et $\mathrm{e}^{-x} \times \mathrm{e}^x = 1$.
+
+  **Conclusion.** Pour tout réel $x$, $x + 1 \leq \mathrm{e}^x$.
+
+  > **4. Démarche.** On dérive $f'(x) = -x\,\mathrm{e}^{-x}$ comme un produit, puis on étudie le signe de $f''$.
+
+  **Étape 1 : dérivée seconde.**
 
   $$
-  f''(x) = -1 \times \mathrm{e}^{-x} + (-x) \times \left(-\mathrm{e}^{-x}\right) = (x - 1)\,\mathrm{e}^{-x}.
+  \begin{aligned}
+  f''(x) &= -1 \times \mathrm{e}^{-x} + (-x) \times \left(-\mathrm{e}^{-x}\right) \\
+  &= -\mathrm{e}^{-x} + x\,\mathrm{e}^{-x} \\
+  &= (x - 1)\,\mathrm{e}^{-x}.
+  \end{aligned}
   $$
 
-  $f''(x)$ a le signe de $x - 1$ : $f$ est **concave** sur $\interof{-\infty}{1}$ et **convexe** sur $\interfo{1}{+\infty}$. Comme $f''$ s’annule en changeant de signe en $1$ et que $f(1) = 2\,\mathrm{e}^{-1} = \dfrac{2}{\mathrm{e}}$, le point $I\left(1\,;\,\dfrac{2}{\mathrm{e}}\right)$ est un point d’inflexion de $\mathcal{C}$.
+  **Étape 2 : convexité.** $f''(x)$ a le signe de $x - 1$. Donc $f$ est **concave** sur $\interof{-\infty}{1}$ et **convexe** sur $\interfo{1}{+\infty}$.
 
-  **5.** $f'(1) = -\mathrm{e}^{-1} = -\dfrac{1}{\mathrm{e}}$. La tangente en $I$ a pour équation :
+  **Étape 3 : point d’inflexion.** $f''$ s’annule en changeant de signe en $1$, et $f(1) = 2\,\mathrm{e}^{-1} = \dfrac{2}{\mathrm{e}}$.
+
+  **Conclusion.** $\mathcal{C}$ admet un point d’inflexion : $I\left(1\,;\,\dfrac{2}{\mathrm{e}}\right)$.
+
+  > **5. Démarche.** On utilise $y = f'(1)(x - 1) + f(1)$.
+
+  $f'(1) = -1 \times \mathrm{e}^{-1} = -\dfrac{1}{\mathrm{e}}$. Donc :
 
   $$
-  y = -\frac{1}{\mathrm{e}}(x - 1) + \frac{2}{\mathrm{e}} = \frac{-x + 1 + 2}{\mathrm{e}} = \frac{3 - x}{\mathrm{e}}.
+  \begin{aligned}
+  y &= -\frac{1}{\mathrm{e}}(x - 1) + \frac{2}{\mathrm{e}} \\
+  &= \frac{-x + 1 + 2}{\mathrm{e}} \\
+  &= \frac{3 - x}{\mathrm{e}}.
+  \end{aligned}
   $$
 
-  **6.** Sur $\interof{-\infty}{1}$, $f$ est concave : $\mathcal{C}$ est en dessous de $T$. Sur $\interfo{1}{+\infty}$, $f$ est convexe : $\mathcal{C}$ est au-dessus de $T$. En particulier, pour tout $x \geq 1$, $f(x) \geq \dfrac{3 - x}{\mathrm{e}}$, c’est-à-dire $(x + 1)\,\mathrm{e}^{-x} \geq \dfrac{3 - x}{\mathrm{e}}$.
+  > **6. Démarche.** On relie la convexité à la position par rapport à la tangente, puis on écrit cette position sous forme d’inégalité.
+
+  **Étape 1 : position.**
+
+  - Sur $\interof{-\infty}{1}$, $f$ est concave : $\mathcal{C}$ est en dessous de $T$.
+  - Sur $\interfo{1}{+\infty}$, $f$ est convexe : $\mathcal{C}$ est au-dessus de $T$.
+
+  **Étape 2 : inégalité.** Pour $x \geq 1$, « au-dessus » signifie que $f(x)$ est supérieur ou égal à l’ordonnée du point de $T$ de même abscisse.
+
+  **Conclusion.** Pour tout $x \geq 1$, $(x + 1)\,\mathrm{e}^{-x} \geq \dfrac{3 - x}{\mathrm{e}}$.
+
+  **À retenir.** Une étude complète suit toujours le même ordre : limites, dérivée, variations, dérivée seconde, convexité, inflexion, tangente. Chaque inégalité demandée se lit dans l’un de ces résultats.
 ---

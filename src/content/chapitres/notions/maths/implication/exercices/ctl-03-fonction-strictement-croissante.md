@@ -46,33 +46,98 @@ indices:
 correction: |
   > **1. Démarche.** On démontre la contraposée en séparant deux cas.
 
-  La contraposée de « $f(a) < f(b) \Rightarrow a < b$ » est « $a \geq b \Rightarrow f(a) \geq f(b)$ ». Supposons $a \geq b$. Si $a = b$, alors $f(a) = f(b)$. Si $a > b$, c’est-à-dire $b < a$, alors $f(b) < f(a)$ par stricte croissance. Dans les deux cas, $f(a) \geq f(b)$.
+  **Étape 1 : la contraposée.** C’est « $a \geq b \Rightarrow f(a) \geq f(b)$ ».
 
-  Le sens « $a < b \Rightarrow f(a) < f(b)$ » est la définition : on a donc $a < b \iff f(a) < f(b)$.
+  **Étape 2 : démonstration.** On suppose que $a \geq b$ :
+
+  - si $a = b$, alors $f(a) = f(b)$ ;
+  - si $a > b$, c’est-à-dire $b < a$, alors $f(b) < f(a)$, car $f$ est strictement croissante.
+
+  Dans les deux cas, $f(a) \geq f(b)$. La contraposée est vraie, donc $f(a) < f(b) \Rightarrow a < b$.
+
+  **Étape 3 : l’autre sens.** « $a < b \Rightarrow f(a) < f(b)$ » est la définition d’une fonction strictement croissante.
+
+  **Conclusion.** $a < b \iff f(a) < f(b)$.
 
   > **2. Démarche.** Le sens direct est immédiat ; la réciproque se démontre par contraposée.
 
-  Si $a = b$, alors $f(a) = f(b)$. Réciproquement, montrons « $a \neq b \Rightarrow f(a) \neq f(b)$ ». Si $a \neq b$, alors $a < b$ ou $b < a$, donc $f(a) < f(b)$ ou $f(b) < f(a)$ : dans les deux cas, $f(a) \neq f(b)$.
+  **Sens direct.** Si $a = b$, alors $f(a) = f(b)$.
+
+  **Réciproque.** On démontre sa contraposée, « $a \neq b \Rightarrow f(a) \neq f(b)$ ». Si $a \neq b$, il y a deux cas :
+
+  - si $a < b$, alors $f(a) < f(b)$ ;
+  - si $b < a$, alors $f(b) < f(a)$.
+
+  Dans les deux cas, $f(a) \neq f(b)$. La contraposée est vraie, donc la réciproque aussi.
+
+  **Conclusion.** $a = b \iff f(a) = f(b)$.
 
   > **3. Démarche.** « Inférieur ou égal » veut dire « strictement inférieur ou égal » : on combine les questions 1 et 2.
 
-  $a \leq b \iff (a < b \text{ ou } a = b) \iff \big(f(a) < f(b) \text{ ou } f(a) = f(b)\big) \iff f(a) \leq f(b)$.
+  « $a \leq b$ » signifie « $a < b$ ou $a = b$ ». On utilise les questions 1 et 2 :
+
+  $$
+  \begin{aligned}
+  &\ a \leq b \\
+  \iff&\ a < b \text{ ou } a = b \\
+  \iff&\ f(a) < f(b) \text{ ou } f(a) = f(b) \\
+  \iff&\ f(a) \leq f(b).
+  \end{aligned}
+  $$
 
   > **4. Démarche.** Une fonction dont la dérivée est strictement positive sur un intervalle est strictement croissante sur cet intervalle.
 
-  $f'(x) = 3x^2 + 1 \geq 1 > 0$ pour tout réel $x$ : $f$ est strictement croissante sur $\R$.
+  **Étape 1 : dérivée.** $f$ est une fonction polynôme, donc elle est dérivable sur $\R$ : $f'(x) = 3x^2 + 1$.
+
+  **Étape 2 : signe.** Pour tout réel $x$, $3x^2 \geq 0$, donc $f'(x) \geq 1 > 0$.
+
+  **Conclusion.** $f$ est strictement croissante sur $\R$.
 
   > **5. Démarche.** On écrit $10$ comme une image, puis on applique les questions 2 et 3.
 
-  $f(2) = 8 + 2 = 10$. Donc $x^3 + x = 10 \iff f(x) = f(2) \iff x = 2$ : l’unique solution est $2$. De même, $x^3 + x \leq 10 \iff f(x) \leq f(2) \iff x \leq 2$ : l’ensemble des solutions est $\interof{-\infty}{2}$.
+  **Étape 1 : image de $2$.** $f(2) = 2^3 + 2 = 10$.
+
+  **Étape 2 : équation.** On remplace $10$ par $f(2)$, puis on utilise la question 2 :
+
+  $$
+  \begin{aligned}
+  x^3 + x = 10 &\iff f(x) = f(2) \\
+  &\iff x = 2.
+  \end{aligned}
+  $$
+
+  **Étape 3 : inéquation.** On utilise la question 3 :
+
+  $$
+  \begin{aligned}
+  x^3 + x \leq 10 &\iff f(x) \leq f(2) \\
+  &\iff x \leq 2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’équation a une unique solution, $2$. L’ensemble des solutions de l’inéquation est $\interof{-\infty}{2}$.
 
   > **6. Démarche.** On reconnaît $f(x) < f(2x - 1)$, puis on applique la question 1.
 
-  $x^3 + x < (2x - 1)^3 + (2x - 1) \iff f(x) < f(2x - 1) \iff x < 2x - 1 \iff x > 1$. L’ensemble des solutions est $\interoo{1}{+\infty}$.
+  **Étape 1 : reconnaître $f$.** Le membre de gauche est $f(x)$. Le membre de droite est $f(2x - 1)$.
+
+  **Étape 2 : résolution.** On utilise la question 1 :
+
+  $$
+  \begin{aligned}
+  f(x) < f(2x - 1) &\iff x < 2x - 1 \\
+  &\iff -x < -1 \\
+  &\iff x > 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble des solutions est $\interoo{1}{+\infty}$.
 
   > **7. Démarche.** On cherche un contre-exemple parmi les fonctions croissantes non strictement croissantes.
 
-  Non : la fonction constante $g(x) = 0$ est croissante, et $g(0) = g(1)$, alors que $0 \neq 1$.
+  On cherche un contre-exemple. La fonction constante définie par $g(x) = 0$ est croissante, car $a \leq b$ entraîne bien $0 \leq 0$. Or $g(0) = g(1)$, alors que $0 \neq 1$.
+
+  **Conclusion.** Non, l’implication n’est pas toujours vraie pour une fonction croissante. Il faut que la fonction soit **strictement** croissante.
 
   **À retenir.** Une fonction strictement croissante « transporte » les inégalités dans les deux sens : $a < b \iff f(a) < f(b)$. C’est ce qui permet de résoudre $f(x) = k$ ou $f(x) \leq k$ quand on connaît un antécédent de $k$.
 ---

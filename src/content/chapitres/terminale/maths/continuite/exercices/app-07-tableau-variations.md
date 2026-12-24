@@ -31,25 +31,42 @@ indices:
     Attention aux valeurs atteintes en une borne commune à deux intervalles, comme $f(-1) = 4$ ou $f(2) = -1$ : la solution ne compte qu’une fois.
 
 correction: |
-  Sur chacun des intervalles $\interff{-3}{-1}$, $\interff{-1}{2}$ et $\interff{2}{5}$, $f$ est continue et strictement monotone. D’après le corollaire du théorème des valeurs intermédiaires, l’équation $f(x) = k$ y a une unique solution si $k$ est entre les valeurs aux bornes, et aucune sinon. Les valeurs prises sont $\interff{-2}{4}$ sur le premier intervalle, $\interff{-1}{4}$ sur le deuxième et $\interff{-1}{3}$ sur le troisième.
+  > **1. Démarche.** On découpe $\interff{-3}{5}$ en trois intervalles où $f$ est continue et strictement monotone. Sur chacun, l’équation $f(x) = k$ a une unique solution si $k$ est compris entre les valeurs aux bornes, et aucune sinon.
 
-  **1.** $0$ appartient à $\interff{-2}{4}$, à $\interff{-1}{4}$ et à $\interff{-1}{3}$ : une solution dans chaque intervalle. Aucune n’est une borne commune, car $f(-1) = 4$ et $f(2) = -1$ ne valent pas $0$. L’équation $f(x) = 0$ a donc **trois** solutions.
+  **Étape 1 : valeurs prises sur chaque intervalle.** On les lit dans le tableau.
 
-  **2.**
+  | Intervalle | Variations | Valeurs prises |
+  | --- | --- | --- |
+  | $\interff{-3}{-1}$ | croissante | $\interff{-2}{4}$ |
+  | $\interff{-1}{2}$ | décroissante | $\interff{-1}{4}$ |
+  | $\interff{2}{5}$ | croissante | $\interff{-1}{3}$ |
 
-  - $f(x) = 3$ : $3$ est dans les trois ensembles de valeurs, avec une solution dans $\interoo{-3}{-1}$, une dans $\interoo{-1}{2}$ et la solution $x = 5$. Soit **trois** solutions.
-  - $f(x) = 4$ : $4$ n’est atteint qu’en $x = -1$, borne commune aux deux premiers intervalles, et $4 > 3$ n’est pas atteint sur $\interff{2}{5}$. Soit **une** solution.
-  - $f(x) = 5$ : $5$ est plus grand que toutes les valeurs de $f$, le maximum étant $4$. **Aucune** solution.
-  - $f(x) = -2$ : $-2$ n’est atteint qu’en $x = -3$, car $f \geq -1$ sur $\interff{-1}{5}$. Soit **une** solution.
+  **Étape 2 : place de $0$.** $0$ appartient aux trois ensembles de valeurs. D’après le corollaire du théorème des valeurs intermédiaires, il y a une solution dans chaque intervalle.
 
-  **3.** On compte les solutions selon $k$ :
+  **Étape 3 : solutions distinctes.** Les bornes communes sont $-1$ et $2$. Or $f(-1) = 4 \neq 0$ et $f(2) = -1 \neq 0$ : aucune solution n’est comptée deux fois.
 
-  - si $k < -2$ ou $k > 4$ : aucune solution ;
-  - si $-2 \leq k < -1$ : une seule solution, dans $\interff{-3}{-1}$, car les deux autres intervalles ne prennent que des valeurs supérieures ou égales à $-1$ ;
-  - si $k = -1$ : une solution dans $\interoo{-3}{-1}$ et la solution $x = 2$, soit deux solutions ;
-  - si $-1 < k \leq 3$ : trois solutions ;
-  - si $3 < k < 4$ : une solution dans $\interoo{-3}{-1}$ et une dans $\interoo{-1}{2}$, soit deux solutions ;
-  - si $k = 4$ : la seule solution $x = -1$.
+  **Conclusion.** L’équation $f(x) = 0$ a exactement trois solutions.
 
-  L’équation $f(x) = k$ admet exactement une solution si et seulement si $k \in \interfo{-2}{-1}$ ou $k = 4$.
+  > **2. Démarche.** On refait le même travail pour chaque valeur, en faisant attention quand la valeur est atteinte **à une borne** : la solution peut être commune à deux intervalles.
+
+  - **$f(x) = 3$.** $3$ est dans les trois ensembles de valeurs. Il y a une solution dans $\interoo{-3}{-1}$, une dans $\interoo{-1}{2}$, et $x = 5$ car $f(5) = 3$. Donc **trois** solutions.
+  - **$f(x) = 4$.** $4$ est atteint seulement en $x = -1$, borne commune aux deux premiers intervalles. Sur $\interff{2}{5}$, $f$ ne dépasse pas $3$. Donc **une** solution.
+  - **$f(x) = 5$.** Le maximum de $f$ est $4$, et $5 > 4$. Donc **aucune** solution.
+  - **$f(x) = -2$.** $-2$ est atteint en $x = -3$. Sur $\interff{-1}{5}$, $f(x) \geq -1 > -2$. Donc **une** solution.
+
+  > **3. Démarche.** On fait varier $k$ de bas en haut. Le nombre de solutions change aux valeurs « remarquables » du tableau : $-2$, $-1$, $3$ et $4$.
+
+  | Valeur de $k$ | Solutions | Nombre |
+  | --- | --- | --- |
+  | $k < -2$ | aucune | $0$ |
+  | $-2 \leq k < -1$ | une dans $\interff{-3}{-1}$ | $1$ |
+  | $k = -1$ | une dans $\interoo{-3}{-1}$, et $x = 2$ | $2$ |
+  | $-1 < k \leq 3$ | une dans chaque intervalle | $3$ |
+  | $3 < k < 4$ | une dans $\interoo{-3}{-1}$, une dans $\interoo{-1}{2}$ | $2$ |
+  | $k = 4$ | $x = -1$ | $1$ |
+  | $k > 4$ | aucune | $0$ |
+
+  **Conclusion.** L’équation $f(x) = k$ admet exactement une solution si et seulement si $k \in \interfo{-2}{-1}$ ou $k = 4$.
+
+  **À retenir.** On compte les solutions **intervalle par intervalle**, puis on vérifie les bornes communes pour ne rien compter deux fois. Graphiquement, cela revient à déplacer une droite horizontale $y = k$.
 ---

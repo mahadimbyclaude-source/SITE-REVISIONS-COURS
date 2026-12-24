@@ -41,9 +41,29 @@ indices:
 correction: |
   > **1. Démarche.** On résout l’équation du second degré, puis on divise l’égalité $\varphi^2 = \varphi + 1$ par $\varphi$.
 
-  $x^2 = x + 1 \iff x^2 - x - 1 = 0$. Le discriminant vaut $5$ et les racines sont $\dfrac{1 - \sqrt{5}}{2} < 0$ et $\dfrac{1 + \sqrt{5}}{2} = \varphi > 0$ : $\varphi$ est l’unique solution strictement positive.
+  **Étape 1 : équation du second degré.** $x^2 = x + 1 \iff x^2 - x - 1 = 0$. Son discriminant est
 
-  Comme $\varphi^2 = \varphi + 1$ et $\varphi \neq 0$, en divisant par $\varphi$ : $\varphi = 1 + \dfrac{1}{\varphi}$, donc $\dfrac{1}{\varphi} = \varphi - 1$.
+  $$
+  \Delta = (-1)^2 - 4 \times 1 \times (-1) = 5,
+  $$
+
+  donc ses racines sont
+
+  $$
+  \frac{1 - \sqrt{5}}{2} < 0
+  \qquad\text{et}\qquad
+  \frac{1 + \sqrt{5}}{2} = \varphi > 0.
+  $$
+
+  $\varphi$ est l’unique solution strictement positive.
+
+  **Étape 2 : inverse de $\varphi$.** On a $\varphi^2 = \varphi + 1$ et $\varphi \neq 0$. On divise par $\varphi$ :
+
+  $$
+  \varphi = 1 + \frac{1}{\varphi},
+  \qquad\text{donc}\qquad
+  \frac{1}{\varphi} = \varphi - 1.
+  $$
 
   > **2.a. Démarche.** On initialise avec $F_1$ et $F_2$, puis on démontre l’inégalité sur $F_{n+2}$ en additionnant les deux inégalités de l’hypothèse.
 
@@ -52,7 +72,12 @@ correction: |
   **Hérédité.** Soit $n \geq 1$ tel que $F_n \geq \varphi^{n-2}$ et $F_{n+1} \geq \varphi^{n-1}$. La première partie de $P(n + 1)$, $F_{n+1} \geq \varphi^{n-1}$, fait partie de l’hypothèse. Pour la seconde :
 
   $$
-  F_{n+2} = F_{n+1} + F_n \geq \varphi^{n-1} + \varphi^{n-2} = \varphi^{n-2}(\varphi + 1) = \varphi^{n-2} \times \varphi^2 = \varphi^n.
+  \begin{aligned}
+  F_{n+2} &= F_{n+1} + F_n \geq \varphi^{n-1} + \varphi^{n-2} \\
+  &= \varphi^{n-2}(\varphi + 1) \\
+  &= \varphi^{n-2} \times \varphi^2 \\
+  &= \varphi^n.
+  \end{aligned}
   $$
 
   Donc $P(n + 1)$ est vraie.
@@ -76,7 +101,12 @@ correction: |
   Comme $F_{n+1} \geq 1$ :
 
   $$
-  r_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1} + F_n}{F_{n+1}} = 1 + \frac{F_n}{F_{n+1}} = 1 + \frac{1}{r_n}.
+  \begin{aligned}
+  r_{n+1} &= \frac{F_{n+2}}{F_{n+1}} \\
+  &= \frac{F_{n+1} + F_n}{F_{n+1}} \\
+  &= 1 + \frac{F_n}{F_{n+1}} \\
+  &= 1 + \frac{1}{r_n}.
+  \end{aligned}
   $$
 
   > **5. Démarche.** Récurrence en utilisant la décroissance de la fonction inverse.
@@ -89,13 +119,25 @@ correction: |
 
   > **6. Démarche.** On regarde le sens de variation de $f$ et les premiers termes.
 
-  La fonction $f$ est **décroissante** sur $\interoo{0}{+\infty}$ : elle renverse l’ordre. Si $r_n \leq r_{n+1}$, on obtient $f(r_n) \geq f(r_{n+1})$, c’est-à-dire $r_{n+1} \geq r_{n+2}$ : le sens de variation ne se transmet pas d’un rang au suivant. D’ailleurs $r_1 < r_2$, $r_2 > r_3$ et $r_3 < r_4$ : la suite n’est pas monotone, et le théorème de convergence monotone ne s’applique pas.
+  **Étape 1 : $f$ renverse l’ordre.** La fonction $f$ est **décroissante** sur $\interoo{0}{+\infty}$. Si $r_n \leq r_{n+1}$, alors $f(r_n) \geq f(r_{n+1})$, c’est-à-dire $r_{n+1} \geq r_{n+2}$ : le sens de variation ne se transmet pas d’un rang au suivant.
+
+  **Étape 2 : premiers termes.** D’ailleurs $r_1 < r_2$, $r_2 > r_3$ et $r_3 < r_4$ : la suite n’est pas monotone.
+
+  **Conclusion.** Le théorème de convergence monotone ne s’applique pas à la suite $(r_n)$.
 
   > **7. Démarche.** On soustrait $\varphi = 1 + \dfrac{1}{\varphi}$ à $r_{n+1} = 1 + \dfrac{1}{r_n}$ ; l’écart à $\varphi$ est alors multiplié par un facteur que l’on majore.
 
+  **Étape 1 : calculer la différence.**
+
   $$
-  r_{n+1} - \varphi = \left(1 + \frac{1}{r_n}\right) - \left(1 + \frac{1}{\varphi}\right) = \frac{1}{r_n} - \frac{1}{\varphi} = \frac{\varphi - r_n}{\varphi\,r_n}.
+  \begin{aligned}
+  r_{n+1} - \varphi &= \left(1 + \frac{1}{r_n}\right) - \left(1 + \frac{1}{\varphi}\right) \\
+  &= \frac{1}{r_n} - \frac{1}{\varphi} \\
+  &= \frac{\varphi - r_n}{\varphi\,r_n}.
+  \end{aligned}
   $$
+
+  **Étape 2 : distance et signe.**
 
   - En valeur absolue, $\lvert r_{n+1} - \varphi \rvert = \dfrac{\lvert r_n - \varphi \rvert}{\varphi\,r_n} \leq \dfrac{\lvert r_n - \varphi \rvert}{\varphi}$, car $r_n \geq 1$.
   - Comme $\varphi\,r_n > 0$, $r_{n+1} - \varphi$ a le signe de $\varphi - r_n$, c’est-à-dire le signe contraire de $r_n - \varphi$ : les termes sautent d’un côté à l’autre de $\varphi$.
@@ -112,9 +154,25 @@ correction: |
 
   > **9. Démarche.** On cherche le premier rang où $\left(\dfrac{1}{\varphi}\right)^n \leq 10^{-6}$, c’est-à-dire $\varphi^n \geq 10^6$.
 
-  À la calculatrice, $\varphi^{28} \approx 710\,647 < 10^6$ et $\varphi^{29} \approx 1\,149\,851 \geq 10^6$. Comme $\varphi > 1$, la suite $(\varphi^n)$ est croissante : pour tout $n \geq 29$, $\lvert r_n - \varphi \rvert \leq 10^{-6}$. Par exemple, $r_{29} = \dfrac{832\,040}{514\,229}$.
+  **Étape 1 : condition suffisante.** D’après la question 8, il suffit que $\left(\dfrac{1}{\varphi}\right)^n \leq 10^{-6}$, c’est-à-dire $\varphi^n \geq 10^6$.
 
-  En réalité, l’écart est bien plus petit (environ $2 \times 10^{-12}$ pour $n = 29$) : à partir du rang $2$, $r_n \geq \dfrac{3}{2}$, donc le facteur $\dfrac{1}{\varphi\,r_n}$ est inférieur à $\dfrac{2}{3\varphi} \approx 0{,}41$, et pas seulement à $\dfrac{1}{\varphi} \approx 0{,}62$.
+  **Étape 2 : premier rang.** À la calculatrice :
+
+  $$
+  \varphi^{28} \approx 710\,647 < 10^6
+  $$
+
+  et
+
+  $$
+  \varphi^{29} \approx 1\,149\,851 \geq 10^6.
+  $$
+
+  Comme $\varphi > 1$, la suite $(\varphi^n)$ est croissante : la condition est vraie pour tout $n \geq 29$.
+
+  **Conclusion.** Pour tout $n \geq 29$, $\lvert r_n - \varphi \rvert \leq 10^{-6}$. Par exemple, $r_{29} = \dfrac{832\,040}{514\,229}$ convient.
+
+  *Remarque :* en réalité, l’écart est bien plus petit, environ $2 \times 10^{-12}$ pour $n = 29$. En effet, à partir du rang $2$, $r_n \geq \dfrac{3}{2}$, donc le facteur $\dfrac{1}{\varphi\,r_n}$ est inférieur à $\dfrac{2}{3\varphi} \approx 0{,}41$, et pas seulement à $\dfrac{1}{\varphi} \approx 0{,}62$.
 
   **À retenir.** Pour une suite $u_{n+1} = f(u_n)$ avec $f$ **décroissante**, la suite n’est en général pas monotone. On montre alors que l’écart à la limite est multiplié à chaque étape par un nombre $k < 1$ : $\lvert u_{n+1} - \ell \rvert \leq k\lvert u_n - \ell \rvert$, d’où $\lvert u_n - \ell \rvert \leq C k^n$, et on conclut avec les gendarmes. Pour une récurrence qui utilise deux termes, on démontre une propriété portant sur deux termes consécutifs.
 ---

@@ -19,28 +19,61 @@ indices:
     Plus précis : le tableau de signes a trois facteurs ($4x$, $x - 1$, $x + 1$) et donc quatre intervalles.
 
 correction: |
-  **1.** La fonction $f$ est dérivable sur $\R$ et $f'(x) = 4x^3 - 4x = 4x(x^2 - 1)$. On reconnaît une identité remarquable : $x^2 - 1 = (x - 1)(x + 1)$, donc
+  > **1. Démarche.** On dérive terme à terme, avec $(x^4)' = 4x^3$. On factorise ensuite par $4x$, puis on reconnaît une identité remarquable.
+
+  $f$ est dérivable sur $\R$ et
 
   $$
-  f'(x) = 4x(x - 1)(x + 1).
+  \begin{aligned}
+  f'(x) &= 4x^3 - 2 \times 2x \\
+  &= 4x^3 - 4x \\
+  &= 4x(x^2 - 1) \\
+  &= 4x(x - 1)(x + 1).
+  \end{aligned}
   $$
 
-  **2.** Les racines de $f'$ sont $-1$, $0$ et $1$. On étudie le signe de chaque facteur sur les quatre intervalles :
+  > **2. Démarche.** $f'(x)$ est un produit de trois facteurs : on place le signe de chacun dans un tableau, puis on applique la règle des signes, colonne par colonne.
 
-  - pour $x > 1$, les trois facteurs $4x$, $x - 1$ et $x + 1$ sont positifs : $f'(x) > 0$ ;
-  - pour $0 < x < 1$, seul $x - 1$ est négatif : $f'(x) < 0$ ;
-  - pour $-1 < x < 0$, $4x$ et $x - 1$ sont négatifs, $x + 1$ positif : $f'(x) > 0$ ;
-  - pour $x < -1$, les trois facteurs sont négatifs : $f'(x) < 0$.
-
-  On calcule $f(-1) = 1 - 2 = -1$, $f(0) = 0$ et $f(1) = -1$.
+  **Étape 1 : tableau de signes.** Les facteurs s’annulent en $0$, $1$ et $-1$.
 
   $$
-  \begin{array}{c|ccccccccc}
-  x & -\infty & & -1 & & 0 & & 1 & & +\infty \\ \hline
-  f'(x) & & - & 0 & + & 0 & - & 0 & + & \\ \hline
-  f & & \searrow & -1 & \nearrow & 0 & \searrow & -1 & \nearrow &
+  \begin{array}{|c|ccccccccc|}
+  \hline
+  x & -\infty & & -1 & & 0 & & 1 & & +\infty \\
+  \hline
+  4x & & - & | & - & 0 & + & | & + & \\
+  x - 1 & & - & | & - & | & - & 0 & + & \\
+  x + 1 & & - & 0 & + & | & + & | & + & \\
+  \hline
+  f'(x) & & - & 0 & + & 0 & - & 0 & + & \\
+  \hline
   \end{array}
   $$
 
-  **3.** D'après le tableau, $f$ admet un **minimum local** égal à $-1$ en $x = -1$ et en $x = 1$ (c'est même le minimum global de $f$ sur $\R$), et un **maximum local** égal à $0$ en $x = 0$.
+  **Étape 2 : valeurs.** $f(-1) = 1 - 2 = -1$, $f(0) = 0$ et $f(1) = 1 - 2 = -1$.
+
+  **Étape 3 : tableau de variations.**
+
+  $$
+  \begin{array}{|c|ccccccccc|}
+  \hline
+  x & -\infty & & -1 & & 0 & & 1 & & +\infty \\
+  \hline
+  f'(x) & & - & 0 & + & 0 & - & 0 & + & \\
+  \hline
+   & & & & & 0 & & & & \\
+  f & & \searrow & & \nearrow & & \searrow & & \nearrow & \\
+   & & & -1 & & & & -1 & & \\
+  \hline
+  \end{array}
+  $$
+
+  > **3. Démarche.** On repère chaque changement de sens de variation.
+
+  - En $x = -1$ et en $x = 1$ : $f$ passe de décroissante à croissante, donc elle admet un **minimum local** égal à $-1$. C’est même le minimum de $f$ sur $\R$.
+  - En $x = 0$ : $f$ passe de croissante à décroissante, donc elle admet un **maximum local** égal à $0$.
+
+  *Remarque :* le tableau est symétrique, car $f$ est paire : $f(-x) = f(x)$.
+
+  **À retenir.** Avec trois facteurs, un tableau de signes complet évite les erreurs : un produit est négatif quand il y a un nombre **impair** de facteurs négatifs.
 ---

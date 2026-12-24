@@ -28,15 +28,29 @@ indices:
 correction: |
   > **1. Démarche.** On remplace $z$ par $3$ ; un résultat nul indique que $3$ est une racine.
 
-  $P(3) = 27 - 45 + 33 - 15 = 0$.
+  $$
+  \begin{aligned}
+  P(3) &= 3^3 - 5 \times 3^2 + 11 \times 3 - 15 \\
+  &= 27 - 45 + 33 - 15 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $3$ est une racine de $P$.
 
   > **2. Démarche.** Puisque $P(3) = 0$, $P(z)$ se factorise par $z - 3$. On développe et on identifie.
 
+  **Étape 1 : développement.**
+
   $$
-  (z - 3)\left(az^2 + bz + c\right) = az^3 + (b - 3a)z^2 + (c - 3b)z - 3c.
+  \begin{aligned}
+  &\ (z - 3)\left(az^2 + bz + c\right) \\
+  =&\ az^3 + bz^2 + cz - 3az^2 - 3bz - 3c \\
+  =&\ az^3 + (b - 3a)z^2 + (c - 3b)z - 3c.
+  \end{aligned}
   $$
 
-  Par identification, on obtient un système (une équation par puissance de $z$) :
+  **Étape 2 : identification avec $z^3 - 5z^2 + 11z - 15$.**
 
   $$
   \begin{cases} a = 1 \\ b - 3a = -5 \\ c - 3b = 11 \\ -3c = -15 \end{cases}
@@ -44,33 +58,66 @@ correction: |
   \begin{cases} a = 1 \\ b = -2 \\ c - 3b = 11 \\ c = 5 \end{cases}
   $$
 
-  On obtient $a = 1$, $b = -2$, $c = 5$, et la troisième égalité est vérifiée : $5 + 6 = 11$.
+  La troisième équation est bien vérifiée : $5 + 6 = 11$.
 
-  Donc $P(z) = (z - 3)\left(z^2 - 2z + 5\right)$.
+  **Conclusion.** $P(z) = (z - 3)\left(z^2 - 2z + 5\right)$.
 
   > **3. Démarche.** Produit nul : $z = 3$ ou $z^2 - 2z + 5 = 0$, que l’on résout avec le discriminant.
 
-  $\Delta = 4 - 20 = -16 < 0$, d’où les solutions $\dfrac{2 \pm 4\mathrm{i}}{2} = 1 \pm 2\mathrm{i}$.
+  **Étape 1 : produit nul.** $P(z) = 0 \iff z = 3 \ \text{ou}\ z^2 - 2z + 5 = 0$.
 
-  L’équation $P(z) = 0$ a trois solutions : $3$, $z_1 = 1 + 2\mathrm{i}$ et $z_2 = 1 - 2\mathrm{i}$.
+  **Étape 2 : second degré.** $\Delta = (-2)^2 - 4 \times 1 \times 5 = -16 < 0$ et $\sqrt{-\Delta} = 4$. Les solutions sont $\dfrac{2 + 4\mathrm{i}}{2} = 1 + 2\mathrm{i}$ et $\dfrac{2 - 4\mathrm{i}}{2} = 1 - 2\mathrm{i}$.
+
+  **Conclusion.** L’équation $P(z) = 0$ a trois solutions : $3$, $z_1 = 1 + 2\mathrm{i}$ et $z_2 = 1 - 2\mathrm{i}$.
 
   > **4. Démarche.** On applique la définition du module, puis on calcule le produit de deux complexes conjugués.
 
-  $|z_1| = \sqrt{1 + 4} = \sqrt{5}$. Et $z_1 z_2 = (1 + 2\mathrm{i})(1 - 2\mathrm{i}) = 1 - 4\mathrm{i}^2 = 5 = |z_1|^2$.
+  **Étape 1 : module.** $|z_1| = \sqrt{1^2 + 2^2} = \sqrt{5}$, donc $|z_1|^2 = 5$.
+
+  **Étape 2 : produit.**
+
+  $$
+  \begin{aligned}
+  z_1 z_2 &= (1 + 2\mathrm{i})(1 - 2\mathrm{i}) \\
+  &= 1 - 4\mathrm{i}^2 \\
+  &= 5.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On a bien $z_1 z_2 = |z_1|^2$ : c’est la formule $z\,\overline{z} = |z|^2$, car $z_2 = \overline{z_1}$.
 
   > **5. Démarche.** Le conjugué du dénominateur $z_2$ est $z_1$ : on multiplie en haut et en bas par $z_1$, et le dénominateur devient $z_1 z_2 = 5$.
 
+  **Étape 1 : forme algébrique.** On multiplie le numérateur et le dénominateur par $z_1$, conjugué de $z_2$ :
+
   $$
-  Q = \frac{z_1}{z_2} = \frac{z_1^2}{z_1 z_2} = \frac{(1 + 2\mathrm{i})^2}{5} = \frac{1 + 4\mathrm{i} - 4}{5} = -\frac{3}{5} + \frac{4}{5}\mathrm{i}.
+  \begin{aligned}
+  Q &= \frac{z_1^2}{z_2 z_1} \\
+  &= \frac{(1 + 2\mathrm{i})^2}{5} \\
+  &= \frac{1 + 4\mathrm{i} - 4}{5} \\
+  &= -\frac{3}{5} + \frac{4}{5}\mathrm{i}.
+  \end{aligned}
   $$
 
-  Pour le module, on utilise le quotient : $|Q| = \dfrac{|z_1|}{|z_2|} = \dfrac{\sqrt{5}}{\sqrt{5}} = 1$. On le retrouve avec la forme algébrique : $\sqrt{\dfrac{9}{25} + \dfrac{16}{25}} = 1$.
+  **Étape 2 : module.** Le module d’un quotient est le quotient des modules, et $|z_2| = |z_1|$ :
+
+  $$
+  \begin{aligned}
+  |Q| &= \frac{|z_1|}{|z_2|} \\
+  &= \frac{\sqrt{5}}{\sqrt{5}} \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  *Vérification :* $\sqrt{\dfrac{9}{25} + \dfrac{16}{25}} = \sqrt{1} = 1$.
 
   > **6. Démarche.** La somme d’un nombre et de son conjugué est le double de sa partie réelle, donc un réel.
 
-  $Q + \overline{Q} = 2\operatorname{Re}(Q) = 2 \times \left(-\dfrac{3}{5}\right) = -\dfrac{6}{5}$.
+  **Étape 1 : justification.** Pour tout complexe, $Q + \overline{Q} = 2\operatorname{Re}(Q)$ : c’est un réel.
 
-  Conclusion : $P(z) = (z - 3)\left(z^2 - 2z + 5\right)$, les solutions de $P(z) = 0$ sont $3$ et $1 \pm 2\mathrm{i}$, et $Q = -\dfrac{3}{5} + \dfrac{4}{5}\mathrm{i}$ est de module $1$ avec $Q + \overline{Q} = -\dfrac{6}{5}$.
+  **Étape 2 : valeur.** $\operatorname{Re}(Q) = -\dfrac{3}{5}$ d’après la question 5.
+
+  **Conclusion.** $Q + \overline{Q} = 2 \times \left(-\dfrac{3}{5}\right) = -\dfrac{6}{5}$.
 
   **À retenir.** Racine évidente, factorisation par identification, puis discriminant : c’est le schéma classique pour le degré $3$. Le quotient de deux complexes conjugués non nuls a toujours un module égal à $1$, puisque $|z_2| = \left|\overline{z_1}\right| = |z_1|$.
 ---

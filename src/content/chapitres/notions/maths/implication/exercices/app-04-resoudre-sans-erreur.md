@@ -23,25 +23,58 @@ indices:
 correction: |
   > **1. Démarche.** On repère l’étape où l’on a élevé au carré : elle ne marche que dans un sens.
 
-  La première étape est fausse : on a seulement $\sqrt{x + 6} = x \Rightarrow x + 6 = x^2$, et non une équivalence. On vérifie les deux valeurs : $\sqrt{3 + 6} = 3$ convient, mais $\sqrt{-2 + 6} = 2 \neq -2$. Correctement :
+  **Étape 1 : trouver l’erreur.** C’est la première étape. Si $\sqrt{x + 6} = x$, alors $x + 6 = x^2$. Mais la réciproque est fausse : si $x + 6 = x^2$, on sait seulement que $\sqrt{x + 6} = |x|$. On a donc écrit $\iff$ au lieu de $\Rightarrow$.
+
+  **Étape 2 : résolution correcte.** Une racine carrée est positive : on ajoute la condition $x \geq 0$.
 
   $$
-  \sqrt{x + 6} = x \iff \big(x \geq 0 \text{ et } x + 6 = x^2\big) \iff \big(x \geq 0 \text{ et } (x = 3 \text{ ou } x = -2)\big) \iff x = 3.
+  \begin{aligned}
+  &\ \sqrt{x + 6} = x \\
+  \iff&\ x \geq 0 \text{ et } x + 6 = x^2 \\
+  \iff&\ x \geq 0 \text{ et } x^2 - x - 6 = 0 \\
+  \iff&\ x \geq 0 \text{ et } (x = 3 \text{ ou } x = -2) \\
+  \iff&\ x = 3.
+  \end{aligned}
   $$
 
-  L’ensemble des solutions est $\{3\}$.
+  **Conclusion.** L’ensemble des solutions est $\{3\}$.
+
+  *Vérification :* $\sqrt{3 + 6} = 3$, mais $\sqrt{-2 + 6} = 2 \neq -2$.
 
   > **2. Démarche.** On ne peut diviser par $x$ que si $x \neq 0$ : on factorise plutôt.
 
-  Il a perdu $x = 0$ : la division par $x$ suppose $x \neq 0$. Correctement : $x^2 = 5x \iff x(x - 5) = 0 \iff (x = 0 \text{ ou } x = 5)$.
+  **Étape 1 : la solution perdue.** C’est $x = 0$, car $0^2 = 5 \times 0$. On ne peut diviser par $x$ que si $x \neq 0$ : en divisant, l’élève a exclu cette valeur sans le dire.
+
+  **Étape 2 : résolution correcte.** On met tout dans le même membre, puis on factorise :
+
+  $$
+  \begin{aligned}
+  x^2 = 5x &\iff x^2 - 5x = 0 \\
+  &\iff x(x - 5) = 0 \\
+  &\iff x = 0 \text{ ou } x = 5.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble des solutions est $\{0\,;\,5\}$.
 
   > **3. Démarche.** On factorise la différence de deux carrés, puis on applique la règle du produit nul.
 
+  **Étape 1 : factorisation.** On utilise $A^2 - B^2 = (A - B)(A + B)$, avec $A = x - 1$ et $B = 2x + 1$ :
+
   $$
-  (x - 1)^2 = (2x + 1)^2 \iff (x - 1)^2 - (2x + 1)^2 = 0 \iff (x - 1 - 2x - 1)(x - 1 + 2x + 1) = 0 \iff (-x - 2) \times 3x = 0.
+  \begin{aligned}
+  &\ (x - 1)^2 = (2x + 1)^2 \\
+  \iff&\ (x - 1)^2 - (2x + 1)^2 = 0 \\
+  \iff&\ (x - 1 - 2x - 1)(x - 1 + 2x + 1) = 0 \\
+  \iff&\ (-x - 2) \times 3x = 0 \\
+  \iff&\ -x - 2 = 0 \text{ ou } 3x = 0 \\
+  \iff&\ x = -2 \text{ ou } x = 0.
+  \end{aligned}
   $$
 
-  Donc $x = -2$ ou $x = 0$. Vérification : $(-3)^2 = 9 = (-3)^2$ et $(-1)^2 = 1 = 1^2$.
+  **Conclusion.** L’ensemble des solutions est $\{-2\,;\,0\}$.
+
+  *Vérification :* pour $x = -2$, $(-3)^2 = 9$ des deux côtés ; pour $x = 0$, $(-1)^2 = 1$ et $1^2 = 1$.
 
   **À retenir.** Chaque « $\iff$ » d’une résolution doit marcher dans les deux sens. Après une étape qui n’est qu’une implication, on vérifie les solutions dans l’équation de départ.
 ---

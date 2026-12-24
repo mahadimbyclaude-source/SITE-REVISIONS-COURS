@@ -46,21 +46,79 @@ indices:
 correction: |
   > **1. Démarche.** Pour chaque élément, on compte ses atomes à gauche et à droite de la flèche ; on écrit qu’ils sont en même nombre.
 
-  Carbone : $3a$ à gauche, $c$ à droite. Hydrogène : $8a$ à gauche, $2d$ à droite. Oxygène : $2b$ à gauche, $2c + d$ à droite. D’où le système.
+  On compte les atomes de chaque élément de part et d’autre de la flèche :
+
+  | Élément | À gauche | À droite |
+  | --- | --- | --- |
+  | Carbone | $3a$ | $c$ |
+  | Hydrogène | $8a$ | $2d$ |
+  | Oxygène | $2b$ | $2c + d$ |
+
+  **Conclusion.** Les nombres d’atomes doivent être égaux :
+
+  $$
+  \begin{cases} 3a = c \\ 8a = 2d \\ 2b = 2c + d \end{cases}
+  $$
 
   > **2. Démarche.** Trois équations pour quatre inconnues : on exprime trois inconnues en fonction de la quatrième.
 
-  Le système n’a pas une unique solution : si $(a\,;\,b\,;\,c\,;\,d)$ est solution, $(2a\,;\,2b\,;\,2c\,;\,2d)$ aussi. On a $c = 3a$, $d = 4a$, puis $2b = 6a + 4a$, donc $b = 5a$.
+  **Étape 1 : nombre de solutions.** Si $(a\,;\,b\,;\,c\,;\,d)$ est solution, alors $(2a\,;\,2b\,;\,2c\,;\,2d)$ l’est aussi : le système n’a pas une unique solution.
+
+  **Étape 2 : tout exprimer en fonction de $a$.**
+
+  $$
+  \begin{aligned}
+  & \begin{cases} 3a = c \\ 8a = 2d \\ 2b = 2c + d \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 3a \\ d = 4a \\ 2b = 6a + 4a \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 3a \\ d = 4a \\ b = 5a \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** $b = 5a$, $c = 3a$ et $d = 4a$.
 
   > **3. Démarche.** On choisit la plus petite valeur de $a$ qui rend tous les nombres entiers.
 
-  Avec $a = 1$ : $b = 5$, $c = 3$, $d = 4$. L’équation équilibrée est $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$.
+  La plus petite valeur possible est $a = 1$. On obtient $b = 5$, $c = 3$ et $d = 4$, qui sont bien des entiers.
+
+  **Conclusion.** L’équation équilibrée est :
+
+  $$
+  \mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}.
+  $$
+
+  *Vérification :* il y a $3$ carbones, $8$ hydrogènes et $10$ oxygènes de chaque côté.
 
   > **4. Démarche.** Même méthode ; attention, l’éthanol contient un atome d’oxygène.
 
-  Carbone : $2a = c$. Hydrogène : $6a = 2d$. Oxygène : $a + 2b = 2c + d$. Donc $c = 2a$, $d = 3a$, et $2b = 4a + 3a - a = 6a$, soit $b = 3a$. Avec $a = 1$ : $\mathrm{C_2H_6O} + 3\,\mathrm{O_2} \to 2\,\mathrm{CO_2} + 3\,\mathrm{H_2O}$.
+  **Étape 1 : système.** On n’oublie pas l’atome d’oxygène de l’éthanol :
+
+  | Élément | À gauche | À droite |
+  | --- | --- | --- |
+  | Carbone | $2a$ | $c$ |
+  | Hydrogène | $6a$ | $2d$ |
+  | Oxygène | $a + 2b$ | $2c + d$ |
+
+  **Étape 2 : résolution.**
+
+  $$
+  \begin{aligned}
+  & \begin{cases} 2a = c \\ 6a = 2d \\ a + 2b = 2c + d \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 2a \\ d = 3a \\ 2b = 4a + 3a - a \end{cases} \\[6pt]
+  \iff\ & \begin{cases} c = 2a \\ d = 3a \\ b = 3a \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** Avec $a = 1$, on obtient :
+
+  $$
+  \mathrm{C_2H_6O} + 3\,\mathrm{O_2} \to 2\,\mathrm{CO_2} + 3\,\mathrm{H_2O}.
+  $$
+
+  *Vérification :* il y a $2$ carbones, $6$ hydrogènes et $7$ oxygènes de chaque côté.
 
   > **5. Démarche.** On compte chaque élément de part et d’autre.
+
+  Dans $\mathrm{Cu(NO_3)_2}$, il y a $1$ cuivre, $2$ azotes et $6$ oxygènes :
 
   $$
   \begin{cases} a = c & (\mathrm{Cu}) \\ b = 2e & (\mathrm{H}) \\ b = 2c + d & (\mathrm{N}) \\ 3b = 6c + d + e & (\mathrm{O}) \end{cases}
@@ -68,17 +126,43 @@ correction: |
 
   > **6. Démarche.** On exprime $d$ et $e$ en fonction de $b$ et $c$ grâce aux équations de l’azote et de l’hydrogène, puis on remplace dans celle de l’oxygène.
 
-  $d = b - 2c$ et $e = \dfrac{b}{2}$. L’équation de l’oxygène devient $3b = 6c + b - 2c + \dfrac{b}{2}$, soit $\dfrac{3b}{2} = 4c$, donc $b = \dfrac{8c}{3}$. Alors $a = c$, $d = \dfrac{8c}{3} - 2c = \dfrac{2c}{3}$ et $e = \dfrac{4c}{3}$.
+  **Étape 1 : $d$ et $e$ en fonction de $b$ et $c$.** L’azote donne $d = b - 2c$, et l’hydrogène donne $e = \dfrac{b}{2}$.
+
+  **Étape 2 : remplacement dans l’équation de l’oxygène.**
+
+  $$
+  \begin{aligned}
+  3b &= 6c + (b - 2c) + \frac{b}{2} \\
+  3b - b - \frac{b}{2} &= 4c \\
+  \frac{3b}{2} &= 4c \\
+  b &= \frac{8c}{3}
+  \end{aligned}
+  $$
+
+  **Étape 3 : les autres nombres.**
+
+  $$
+  \begin{aligned}
+  d &= \frac{8c}{3} - 2c = \frac{2c}{3} \\
+  e &= \frac{1}{2} \times \frac{8c}{3} = \frac{4c}{3}
+  \end{aligned}
+  $$
+
+  **Conclusion.** $a = c$, $b = \dfrac{8c}{3}$, $d = \dfrac{2c}{3}$ et $e = \dfrac{4c}{3}$.
 
   > **7. Démarche.** On choisit $c$ pour que tous les nombres soient des entiers, le plus petits possible.
 
-  Il faut que $c$ soit un multiple de $3$ : avec $c = 3$, on obtient $a = 3$, $b = 8$, $d = 2$, $e = 4$. L’équation équilibrée est
+  **Étape 1 : choix de $c$.** Pour que $b$, $d$ et $e$ soient entiers, $c$ doit être un multiple de $3$. La plus petite valeur est $c = 3$.
+
+  **Étape 2 : calcul.** $a = 3$, $b = 8$, $d = 2$ et $e = 4$.
+
+  **Conclusion.** L’équation équilibrée est :
 
   $$
   3\,\mathrm{Cu} + 8\,\mathrm{HNO_3} \to 3\,\mathrm{Cu(NO_3)_2} + 2\,\mathrm{NO} + 4\,\mathrm{H_2O}.
   $$
 
-  Vérification : $3$ cuivres, $8$ hydrogènes, $8$ azotes ($6 + 2$) et $24$ oxygènes ($18 + 2 + 4$) de chaque côté.
+  *Vérification :* de chaque côté, il y a $3$ cuivres, $8$ hydrogènes, $8$ azotes ($6 + 2$) et $24$ oxygènes ($18 + 2 + 4$).
 
   **À retenir.** Un système avec plus d’inconnues que d’équations a en général une infinité de solutions. On exprime les inconnues en fonction de l’une d’elles, puis une condition supplémentaire (ici : des entiers les plus petits possible) fixe la solution.
 ---

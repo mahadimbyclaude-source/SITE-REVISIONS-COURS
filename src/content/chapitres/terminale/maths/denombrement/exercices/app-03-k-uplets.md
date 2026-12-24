@@ -24,17 +24,37 @@ indices:
 correction: |
   > **Démarche générale.** Dans chaque question, un résultat est une liste ordonnée d’éléments pris dans un même ensemble, avec répétitions possibles : c’est un $k$-uplet, et il y en a $n^k$.
 
-  **1.a.** Un remplissage est un $10$-uplet de l’ensemble des $4$ réponses : $4^{10} = 1\,048\,576$ façons.
+  **1.a.** Un remplissage est la liste des réponses aux $10$ questions, dans l’ordre : c’est un $10$-uplet d’éléments d’un ensemble à $4$ réponses. Il y en a :
 
-  **1.b.** Une seule de ces façons est entièrement juste, et elles sont toutes équiprobables : la probabilité est $\dfrac{1}{4^{10}} \approx 9,5 \times 10^{-7}$, moins d’une chance sur un million.
+  $$
+  4^{10} = 1\,048\,576.
+  $$
 
-  **2.** Un octet est un $8$-uplet de $\{0\,;\,1\}$ : $2^8 = 256$ octets.
+  **Conclusion.** Il existe $1\,048\,576$ façons de remplir le questionnaire.
 
-  **3.a.** Les dés sont distinguables : un résultat est un triplet (rouge, vert, bleu) de valeurs entre $1$ et $6$, soit $6^3 = 216$ résultats.
+  **1.b.** L’élève répond au hasard : les $4^{10}$ remplissages sont équiprobables. Un seul est entièrement juste, donc :
 
-  **3.b.** Sans $6$, chaque dé a $5$ valeurs possibles : $5^3 = 125$ résultats. Donc $216 - 125 = 91$ résultats comportent au moins un $6$.
+  $$
+  p = \frac{1}{4^{10}} \approx 9{,}5 \times 10^{-7}.
+  $$
 
-  **4.** Il reste $9$ chiffres possibles à chaque position : $9^4 = 6\,561$ codes.
+  **Conclusion.** Il a moins d’une chance sur un million d’avoir tout juste.
+
+  **2.** Un octet est une liste de $8$ chiffres, chacun égal à $0$ ou $1$ : c’est un $8$-uplet de l’ensemble $\{0\,;\,1\}$, qui a $2$ éléments. On calcule $2^8 = 256$.
+
+  **Conclusion.** Il existe $256$ octets différents.
+
+  **3.a.** Les dés sont de couleurs différentes : on peut les distinguer. Un résultat est un triplet (rouge, vert, bleu) de nombres entre $1$ et $6$. Il y en a $6^3 = 216$.
+
+  **3.b.** **Étape 1 : aucun $6$.** Chaque dé a $5$ valeurs possibles : $5^3 = 125$ résultats.
+
+  **Étape 2 : au moins un $6$.** C’est le contraire de « aucun $6$ » : $216 - 125 = 91$ résultats.
+
+  **Conclusion.** $125$ résultats ne comportent aucun $6$, et $91$ en comportent au moins un.
+
+  **4.** Il reste $9$ chiffres possibles (de $1$ à $9$) à chacune des $4$ positions : c’est un $4$-uplet d’un ensemble à $9$ éléments. On calcule $9^4 = 6\,561$.
+
+  **Conclusion.** $6\,561$ codes ne contiennent pas le chiffre $0$.
 
   **À retenir.** Une liste de $k$ éléments, où l’ordre compte et où chaque élément peut être choisi plusieurs fois parmi $n$ possibilités, est un $k$-uplet : il y en a $n^k$. Le complémentaire simplifie souvent les « au moins un ».
 ---

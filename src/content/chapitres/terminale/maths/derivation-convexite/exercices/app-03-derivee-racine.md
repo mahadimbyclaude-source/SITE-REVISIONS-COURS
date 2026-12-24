@@ -21,27 +21,78 @@ indices:
     Pour $h$, c’est un produit : $(uv)' = u'v + uv'$ avec $u(x) = x$ et $v(x) = \sqrt{4 - x}$. Réduis ensuite au même dénominateur $2\sqrt{4 - x}$.
 
 correction: |
-  **1.** Avec $u(x) = 3x + 6 > 0$ sur $\interoo{-2}{+\infty}$ et $u'(x) = 3$ : $f'(x) = \dfrac{3}{2\sqrt{3x + 6}}$.
+  > **1. Démarche.** On utilise $\left(\sqrt{u}\right)' = \dfrac{u'}{2\sqrt{u}}$, valable quand $u > 0$.
 
-  **2.a.** $(x + 1)^2 + 4 = x^2 + 2x + 1 + 4 = x^2 + 2x + 5$. Un carré est positif, donc $x^2 + 2x + 5 \geq 4 > 0$ pour tout réel $x$. La fonction $u : x \mapsto x^2 + 2x + 5$ est dérivable et strictement positive sur $\R$, donc $g = \sqrt{u}$ est définie et dérivable sur $\R$.
+  **Étape 1 : fonction $u$.** $u(x) = 3x + 6$ et $u'(x) = 3$. Pour $x > -2$, $3x + 6 > 0$.
 
-  **2.b.** $g'(x) = \dfrac{2x + 2}{2\sqrt{x^2 + 2x + 5}} = \dfrac{x + 1}{\sqrt{x^2 + 2x + 5}}$. Le dénominateur est strictement positif, donc $g'(x)$ a le signe de $x + 1$ : $g$ est décroissante sur $\interof{-\infty}{-1}$ et croissante sur $\interfo{-1}{+\infty}$. Son minimum est $g(-1) = \sqrt{1 - 2 + 5} = \sqrt{4} = 2$.
-
-  **3.a.** Pour $x < 4$, avec $u(x) = x$ et $v(x) = \sqrt{4 - x}$, on a $u'(x) = 1$ et $v'(x) = \dfrac{-1}{2\sqrt{4 - x}}$. Donc :
+  **Étape 2 : dérivée.**
 
   $$
-  h'(x) = \sqrt{4 - x} - \frac{x}{2\sqrt{4 - x}} = \frac{2(4 - x) - x}{2\sqrt{4 - x}} = \frac{8 - 3x}{2\sqrt{4 - x}}.
+  f'(x) = \frac{3}{2\sqrt{3x + 6}}.
   $$
 
-  **3.b.** Le dénominateur est strictement positif, donc $h'(x)$ a le signe de $8 - 3x$ : positif pour $x < \dfrac{8}{3}$, négatif pour $\dfrac{8}{3} < x < 4$.
+  > **2.a. Démarche.** La forme $(x + 1)^2 + 4$ montre que l’expression sous la racine est toujours strictement positive.
 
-  En $-\infty$, $x$ tend vers $-\infty$ et $\sqrt{4 - x}$ vers $+\infty$, donc par produit $\lim\limits_{x \to -\infty} h(x) = -\infty$. Le maximum vaut :
+  **Étape 1 : vérification.** $(x + 1)^2 + 4 = x^2 + 2x + 1 + 4 = x^2 + 2x + 5$.
+
+  **Étape 2 : signe.** $(x + 1)^2 \geq 0$, donc $x^2 + 2x + 5 \geq 4 > 0$ pour tout réel $x$.
+
+  **Conclusion.** La fonction $u : x \mapsto x^2 + 2x + 5$ est dérivable et strictement positive sur $\R$, donc $g = \sqrt{u}$ est définie et dérivable sur $\R$.
+
+  > **2.b. Démarche.** On dérive avec la même formule, puis on étudie le signe : le dénominateur est positif, seul le numérateur compte.
+
+  **Étape 1 : dérivée.** $u'(x) = 2x + 2 = 2(x + 1)$ :
 
   $$
-  h\left(\frac{8}{3}\right) = \frac{8}{3}\sqrt{\frac{4}{3}} = \frac{8}{3} \times \frac{2}{\sqrt{3}} = \frac{16}{3\sqrt{3}} = \frac{16\sqrt{3}}{9} \approx 3,08.
+  \begin{aligned}
+  g'(x) &= \frac{2(x + 1)}{2\sqrt{x^2 + 2x + 5}} \\
+  &= \frac{x + 1}{\sqrt{x^2 + 2x + 5}}.
+  \end{aligned}
   $$
 
-  Enfin $h(4) = 4 \times 0 = 0$.
+  **Étape 2 : variations.** $g'(x)$ a le signe de $x + 1$ : négatif si $x < -1$, positif si $x > -1$.
+
+  **Conclusion.** $g$ est décroissante sur $\interof{-\infty}{-1}$ et croissante sur $\interfo{-1}{+\infty}$. Son minimum est $g(-1) = \sqrt{0 + 4} = 2$.
+
+  > **3.a. Démarche.** $h$ est un produit $u \times v$, où $v$ est une racine carrée composée. On dérive, puis on réduit au même dénominateur.
+
+  **Étape 1 : fonctions et dérivées.**
+
+  $$
+  \begin{aligned}
+  u(x) &= x, & u'(x) &= 1 \\
+  v(x) &= \sqrt{4 - x}, & v'(x) &= \frac{-1}{2\sqrt{4 - x}}
+  \end{aligned}
+  $$
+
+  **Étape 2 : calcul.** Pour tout $x < 4$ :
+
+  $$
+  \begin{aligned}
+  h'(x) &= \sqrt{4 - x} - \frac{x}{2\sqrt{4 - x}} \\
+  &= \frac{2(4 - x)}{2\sqrt{4 - x}} - \frac{x}{2\sqrt{4 - x}} \\
+  &= \frac{8 - 2x - x}{2\sqrt{4 - x}} \\
+  &= \frac{8 - 3x}{2\sqrt{4 - x}}.
+  \end{aligned}
+  $$
+
+  > **3.b. Démarche.** On étudie le signe de $8 - 3x$, puis on calcule la limite en $-\infty$, le maximum et $h(4)$.
+
+  **Étape 1 : signe.** Le dénominateur est strictement positif. $8 - 3x > 0 \iff x < \dfrac{8}{3}$.
+
+  **Étape 2 : limite.** En $-\infty$, $x$ tend vers $-\infty$ et $\sqrt{4 - x}$ vers $+\infty$. Par produit, $h(x)$ tend vers $-\infty$.
+
+  **Étape 3 : maximum.** $4 - \dfrac{8}{3} = \dfrac{4}{3}$, donc :
+
+  $$
+  \begin{aligned}
+  h\left(\frac{8}{3}\right) &= \frac{8}{3}\sqrt{\frac{4}{3}} \\
+  &= \frac{8}{3} \times \frac{2}{\sqrt{3}} = \frac{16}{3\sqrt{3}} \\
+  &= \frac{16\sqrt{3}}{9} \approx 3{,}08.
+  \end{aligned}
+  $$
+
+  Pour la dernière ligne, on a multiplié le numérateur et le dénominateur par $\sqrt{3}$. Enfin, $h(4) = 4 \times \sqrt{0} = 0$.
 
   $$
   \begin{array}{|c|ccccc|}
@@ -56,4 +107,8 @@ correction: |
   \hline
   \end{array}
   $$
+
+  **Conclusion.** $h$ est croissante sur $\interof{-\infty}{\frac{8}{3}}$, décroissante sur $\interff{\frac{8}{3}}{4}$, et son maximum est $\dfrac{16\sqrt{3}}{9}$.
+
+  **À retenir.** Dans $\dfrac{u'}{2\sqrt{u}}$, le $2$ est au dénominateur : il se simplifie souvent avec un $2$ de $u'$. La formule demande $u > 0$, pas seulement $u \geq 0$.
 ---

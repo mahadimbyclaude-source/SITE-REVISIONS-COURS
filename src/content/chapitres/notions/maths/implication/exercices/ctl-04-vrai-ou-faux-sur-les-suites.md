@@ -30,35 +30,91 @@ indices:
 correction: |
   > **1. Démarche.** On cherche une suite croissante qui reste sous une valeur fixe.
 
-  Fausse : $u_n = -\dfrac{1}{n + 1}$ est croissante (car $\dfrac{1}{n + 1}$ diminue quand $n$ augmente) et majorée par $0$.
+  **Contre-exemple.** On considère $u_n = -\dfrac{1}{n + 1}$.
+
+  - Elle est croissante : quand $n$ augmente, $\dfrac{1}{n + 1}$ diminue, donc $-\dfrac{1}{n + 1}$ augmente.
+  - Elle est majorée par $0$, car $-\dfrac{1}{n + 1} < 0$ pour tout $n$.
+
+  **Conclusion.** L’implication est fausse.
 
   > **2. Démarche.** On cherche une suite qui monte de plus en plus haut, mais pas toujours.
 
-  Fausse : $u_n = (-1)^n n$ vaut $0$, $-1$, $2$, $-3$, $4$, … Elle n’est pas majorée (ses termes d’indice pair $u_{2k} = 2k$ dépassent tout réel), et elle n’est pas croissante, car $u_1 = -1 < 0 = u_0$.
+  **Contre-exemple.** On considère $u_n = (-1)^n n$. Ses premiers termes sont $0$, $-1$, $2$, $-3$, $4$.
+
+  - Elle n’est pas majorée : $u_{2k} = 2k$, et ces termes dépassent n’importe quel réel.
+  - Elle n’est pas croissante : $u_1 = -1 < 0 = u_0$.
+
+  **Conclusion.** L’implication est fausse.
 
   > **3. Démarche.** On enchaîne les inégalités de proche en proche.
 
-  Vraie. Si $(u_n)$ est croissante, alors $u_0 \leq u_1 \leq u_2 \leq \cdots \leq u_n$ pour tout $n$ : chaque terme est supérieur ou égal à $u_0$. (En Terminale, on le démontre par récurrence.)
+  On suppose que $(u_n)$ est croissante. Chaque terme est inférieur ou égal au suivant. Pour tout entier naturel $n$ :
+
+  $$
+  u_0 \leq u_1 \leq u_2 \leq \cdots \leq u_n.
+  $$
+
+  Donc $u_n \geq u_0$ pour tout $n$.
+
+  **Conclusion.** L’implication est vraie : une suite croissante est minorée par son premier terme.
+
+  *Remarque :* en Terminale, on rédige cette démonstration par récurrence.
 
   > **4. Démarche.** On montre $\forall M \in \R,\ \exists n \in \N,\ u_n > M$.
 
-  Vraie. On a $u_n = u_0 + nr$. Soit $M \in \R$, et $n$ un entier tel que $n > \dfrac{M - u_0}{r}$. Comme $r > 0$, $nr > M - u_0$, donc $u_n > M$. La suite n’est pas majorée.
+  **Étape 1 : ce qu’il faut montrer.** $\forall M \in \R,\ \exists n \in \N,\ u_n > M$.
+
+  **Étape 2 : recherche de $n$.** La suite est arithmétique : $u_n = u_0 + nr$. Comme $r > 0$ :
+
+  $$
+  \begin{aligned}
+  u_n > M &\iff nr > M - u_0 \\
+  &\iff n > \frac{M - u_0}{r}.
+  \end{aligned}
+  $$
+
+  Il existe un entier naturel strictement supérieur à $\dfrac{M - u_0}{r}$ : pour cet entier, $u_n > M$.
+
+  **Conclusion.** Aucun réel $M$ ne majore la suite : l’implication est vraie.
 
   > **5. Démarche.** On additionne les inégalités.
 
-  Vraie. Soit $n \in \N$ : $u_{n+1} \geq u_n$ et $v_{n+1} \geq v_n$, donc $u_{n+1} + v_{n+1} \geq u_n + v_n$.
+  On suppose que $(u_n)$ et $(v_n)$ sont croissantes. Soit $n$ un entier naturel. Alors $u_{n+1} \geq u_n$ et $v_{n+1} \geq v_n$. On additionne ces deux inégalités :
+
+  $$
+  u_{n+1} + v_{n+1} \geq u_n + v_n.
+  $$
+
+  **Conclusion.** La suite $(u_n + v_n)$ est croissante : l’implication est vraie.
 
   > **6. Démarche.** Multiplier des inégalités entre nombres négatifs ne marche pas : on cherche un contre-exemple de ce côté.
 
-  Fausse : avec $u_n = v_n = n - 5$, croissantes, le produit $(n - 5)^2$ vaut $25$ pour $n = 0$ et $16$ pour $n = 1$ : il n’est pas croissant.
+  **Contre-exemple.** On considère $u_n = v_n = n - 5$. Ces suites sont arithmétiques de raison $1 > 0$, donc croissantes. Leur produit est $(n - 5)^2$ :
+
+  - pour $n = 0$, il est égal à $25$ ;
+  - pour $n = 1$, il est égal à $16$.
+
+  Il diminue entre ces deux rangs : la suite $(u_n v_n)$ n’est pas croissante.
+
+  **Conclusion.** L’implication est fausse.
+
+  *Remarque :* on ne peut pas multiplier des inégalités membre à membre quand les nombres sont négatifs.
 
   > **7. Démarche.** On échange hypothèse et conclusion, puis on cherche un contre-exemple.
 
-  Réciproque : « si $(u_n v_n)$ est croissante, alors $(u_n)$ et $(v_n)$ sont croissantes ». Fausse : avec $u_n = v_n = -n$, le produit $n^2$ est croissant, mais $(u_n)$ est décroissante.
+  **Étape 1 : réciproque.** « Si $(u_n v_n)$ est croissante, alors $(u_n)$ et $(v_n)$ sont croissantes. »
+
+  **Étape 2 : contre-exemple.** On considère $u_n = v_n = -n$. Le produit est $n^2$, et la suite $(n^2)$ est croissante. Pourtant, $(u_n)$ est décroissante.
+
+  **Conclusion.** La réciproque est fausse.
 
   > **8. Démarche.** La négation d’une implication « pour toute suite » est l’existence d’un contre-exemple.
 
-  Négation : « il existe une suite $(u_n)$ croissante et un entier $n$ tel que $u_n < u_0$ ». Elle est fausse, puisque l’implication 3 est vraie.
+  **Étape 1 : négation.** « Il existe une suite $(u_n)$ croissante, et un entier $n$ tel que $u_n < u_0$. »
+
+  **Étape 2 : valeur de vérité.** L’implication 3 est vraie. Une proposition et sa négation ont des valeurs de vérité contraires.
+
+  **Conclusion.** Cette négation est fausse.
 
   **À retenir.** Pour réfuter une implication, un seul contre-exemple suffit, mais il doit vérifier l’hypothèse et contredire la conclusion. Les suites $n - 5$, $-\dfrac{1}{n + 1}$ et $(-1)^n n$ sont de bons réflexes.
 ---

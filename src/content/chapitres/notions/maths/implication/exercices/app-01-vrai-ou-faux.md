@@ -23,23 +23,35 @@ indices:
 correction: |
   > **1. Démarche.** On suppose la première partie vraie, et on regarde si la seconde suit.
 
-  Vraie : si $x = 3$, alors $x^2 = 9$. Réciproque « $x^2 = 9 \Rightarrow x = 3$ » : fausse, car $x = -3$ vérifie $x^2 = 9$ mais $x \neq 3$.
+  **Implication.** Si $x = 3$, alors $x^2 = 3^2 = 9$ : elle est vraie.
+
+  **Réciproque.** « $x^2 = 9 \Rightarrow x = 3$ ». Pour $x = -3$, $x^2 = 9$, mais $x \neq 3$. Elle est fausse.
 
   > **2. Démarche.** On multiplie des inégalités entre nombres positifs.
 
-  Vraie : si $x > 1$, alors $x > 0$, et $x^2 = x \times x > 1 \times 1 = 1$. Réciproque « $x^2 > 1 \Rightarrow x > 1$ » : fausse, avec $x = -2$ ($x^2 = 4 > 1$ mais $x < 1$).
+  **Implication.** Si $x > 1$, on multiplie par $x$, qui est strictement positif : $x^2 > x$. Or $x > 1$, donc $x^2 > 1$. Elle est vraie.
+
+  **Réciproque.** « $x^2 > 1 \Rightarrow x > 1$ ». Pour $x = -2$, $x^2 = 4 > 1$, mais $-2 < 1$. Elle est fausse.
 
   > **3. Démarche.** On résout $x^2 < 4$.
 
-  Vraie : $x^2 < 4 \iff -2 < x < 2$, donc en particulier $x < 2$. Réciproque « $x < 2 \Rightarrow x^2 < 4$ » : fausse, avec $x = -3$ ($-3 < 2$ mais $9 > 4$).
+  **Implication.** $x^2 < 4 \iff -2 < x < 2$. Si $x^2 < 4$, on a donc en particulier $x < 2$. Elle est vraie.
+
+  **Réciproque.** « $x < 2 \Rightarrow x^2 < 4$ ». Pour $x = -3$, $-3 < 2$, mais $x^2 = 9 > 4$. Elle est fausse.
 
   > **4. Démarche.** Un produit nul a deux possibilités.
 
-  Fausse : $x = 0$ vérifie $x(x - 1) = 0$ mais pas $x = 1$. Réciproque « $x = 1 \Rightarrow x(x - 1) = 0$ » : vraie, car $1 \times 0 = 0$.
+  **Implication.** $x(x - 1) = 0 \iff (x = 0 \text{ ou } x = 1)$. Pour $x = 0$, le produit est nul, mais $x \neq 1$. Elle est fausse.
+
+  **Réciproque.** « $x = 1 \Rightarrow x(x - 1) = 0$ ». Si $x = 1$, le produit est $1 \times 0 = 0$. Elle est vraie.
 
   > **5. Démarche.** On utilise $\sqrt{x^2} = |x|$.
 
-  Vraie : si $x \geq 0$, alors $\sqrt{x^2} = |x| = x$. Réciproque « $\sqrt{x^2} = x \Rightarrow x \geq 0$ » : vraie aussi, car une racine carrée est positive, donc $x = \sqrt{x^2} \geq 0$. On a donc $x \geq 0 \iff \sqrt{x^2} = x$.
+  **Implication.** Pour tout réel $x$, $\sqrt{x^2} = |x|$. Si $x \geq 0$, alors $|x| = x$, donc $\sqrt{x^2} = x$. Elle est vraie.
+
+  **Réciproque.** « $\sqrt{x^2} = x \Rightarrow x \geq 0$ ». Une racine carrée est toujours positive. Si $x = \sqrt{x^2}$, alors $x \geq 0$. Elle est vraie.
+
+  **Conclusion.** Les deux implications sont vraies : $x \geq 0 \iff \sqrt{x^2} = x$.
 
   **À retenir.** Une implication et sa réciproque n’ont rien à voir : chacune peut être vraie ou fausse. Quand les deux sont vraies, on a une équivalence.
 ---

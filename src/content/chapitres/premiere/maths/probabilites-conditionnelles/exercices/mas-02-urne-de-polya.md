@@ -25,67 +25,115 @@ indices:
 correction: |
   > **1. Démarche.** Avant chaque tirage, on écrit la composition de l’urne ; la probabilité d’une branche est le nombre de boules de la bonne couleur divisé par le nombre total. Puis on applique la formule des probabilités totales.
 
+  **Étape 1 : l’arbre pondéré.**
+
   - Premier tirage (une rouge, une bleue) : $R_1$ avec $\dfrac{1}{2}$, et $\overline{R_1}$ avec $\dfrac{1}{2}$.
   - Après $R_1$ (deux rouges, une bleue) : $R_2$ avec $\dfrac{2}{3}$, et $\overline{R_2}$ avec $\dfrac{1}{3}$.
   - Après $\overline{R_1}$ (une rouge, deux bleues) : $R_2$ avec $\dfrac{1}{3}$, et $\overline{R_2}$ avec $\dfrac{2}{3}$.
 
+  **Étape 2 : formule des probabilités totales.**
+
   $$
-  P(R_2) = \frac{1}{2} \times \frac{2}{3} + \frac{1}{2} \times \frac{1}{3} = \frac{1}{3} + \frac{1}{6} = \frac{1}{2}.
+  \begin{aligned}
+  P(R_2) &= \frac{1}{2} \times \frac{2}{3} + \frac{1}{2} \times \frac{1}{3} \\
+  &= \frac{1}{3} + \frac{1}{6} \\
+  &= \frac{1}{2}.
+  \end{aligned}
   $$
 
   Surprise : la composition de l’urne change, et pourtant $P(R_2) = P(R_1)$.
 
   > **2. Démarche.** On connaît le résultat du deuxième tirage et on cherche celui du premier : on remonte l’arbre. Puis on compare $P(R_1 \cap R_2)$ et $P(R_1) \times P(R_2)$.
 
+  **Étape 1 : probabilité conditionnelle.**
+
   $$
-  P_{R_2}(R_1) = \frac{P(R_1 \cap R_2)}{P(R_2)} = \frac{\frac{1}{3}}{\frac{1}{2}} = \frac{2}{3}.
+  \begin{aligned}
+  P_{R_2}(R_1) &= \frac{P(R_1 \cap R_2)}{P(R_2)} \\
+  &= \frac{\frac{1}{3}}{\frac{1}{2}} \\
+  &= \frac{2}{3}.
+  \end{aligned}
   $$
 
-  $P(R_1) \times P(R_2) = \dfrac{1}{4}$ alors que $P(R_1 \cap R_2) = \dfrac{1}{3}$ : les événements ne sont **pas indépendants**.
+  **Étape 2 : indépendance.** $P(R_1) \times P(R_2) = \dfrac{1}{4}$ alors que $P(R_1 \cap R_2) = \dfrac{1}{3}$ : les événements ne sont **pas indépendants**.
 
   Interprétation : tirer une rouge au premier tirage ajoute une rouge, ce qui favorise une rouge au deuxième. Réciproquement, savoir que la deuxième boule est rouge rend plus probable que la première l’ait été.
 
   > **3. Démarche.** On prolonge chacun des quatre chemins. Les chemins qui ont la même composition d’urne donnent la même probabilité pour le troisième tirage. Puis on additionne les quatre chemins qui mènent à $R_3$.
 
-  Probabilités des chemins après deux tirages, et composition de l’urne :
+  **Étape 1 : les quatre chemins.** On suit l’arbre. Probabilités des chemins après deux tirages, et composition de l’urne :
 
   - $R_1 \cap R_2$ : $\dfrac{1}{2} \times \dfrac{2}{3} = \dfrac{1}{3}$ ; trois rouges et une bleue, donc $R_3$ avec $\dfrac{3}{4}$.
   - $R_1 \cap \overline{R_2}$ : $\dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{6}$ ; deux rouges et deux bleues, donc $R_3$ avec $\dfrac{1}{2}$.
   - $\overline{R_1} \cap R_2$ : $\dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{6}$ ; deux rouges et deux bleues, donc $R_3$ avec $\dfrac{1}{2}$.
   - $\overline{R_1} \cap \overline{R_2}$ : $\dfrac{1}{2} \times \dfrac{2}{3} = \dfrac{1}{3}$ ; une rouge et trois bleues, donc $R_3$ avec $\dfrac{1}{4}$.
 
+  **Étape 2 : formule des probabilités totales.**
+
   $$
-  P(R_3) = \frac{1}{3} \times \frac{3}{4} + \frac{1}{6} \times \frac{1}{2} + \frac{1}{6} \times \frac{1}{2} + \frac{1}{3} \times \frac{1}{4} = \frac{3}{12} + \frac{1}{12} + \frac{1}{12} + \frac{1}{12} = \frac{1}{2}.
+  \begin{aligned}
+  P(R_3) &= \frac{1}{3} \times \frac{3}{4} + \frac{1}{6} \times \frac{1}{2} + \frac{1}{6} \times \frac{1}{2} + \frac{1}{3} \times \frac{1}{4} \\
+  &= \frac{3}{12} + \frac{1}{12} + \frac{1}{12} + \frac{1}{12} \\
+  &= \frac{1}{2}.
+  \end{aligned}
   $$
+
+  **Conclusion.** $P(R_3) = \dfrac{1}{2}$, comme pour les deux premiers tirages.
 
   > **4. Démarche.** On repère les chemins complets (trois tirages) qui comptent exactement $k$ rouges, on calcule la probabilité de chacun en multipliant, puis on additionne.
 
-  - $k = 3$ : un seul chemin, $\dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{3}{4} = \dfrac{1}{4}$.
-  - $k = 0$ : un seul chemin, $\dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{3}{4} = \dfrac{1}{4}$.
-  - $k = 1$ : trois chemins (la rouge au premier, au deuxième ou au troisième tirage), de probabilités $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4}$, $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4}$ et $\dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{1}{4}$, chacune égale à $\dfrac{1}{12}$. Total : $\dfrac{3}{12} = \dfrac{1}{4}$.
-  - $k = 2$ : de même, trois chemins de probabilité $\dfrac{1}{12}$ chacun. Total : $\dfrac{1}{4}$.
+  On note $R$ une boule rouge et $B$ une boule bleue. À chaque tirage, on tient compte de la boule ajoutée.
 
-  Les quatre valeurs possibles du nombre de rouges sont **également probables**. On remarque aussi que deux chemins qui ont le même nombre de rouges ont la même probabilité : seul compte le nombre de rouges, pas leur ordre.
+  **Étape 1 : trois rouges ($k = 3$).** Il y a un seul chemin :
+
+  $$
+  \frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} = \frac{1}{4}.
+  $$
+
+  **Étape 2 : aucune rouge ($k = 0$).** Par symétrie entre les deux couleurs, on obtient aussi $\dfrac{1}{4}$.
+
+  **Étape 3 : une seule rouge ($k = 1$).** Il y a trois chemins, selon le rang de la rouge :
+
+  - $RBB$ : $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4} = \dfrac{1}{12}$ ;
+  - $BRB$ : $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4} = \dfrac{1}{12}$ ;
+  - $BBR$ : $\dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{1}{4} = \dfrac{1}{12}$.
+
+  Le total est $\dfrac{3}{12} = \dfrac{1}{4}$.
+
+  **Étape 4 : deux rouges ($k = 2$).** Par symétrie avec le cas précédent, il y a trois chemins de probabilité $\dfrac{1}{12}$, donc le total est encore $\dfrac{1}{4}$.
+
+  **Conclusion.** Les quatre valeurs possibles du nombre de rouges sont **également probables**.
+
+  *Remarque :* deux chemins qui ont le même nombre de rouges ont la même probabilité. Seul compte le nombre de rouges, pas leur ordre.
 
   > **5. Démarche.** On cherche $P_{R_3}(R_1 \cap R_2)$ : on divise la probabilité de l’intersection par celle de l’événement connu.
 
   $R_1 \cap R_2 \cap R_3$ est le chemin « trois rouges », de probabilité $\dfrac{1}{4}$. Donc
 
   $$
-  P_{R_3}(R_1 \cap R_2) = \frac{P(R_1 \cap R_2 \cap R_3)}{P(R_3)} = \frac{\frac{1}{4}}{\frac{1}{2}} = \frac{1}{2}.
+  \begin{aligned}
+  P_{R_3}(R_1 \cap R_2) &= \frac{P(R_1 \cap R_2 \cap R_3)}{P(R_3)} \\
+  &= \frac{\frac{1}{4}}{\frac{1}{2}} \\
+  &= \frac{1}{2}.
+  \end{aligned}
   $$
 
   > **6.a. Démarche.** Chaque tirage ajoute une boule. Si les tirages précédents ont tous donné une rouge, on connaît la composition exacte de l’urne. La probabilité de $E_n$ est le produit des probabilités le long du chemin « que des rouges » (formule des probabilités composées).
 
-  Au départ, l’urne contient $2$ boules ; juste avant le $k$-ième tirage, $k - 1$ boules ont été ajoutées : elle en contient $k + 1$.
+  **Étape 1 : nombre de boules dans l’urne.** Au départ, l’urne contient $2$ boules ; juste avant le $k$-ième tirage, $k - 1$ boules ont été ajoutées : elle en contient $k + 1$.
 
-  Si les $k - 1$ premières boules sont rouges, l’urne contient alors $k$ rouges et $1$ bleue, et la probabilité de tirer une rouge est $\dfrac{k}{k + 1}$. Donc
+  **Étape 2 : multiplier les probabilités le long du chemin.** Si les $k - 1$ premières boules sont rouges, l’urne contient alors $k$ rouges et $1$ bleue, et la probabilité de tirer une rouge est $\dfrac{k}{k + 1}$. Donc
 
   $$
-  P(E_n) = \frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \cdots \times \frac{n}{n + 1} = \frac{1}{n + 1},
+  \begin{aligned}
+  P(E_n) &= \frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \cdots \times \frac{n}{n + 1} \\
+  &= \frac{1}{n + 1},
+  \end{aligned}
   $$
 
   car chaque numérateur se simplifie avec le dénominateur précédent.
+
+  **Conclusion.** $P(E_n) = \dfrac{1}{n + 1}$.
 
   > **6.b. Démarche.** Si $E_n$ est réalisé, on connaît la composition de l’urne avant le tirage $n + 1$ : la probabilité conditionnelle se lit directement. Puis on résout une inéquation du premier degré en $n$.
 
@@ -96,7 +144,12 @@ correction: |
   $$
 
   $$
-  \frac{n + 1}{n + 2} > 0{,}99 \iff n + 1 > 0{,}99n + 1{,}98 \iff 0{,}01n > 0{,}98 \iff n > 98.
+  \begin{aligned}
+  & \frac{n + 1}{n + 2} > 0{,}99 \\
+  \iff\ & n + 1 > 0{,}99n + 1{,}98 \\
+  \iff\ & 0{,}01n > 0{,}98 \\
+  \iff\ & n > 98.
+  \end{aligned}
   $$
 
   Le plus petit entier cherché est $n = 99$ : après $99$ rouges de suite, la boule suivante est rouge avec une probabilité supérieure à $0{,}99$.

@@ -20,20 +20,32 @@ indices:
     Pour $k$, $\mathrm{e}^x - 1$ tend vers $0$ en $0$. Son signe : $\mathrm{e}^x > 1$ si $x > 0$ et $\mathrm{e}^x < 1$ si $x < 0$.
 
 correction: |
-  **1.** En $+\infty$, $\mathrm{e}^x$ et $x^2$ tendent vers $+\infty$ : par somme, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+  > **1. Démarche.** On cherche la limite de chaque terme, puis on conclut par somme.
 
-  En $-\infty$, $\mathrm{e}^x$ tend vers $0$ et $x^2$ vers $+\infty$ : par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$.
+  - **En $+\infty$ :** $\mathrm{e}^x$ tend vers $+\infty$ et $x^2$ aussi. Par somme, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+  - **En $-\infty$ :** $\mathrm{e}^x$ tend vers $0$ et $x^2$ tend vers $+\infty$. Par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$.
 
-  **2.** En $+\infty$, $-x$ tend vers $-\infty$, donc $\mathrm{e}^{-x}$ tend vers $0$ (composée) et $\lim\limits_{x \to +\infty} g(x) = 3$. La droite d’équation $y = 3$ est asymptote horizontale en $+\infty$.
+  > **2. Démarche.** On étudie d’abord $\mathrm{e}^{-x}$ par composition, puis on multiplie par $-2$ et on ajoute $3$.
 
-  En $-\infty$, $-x$ tend vers $+\infty$, donc $\mathrm{e}^{-x}$ tend vers $+\infty$ et $\lim\limits_{x \to -\infty} g(x) = -\infty$.
+  - **En $+\infty$ :** $-x$ tend vers $-\infty$, donc $\mathrm{e}^{-x}$ tend vers $0$ et $-2\,\mathrm{e}^{-x}$ aussi. Par somme, $\lim\limits_{x \to +\infty} g(x) = 3$. La droite d’équation $y = 3$ est asymptote horizontale en $+\infty$.
+  - **En $-\infty$ :** $-x$ tend vers $+\infty$, donc $\mathrm{e}^{-x}$ tend vers $+\infty$. En multipliant par $-2 < 0$, $-2\,\mathrm{e}^{-x}$ tend vers $-\infty$. Par somme, $\lim\limits_{x \to -\infty} g(x) = -\infty$.
 
-  **3.** En $+\infty$, $x - 1$ et $\mathrm{e}^x$ tendent vers $+\infty$ : par produit, $\lim\limits_{x \to +\infty} h(x) = +\infty$.
+  > **3. Démarche.** C’est un produit de deux facteurs qui tendent vers $+\infty$ : pas d’indétermination.
 
-  **4.** En $0$, $\mathrm{e}^x - 1$ tend vers $\mathrm{e}^0 - 1 = 0$. L’exponentielle est strictement croissante et $\mathrm{e}^0 = 1$, donc :
+  En $+\infty$, $x - 1$ tend vers $+\infty$ et $\mathrm{e}^x$ aussi.
 
-  - si $x > 0$, $\mathrm{e}^x - 1 > 0$ : $\lim\limits_{x \to 0^+} k(x) = +\infty$ ;
-  - si $x < 0$, $\mathrm{e}^x - 1 < 0$ : $\lim\limits_{x \to 0^-} k(x) = -\infty$.
+  **Conclusion.** Par produit, $\lim\limits_{x \to +\infty} h(x) = +\infty$.
 
-  La droite d’équation $x = 0$ est asymptote verticale à la courbe de $k$.
+  > **4. Démarche.** En $0$, le dénominateur tend vers $0$ et le numérateur vaut $1$ : la limite est infinie. On cherche le signe de $\mathrm{e}^x - 1$.
+
+  **Étape 1 : signe du dénominateur.** La fonction exponentielle est strictement croissante et $\mathrm{e}^0 = 1$. Donc $\mathrm{e}^x > 1$ si $x > 0$, et $\mathrm{e}^x < 1$ si $x < 0$.
+
+  **Étape 2 : limites.**
+
+  - À droite de $0$, $\mathrm{e}^x - 1$ tend vers $0$ en restant positif : $\lim\limits_{x \to 0^+} k(x) = +\infty$.
+  - À gauche de $0$, il tend vers $0$ en restant négatif : $\lim\limits_{x \to 0^-} k(x) = -\infty$.
+
+  **Conclusion.** La droite d’équation $x = 0$ est asymptote verticale à la courbe de $k$.
+
+  **À retenir.** Deux limites à connaître par cœur : $\mathrm{e}^x$ tend vers $+\infty$ en $+\infty$ et vers $0$ en $-\infty$. Pour $\mathrm{e}^{-x}$, c’est l’inverse.
 ---

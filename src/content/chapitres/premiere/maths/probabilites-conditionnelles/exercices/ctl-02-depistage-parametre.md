@@ -26,34 +26,80 @@ indices:
     Pour la question 5, comme $0{,}8p + 0{,}1 > 0$, tu peux multiplier les deux membres de l’inéquation par ce dénominateur sans changer le sens.
 
 correction: |
-  **1.** *Arbre pondéré.* Premier niveau : $M$ avec la probabilité $p$ et $\overline{M}$ avec $1 - p$. Deuxième niveau :
-
-  - après $M$ : $T$ avec $0{,}9$ et $\overline{T}$ avec $0{,}1$ ;
-  - après $\overline{M}$ : $T$ avec $0{,}1$ et $\overline{T}$ avec $0{,}9$.
-
-  **2.** Les événements $M$ et $\overline{M}$ forment une partition de l'univers. D'après la formule des probabilités totales,
+  > **1. Démarche.** On construit l’arbre comme d’habitude, avec $p$ à la place d’un nombre : $P(M) = p$, donc $P(\overline{M}) = 1 - p$.
 
   $$
-  P(T) = P(M) \times P_M(T) + P(\overline{M}) \times P_{\overline{M}}(T) = 0{,}9p + 0{,}1(1 - p) = 0{,}9p + 0{,}1 - 0{,}1p = 0{,}8p + 0{,}1.
+  \begin{array}{ccccc}
+   & & & \overset{0{,}9}{\nearrow} & T \\
+   & \overset{p}{\nearrow} & M & & \\
+   & & & \underset{0{,}1}{\searrow} & \overline{T} \\
+  \bullet & & & & \\
+   & & & \overset{0{,}1}{\nearrow} & T \\
+   & \underset{1 - p}{\searrow} & \overline{M} & & \\
+   & & & \underset{0{,}9}{\searrow} & \overline{T}
+  \end{array}
   $$
 
-  **3.** Par définition de la probabilité conditionnelle, avec $P(M \cap T) = P(M) \times P_M(T) = 0{,}9p$ :
+  > **2. Démarche.** On additionne les deux chemins qui mènent à $T$ (formule des probabilités totales), puis on développe et on réduit.
+
+  $M$ et $\overline{M}$ forment une partition de l’univers, donc
 
   $$
-  P_T(M) = \frac{P(M \cap T)}{P(T)} = \frac{0{,}9p}{0{,}8p + 0{,}1}.
+  \begin{aligned}
+  P(T) &= P(M) \times P_M(T) + P(\overline{M}) \times P_{\overline{M}}(T) \\
+  &= p \times 0{,}9 + (1 - p) \times 0{,}1 \\
+  &= 0{,}9p + 0{,}1 - 0{,}1p \\
+  &= 0{,}8p + 0{,}1.
+  \end{aligned}
   $$
 
-  **4.** Pour $p = 0{,}01$ : $P_T(M) = \dfrac{0{,}009}{0{,}008 + 0{,}1} = \dfrac{0{,}009}{0{,}108} = \dfrac{1}{12} \approx 0{,}08$.
+  > **3. Démarche.** On applique la définition $P_T(M) = \dfrac{P(M \cap T)}{P(T)}$.
 
-  Pour $p = 0{,}1$ : $P_T(M) = \dfrac{0{,}09}{0{,}08 + 0{,}1} = \dfrac{0{,}09}{0{,}18} = \dfrac{1}{2}$.
-
-  *Commentaire.* Quand la maladie est rare ($1\ \%$ de la population), un test positif ne correspond qu'à environ $8\ \%$ de chances d'être malade. Quand elle est plus fréquente ($10\ \%$), cette probabilité monte à $50\ \%$.
-
-  **5.** Comme $0{,}8p + 0{,}1 > 0$, on peut multiplier les deux membres par ce dénominateur sans changer le sens de l'inégalité :
+  $P(M \cap T) = P(M) \times P_M(T) = 0{,}9p$, et $P(T) = 0{,}8p + 0{,}1$ d’après la question 2. Donc
 
   $$
-  \frac{0{,}9p}{0{,}8p + 0{,}1} \geq 0{,}5 \iff 0{,}9p \geq 0{,}5(0{,}8p + 0{,}1) = 0{,}4p + 0{,}05 \iff 0{,}5p \geq 0{,}05 \iff p \geq 0{,}1.
+  P_T(M) = \frac{0{,}9p}{0{,}8p + 0{,}1}.
   $$
 
-  *Interprétation.* Il faut qu'au moins $10\ \%$ de la population soit malade pour qu'une personne testée positive ait au moins une chance sur deux d'être réellement malade.
+  > **4. Démarche.** On remplace $p$ par chaque valeur dans la formule.
+
+  **Pour $p = 0{,}01$ :**
+
+  $$
+  \begin{aligned}
+  P_T(M) &= \frac{0{,}9 \times 0{,}01}{0{,}8 \times 0{,}01 + 0{,}1} \\
+  &= \frac{0{,}009}{0{,}108} \\
+  &= \frac{1}{12} \approx 0{,}08.
+  \end{aligned}
+  $$
+
+  **Pour $p = 0{,}1$ :**
+
+  $$
+  \begin{aligned}
+  P_T(M) &= \frac{0{,}9 \times 0{,}1}{0{,}8 \times 0{,}1 + 0{,}1} \\
+  &= \frac{0{,}09}{0{,}18} \\
+  &= \frac{1}{2}.
+  \end{aligned}
+  $$
+
+  *Commentaire :* avec le même test, une personne positive a environ $8\ \%$ de chances d’être malade si la maladie est rare, et $50\ \%$ si elle touche une personne sur dix. La fiabilité d’un résultat positif dépend donc beaucoup de la fréquence de la maladie.
+
+  > **5. Démarche.** On résout une inéquation d’inconnue $p$. Le dénominateur est strictement positif : on peut multiplier les deux membres par ce nombre sans changer le sens.
+
+  Comme $p > 0$, on a $0{,}8p + 0{,}1 > 0$. Donc
+
+  $$
+  \begin{aligned}
+  & \frac{0{,}9p}{0{,}8p + 0{,}1} \geq 0{,}5 \\
+  \iff\ & 0{,}9p \geq 0{,}5(0{,}8p + 0{,}1) \\
+  \iff\ & 0{,}9p \geq 0{,}4p + 0{,}05 \\
+  \iff\ & 0{,}5p \geq 0{,}05 \\
+  \iff\ & p \geq 0{,}1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $P_T(M) \geq 0{,}5$ si et seulement si $0{,}1 \leq p < 1$. Il faut donc qu’au moins $10\ \%$ de la population soit malade pour qu’une personne positive ait au moins une chance sur deux d’être réellement malade. C’est cohérent avec la question 4.
+
+  **À retenir.** Un paramètre ne change rien à la méthode : arbre, probabilités totales, puis probabilité conditionnelle. Avant de multiplier une inégalité par une expression, on vérifie toujours son signe.
 ---

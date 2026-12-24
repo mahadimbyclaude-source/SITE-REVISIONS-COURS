@@ -21,15 +21,53 @@ indices:
 correction: |
   > **1. Démarche.** On calcule le déterminant du système formé par les deux équations, puis on le résout.
 
-  $ad - bc = 3 \times 1 - (-2) \times 1 = 5 \neq 0$ : les droites sont sécantes. Par substitution, $y = 7 - x$, puis $3x - 2(7 - x) = 1$, soit $5x = 15$ : $x = 3$ et $y = 4$. Le point d’intersection est $(3\,;\,4)$ ; vérification : $9 - 8 = 1$ et $3 + 4 = 7$.
+  **Étape 1 : déterminant.** $ad - bc = 3 \times 1 - (-2) \times 1 = 5 \neq 0$ : les droites sont sécantes.
+
+  **Étape 2 : point d’intersection.** Ses coordonnées vérifient les deux équations :
+
+  $$
+  \begin{aligned}
+  &\ \begin{cases} 3x - 2y = 1 \\ x + y = 7 \end{cases} \\
+  \iff&\ \begin{cases} 3x - 2(7 - x) = 1 \\ y = 7 - x \end{cases} \\
+  \iff&\ \begin{cases} 5x = 15 \\ y = 7 - x \end{cases} \\
+  \iff&\ \begin{cases} x = 3 \\ y = 4 \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les droites $d_1$ et $d_2$ se coupent au point de coordonnées $(3\,;\,4)$.
+
+  *Vérification :* $3 \times 3 - 2 \times 4 = 1$ et $3 + 4 = 7$.
 
   > **2. Démarche.** Même calcul de déterminant ; s’il est nul, on compare les équations.
 
-  $ad - bc = 3 \times 4 - (-2) \times (-6) = 12 - 12 = 0$ : les droites sont parallèles. Avec $2L_1 + L_3$ : $0 = 2 + 5 = 7$, impossible. Elles sont donc strictement parallèles, et le système n’a aucune solution.
+  **Étape 1 : déterminant.** $ad - bc = 3 \times 4 - (-2) \times (-6) = 12 - 12 = 0$ : les droites sont parallèles.
+
+  **Étape 2 : confondues ou distinctes ?** On multiplie l’équation de $d_1$ par $2$, puis on ajoute celle de $d_3$ :
+
+  $$
+  \begin{aligned}
+  (6x - 4y) + (-6x + 4y) &= 2 + 5 \\
+  0 &= 7
+  \end{aligned}
+  $$
+
+  C’est impossible : les droites n’ont aucun point commun.
+
+  **Conclusion.** $d_1$ et $d_3$ ne sont pas sécantes : elles sont strictement parallèles. Le système formé par leurs équations n’a aucune solution.
 
   > **3. Démarche.** On calcule deux points de chaque droite.
 
-  $d_1$ passe par $(1\,;\,1)$ et $(3\,;\,4)$ ; $d_2$ par $(3\,;\,4)$ et $(7\,;\,0)$ ; $d_3$ par $\left(1\,;\,\dfrac{11}{4}\right)$ et $\left(3\,;\,\dfrac{23}{4}\right)$. Sur le dessin, $d_1$ et $d_2$ se coupent en $(3\,;\,4)$, et $d_3$ est parallèle à $d_1$, au-dessus d’elle.
+  **Étape 1 : deux points par droite.** On choisit $x$ et on calcule $y$ :
+
+  | Droite | Premier point | Second point |
+  | --- | --- | --- |
+  | $d_1$ | $(1\,;\,1)$ | $(3\,;\,4)$ |
+  | $d_2$ | $(3\,;\,4)$ | $(7\,;\,0)$ |
+  | $d_3$ | $\left(1\,;\,\dfrac{11}{4}\right)$ | $\left(3\,;\,\dfrac{23}{4}\right)$ |
+
+  **Étape 2 : lecture.** Sur le dessin, $d_1$ et $d_2$ se coupent en $(3\,;\,4)$. La droite $d_3$ est parallèle à $d_1$, au-dessus d’elle.
+
+  **Conclusion.** Le dessin confirme les résultats des questions 1 et 2.
 
   **À retenir.** Résoudre un système de deux équations linéaires, c’est chercher l’intersection de deux droites : le déterminant dit si elles sont sécantes ou parallèles.
 ---

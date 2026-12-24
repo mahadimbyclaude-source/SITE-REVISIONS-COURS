@@ -22,23 +22,63 @@ indices:
 correction: |
   > **1. Démarche.** On revient à la définition de la congruence, puis on applique la compatibilité avec les puissances.
 
-  $10 - (-1) = 11$, multiple de $11$, donc $10 \equiv -1\;[11]$. En élevant à la puissance $k$ : $10^k \equiv (-1)^k\;[11]$.
+  **Étape 1 : congruence.** $10 - (-1) = 11$ est un multiple de $11$, donc $10 \equiv -1\;[11]$.
+
+  **Étape 2 : puissances.** La congruence est compatible avec les puissances : pour tout $k \in \N$, $10^k \equiv (-1)^k\;[11]$.
 
   > **2. Démarche.** On remplace chaque puissance de $10$ par $(-1)^k$, ce qui est permis car on peut multiplier et additionner des congruences.
 
-  $N = \displaystyle\sum_{k=0}^{p} a_k 10^k \equiv \sum_{k=0}^{p} a_k(-1)^k = a_0 - a_1 + a_2 - \cdots\;[11]$.
+  On remplace chaque $10^k$ par $(-1)^k$ :
+
+  $$
+  \begin{aligned}
+  N &= \sum_{k=0}^{p} a_k 10^k \\
+  &\equiv \sum_{k=0}^{p} a_k(-1)^k\;[11] \\
+  &\equiv a_0 - a_1 + a_2 - \cdots + (-1)^p a_p\;[11].
+  \end{aligned}
+  $$
+
+  C’est permis, car on peut multiplier une congruence par un entier et additionner des congruences.
 
   > **3. Démarche.** On calcule la somme alternée (en partant des unités) et la somme des chiffres.
 
-  Les chiffres de $918\,082$, des unités vers la gauche, sont $2, 8, 0, 8, 1, 9$. Somme alternée : $2 - 8 + 0 - 8 + 1 - 9 = -22$, multiple de $11$. Donc $918\,082$ est divisible par $11$ (en effet, $918\,082 = 11 \times 83\,462$).
+  **Étape 1 : divisibilité par $11$.** Les chiffres de $918\,082$, à partir des unités, sont $2$, $8$, $0$, $8$, $1$ et $9$. La somme alternée est :
 
-  Somme des chiffres : $9 + 1 + 8 + 0 + 8 + 2 = 28 \equiv 1\;[9]$. L’entier n’est pas divisible par $9$ ; son reste dans la division par $9$ est $1$.
+  $$
+  \begin{aligned}
+  2 - 8 + 0 - 8 + 1 - 9 &= -22 \\
+  &= -2 \times 11.
+  \end{aligned}
+  $$
+
+  Donc $918\,082 \equiv 0\;[11]$ : il est divisible par $11$.
+
+  *Vérification :* $918\,082 = 11 \times 83\,462$.
+
+  **Étape 2 : division par $9$.** $10 \equiv 1\;[9]$, donc un entier est congru à la somme de ses chiffres modulo $9$ :
+
+  $$
+  \begin{aligned}
+  9 + 1 + 8 + 0 + 8 + 2 &= 28 \\
+  &= 3 \times 9 + 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $918\,082$ est divisible par $11$. Il n’est pas divisible par $9$ : son reste dans la division par $9$ est $1$.
 
   > **4. Démarche.** On écrit la condition avec la somme alternée, puis on cherche le chiffre $x$ entre $0$ et $9$.
 
-  Les chiffres de $\overline{7x52}$, des unités vers la gauche, sont $2, 5, x, 7$. Somme alternée : $2 - 5 + x - 7 = x - 10$. Il faut $x - 10 \equiv 0\;[11]$, soit $x \equiv 10\;[11]$. Aucun chiffre entre $0$ et $9$ ne convient.
+  **Étape 1 : somme alternée.** Les chiffres, à partir des unités, sont $2$, $5$, $x$ et $7$ :
 
-  Conclusion : $918\,082$ est divisible par $11$ et a pour reste $1$ modulo $9$ ; aucun entier de la forme $\overline{7x52}$ n’est divisible par $11$.
+  $$
+  2 - 5 + x - 7 = x - 10.
+  $$
+
+  **Étape 2 : condition.** L’entier est divisible par $11$ si et seulement si $x - 10 \equiv 0\;[11]$, c’est-à-dire $x \equiv 10\;[11]$.
+
+  **Étape 3 : chiffres possibles.** $x$ est compris entre $0$ et $9$ : aucun de ces nombres n’est congru à $10$ modulo $11$.
+
+  **Conclusion.** Aucun chiffre $x$ ne convient : aucun entier de la forme $\overline{7x52}$ n’est divisible par $11$.
 
   **À retenir.** Les critères de divisibilité viennent des congruences des puissances de $10$ : $10 \equiv 1\;[9]$ donne la somme des chiffres, $10 \equiv -1\;[11]$ donne la somme alternée. Une équation sans solution est une réponse correcte, à condition de la justifier.
 ---

@@ -18,23 +18,55 @@ indices:
 correction: |
   > **1. Démarche.** On choisit les inconnues, on traduit les deux informations, puis on résout.
 
-  Soit $p$ le nombre de poules et $\ell$ le nombre de lapins. Chaque animal a une tête, une poule a $2$ pattes et un lapin en a $4$ :
+  **Étape 1 : inconnues.** On note $p$ le nombre de poules et $\ell$ le nombre de lapins.
+
+  **Étape 2 : mise en équations.** Chaque animal a une tête. Une poule a $2$ pattes et un lapin en a $4$ :
 
   $$
   \begin{cases} p + \ell = 35 \\ 2p + 4\ell = 94 \end{cases}
   $$
 
-  Avec $L_2 - 2L_1$ : $2\ell = 24$, donc $\ell = 12$ et $p = 23$. Vérification : $23 + 12 = 35$ et $46 + 48 = 94$. Il y a $23$ poules et $12$ lapins.
+  **Étape 3 : résolution.** On remplace la seconde équation par $L_2 - 2L_1$ :
+
+  $$
+  \iff
+  \begin{cases} p + \ell = 35 \\ 2\ell = 24 \end{cases}
+  \iff
+  \begin{cases} p = 35 - 12 \\ \ell = 12 \end{cases}
+  \iff
+  \begin{cases} p = 23 \\ \ell = 12 \end{cases}
+  $$
+
+  **Conclusion.** Il y a $23$ poules et $12$ lapins.
+
+  *Vérification :* $23 + 12 = 35$ et $2 \times 23 + 4 \times 12 = 46 + 48 = 94$.
 
   > **2. Démarche.** On écrit le nombre avec ses chiffres, puis on traduit les deux conditions.
 
-  Le nombre vaut $10a + b$, et le nombre retourné vaut $10b + a$. On obtient
+  **Étape 1 : inconnues.** On note $a$ le chiffre des dizaines et $b$ celui des unités. Le nombre est $10a + b$. Quand on échange les chiffres, il devient $10b + a$.
+
+  **Étape 2 : mise en équations.**
 
   $$
-  \begin{cases} a + b = 11 \\ (10b + a) - (10a + b) = 27 \end{cases} \iff \begin{cases} a + b = 11 \\ 9b - 9a = 27 \end{cases} \iff \begin{cases} a + b = 11 \\ b - a = 3 \end{cases}
+  \begin{aligned}
+  & \begin{cases} a + b = 11 \\ (10b + a) - (10a + b) = 27 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a + b = 11 \\ 9b - 9a = 27 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a + b = 11 \\ b - a = 3 \end{cases}
+  \end{aligned}
   $$
 
-  En additionnant, $2b = 14$, donc $b = 7$ et $a = 4$. Le nombre est $47$. Vérification : $4 + 7 = 11$ et $74 - 47 = 27$.
+  **Étape 3 : résolution.** On remplace la seconde équation par la somme des deux :
+
+  $$
+  \iff
+  \begin{cases} a + b = 11 \\ 2b = 14 \end{cases}
+  \iff
+  \begin{cases} a = 4 \\ b = 7 \end{cases}
+  $$
+
+  **Conclusion.** Le nombre cherché est $47$.
+
+  *Vérification :* $4 + 7 = 11$ et $74 - 47 = 27$.
 
   **À retenir.** On nomme les inconnues, on traduit chaque information par une équation, on résout, puis on vérifie et on conclut par une phrase qui répond à la question posée.
 ---

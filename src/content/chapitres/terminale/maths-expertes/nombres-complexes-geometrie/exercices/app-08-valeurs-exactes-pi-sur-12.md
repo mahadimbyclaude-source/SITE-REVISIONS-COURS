@@ -21,31 +21,56 @@ indices:
 correction: |
   > **1. Démarche.** On détermine les formes trigonométriques, puis on applique la règle du quotient.
 
-  $|z_1| = 2$ et $\arg z_1 = \dfrac{\pi}{6}$ ; $|z_2| = \sqrt{2}$ et $\arg z_2 = \dfrac{\pi}{4}$. Donc $|Z| = \dfrac{2}{\sqrt{2}} = \sqrt{2}$ et $\arg Z = \dfrac{\pi}{6} - \dfrac{\pi}{4} = -\dfrac{\pi}{12}\;[2\pi]$.
+  **Pour $z_1 = \sqrt{3} + \mathrm{i}$.** $|z_1| = \sqrt{3 + 1} = 2$, $\cos\theta = \dfrac{\sqrt{3}}{2}$ et $\sin\theta = \dfrac{1}{2}$, donc $\arg z_1 = \dfrac{\pi}{6}\;[2\pi]$.
+
+  **Pour $z_2 = 1 + \mathrm{i}$.** $|z_2| = \sqrt{2}$ et $\arg z_2 = \dfrac{\pi}{4}\;[2\pi]$.
+
+  **Pour $Z$.**
+
+  $$
+  \begin{aligned}
+  |Z| &= \frac{2}{\sqrt{2}} = \sqrt{2} \\
+  \arg Z &= \frac{\pi}{6} - \frac{\pi}{4} = -\frac{\pi}{12}\;[2\pi]
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On multiplie par le conjugué du dénominateur, $1 - \mathrm{i}$.
 
   $$
-  Z = \frac{\left(\sqrt{3} + \mathrm{i}\right)(1 - \mathrm{i})}{2} = \frac{\sqrt{3} - \sqrt{3}\,\mathrm{i} + \mathrm{i} + 1}{2} = \frac{\sqrt{3} + 1}{2} + \frac{1 - \sqrt{3}}{2}\,\mathrm{i}.
+  \begin{aligned}
+  Z &= \frac{\left(\sqrt{3} + \mathrm{i}\right)(1 - \mathrm{i})}{(1 + \mathrm{i})(1 - \mathrm{i})} \\
+  &= \frac{\sqrt{3} - \sqrt{3}\,\mathrm{i} + \mathrm{i} + 1}{2} \\
+  &= \frac{\sqrt{3} + 1}{2} + \frac{1 - \sqrt{3}}{2}\,\mathrm{i}.
+  \end{aligned}
   $$
 
   > **3. Démarche.** On écrit $Z = \sqrt{2}\left(\cos\left(-\dfrac{\pi}{12}\right) + \mathrm{i}\sin\left(-\dfrac{\pi}{12}\right)\right)$ et on identifie avec la forme algébrique.
 
-  Parties réelles : $\sqrt{2}\cos\left(-\dfrac{\pi}{12}\right) = \dfrac{\sqrt{3} + 1}{2}$, donc
+  **Étape 1 : parties réelles.** D’après la question 1, $\operatorname{Re}(Z) = \sqrt{2}\cos\left(-\dfrac{\pi}{12}\right)$. De plus, le cosinus est pair :
 
   $$
-  \cos\frac{\pi}{12} = \cos\left(-\frac{\pi}{12}\right) = \frac{\sqrt{3} + 1}{2\sqrt{2}} = \frac{\sqrt{6} + \sqrt{2}}{4}.
+  \begin{aligned}
+  \sqrt{2}\cos\frac{\pi}{12} &= \frac{\sqrt{3} + 1}{2} \\
+  \cos\frac{\pi}{12} &= \frac{\sqrt{3} + 1}{2\sqrt{2}} \\
+  \cos\frac{\pi}{12} &= \frac{\sqrt{6} + \sqrt{2}}{4}
+  \end{aligned}
   $$
 
-  Parties imaginaires : $\sqrt{2}\sin\left(-\dfrac{\pi}{12}\right) = \dfrac{1 - \sqrt{3}}{2}$, donc
+  À la dernière ligne, on a multiplié le numérateur et le dénominateur par $\sqrt{2}$.
+
+  **Étape 2 : parties imaginaires.** $\operatorname{Im}(Z) = \sqrt{2}\sin\left(-\dfrac{\pi}{12}\right)$, et le sinus est impair :
 
   $$
-  \sin\frac{\pi}{12} = -\sin\left(-\frac{\pi}{12}\right) = \frac{\sqrt{3} - 1}{2\sqrt{2}} = \frac{\sqrt{6} - \sqrt{2}}{4}.
+  \begin{aligned}
+  -\sqrt{2}\sin\frac{\pi}{12} &= \frac{1 - \sqrt{3}}{2} \\
+  \sin\frac{\pi}{12} &= \frac{\sqrt{3} - 1}{2\sqrt{2}} \\
+  \sin\frac{\pi}{12} &= \frac{\sqrt{6} - \sqrt{2}}{4}
+  \end{aligned}
   $$
 
-  On a multiplié en haut et en bas par $\sqrt{2}$ pour la dernière écriture. Contrôle numérique : $\dfrac{\sqrt{6} + \sqrt{2}}{4} \approx 0,966$ et $\cos 15° \approx 0,966$.
+  **Conclusion.** $\cos\dfrac{\pi}{12} = \dfrac{\sqrt{6} + \sqrt{2}}{4}$ et $\sin\dfrac{\pi}{12} = \dfrac{\sqrt{6} - \sqrt{2}}{4}$.
 
-  Conclusion : $\cos\dfrac{\pi}{12} = \dfrac{\sqrt{6} + \sqrt{2}}{4}$ et $\sin\dfrac{\pi}{12} = \dfrac{\sqrt{6} - \sqrt{2}}{4}$.
+  *Vérification :* $\dfrac{\sqrt{6} + \sqrt{2}}{4} \approx 0{,}966$, et la calculatrice donne $\cos 15° \approx 0{,}966$.
 
   **À retenir.** Calculer un même nombre sous forme algébrique et sous forme trigonométrique, puis identifier, permet d’obtenir des valeurs exactes de cosinus et de sinus d’angles « non remarquables » comme $\dfrac{\pi}{12}$, $\dfrac{5\pi}{12}$ ou $\dfrac{7\pi}{12}$.
 ---

@@ -17,19 +17,39 @@ indices:
     $(x - 1)^2$ est strictement positif des deux côtés de $1$. Pour $h$, factorise $x^2 - 4 = (x - 2)(x + 2)$ : près de $2$, le facteur $x + 2$ est positif.
 
 correction: |
-  **1.** En $-2$, le numérateur tend vers $1 - 3 \times (-2) = 7 > 0$ et le dénominateur $x + 2$ tend vers $0$.
+  > **1. Démarche.** En $-2$, on cherche la limite du numérateur et le **signe** du dénominateur de chaque côté. En l’infini, on factorise par $x$.
 
-  - Si $x > -2$, alors $x + 2 > 0$ : $\lim\limits_{x \to -2^+} f(x) = +\infty$.
-  - Si $x < -2$, alors $x + 2 < 0$ : $\lim\limits_{x \to -2^-} f(x) = -\infty$.
+  **Étape 1 : en $-2$.** Le numérateur $1 - 3x$ tend vers $1 - 3 \times (-2) = 7 > 0$, et le dénominateur $x + 2$ tend vers $0$.
 
-  En $\pm\infty$, $f(x)$ a la même limite que $\dfrac{-3x}{x} = -3$ : $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to +\infty} f(x) = -3$.
+  - Si $x > -2$, $x + 2 > 0$, donc $\lim\limits_{x \to -2^+} f(x) = +\infty$.
+  - Si $x < -2$, $x + 2 < 0$, donc $\lim\limits_{x \to -2^-} f(x) = -\infty$.
 
-  La courbe de $f$ admet une asymptote verticale d’équation $x = -2$ et une asymptote horizontale d’équation $y = -3$ (en $-\infty$ et en $+\infty$).
+  **Étape 2 : en l’infini.** Pour $x \neq 0$ et $x \neq -2$ :
 
-  **2.** En $1$, le numérateur tend vers $2 > 0$ et le dénominateur $(x - 1)^2$ tend vers $0$ en restant strictement positif, des deux côtés. Donc $\lim\limits_{x \to 1} g(x) = +\infty$ : la droite d’équation $x = 1$ est asymptote verticale.
+  $$
+  f(x) = \frac{x\left(\frac{1}{x} - 3\right)}{x\left(1 + \frac{2}{x}\right)} = \frac{\frac{1}{x} - 3}{1 + \frac{2}{x}}.
+  $$
 
-  **3.** La fonction $h$ est définie sur $\R \setminus \{-2\,;\,2\}$, et $x^2 - 4 = (x - 2)(x + 2)$. En $2$, le numérateur tend vers $2 > 0$ et le dénominateur tend vers $0$. Près de $2$, $x + 2 > 0$, donc le dénominateur a le signe de $x - 2$ :
+  Le numérateur tend vers $-3$ et le dénominateur vers $1$, en $-\infty$ comme en $+\infty$. Donc $f(x)$ tend vers $-3$.
 
-  - si $x > 2$, le dénominateur est positif : $\lim\limits_{x \to 2^+} h(x) = +\infty$ ;
-  - si $x < 2$ (et proche de $2$), il est négatif : $\lim\limits_{x \to 2^-} h(x) = -\infty$.
+  **Conclusion.** La courbe admet deux asymptotes : la droite d’équation $x = -2$ (verticale) et la droite d’équation $y = -3$ (horizontale, en $-\infty$ et en $+\infty$).
+
+  > **2. Démarche.** Le dénominateur est un carré : il est positif des deux côtés de $1$. Il suffit donc d’étudier une seule limite.
+
+  **Étape 1 : numérateur et dénominateur.** Quand $x$ tend vers $1$, $x + 1$ tend vers $2 > 0$, et $(x - 1)^2$ tend vers $0$ en restant strictement positif.
+
+  **Conclusion.** Par quotient, $\lim\limits_{x \to 1} g(x) = +\infty$. La droite d’équation $x = 1$ est asymptote verticale.
+
+  > **3. Démarche.** On factorise le dénominateur pour connaître son signe au voisinage de $2$.
+
+  **Étape 1 : factorisation.** $x^2 - 4 = (x - 2)(x + 2)$. Quand $x$ tend vers $2$, le numérateur $x$ tend vers $2 > 0$ et le dénominateur tend vers $0$.
+
+  **Étape 2 : signe du dénominateur.** Près de $2$, $x + 2$ est proche de $4$, donc positif. Le dénominateur a le signe de $x - 2$.
+
+  - Si $x > 2$, il est positif : $\lim\limits_{x \to 2^+} h(x) = +\infty$.
+  - Si $x < 2$, avec $x$ proche de $2$, il est négatif : $\lim\limits_{x \to 2^-} h(x) = -\infty$.
+
+  **Conclusion.** Les deux limites sont $-\infty$ à gauche et $+\infty$ à droite.
+
+  **À retenir.** Une limite de la forme « $\dfrac{a}{0}$ » avec $a \neq 0$ est toujours infinie. Seul le **signe** reste à déterminer : on l’étudie séparément à gauche et à droite.
 ---

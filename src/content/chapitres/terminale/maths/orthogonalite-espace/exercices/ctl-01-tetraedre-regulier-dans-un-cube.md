@@ -29,53 +29,118 @@ indices:
 correction: |
   > **1. Démarche.** Un vecteur est normal à un plan s’il est orthogonal à deux vecteurs directeurs non colinéaires de ce plan. On trouve ensuite la constante avec un point du plan.
 
-  $C(1\,;\,1\,;\,0)$, $F(1\,;\,0\,;\,1)$, $H(0\,;\,1\,;\,1)$, donc $\overrightarrow{CF}(0\,;\,-1\,;\,1)$ et $\overrightarrow{CH}(-1\,;\,0\,;\,1)$, non colinéaires. On a $\vec{n} \cdot \overrightarrow{CF} = 0 - 1 + 1 = 0$ et $\vec{n} \cdot \overrightarrow{CH} = -1 + 0 + 1 = 0$ : $\vec{n}$ est normal au plan $(CFH)$.
+  **Étape 1 : deux vecteurs du plan.** $C(1\,;\,1\,;\,0)$, $F(1\,;\,0\,;\,1)$ et $H(0\,;\,1\,;\,1)$, donc $\overrightarrow{CF}(0\,;\,-1\,;\,1)$ et $\overrightarrow{CH}(-1\,;\,0\,;\,1)$. Ils ne sont pas colinéaires : l’un a une première coordonnée nulle, l’autre non.
 
-  Une équation est donc $x + y + z + d = 0$ ; avec $C$ : $2 + d = 0$, soit $d = -2$. Le plan $(CFH)$ a pour équation $x + y + z - 2 = 0$ (on vérifie avec $F$ et $H$).
+  **Étape 2 : produits scalaires.**
+
+  $$
+  \begin{aligned}
+  \vec{n} \cdot \overrightarrow{CF} &= 0 - 1 + 1 = 0 \\
+  \vec{n} \cdot \overrightarrow{CH} &= -1 + 0 + 1 = 0
+  \end{aligned}
+  $$
+
+  $\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan $(CFH)$ : il est normal à ce plan.
+
+  **Étape 3 : équation.** Elle est de la forme $x + y + z + d = 0$. Avec $C$ : $1 + 1 + 0 + d = 0$, donc $d = -2$.
+
+  **Conclusion.** Le plan $(CFH)$ a pour équation $x + y + z - 2 = 0$.
+
+  *Vérification :* $F$ donne $1 + 0 + 1 - 2 = 0$ et $H$ donne $0 + 1 + 1 - 2 = 0$.
 
   > **2. Démarche.** La droite orthogonale au plan est dirigée par $\vec{n}$.
 
-  $\Delta : x = t$, $y = t$, $z = t$ ($t \in \R$). C’est la grande diagonale $(AG)$ du cube.
+  $\Delta$ est orthogonale au plan $(CFH)$, donc dirigée par $\vec{n}(1\,;\,1\,;\,1)$. Elle passe par $A(0\,;\,0\,;\,0)$ :
+
+  $$
+  \Delta : \begin{cases} x = t \\ y = t \\ z = t \end{cases} \qquad (t \in \R).
+  $$
+
+  *Remarque :* pour $t = 1$, on obtient $G(1\,;\,1\,;\,1)$. $\Delta$ est la grande diagonale $(AG)$ du cube.
 
   > **3. Démarche.** $K$ est l’intersection de $\Delta$ et du plan. On compare ensuite avec la moyenne des coordonnées de $C$, $F$, $H$.
 
-  Les coordonnées de $K$ vérifient le système formé par la représentation de $\Delta$ et l’équation du plan. On remplace $x$, $y$, $z$ dans cette équation :
+  **Étape 1 : coordonnées de $K$.** $K$ est le point commun à $\Delta$ et au plan $(CFH)$ :
 
   $$
-  \begin{cases} x = t \\ y = t \\ z = t \\ x + y + z - 2 = 0 \end{cases}
-  \iff
-  \begin{cases} x = t \\ y = t \\ z = t \\ 3t - 2 = 0 \end{cases}
-  \iff
-  \begin{cases} t = \dfrac{2}{3} \\ x = y = z = \dfrac{2}{3} \end{cases}
+  \begin{aligned}
+  & \begin{cases} x = t \\ y = t \\ z = t \\ x + y + z - 2 = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = t \\ y = t \\ z = t \\ 3t - 2 = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} t = \dfrac{2}{3} \\ x = y = z = \dfrac{2}{3} \end{cases}
+  \end{aligned}
   $$
 
   Donc $K\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$.
 
-  Le centre de gravité de $CFH$ a pour coordonnées $\left(\dfrac{1 + 1 + 0}{3}\,;\,\dfrac{1 + 0 + 1}{3}\,;\,\dfrac{0 + 1 + 1}{3}\right) = \left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$ : c’est bien $K$.
+  **Étape 2 : centre de gravité.** Ses coordonnées sont les moyennes de celles de $C$, $F$ et $H$ :
+
+  $$
+  \begin{aligned}
+  & \left(\frac{1 + 1 + 0}{3}\,;\,\frac{1 + 0 + 1}{3}\,;\,\frac{0 + 1 + 1}{3}\right) \\
+  =\ & \left(\frac{2}{3}\,;\,\frac{2}{3}\,;\,\frac{2}{3}\right).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $K$ est le centre de gravité du triangle $CFH$.
 
   > **4. Démarche.** Distance entre deux points dans un repère orthonormé.
 
-  $\overrightarrow{AK} = \dfrac{2}{3}\vec{n}$, donc $AK = \dfrac{2}{3}\|\vec{n}\| = \dfrac{2\sqrt{3}}{3}$.
+  $\overrightarrow{AK}\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right) = \dfrac{2}{3}\vec{n}$, donc :
+
+  $$
+  \begin{aligned}
+  AK &= \frac{2}{3}\|\vec{n}\| \\
+  &= \frac{2}{3}\sqrt{1 + 1 + 1} \\
+  &= \frac{2\sqrt{3}}{3}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $AK = \dfrac{2\sqrt{3}}{3} \approx 1{,}15$.
 
   > **5. Démarche.** Aire d’un triangle équilatéral, puis formule du volume avec la hauteur $AK$, qui est bien la hauteur issue de $A$ puisque $(AK)$ est orthogonale au plan $(CFH)$.
 
-  Le triangle $CFH$ a pour côté $a = \sqrt{2}$, donc pour hauteur $\dfrac{\sqrt{3}}{2}\sqrt{2}$ et pour aire
+  **Étape 1 : aire de $CFH$.** C’est un triangle équilatéral de côté $\sqrt{2}$. Sa hauteur mesure $\dfrac{\sqrt{3}}{2} \times \sqrt{2}$, donc :
 
   $$
-  \mathcal{B} = \frac{1}{2} \times \sqrt{2} \times \frac{\sqrt{3}}{2}\sqrt{2} = \frac{\sqrt{3}}{2}.
+  \begin{aligned}
+  \mathcal{B} &= \frac{1}{2} \times \sqrt{2} \times \frac{\sqrt{3}}{2} \times \sqrt{2} \\
+  &= \frac{2\sqrt{3}}{4} \\
+  &= \frac{\sqrt{3}}{2}.
+  \end{aligned}
   $$
 
-  Le volume vaut alors
+  **Étape 2 : volume.** $(AK)$ est orthogonale au plan $(CFH)$, donc $AK$ est la hauteur issue de $A$ :
 
   $$
-  V = \frac{1}{3} \times \frac{\sqrt{3}}{2} \times \frac{2\sqrt{3}}{3} = \frac{1}{3} \times \frac{2 \times 3}{6} = \frac{1}{3}.
+  \begin{aligned}
+  V &= \frac{1}{3} \times \mathcal{B} \times AK \\
+  &= \frac{1}{3} \times \frac{\sqrt{3}}{2} \times \frac{2\sqrt{3}}{3} \\
+  &= \frac{1}{3} \times \frac{2 \times 3}{6} \\
+  &= \frac{1}{3}.
+  \end{aligned}
   $$
+
+  **Conclusion.** Le volume du tétraèdre $ACFH$ est $\dfrac{1}{3}$ : c’est le tiers du volume du cube.
 
   > **6. Démarche.** Volume du cube moins le volume des quatre coins.
 
-  Le coin $ABCF$ a pour base le triangle rectangle $ABC$, d’aire $\dfrac{1}{2}$, et pour hauteur $BF = 1$ (l’arête $[BF]$ est orthogonale à la face du bas). Son volume est $\dfrac{1}{3} \times \dfrac{1}{2} \times 1 = \dfrac{1}{6}$.
+  **Étape 1 : volume d’un coin.** Le coin $ABCF$ a pour base le triangle $ABC$, rectangle en $B$, d’aire $\dfrac{1 \times 1}{2} = \dfrac{1}{2}$. Sa hauteur est $BF = 1$, car l’arête $[BF]$ est orthogonale à la face du bas. Son volume est :
 
-  Les quatre coins ($ABCF$, $ACDH$, $AEFH$ et $CFGH$) ont le même volume, donc $V = 1 - 4 \times \dfrac{1}{6} = \dfrac{1}{3}$ : on retrouve le résultat.
+  $$
+  \frac{1}{3} \times \frac{1}{2} \times 1 = \frac{1}{6}.
+  $$
+
+  **Étape 2 : volume restant.** Les quatre coins $ABCF$, $ACDH$, $AEFH$ et $CFGH$ ont le même volume. Le cube a pour volume $1$, donc :
+
+  $$
+  \begin{aligned}
+  V &= 1 - 4 \times \frac{1}{6} \\
+  &= 1 - \frac{2}{3} \\
+  &= \frac{1}{3}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On retrouve le résultat de la question 5.
 
   **À retenir.** Pour calculer la hauteur d’un tétraèdre, on projette orthogonalement le sommet sur le plan de la face opposée : droite dirigée par le vecteur normal, puis intersection avec le plan. La distance obtenue sert directement dans la formule du volume.
 ---

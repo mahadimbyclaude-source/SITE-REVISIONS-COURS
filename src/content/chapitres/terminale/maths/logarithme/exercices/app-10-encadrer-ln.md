@@ -24,37 +24,64 @@ indices:
 correction: |
   > **1. Démarche.** Pour montrer qu’une expression est positive, on étudie la fonction différence $g$ et on cherche son minimum : si le minimum est positif ou nul, toutes les valeurs le sont.
 
-  Pour tout $x > 0$ :
+  **Étape 1 : dérivée.** Pour tout $x > 0$ :
 
   $$
   g'(x) = 1 - \frac{1}{x} = \frac{x - 1}{x}.
   $$
 
-  Comme $x > 0$, $g'(x)$ a le signe de $x - 1$ : $g$ est décroissante sur $\interof{0}{1}$ et croissante sur $\interfo{1}{+\infty}$. Son minimum est $g(1) = 1 - 1 - \ln 1 = 0$.
+  **Étape 2 : variations.** Comme $x > 0$, $g'(x)$ a le signe de $x - 1$ : $g$ est décroissante sur $\interof{0}{1}$ et croissante sur $\interfo{1}{+\infty}$.
 
-  Donc $g(x) \geq 0$ pour tout $x > 0$, c’est-à-dire $\ln x \leq x - 1$.
+  **Étape 3 : minimum.** $g(1) = 1 - 1 - \ln 1 = 0$.
+
+  **Conclusion.** Pour tout $x > 0$, $g(x) \geq 0$, c’est-à-dire $x - 1 - \ln x \geq 0$, donc $\ln x \leq x - 1$.
 
   > **2. Démarche.** L’inégalité est vraie pour **tout** réel strictement positif : on peut l’utiliser avec $\dfrac{1}{x}$ à la place de $x$, puis simplifier avec $\ln\left(\dfrac{1}{x}\right) = -\ln x$.
 
-  Pour $x > 0$, $\dfrac{1}{x} > 0$, donc $\ln\left(\dfrac{1}{x}\right) \leq \dfrac{1}{x} - 1$, soit $-\ln x \leq \dfrac{1}{x} - 1$. En multipliant par $-1$ (ce qui change le sens) : $\ln x \geq 1 - \dfrac{1}{x}$.
-
-  > **3. Démarche.** On a maintenant deux inégalités, une de chaque côté : on les applique avec $x = 1,1$.
+  **Étape 1 : remplacement.** Pour $x > 0$, $\dfrac{1}{x} > 0$ : on peut appliquer l’inégalité.
 
   $$
-  1 - \frac{1}{1,1} \leq \ln 1,1 \leq 1,1 - 1, \qquad\text{soit}\qquad \frac{1}{11} \leq \ln 1,1 \leq 0,1.
+  \ln\left(\frac{1}{x}\right) \leq \frac{1}{x} - 1.
   $$
 
-  Comme $\dfrac{1}{11} \approx 0,0909$, on a $0,0909 \leq \ln 1,1 \leq 0,1$. La calculatrice donne $\ln 1,1 \approx 0,0953$, qui est bien dans l’encadrement.
+  **Étape 2 : simplification.** $\ln\left(\dfrac{1}{x}\right) = -\ln x$, donc $-\ln x \leq \dfrac{1}{x} - 1$.
+
+  **Étape 3 : multiplication par $-1$.** Le sens change : $\ln x \geq -\dfrac{1}{x} + 1$.
+
+  **Conclusion.** Pour tout $x > 0$, $\ln x \geq 1 - \dfrac{1}{x}$.
+
+  > **3. Démarche.** On a maintenant deux inégalités, une de chaque côté : on les applique avec $x = 1{,}1$.
+
+  **Étape 1 : encadrement.** On prend $x = 1{,}1$ :
+
+  $$
+  1 - \frac{1}{1{,}1} \leq \ln 1{,}1 \leq 1{,}1 - 1.
+  $$
+
+  **Étape 2 : calcul des bornes.** $1 - \dfrac{1}{1{,}1} = 1 - \dfrac{10}{11} = \dfrac{1}{11} \approx 0{,}0909$, et $1{,}1 - 1 = 0{,}1$.
+
+  **Conclusion.** $\dfrac{1}{11} \leq \ln 1{,}1 \leq 0{,}1$, donc $0{,}0909 \leq \ln 1{,}1 \leq 0{,}1$. La calculatrice donne $\ln 1{,}1 \approx 0{,}0953$ : c’est bien dans l’encadrement.
 
   > **4. Démarche.** On reconnaît $\ln(n + 1) - \ln n = \ln\left(\dfrac{n + 1}{n}\right)$. On applique donc les deux inégalités avec $x = \dfrac{n + 1}{n}$, et on simplifie chaque membre.
 
-  Soit $n \geq 1$ et $x = \dfrac{n + 1}{n} > 0$. D’une part, $\ln x \leq x - 1 = \dfrac{n + 1}{n} - 1 = \dfrac{1}{n}$. D’autre part :
+  **Étape 1 : choix de $x$.** Soit $n \geq 1$. On pose $x = \dfrac{n + 1}{n} > 0$, donc $\ln x = \ln(n + 1) - \ln n$.
+
+  **Étape 2 : majoration.** Avec $\ln x \leq x - 1$ :
 
   $$
-  \ln x \geq 1 - \frac{1}{x} = 1 - \frac{n}{n + 1} = \frac{1}{n + 1}.
+  \ln x \leq \frac{n + 1}{n} - 1 = \frac{n + 1 - n}{n} = \frac{1}{n}.
   $$
 
-  Comme $\ln x = \ln(n + 1) - \ln n$, on obtient bien $\dfrac{1}{n + 1} \leq \ln(n + 1) - \ln n \leq \dfrac{1}{n}$.
+  **Étape 3 : minoration.** Avec $\ln x \geq 1 - \dfrac{1}{x}$ :
+
+  $$
+  \begin{aligned}
+  \ln x \geq 1 - \frac{n}{n + 1} &= \frac{n + 1 - n}{n + 1} \\
+  &= \frac{1}{n + 1}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Pour tout entier $n \geq 1$, $\dfrac{1}{n + 1} \leq \ln(n + 1) - \ln n \leq \dfrac{1}{n}$.
 
   **À retenir.** Pour démontrer une inégalité entre deux fonctions, on étudie leur différence et on cherche son minimum. Une inégalité vraie pour tout $x > 0$ peut être réutilisée avec n’importe quelle expression strictement positive à la place de $x$ : c’est une source d’encadrements.
 ---

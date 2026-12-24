@@ -29,42 +29,104 @@ indices:
 correction: |
   > **1. Démarche.** On ne connaît pas $f$ et $g$, seulement certaines de leurs intégrales : on utilise uniquement les propriétés (Chasles, linéarité, échange des bornes).
 
-  1. Chasles : $\displaystyle\int_0^3 f = \int_0^1 f + \int_1^3 f = 2 + (-5) = -3$.
-  2. Linéarité : $\displaystyle\int_0^1 (2f - 3g) = 2\int_0^1 f - 3\int_0^1 g = 4 - 9 = -5$.
-  3. Échange des bornes : $\displaystyle\int_3^1 f = -\int_1^3 f = 5$.
-  4. Linéarité : $\displaystyle\int_0^1 \big(f(x) + 4\big)\,\mathrm{d}x = \int_0^1 f(x)\,\mathrm{d}x + \int_0^1 4\,\mathrm{d}x = 2 + 4 = 6$.
+  **1.a.** On coupe l’intervalle $\interff{0}{3}$ en $1$ avec la relation de Chasles :
+
+  $$
+  \begin{aligned}
+  \int_0^3 f(x)\,\mathrm{d}x &= \int_0^1 f(x)\,\mathrm{d}x + \int_1^3 f(x)\,\mathrm{d}x \\
+  &= 2 + (-5) \\
+  &= -3.
+  \end{aligned}
+  $$
+
+  **1.b.** Par linéarité, on sépare la différence et on sort les constantes $2$ et $3$ :
+
+  $$
+  \begin{aligned}
+  & \int_0^1 \big(2f(x) - 3g(x)\big)\,\mathrm{d}x \\
+  =\ & 2\int_0^1 f(x)\,\mathrm{d}x - 3\int_0^1 g(x)\,\mathrm{d}x \\
+  =\ & 2 \times 2 - 3 \times 3 \\
+  =\ & 4 - 9 \\
+  =\ & -5.
+  \end{aligned}
+  $$
+
+  **1.c.** Échanger les bornes change le signe :
+
+  $$
+  \begin{aligned}
+  \int_3^1 f(x)\,\mathrm{d}x &= -\int_1^3 f(x)\,\mathrm{d}x \\
+  &= -(-5) \\
+  &= 5.
+  \end{aligned}
+  $$
+
+  **1.d.** Par linéarité, et comme l’intégrale de la constante $4$ sur $\interff{0}{1}$ vaut $4 \times (1 - 0) = 4$ :
+
+  $$
+  \begin{aligned}
+  \int_0^1 \big(f(x) + 4\big)\,\mathrm{d}x &= \int_0^1 f(x)\,\mathrm{d}x + \int_0^1 4\,\mathrm{d}x \\
+  &= 2 + 4 \\
+  &= 6.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** La fonction $h$ a deux expressions : on coupe l’intervalle en $1$ (relation de Chasles) et on intègre chaque expression sur son morceau.
 
-  $$
-  \int_0^3 h(x)\,\mathrm{d}x = \int_0^1 x^2\,\mathrm{d}x + \int_1^3 (2x - 1)\,\mathrm{d}x = \left[\frac{x^3}{3}\right]_0^1 + \Big[x^2 - x\Big]_1^3
-  $$
+  **Étape 1 : découpage.** $h(x) = x^2$ sur $\interff{0}{1}$ et $h(x) = 2x - 1$ sur $\interff{1}{3}$ (en $1$, les deux expressions valent $1$) :
 
   $$
-  = \frac{1}{3} + (6 - 0) = \frac{19}{3}.
+  \int_0^3 h(x)\,\mathrm{d}x = \int_0^1 x^2\,\mathrm{d}x + \int_1^3 (2x - 1)\,\mathrm{d}x.
   $$
+
+  **Étape 2 : première intégrale.** $\displaystyle\int_0^1 x^2\,\mathrm{d}x = \left[\frac{x^3}{3}\right]_0^1 = \frac{1}{3}$.
+
+  **Étape 3 : seconde intégrale.**
+
+  $$
+  \begin{aligned}
+  \int_1^3 (2x - 1)\,\mathrm{d}x &= \Big[x^2 - x\Big]_1^3 \\
+  &= (9 - 3) - (1 - 1) \\
+  &= 6.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\displaystyle\int_0^3 h(x)\,\mathrm{d}x = \frac{1}{3} + 6 = \frac{1}{3} + \frac{18}{3} = \frac{19}{3}$.
 
   > **3. Démarche.** On ne sait pas trouver directement une primitive de $\cos^2$ ou de $\sin^2$. Mais par linéarité, $I + J$ et $I - J$ sont des intégrales de fonctions simples. On résout ensuite un système.
 
-  1. Par linéarité et comme $\cos^2 x + \sin^2 x = 1$ :
+  **3.a. Calcul de $I + J$.** On regroupe les deux intégrales, puis on utilise $\cos^2 x + \sin^2 x = 1$ :
 
   $$
-  I + J = \int_0^{\pi} 1\,\mathrm{d}x = \pi
+  \begin{aligned}
+  I + J &= \int_0^{\pi} \left(\cos^2 x + \sin^2 x\right)\mathrm{d}x \\
+  &= \int_0^{\pi} 1\,\mathrm{d}x \\
+  &= \pi.
+  \end{aligned}
   $$
 
-  $$
-  I - J = \int_0^{\pi} \cos(2x)\,\mathrm{d}x = \left[\frac{\sin(2x)}{2}\right]_0^{\pi} = 0.
-  $$
-
-  2. On obtient un système d’inconnues $I$ et $J$. On remplace la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$) :
+  **Calcul de $I - J$.** On utilise l’égalité admise. Une primitive de $\cos(2x)$ est $\dfrac{\sin(2x)}{2}$ :
 
   $$
-  \begin{cases} I + J = \pi \\ I - J = 0 \end{cases}
-  \iff
-  \begin{cases} I + J = \pi \\ 2I = \pi \end{cases}
-  \iff
-  \begin{cases} I = \dfrac{\pi}{2} \\ J = \dfrac{\pi}{2} \end{cases}
+  \begin{aligned}
+  I - J &= \int_0^{\pi} \cos(2x)\,\mathrm{d}x \\
+  &= \left[\frac{\sin(2x)}{2}\right]_0^{\pi} \\
+  &= \frac{\sin(2\pi)}{2} - \frac{\sin 0}{2} \\
+  &= 0.
+  \end{aligned}
   $$
+
+  **3.b.** On obtient un système d’inconnues $I$ et $J$. On remplace la seconde équation par la somme des deux ($L_2 \leftarrow L_1 + L_2$), ce qui élimine $J$ :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} I + J = \pi \\ I - J = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} I + J = \pi \\ 2I = \pi \end{cases} \\[6pt]
+  \iff\ & \begin{cases} I = \dfrac{\pi}{2} \\ J = \dfrac{\pi}{2} \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** $I = J = \dfrac{\pi}{2}$.
 
   **À retenir.** La relation de Chasles permet de découper un intervalle (fonction définie par morceaux, changement de signe) ; la linéarité permet de séparer une somme ou de combiner des intégrales qu’on ne sait pas calculer seules.
 ---

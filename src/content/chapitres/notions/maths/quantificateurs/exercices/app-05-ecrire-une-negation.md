@@ -24,27 +24,51 @@ indices:
 correction: |
   > **1. Démarche.** On échange le quantificateur et on nie $>$.
 
-  $\exists x \in \R,\ f(x) \leq 0$ : $f$ prend au moins une valeur négative ou nulle.
+  $\forall$ devient $\exists$, et la négation de « $f(x) > 0$ » est « $f(x) \leq 0$ ».
+
+  **Conclusion.** $\exists x \in \R,\ f(x) \leq 0$.
+
+  *En français :* $f$ prend au moins une valeur négative ou nulle.
 
   > **2. Démarche.** On échange le quantificateur et on nie $=$.
 
-  $\forall x \in \interff{0}{1},\ f(x) \neq 2$ : $f$ ne prend jamais la valeur $2$ sur $\interff{0}{1}$.
+  $\exists$ devient $\forall$, et la négation de « $f(x) = 2$ » est « $f(x) \neq 2$ ». L’ensemble $\interff{0}{1}$ ne change pas.
+
+  **Conclusion.** $\forall x \in \interff{0}{1},\ f(x) \neq 2$.
+
+  *En français :* $f$ ne prend jamais la valeur $2$ sur $\interff{0}{1}$.
 
   > **3. Démarche.** Même méthode.
 
-  $\exists n \in \N,\ u_n > 5$ : au moins un terme dépasse $5$.
+  $\forall$ devient $\exists$, et la négation de « $u_n \leq 5$ » est « $u_n > 5$ ».
+
+  **Conclusion.** $\exists n \in \N,\ u_n > 5$.
+
+  *En français :* au moins un terme de la suite dépasse $5$.
 
   > **4. Démarche.** La négation de « $A$ et $B$ » est « $\text{non}(A)$ ou $\text{non}(B)$ ».
 
-  $\exists x \in \R,\ \big(f(x) < 0 \text{ ou } g(x) < 0\big)$ : en au moins un réel, l’une des deux fonctions est strictement négative.
+  $\forall$ devient $\exists$, et « et » devient « ou ». Les négations de « $f(x) \geq 0$ » et « $g(x) \geq 0$ » sont « $f(x) < 0$ » et « $g(x) < 0$ ».
+
+  **Conclusion.** $\exists x \in \R,\ \big(f(x) < 0 \text{ ou } g(x) < 0\big)$.
+
+  *En français :* il y a au moins un réel où l’une des deux fonctions est strictement négative.
 
   > **5. Démarche.** « Tous » devient « au moins un », et « au moins $10$ » devient « moins de $10$ ».
 
-  « Au moins un élève de la classe a strictement moins de $10$. »
+  « Tous les élèves » devient « au moins un élève ». La négation de « avoir au moins $10$ » est « avoir strictement moins de $10$ ».
+
+  **Conclusion.** « Au moins un élève de la classe a strictement moins de $10$. »
+
+  *Attention :* « Aucun élève n’a au moins $10$ » n’est pas la négation : c’est une phrase beaucoup plus forte.
 
   > **6. Démarche.** On écrit la négation, puis on cherche un exemple.
 
-  Négation : « Aucun entier pair n’est premier », c’est-à-dire « tout entier pair n’est pas premier ». La phrase de départ est vraie : $2$ est pair et premier. Sa négation est donc fausse.
+  **Étape 1 : négation.** « Il existe » devient « pour tout » : « Aucun entier pair n’est premier. »
+
+  **Étape 2 : valeur de vérité.** L’entier $2$ est pair, et il est premier. La phrase de départ est donc vraie.
+
+  **Conclusion.** La phrase de départ est vraie, et sa négation est fausse.
 
   **À retenir.** Une proposition et sa négation ne sont jamais vraies en même temps : l’une des deux est vraie, l’autre fausse.
 ---

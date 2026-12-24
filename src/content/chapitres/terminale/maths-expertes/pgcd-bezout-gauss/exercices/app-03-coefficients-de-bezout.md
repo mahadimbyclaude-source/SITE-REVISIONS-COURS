@@ -19,33 +19,61 @@ indices:
 correction: |
   > **1. Démarche.** Algorithme d’Euclide.
 
-  $120 = 84 \times 1 + 36$, $84 = 36 \times 2 + 12$, $36 = 12 \times 3 + 0$. Le dernier reste non nul est $12$ : $\operatorname{PGCD}(120\,;\,84) = 12$.
-
-  > **2. Démarche.** On écrit $12$ à partir de la deuxième division, puis on remplace $36$ grâce à la première.
-
-  $12 = 84 - 2 \times 36$ et $36 = 120 - 84$. Donc
-
-  $$
-  12 = 84 - 2(120 - 84) = 3 \times 84 - 2 \times 120.
-  $$
-
-  On peut prendre $u = -2$ et $v = 3$. Vérification : $120 \times (-2) + 84 \times 3 = -240 + 252 = 12$.
-
-  > **3. Démarche.** Même méthode avec $23$ et $17$.
+  **Étape 1 : divisions successives.**
 
   $$
   \begin{aligned}
-  23 &= 17 \times 1 + 6 & 6 &= 23 - 17 \\
-  17 &= 6 \times 2 + 5 & 5 &= 17 - 2 \times 6 \\
-  6 &= 5 \times 1 + 1 & 1 &= 6 - 5
+  120 &= 84 \times 1 + 36 \\
+  84 &= 36 \times 2 + 12 \\
+  36 &= 12 \times 3 + 0
   \end{aligned}
   $$
 
-  On remonte : $1 = 6 - (17 - 2 \times 6) = 3 \times 6 - 17 = 3(23 - 17) - 17 = 3 \times 23 - 4 \times 17$.
+  **Conclusion.** Le dernier reste non nul est $12$ : $\operatorname{PGCD}(120\,;\,84) = 12$.
 
-  On peut prendre $u = 3$ et $v = -4$. Vérification : $69 - 68 = 1$.
+  > **2. Démarche.** On écrit $12$ à partir de la deuxième division, puis on remplace $36$ grâce à la première.
 
-  Conclusion : $\operatorname{PGCD}(120\,;\,84) = 12 = 120 \times (-2) + 84 \times 3$, et $23 \times 3 + 17 \times (-4) = 1$.
+  **Étape 1 : isoler les restes.** Les deux premières divisions donnent $36 = 120 - 84$ et $12 = 84 - 2 \times 36$.
+
+  **Étape 2 : remplacer $36$.**
+
+  $$
+  \begin{aligned}
+  12 &= 84 - 2 \times (120 - 84) \\
+  &= 84 - 2 \times 120 + 2 \times 84 \\
+  &= 120 \times (-2) + 84 \times 3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On peut prendre $u = -2$ et $v = 3$.
+
+  *Vérification :* $120 \times (-2) + 84 \times 3 = -240 + 252 = 12$.
+
+  > **3. Démarche.** Même méthode avec $23$ et $17$.
+
+  **Étape 1 : divisions et restes isolés.**
+
+  | Division | Reste isolé |
+  | --- | --- |
+  | $23 = 17 \times 1 + 6$ | $6 = 23 - 17$ |
+  | $17 = 6 \times 2 + 5$ | $5 = 17 - 2 \times 6$ |
+  | $6 = 5 \times 1 + 1$ | $1 = 6 - 5$ |
+
+  **Étape 2 : remontée.** On part de la dernière ligne et on remplace $5$, puis $6$ :
+
+  $$
+  \begin{aligned}
+  1 &= 6 - 5 \\
+  &= 6 - (17 - 2 \times 6) \\
+  &= 3 \times 6 - 17 \\
+  &= 3 \times (23 - 17) - 17 \\
+  &= 23 \times 3 + 17 \times (-4).
+  \end{aligned}
+  $$
+
+  **Conclusion.** On peut prendre $u = 3$ et $v = -4$.
+
+  *Vérification :* $23 \times 3 - 17 \times 4 = 69 - 68 = 1$.
 
   **À retenir.** L’algorithme d’Euclide « remonté » fournit toujours des coefficients de Bézout. Ces coefficients ne sont pas uniques, mais une vérification finale par le calcul est indispensable.
 ---

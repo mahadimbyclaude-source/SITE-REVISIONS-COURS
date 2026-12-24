@@ -31,41 +31,122 @@ indices:
     Question 4.c : si $u_n \geq 5$, alors $u_n - 1 \geq 4$ et $u_n - 4 \geq 1$. Question 4.d : raisonne par l’absurde, avec la limite $\ell$ et l’inégalité $u_n \geq 5$.
 
 correction: |
-  **1.** Soit $0 \leq x \leq y$. Alors $x^2 \leq y^2$, car la fonction carré est croissante sur $\interfo{0}{+\infty}$, donc $\dfrac{x^2 + 4}{5} \leq \dfrac{y^2 + 4}{5}$ : $f$ est croissante sur $\interfo{0}{+\infty}$.
+  > **1. Démarche.** On montre que $f$ conserve l’ordre sur $\interfo{0}{+\infty}$, puis on ramène $f(x) = x$ à une équation du second degré.
 
-  $f(x) = x \iff x^2 + 4 = 5x \iff x^2 - 5x + 4 = 0 \iff (x - 1)(x - 4) = 0$. Les solutions sont $1$ et $4$.
+  **Étape 1 : variations.** Soit $0 \leq x \leq y$. La fonction carré est croissante sur $\interfo{0}{+\infty}$, donc $x^2 \leq y^2$. On ajoute $4$, puis on divise par $5 > 0$ :
 
-  **2.a.** **Initialisation.** $u_0 = 2$ et $u_1 = \dfrac{4 + 4}{5} = 1,6$, donc $1 \leq u_1 \leq u_0 \leq 2$.
+  $$
+  \frac{x^2 + 4}{5} \leq \frac{y^2 + 4}{5}, \quad \text{soit} \quad f(x) \leq f(y).
+  $$
 
-  **Hérédité.** Soit $n \in \N$ tel que $1 \leq u_{n+1} \leq u_n \leq 2$. Comme $f$ est croissante sur $\interfo{0}{+\infty}$, $f(1) \leq f(u_{n+1}) \leq f(u_n) \leq f(2)$, c’est-à-dire $1 \leq u_{n+2} \leq u_{n+1} \leq 1,6 \leq 2$.
+  **Étape 2 : équation.**
+
+  $$
+  \begin{aligned}
+  f(x) = x &\iff x^2 + 4 = 5x \\
+  &\iff x^2 - 5x + 4 = 0 \\
+  &\iff (x - 1)(x - 4) = 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $f$ est croissante sur $\interfo{0}{+\infty}$, et $f(x) = x$ a deux solutions : $1$ et $4$.
+
+  > **2.a. Démarche.** On applique la fonction croissante $f$ à tous les membres, en utilisant $f(1) = 1$.
+
+  **Étape 1 : initialisation.** $u_0 = 2$ et $u_1 = \dfrac{2^2 + 4}{5} = \dfrac{8}{5} = 1{,}6$. On a bien $1 \leq 1{,}6 \leq 2 \leq 2$.
+
+  **Étape 2 : hérédité.** Soit $n \in \N$ tel que $1 \leq u_{n+1} \leq u_n \leq 2$. Ces nombres sont positifs et $f$ est croissante sur $\interfo{0}{+\infty}$ :
+
+  $$
+  f(1) \leq f(u_{n+1}) \leq f(u_n) \leq f(2),
+  $$
+
+  c’est-à-dire $1 \leq u_{n+2} \leq u_{n+1} \leq 1{,}6$. Comme $1{,}6 \leq 2$, la propriété est vraie au rang $n + 1$.
 
   **Conclusion.** Pour tout $n \in \N$, $1 \leq u_{n+1} \leq u_n \leq 2$.
 
-  **2.b.** La suite $(u_n)$ est décroissante et minorée par $1$ : d’après le théorème de convergence monotone, elle converge vers un réel $\ell$, avec $1 \leq \ell \leq 2$ (on passe à la limite dans $1 \leq u_n \leq 2$).
+  > **2.b. Démarche.** Convergence monotone, puis équation $\ell = f(\ell)$, déjà résolue à la question 1.
 
-  La fonction $f$ est continue sur $\R$ (polynôme), donc en $\ell$. D’après le théorème du point fixe, $f(\ell) = \ell$, donc $\ell = 1$ ou $\ell = 4$. Comme $\ell \leq 2$, la suite converge vers $1$.
+  **Étape 1 : convergence.** $(u_n)$ est décroissante et minorée par $1$ : elle converge vers un réel $\ell$. Comme $1 \leq u_n \leq 2$ pour tout $n$, on a $1 \leq \ell \leq 2$.
 
-  **3.** Si $u_0 = 4$, alors $u_1 = f(4) = 4$, et par une récurrence immédiate $u_n = 4$ pour tout $n$ : la suite est constante, égale à $4$.
+  **Étape 2 : valeur.** $f$ est continue sur $\R$ (polynôme), donc $f(\ell) = \ell$ : $\ell = 1$ ou $\ell = 4$. Comme $\ell \leq 2$, on garde $1$.
 
-  **4.a.** Pour tout $n$ :
+  **Conclusion.** Pour $a = 2$, la suite converge vers $1$.
+
+  > **3. Démarche.** $4$ est solution de $f(x) = x$ : si un terme vaut $4$, le suivant vaut encore $4$.
+
+  $u_0 = 4$. De plus, si $u_n = 4$, alors $u_{n+1} = f(4) = \dfrac{16 + 4}{5} = 4$. Par récurrence, $u_n = 4$ pour tout $n \in \N$.
+
+  **Conclusion.** Pour $a = 4$, la suite est constante, égale à $4$.
+
+  > **4.a. Démarche.** On calcule la différence, puis on factorise le trinôme déjà rencontré à la question 1.
+
+  Pour tout $n \in \N$ :
 
   $$
-  u_{n+1} - u_n = \frac{u_n^2 + 4}{5} - u_n = \frac{u_n^2 - 5u_n + 4}{5} = \frac{(u_n - 1)(u_n - 4)}{5}.
+  \begin{aligned}
+  u_{n+1} - u_n &= \frac{u_n^2 + 4}{5} - \frac{5u_n}{5} \\
+  &= \frac{u_n^2 - 5u_n + 4}{5} \\
+  &= \frac{(u_n - 1)(u_n - 4)}{5}.
+  \end{aligned}
   $$
 
-  **4.b.** **Initialisation.** $u_0 = 5 \geq 5$.
+  > **4.b. Démarche.** On applique $f$, croissante, à l’inégalité $u_n \geq 5$.
 
-  **Hérédité.** Soit $n \in \N$ tel que $u_n \geq 5$. Comme $f$ est croissante sur $\interfo{0}{+\infty}$, $u_{n+1} = f(u_n) \geq f(5) = \dfrac{29}{5} = 5,8 \geq 5$.
+  **Étape 1 : initialisation.** $u_0 = 5 \geq 5$.
+
+  **Étape 2 : hérédité.** Soit $n \in \N$ tel que $u_n \geq 5$. Alors
+
+  $$
+  \begin{aligned}
+  u_{n+1} &= f(u_n) \geq f(5) \\
+  &= \frac{25 + 4}{5} \\
+  &= \frac{29}{5} \\
+  &= 5{,}8 \geq 5.
+  \end{aligned}
+  $$
 
   **Conclusion.** Pour tout $n \in \N$, $u_n \geq 5$.
 
-  **4.c.** Pour tout $n$, $u_n \geq 5$, donc $u_n - 1 \geq 4 > 0$ et $u_n - 4 \geq 1 > 0$. Par produit d’inégalités entre nombres positifs, $(u_n - 1)(u_n - 4) \geq 4$, donc $u_{n+1} - u_n \geq \dfrac{4}{5}$.
+  > **4.c. Démarche.** On minore chaque facteur de la question 4.a, puis on montre par récurrence que la suite augmente au moins aussi vite qu’une suite arithmétique.
 
-  On montre alors $u_n \geq 5 + \dfrac{4}{5}n$ par récurrence : c’est vrai pour $n = 0$, et si $u_n \geq 5 + \dfrac{4}{5}n$, alors $u_{n+1} \geq u_n + \dfrac{4}{5} \geq 5 + \dfrac{4}{5}(n + 1)$.
+  **Étape 1 : minoration de la différence.** Pour tout $n$, $u_n \geq 5$, donc $u_n - 1 \geq 4$ et $u_n - 4 \geq 1$. Ces nombres sont positifs, donc on peut multiplier les inégalités :
 
-  Comme $\lim\limits_{n \to +\infty} \left(5 + \dfrac{4}{5}n\right) = +\infty$, par comparaison $\lim\limits_{n \to +\infty} u_n = +\infty$.
+  $$
+  (u_n - 1)(u_n - 4) \geq 4 \times 1 = 4,
+  $$
 
-  **4.d.** Supposons que $(u_n)$ converge vers un réel $\ell$. Comme $u_n \geq 5$ pour tout $n$, on a $\ell \geq 5$. Comme $f$ est continue en $\ell$, le théorème du point fixe donne $f(\ell) = \ell$, donc $\ell = 1$ ou $\ell = 4$, ce qui contredit $\ell \geq 5$. La suite ne converge donc pas.
+  d’où
 
-  **Bilan.** Selon la valeur de départ, la suite peut converger vers le point fixe $1$, rester sur le point fixe $4$, ou tendre vers $+\infty$ : le point fixe $4$ « repousse » les termes, alors que $1$ les « attire ».
+  $$
+  u_{n+1} - u_n \geq \frac{4}{5}.
+  $$
+
+  **Étape 2 : récurrence.** Au rang $0$ : $u_0 = 5 \geq 5 + 0$. Si $u_n \geq 5 + \dfrac{4}{5}n$, alors
+
+  $$
+  \begin{aligned}
+  u_{n+1} &\geq u_n + \frac{4}{5} \\
+  &\geq 5 + \frac{4}{5}n + \frac{4}{5} \\
+  &= 5 + \frac{4}{5}(n + 1).
+  \end{aligned}
+  $$
+
+  La propriété est donc vraie pour tout $n \in \N$.
+
+  **Étape 3 : limite.** $\lim\limits_{n \to +\infty} \left(5 + \dfrac{4}{5}n\right) = +\infty$.
+
+  **Conclusion.** Par comparaison, $\lim\limits_{n \to +\infty} u_n = +\infty$.
+
+  > **4.d. Démarche.** On raisonne par l’absurde : on suppose que la suite converge et on cherche une contradiction.
+
+  **Étape 1 : hypothèse.** Supposons que $(u_n)$ converge vers un réel $\ell$. Comme $u_n \geq 5$ pour tout $n$, on a $\ell \geq 5$.
+
+  **Étape 2 : contradiction.** $f$ est continue, donc $f(\ell) = \ell$, ce qui donne $\ell = 1$ ou $\ell = 4$. Aucune de ces valeurs n’est supérieure ou égale à $5$.
+
+  **Conclusion.** L’hypothèse est fausse : $(u_n)$ ne converge pas.
+
+  *Bilan :* selon la valeur de départ, la suite converge vers $1$, reste égale à $4$ ou tend vers $+\infty$. Le point fixe $1$ « attire » les termes, alors que $4$ les « repousse ».
+
+  **À retenir.** Avec la même fonction $f$, tout change selon $u_0$. L’équation $f(\ell) = \ell$ donne les limites possibles, et l’encadrement de la suite permet de choisir (ou de montrer qu’il n’y en a aucune).
 ---

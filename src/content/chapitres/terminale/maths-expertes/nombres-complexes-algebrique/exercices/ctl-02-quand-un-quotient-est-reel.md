@@ -37,61 +37,127 @@ indices:
 correction: |
   > **1. Démarche.** On remplace $z$ et on met le quotient sous forme algébrique.
 
-  Pour $z = 2 + \mathrm{i}$ : $Z = \dfrac{2 + 2\mathrm{i}}{1 + \mathrm{i}} = \dfrac{2(1 + \mathrm{i})}{1 + \mathrm{i}} = 2$.
-
-  Pour $z = 0$ : $Z = \dfrac{\mathrm{i}}{-1} = -\mathrm{i}$.
-
-  > **2. Démarche.** Le dénominateur $z - 1 = (x - 1) + \mathrm{i}y$ a pour conjugué $(x - 1) - \mathrm{i}y$. On multiplie en haut et en bas par ce conjugué, et on développe le numérateur.
-
-  Le dénominateur devient $(x - 1)^2 + y^2$, non nul car $(x\,;\,y) \neq (1\,;\,0)$. Le numérateur vaut
+  **Pour $z = 2 + \mathrm{i}$.**
 
   $$
   \begin{aligned}
-  \big(x + \mathrm{i}(y + 1)\big)\big((x - 1) - \mathrm{i}y\big)
-  &= x(x - 1) - \mathrm{i}xy + \mathrm{i}(y + 1)(x - 1) + y(y + 1) \\
-  &= \left(x^2 - x + y^2 + y\right) + \mathrm{i}\big((y + 1)(x - 1) - xy\big).
+  Z &= \frac{2 + \mathrm{i} + \mathrm{i}}{2 + \mathrm{i} - 1} \\
+  &= \frac{2 + 2\mathrm{i}}{1 + \mathrm{i}} \\
+  &= \frac{2(1 + \mathrm{i})}{1 + \mathrm{i}} \\
+  &= 2.
   \end{aligned}
   $$
 
-  Or $(y + 1)(x - 1) - xy = xy - y + x - 1 - xy = x - y - 1$. En divisant par le réel $(x - 1)^2 + y^2$, on obtient l’expression demandée.
+  **Pour $z = 0$.**
+
+  $$
+  Z = \frac{0 + \mathrm{i}}{0 - 1} = -\mathrm{i}.
+  $$
+
+  > **2. Démarche.** Le dénominateur $z - 1 = (x - 1) + \mathrm{i}y$ a pour conjugué $(x - 1) - \mathrm{i}y$. On multiplie en haut et en bas par ce conjugué, et on développe le numérateur.
+
+  **Étape 1 : numérateur et dénominateur.** Avec $z = x + \mathrm{i}y$ :
+
+  $$
+  \begin{aligned}
+  z + \mathrm{i} &= x + \mathrm{i}(y + 1) \\
+  z - 1 &= (x - 1) + \mathrm{i}y
+  \end{aligned}
+  $$
+
+  **Étape 2 : multiplication par le conjugué.** Le conjugué de $z - 1$ est $(x - 1) - \mathrm{i}y$. Le dénominateur devient $(x - 1)^2 + y^2$, qui n’est pas nul car $(x\,;\,y) \neq (1\,;\,0)$. Le numérateur devient :
+
+  $$
+  \begin{aligned}
+  &\ \big(x + \mathrm{i}(y + 1)\big)\big((x - 1) - \mathrm{i}y\big) \\
+  =&\ x(x - 1) - \mathrm{i}xy + \mathrm{i}(y + 1)(x - 1) + y(y + 1) \\
+  =&\ \left(x^2 - x + y^2 + y\right) + \mathrm{i}\big((y + 1)(x - 1) - xy\big).
+  \end{aligned}
+  $$
+
+  **Étape 3 : partie imaginaire.**
+
+  $$
+  \begin{aligned}
+  (y + 1)(x - 1) - xy &= xy - y + x - 1 - xy \\
+  &= x - y - 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On divise par le réel $(x - 1)^2 + y^2$ :
+
+  $$
+  Z = \frac{x^2 + y^2 - x + y}{(x - 1)^2 + y^2} + \mathrm{i}\,\frac{x - y - 1}{(x - 1)^2 + y^2}.
+  $$
 
   > **3. Démarche.** $Z$ est réel si et seulement si sa partie imaginaire est nulle, c’est-à-dire si son numérateur $x - y - 1$ est nul.
 
-  $Z \in \R \iff x - y - 1 = 0 \iff y = x - 1$, avec $(x\,;\,y) \neq (1\,;\,0)$.
+  **Étape 1 : condition.** $Z$ est réel si et seulement si sa partie imaginaire est nulle, avec $(x\,;\,y) \neq (1\,;\,0)$ :
 
-  Le point $(1\,;\,0)$ vérifie $y = x - 1$ : il faut le retirer. $\mathcal{D}$ est donc la droite d’équation $y = x - 1$, privée du point de coordonnées $(1\,;\,0)$.
+  $$
+  x - y - 1 = 0 \iff y = x - 1.
+  $$
 
-  Contrôle : le point $(2\,;\,1)$, associé à $z = 2 + \mathrm{i}$, est bien sur cette droite, et on a trouvé $Z = 2$ à la question 1.
+  **Étape 2 : point exclu.** Le point $(1\,;\,0)$ vérifie $0 = 1 - 1$ : il est sur cette droite, il faut le retirer.
+
+  **Conclusion.** $\mathcal{D}$ est la droite d’équation $y = x - 1$, privée du point de coordonnées $(1\,;\,0)$.
+
+  *Vérification :* le point $(2\,;\,1)$, associé à $z = 2 + \mathrm{i}$, est sur cette droite, et on a trouvé $Z = 2$ à la question 1.
 
   > **4. Démarche.** $Z$ est imaginaire pur si et seulement si sa partie réelle est nulle. On met l’équation obtenue sous forme canonique pour reconnaître un cercle.
 
-  $Z$ est imaginaire pur $\iff x^2 - x + y^2 + y = 0$, avec $z \neq 1$. Or
+  **Étape 1 : condition.** $Z$ est imaginaire pur si et seulement si sa partie réelle est nulle : $x^2 - x + y^2 + y = 0$, avec $z \neq 1$.
+
+  **Étape 2 : forme canonique.**
 
   $$
-  x^2 - x + y^2 + y = \left(x - \frac{1}{2}\right)^2 - \frac{1}{4} + \left(y + \frac{1}{2}\right)^2 - \frac{1}{4},
+  \begin{aligned}
+  x^2 - x &= \left(x - \frac{1}{2}\right)^2 - \frac{1}{4} \\
+  y^2 + y &= \left(y + \frac{1}{2}\right)^2 - \frac{1}{4}
+  \end{aligned}
   $$
 
-  donc la condition équivaut à $\left(x - \dfrac{1}{2}\right)^2 + \left(y + \dfrac{1}{2}\right)^2 = \dfrac{1}{2}$.
+  La condition devient :
 
-  On reconnaît l’équation du cercle de centre $\Omega\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ et de rayon $\sqrt{\dfrac{1}{2}} = \dfrac{\sqrt{2}}{2}$. Le point $(1\,;\,0)$ est sur ce cercle (car $1 - 1 + 0 + 0 = 0$) et doit être retiré. $\mathcal{C}$ est donc ce cercle privé du point $(1\,;\,0)$.
+  $$
+  \begin{aligned}
+  \left(x - \frac{1}{2}\right)^2 + \left(y + \frac{1}{2}\right)^2 &= \frac{1}{4} + \frac{1}{4} \\
+  &= \frac{1}{2}.
+  \end{aligned}
+  $$
 
-  Contrôle : l’origine, associée à $z = 0$, vérifie $0 - 0 + 0 + 0 = 0$, et on a bien trouvé $Z = -\mathrm{i}$.
+  **Étape 3 : nature de l’ensemble.** C’est l’équation du cercle de centre $\Omega\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ et de rayon $\sqrt{\dfrac{1}{2}} = \dfrac{\sqrt{2}}{2}$. Le point $(1\,;\,0)$ est sur ce cercle, car $1 - 1 + 0 + 0 = 0$ : il faut le retirer.
+
+  **Conclusion.** $\mathcal{C}$ est le cercle de centre $\Omega\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ et de rayon $\dfrac{\sqrt{2}}{2}$, privé du point $(1\,;\,0)$.
+
+  *Vérification :* l’origine, associée à $z = 0$, est sur ce cercle, et on a bien trouvé $Z = -\mathrm{i}$.
 
   > **5. Démarche.** $Z = 0$ si et seulement si $Z$ est à la fois réel et imaginaire pur, donc si $M$ appartient à $\mathcal{D}$ et à $\mathcal{C}$. On cherche les points d’intersection.
 
-  Un point $M(x\,;\,y)$ est commun à $\mathcal{D}$ et à $\mathcal{C}$ si et seulement si ses coordonnées vérifient les deux équations. On remplace $y = x - 1$ dans l’équation du cercle, car $x^2 - x + (x - 1)^2 + (x - 1) = 2x^2 - 2x = 2x(x - 1)$ :
+  **Étape 1 : traduction.** $Z = 0$ si et seulement si $Z$ est à la fois réel et imaginaire pur, donc si $M$ appartient à $\mathcal{D}$ et à $\mathcal{C}$.
+
+  **Étape 2 : intersection.** On remplace $y$ par $x - 1$ dans l’équation du cercle :
 
   $$
-  \begin{cases} y = x - 1 \\ x^2 - x + y^2 + y = 0 \end{cases}
-  \iff
-  \begin{cases} y = x - 1 \\ 2x(x - 1) = 0 \end{cases}
-  \iff
-  \begin{cases} x = 0 \\ y = -1 \end{cases} \ \text{ou}\ \begin{cases} x = 1 \\ y = 0 \end{cases}
+  \begin{aligned}
+  x^2 - x + (x - 1)^2 + (x - 1) &= 2x^2 - 2x \\
+  &= 2x(x - 1).
+  \end{aligned}
   $$
 
-  On trouve le point $(0\,;\,-1)$ et le point $(1\,;\,0)$, exclu. Le seul point convenable est $(0\,;\,-1)$, c’est-à-dire $z = -\mathrm{i}$, et en effet $Z = \dfrac{-\mathrm{i} + \mathrm{i}}{-\mathrm{i} - 1} = 0$.
+  $$
+  \begin{aligned}
+  & \begin{cases} y = x - 1 \\ x^2 - x + y^2 + y = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = x - 1 \\ 2x(x - 1) = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 0 \\ y = -1 \end{cases} \ \text{ou}\ \begin{cases} x = 1 \\ y = 0 \end{cases}
+  \end{aligned}
+  $$
 
-  Conclusion : $Z$ est réel exactement sur la droite $y = x - 1$ privée de $(1\,;\,0)$, imaginaire pur exactement sur le cercle de centre $\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$ et de rayon $\dfrac{\sqrt{2}}{2}$ privé de $(1\,;\,0)$, et $Z = 0$ pour le seul nombre $z = -\mathrm{i}$.
+  **Étape 3 : valeur interdite.** Le point $(1\,;\,0)$ est exclu. Il reste $(0\,;\,-1)$.
+
+  **Conclusion.** Oui, il existe un seul nombre complexe tel que $Z = 0$ : $z = -\mathrm{i}$.
+
+  *Vérification :* $\dfrac{-\mathrm{i} + \mathrm{i}}{-\mathrm{i} - 1} = 0$.
 
   **À retenir.** Pour savoir quand un quotient est réel ou imaginaire pur, on le met sous forme algébrique avec le conjugué du dénominateur, puis on écrit « partie imaginaire nulle » ou « partie réelle nulle ». On obtient une équation en $x$ et $y$ : droite, cercle… sans oublier les valeurs interdites. La réponse à la question 5 se voyait aussi directement : $Z = 0$ quand le numérateur $z + \mathrm{i}$ est nul.
 ---

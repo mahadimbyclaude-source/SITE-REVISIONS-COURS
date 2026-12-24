@@ -29,27 +29,59 @@ indices:
 correction: |
   > **1. Démarche.** On cherche d’abord des vecteurs directeurs colinéaires (droites parallèles), puis un point commun (droites sécantes) ; si aucun des deux, les droites sont non coplanaires.
 
-  1. $\overrightarrow{EF} = \overrightarrow{AB} = \overrightarrow{DC}$ : les droites $(EF)$ et $(DC)$ sont parallèles (strictement, car $E$ n’est pas sur $(DC)$, qui est dans la face du bas).
-  2. $(AE)$ est verticale, $(BC)$ est horizontale : elles ne sont pas parallèles. $(BC)$ est dans le plan du bas, qui ne coupe $(AE)$ qu’en $A$, et $A \notin (BC)$ : elles n’ont aucun point commun. Elles sont non coplanaires.
-  3. $(AC)$ et $(BD)$ sont les diagonales du carré $ABCD$ : elles sont sécantes en son centre.
-  4. $\overrightarrow{EG} = \overrightarrow{EF} + \overrightarrow{FG} = \overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$ : les droites sont parallèles (strictement, car $E \notin (AC)$).
+  **1.a.** Dans le cube, $\overrightarrow{EF} = \overrightarrow{AB} = \overrightarrow{DC}$ : les droites $(EF)$ et $(DC)$ sont **parallèles**. Elles le sont strictement, car $E$ n’est pas sur $(DC)$, qui est dans la face du bas.
+
+  **1.b.** $\overrightarrow{AE}$ et $\overrightarrow{BC}$ ne sont pas colinéaires : l’un est vertical, l’autre horizontal. Les droites ne sont pas parallèles. De plus, $(BC)$ est dans le plan de la face du bas, qui ne coupe $(AE)$ qu’en $A$, et $A \notin (BC)$ : elles n’ont aucun point commun. Elles sont **non coplanaires**.
+
+  **1.c.** $(AC)$ et $(BD)$ sont les diagonales du carré $ABCD$ : elles sont **sécantes** en son centre.
+
+  **1.d.** Avec la relation de Chasles :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{EG} &= \overrightarrow{EF} + \overrightarrow{FG} \\
+  &= \overrightarrow{AB} + \overrightarrow{BC} \\
+  &= \overrightarrow{AC}.
+  \end{aligned}
+  $$
+
+  Les droites $(EG)$ et $(AC)$ sont **parallèles**, strictement car $E \notin (AC)$.
 
   > **2. Démarche.** Une droite est parallèle à un plan si elle est parallèle à une droite de ce plan ; elle y est contenue si, en plus, l’un de ses points est dans le plan. Sinon, elle le coupe en un point.
 
-  1. $(EG)$ est parallèle à $(AC)$, qui est contenue dans le plan $(ABC)$ : $(EG)$ est parallèle au plan $(ABC)$, et strictement, car $E$ n’est pas dans la face du bas.
-  2. $G$ est à la fois sur $(AG)$ et dans le plan $(EFG)$ (face du haut). Comme $A$ n’est pas dans ce plan, la droite n’y est pas contenue : elle coupe le plan $(EFG)$ en $G$.
-  3. $\overrightarrow{FH} = \overrightarrow{FE} + \overrightarrow{EH} = \overrightarrow{BA} + \overrightarrow{AD} = \overrightarrow{BD}$, et $(BD)$ est contenue dans le plan $(ABD)$ : $(FH)$ est strictement parallèle à ce plan (elle est dans la face du haut).
+  **2.a.** D’après la question 1.d, $(EG)$ est parallèle à $(AC)$, qui est contenue dans le plan $(ABC)$. Donc $(EG)$ est **parallèle** au plan $(ABC)$. Elle l’est strictement, car $E$ n’est pas dans la face du bas.
+
+  **2.b.** $G$ est à la fois sur la droite $(AG)$ et dans le plan $(EFG)$ (face du haut). $A$ n’est pas dans ce plan, donc la droite n’y est pas contenue. La droite $(AG)$ est **sécante** au plan $(EFG)$, au point $G$.
+
+  **2.c.** Avec la relation de Chasles :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{FH} &= \overrightarrow{FE} + \overrightarrow{EH} \\
+  &= \overrightarrow{BA} + \overrightarrow{AD} \\
+  &= \overrightarrow{BD}.
+  \end{aligned}
+  $$
+
+  La droite $(BD)$ est contenue dans le plan $(ABD)$, donc $(FH)$ est **parallèle** à ce plan. Elle l’est strictement, car elle est dans la face du haut.
 
   > **3. Démarche.** On montre que deux droites sécantes de l’un des plans sont parallèles à l’autre plan.
 
-  $(DC)$ et $(DH)$ sont sécantes en $D$ et contenues dans le plan $(DCG)$. Or $(DC) \parallel (AB)$ et $(DH) \parallel (AE)$, qui sont dans le plan $(ABF)$. Les plans $(ABF)$ et $(DCG)$ sont donc parallèles : ce sont les faces avant et arrière du cube.
+  **Étape 1 : deux droites sécantes du plan $(DCG)$.** $(DC)$ et $(DH)$ sont sécantes en $D$ et contenues dans le plan $(DCG)$.
+
+  **Étape 2 : parallélisme avec le plan $(ABF)$.** $(DC)$ est parallèle à $(AB)$, et $(DH)$ est parallèle à $(AE)$. Les droites $(AB)$ et $(AE)$ sont contenues dans le plan $(ABF)$.
+
+  **Conclusion.** Deux droites sécantes du plan $(DCG)$ sont parallèles au plan $(ABF)$ : les plans $(ABF)$ et $(DCG)$ sont parallèles. Ce sont les faces avant et arrière du cube.
 
   > **4. Démarche.** On trouve deux points communs aux deux plans, puis on vérifie que les plans sont distincts.
 
-  - $O$ est le milieu de $[AC]$, donc $O \in (ACG)$ ; c’est aussi le milieu de $[BD]$, donc $O \in (BDH)$.
-  - De même, $O'$ est le milieu de $[EG]$ et de $[FH]$. Or $E$ est dans le plan $(ACG)$ (car $ACGE$ est un rectangle) et $F$ dans le plan $(BDH)$ (car $BDHF$ est un rectangle) : $O'$ appartient aux deux plans.
+  **Étape 1 : le point $O$.** $O$ est le milieu de $[AC]$, donc $O \in (ACG)$. C’est aussi le milieu de $[BD]$, donc $O \in (BDH)$.
 
-  Les plans sont distincts ($B$ n’est pas dans $(ACG)$), donc sécants, et leur intersection est la droite $(OO')$.
+  **Étape 2 : le point $O'$.** $O'$ est le milieu de $[EG]$. Or $ACGE$ est un rectangle, donc $E \in (ACG)$, et $O' \in (ACG)$. De même, $O'$ est le milieu de $[FH]$ et $BDHF$ est un rectangle, donc $O' \in (BDH)$.
+
+  **Étape 3 : plans distincts.** $B$ n’est pas dans le plan $(ACG)$ : les deux plans ne sont pas confondus.
+
+  **Conclusion.** Les plans $(ACG)$ et $(BDH)$ sont distincts et ont deux points communs, $O$ et $O'$ : ils sont sécants suivant la droite $(OO')$.
 
   **À retenir.** Dans l’espace, deux droites sans point commun sont soit parallèles, soit non coplanaires. Une droite est parallèle à un plan si elle est parallèle à une droite de ce plan. L’intersection de deux plans sécants se trouve avec deux points communs.
 ---

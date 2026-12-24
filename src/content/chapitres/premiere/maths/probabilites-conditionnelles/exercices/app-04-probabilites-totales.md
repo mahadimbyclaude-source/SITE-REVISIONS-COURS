@@ -19,19 +19,42 @@ indices:
     Plus précis : $P(B) = P(A \cap B) + P(\overline{A} \cap B)$ et chaque terme s’écrit avec un produit de branches.
 
 correction: |
-  **1.** Les événements $A$ et $\overline{A}$ sont incompatibles ($A \cap \overline{A} = \varnothing$) et leur réunion est l'univers ($A \cup \overline{A} = \Omega$) : ils forment une partition de l'univers. D'après la formule des probabilités totales,
+  > **1. Démarche.** $B$ peut se réaliser de deux façons : avec $A$ ou avec $\overline{A}$. On additionne les probabilités des deux chemins de l’arbre qui mènent à $B$ : c’est la formule des probabilités totales.
+
+  On a $P(\overline{A}) = 1 - 0{,}6 = 0{,}4$. Les événements $A$ et $\overline{A}$ forment une partition de l’univers, donc
 
   $$
-  P(B) = P(A \cap B) + P(\overline{A} \cap B) = P(A) \times P_A(B) + P(\overline{A}) \times P_{\overline{A}}(B).
+  \begin{aligned}
+  P(B) &= P(A \cap B) + P(\overline{A} \cap B) \\
+  &= P(A) \times P_A(B) + P(\overline{A}) \times P_{\overline{A}}(B) \\
+  &= 0{,}6 \times 0{,}5 + 0{,}4 \times 0{,}2 \\
+  &= 0{,}30 + 0{,}08 \\
+  &= 0{,}38.
+  \end{aligned}
   $$
 
-  Avec $P(\overline{A}) = 1 - 0{,}6 = 0{,}4$, on obtient
+  **Conclusion.** $P(B) = 0{,}38$.
+
+  > **2. Démarche.** $\overline{B}$ est l’événement contraire de $B$ : la somme de leurs probabilités vaut $1$.
 
   $$
-  P(B) = 0{,}6 \times 0{,}5 + 0{,}4 \times 0{,}2 = 0{,}30 + 0{,}08 = 0{,}38.
+  \begin{aligned}
+  P(\overline{B}) &= 1 - P(B) \\
+  &= 1 - 0{,}38 \\
+  &= 0{,}62.
+  \end{aligned}
   $$
 
-  **2.** Les événements $B$ et $\overline{B}$ sont contraires, donc $P(\overline{B}) = 1 - P(B) = 1 - 0{,}38 = 0{,}62$. On retrouve bien $0{,}30 + 0{,}32 = 0{,}62$ avec les feuilles de l'arbre contenant $\overline{B}$.
+  *Vérification avec l’arbre :* les deux chemins menant à $\overline{B}$ donnent $0{,}30 + 0{,}32 = 0{,}62$.
 
-  **3.** Rédaction complète : « Les événements $A$ et $\overline{A}$ sont incompatibles et leur réunion est l'univers $\Omega$, donc ils forment une partition de $\Omega$. D'après la formule des probabilités totales, $P(B) = P(A \cap B) + P(\overline{A} \cap B) = 0{,}6 \times 0{,}5 + 0{,}4 \times 0{,}2 = 0{,}38$. »
+  > **3. Démarche.** Une partition de l’univers est un découpage en morceaux non vides qui ne se recoupent pas et qui, réunis, donnent tout l’univers. On vérifie ces deux points pour $A$ et $\overline{A}$.
+
+  - $A$ et $\overline{A}$ ne peuvent pas se réaliser en même temps : $A \cap \overline{A} = \varnothing$ (ils sont incompatibles).
+  - L’un des deux se réalise toujours : $A \cup \overline{A} = \Omega$.
+
+  De plus, leurs probabilités, $0{,}6$ et $0{,}4$, ne sont pas nulles.
+
+  **Rédaction complète.** « Les événements $A$ et $\overline{A}$ forment une partition de l’univers. D’après la formule des probabilités totales, $P(B) = P(A \cap B) + P(\overline{A} \cap B) = 0{,}6 \times 0{,}5 + 0{,}4 \times 0{,}2 = 0{,}38$. »
+
+  **À retenir.** Dans une copie, on cite toujours la partition **et** le nom de la formule avant de calculer. Un événement et son contraire forment toujours une partition : c’est le cas le plus fréquent.
 ---

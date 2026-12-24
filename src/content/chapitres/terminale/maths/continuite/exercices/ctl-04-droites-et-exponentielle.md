@@ -28,7 +28,9 @@ indices:
     Question 4 : sur $\interoo{-\infty}{0}$, $f$ prend toutes les valeurs négatives une seule fois. Sur $\interoo{0}{+\infty}$, le minimum vaut $\mathrm{e}$ : distingue $k < \mathrm{e}$, $k = \mathrm{e}$ et $k > \mathrm{e}$.
 
 correction: |
-  **1.** Un point $M(x\,;\,y)$ est commun à $\mathcal{D}_k$ et à $\mathcal{C}$ si et seulement si ses coordonnées vérifient les deux équations :
+  > **1. Démarche.** Un point commun à deux courbes a des coordonnées qui vérifient les deux équations. On traite à part $x = 0$, car on veut ensuite diviser par $x$.
+
+  **Étape 1 : points d’intersection.** Un point $M(x\,;\,y)$ est commun à $\mathcal{D}_k$ et à $\mathcal{C}$ si et seulement si
 
   $$
   \begin{cases} y = \mathrm{e}^x \\ y = kx \end{cases}
@@ -36,23 +38,43 @@ correction: |
   \begin{cases} y = kx \\ \mathrm{e}^x = kx \end{cases}
   $$
 
-  Chaque solution $x$ de l’équation $\mathrm{e}^x = kx$ donne un seul point : le nombre de points d’intersection est donc le nombre de solutions de cette équation.
+  Chaque solution $x$ de $\mathrm{e}^x = kx$ donne un seul point. Le nombre de points d’intersection est donc le nombre de solutions de cette équation.
 
-  Pour $x = 0$, $\mathrm{e}^0 = 1$ et $k \times 0 = 0$ : $0$ n’est jamais solution. Pour $x \neq 0$, on peut diviser par $x$ : $\mathrm{e}^x = kx \iff \dfrac{\mathrm{e}^x}{x} = k \iff f(x) = k$.
+  **Étape 2 : cas $x = 0$.** $\mathrm{e}^0 = 1$ et $k \times 0 = 0$. Comme $1 \neq 0$, $0$ n’est jamais solution.
 
-  **2.**
-
-  - En $-\infty$ : $\mathrm{e}^x$ tend vers $0$ et $x$ vers $-\infty$, donc par quotient $\lim\limits_{x \to -\infty} f(x) = 0$.
-  - En $0$ : le numérateur tend vers $1$ et le dénominateur vers $0$. Donc $\lim\limits_{x \to 0^-} f(x) = -\infty$ (car $x < 0$) et $\lim\limits_{x \to 0^+} f(x) = +\infty$ (car $x > 0$).
-  - En $+\infty$ : par croissances comparées, $\lim\limits_{x \to +\infty} \dfrac{\mathrm{e}^x}{x} = +\infty$.
-
-  **3.** $f$ est dérivable sur $\R \setminus \{0\}$ et :
+  **Étape 3 : cas $x \neq 0$.** On divise les deux membres par $x$ :
 
   $$
-  f'(x) = \frac{\mathrm{e}^x \times x - \mathrm{e}^x \times 1}{x^2} = \frac{(x - 1)\,\mathrm{e}^x}{x^2}.
+  \begin{aligned}
+  & \mathrm{e}^x = kx \\
+  \iff\ & \frac{\mathrm{e}^x}{x} = k \\
+  \iff\ & f(x) = k.
+  \end{aligned}
   $$
 
-  Comme $\mathrm{e}^x > 0$ et $x^2 > 0$, $f'(x)$ a le signe de $x - 1$. De plus $f(1) = \mathrm{e}$.
+  > **2. Démarche.** On étudie séparément le numérateur et le dénominateur. En $0$, le signe du dénominateur décide entre $-\infty$ et $+\infty$.
+
+  - **En $-\infty$ :** $\mathrm{e}^x$ tend vers $0$ et $x$ vers $-\infty$. Par quotient, $\lim\limits_{x \to -\infty} f(x) = 0$.
+  - **En $0$ à gauche :** $\mathrm{e}^x$ tend vers $1$ et $x$ tend vers $0$ avec $x < 0$. Donc $\lim\limits_{x \to 0^-} f(x) = -\infty$.
+  - **En $0$ à droite :** $\mathrm{e}^x$ tend vers $1$ et $x$ tend vers $0$ avec $x > 0$. Donc $\lim\limits_{x \to 0^+} f(x) = +\infty$.
+  - **En $+\infty$ :** forme « $\dfrac{\infty}{\infty}$ ». Par croissances comparées, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+
+  > **3. Démarche.** On dérive un quotient, on factorise par $\mathrm{e}^x$, puis on étudie le signe de $x - 1$.
+
+  **Étape 1 : dérivée.** $f$ est dérivable sur $\R \setminus \{0\}$. Avec $u(x) = \mathrm{e}^x$ et $v(x) = x$ :
+
+  $$
+  \begin{aligned}
+  f'(x) &= \frac{\mathrm{e}^x \times x - \mathrm{e}^x \times 1}{x^2} \\
+  &= \frac{(x - 1)\,\mathrm{e}^x}{x^2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : signe.** $\mathrm{e}^x > 0$ et $x^2 > 0$, donc $f'(x)$ a le signe de $x - 1$ : négatif si $x < 1$, positif si $x > 1$.
+
+  **Étape 3 : minimum sur $\interoo{0}{+\infty}$.** $f(1) = \dfrac{\mathrm{e}^1}{1} = \mathrm{e}$.
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -68,22 +90,55 @@ correction: |
   \end{array}
   $$
 
-  **4.** On applique le corollaire du théorème des valeurs intermédiaires sur chaque intervalle où $f$ est continue et strictement monotone.
+  > **4. Démarche.** Sur chaque intervalle où $f$ est continue et strictement monotone, on applique le corollaire du théorème des valeurs intermédiaires. Puis on additionne les solutions.
 
-  - Sur $\interoo{-\infty}{0}$ : $f$ décroît strictement de $0$ à $-\infty$, et prend donc une seule fois chaque valeur de $\interoo{-\infty}{0}$. Si $k < 0$, une solution ; si $k \geq 0$, aucune, car $f(x) < 0$ sur cet intervalle.
-  - Sur $\interof{0}{1}$ : $f$ décroît strictement de $+\infty$ à $\mathrm{e}$. Si $k > \mathrm{e}$, une solution dans $\interoo{0}{1}$ ; si $k = \mathrm{e}$, la solution $x = 1$ ; si $k < \mathrm{e}$, aucune.
-  - Sur $\interfo{1}{+\infty}$ : $f$ croît strictement de $\mathrm{e}$ à $+\infty$. Si $k > \mathrm{e}$, une solution dans $\interoo{1}{+\infty}$ ; si $k = \mathrm{e}$, la solution $x = 1$, déjà comptée ; si $k < \mathrm{e}$, aucune.
+  **Étape 1 : sur $\interoo{-\infty}{0}$.** $f$ décroît strictement de $0$ à $-\infty$ : elle prend une seule fois chaque valeur strictement négative. Donc une solution si $k < 0$, aucune si $k \geq 0$.
 
-  En résumé, l’équation $\mathrm{e}^x = kx$ a :
+  **Étape 2 : sur $\interof{0}{1}$.** $f$ décroît strictement de $+\infty$ à $\mathrm{e}$. Donc une solution si $k \geq \mathrm{e}$ (c’est $x = 1$ quand $k = \mathrm{e}$), aucune si $k < \mathrm{e}$.
+
+  **Étape 3 : sur $\interfo{1}{+\infty}$.** $f$ croît strictement de $\mathrm{e}$ à $+\infty$. Donc une solution si $k \geq \mathrm{e}$ (encore $x = 1$ quand $k = \mathrm{e}$, déjà comptée), aucune si $k < \mathrm{e}$.
+
+  **Conclusion.** L’équation $\mathrm{e}^x = kx$ a :
 
   | Valeur de $k$ | $k < 0$ | $0 \leq k < \mathrm{e}$ | $k = \mathrm{e}$ | $k > \mathrm{e}$ |
   | --- | --- | --- | --- | --- |
   | Nombre de solutions | $1$ | $0$ | $1$ | $2$ |
 
-  **5.** La tangente à $\mathcal{C}$ au point d’abscisse $1$ a pour équation $y = \exp'(1)(x - 1) + \mathrm{e}^1 = \mathrm{e}(x - 1) + \mathrm{e} = \mathrm{e}x$. C’est bien $\mathcal{D}_{\mathrm{e}}$. Cela explique le cas $k = \mathrm{e}$ : la droite touche la courbe en un seul point, sans la traverser.
+  > **5. Démarche.** On écrit l’équation de la tangente à $\mathcal{C}$ au point d’abscisse $1$ : $y = \exp'(1)(x - 1) + \exp(1)$.
 
-  **6.** Pour $k = 4 > \mathrm{e}$, il y a deux solutions $x_1 \in \interoo{0}{1}$ et $x_2 \in \interoo{1}{+\infty}$. On étudie le signe de $\mathrm{e}^x - 4x$, du signe de $f(x) - 4$ pour $x > 0$ :
+  Comme $\exp' = \exp$, on a $\exp'(1) = \exp(1) = \mathrm{e}$. Donc :
 
-  - $\mathrm{e}^{0,3} - 1,2 \approx 0,150 > 0$ et $\mathrm{e}^{0,4} - 1,6 \approx -0,108 < 0$, donc $0,3 < x_1 < 0,4$ ;
-  - $\mathrm{e}^{2,1} - 8,4 \approx -0,234 < 0$ et $\mathrm{e}^{2,2} - 8,8 \approx 0,225 > 0$, donc $2,1 < x_2 < 2,2$.
+  $$
+  \begin{aligned}
+  y &= \mathrm{e}(x - 1) + \mathrm{e} \\
+  &= \mathrm{e}x - \mathrm{e} + \mathrm{e} \\
+  &= \mathrm{e}x.
+  \end{aligned}
+  $$
+
+  **Conclusion.** C’est l’équation de $\mathcal{D}_{\mathrm{e}}$ : cette droite est tangente à $\mathcal{C}$ au point d’abscisse $1$. Cela explique pourquoi, pour $k = \mathrm{e}$, il n’y a qu’un seul point commun.
+
+  > **6. Démarche.** $4 > \mathrm{e}$, donc il y a deux solutions : $x_1$ dans $\interoo{0}{1}$ et $x_2$ dans $\interoo{1}{+\infty}$. On cherche les changements de signe de $\mathrm{e}^x - 4x$.
+
+  **Étape 1 : première solution.**
+
+  $$
+  \begin{aligned}
+  \mathrm{e}^{0{,}3} - 1{,}2 &\approx 0{,}150 > 0 \\
+  \mathrm{e}^{0{,}4} - 1{,}6 &\approx -0{,}108 < 0
+  \end{aligned}
+  $$
+
+  **Étape 2 : seconde solution.**
+
+  $$
+  \begin{aligned}
+  \mathrm{e}^{2{,}1} - 8{,}4 &\approx -0{,}234 < 0 \\
+  \mathrm{e}^{2{,}2} - 8{,}8 &\approx 0{,}225 > 0
+  \end{aligned}
+  $$
+
+  **Conclusion.** $0{,}3 < x_1 < 0{,}4$ et $2{,}1 < x_2 < 2{,}2$.
+
+  **À retenir.** Quand une équation dépend d’un paramètre $k$, on l’écrit sous la forme $f(x) = k$ : une seule étude de fonction répond alors pour toutes les valeurs de $k$.
 ---

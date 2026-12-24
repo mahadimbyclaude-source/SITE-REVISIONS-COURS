@@ -23,15 +23,50 @@ indices:
 correction: |
   > **Démarche générale.** On calcule la dérivée (ou la dérivée seconde), on remplace dans l’équation, puis on compare les deux membres. Un calcul général prouve qu’une fonction est solution ; un seul contre-exemple prouve qu’elle ne l’est pas.
 
-  **1.** $f'(x) = 6\mathrm{e}^{2x}$ et $2f(x) = 6\mathrm{e}^{2x}$ : les deux membres sont égaux pour tout $x$. $f$ est solution de $(E_1)$.
+  **1.** **Étape 1 : membre de gauche.** $f'(x) = 3 \times 2\mathrm{e}^{2x} = 6\mathrm{e}^{2x}$.
 
-  **2.** $g'(x) = -\mathrm{e}^{-x} + 1$, donc $g'(x) + g(x) = -\mathrm{e}^{-x} + 1 + \mathrm{e}^{-x} + x - 1 = x$. $g$ est solution de $(E_2)$.
+  **Étape 2 : membre de droite.** $2f(x) = 2 \times 3\mathrm{e}^{2x} = 6\mathrm{e}^{2x}$.
 
-  **3.** $h'(x) = 2x$, donc $x\,h'(x) = 2x^2 = 2h(x)$. $h$ est solution de $(E_3)$.
+  **Conclusion.** Les deux membres sont égaux pour tout réel $x$ : $f$ est solution de $(E_1)$.
 
-  **4.** $k'(x) = \mathrm{e}^x$ alors que $k(x) = \mathrm{e}^x + 1$. Par exemple en $0$ : $k'(0) = 1$ et $k(0) = 2$. Les deux membres diffèrent : $k$ n’est **pas** solution de $(E_4)$.
+  **2.** **Étape 1 : dérivée.** $g'(x) = -\mathrm{e}^{-x} + 1$.
 
-  **5.** $m'(x) = -2\sin(2x)$ et $m''(x) = -4\cos(2x)$, donc $m''(x) + 4m(x) = -4\cos(2x) + 4\cos(2x) = 0$. $m$ est solution de $(E_5)$.
+  **Étape 2 : membre de gauche.**
+
+  $$
+  \begin{aligned}
+  g'(x) + g(x) &= -\mathrm{e}^{-x} + 1 + \mathrm{e}^{-x} + x - 1 \\
+  &= x.
+  \end{aligned}
+  $$
+
+  **Conclusion.** On retrouve le membre de droite : $g$ est solution de $(E_2)$.
+
+  **3.** **Étape 1 : membre de gauche.** $h'(x) = 2x$, donc $x\,h'(x) = x \times 2x = 2x^2$.
+
+  **Étape 2 : membre de droite.** $2h(x) = 2x^2$.
+
+  **Conclusion.** Les deux membres sont égaux pour tout $x > 0$ : $h$ est solution de $(E_3)$.
+
+  **4.** **Étape 1 : dérivée.** $k'(x) = \mathrm{e}^x$, alors que $k(x) = \mathrm{e}^x + 1$.
+
+  **Étape 2 : contre-exemple.** En $x = 0$ : $k'(0) = 1$ et $k(0) = 2$. Donc $k'(0) \neq k(0)$.
+
+  **Conclusion.** $k$ n’est **pas** solution de $(E_4)$ : l’égalité doit être vraie pour tous les réels $x$.
+
+  **5.** **Étape 1 : dérivées successives.**
+
+  $$
+  \begin{aligned}
+  m'(x) &= -2\sin(2x) \\
+  m''(x) &= -2 \times 2\cos(2x) \\
+  &= -4\cos(2x)
+  \end{aligned}
+  $$
+
+  **Étape 2 : membre de gauche.** $m''(x) + 4m(x) = -4\cos(2x) + 4\cos(2x) = 0$.
+
+  **Conclusion.** $m$ est solution de $(E_5)$.
 
   **À retenir.** Vérifier qu’une fonction est solution d’une équation différentielle se fait toujours de la même façon : dériver, remplacer, comparer. Ajouter une constante à une solution de $y' = y$ ne donne pas une solution : les solutions sont les $C\mathrm{e}^x$, pas les $\mathrm{e}^x + C$.
 ---

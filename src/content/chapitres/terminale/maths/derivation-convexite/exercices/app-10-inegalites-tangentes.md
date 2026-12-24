@@ -21,21 +21,71 @@ indices:
     Question 3.a : $f'(x) = \dfrac{1}{2\sqrt{1 + x}}$. Pour $f''$, utilise $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$ avec $u(x) = 2\sqrt{1 + x}$. Pour $x = -1$, vérifie l’inégalité à part.
 
 correction: |
-  **1.** La tangente au point d’abscisse $1$ a pour équation $y = \mathrm{e}^1(x - 1) + \mathrm{e}^1$, soit $y = \mathrm{e}\,x$. La fonction exponentielle est convexe sur $\R$ (sa dérivée seconde $\mathrm{e}^x$ est positive), donc sa courbe est au-dessus de cette tangente : $\mathrm{e}^x \geq \mathrm{e}\,x$ pour tout réel $x$.
+  > **1. Démarche.** On écrit l’équation de la tangente, puis on utilise la convexité de l’exponentielle : sa courbe est au-dessus de toutes ses tangentes.
 
-  **2.** En divisant par $\mathrm{e} > 0$ : $\dfrac{\mathrm{e}^x}{\mathrm{e}} = \mathrm{e}^{x - 1} \geq x$ pour tout réel $x$. Avec $x = 1,1$, on obtient $\mathrm{e}^{0,1} \geq 1,1$.
-
-  **3.a.** Pour $x > -1$, $f'(x) = \dfrac{1}{2\sqrt{1 + x}}$. Avec $u(x) = 2\sqrt{1 + x}$ et $u'(x) = \dfrac{2}{2\sqrt{1 + x}} = \dfrac{1}{\sqrt{1 + x}}$ :
+  **Étape 1 : tangente en $1$.** $\exp(1) = \mathrm{e}$ et $\exp'(1) = \mathrm{e}$, donc :
 
   $$
-  f''(x) = -\frac{u'(x)}{u(x)^2} = -\frac{\frac{1}{\sqrt{1 + x}}}{4(1 + x)} = -\frac{1}{4(1 + x)\sqrt{1 + x}}.
+  \begin{aligned}
+  y &= \mathrm{e}(x - 1) + \mathrm{e} \\
+  &= \mathrm{e}\,x - \mathrm{e} + \mathrm{e} \\
+  &= \mathrm{e}\,x.
+  \end{aligned}
   $$
 
-  Pour $x > -1$, $1 + x > 0$, donc $f''(x) < 0$ : $f$ est concave sur $\interoo{-1}{+\infty}$.
+  **Étape 2 : convexité.** La dérivée seconde de l’exponentielle est $\mathrm{e}^x > 0$ : la fonction est convexe sur $\R$.
 
-  **3.b.** $f(0) = 1$ et $f'(0) = \dfrac{1}{2}$. La tangente a pour équation $y = \dfrac{1}{2}(x - 0) + 1$, soit $y = 1 + \dfrac{x}{2}$.
+  **Conclusion.** La courbe est au-dessus de la tangente : pour tout réel $x$, $\mathrm{e}^x \geq \mathrm{e}\,x$.
 
-  **3.c.** Comme $f$ est concave sur $\interoo{-1}{+\infty}$, sa courbe est en dessous de cette tangente : $\sqrt{1 + x} \leq 1 + \dfrac{x}{2}$ pour tout $x > -1$. Pour $x = -1$, on a $\sqrt{0} = 0 \leq \dfrac{1}{2}$ : l’inégalité est vraie pour tout $x \geq -1$.
+  > **2. Démarche.** On divise l’inégalité par $\mathrm{e} > 0$, puis on choisit la valeur de $x$ qui donne l’exposant $0{,}1$.
 
-  **3.d.** Avec $x = 0,02$ : $\sqrt{1,02} \leq 1 + 0,01 = 1,01$. En réalité $\sqrt{1,02} \approx 1,00995$ : l’approximation par la tangente est très bonne près de $0$.
+  **Étape 1 : division.** $\dfrac{\mathrm{e}^x}{\mathrm{e}} = \mathrm{e}^{x - 1}$, donc $\mathrm{e}^{x - 1} \geq x$ pour tout réel $x$.
+
+  **Étape 2 : choix de $x$.** On veut $x - 1 = 0{,}1$, donc $x = 1{,}1$.
+
+  **Conclusion.** $\mathrm{e}^{0{,}1} \geq 1{,}1$ (la calculatrice donne $\mathrm{e}^{0{,}1} \approx 1{,}105$).
+
+  > **3.a. Démarche.** On dérive d’abord $\sqrt{u}$, puis l’inverse d’une fonction, avec $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$.
+
+  **Étape 1 : dérivée première.** Pour $x > -1$, $1 + x > 0$ et $f'(x) = \dfrac{1}{2\sqrt{1 + x}}$.
+
+  **Étape 2 : dérivée seconde.** On pose $v(x) = 2\sqrt{1 + x}$. Alors $v'(x) = \dfrac{1}{\sqrt{1 + x}}$ et $v(x)^2 = 4(1 + x)$ :
+
+  $$
+  \begin{aligned}
+  f''(x) &= -\frac{v'(x)}{v(x)^2} \\
+  &= -\frac{1}{\sqrt{1 + x}} \times \frac{1}{4(1 + x)} \\
+  &= -\frac{1}{4(1 + x)\sqrt{1 + x}}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : signe.** Pour $x > -1$, le dénominateur est strictement positif, donc $f''(x) < 0$.
+
+  **Conclusion.** $f$ est concave sur $\interoo{-1}{+\infty}$.
+
+  > **3.b. Démarche.** On calcule $f(0)$ et $f'(0)$, puis on écrit l’équation de la tangente.
+
+  $f(0) = \sqrt{1} = 1$ et $f'(0) = \dfrac{1}{2\sqrt{1}} = \dfrac{1}{2}$.
+
+  **Conclusion.** La tangente a pour équation $y = \dfrac{1}{2}x + 1$, c’est-à-dire $y = 1 + \dfrac{x}{2}$.
+
+  > **3.c. Démarche.** Une courbe concave est **en dessous** de ses tangentes. On traite à part la borne $-1$, où $f$ n’est pas dérivable.
+
+  **Étape 1 : pour $x > -1$.** $f$ est concave, donc $\sqrt{1 + x} \leq 1 + \dfrac{x}{2}$.
+
+  **Étape 2 : pour $x = -1$.** $\sqrt{0} = 0$ et $1 - \dfrac{1}{2} = \dfrac{1}{2}$ : on a bien $0 \leq \dfrac{1}{2}$.
+
+  **Conclusion.** Pour tout $x \geq -1$, $\sqrt{1 + x} \leq 1 + \dfrac{x}{2}$.
+
+  > **3.d. Démarche.** On choisit $x$ tel que $1 + x = 1{,}02$.
+
+  Avec $x = 0{,}02$ :
+
+  $$
+  \sqrt{1{,}02} \leq 1 + \frac{0{,}02}{2} = 1{,}01.
+  $$
+
+  *Remarque :* en réalité, $\sqrt{1{,}02} \approx 1{,}00995$. Près de $0$, la tangente est une très bonne approximation de la courbe.
+
+  **À retenir.** Pour démontrer une inégalité, on peut l’interpréter comme « courbe au-dessus (ou en dessous) d’une tangente » : la convexité fait alors tout le travail.
 ---

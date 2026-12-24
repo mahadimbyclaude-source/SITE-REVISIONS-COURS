@@ -37,15 +37,30 @@ correction: |
   $$
 
   $$
-  u_2 = \frac{\frac{25}{3} + \frac{37}{2}}{3} = \frac{\frac{161}{6}}{3} = \frac{161}{18},
-  \qquad
-  v_2 = \frac{\frac{25}{3} + \frac{111}{4}}{4} = \frac{\frac{433}{12}}{4} = \frac{433}{48}.
+  \begin{aligned}
+  u_2 &= \frac{\frac{25}{3} + \frac{37}{2}}{3} \\
+  &= \frac{\frac{161}{6}}{3} \\
+  &= \frac{161}{18},
+  \end{aligned}
+  $$
+
+  $$
+  \begin{aligned}
+  v_2 &= \frac{\frac{25}{3} + \frac{111}{4}}{4} \\
+  &= \frac{\frac{433}{12}}{4} \\
+  &= \frac{433}{48}.
+  \end{aligned}
   $$
 
   > **2. Démarche.** On exprime $w_{n+1}$ en fonction de $u_n$ et $v_n$, on réduit au même dénominateur, et on cherche à faire apparaître $w_n = v_n - u_n$.
 
   $$
-  w_{n+1} = \frac{u_n + 3v_n}{4} - \frac{u_n + 2v_n}{3} = \frac{3u_n + 9v_n - 4u_n - 8v_n}{12} = \frac{v_n - u_n}{12} = \frac{1}{12} w_n.
+  \begin{aligned}
+  w_{n+1} &= \frac{u_n + 3v_n}{4} - \frac{u_n + 2v_n}{3} \\
+  &= \frac{3u_n + 9v_n - 4u_n - 8v_n}{12} \\
+  &= \frac{v_n - u_n}{12} \\
+  &= \frac{1}{12} w_n.
+  \end{aligned}
   $$
 
   La suite $(w_n)$ est géométrique de raison $\dfrac{1}{12}$ et de premier terme $w_0 = 12 - 1 = 11$, donc $w_n = 11\left(\dfrac{1}{12}\right)^n = \dfrac{11}{12^n}$.
@@ -55,11 +70,19 @@ correction: |
   > **3. Démarche.** On étudie le signe de la différence de deux termes consécutifs, qui s’exprime ici avec $w_n$, dont on connaît le signe.
 
   $$
-  u_{n+1} - u_n = \frac{u_n + 2v_n - 3u_n}{3} = \frac{2(v_n - u_n)}{3} = \frac{2}{3}w_n > 0,
+  \begin{aligned}
+  u_{n+1} - u_n &= \frac{u_n + 2v_n - 3u_n}{3} \\
+  &= \frac{2(v_n - u_n)}{3} \\
+  &= \frac{2}{3}w_n > 0,
+  \end{aligned}
   $$
 
   $$
-  v_{n+1} - v_n = \frac{u_n + 3v_n - 4v_n}{4} = \frac{u_n - v_n}{4} = -\frac{1}{4}w_n < 0.
+  \begin{aligned}
+  v_{n+1} - v_n &= \frac{u_n + 3v_n - 4v_n}{4} \\
+  &= \frac{u_n - v_n}{4} \\
+  &= -\frac{1}{4}w_n < 0.
+  \end{aligned}
   $$
 
   La suite $(u_n)$ est strictement croissante et la suite $(v_n)$ est strictement décroissante.
@@ -69,36 +92,56 @@ correction: |
   *Condition nécessaire.* $t_0 = 3 + 12b$ et $t_1 = 3 \times \dfrac{25}{3} + \dfrac{37}{4}b = 25 + \dfrac{37}{4}b$. Alors
 
   $$
-  t_1 = t_0 \iff 25 + \frac{37}{4}b = 3 + 12b \iff 22 = \frac{11}{4}b \iff b = 8.
+  \begin{aligned}
+  t_1 = t_0 &\iff 25 + \frac{37}{4}b = 3 + 12b \\
+  &\iff 22 = \frac{11}{4}b \\
+  &\iff b = 8.
+  \end{aligned}
   $$
 
   *Vérification.* Avec $b = 8$, pour tout $n$ :
 
   $$
-  t_{n+1} = 3 \times \frac{u_n + 2v_n}{3} + 8 \times \frac{u_n + 3v_n}{4} = u_n + 2v_n + 2u_n + 6v_n = 3u_n + 8v_n = t_n.
+  \begin{aligned}
+  t_{n+1} &= 3 \times \frac{u_n + 2v_n}{3} + 8 \times \frac{u_n + 3v_n}{4} \\
+  &= u_n + 2v_n + 2u_n + 6v_n \\
+  &= 3u_n + 8v_n \\
+  &= t_n.
+  \end{aligned}
   $$
 
   La suite $(t_n)$ est constante si et seulement si $b = 8$. Elle vaut alors $t_0 = 3 + 96 = 99$.
 
   > **5. Démarche.** Pour chaque $n$, on connaît deux relations entre $u_n$ et $v_n$ : $v_n - u_n = w_n$ et $3u_n + 8v_n = 99$. C’est un système de deux équations, d’inconnues $u_n$ et $v_n$ ; on le résout par substitution.
 
-  On isole $v_n$ dans la première équation, puis on le remplace dans la seconde :
+  **Étape 1 : résolution du système.** On isole $v_n$ dans la première équation, puis on le remplace dans la seconde :
 
   $$
-  \begin{cases} v_n - u_n = w_n \\ 3u_n + 8v_n = 99 \end{cases}
-  \iff
-  \begin{cases} v_n = u_n + w_n \\ 3u_n + 8(u_n + w_n) = 99 \end{cases}
-  \iff
-  \begin{cases} v_n = u_n + w_n \\ u_n = 9 - \dfrac{8}{11}w_n \end{cases}
+  \begin{aligned}
+  & \begin{cases} v_n - u_n = w_n \\ 3u_n + 8v_n = 99 \end{cases} \\
+  \iff\ & \begin{cases} v_n = u_n + w_n \\ 3u_n + 8(u_n + w_n) = 99 \end{cases} \\
+  \iff\ & \begin{cases} v_n = u_n + w_n \\ 11u_n = 99 - 8w_n \end{cases} \\
+  \iff\ & \begin{cases} v_n = u_n + w_n \\ u_n = 9 - \dfrac{8}{11}w_n \end{cases}
+  \end{aligned}
   $$
 
-  car $3u_n + 8u_n + 8w_n = 99 \iff 11u_n = 99 - 8w_n$. Avec $w_n = \dfrac{11}{12^n}$ :
+  **Étape 2 : remplacer $w_n$.** On a $w_n = \dfrac{11}{12^n}$, donc
 
   $$
-  \begin{cases} u_n = 9 - \dfrac{8}{12^n} \\ v_n = u_n + w_n = 9 + \dfrac{3}{12^n} \end{cases}
+  u_n = 9 - \frac{8}{11} \times \frac{11}{12^n} = 9 - \frac{8}{12^n},
   $$
 
-  Vérification : $u_1 = 9 - \dfrac{8}{12} = \dfrac{25}{3}$ et $v_2 = 9 + \dfrac{3}{144} = \dfrac{433}{48}$.
+  $$
+  v_n = 9 - \frac{8}{12^n} + \frac{11}{12^n} = 9 + \frac{3}{12^n}.
+  $$
+
+  **Conclusion.** Pour tout $n$ :
+
+  $$
+  \begin{cases} u_n = 9 - \dfrac{8}{12^n} \\ v_n = 9 + \dfrac{3}{12^n} \end{cases}
+  $$
+
+  *Vérification :* $u_1 = 9 - \dfrac{8}{12} = \dfrac{25}{3}$ et $v_2 = 9 + \dfrac{3}{144} = \dfrac{433}{48}$.
 
   > **6. Démarche.** On lit la limite sur les formules explicites. Sans elles, on suppose que $u_n$ et $v_n$ se rapprochent d’une même valeur $\ell$ (car leur écart $w_n$ se rapproche de $0$), et on utilise que $3u_n + 8v_n$ vaut toujours $99$.
 
@@ -109,7 +152,11 @@ correction: |
   > **7. Démarche.** $v_n - u_n = w_n$ : on transforme l’inéquation en une condition sur $12^n$, puis on teste les puissances de $12$.
 
   $$
-  w_n < 10^{-6} \iff \frac{11}{12^n} < 10^{-6} \iff 12^n > 11 \times 10^6 = 11\,000\,000.
+  \begin{aligned}
+  & w_n < 10^{-6} \\
+  \iff\ & \frac{11}{12^n} < 10^{-6} \\
+  \iff\ & 12^n > 11 \times 10^6 = 11\,000\,000.
+  \end{aligned}
   $$
 
   Or $12^6 = 2\,985\,984$ et $12^7 = 35\,831\,808$. Comme $12^n$ augmente avec $n$, le plus petit entier cherché est $n = 7$.

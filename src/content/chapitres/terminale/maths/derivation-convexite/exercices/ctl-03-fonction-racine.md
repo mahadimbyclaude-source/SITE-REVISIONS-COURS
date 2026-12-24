@@ -30,15 +30,65 @@ indices:
     Question 7 : regarde le signe de $f$ sur $\interff{-2}{0}$, puis utilise le corollaire du théorème des valeurs intermédiaires sur $\interff{0}{\sqrt{2}}$ et sur $\interff{\sqrt{2}}{2}$. Pour le calcul, $f(x) = 1$ avec $x > 0$ équivaut à $x^2(4 - x^2) = 1$.
 
 correction: |
-  **1.** L’intervalle $\interff{-2}{2}$ est symétrique par rapport à $0$, et pour tout $x$ de cet intervalle, $f(-x) = -x\sqrt{4 - (-x)^2} = -x\sqrt{4 - x^2} = -f(x)$. La fonction $f$ est impaire : $\mathcal{C}$ est symétrique par rapport à l’origine.
+  > **1. Démarche.** On vérifie que l’intervalle est symétrique par rapport à $0$, puis on compare $f(-x)$ et $f(x)$.
 
-  **2.** Pour $x \in \interoo{-2}{2}$, $u(x) = 4 - x^2 > 0$ et $u'(x) = -2x$, donc la dérivée de $\sqrt{4 - x^2}$ est $\dfrac{-2x}{2\sqrt{4 - x^2}} = \dfrac{-x}{\sqrt{4 - x^2}}$. Par produit :
+  **Étape 1 : intervalle.** $\interff{-2}{2}$ est symétrique par rapport à $0$ : si $x$ y est, $-x$ y est aussi.
+
+  **Étape 2 : calcul.** Comme $(-x)^2 = x^2$ :
 
   $$
-  f'(x) = \sqrt{4 - x^2} + x \times \frac{-x}{\sqrt{4 - x^2}} = \frac{(4 - x^2) - x^2}{\sqrt{4 - x^2}} = \frac{4 - 2x^2}{\sqrt{4 - x^2}}.
+  \begin{aligned}
+  f(-x) &= -x\sqrt{4 - (-x)^2} \\
+  &= -x\sqrt{4 - x^2} \\
+  &= -f(x).
+  \end{aligned}
   $$
 
-  **3.** Le dénominateur est strictement positif, donc $f'(x)$ a le signe de $4 - 2x^2 = 2(2 - x^2)$, positif entre les racines $-\sqrt{2}$ et $\sqrt{2}$. On calcule $f(\sqrt{2}) = \sqrt{2} \times \sqrt{2} = 2$, $f(-\sqrt{2}) = -2$ et $f(-2) = f(2) = 0$.
+  **Conclusion.** $f$ est impaire : $\mathcal{C}$ est symétrique par rapport à l’origine du repère.
+
+  > **2. Démarche.** $f$ est un produit : $x$ multiplié par une racine carrée composée. On dérive la racine, puis le produit, et on réduit au même dénominateur.
+
+  **Étape 1 : dérivée de la racine.** Sur $\interoo{-2}{2}$, $4 - x^2 > 0$. Avec $u(x) = 4 - x^2$ et $u'(x) = -2x$ :
+
+  $$
+  \begin{aligned}
+  \left(\sqrt{4 - x^2}\right)' &= \frac{-2x}{2\sqrt{4 - x^2}} \\
+  &= \frac{-x}{\sqrt{4 - x^2}}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : dérivée du produit.**
+
+  $$
+  \begin{aligned}
+  f'(x) &= 1 \times \sqrt{4 - x^2} + x \times \frac{-x}{\sqrt{4 - x^2}} \\
+  &= \frac{\left(\sqrt{4 - x^2}\right)^2 - x^2}{\sqrt{4 - x^2}} \\
+  &= \frac{4 - x^2 - x^2}{\sqrt{4 - x^2}} \\
+  &= \frac{4 - 2x^2}{\sqrt{4 - x^2}}.
+  \end{aligned}
+  $$
+
+  > **3. Démarche.** Le dénominateur est strictement positif : le signe de $f'(x)$ est celui du trinôme $4 - 2x^2$.
+
+  **Étape 1 : signe.** $4 - 2x^2 = 0 \iff x^2 = 2 \iff x = -\sqrt{2}$ ou $x = \sqrt{2}$. Le coefficient de $x^2$ est négatif : le trinôme est positif entre ses racines.
+
+  **Étape 2 : valeurs.**
+
+  $$
+  \begin{aligned}
+  f(\sqrt{2}) &= \sqrt{2} \times \sqrt{4 - 2} \\
+  &= \sqrt{2} \times \sqrt{2} \\
+  &= 2 \\
+  f(-\sqrt{2}) &= -f(\sqrt{2}) \\
+  &= -2 \\
+  f(2) &= 2 \times \sqrt{0} \\
+  &= 0 \\
+  f(-2) &= -f(2) \\
+  &= 0
+  \end{aligned}
+  $$
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -54,30 +104,92 @@ correction: |
   \end{array}
   $$
 
-  **4.a.** Pour $x \in \interfo{0}{2}$, $f(2) = 0$ et $\sqrt{4 - x^2} = \sqrt{2 - x}\,\sqrt{2 + x}$. Comme $x - 2 = -(2 - x) = -\left(\sqrt{2 - x}\right)^2$ :
+  > **4.a. Démarche.** On factorise $4 - x^2 = (2 - x)(2 + x)$ sous la racine, et on écrit $x - 2$ avec le carré de $\sqrt{2 - x}$ pour pouvoir simplifier.
+
+  **Étape 1 : réécritures.** Pour $x \in \interfo{0}{2}$, $2 - x > 0$ et $2 + x > 0$, donc :
 
   $$
-  \frac{f(x) - f(2)}{x - 2} = \frac{x\sqrt{2 - x}\,\sqrt{2 + x}}{-\left(\sqrt{2 - x}\right)^2} = -\frac{x\sqrt{2 + x}}{\sqrt{2 - x}}.
+  \begin{aligned}
+  \sqrt{4 - x^2} &= \sqrt{2 - x} \times \sqrt{2 + x} \\
+  x - 2 &= -(2 - x) = -\left(\sqrt{2 - x}\right)^2
+  \end{aligned}
   $$
 
-  **4.b.** Quand $x$ tend vers $2$ par valeurs inférieures, $x\sqrt{2 + x}$ tend vers $2 \times 2 = 4$ et $\sqrt{2 - x}$ tend vers $0$ par valeurs positives. Donc le taux d’accroissement tend vers $-\infty$ : il n’a pas de limite finie, et $f$ n’est pas dérivable en $2$. La courbe $\mathcal{C}$ admet au point $(2\,;\,0)$ une **tangente verticale**. Par symétrie, c’est aussi le cas au point $(-2\,;\,0)$.
-
-  **5.** Pour $x \in \interoo{-2}{2}$, $x^2 < 4$, donc $x^2 - 6 < 0$ ; de plus $(4 - x^2)\sqrt{4 - x^2} > 0$. Donc $f''(x)$ a le signe de $-x$ : $f''(x) \geq 0$ sur $\interof{-2}{0}$ et $f''(x) \leq 0$ sur $\interfo{0}{2}$.
-
-  La fonction $f$ est convexe sur $\interof{-2}{0}$ et concave sur $\interfo{0}{2}$. Comme $f''$ s’annule en changeant de signe en $0$ et que $f(0) = 0$, l’origine $O$ est le point d’inflexion de $\mathcal{C}$.
-
-  **6.** $f'(0) = \dfrac{4}{2} = 2$ et $f(0) = 0$ : $T$ a pour équation $y = 2x$. Sur $\interof{-2}{0}$, $f$ est convexe, donc $\mathcal{C}$ est au-dessus de $T$ ; sur $\interfo{0}{2}$, $f$ est concave, donc $\mathcal{C}$ est en dessous de $T$. La courbe traverse $T$ en $O$.
-
-  Vérification sur $\interff{0}{2}$ : $2x - f(x) = x\left(2 - \sqrt{4 - x^2}\right)$. Or $x \geq 0$ et $4 - x^2 \leq 4$, donc $\sqrt{4 - x^2} \leq 2$. Le produit est positif : $f(x) \leq 2x$.
-
-  **7.** Sur $\interff{-2}{0}$, $x \leq 0$ et $\sqrt{4 - x^2} \geq 0$, donc $f(x) \leq 0 < 1$ : pas de solution.
-
-  - Sur $\interff{0}{\sqrt{2}}$, $f$ est continue et strictement croissante de $0$ à $2$. Comme $1 \in \interff{0}{2}$, l’équation a une unique solution dans cet intervalle.
-  - Sur $\interff{\sqrt{2}}{2}$, $f$ est continue et strictement décroissante de $2$ à $0$ : une unique solution dans cet intervalle.
-
-  Il y a donc exactement deux solutions, toutes deux positives. Pour $x > 0$, $f(x) = 1 \iff x^2(4 - x^2) = 1$ (les deux membres étant positifs, on peut élever au carré). En posant $X = x^2$ : $X^2 - 4X + 1 = 0$, de discriminant $\Delta = 16 - 4 = 12$, donc $X = \dfrac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}$. Ces deux valeurs sont positives, et les solutions sont :
+  **Étape 2 : taux d’accroissement.** $f(2) = 0$, donc :
 
   $$
-  x_1 = \sqrt{2 - \sqrt{3}} \approx 0,518 \quad \text{et} \quad x_2 = \sqrt{2 + \sqrt{3}} \approx 1,932.
+  \begin{aligned}
+  \frac{f(x) - f(2)}{x - 2} &= \frac{x\sqrt{2 - x} \times \sqrt{2 + x}}{-\left(\sqrt{2 - x}\right)^2} \\
+  &= -\frac{x\sqrt{2 + x}}{\sqrt{2 - x}}.
+  \end{aligned}
   $$
+
+  > **4.b. Démarche.** $f$ est dérivable en $2$ si ce taux a une limite **finie** quand $x$ tend vers $2$.
+
+  **Étape 1 : limite.** Quand $x$ tend vers $2$ avec $x < 2$ :
+
+  - le numérateur $x\sqrt{2 + x}$ tend vers $2 \times \sqrt{4} = 4$ ;
+  - le dénominateur $\sqrt{2 - x}$ tend vers $0$ en restant positif.
+
+  Avec le signe « $-$ », le taux tend vers $-\infty$.
+
+  **Conclusion.** Ce n’est pas une limite finie : $f$ n’est pas dérivable en $2$. Graphiquement, $\mathcal{C}$ a une **tangente verticale** au point $(2\,;\,0)$. Par symétrie, c’est aussi le cas au point $(-2\,;\,0)$.
+
+  > **5. Démarche.** On étudie le signe de chaque facteur de $f''(x)$. Attention, $x^2 - 6$ est toujours négatif sur l’intervalle.
+
+  **Étape 1 : signes.** Pour $x \in \interoo{-2}{2}$, $x^2 < 4$, donc :
+
+  - $x^2 - 6 < -2 < 0$ ;
+  - $(4 - x^2)\sqrt{4 - x^2} > 0$.
+
+  $f''(x)$ a donc le signe **contraire** de $2x$ : positif si $x < 0$, négatif si $x > 0$.
+
+  **Étape 2 : point d’inflexion.** $f''$ s’annule en changeant de signe en $0$, et $f(0) = 0$.
+
+  **Conclusion.** $f$ est convexe sur $\interof{-2}{0}$ et concave sur $\interfo{0}{2}$. Le point d’inflexion de $\mathcal{C}$ est l’origine $O$.
+
+  > **6. Démarche.** On écrit l’équation de $T$, on déduit sa position de la convexité, puis on vérifie en étudiant le signe de $2x - f(x)$.
+
+  **Étape 1 : tangente.** $f(0) = 0$ et $f'(0) = \dfrac{4 - 0}{\sqrt{4}} = 2$, donc $T$ a pour équation $y = 2x$.
+
+  **Étape 2 : position.**
+
+  - Sur $\interof{-2}{0}$, $f$ est convexe : $\mathcal{C}$ est au-dessus de $T$.
+  - Sur $\interfo{0}{2}$, $f$ est concave : $\mathcal{C}$ est en dessous de $T$.
+
+  **Étape 3 : vérification sur $\interff{0}{2}$.** $2x - f(x) = 2x - x\sqrt{4 - x^2} = x\left(2 - \sqrt{4 - x^2}\right)$. Or $x \geq 0$, et $4 - x^2 \leq 4$ donne $\sqrt{4 - x^2} \leq 2$. Les deux facteurs sont positifs ou nuls, donc $f(x) \leq 2x$.
+
+  **Conclusion.** $T$ a pour équation $y = 2x$, et la courbe la traverse en $O$.
+
+  > **7. Démarche.** On compte d’abord les solutions avec les variations, puis on les calcule en élevant au carré, ce qui donne une équation du second degré en $X = x^2$.
+
+  **Étape 1 : sur $\interff{-2}{0}$.** $x \leq 0$ et $\sqrt{4 - x^2} \geq 0$, donc $f(x) \leq 0 < 1$ : aucune solution.
+
+  **Étape 2 : sur $\interff{0}{\sqrt{2}}$.** $f$ est continue et strictement croissante, de $0$ à $2$. Comme $0 < 1 < 2$, il y a une unique solution.
+
+  **Étape 3 : sur $\interff{\sqrt{2}}{2}$.** $f$ est continue et strictement décroissante, de $2$ à $0$ : il y a une unique solution. Elle est différente de la précédente, car $f(\sqrt{2}) = 2 \neq 1$.
+
+  **Étape 4 : calcul.** Les solutions sont positives. Pour $x > 0$, les deux membres de $f(x) = 1$ sont positifs, donc on peut élever au carré :
+
+  $$
+  \begin{aligned}
+  & f(x) = 1 \\
+  \iff\ & x^2(4 - x^2) = 1 \\
+  \iff\ & 4X - X^2 = 1 && \text{avec } X = x^2 \\
+  \iff\ & X^2 - 4X + 1 = 0.
+  \end{aligned}
+  $$
+
+  $\Delta = 16 - 4 = 12$ et $\sqrt{\Delta} = 2\sqrt{3}$, donc $X = 2 - \sqrt{3}$ ou $X = 2 + \sqrt{3}$. Ces deux valeurs sont comprises entre $0$ et $4$.
+
+  **Conclusion.** L’équation $f(x) = 1$ a exactement deux solutions :
+
+  $$
+  \begin{aligned}
+  x_1 &= \sqrt{2 - \sqrt{3}} \approx 0{,}518 \\
+  x_2 &= \sqrt{2 + \sqrt{3}} \approx 1{,}932
+  \end{aligned}
+  $$
+
+  **À retenir.** Une racine carrée qui s’annule au bord de l’intervalle donne souvent une tangente verticale : la fonction est continue mais pas dérivable en ce point.
 ---

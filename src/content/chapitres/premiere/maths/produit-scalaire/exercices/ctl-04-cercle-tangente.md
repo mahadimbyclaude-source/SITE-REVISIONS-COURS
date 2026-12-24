@@ -26,49 +26,101 @@ indices:
     Pour la question 5, remplace $y$ par $0$ dans l’équation de $\mathcal{C}$ : tu obtiens un trinôme en $x$.
 
 correction: |
-  **1.** On met l'équation sous forme canonique : $x^2 - 4x = (x - 2)^2 - 4$ et $y^2 + 2y = (y + 1)^2 - 1$. L'équation devient
+  > **1. Démarche.** On regroupe les termes en $x$ et les termes en $y$, puis on met chaque groupe sous forme canonique pour obtenir $(x - a)^2 + (y - b)^2 = R^2$.
+
+  **Étape 1 : formes canoniques.** $x^2 - 4x = (x - 2)^2 - 4$ et $y^2 + 2y = (y + 1)^2 - 1$.
+
+  **Étape 2 : on remplace.**
 
   $$
-  (x - 2)^2 - 4 + (y + 1)^2 - 1 - 20 = 0 \iff (x - 2)^2 + (y + 1)^2 = 25.
+  \begin{aligned}
+  &x^2 + y^2 - 4x + 2y - 20 = 0 \\
+  &\iff (x - 2)^2 - 4 + (y + 1)^2 - 1 - 20 = 0 \\
+  &\iff (x - 2)^2 + (y + 1)^2 = 25.
+  \end{aligned}
   $$
 
-  $\mathcal{C}$ est donc le cercle de centre $\Omega(2\,;\,-1)$ et de rayon $5$.
+  **Conclusion.** $\mathcal{C}$ est le cercle de centre $\Omega(2\,;\,-1)$ et de rayon $\sqrt{25} = 5$. Attention au signe : $y + 1 = y - (-1)$.
 
-  **2.** On vérifie l'équation : $5^2 + 3^2 - 4 \times 5 + 2 \times 3 - 20 = 25 + 9 - 20 + 6 - 20 = 0$. Les coordonnées de $A$ vérifient l'équation de $\mathcal{C}$, donc $A \in \mathcal{C}$.
-
-  **3.** La tangente en $A$ est perpendiculaire au rayon $[\Omega A]$ : elle passe par $A$ et a pour vecteur normal $\overrightarrow{\Omega A}(3\,;\,4)$. Un point $M(x\,;\,y)$ appartient à $T$ si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{\Omega A} = 0$ :
+  > **2. Démarche.** Un point est sur le cercle si ses coordonnées vérifient l’équation. On remplace $x$ par $5$ et $y$ par $3$.
 
   $$
-  3(x - 5) + 4(y - 3) = 0 \iff 3x + 4y - 27 = 0.
+  \begin{aligned}
+  (5 - 2)^2 + (3 + 1)^2 &= 3^2 + 4^2 \\
+  &= 9 + 16 \\
+  &= 25.
+  \end{aligned}
   $$
 
-  **4.** Le point $B$ est sur $T$ et sur l'axe des abscisses, d'équation $y = 0$ : ses coordonnées vérifient le système
+  **Conclusion.** L’équation est vérifiée : $A \in \mathcal{C}$.
+
+  > **3. Démarche.** La tangente à un cercle est perpendiculaire au rayon au point de contact : $\overrightarrow{\Omega A}$ est donc un vecteur normal à $T$.
+
+  **Étape 1 : vecteur normal.** $\overrightarrow{\Omega A}$ a pour coordonnées $(5 - 2\,;\,3 - (-1)) = (3\,;\,4)$.
+
+  **Étape 2 : équation.** $M(x\,;\,y)$ est sur $T$ si et seulement si $\overrightarrow{AM} \cdot \overrightarrow{\Omega A} = 0$ :
 
   $$
-  \begin{cases} 3x + 4y - 27 = 0 \\ y = 0 \end{cases}
-  \iff
-  \begin{cases} 3x = 27 \\ y = 0 \end{cases}
-  \iff
-  \begin{cases} x = 9 \\ y = 0 \end{cases}
+  \begin{aligned}
+  & 3(x - 5) + 4(y - 3) = 0 \\
+  \iff\ & 3x - 15 + 4y - 12 = 0 \\
+  \iff\ & 3x + 4y - 27 = 0.
+  \end{aligned}
   $$
 
-  Donc $B(9\,;\,0)$.
+  **Conclusion.** $T$ a pour équation $3x + 4y - 27 = 0$.
 
-  On a $\overrightarrow{\Omega A}(3\,;\,4)$ et $\overrightarrow{AB}(4\,;\,-3)$, d'où $\overrightarrow{\Omega A} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : le triangle $\Omega AB$ est **rectangle en $A$**.
+  > **4. Démarche.** Un point de l’axe des abscisses a une ordonnée nulle : on résout un système pour trouver $B$. L’angle droit se montre avec un produit scalaire nul, et l’aire se calcule avec les deux côtés de l’angle droit.
 
-  Ses côtés de l'angle droit mesurent $\Omega A = 5$ et $AB = \sqrt{16 + 9} = 5$, donc son aire est $\dfrac{1}{2} \times 5 \times 5 = \dfrac{25}{2}$.
-
-  **5.** Un point $M(x\,;\,y)$ est sur $\mathcal{C}$ et sur l'axe des abscisses si et seulement si ses coordonnées vérifient le système
+  **Étape 1 : coordonnées de $B$.**
 
   $$
-  \begin{cases} (x - 2)^2 + (y + 1)^2 = 25 \\ y = 0 \end{cases}
-  \iff
-  \begin{cases} (x - 2)^2 + 1 = 25 \\ y = 0 \end{cases}
-  \iff
-  \begin{cases} (x - 2)^2 = 24 \\ y = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} 3x + 4y - 27 = 0 \\ y = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} 3x = 27 \\ y = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 9 \\ y = 0 \end{cases}
+  \end{aligned}
   $$
 
-  Alors $x - 2 = \pm\sqrt{24} = \pm 2\sqrt{6}$.
+  Donc $B$ a pour coordonnées $(9\,;\,0)$.
 
-  Les points d'intersection sont $(2 - 2\sqrt{6}\,;\,0)$ et $(2 + 2\sqrt{6}\,;\,0)$.
+  **Étape 2 : triangle rectangle.** $\overrightarrow{A\Omega}$ a pour coordonnées $(-3\,;\,-4)$ et $\overrightarrow{AB}$ a pour coordonnées $(4\,;\,-3)$. Alors
+
+  $$
+  \begin{aligned}
+  \overrightarrow{A\Omega} \cdot \overrightarrow{AB} &= (-3) \times 4 + (-4) \times (-3) \\
+  &= -12 + 12 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  Le triangle $\Omega AB$ est donc rectangle en $A$.
+
+  **Étape 3 : aire.** $\Omega A = 5$ (c’est un rayon) et $AB = \sqrt{4^2 + (-3)^2} = \sqrt{25} = 5$. Donc
+
+  $$
+  \mathcal{A} = \frac{\Omega A \times AB}{2} = \frac{5 \times 5}{2} = \frac{25}{2}.
+  $$
+
+  **Conclusion.** L’aire du triangle $\Omega AB$ est de $12{,}5$ unités d’aire. Ce triangle est même rectangle isocèle.
+
+  > **5. Démarche.** On cherche les points du cercle dont l’ordonnée est nulle : on remplace $y$ par $0$ dans l’équation du cercle.
+
+  $$
+  \begin{aligned}
+  & \begin{cases} (x - 2)^2 + (y + 1)^2 = 25 \\ y = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} (x - 2)^2 + 1 = 25 \\ y = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} (x - 2)^2 = 24 \\ y = 0 \end{cases}
+  \end{aligned}
+  $$
+
+  Comme $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt{6}$, on obtient
+
+  $$
+  x - 2 = -2\sqrt{6} \ \text{ ou } \ x - 2 = 2\sqrt{6}.
+  $$
+
+  **Conclusion.** Les points d’intersection sont $(2 - 2\sqrt{6}\,;\,0)$ et $(2 + 2\sqrt{6}\,;\,0)$. Leurs abscisses valent environ $-2{,}9$ et $6{,}9$.
+
+  **À retenir.** Une équation de la forme $x^2 + y^2 + ax + by + c = 0$ se met toujours sous forme canonique : on lit ensuite le centre et le rayon. Pour une tangente, le réflexe est « perpendiculaire au rayon ».
 ---

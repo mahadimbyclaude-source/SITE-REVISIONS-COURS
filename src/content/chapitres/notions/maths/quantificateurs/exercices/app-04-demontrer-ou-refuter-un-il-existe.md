@@ -24,27 +24,72 @@ indices:
 correction: |
   > **1. Démarche.** On cherche un exemple parmi les petits entiers.
 
-  Vraie : pour $x = 2$, $2^3 - 3 \times 2 = 8 - 6 = 2$. ($x = -1$ convient aussi.)
+  **Étape 1 : essai.** Pour $x = 2$ :
+
+  $$
+  x^3 - 3x = 8 - 6 = 2.
+  $$
+
+  **Conclusion.** Le réel $2$ convient : la proposition est vraie.
+
+  *Remarque :* $x = -1$ convient aussi, car $-1 + 3 = 2$.
 
   > **2. Démarche.** Les puissances de $2$ finissent par dépasser les cubes : on teste quelques valeurs.
 
-  Vraie : pour $n = 10$, $2^{10} = 1024 > 1000 = 10^3$.
+  **Étape 1 : essai.** Pour $n = 10$, $2^{10} = 1\,024$ et $10^3 = 1\,000$. De plus, $10 \geq 2$.
+
+  **Conclusion.** $1\,024 > 1\,000$, donc $n = 10$ convient : la proposition est vraie.
 
   > **3. Démarche.** Pour réfuter, on montre que l’équation n’a aucune solution, avec le discriminant.
 
-  Fausse : $\Delta = 1 - 4 = -3 < 0$, donc $x^2 + x + 1 \neq 0$ pour tout réel $x$.
+  **Étape 1 : discriminant.** $\Delta = 1^2 - 4 \times 1 \times 1 = -3 < 0$.
+
+  **Étape 2 : interprétation.** L’équation n’a aucune solution réelle : pour tout réel $x$, $x^2 + x + 1 \neq 0$.
+
+  **Conclusion.** La proposition est fausse.
 
   > **4. Démarche.** Le discriminant garantit l’existence sans calculer les solutions.
 
-  Vraie : $\Delta = 25 - 12 = 13 > 0$, donc l’équation a deux solutions réelles, $\dfrac{5 - \sqrt{13}}{2}$ et $\dfrac{5 + \sqrt{13}}{2}$.
+  **Étape 1 : discriminant.** $\Delta = (-5)^2 - 4 \times 1 \times 3 = 25 - 12 = 13 > 0$.
+
+  **Étape 2 : interprétation.** L’équation a deux solutions réelles, donc elle en a au moins une.
+
+  **Conclusion.** La proposition est vraie.
+
+  *Remarque :* les solutions sont $\dfrac{5 - \sqrt{13}}{2}$ et $\dfrac{5 + \sqrt{13}}{2}$, mais il n’est pas nécessaire de les calculer.
 
   > **5. Démarche.** On résout l’équation, puis on vérifie que la solution est dans $\N$.
 
-  Vraie : $3n + 1 = 2n + 7 \iff n = 6$, et $6 \in \N$.
+  **Étape 1 : résolution.**
+
+  $$
+  \begin{aligned}
+  & 3n + 1 = 2n + 7 \\
+  \iff\ & 3n - 2n = 7 - 1 \\
+  \iff\ & n = 6.
+  \end{aligned}
+  $$
+
+  **Étape 2 : ensemble.** $6$ est un entier naturel.
+
+  **Conclusion.** La proposition est vraie.
 
   > **6. Démarche.** Même chose : la solution doit appartenir à l’ensemble indiqué.
 
-  $4n + 1 = 2n + 8 \iff n = \dfrac{7}{2}$, qui n’est pas un entier : la proposition est fausse dans $\N$. Elle devient vraie dans $\R$, avec $x = \dfrac{7}{2}$.
+  **Étape 1 : résolution.**
+
+  $$
+  \begin{aligned}
+  4n + 1 = 2n + 8 &\iff 2n = 7 \\
+  &\iff n = \frac{7}{2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : dans $\N$.** La seule solution, $\dfrac{7}{2} = 3{,}5$, n’est pas un entier. La proposition est donc fausse.
+
+  **Étape 3 : dans $\R$.** $\dfrac{7}{2}$ est un réel. La proposition $\exists x \in \R,\ 4x + 1 = 2x + 8$ est donc vraie.
+
+  **Conclusion.** La proposition est fausse avec $\N$, et vraie avec $\R$.
 
   **À retenir.** L’ensemble fait partie de la proposition : changer $\N$ en $\R$ peut changer sa valeur de vérité.
 ---

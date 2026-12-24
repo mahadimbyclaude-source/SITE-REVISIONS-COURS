@@ -44,7 +44,9 @@ indices:
 correction: |
   > **1. Démarche.** Les quatre sommets d’un tétraèdre ne sont pas coplanaires, donc les trois vecteurs ne le sont pas. On exprime ensuite chaque point à partir de $A$ avec la relation de Chasles.
 
-  $A$, $B$, $C$, $D$ ne sont pas coplanaires, donc $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ ne sont pas coplanaires : $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\right)$ est un repère de l’espace.
+  **Étape 1 : un repère.** $A$, $B$, $C$, $D$ ne sont pas coplanaires, donc $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ ne sont pas coplanaires : $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\right)$ est un repère de l’espace.
+
+  **Étape 2 : coordonnées des quatre points.**
 
   - $\overrightarrow{AM} = \alpha\,\overrightarrow{AB}$, donc $M(\alpha\,;\,0\,;\,0)$.
   - $\overrightarrow{AN} = \overrightarrow{AB} + \beta\left(\overrightarrow{AC} - \overrightarrow{AB}\right) = (1 - \beta)\overrightarrow{AB} + \beta\,\overrightarrow{AC}$, donc $N(1 - \beta\,;\,\beta\,;\,0)$.
@@ -53,59 +55,89 @@ correction: |
 
   > **2. Démarche.** On compare des coordonnées nulles et non nulles.
 
-  $\overrightarrow{MN}(1 - \alpha - \beta\,;\,\beta\,;\,0)$ et $\overrightarrow{MQ}(-\alpha\,;\,0\,;\,1 - \delta)$. Si l’on avait $\overrightarrow{MN} = k\,\overrightarrow{MQ}$, la deuxième coordonnée donnerait $\beta = 0$, ce qui est exclu. Et $\overrightarrow{MQ} \neq \vec{0}$ car $1 - \delta \neq 0$. Les deux vecteurs ne sont donc pas colinéaires.
+  **Étape 1 : coordonnées.** On a $\overrightarrow{MN}(1 - \alpha - \beta\,;\,\beta\,;\,0)$ et $\overrightarrow{MQ}(-\alpha\,;\,0\,;\,1 - \delta)$.
+
+  **Étape 2 : $\overrightarrow{MQ}$ n’est pas nul.** En effet, $1 - \delta \neq 0$.
+
+  **Étape 3 : pas de colinéarité.** Si l’on avait $\overrightarrow{MN} = k\,\overrightarrow{MQ}$ pour un réel $k$, la deuxième coordonnée donnerait $\beta = k \times 0 = 0$ : c’est exclu par l’énoncé.
+
+  **Conclusion.** Les vecteurs $\overrightarrow{MN}$ et $\overrightarrow{MQ}$ ne sont pas colinéaires.
 
   > **3. Démarche.** Comme $\overrightarrow{MN}$ et $\overrightarrow{MQ}$ ne sont pas colinéaires, $P$ est dans le plan $(MNQ)$ si et seulement si $\overrightarrow{MP}$ est une combinaison linéaire de ces deux vecteurs.
 
-  $M$, $N$, $P$, $Q$ sont coplanaires si et seulement si $P \in (MNQ)$, c’est-à-dire s’il existe $s$, $t$ réels tels que $\overrightarrow{MP} = s\,\overrightarrow{MN} + t\,\overrightarrow{MQ}$, avec $\overrightarrow{MP}(-\alpha\,;\,1 - \gamma\,;\,\gamma)$ :
+  **Étape 1 : traduire la coplanarité par un système.** $M$, $N$, $P$, $Q$ sont coplanaires si et seulement si $P \in (MNQ)$, c’est-à-dire s’il existe $s$, $t$ réels tels que $\overrightarrow{MP} = s\,\overrightarrow{MN} + t\,\overrightarrow{MQ}$, avec $\overrightarrow{MP}(-\alpha\,;\,1 - \gamma\,;\,\gamma)$ :
 
   $$
-  \begin{cases} -\alpha = s(1 - \alpha - \beta) - t\alpha \\ 1 - \gamma = s\beta \\ \gamma = t(1 - \delta) \end{cases} \iff \begin{cases} s = \dfrac{1 - \gamma}{\beta} \\[4pt] t = \dfrac{\gamma}{1 - \delta} \\[4pt] -\alpha = \dfrac{1 - \gamma}{\beta}(1 - \alpha - \beta) - \dfrac{\gamma}{1 - \delta}\,\alpha. \end{cases}
+  \begin{aligned}
+  & \begin{cases} -\alpha = s(1 - \alpha - \beta) - t\alpha \\ 1 - \gamma = s\beta \\ \gamma = t(1 - \delta) \end{cases} \\[6pt]
+  \iff\ & \begin{cases} s = \dfrac{1 - \gamma}{\beta} \\[4pt] t = \dfrac{\gamma}{1 - \delta} \\[4pt] -\alpha = \dfrac{1 - \gamma}{\beta}(1 - \alpha - \beta) - \dfrac{\gamma}{1 - \delta}\,\alpha. \end{cases}
+  \end{aligned}
   $$
 
-  Les deux dernières lignes déterminent $s$ et $t$ de façon unique ; il existe donc une solution si et seulement si la première ligne est vérifiée par ces valeurs.
+  **Étape 2 : à quelle condition le système a-t-il une solution ?** Les deux dernières lignes déterminent $s$ et $t$ de façon unique ; il existe donc une solution si et seulement si la première ligne est vérifiée par ces valeurs.
 
   > **4. Démarche.** On chasse les dénominateurs, on remplace $1 - \alpha - \beta$, et les termes en $\alpha\beta$ se regroupent.
 
-  En multipliant par $\beta(1 - \delta) \neq 0$, la condition équivaut à :
+  **Étape 1 : supprimer les quotients.** En multipliant par $\beta(1 - \delta) \neq 0$, la condition équivaut à :
 
   $$
   -\alpha\beta(1 - \delta) = (1 - \gamma)(1 - \delta)(1 - \alpha - \beta) - \alpha\beta\gamma.
   $$
 
-  Avec $1 - \alpha - \beta = (1 - \alpha)(1 - \beta) - \alpha\beta$, le membre de droite vaut
+  **Étape 2 : transformer le membre de droite.** Avec $1 - \alpha - \beta = (1 - \alpha)(1 - \beta) - \alpha\beta$, le membre de droite vaut
 
   $$
   (1 - \alpha)(1 - \beta)(1 - \gamma)(1 - \delta) - \alpha\beta(1 - \gamma)(1 - \delta) - \alpha\beta\gamma.
   $$
 
-  La condition s’écrit donc $(1 - \alpha)(1 - \beta)(1 - \gamma)(1 - \delta) = \alpha\beta(1 - \gamma)(1 - \delta) - \alpha\beta(1 - \delta) + \alpha\beta\gamma$. Or
+  **Étape 3 : simplifier.** La condition s’écrit donc $(1 - \alpha)(1 - \beta)(1 - \gamma)(1 - \delta) = \alpha\beta(1 - \gamma)(1 - \delta) - \alpha\beta(1 - \delta) + \alpha\beta\gamma$. Or
 
   $$
-  \alpha\beta(1 - \delta)\big[(1 - \gamma) - 1\big] + \alpha\beta\gamma = -\alpha\beta\gamma(1 - \delta) + \alpha\beta\gamma = \alpha\beta\gamma\delta.
+  \begin{aligned}
+  & \alpha\beta(1 - \delta)\big[(1 - \gamma) - 1\big] + \alpha\beta\gamma \\
+  =\ & -\alpha\beta\gamma(1 - \delta) + \alpha\beta\gamma \\
+  =\ & \alpha\beta\gamma\delta.
+  \end{aligned}
   $$
 
-  Ainsi : $M$, $N$, $P$, $Q$ coplanaires $\iff \alpha\beta\gamma\delta = (1 - \alpha)(1 - \beta)(1 - \gamma)(1 - \delta)$.
+  **Conclusion.** : $M$, $N$, $P$, $Q$ coplanaires $\iff \alpha\beta\gamma\delta = (1 - \alpha)(1 - \beta)(1 - \gamma)(1 - \delta)$.
 
   > **5. Démarche.** Les milieux correspondent à $\alpha = \beta = \gamma = \delta = \dfrac{1}{2}$ ; pour le parallélogramme, on compare $\overrightarrow{MN}$ et $\overrightarrow{QP}$.
 
-  Avec les quatre coefficients égaux à $\dfrac{1}{2}$, les deux produits valent $\dfrac{1}{16}$ : les milieux sont coplanaires. De plus, $\overrightarrow{MN}\left(0\,;\,\dfrac{1}{2}\,;\,0\right)$ et $\overrightarrow{QP} = \overrightarrow{AP} - \overrightarrow{AQ}$ a pour coordonnées $\left(0\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2} - \dfrac{1}{2}\right) = \left(0\,;\,\dfrac{1}{2}\,;\,0\right)$. Donc $\overrightarrow{MN} = \overrightarrow{QP} = \dfrac{1}{2}\overrightarrow{AC}$ : $MNPQ$ est un parallélogramme (théorème des milieux dans les triangles $ABC$ et $ADC$).
+  **Étape 1 : les milieux sont coplanaires.** Ils correspondent à $\alpha = \beta = \gamma = \delta = \dfrac{1}{2}$. Les deux produits de la question 4 valent alors $\left(\dfrac{1}{2}\right)^4 = \dfrac{1}{16}$ : ils sont égaux, donc les quatre points sont coplanaires.
+
+  **Étape 2 : nature de $MNPQ$.** On compare deux côtés opposés :
+
+  - $\overrightarrow{MN}\left(0\,;\,\dfrac{1}{2}\,;\,0\right)$ ;
+  - $\overrightarrow{QP} = \overrightarrow{AP} - \overrightarrow{AQ}$ a pour coordonnées $\left(0\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2} - \dfrac{1}{2}\right) = \left(0\,;\,\dfrac{1}{2}\,;\,0\right)$.
+
+  Donc $\overrightarrow{MN} = \overrightarrow{QP} = \dfrac{1}{2}\overrightarrow{AC}$.
+
+  **Conclusion.** $MNPQ$ est un parallélogramme. On retrouve le théorème des milieux dans les triangles $ABC$ et $ADC$.
 
   > **6. Démarche.** On résout l’équation de la partie A, d’inconnue $\delta$.
 
-  $\alpha\beta\gamma = \dfrac{1}{4} \times \dfrac{1}{3} \times \dfrac{1}{2} = \dfrac{1}{24}$ et $(1 - \alpha)(1 - \beta)(1 - \gamma) = \dfrac{3}{4} \times \dfrac{2}{3} \times \dfrac{1}{2} = \dfrac{1}{4}$. La condition s’écrit
+  **Étape 1 : écrire la condition de coplanarité.** $\alpha\beta\gamma = \dfrac{1}{4} \times \dfrac{1}{3} \times \dfrac{1}{2} = \dfrac{1}{24}$ et $(1 - \alpha)(1 - \beta)(1 - \gamma) = \dfrac{3}{4} \times \dfrac{2}{3} \times \dfrac{1}{2} = \dfrac{1}{4}$. La condition s’écrit
 
   $$
-  \frac{\delta}{24} = \frac{1 - \delta}{4} \iff \delta = 6 - 6\delta \iff \delta = \frac{6}{7}.
+  \begin{aligned}
+  \frac{\delta}{24} = \frac{1 - \delta}{4} &\iff \delta = 6 - 6\delta \\
+  &\iff \delta = \frac{6}{7}.
+  \end{aligned}
   $$
 
-  Alors $\overrightarrow{DQ} = \dfrac{6}{7}\overrightarrow{DA}$ : $Q$ est sur l’arête $[DA]$, aux six septièmes de $[DA]$ en partant de $D$ (et $AQ = \dfrac{1}{7}AD$).
+  **Conclusion.** Alors $\overrightarrow{DQ} = \dfrac{6}{7}\overrightarrow{DA}$ : $Q$ est sur l’arête $[DA]$, aux six septièmes de $[DA]$ en partant de $D$ (et $AQ = \dfrac{1}{7}AD$).
 
   > **7. Démarche.** On résout $\lambda^4 = (1 - \lambda)^4$ : deux nombres réels ont la même puissance quatrième si et seulement s’ils sont égaux ou opposés.
 
-  La condition s’écrit $\lambda^4 = (1 - \lambda)^4$, soit $\left(\lambda^2\right)^2 = \left((1 - \lambda)^2\right)^2$. Comme $\lambda^2$ et $(1 - \lambda)^2$ sont positifs, cela équivaut à $\lambda^2 = (1 - \lambda)^2$, c’est-à-dire $\lambda = 1 - \lambda$ ou $\lambda = -(1 - \lambda)$. La seconde équation donne $0 = -1$, impossible ; la première donne $\lambda = \dfrac{1}{2}$.
+  **Étape 1 : passer aux carrés.** La condition s’écrit $\lambda^4 = (1 - \lambda)^4$, c’est-à-dire $\left(\lambda^2\right)^2 = \left((1 - \lambda)^2\right)^2$. Comme $\lambda^2$ et $(1 - \lambda)^2$ sont positifs, cela équivaut à $\lambda^2 = (1 - \lambda)^2$.
 
-  Les points sont coplanaires seulement pour $\lambda = \dfrac{1}{2}$, c’est-à-dire pour les milieux.
+  **Étape 2 : résoudre.** Deux nombres ont le même carré si et seulement s’ils sont égaux ou opposés :
+
+  - $\lambda = 1 - \lambda$ donne $2\lambda = 1$, donc $\lambda = \dfrac{1}{2}$ ;
+  - $\lambda = -(1 - \lambda)$ donne $\lambda = \lambda - 1$, donc $0 = -1$ : c’est impossible.
+
+  **Conclusion.** Les points sont coplanaires seulement pour $\lambda = \dfrac{1}{2}$, c’est-à-dire quand ce sont les milieux.
 
   **À retenir.** Dans un tétraèdre $ABCD$, le repère $\left(A\,;\,\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\right)$ donne des coordonnées très simples aux points des arêtes. Pour montrer que quatre points sont coplanaires, on écrit un vecteur comme combinaison linéaire de deux vecteurs non colinéaires, et on résout le système en commençant par les lignes les plus simples.
 ---

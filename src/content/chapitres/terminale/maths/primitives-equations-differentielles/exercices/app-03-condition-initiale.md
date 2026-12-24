@@ -20,13 +20,51 @@ indices:
 correction: |
   > **Démarche générale.** Une fonction a une infinité de primitives, qui diffèrent d’une constante $C$. On écrit la forme générale, puis on traduit la condition par une équation qui donne la valeur de $C$ : la primitive cherchée est alors unique.
 
-  **1.** Les primitives de $f$ sont $x \mapsto x^4 - x^2 + 5x + C$. La condition $F(1) = 0$ donne $1 - 1 + 5 + C = 0$, soit $C = -5$. Donc $F(x) = x^4 - x^2 + 5x - 5$.
+  **1.** **Étape 1 : toutes les primitives de $f$.** Elles sont de la forme $F(x) = x^4 - x^2 + 5x + C$, avec $C \in \R$.
 
-  **2.** Les primitives de $g$ sont $x \mapsto -\mathrm{e}^{-x} + C$. La condition $G(0) = 2$ donne $-1 + C = 2$, soit $C = 3$. Donc $G(x) = 3 - \mathrm{e}^{-x}$.
+  **Étape 2 : calcul de $C$.**
 
-  **3.** Les primitives de $h$ sur $\interoo{0}{+\infty}$ sont $x \mapsto \ln x + C$. La condition $H(\mathrm{e}) = 3$ donne $1 + C = 3$, soit $C = 2$. Donc $H(x) = \ln x + 2$.
+  $$
+  \begin{aligned}
+  F(1) = 0 &\iff 1 - 1 + 5 + C = 0 \\
+  &\iff C = -5.
+  \end{aligned}
+  $$
 
-  **4.** La position est une primitive de la vitesse : $x(t) = 3t^2 - t^3 + C$. La condition $x(0) = 2$ donne $C = 2$, donc $x(t) = 3t^2 - t^3 + 2$.
+  **Conclusion.** $F(x) = x^4 - x^2 + 5x - 5$.
+
+  **2.** **Étape 1 : toutes les primitives de $g$.** La dérivée de $\mathrm{e}^{-x}$ est $-\mathrm{e}^{-x}$, donc elles sont de la forme $G(x) = -\mathrm{e}^{-x} + C$, avec $C \in \R$.
+
+  **Étape 2 : calcul de $C$.**
+
+  $$
+  \begin{aligned}
+  G(0) = 2 &\iff -\mathrm{e}^0 + C = 2 \\
+  &\iff -1 + C = 2 \\
+  &\iff C = 3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $G(x) = 3 - \mathrm{e}^{-x}$.
+
+  **3.** **Étape 1 : toutes les primitives de $h$.** Sur $\interoo{0}{+\infty}$, elles sont de la forme $H(x) = \ln x + C$, avec $C \in \R$.
+
+  **Étape 2 : calcul de $C$.** Comme $\ln \mathrm{e} = 1$ :
+
+  $$
+  \begin{aligned}
+  H(\mathrm{e}) = 3 &\iff 1 + C = 3 \\
+  &\iff C = 2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $H(x) = \ln x + 2$.
+
+  **4.** **Étape 1 : toutes les primitives de $v$.** $x(t) = 6 \times \dfrac{t^2}{2} - 3 \times \dfrac{t^3}{3} + C = 3t^2 - t^3 + C$.
+
+  **Étape 2 : calcul de $C$.** $x(0) = 2$ donne $0 - 0 + C = 2$, donc $C = 2$.
+
+  **Conclusion.** La position du mobile est $x(t) = 3t^2 - t^3 + 2$ (en m).
 
   **À retenir.** Pour trouver « la » primitive qui vérifie une condition, on écrit $F(x) + C$ puis on calcule $C$ avec la condition. En physique, la position est une primitive de la vitesse, et la vitesse une primitive de l’accélération : la position initiale fixe la constante.
 ---

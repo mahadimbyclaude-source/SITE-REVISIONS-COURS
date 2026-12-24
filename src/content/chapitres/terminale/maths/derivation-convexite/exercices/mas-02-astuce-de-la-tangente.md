@@ -81,8 +81,9 @@ correction: |
 
   $$
   \begin{aligned}
-  f(x_1) + \cdots + f(x_n) &\geq n\,f(m) + f'(m)\big[(x_1 + \cdots + x_n) - n\,m\big] \\
-  &= n\,f(m),
+  & f(x_1) + \cdots + f(x_n) \\
+  \geq\ & n\,f(m) + f'(m)\big[(x_1 + \cdots + x_n) - n\,m\big] \\
+  =\ & n\,f(m),
   \end{aligned}
   $$
 
@@ -97,51 +98,119 @@ correction: |
   Avec $f(x) = x^2$, on a $f''(x) = 2 \geq 0$ : $f$ est convexe sur $I = \R$. La question 2 donne :
 
   $$
-  x_1^2 + \cdots + x_n^2 \geq n\left(\frac{x_1 + \cdots + x_n}{n}\right)^2 = \frac{(x_1 + \cdots + x_n)^2}{n}.
+  \begin{aligned}
+  & x_1^2 + \cdots + x_n^2 \\
+  \geq\ & n\left(\frac{x_1 + \cdots + x_n}{n}\right)^2 \\
+  =\ & \frac{(x_1 + \cdots + x_n)^2}{n}.
+  \end{aligned}
   $$
 
   En multipliant par $n > 0$, on obtient l’inégalité voulue.
 
   > **5. Démarche.** La somme $a + b + c$ est fixée, donc la moyenne est connue : $m = \dfrac{1}{3}$. On applique la question 2 à $x \mapsto \left(x + \dfrac{1}{x}\right)^2$, après avoir vérifié sa convexité.
 
-  Soit $f(x) = \left(x + \dfrac{1}{x}\right)^2 = x^2 + 2 + \dfrac{1}{x^2}$ sur $I = \interoo{0}{+\infty}$. On a $f'(x) = 2x - \dfrac{2}{x^3}$ et $f''(x) = 2 + \dfrac{6}{x^4} > 0$ : $f$ est convexe sur $I$.
+  **Étape 1 : convexité.** Soit $f(x) = \left(x + \dfrac{1}{x}\right)^2 = x^2 + 2 + \dfrac{1}{x^2}$ sur $\interoo{0}{+\infty}$. On dérive deux fois :
 
-  La moyenne de $a$, $b$, $c$ est $m = \dfrac{1}{3}$, et $f\left(\dfrac{1}{3}\right) = \left(\dfrac{1}{3} + 3\right)^2 = \left(\dfrac{10}{3}\right)^2 = \dfrac{100}{9}$. D’après la question 2 :
+  $$
+  f'(x) = 2x - \frac{2}{x^3}
+  $$
+
+  et
+
+  $$
+  f''(x) = 2 + \frac{6}{x^4} > 0.
+  $$
+
+  $f$ est donc convexe sur $\interoo{0}{+\infty}$.
+
+  **Étape 2 : valeur en la moyenne.** La moyenne de $a$, $b$ et $c$ est $m = \dfrac{1}{3}$, et
+
+  $$
+  \begin{aligned}
+  f\left(\frac{1}{3}\right) &= \left(\frac{1}{3} + 3\right)^2 \\
+  &= \left(\frac{10}{3}\right)^2 \\
+  &= \frac{100}{9}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : inégalité.** D’après la question 2 :
 
   $$
   f(a) + f(b) + f(c) \geq 3 \times \frac{100}{9} = \frac{100}{3}.
   $$
 
-  Pour $a = b = c = \dfrac{1}{3}$, la somme vaut $3 \times \dfrac{100}{9} = \dfrac{100}{3}$ : il y a égalité. C’est le seul cas. En effet, l’écart $h(x) = f(x) - f(m) - f'(m)(x - m)$ entre la courbe et la tangente en $m$ a pour dérivée $h'(x) = f'(x) - f'(m)$. Comme $f'' > 0$, $f'$ est strictement croissante, donc $h'(x) < 0$ pour $x < m$ et $h'(x) > 0$ pour $x > m$ : $h(x) > h(m) = 0$ pour $x \neq m$. L’égalité dans la somme impose $h(a) = h(b) = h(c) = 0$, c’est-à-dire $a = b = c = \dfrac{1}{3}$.
+  **Étape 4 : cas d’égalité.** Pour $a = b = c = \dfrac{1}{3}$, la somme vaut $3 \times \dfrac{100}{9} = \dfrac{100}{3}$ : il y a égalité. Montrons que c’est le seul cas. On note $h$ l’écart entre la courbe et la tangente au point d’abscisse $m$ :
+
+  $$
+  h(x) = f(x) - f(m) - f'(m)(x - m),
+  $$
+
+  $$
+  h'(x) = f'(x) - f'(m).
+  $$
+
+  Comme $f'' > 0$, $f'$ est strictement croissante : $h'(x) < 0$ pour $x < m$ et $h'(x) > 0$ pour $x > m$. Donc $h(x) > h(m) = 0$ dès que $x \neq m$. Si la somme est égale à $\dfrac{100}{3}$, alors $h(a) + h(b) + h(c) = 0$, avec trois termes positifs : ils sont tous nuls, donc $a = b = c = m$.
+
+  **Conclusion.** Le minimum est $\dfrac{100}{3}$, atteint seulement pour $a = b = c = \dfrac{1}{3}$.
 
   > **6. Démarche.** Les dénominateurs s’écrivent $s - a$, $s - b$ et $s - c$ : la somme vaut $f(a) + f(b) + f(c)$, et la moyenne de $a$, $b$, $c$ est $\dfrac{s}{3}$.
 
-  Comme $b + c = s - a$, $c + a = s - b$ et $a + b = s - c$, la somme vaut $f(a) + f(b) + f(c)$, avec $a$, $b$, $c$ dans $\interoo{0}{s}$ (chacun est strictement positif et strictement inférieur à $s$).
+  **Étape 1 : faire apparaître la fonction $f$.** Comme $b + c = s - a$, $c + a = s - b$ et $a + b = s - c$, la somme vaut $f(a) + f(b) + f(c)$, avec $a$, $b$, $c$ dans $\interoo{0}{s}$ (chacun est strictement positif et strictement inférieur à $s$).
 
-  On écrit $f(x) = \dfrac{x - s + s}{s - x} = -1 + \dfrac{s}{s - x}$. Avec la dérivée de $\dfrac{1}{u}$ :
-
-  $$
-  f'(x) = \frac{s}{(s - x)^2} \qquad\text{et}\qquad f''(x) = \frac{2s}{(s - x)^3} > 0 \ \text{ sur } \interoo{0}{s}.
-  $$
-
-  Donc $f$ est convexe sur $\interoo{0}{s}$. La moyenne de $a$, $b$, $c$ est $m = \dfrac{s}{3}$, et $s - m = \dfrac{2s}{3}$, donc $f(m) = \dfrac{s}{3} \times \dfrac{3}{2s} = \dfrac{1}{2}$. D’après la question 2 :
+  **Étape 2 : $f$ est convexe.** On écrit $f(x) = \dfrac{x - s + s}{s - x} = -1 + \dfrac{s}{s - x}$. Avec la dérivée de $\dfrac{1}{u}$ :
 
   $$
-  \frac{a}{b + c} + \frac{b}{c + a} + \frac{c}{a + b} = f(a) + f(b) + f(c) \geq 3 \times \frac{1}{2} = \frac{3}{2}.
+  f'(x) = \frac{s}{(s - x)^2}
   $$
+
+  et
+
+  $$
+  f''(x) = \frac{2s}{(s - x)^3} > 0 \ \text{ sur } \interoo{0}{s}.
+  $$
+
+  La dérivée seconde est positive, donc $f$ est convexe sur $\interoo{0}{s}$.
+
+  **Étape 3 : utiliser la question 2.** La moyenne de $a$, $b$, $c$ est $m = \dfrac{s}{3}$, et $s - m = \dfrac{2s}{3}$, donc $f(m) = \dfrac{s}{3} \times \dfrac{3}{2s} = \dfrac{1}{2}$. D’après la question 2 :
+
+  $$
+  \begin{aligned}
+  & \frac{a}{b + c} + \frac{b}{c + a} + \frac{c}{a + b} \\
+  =\ & f(a) + f(b) + f(c) \geq 3 \times \frac{1}{2} \\
+  =\ & \frac{3}{2}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La somme est toujours supérieure ou égale à $\dfrac{3}{2}$.
 
   > **7. Démarche.** On dérive deux fois $f = (1 + x^2)^{-1}$ avec la formule de $u^n$, puis on étudie le signe de $6x^2 - 2$.
 
-  Avec $u(x) = 1 + x^2$ et $n = -1$ : $f'(x) = -2x\,(1 + x^2)^{-2}$. On dérive ce produit, avec $\big((1 + x^2)^{-2}\big)' = -4x\,(1 + x^2)^{-3}$ :
+  **Étape 1 : dérivée première.** On écrit $f(x) = (1 + x^2)^{-1}$ :
+
+  $$
+  f'(x) = -2x\,(1 + x^2)^{-2}.
+  $$
+
+  **Étape 2 : dérivée seconde.** C’est un produit, et la dérivée de $(1 + x^2)^{-2}$ est $-4x\,(1 + x^2)^{-3}$ :
 
   $$
   \begin{aligned}
   f''(x) &= -2\,(1 + x^2)^{-2} + 8x^2\,(1 + x^2)^{-3} \\
-  &= \frac{-2(1 + x^2) + 8x^2}{(1 + x^2)^3} = \frac{6x^2 - 2}{(1 + x^2)^3}.
+  &= \frac{-2(1 + x^2) + 8x^2}{(1 + x^2)^3} \\
+  &= \frac{6x^2 - 2}{(1 + x^2)^3}.
   \end{aligned}
   $$
 
-  Sur $\interfo{0}{+\infty}$, $6x^2 - 2 < 0 \iff x^2 < \dfrac{1}{3} \iff x < \dfrac{1}{\sqrt{3}}$. Donc $f$ est concave sur $\interff{0}{\frac{1}{\sqrt{3}}}$ et convexe sur $\interfo{\frac{1}{\sqrt{3}}}{+\infty}$. Elle n’est pas convexe sur $\interfo{0}{+\infty}$ : on ne peut pas appliquer la partie A, car $a$, $b$ ou $c$ peut être inférieur à $\dfrac{1}{\sqrt{3}} \approx 0{,}58$.
+  **Étape 3 : signe.** Le dénominateur est strictement positif. Pour $x \geq 0$ :
+
+  $$
+  \begin{aligned}
+  6x^2 - 2 < 0 &\iff x^2 < \frac{1}{3} \\
+  &\iff x < \frac{1}{\sqrt{3}}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $f$ est concave sur $\interff{0}{\frac{1}{\sqrt{3}}}$ et convexe sur $\interfo{\frac{1}{\sqrt{3}}}{+\infty}$. Elle n’est donc pas convexe sur $\interfo{0}{+\infty}$. On ne peut pas appliquer la partie A, car $a$, $b$ ou $c$ peut être inférieur à $\dfrac{1}{\sqrt{3}} \approx 0{,}58$.
 
   > **8. Démarche.** On calcule la tangente en $1$, puis on réduit la différence au même dénominateur et on factorise le numérateur, qui s’annule forcément deux fois en $1$.
 
@@ -150,19 +219,28 @@ correction: |
   $$
   \begin{aligned}
   f(x) - \left(1 - \frac{x}{2}\right) &= \frac{2 - (2 - x)(1 + x^2)}{2(1 + x^2)} \\
-  &= \frac{x^3 - 2x^2 + x}{2(1 + x^2)} = \frac{x(x - 1)^2}{2(1 + x^2)}.
+  &= \frac{x^3 - 2x^2 + x}{2(1 + x^2)} \\
+  &= \frac{x(x - 1)^2}{2(1 + x^2)}.
   \end{aligned}
   $$
 
   > **9. Démarche.** Même si $f$ n’est pas convexe, sa courbe est au-dessus de la tangente $T$ pour tout $x \geq 0$ : c’est tout ce dont la démonstration de la partie A avait besoin.
 
-  Pour $x \geq 0$, $x(x - 1)^2 \geq 0$ et $2(1 + x^2) > 0$, donc $f(x) \geq 1 - \dfrac{x}{2}$. On l’applique à $a$, $b$ et $c$, qui sont positifs, et on additionne :
+  **Étape 1 : la courbe est au-dessus de la tangente.** Pour $x \geq 0$, $x(x - 1)^2 \geq 0$ et $2(1 + x^2) > 0$. D’après la question 8, $f(x) \geq 1 - \dfrac{x}{2}$.
+
+  **Étape 2 : additionner.** On applique cette inégalité à $a$, $b$ et $c$, qui sont positifs, puis on utilise $a + b + c = 3$ :
 
   $$
-  f(a) + f(b) + f(c) \geq 3 - \frac{a + b + c}{2} = 3 - \frac{3}{2} = \frac{3}{2}.
+  \begin{aligned}
+  f(a) + f(b) + f(c) &\geq 3 - \frac{a + b + c}{2} \\
+  &= 3 - \frac{3}{2} \\
+  &= \frac{3}{2}.
+  \end{aligned}
   $$
 
-  Il y a égalité si et seulement si les trois inégalités sont des égalités, c’est-à-dire si chacun des réels $a$, $b$, $c$ vérifie $x(x - 1)^2 = 0$, soit $x = 0$ ou $x = 1$. Si l’un d’eux valait $0$, la somme $a + b + c$ serait au plus $2$. Le seul cas d’égalité est donc $a = b = c = 1$.
+  **Étape 3 : cas d’égalité.** Il y a égalité si et seulement si les trois inégalités sont des égalités, c’est-à-dire si $a$, $b$ et $c$ vérifient $x(x - 1)^2 = 0$, soit $x = 0$ ou $x = 1$. Si l’un d’eux valait $0$, la somme $a + b + c$ serait au plus égale à $2$, et non à $3$. Ils valent donc tous $1$.
+
+  **Conclusion.** $f(a) + f(b) + f(c) \geq \dfrac{3}{2}$, avec égalité seulement pour $a = b = c = 1$.
 
   > **10. Démarche.** D’après la question 8, la courbe passe sous la tangente pour $x < 0$ : il faut une valeur négative pour mettre l’inégalité en défaut.
 

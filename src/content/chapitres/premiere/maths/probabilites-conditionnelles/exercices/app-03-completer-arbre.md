@@ -19,17 +19,40 @@ indices:
     Plus précis : sur les branches issues de $\overline{A}$, on a $P_{\overline{A}}(B) = 0{,}2$ et donc $P_{\overline{A}}(\overline{B}) = 0{,}8$.
 
 correction: |
-  **1.** Au premier niveau, on place $P(A) = 0{,}6$ et $P(\overline{A}) = 1 - 0{,}6 = 0{,}4$. Au second niveau, on place les probabilités conditionnelles :
+  > **1. Démarche.** Au premier niveau de l’arbre, on met $A$ et $\overline{A}$ ; au second niveau, $B$ et $\overline{B}$ avec les probabilités **conditionnelles**. On complète les branches manquantes grâce à la règle : la somme des branches issues d’un même point vaut $1$.
 
-  - après $A$ : $P_A(B) = 0{,}5$ et $P_A(\overline{B}) = 1 - 0{,}5 = 0{,}5$ ;
-  - après $\overline{A}$ : $P_{\overline{A}}(B) = 0{,}2$ et $P_{\overline{A}}(\overline{B}) = 1 - 0{,}2 = 0{,}8$.
+  **Étape 1 : premier niveau.** $P(\overline{A}) = 1 - P(A) = 1 - 0{,}6 = 0{,}4$.
 
-  **2.** La probabilité d'une feuille est le produit des probabilités des branches du chemin qui y mène :
+  **Étape 2 : second niveau.** Après $A$, $P_A(\overline{B}) = 1 - 0{,}5 = 0{,}5$. Après $\overline{A}$, $P_{\overline{A}}(\overline{B}) = 1 - 0{,}2 = 0{,}8$.
+
+  **Étape 3 : arbre complet.**
+
+  $$
+  \begin{array}{ccccc}
+   & & & \overset{0{,}5}{\nearrow} & B \\
+   & \overset{0{,}6}{\nearrow} & A & & \\
+   & & & \underset{0{,}5}{\searrow} & \overline{B} \\
+  \bullet & & & & \\
+   & & & \overset{0{,}2}{\nearrow} & B \\
+   & \underset{0{,}4}{\searrow} & \overline{A} & & \\
+   & & & \underset{0{,}8}{\searrow} & \overline{B}
+  \end{array}
+  $$
+
+  > **2. Démarche.** Chaque feuille est au bout d’un chemin. Sa probabilité est le **produit** des probabilités rencontrées sur ce chemin.
 
   - $P(A \cap B) = 0{,}6 \times 0{,}5 = 0{,}30$ ;
   - $P(A \cap \overline{B}) = 0{,}6 \times 0{,}5 = 0{,}30$ ;
   - $P(\overline{A} \cap B) = 0{,}4 \times 0{,}2 = 0{,}08$ ;
   - $P(\overline{A} \cap \overline{B}) = 0{,}4 \times 0{,}8 = 0{,}32$.
 
-  **3.** On vérifie : $0{,}30 + 0{,}30 + 0{,}08 + 0{,}32 = 1$. Les quatre feuilles correspondent à des événements incompatibles dont la réunion est l'univers, donc la somme vaut bien $1$.
+  > **3. Démarche.** On additionne les quatre probabilités.
+
+  $$
+  0{,}30 + 0{,}30 + 0{,}08 + 0{,}32 = 1.
+  $$
+
+  **Conclusion.** La somme vaut bien $1$ : les quatre feuilles décrivent tous les cas possibles, sans se recouper.
+
+  **À retenir.** Deux règles suffisent pour utiliser un arbre : la somme des branches issues d’un même point vaut $1$, et on **multiplie** le long d’un chemin. Vérifier que la somme des feuilles vaut $1$ permet de repérer une erreur.
 ---

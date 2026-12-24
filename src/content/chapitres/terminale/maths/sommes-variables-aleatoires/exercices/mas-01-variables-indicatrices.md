@@ -41,57 +41,131 @@ correction: |
 
   > **2. Démarche.** Équiprobabilité : on compte les ordres où la carte $i$ est à la position $i$. Puis linéarité de l’espérance.
 
-  Si la carte $i$ est à la position $i$, les $n - 1$ autres cartes occupent les $n - 1$ autres positions dans un ordre quelconque : $(n - 1)!$ ordres. Donc $P(X_i = 1) = \dfrac{(n - 1)!}{n!} = \dfrac{1}{n}$.
+  **Étape 1 : loi de $X_i$.** Les $n!$ ordres des cartes sont équiprobables. Si la carte $i$ est à la position $i$, les $n - 1$ autres cartes occupent les $n - 1$ autres positions dans un ordre quelconque : cela fait $(n - 1)!$ ordres. Donc
 
-  Par linéarité : $E(X) = E(X_1) + \cdots + E(X_n) = n \times \dfrac{1}{n} = 1$. En moyenne, une seule carte est à sa place, quel que soit le nombre de cartes.
+  $$
+  P(X_i = 1) = \frac{(n - 1)!}{n!} = \frac{1}{n}.
+  $$
+
+  **Étape 2 : espérance de $X_i$.** $X_i$ ne prend que les valeurs $0$ et $1$, donc $E(X_i) = P(X_i = 1) = \dfrac{1}{n}$.
+
+  **Étape 3 : linéarité de l’espérance.**
+
+  $$
+  \begin{aligned}
+  E(X) &= E(X_1) + \cdots + E(X_n) \\
+  &= n \times \frac{1}{n} \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** En moyenne, une seule carte est à sa place, quel que soit le nombre de cartes.
 
   > **3. Démarche.** Même dénombrement avec deux cartes fixées ; on compare au produit des probabilités.
 
-  Si les cartes $i$ et $j$ sont à leur place, les $n - 2$ autres sont dans un ordre quelconque : $P(X_i = 1 \text{ et } X_j = 1) = \dfrac{(n - 2)!}{n!} = \dfrac{1}{n(n - 1)}$.
+  **Étape 1 : probabilité que les deux cartes soient à leur place.** Les $n - 2$ autres cartes sont alors dans un ordre quelconque :
 
-  Or $P(X_i = 1) \times P(X_j = 1) = \dfrac{1}{n^2} \neq \dfrac{1}{n(n - 1)}$. Les variables $X_i$ et $X_j$ ne sont pas indépendantes : savoir que la carte $i$ est à sa place rend un peu plus probable que la carte $j$ le soit aussi.
+  $$
+  \begin{aligned}
+  P(X_i = 1 \text{ et } X_j = 1) &= \frac{(n - 2)!}{n!} \\
+  &= \frac{1}{n(n - 1)}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : comparaison avec le produit.**
+
+  $$
+  P(X_i = 1) \times P(X_j = 1) = \frac{1}{n^2} \neq \frac{1}{n(n - 1)}.
+  $$
+
+  **Conclusion.** Les variables $X_i$ et $X_j$ ne sont pas indépendantes. Comme $\dfrac{1}{n(n - 1)} > \dfrac{1}{n^2}$, savoir que la carte $i$ est à sa place rend un peu plus probable que la carte $j$ le soit aussi.
 
   > **4. Démarche.** On développe le carré de la somme, on utilise $X_i^2 = X_i$ et la linéarité de l’espérance, puis $V(X) = E\left(X^2\right) - E(X)^2$.
 
-  $$
-  X^2 = \sum_{i=1}^{n} X_i^2 + \sum_{i \neq j} X_iX_j = X + \sum_{i \neq j} X_iX_j,
-  $$
-
-  où la seconde somme porte sur les $n(n - 1)$ couples $(i, j)$ avec $i \neq j$. Le produit $X_iX_j$ est l’indicatrice de l’événement « les cartes $i$ et $j$ sont à leur place », donc $E(X_iX_j) = \dfrac{1}{n(n - 1)}$. Par linéarité :
+  **Étape 1 : développer $X^2$.** On utilise $X_i^2 = X_i$, car $X_i$ vaut $0$ ou $1$ :
 
   $$
-  E\left(X^2\right) = E(X) + n(n - 1) \times \frac{1}{n(n - 1)} = 1 + 1 = 2.
+  \begin{aligned}
+  X^2 &= \sum_{i=1}^{n} X_i^2 + \sum_{i \neq j} X_iX_j \\
+  &= X + \sum_{i \neq j} X_iX_j.
+  \end{aligned}
   $$
 
-  Ainsi $V(X) = E\left(X^2\right) - E(X)^2 = 2 - 1 = 1$.
+  La seconde somme porte sur les $n(n - 1)$ couples $(i, j)$ avec $i \neq j$.
 
-  Si les $X_i$ étaient indépendantes, on aurait $V(X) = \displaystyle\sum_{i=1}^{n} V(X_i) = n \times \frac{1}{n}\left(1 - \frac{1}{n}\right) = 1 - \frac{1}{n}$. La formule de la variance d’une somme ne s’applique pas ici : il faut calculer $E\left(X^2\right)$ directement.
+  **Étape 2 : espérance de $X_iX_j$.** Ce produit vaut $1$ si les cartes $i$ et $j$ sont toutes les deux à leur place, et $0$ sinon. D’après la question 3, $E(X_iX_j) = \dfrac{1}{n(n - 1)}$.
+
+  **Étape 3 : espérance de $X^2$.** Par linéarité :
+
+  $$
+  \begin{aligned}
+  E\left(X^2\right) &= E(X) + n(n - 1) \times \frac{1}{n(n - 1)} \\
+  &= 1 + 1 \\
+  &= 2.
+  \end{aligned}
+  $$
+
+  **Étape 4 : variance.**
+
+  $$
+  \begin{aligned}
+  V(X) &= E\left(X^2\right) - E(X)^2 \\
+  &= 2 - 1 \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $V(X) = 1$, quel que soit $n$.
+
+  *Attention :* si les $X_i$ étaient indépendantes, on aurait
+
+  $$
+  \begin{aligned}
+  V(X) &= \sum_{i=1}^{n} V(X_i) \\
+  &= n \times \frac{1}{n}\left(1 - \frac{1}{n}\right) \\
+  &= 1 - \frac{1}{n}.
+  \end{aligned}
+  $$
+
+  Cette formule ne s’applique pas ici : il faut calculer $E\left(X^2\right)$ directement.
 
   > **5. Démarche.** « Au moins $6$ cartes à leur place » entraîne $|X - 1| \geq 5$ ; on applique l’inégalité avec $V(X) = 1$ et $\delta = 5$.
 
   Si $X \geq 6$, alors $X - E(X) \geq 5$, donc $|X - E(X)| \geq 5$. D’après l’inégalité de Bienaymé-Tchebychev :
 
   $$
-  P(X \geq 6) \leq P\big(|X - 1| \geq 5\big) \leq \frac{V(X)}{5^2} = \frac{1}{25} = 0{,}04.
+  \begin{aligned}
+  P(X \geq 6) &\leq P\big(|X - 1| \geq 5\big) \\
+  &\leq \frac{V(X)}{5^2} \\
+  &= \frac{1}{25} \\
+  &= 0{,}04.
+  \end{aligned}
   $$
 
   Cette majoration ne dépend pas de $n$ : même avec un million de cartes, il est rare que plus de $5$ cartes soient à leur place.
 
   > **6. Démarche.** On dénombre les ordres où la plus grande des $k$ premières valeurs est en position $k$ : choisir les $k$ premières valeurs, ordonner les $k - 1$ plus petites, puis ordonner les $n - k$ dernières.
 
-  Le jour $k$ est un record si et seulement si sa valeur est la plus grande des $k$ premières. Comptons ces ordres :
+  **Étape 1 : compter les ordres favorables.** Le jour $k$ est un record si et seulement si sa valeur est la plus grande des $k$ premières. Comptons ces ordres :
 
   - on choisit l’ensemble des $k$ valeurs des $k$ premiers jours : $\dbinom{n}{k}$ choix ;
   - la plus grande est placée au jour $k$, les $k - 1$ autres dans un ordre quelconque aux jours $1$ à $k - 1$ : $(k - 1)!$ choix ;
   - les $n - k$ valeurs restantes sont placées aux jours suivants : $(n - k)!$ choix.
 
-  Donc :
+  **Étape 2 : probabilité.** Il y a $n!$ ordres possibles, tous équiprobables :
 
   $$
-  P(Y_k = 1) = \frac{\binom{n}{k}(k - 1)!\,(n - k)!}{n!} = \frac{n!}{k!\,(n - k)!} \times \frac{(k - 1)!\,(n - k)!}{n!} = \frac{(k - 1)!}{k!} = \frac{1}{k}.
+  \begin{aligned}
+  P(Y_k = 1) &= \frac{\binom{n}{k}(k - 1)!\,(n - k)!}{n!} \\
+  &= \frac{n!}{k!\,(n - k)!} \times \frac{(k - 1)!\,(n - k)!}{n!} \\
+  &= \frac{(k - 1)!}{k!} \\
+  &= \frac{1}{k}.
+  \end{aligned}
   $$
 
   (Intuitivement, la plus grande des $k$ premières valeurs a autant de chances d’être à chacune des $k$ positions.)
+
+  **Conclusion.** $P(Y_k = 1) = \dfrac{1}{k}$.
 
   > **7. Démarche.** $R_n = Y_1 + \cdots + Y_n$ et linéarité de l’espérance ; puis vérification directe.
 
@@ -101,10 +175,12 @@ correction: |
 
   > **8. Démarche.** On applique l’encadrement pour $n = 365$ et pour $n = 36\,500$ environ.
 
+  **Étape 1 : application numérique.**
+
   - Sur $365$ jours : $\ln 366 \leq E(R_{365}) \leq 1 + \ln 365$, soit $5{,}90 \leq E(R_{365}) \leq 6{,}90$. (La valeur exacte est environ $6{,}48$.)
   - Sur $100$ ans, soit environ $36\,500$ jours : $\ln 36\,501 \approx 10{,}51$ et $1 + \ln 36\,500 \approx 11{,}51$. On observerait en moyenne entre $10{,}5$ et $11{,}5$ records en un siècle.
 
-  Le nombre moyen de records croît comme le logarithme du nombre de jours, donc très lentement : en multipliant la durée par $100$, on n’ajoute qu’environ $\ln 100 \approx 4{,}6$ records. Si l’on observe beaucoup plus de records que cela, c’est un signe que les températures ne sont pas « au hasard », par exemple qu’elles ont tendance à augmenter.
+  **Conclusion.** Le nombre moyen de records croît comme le logarithme du nombre de jours, donc très lentement : en multipliant la durée par $100$, on n’ajoute qu’environ $\ln 100 \approx 4{,}6$ records. Si l’on observe beaucoup plus de records que cela, c’est un signe que les températures ne sont pas « au hasard », par exemple qu’elles ont tendance à augmenter.
 
   **À retenir.** Pour calculer l’espérance d’un nombre d’événements réalisés, on l’écrit comme une somme d’indicatrices : la linéarité de l’espérance ne demande aucune indépendance. Pour la variance, quand les événements ne sont pas indépendants, on développe le carré de la somme et on calcule les espérances des produits $\mathbf{1}_{A_i}\mathbf{1}_{A_j} = \mathbf{1}_{A_i \cap A_j}$.
 ---

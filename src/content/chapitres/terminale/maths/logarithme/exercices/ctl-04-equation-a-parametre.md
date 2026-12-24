@@ -31,21 +31,45 @@ indices:
 correction: |
   > **1. Démarche.** En $0$ il n’y a pas de forme indéterminée. En $+\infty$, on a « $\infty - \infty$ » : on factorise par $x$, qui l’emporte sur $\ln x$.
 
-  En $0$ : $\ln x \to -\infty$ et $kx \to 0$, donc $\lim\limits_{x \to 0^+} f_k(x) = -\infty$.
+  **En $0$.** $\ln x$ tend vers $-\infty$ et $kx$ tend vers $0$. Par somme, $\lim\limits_{x \to 0^+} f_k(x) = -\infty$.
 
-  En $+\infty$ : pour $x > 0$, $f_k(x) = x\left(\dfrac{\ln x}{x} - k\right)$. La parenthèse tend vers $-k < 0$ par croissances comparées, donc par produit $\lim\limits_{x \to +\infty} f_k(x) = -\infty$.
+  **En $+\infty$.** On factorise par $x$ :
+
+  $$
+  f_k(x) = x\left(\frac{\ln x}{x} - k\right).
+  $$
+
+  $\dfrac{\ln x}{x}$ tend vers $0$ (croissances comparées), donc la parenthèse tend vers $-k < 0$. Et $x$ tend vers $+\infty$. Par produit, $\lim\limits_{x \to +\infty} f_k(x) = -\infty$.
+
+  **Conclusion.** $f_k$ tend vers $-\infty$ en $0$ et en $+\infty$.
 
   > **2. Démarche.** On dérive, on réduit au même dénominateur, et on étudie le signe du numérateur $1 - kx$ (le dénominateur $x$ est positif).
+
+  **Étape 1 : dérivée.**
 
   $$
   f_k'(x) = \frac{1}{x} - k = \frac{1 - kx}{x}.
   $$
 
-  Comme $x > 0$ et $k > 0$, $f_k'(x) > 0 \iff x < \dfrac{1}{k}$. La fonction $f_k$ est strictement croissante sur $\interof{0}{\frac{1}{k}}$ et strictement décroissante sur $\interfo{\frac{1}{k}}{+\infty}$. Son maximum est :
+  **Étape 2 : signe.** $x > 0$, donc $f_k'(x)$ a le signe de $1 - kx$. Comme $k > 0$ :
 
   $$
-  M_k = f_k\left(\frac{1}{k}\right) = \ln\left(\frac{1}{k}\right) - k \times \frac{1}{k} = -\ln k - 1.
+  \begin{aligned}
+  1 - kx > 0 &\iff kx < 1 \\
+  &\iff x < \frac{1}{k}.
+  \end{aligned}
   $$
+
+  **Étape 3 : maximum.**
+
+  $$
+  \begin{aligned}
+  M_k = f_k\left(\frac{1}{k}\right) &= \ln\left(\frac{1}{k}\right) - k \times \frac{1}{k} \\
+  &= -\ln k - 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -63,31 +87,89 @@ correction: |
 
   > **3. Démarche.** On résout une inéquation avec $\ln$, en utilisant que $\ln$ est strictement croissante.
 
-  $M_k > 0 \iff \ln k < -1 \iff k < \mathrm{e}^{-1}$. De même, $M_k = 0 \iff k = \mathrm{e}^{-1}$ et $M_k < 0 \iff k > \mathrm{e}^{-1}$.
+  $$
+  \begin{aligned}
+  M_k > 0 &\iff -\ln k - 1 > 0 \\
+  &\iff \ln k < -1 \\
+  &\iff k < \mathrm{e}^{-1}.
+  \end{aligned}
+  $$
+
+  De même, $M_k = 0 \iff k = \mathrm{e}^{-1}$.
+
+  **Conclusion.** $M_k$ est positif si $k < \dfrac{1}{\mathrm{e}}$, nul si $k = \dfrac{1}{\mathrm{e}}$ et négatif si $k > \dfrac{1}{\mathrm{e}}$.
 
   > **4. Démarche.** Résoudre $(E_k)$, c’est résoudre $f_k(x) = 0$. On applique le corollaire du théorème des valeurs intermédiaires sur chacun des deux intervalles de monotonie, selon le signe du maximum.
 
-  - Si $k < \dfrac{1}{\mathrm{e}}$ : $M_k > 0$. Sur $\interof{0}{\frac{1}{k}}$, $f_k$ est continue, strictement croissante, de $-\infty$ à $M_k > 0$ : l’équation $f_k(x) = 0$ y a une unique solution. De même sur $\interfo{\frac{1}{k}}{+\infty}$, où $f_k$ décroît de $M_k$ à $-\infty$. L’équation $(E_k)$ a **deux solutions**.
-  - Si $k = \dfrac{1}{\mathrm{e}}$ : $M_k = 0$, et $f_k(x) < 0$ pour tout $x \neq \mathrm{e}$. L’équation a **une seule solution**, $x = \mathrm{e}$.
-  - Si $k > \dfrac{1}{\mathrm{e}}$ : $M_k < 0$, donc $f_k(x) < 0$ pour tout $x$. L’équation n’a **aucune solution**.
+  **Cas $k < \dfrac{1}{\mathrm{e}}$ :** $M_k > 0$.
+
+  - Sur $\interof{0}{\frac{1}{k}}$, $f_k$ est continue et strictement croissante, de $-\infty$ à $M_k > 0$ : l’équation $f_k(x) = 0$ a une unique solution.
+  - Sur $\interfo{\frac{1}{k}}{+\infty}$, $f_k$ est continue et strictement décroissante, de $M_k > 0$ à $-\infty$ : l’équation a une unique solution.
+
+  **Cas $k = \dfrac{1}{\mathrm{e}}$ :** $M_k = 0$. Le maximum est atteint seulement en $\dfrac{1}{k} = \mathrm{e}$, et $f_k(x) < 0$ pour tout $x \neq \mathrm{e}$.
+
+  **Cas $k > \dfrac{1}{\mathrm{e}}$ :** $M_k < 0$, donc $f_k(x) < 0$ pour tout $x > 0$.
+
+  **Conclusion.**
+
+  | Valeur de $k$ | Nombre de solutions de $(E_k)$ |
+  | --- | --- |
+  | $0 < k < \dfrac{1}{\mathrm{e}}$ | $2$ |
+  | $k = \dfrac{1}{\mathrm{e}}$ | $1$ (c’est $x = \mathrm{e}$) |
+  | $k > \dfrac{1}{\mathrm{e}}$ | $0$ |
 
   > **5. Démarche.** Résoudre $\ln x = kx$, c’est chercher les points d’intersection de la courbe de $\ln$ avec la droite d’équation $y = kx$, qui passe par l’origine.
 
-  Pour $k = \dfrac{1}{\mathrm{e}}$, il y a un seul point commun, d’abscisse $\mathrm{e}$, et en ce point la courbe reste en dessous de la droite. La droite d’équation $y = \dfrac{x}{\mathrm{e}}$ est la tangente à la courbe de $\ln$ au point $(\mathrm{e}\,;\,1)$ : en effet $\ln'(\mathrm{e}) = \dfrac{1}{\mathrm{e}}$, et la tangente $y = \dfrac{1}{\mathrm{e}}(x - \mathrm{e}) + 1$ se simplifie en $y = \dfrac{x}{\mathrm{e}}$. Une droite passant par l’origine plus « pentue » ne coupe pas la courbe ; une droite moins pentue la coupe deux fois.
+  **Étape 1 : un seul point commun.** Pour $k = \dfrac{1}{\mathrm{e}}$, la courbe de $\ln$ et la droite ont un seul point commun, d’abscisse $\mathrm{e}$ et d’ordonnée $\ln \mathrm{e} = 1$. Ailleurs, la courbe est en dessous de la droite.
+
+  **Étape 2 : tangente à la courbe de $\ln$ en $\mathrm{e}$.** $\ln'(\mathrm{e}) = \dfrac{1}{\mathrm{e}}$, donc :
+
+  $$
+  \begin{aligned}
+  y &= \frac{1}{\mathrm{e}}(x - \mathrm{e}) + 1 \\
+  &= \frac{x}{\mathrm{e}} - 1 + 1 \\
+  &= \frac{x}{\mathrm{e}}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La droite d’équation $y = \dfrac{x}{\mathrm{e}}$ est la tangente à la courbe de $\ln$ au point $(\mathrm{e}\,;\,1)$. Une droite plus « pentue » passant par l’origine ne coupe pas la courbe ; une droite moins pentue (de pente positive) la coupe deux fois.
 
   > **6.a. Démarche.** On transforme l’équation avec $\ln$ (les deux membres sont strictement positifs) pour se ramener à une équation $(E_k)$, puis on applique la question 4.
 
-  Pour $x > 0$, les deux membres sont strictement positifs et $\ln$ est strictement croissante, donc $\mathrm{e}^x = x^2 \iff x = 2\ln x \iff \ln x = \dfrac{x}{2}$.
+  **Étape 1 : transformation.** Pour $x > 0$, les deux membres sont strictement positifs, donc on peut appliquer $\ln$ :
 
-  C’est l’équation $(E_k)$ avec $k = \dfrac{1}{2}$. Comme $\dfrac{1}{2} > \dfrac{1}{\mathrm{e}} \approx 0,368$, elle n’a pas de solution sur $\interoo{0}{+\infty}$.
+  $$
+  \begin{aligned}
+  \mathrm{e}^x = x^2 &\iff x = \ln\left(x^2\right) \\
+  &\iff x = 2\ln x \\
+  &\iff \ln x = \frac{x}{2}.
+  \end{aligned}
+  $$
 
-  > **6.b. Démarche.** Même transformation, avec $k = \dfrac{1}{4}$. Pour localiser $\alpha$, on regarde le signe de $f_{\frac{1}{4}}$ aux bornes de $\interoo{1}{4}$ ; pour l’encadrer, on balaye à la calculatrice avec un pas de $0,01$.
+  **Étape 2 : comparaison.** C’est l’équation $(E_k)$ avec $k = \dfrac{1}{2}$. Or $\dfrac{1}{\mathrm{e}} \approx 0{,}368 < \dfrac{1}{2}$.
 
-  Pour $x > 0$, $\mathrm{e}^x = x^4 \iff \ln x = \dfrac{x}{4}$, c’est l’équation $(E_k)$ avec $k = \dfrac{1}{4} < \dfrac{1}{\mathrm{e}}$ : elle a exactement deux solutions $\alpha < \beta$, avec $\alpha < \dfrac{1}{k} = 4 < \beta$.
+  **Conclusion.** D’après la question 4, l’équation $\mathrm{e}^x = x^2$ n’a pas de solution sur $\interoo{0}{+\infty}$.
 
-  De plus $f_{\frac{1}{4}}(1) = -\dfrac{1}{4} < 0$ et $f_{\frac{1}{4}}(4) = \ln 4 - 1 > 0$ : comme $f_{\frac{1}{4}}$ est strictement croissante sur $\interof{0}{4}$, on a $\alpha \in \interoo{1}{4}$.
+  > **6.b. Démarche.** Même transformation, avec $k = \dfrac{1}{4}$. Pour localiser $\alpha$, on regarde le signe de $f_{\frac{1}{4}}$ aux bornes de $\interoo{1}{4}$ ; pour l’encadrer, on balaye à la calculatrice avec un pas de $0{,}01$.
 
-  À la calculatrice, $f_{\frac{1}{4}}(1,42) \approx -0,004 < 0$ et $f_{\frac{1}{4}}(1,43) \approx 0,0002 > 0$, donc $1,42 < \alpha < 1,43$.
+  **Étape 1 : transformation.** De la même façon, $\mathrm{e}^x = x^4 \iff x = 4\ln x \iff \ln x = \dfrac{x}{4}$. C’est $(E_k)$ avec $k = \dfrac{1}{4}$.
+
+  **Étape 2 : nombre de solutions.** $\dfrac{1}{4} < \dfrac{1}{\mathrm{e}}$, donc il y a exactement deux solutions, de part et d’autre de $\dfrac{1}{k} = 4$ : $\alpha < 4 < \beta$.
+
+  **Étape 3 : localisation de $\alpha$.** On note $f = f_{\frac{1}{4}}$ :
+
+  $$
+  \begin{aligned}
+  f(1) &= \ln 1 - \frac{1}{4} = -\frac{1}{4} < 0 \\
+  f(4) &= \ln 4 - 1 \approx 0{,}39 > 0
+  \end{aligned}
+  $$
+
+  $f$ est strictement croissante sur $\interof{0}{4}$, donc $\alpha \in \interoo{1}{4}$.
+
+  **Étape 4 : balayage.** À la calculatrice, $f(1{,}42) \approx -0{,}004 < 0$ et $f(1{,}43) \approx 0{,}0002 > 0$.
+
+  **Conclusion.** L’équation $\mathrm{e}^x = x^4$ a exactement deux solutions sur $\interoo{0}{+\infty}$, et $1{,}42 < \alpha < 1{,}43$.
 
   **À retenir.** Pour discuter le nombre de solutions de $f(x) = 0$ selon un paramètre, on étudie la fonction, on calcule son extremum en fonction du paramètre, puis on discute selon le signe de cet extremum. Passer au logarithme transforme une équation avec des puissances, comme $\mathrm{e}^x = x^4$, en une équation plus simple.
 ---

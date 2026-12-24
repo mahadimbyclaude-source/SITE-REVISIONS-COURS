@@ -35,31 +35,62 @@ indices:
 correction: |
   > **1. Démarche.** Chaque sommet s’obtient à partir de $A$ en ajoutant certains des trois vecteurs de base.
 
-  $A(0\,;\,0\,;\,0)$, $B(1\,;\,0\,;\,0)$, $C(1\,;\,1\,;\,0)$, $D(0\,;\,1\,;\,0)$, $E(0\,;\,0\,;\,1)$, $F(1\,;\,0\,;\,1)$, $G(1\,;\,1\,;\,1)$, $H(0\,;\,1\,;\,1)$.
+  **Étape 1 : coordonnées des sommets.** On part de $A$ et on ajoute certains des trois vecteurs de base. Par exemple, $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$ donne $C(1\,;\,1\,;\,0)$.
 
-  $(AG)$ passe par $A$ et est dirigée par $\overrightarrow{AG}(1\,;\,1\,;\,1)$ : $\begin{cases} x = k \\ y = k \\ z = k \end{cases}$ $(k \in \R)$.
+  - Face du bas : $A(0\,;\,0\,;\,0)$, $B(1\,;\,0\,;\,0)$, $C(1\,;\,1\,;\,0)$, $D(0\,;\,1\,;\,0)$.
+  - Face du haut : $E(0\,;\,0\,;\,1)$, $F(1\,;\,0\,;\,1)$, $G(1\,;\,1\,;\,1)$, $H(0\,;\,1\,;\,1)$.
+
+  **Étape 2 : droite $(AG)$.** Elle passe par $A(0\,;\,0\,;\,0)$ et elle est dirigée par $\overrightarrow{AG}(1\,;\,1\,;\,1)$. Une représentation paramétrique est
+
+  $$
+  \begin{cases} x = k \\ y = k \\ z = k \end{cases} \qquad (k \in \R).
+  $$
 
   > **2. Démarche.** $M \in (BDE)$ si et seulement si $\overrightarrow{BM}$ est combinaison linéaire de $\overrightarrow{BD}$ et $\overrightarrow{BE}$, qui ne sont pas colinéaires. On résout le système.
 
-  $\overrightarrow{BD}(-1\,;\,1\,;\,0)$ et $\overrightarrow{BE}(-1\,;\,0\,;\,1)$ ne sont pas colinéaires, et $\overrightarrow{BM}(k - 1\,;\,k\,;\,k)$. $M \in (BDE)$ si et seulement s’il existe $s$ et $t$ réels tels que :
+  **Étape 1 : traduire par un système.** $\overrightarrow{BD}(-1\,;\,1\,;\,0)$ et $\overrightarrow{BE}(-1\,;\,0\,;\,1)$ ne sont pas colinéaires, et $\overrightarrow{BM}(k - 1\,;\,k\,;\,k)$. $M \in (BDE)$ si et seulement s’il existe $s$ et $t$ réels tels que :
 
   $$
-  \begin{cases} k - 1 = -s - t \\ k = s \\ k = t \end{cases} \iff \begin{cases} s = k \\ t = k \\ k - 1 = -2k \end{cases} \iff \begin{cases} s = t = k \\ k = \dfrac{1}{3}. \end{cases}
+  \begin{aligned}
+  & \begin{cases} k - 1 = -s - t \\ k = s \\ k = t \end{cases} \\[6pt]
+  \iff\ & \begin{cases} s = k \\ t = k \\ k - 1 = -2k \end{cases} \\[6pt]
+  \iff\ & \begin{cases} s = t = k \\ k = \dfrac{1}{3}. \end{cases}
+  \end{aligned}
   $$
 
-  Donc $M \in (BDE) \iff k = \dfrac{1}{3}$, et $I\left(\dfrac{1}{3}\,;\,\dfrac{1}{3}\,;\,\dfrac{1}{3}\right)$.
+  **Conclusion.** $M \in (BDE) \iff k = \dfrac{1}{3}$, et $I\left(\dfrac{1}{3}\,;\,\dfrac{1}{3}\,;\,\dfrac{1}{3}\right)$.
 
   > **3. Démarche.** On exprime deux vecteurs directeurs de $(CFH)$ avec $\overrightarrow{BD}$ et $\overrightarrow{BE}$ ; puis on refait le calcul de la question 2 avec le plan $(CFH)$.
 
-  $\overrightarrow{CF}(0\,;\,-1\,;\,1)$ et $\overrightarrow{CH}(-1\,;\,0\,;\,1)$ ne sont pas colinéaires, et $\overrightarrow{CH} = \overrightarrow{BE}$, $\overrightarrow{CF} = \overrightarrow{BE} - \overrightarrow{BD}$. Les deux vecteurs directeurs de $(CFH)$ sont des combinaisons linéaires de vecteurs directeurs de $(BDE)$ : les deux plans ont la même direction, ils sont parallèles. Ils sont distincts, car $C \notin (BDE)$ : $\overrightarrow{BC}(0\,;\,1\,;\,0) = s\overrightarrow{BD} + t\overrightarrow{BE}$ imposerait $s = 1$, $t = 0$ et $-s - t = 0$, ce qui est impossible.
-
-  $M(k\,;\,k\,;\,k) \in (CFH)$ si et seulement s’il existe $s$, $t$ tels que $\overrightarrow{CM}(k - 1\,;\,k - 1\,;\,k) = s\,\overrightarrow{CF} + t\,\overrightarrow{CH}$ :
+  **Étape 1 : les deux plans ont la même direction.** On a $\overrightarrow{CF}(0\,;\,-1\,;\,1)$ et $\overrightarrow{CH}(-1\,;\,0\,;\,1)$, qui ne sont pas colinéaires. De plus :
 
   $$
-  \begin{cases} k - 1 = -t \\ k - 1 = -s \\ k = s + t \end{cases} \iff \begin{cases} t = s = 1 - k \\ k = 2(1 - k) \end{cases} \iff \begin{cases} s = t = 1 - k \\ k = \dfrac{2}{3}. \end{cases}
+  \overrightarrow{CH} = \overrightarrow{BE}
+  \qquad\text{et}\qquad
+  \overrightarrow{CF} = \overrightarrow{BE} - \overrightarrow{BD}.
   $$
 
-  Donc $J\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$.
+  Les deux vecteurs directeurs de $(CFH)$ sont des combinaisons linéaires de vecteurs directeurs de $(BDE)$ : les plans sont parallèles.
+
+  **Étape 2 : ils sont distincts.** Montrons que $C \notin (BDE)$. Si $\overrightarrow{BC}(0\,;\,1\,;\,0) = s\,\overrightarrow{BD} + t\,\overrightarrow{BE}$, on aurait
+
+  $$
+  \begin{cases} -s - t = 0 \\ s = 1 \\ t = 0 \end{cases}
+  $$
+
+  Ce système n’a pas de solution, car $-1 - 0 \neq 0$. Les plans sont donc strictement parallèles.
+
+  **Étape 3 : intersection de $(AG)$ et de $(CFH)$.** Le point $M(k\,;\,k\,;\,k)$ est dans $(CFH)$ si et seulement s’il existe $s$ et $t$ tels que $\overrightarrow{CM}(k - 1\,;\,k - 1\,;\,k) = s\,\overrightarrow{CF} + t\,\overrightarrow{CH}$ :
+
+  $$
+  \begin{aligned}
+  & \begin{cases} k - 1 = -t \\ k - 1 = -s \\ k = s + t \end{cases} \\
+  \iff\ & \begin{cases} t = 1 - k \\ s = 1 - k \\ k = 2(1 - k) \end{cases} \\
+  \iff\ & \begin{cases} t = \dfrac{1}{3} \\ s = \dfrac{1}{3} \\ k = \dfrac{2}{3} \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les plans $(BDE)$ et $(CFH)$ sont strictement parallèles, et $(AG)$ coupe $(CFH)$ en $J\left(\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{2}{3}\right)$.
 
   > **4. Démarche.** Sur la droite $(AG)$, les points $A$, $I$, $J$, $G$ correspondent aux paramètres $0$, $\dfrac{1}{3}$, $\dfrac{2}{3}$, $1$.
 
@@ -73,29 +104,106 @@ correction: |
 
   > **6. Démarche.** On calcule $\overrightarrow{BI} = \overrightarrow{BA} + \overrightarrow{AI}$ en fonction de $\vec{u}$, $\vec{v}$, $\vec{w}$, et on compare avec $\dfrac{1}{3}\left(\overrightarrow{BD} + \overrightarrow{BE}\right)$.
 
+  **Étape 1 : $I$ est dans le plan $(BDE)$.** On décompose $\overrightarrow{BI} = \overrightarrow{BA} + \overrightarrow{AI}$ :
+
   $$
-  \overrightarrow{BI} = -\vec{u} + \frac{1}{3}\left(\vec{u} + \vec{v} + \vec{w}\right) = \frac{1}{3}\left(\vec{v} - \vec{u}\right) + \frac{1}{3}\left(\vec{w} - \vec{u}\right) = \frac{1}{3}\overrightarrow{BD} + \frac{1}{3}\overrightarrow{BE}.
+  \begin{aligned}
+  \overrightarrow{BI} &= -\vec{u} + \frac{1}{3}\left(\vec{u} + \vec{v} + \vec{w}\right) \\
+  &= \frac{1}{3}\left(\vec{v} - \vec{u}\right) + \frac{1}{3}\left(\vec{w} - \vec{u}\right) \\
+  &= \frac{1}{3}\overrightarrow{BD} + \frac{1}{3}\overrightarrow{BE}.
+  \end{aligned}
   $$
 
-  Donc $I$ appartient au plan $(BDE)$. Il appartient aussi à $(AG)$. Or $(AG)$ n’est pas incluse dans $(BDE)$ : sinon $A$ serait dans ce plan, et $A$, $B$, $D$, $E$ seraient coplanaires. La droite et le plan ont donc un seul point commun : c’est $I$.
+  **Étape 2 : $I$ est le seul point commun.** $I$ appartient aussi à $(AG)$. Or $(AG)$ n’est pas incluse dans $(BDE)$ : sinon $A$ serait dans ce plan, et $A$, $B$, $D$, $E$ seraient coplanaires. La droite et le plan ont donc un unique point commun, $I$.
 
-  Enfin, $\overrightarrow{IB} + \overrightarrow{ID} + \overrightarrow{IE} = 3\overrightarrow{IB} + \overrightarrow{BD} + \overrightarrow{BE} = -\overrightarrow{BD} - \overrightarrow{BE} + \overrightarrow{BD} + \overrightarrow{BE} = \vec{0}$ : $I$ est le centre de gravité du triangle $BDE$.
+  **Étape 3 : centre de gravité.** On décompose chaque vecteur en passant par $B$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{IB} + \overrightarrow{ID} + \overrightarrow{IE} &= 3\,\overrightarrow{IB} + \overrightarrow{BD} + \overrightarrow{BE} \\
+  &= -\overrightarrow{BD} - \overrightarrow{BE} + \overrightarrow{BD} + \overrightarrow{BE} \\
+  &= \vec{0}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $(AG)$ coupe le plan $(BDE)$ en $I$, qui est le centre de gravité du triangle $BDE$.
 
   > **7. Démarche.** On fait le même calcul pour $J$ défini par $\overrightarrow{AJ} = \dfrac{2}{3}\overrightarrow{AG}$, avec le plan $(CFH)$.
 
-  Comme en A, $\overrightarrow{CH} = \overrightarrow{BE} = \vec{w} - \vec{u}$ et $\overrightarrow{CF} = \overrightarrow{CB} + \overrightarrow{BF} = \vec{w} - \vec{v}$ : $(CFH)$ est parallèle à $(BDE)$. Soit $J$ tel que $\overrightarrow{AJ} = \dfrac{2}{3}\overrightarrow{AG}$. Alors $\overrightarrow{AC} = \vec{u} + \vec{v}$ et :
+  **Étape 1 : les plans sont parallèles.** On a $\overrightarrow{CH} = \overrightarrow{BE} = \vec{w} - \vec{u}$ et
 
   $$
-  \overrightarrow{CJ} = -\vec{u} - \vec{v} + \frac{2}{3}\left(\vec{u} + \vec{v} + \vec{w}\right) = \frac{1}{3}\left(\vec{w} - \vec{u}\right) + \frac{1}{3}\left(\vec{w} - \vec{v}\right) = \frac{1}{3}\overrightarrow{CH} + \frac{1}{3}\overrightarrow{CF}.
+  \begin{aligned}
+  \overrightarrow{CF} &= \overrightarrow{CB} + \overrightarrow{BF} \\
+  &= \vec{w} - \vec{v} \\
+  &= \overrightarrow{BE} - \overrightarrow{BD}.
+  \end{aligned}
   $$
 
-  Donc $J \in (CFH)$, et c’est l’unique point commun de $(AG)$ et de $(CFH)$ ($G \notin (CFH)$, sinon $C$, $F$, $G$, $H$ seraient coplanaires, ce qui n’est pas le cas puisque $\overrightarrow{CG} = \vec{w}$, $\overrightarrow{CF} = \vec{w} - \vec{v}$ et $\overrightarrow{CH} = \vec{w} - \vec{u}$ ne sont pas coplanaires). Comme $\overrightarrow{AI} = \overrightarrow{IJ} = \overrightarrow{JG} = \dfrac{1}{3}\overrightarrow{AG}$, la diagonale $[AG]$ est coupée en trois segments de même longueur. Le résultat n’utilise que des vecteurs : il ne dépend ni des longueurs ni des angles du parallélépipède.
+  Comme dans la partie A, $(CFH)$ est parallèle à $(BDE)$.
+
+  **Étape 2 : $J$ est dans $(CFH)$.** Soit $J$ tel que $\overrightarrow{AJ} = \dfrac{2}{3}\overrightarrow{AG}$. Comme $\overrightarrow{AC} = \vec{u} + \vec{v}$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{CJ} &= -\vec{u} - \vec{v} + \frac{2}{3}\left(\vec{u} + \vec{v} + \vec{w}\right) \\
+  &= \frac{1}{3}\left(\vec{w} - \vec{u}\right) + \frac{1}{3}\left(\vec{w} - \vec{v}\right) \\
+  &= \frac{1}{3}\overrightarrow{CH} + \frac{1}{3}\overrightarrow{CF}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : $J$ est le seul point commun.** Il suffit que $(AG)$ ne soit pas incluse dans $(CFH)$, donc que $G \notin (CFH)$. C’est le cas, car $\overrightarrow{CG} = \vec{w}$, $\overrightarrow{CF} = \vec{w} - \vec{v}$ et $\overrightarrow{CH} = \vec{w} - \vec{u}$ ne sont pas coplanaires.
+
+  **Étape 4 : les trois segments.** On a $\overrightarrow{AI} = \dfrac{1}{3}\overrightarrow{AG}$ et $\overrightarrow{AJ} = \dfrac{2}{3}\overrightarrow{AG}$, donc
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AI} &= \overrightarrow{IJ} \\
+  &= \overrightarrow{JG} \\
+  &= \frac{1}{3}\overrightarrow{AG}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux plans coupent la diagonale $[AG]$ en trois segments de même longueur. Le raisonnement n’utilise que des vecteurs : le résultat ne dépend ni des longueurs ni des angles du parallélépipède.
 
   > **8. Démarche.** On exprime les vecteurs $\overrightarrow{AO}$ obtenus en prenant les milieux des quatre diagonales : ils sont égaux.
 
-  $\overrightarrow{AO} = \dfrac{1}{2}\overrightarrow{AG} = \dfrac{1}{2}\left(\vec{u} + \vec{v} + \vec{w}\right)$. Pour le milieu $O'$ de $[BH]$ : $\overrightarrow{AO'} = \dfrac{1}{2}\left(\overrightarrow{AB} + \overrightarrow{AH}\right) = \dfrac{1}{2}\left(\vec{u} + \vec{v} + \vec{w}\right)$, car $\overrightarrow{AH} = \vec{v} + \vec{w}$. Donc $O' = O$. De même, $\overrightarrow{AC} + \overrightarrow{AE} = \vec{u} + \vec{v} + \vec{w}$ et $\overrightarrow{AD} + \overrightarrow{AF} = \vec{u} + \vec{v} + \vec{w}$ : $O$ est aussi le milieu de $[CE]$ et de $[DF]$.
+  **Étape 1 : milieu de $[AG]$.**
 
-  Enfin, $\dfrac{1}{2}\left(\overrightarrow{AI} + \overrightarrow{AJ}\right) = \dfrac{1}{2}\left(\dfrac{1}{3} + \dfrac{2}{3}\right)\overrightarrow{AG} = \dfrac{1}{2}\overrightarrow{AG} = \overrightarrow{AO}$ : $O$ est le milieu de $[IJ]$.
+  $$
+  \overrightarrow{AO} = \frac{1}{2}\overrightarrow{AG} = \frac{1}{2}\left(\vec{u} + \vec{v} + \vec{w}\right).
+  $$
+
+  **Étape 2 : milieu $O'$ de $[BH]$.** Comme $\overrightarrow{AH} = \vec{v} + \vec{w}$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AO'} &= \frac{1}{2}\left(\overrightarrow{AB} + \overrightarrow{AH}\right) \\
+  &= \frac{1}{2}\left(\vec{u} + \vec{v} + \vec{w}\right) \\
+  &= \overrightarrow{AO}.
+  \end{aligned}
+  $$
+
+  Donc $O' = O$.
+
+  **Étape 3 : milieux de $[CE]$ et de $[DF]$.** De même :
+
+  - $\overrightarrow{AC} + \overrightarrow{AE} = (\vec{u} + \vec{v}) + \vec{w}$ ;
+  - $\overrightarrow{AD} + \overrightarrow{AF} = \vec{v} + (\vec{u} + \vec{w})$.
+
+  Ces deux sommes valent $\vec{u} + \vec{v} + \vec{w}$ : $O$ est aussi le milieu de $[CE]$ et de $[DF]$.
+
+  **Étape 4 : milieu de $[IJ]$.**
+
+  $$
+  \begin{aligned}
+  \frac{1}{2}\left(\overrightarrow{AI} + \overrightarrow{AJ}\right) &= \frac{1}{2}\left(\frac{1}{3} + \frac{2}{3}\right)\overrightarrow{AG} \\
+  &= \frac{1}{2}\overrightarrow{AG} \\
+  &= \overrightarrow{AO}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les quatre grandes diagonales se coupent en leur milieu $O$, et $O$ est aussi le milieu de $[IJ]$.
 
   **À retenir.** Pour montrer qu’un point est dans un plan, on écrit un vecteur qui part d’un point du plan comme combinaison linéaire de deux vecteurs directeurs. En travaillant avec les vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ plutôt qu’avec des coordonnées dans un repère orthonormé, on démontre le résultat pour toute une famille de figures à la fois.
 ---

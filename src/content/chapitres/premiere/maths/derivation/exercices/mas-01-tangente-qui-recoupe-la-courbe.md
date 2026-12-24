@@ -34,35 +34,56 @@ correction: |
   On a $f'(x) = 3x^2 - 3$, donc $f'(a) = 3a^2 - 3$ et $f(a) = a^3 - 3a$.
 
   $$
-  y = (3a^2 - 3)(x - a) + a^3 - 3a = (3a^2 - 3)x - 3a^3 + 3a + a^3 - 3a = (3a^2 - 3)x - 2a^3.
+  \begin{aligned}
+  y &= (3a^2 - 3)(x - a) + a^3 - 3a \\
+  &= (3a^2 - 3)x - 3a^3 + 3a + a^3 - 3a \\
+  &= (3a^2 - 3)x - 2a^3.
+  \end{aligned}
   $$
 
   > **2.a. Démarche.** On développe le membre de droite et on compare avec le membre de gauche.
 
-  À gauche : $x^3 - 3x - (3a^2 - 3)x + 2a^3 = x^3 - 3a^2x + 2a^3$.
+  **Étape 1 : membre de gauche.** On remplace $f(x)$ par $x^3 - 3x$ :
 
-  À droite : $(x - a)^2(x + 2a) = (x^2 - 2ax + a^2)(x + 2a) = x^3 + 2ax^2 - 2ax^2 - 4a^2x + a^2x + 2a^3 = x^3 - 3a^2x + 2a^3$.
+  $$
+  \begin{aligned}
+  & x^3 - 3x - \left[(3a^2 - 3)x - 2a^3\right] \\
+  =\ & x^3 - 3x - 3a^2x + 3x + 2a^3 \\
+  =\ & x^3 - 3a^2x + 2a^3.
+  \end{aligned}
+  $$
 
-  Les deux membres sont égaux.
+  **Étape 2 : membre de droite.** On développe d’abord le carré, puis le produit :
+
+  $$
+  \begin{aligned}
+  & (x - a)^2(x + 2a) \\
+  =\ & (x^2 - 2ax + a^2)(x + 2a) \\
+  =\ & x^3 + 2ax^2 - 2ax^2 - 4a^2x + a^2x + 2a^3 \\
+  =\ & x^3 - 3a^2x + 2a^3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux membres sont égaux pour tout réel $x$ : l’égalité est démontrée.
 
   > **2.b. Démarche.** La courbe est au-dessus de la tangente là où la différence $d(x) = (x - a)^2(x + 2a)$ est positive. Le facteur $(x - a)^2$ est positif : le signe de $d(x)$ est celui de $x + 2a$, sauf en $x = a$ où $d$ s’annule.
 
-  Comme $a \neq 0$, les réels $a$ et $-2a$ sont distincts.
+  **Étape 1 : position de la courbe par rapport à la tangente.** Comme $a \neq 0$, les réels $a$ et $-2a$ sont distincts.
 
   - Pour $x < -2a$ : $x + 2a < 0$ et $(x - a)^2 > 0$, donc $d(x) < 0$ : $\mathcal{C}$ est **en dessous** de $T_a$.
   - Pour $x > -2a$ et $x \neq a$ : $d(x) > 0$ : $\mathcal{C}$ est **au-dessus** de $T_a$.
 
-  Un point $M(x\,;\,y)$ est commun à $\mathcal{C}$ et à $T_a$ si et seulement si ses coordonnées vérifient le système suivant. On garde la première équation et on remplace la seconde par la différence des deux, qui vaut $d(x)$ d’après 2.a :
+  **Étape 2 : points communs.** Un point $M(x\,;\,y)$ est commun à $\mathcal{C}$ et à $T_a$ si et seulement si ses coordonnées vérifient le système suivant. On garde la première équation et on remplace la seconde par la différence des deux, qui vaut $d(x)$ d’après 2.a :
 
   $$
-  \begin{cases} y = x^3 - 3x \\ y = (3a^2 - 3)x - 2a^3 \end{cases}
-  \iff
-  \begin{cases} y = x^3 - 3x \\ (x - a)^2(x + 2a) = 0 \end{cases}
-  \iff
-  \begin{cases} y = x^3 - 3x \\ x = a \ \text{ou}\ x = -2a \end{cases}
+  \begin{aligned}
+  & \begin{cases} y = x^3 - 3x \\ y = (3a^2 - 3)x - 2a^3 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = x^3 - 3x \\ (x - a)^2(x + 2a) = 0 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} y = x^3 - 3x \\ x = a \ \text{ou}\ x = -2a \end{cases}
+  \end{aligned}
   $$
 
-  On retrouve le point de contact $A$, d’abscisse $a$, et un autre point. La tangente recoupe donc la courbe en un unique autre point $B$, d’abscisse $-2a$.
+  **Conclusion.** On retrouve le point de contact $A$, d’abscisse $a$, et un autre point. La tangente recoupe donc la courbe en un unique autre point $B$, d’abscisse $-2a$.
 
   > **2.c. Démarche.** On reprend la différence avec $a = 0$.
 
@@ -77,7 +98,12 @@ correction: |
   > **3.b. Démarche.** Le coefficient directeur de la tangente en $A_n$ est le nombre dérivé $f'(x_n)$. Pour le seuil, on utilise le fait que la suite $(4^n)$ est croissante.
 
   $$
-  m_n = f'(x_n) = 3x_n^2 - 3 = 3\left((-2)^n\right)^2 - 3 = 3 \times 4^n - 3.
+  \begin{aligned}
+  m_n &= f'(x_n) \\
+  &= 3x_n^2 - 3 \\
+  &= 3\left((-2)^n\right)^2 - 3 \\
+  &= 3 \times 4^n - 3.
+  \end{aligned}
   $$
 
   $m_n > 10^6 \iff 4^n > \dfrac{10^6 + 3}{3} \approx 333\,334{,}3$. Or $4^9 = 262\,144$ et $4^{10} = 1\,048\,576$. La suite $(4^n)$ étant croissante, le plus petit entier cherché est $n = 10$.
@@ -87,32 +113,72 @@ correction: |
   La droite $d$ d’équation $y = mx + p$ passe par les points $(0 \,;\, p)$ et $(1 \,;\, m + p)$ : elle est dirigée par $\vec{u}(1 \,;\, m)$. De même, $d'$ est dirigée par $\vec{v}(1 \,;\, m')$. Dans un repère orthonormé :
 
   $$
-  d \perp d' \iff \vec{u} \cdot \vec{v} = 0 \iff 1 \times 1 + m \times m' = 0 \iff mm' = -1.
+  \begin{aligned}
+  d \perp d' &\iff \vec{u} \cdot \vec{v} = 0 \\
+  &\iff 1 \times 1 + m \times m' = 0 \\
+  &\iff mm' = -1.
+  \end{aligned}
   $$
 
   > **4.b. Démarche.** $T_0$ a pour coefficient directeur $f'(0) = -3$. On cherche les réels $b$ tels que $f'(b) \times (-3) = -1$.
 
+  **Étape 1 : équation.** D’après 4.a, la tangente au point d’abscisse $b$ est perpendiculaire à $T_0$ si et seulement si le produit des coefficients directeurs vaut $-1$ :
+
   $$
-  (3b^2 - 3) \times (-3) = -1 \iff 3b^2 - 3 = \frac{1}{3} \iff b^2 = \frac{10}{9} \iff b = \frac{\sqrt{10}}{3} \ \text{ou} \ b = -\frac{\sqrt{10}}{3}.
+  \begin{aligned}
+  & (3b^2 - 3) \times (-3) = -1 \\
+  \iff\ & 3b^2 - 3 = \frac{1}{3} \\
+  \iff\ & 3b^2 = \frac{10}{3} \\
+  \iff\ & b^2 = \frac{10}{9} \\
+  \iff\ & b = \frac{\sqrt{10}}{3} \ \text{ou} \ b = -\frac{\sqrt{10}}{3}.
+  \end{aligned}
   $$
 
-  Ces deux tangentes ont pour équations $y = \dfrac{1}{3}x - 2b^3$ : elles ont le même coefficient directeur mais des ordonnées à l’origine opposées et non nulles, donc ce sont deux droites distinctes (parallèles). La tangente $T_0$ est perpendiculaire à exactement deux tangentes, aux points d’abscisses $\dfrac{\sqrt{10}}{3}$ et $-\dfrac{\sqrt{10}}{3}$.
+  **Étape 2 : ces deux tangentes sont-elles différentes ?** D’après la question 1, elles ont pour équation $y = \dfrac{1}{3}x - 2b^3$. Leur coefficient directeur est le même, mais les ordonnées à l’origine $-2b^3$ sont opposées et non nulles pour les deux valeurs de $b$. Ce sont donc deux droites parallèles et distinctes.
+
+  **Conclusion.** La tangente $T_0$ est perpendiculaire à exactement deux tangentes à $\mathcal{C}$, aux points d’abscisses $\dfrac{\sqrt{10}}{3}$ et $-\dfrac{\sqrt{10}}{3}$.
 
   > **4.c. Démarche.** On détermine l’ensemble des coefficients directeurs possibles des tangentes, puis on cherche quand $-\dfrac{1}{m}$ appartient à cet ensemble, avec $m = 3a^2 - 3$.
 
-  Un réel $m'$ est le coefficient directeur d’une tangente si et seulement s’il existe $b$ tel que $3b^2 - 3 = m'$, c’est-à-dire $b^2 = \dfrac{m' + 3}{3}$ : c’est possible si et seulement si $m' \geq -3$.
+  **Étape 1 : coefficients directeurs possibles.** Un réel $m'$ est le coefficient directeur d’une tangente si et seulement s’il existe un réel $b$ tel que
 
-  Soit $m = 3a^2 - 3$ le coefficient directeur de $T_a$. Si $m = 0$ (pour $a = 1$ ou $a = -1$), $T_a$ est horizontale et aucune tangente, qui n’est jamais verticale, ne lui est perpendiculaire. Si $m \neq 0$, il faut $-\dfrac{1}{m} \geq -3$.
+  $$
+  \begin{aligned}
+  3b^2 - 3 = m' &\iff b^2 = \frac{m' + 3}{3}.
+  \end{aligned}
+  $$
 
-  - Si $m < 0$ : $-\dfrac{1}{m} > 0 \geq -3$, la condition est vérifiée.
-  - Si $m > 0$ : $-\dfrac{1}{m} \geq -3 \iff \dfrac{1}{m} \leq 3 \iff m \geq \dfrac{1}{3}$.
+  Un carré est positif ou nul : c’est possible si et seulement si $m' \geq -3$.
 
-  Avec $m = 3a^2 - 3$ :
+  **Étape 2 : traduction du problème.** Soit $m = 3a^2 - 3$ le coefficient directeur de $T_a$.
 
-  - $m < 0 \iff a^2 < 1 \iff -1 < a < 1$ ;
-  - $m \geq \dfrac{1}{3} \iff a^2 \geq \dfrac{10}{9} \iff a \leq -\dfrac{\sqrt{10}}{3}$ ou $a \geq \dfrac{\sqrt{10}}{3}$.
+  - Si $m = 0$ (pour $a = 1$ ou $a = -1$), $T_a$ est horizontale. Une droite perpendiculaire serait verticale, or une tangente n’est jamais verticale : il n’y en a aucune.
+  - Si $m \neq 0$, une perpendiculaire a pour coefficient directeur $-\dfrac{1}{m}$. D’après l’étape 1, il en existe une parmi les tangentes si et seulement si $-\dfrac{1}{m} \geq -3$.
 
-  $T_a$ est perpendiculaire à au moins une tangente si et seulement si $a \in \interof{-\infty}{-\frac{\sqrt{10}}{3}} \cup \interoo{-1}{1} \cup \interfo{\frac{\sqrt{10}}{3}}{+\infty}$. Pour $1 \leq |a| < \dfrac{\sqrt{10}}{3}$, ce n’est pas possible.
+  **Étape 3 : résolution de $-\dfrac{1}{m} \geq -3$.**
+
+  - Si $m < 0$, alors $-\dfrac{1}{m} > 0$, donc la condition est vérifiée.
+  - Si $m > 0$ :
+
+    $$
+    \begin{aligned}
+    -\frac{1}{m} \geq -3 &\iff \frac{1}{m} \leq 3 \\
+    &\iff m \geq \frac{1}{3}.
+    \end{aligned}
+    $$
+
+  **Étape 4 : retour à $a$.** Avec $m = 3a^2 - 3$ :
+
+  - $m < 0 \iff a^2 < 1$, c’est-à-dire $-1 < a < 1$ ;
+  - $m \geq \dfrac{1}{3} \iff a^2 \geq \dfrac{10}{9}$, c’est-à-dire $a \leq -\dfrac{\sqrt{10}}{3}$ ou $a \geq \dfrac{\sqrt{10}}{3}$.
+
+  **Conclusion.** $T_a$ est perpendiculaire à au moins une tangente si et seulement si
+
+  $$
+  a \in \interof{-\infty}{-\tfrac{\sqrt{10}}{3}} \cup \interoo{-1}{1} \cup \interfo{\tfrac{\sqrt{10}}{3}}{+\infty}.
+  $$
+
+  Pour $1 \leq |a| < \dfrac{\sqrt{10}}{3}$, ce n’est pas possible.
 
   **À retenir.** Pour situer une courbe par rapport à une tangente, on étudie le signe de la différence $f(x) - y_{T}$. Pour un polynôme, cette différence contient toujours le facteur $(x - a)^2$, car la tangente « touche » la courbe en $a$ ; le facteur restant donne les autres points communs.
 ---

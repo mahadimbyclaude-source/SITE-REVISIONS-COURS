@@ -23,23 +23,46 @@ indices:
 correction: |
   > **1. Démarche.** On remplit la matrice ligne par ligne : la ligne d’un sommet indique vers quels sommets partent ses arcs.
 
+  **Étape 1 : règle.** Le coefficient de la ligne $i$ et de la colonne $j$ est $1$ s’il y a un arc du sommet $i$ vers le sommet $j$, et $0$ sinon.
+
+  **Étape 2 : ligne par ligne.**
+
+  | Départ | Arrivées | Ligne de $M$ |
+  | --- | --- | --- |
+  | $A$ | $B$, $C$ | $0$, $1$, $1$, $0$ |
+  | $B$ | $C$ | $0$, $0$, $1$, $0$ |
+  | $C$ | $A$, $D$ | $1$, $0$, $0$, $1$ |
+  | $D$ | $B$ | $0$, $1$, $0$, $0$ |
+
+  **Conclusion.**
+
   $$
   M = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \end{pmatrix}.
   $$
 
-  Par exemple, la ligne de $C$ contient des $1$ dans les colonnes de $A$ et $D$, car les arcs issus de $C$ sont $C \to A$ et $C \to D$.
-
   > **2. Démarche.** On interprète la somme d’une ligne et celle d’une colonne.
 
-  La somme des coefficients de la ligne $i$ est le nombre d’arcs qui partent du sommet $i$. La somme des coefficients de la colonne $j$ est le nombre d’arcs qui arrivent au sommet $j$. Ici, par exemple, deux arcs partent de $A$ et deux arcs arrivent en $B$ (depuis $A$ et $D$).
+  **Arcs qui partent.** La ligne $i$ contient un $1$ par arc partant du sommet $i$ : la somme de la ligne $i$ est le nombre d’arcs qui en partent.
+
+  **Arcs qui arrivent.** La colonne $j$ contient un $1$ par arc arrivant au sommet $j$ : la somme de la colonne $j$ est le nombre d’arcs qui y arrivent.
+
+  *Exemple :* la ligne de $A$ a pour somme $2$ (deux arcs partent de $A$), et la colonne de $B$ a pour somme $2$ (deux arcs arrivent en $B$, depuis $A$ et $D$).
 
   > **3. Démarche.** On lit les $1$ au-dessus de la diagonale (chaque arête apparaît deux fois dans la matrice).
 
-  Les arêtes sont $\{1, 2\}$, $\{1, 3\}$, $\{1, 4\}$, $\{2, 4\}$. Les degrés (sommes des lignes) sont : $\deg(1) = 3$, $\deg(2) = 2$, $\deg(3) = 1$, $\deg(4) = 2$. La somme $8$ est bien le double du nombre d’arêtes.
+  **Étape 1 : arêtes.** On lit les $1$ au-dessus de la diagonale, car chaque arête apparaît deux fois dans la matrice : $\{1, 2\}$, $\{1, 3\}$, $\{1, 4\}$ et $\{2, 4\}$.
 
-  $N$ est symétrique car une arête $\{i, j\}$ relie $i$ à $j$ et $j$ à $i$ : $n_{ij} = n_{ji}$.
+  **Étape 2 : degrés.** Ce sont les sommes des lignes :
 
-  Conclusion : la matrice $M$ est donnée ci-dessus ; le graphe de matrice $N$ a les arêtes $\{1, 2\}$, $\{1, 3\}$, $\{1, 4\}$, $\{2, 4\}$ et les degrés $3, 2, 1, 2$.
+  | Sommet | $1$ | $2$ | $3$ | $4$ |
+  | --- | --- | --- | --- | --- |
+  | Degré | $3$ | $2$ | $1$ | $2$ |
+
+  *Vérification :* $3 + 2 + 1 + 2 = 8 = 2 \times 4$, et il y a bien $4$ arêtes.
+
+  **Étape 3 : symétrie.** Une arête $\{i, j\}$ relie $i$ à $j$ et aussi $j$ à $i$, donc $n_{ij} = n_{ji}$.
+
+  **Conclusion.** $N$ est symétrique parce que le graphe n’est pas orienté.
 
   **À retenir.** Dans une matrice d’adjacence, la ligne $i$ décrit ce qui part du sommet $i$ et la colonne $j$ ce qui arrive au sommet $j$. Celle d’un graphe non orienté est symétrique.
 ---

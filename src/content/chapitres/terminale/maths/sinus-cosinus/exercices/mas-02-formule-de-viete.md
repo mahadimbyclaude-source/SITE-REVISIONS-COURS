@@ -64,8 +64,10 @@ correction: |
 
   $$
   \begin{aligned}
-  2^{n+1}\sin\left(\frac{x}{2^{n+1}}\right)P_{n+1}(x) &= 2^n \times 2\sin\left(\frac{x}{2^{n+1}}\right)\cos\left(\frac{x}{2^{n+1}}\right) \times P_n(x) \\
-  &= 2^n\sin\left(\frac{x}{2^n}\right)P_n(x) = \sin x.
+  & 2^{n+1}\sin\left(\frac{x}{2^{n+1}}\right)P_{n+1}(x) \\
+  =\ & 2^n \times 2\sin\left(\frac{x}{2^{n+1}}\right)\cos\left(\frac{x}{2^{n+1}}\right) \times P_n(x) \\
+  =\ & 2^n\sin\left(\frac{x}{2^n}\right)P_n(x) \\
+  =\ & \sin x.
   \end{aligned}
   $$
 
@@ -81,20 +83,24 @@ correction: |
 
   > **3. Démarche.** On fait apparaître le taux d’accroissement $\dfrac{\sin h}{h}$, dont la limite en $0$ est $1$ d’après le cours.
 
-  Posons $h_n = \dfrac{x}{2^n}$. Alors $2^n\sin\left(\dfrac{x}{2^n}\right) = x \times \dfrac{\sin h_n}{h_n}$. Comme $x > 0$ est fixé et $2^n \to +\infty$, $h_n$ tend vers $0$ ; or $\lim\limits_{h \to 0}\dfrac{\sin h}{h} = 1$, donc par composition $\dfrac{\sin h_n}{h_n}$ tend vers $1$. Le dénominateur tend vers $x \neq 0$, et :
+  **Étape 1 : limite du dénominateur.** Posons $h_n = \dfrac{x}{2^n}$. Alors $2^n\sin\left(\dfrac{x}{2^n}\right) = x \times \dfrac{\sin h_n}{h_n}$. Comme $x > 0$ est fixé et $2^n \to +\infty$, $h_n$ tend vers $0$ ; or $\lim\limits_{h \to 0}\dfrac{\sin h}{h} = 1$, donc par composition $\dfrac{\sin h_n}{h_n}$ tend vers $1$. Le dénominateur tend vers $x \neq 0$, et :
 
   $$
   \lim_{n \to +\infty} P_n(x) = \frac{\sin x}{x}.
   $$
 
-  Pour $x = \dfrac{\pi}{2}$ : $\lim\limits_{n \to +\infty} P_n\left(\dfrac{\pi}{2}\right) = \dfrac{\sin\frac{\pi}{2}}{\frac{\pi}{2}} = \dfrac{2}{\pi}$.
+  **Étape 2 : cas où $x = \dfrac{\pi}{2}$.** Pour $x = \dfrac{\pi}{2}$ : $\lim\limits_{n \to +\infty} P_n\left(\dfrac{\pi}{2}\right) = \dfrac{\sin\frac{\pi}{2}}{\frac{\pi}{2}} = \dfrac{2}{\pi}$.
 
   > **4. Démarche.** La formule $\cos(2a) = 2\cos^2 a - 1$ relie le cosinus d’un angle à celui de sa moitié ; on isole le carré, puis on prend la racine en vérifiant le signe.
 
   $c_1 = \cos\left(\dfrac{\pi}{4}\right) = \dfrac{\sqrt{2}}{2}$. Avec $a = \dfrac{\pi}{2^{n+2}}$, on a $2a = \dfrac{\pi}{2^{n+1}}$, donc :
 
   $$
-  c_n = \cos(2a) = 2\cos^2 a - 1 = 2c_{n+1}^2 - 1,
+  \begin{aligned}
+  c_n &= \cos(2a) \\
+  &= 2\cos^2 a - 1 \\
+  &= 2c_{n+1}^2 - 1,
+  \end{aligned}
   $$
 
   soit :
@@ -107,49 +113,95 @@ correction: |
 
   > **5. Démarche.** On applique deux fois la relation de récurrence, en mettant chaque fois $\dfrac{1}{4}$ en facteur sous la racine pour faire sortir un $\dfrac{1}{2}$.
 
+  **Étape 1 : calcul de $c_2$ et de $c_3$.**
+
   $$
-  c_2 = \sqrt{\frac{1 + \frac{\sqrt{2}}{2}}{2}} = \sqrt{\frac{2 + \sqrt{2}}{4}} = \frac{\sqrt{2 + \sqrt{2}}}{2},
+  \begin{aligned}
+  c_2 &= \sqrt{\frac{1 + \frac{\sqrt{2}}{2}}{2}} \\
+  &= \sqrt{\frac{2 + \sqrt{2}}{4}} \\
+  &= \frac{\sqrt{2 + \sqrt{2}}}{2},
+  \end{aligned}
   $$
 
   $$
-  c_3 = \sqrt{\frac{1 + \frac{\sqrt{2 + \sqrt{2}}}{2}}{2}} = \frac{\sqrt{2 + \sqrt{2 + \sqrt{2}}}}{2}.
+  \begin{aligned}
+  c_3 &= \sqrt{\frac{1 + \frac{\sqrt{2 + \sqrt{2}}}{2}}{2}} \\
+  &= \frac{\sqrt{2 + \sqrt{2 + \sqrt{2}}}}{2}.
+  \end{aligned}
   $$
 
-  On continue de la même façon : $c_n$ s’écrit avec $n$ racines carrées imbriquées, divisées par $2$. Le produit $c_1 c_2 \cdots c_n$ est donc le produit des $n$ premiers facteurs de la formule de Viète. Comme c’est $P_n\left(\dfrac{\pi}{2}\right)$, la question 3 montre qu’il tend vers $\dfrac{2}{\pi}$ : c’est la formule de Viète.
+  **Étape 2 : passer au produit, puis à la limite.** On continue de la même façon : $c_n$ s’écrit avec $n$ racines carrées imbriquées, divisées par $2$. Le produit $c_1 c_2 \cdots c_n$ est donc le produit des $n$ premiers facteurs de la formule de Viète. Comme c’est $P_n\left(\dfrac{\pi}{2}\right)$, la question 3 montre qu’il tend vers $\dfrac{2}{\pi}$ : c’est la formule de Viète.
 
-  À la calculatrice : $c_1 \approx 0{,}7071$, $c_1 c_2 \approx 0{,}6533$, $c_1 c_2 c_3 \approx 0{,}6407$, et $\dfrac{2}{\pi} \approx 0{,}6366$.
+  *Vérification à la calculatrice :* $c_1 \approx 0{,}7071$, $c_1 c_2 \approx 0{,}6533$, $c_1 c_2 c_3 \approx 0{,}6407$, et $\dfrac{2}{\pi} \approx 0{,}6366$.
 
   > **6. Démarche.** On procède par étapes : de $\sin t \leq t$ (cours) on déduit la minoration du cosinus, puis de celle-ci la minoration du sinus, en étudiant chaque fois une différence nulle en $0$.
 
-  Soit $f(t) = \cos t - 1 + \dfrac{t^2}{2}$ sur $\interfo{0}{+\infty}$ : $f'(t) = t - \sin t \geq 0$ d’après le cours. Donc $f$ est croissante et $f(t) \geq f(0) = 0$ : $\cos t \geq 1 - \dfrac{t^2}{2}$.
+  **Étape 1 : minoration du cosinus.** On pose $f(t) = \cos t - 1 + \dfrac{t^2}{2}$ sur $\interfo{0}{+\infty}$ :
 
-  Soit $g(t) = \sin t - t + \dfrac{t^3}{6}$ : $g'(t) = \cos t - 1 + \dfrac{t^2}{2} = f(t) \geq 0$. Donc $g$ est croissante et $g(t) \geq g(0) = 0$ : $\sin t \geq t - \dfrac{t^3}{6}$. L’inégalité $\sin t \leq t$ est celle du cours.
+  $$
+  f'(t) = -\sin t + t \geq 0,
+  $$
+
+  car $\sin t \leq t$ pour $t \geq 0$ (inégalité du cours). Donc $f$ est croissante et $f(t) \geq f(0) = 0$, c’est-à-dire $\cos t \geq 1 - \dfrac{t^2}{2}$.
+
+  **Étape 2 : minoration du sinus.** On pose $g(t) = \sin t - t + \dfrac{t^3}{6}$ sur $\interfo{0}{+\infty}$ :
+
+  $$
+  \begin{aligned}
+  g'(t) &= \cos t - 1 + \frac{t^2}{2} \\
+  &= f(t) \geq 0.
+  \end{aligned}
+  $$
+
+  Donc $g$ est croissante et $g(t) \geq g(0) = 0$, c’est-à-dire $\sin t \geq t - \dfrac{t^3}{6}$.
+
+  **Conclusion.** Pour tout $t \geq 0$, $t - \dfrac{t^3}{6} \leq \sin t \leq t$.
 
   > **7. Démarche.** On exprime $2^n$ à l’aide de $t$ dans la formule de la question 2, puis on encadre $\sin t$ avec la question 6 et on passe aux inverses.
 
-  D’après la question 2 avec $x = \dfrac{\pi}{2}$ : $P_n\left(\dfrac{\pi}{2}\right) = \dfrac{1}{2^n\sin t}$. Comme $2^{n+1} = \dfrac{\pi}{t}$, on a $2^n = \dfrac{\pi}{2t}$, donc $P_n\left(\dfrac{\pi}{2}\right) = \dfrac{2t}{\pi\sin t}$.
+  **Étape 1 : exprimer $P_n\left(\dfrac{\pi}{2}\right)$ avec $t$.** D’après la question 2 avec $x = \dfrac{\pi}{2}$ : $P_n\left(\dfrac{\pi}{2}\right) = \dfrac{1}{2^n\sin t}$. Comme $2^{n+1} = \dfrac{\pi}{t}$, on a $2^n = \dfrac{\pi}{2t}$, donc $P_n\left(\dfrac{\pi}{2}\right) = \dfrac{2t}{\pi\sin t}$.
 
-  On a $0 < t \leq \dfrac{\pi}{4} < 1$, donc $1 - \dfrac{t^2}{6} > 0$. La question 6 donne $0 < t\left(1 - \dfrac{t^2}{6}\right) \leq \sin t \leq t$. En passant aux inverses :
+  **Étape 2 : encadrer $\sin t$, puis son inverse.** On a $0 < t \leq \dfrac{\pi}{4} < 1$, donc $1 - \dfrac{t^2}{6} > 0$. La question 6 donne $0 < t\left(1 - \dfrac{t^2}{6}\right) \leq \sin t \leq t$. En passant aux inverses :
 
   $$
-  \frac{2}{\pi} = \frac{2t}{\pi t} \leq \frac{2t}{\pi\sin t} \leq \frac{2t}{\pi t\left(1 - \frac{t^2}{6}\right)} = \frac{2}{\pi} \times \frac{1}{1 - \frac{t^2}{6}}.
+  \frac{2t}{\pi t} \leq \frac{2t}{\pi\sin t} \leq \frac{2t}{\pi t\left(1 - \frac{t^2}{6}\right)},
   $$
 
-  En retranchant $\dfrac{2}{\pi}$, et comme $\dfrac{1}{1 - \frac{t^2}{6}} - 1 = \dfrac{\frac{t^2}{6}}{1 - \frac{t^2}{6}}$, on obtient l’encadrement voulu.
+  c’est-à-dire
+
+  $$
+  \frac{2}{\pi} \leq P_n\left(\frac{\pi}{2}\right) \leq \frac{2}{\pi} \times \frac{1}{1 - \frac{t^2}{6}}.
+  $$
+
+  **Étape 3 : retrancher $\dfrac{2}{\pi}$.** En retranchant $\dfrac{2}{\pi}$, et comme $\dfrac{1}{1 - \frac{t^2}{6}} - 1 = \dfrac{\frac{t^2}{6}}{1 - \frac{t^2}{6}}$, on obtient l’encadrement voulu.
 
   > **8. Démarche.** On minore le dénominateur pour obtenir une majoration simple, puis on cherche le plus petit $n$ qui rend cette majoration inférieure à $10^{-6}$.
 
-  Comme $t < 1$, $\dfrac{t^2}{6} < \dfrac{1}{6}$, donc $1 - \dfrac{t^2}{6} > \dfrac{5}{6}$. Ainsi :
+  **Étape 1 : simplifier la majoration.** Comme $0 < t < 1$, $\dfrac{t^2}{6} < \dfrac{1}{6}$, donc $1 - \dfrac{t^2}{6} > \dfrac{5}{6}$, et l’inverse de ce nombre est inférieur à $\dfrac{6}{5}$. Avec $t = \dfrac{\pi}{2^{n+1}}$, on a $t^2 = \dfrac{\pi^2}{4^{n+1}}$ :
 
   $$
-  P_n\left(\frac{\pi}{2}\right) - \frac{2}{\pi} \leq \frac{2}{\pi} \times \frac{t^2}{6} \times \frac{6}{5} = \frac{2t^2}{5\pi} = \frac{2}{5\pi} \times \frac{\pi^2}{4^{n+1}} = \frac{2\pi}{5 \times 4^{n+1}},
+  \begin{aligned}
+  P_n\left(\frac{\pi}{2}\right) - \frac{2}{\pi} &\leq \frac{2}{\pi} \times \frac{t^2}{6} \times \frac{6}{5} \\
+  &= \frac{2t^2}{5\pi} \\
+  &= \frac{2}{5\pi} \times \frac{\pi^2}{4^{n+1}} \\
+  &= \frac{2\pi}{5 \times 4^{n+1}}.
+  \end{aligned}
   $$
 
-  car $t^2 = \dfrac{\pi^2}{\left(2^{n+1}\right)^2} = \dfrac{\pi^2}{4^{n+1}}$.
+  **Étape 2 : choisir $n$.** Ce majorant décroît quand $n$ augmente.
 
-  Pour $n = 9$ : $\dfrac{2\pi}{5 \times 4^{10}} \approx 1{,}2 \times 10^{-6}$, ce qui ne suffit pas. Pour $n = 10$ : $\dfrac{2\pi}{5 \times 4^{11}} \approx 3{,}0 \times 10^{-7} < 10^{-6}$. Comme $4^{n+1}$ croît avec $n$, la majoration garantit une erreur inférieure à $10^{-6}$ dès $n = 10$.
+  - Pour $n = 9$ : $\dfrac{2\pi}{5 \times 4^{10}} \approx 1{,}2 \times 10^{-6}$, ce qui ne suffit pas.
+  - Pour $n = 10$ : $\dfrac{2\pi}{5 \times 4^{11}} \approx 3{,}0 \times 10^{-7} < 10^{-6}$.
 
-  À la calculatrice, $P_{10}\left(\dfrac{\pi}{2}\right) \approx 0{,}6366200$, d’où $\pi \approx \dfrac{2}{P_{10}\left(\frac{\pi}{2}\right)} \approx 3{,}141591$, alors que $\pi \approx 3{,}141593$. Chaque nouveau facteur divise l’erreur par environ $4$ : on gagne à peu près six décimales tous les dix facteurs.
+  La majoration garantit donc une erreur inférieure à $10^{-6}$ dès $n = 10$.
+
+  **Étape 3 : valeur approchée de $\pi$.** À la calculatrice, $P_{10}\left(\dfrac{\pi}{2}\right) \approx 0{,}6366200$, donc
+
+  $$
+  \pi \approx \frac{2}{P_{10}\left(\frac{\pi}{2}\right)} \approx 3{,}141591.
+  $$
+
+  **Conclusion.** On obtient $3{,}141591$, alors que $\pi \approx 3{,}141593$. Chaque nouveau facteur divise l’erreur par environ $4$ : on gagne à peu près six décimales tous les dix facteurs.
 
   **À retenir.** Un produit de cosinus d’angles divisés par $2$ se simplifie grâce à $\sin(2a) = 2\sin a\cos a$, utilisée « à l’envers » : c’est un produit télescopique. La limite $\dfrac{\sin h}{h} \to 1$ donne la valeur exacte, et les encadrements $t - \dfrac{t^3}{6} \leq \sin t \leq t$ mesurent la vitesse de convergence.
 ---

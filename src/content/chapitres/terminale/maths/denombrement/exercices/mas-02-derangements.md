@@ -53,22 +53,39 @@ correction: |
 
   > **2.b. Démarche.** On vérifie que $\tau$ est bien définie, à valeurs dans $\{1, \ldots, n - 1\}$, bijective et sans point fixe ; puis on écrit l’opération inverse.
 
-  Comme $\sigma(n) = k \neq n$, on a $j \neq n$, et comme $\sigma(k) \neq n$, on a $j \neq k$. Ainsi $j \in \{1, \ldots, n - 1\}$ et $\tau$ est définie sur $\{1, \ldots, n - 1\}$.
+  **Étape 1 : $\tau$ est bien définie sur $\{1, \ldots, n - 1\}$.** L’entier $j$ est celui pour lequel $\sigma(j) = n$. Comme $\sigma(n) = k \neq n$, on a $j \neq n$, donc $j \in \{1, \ldots, n - 1\}$. Comme $\sigma(k) \neq n$, on a aussi $j \neq k$.
 
-  - Valeurs : pour $i \leq n - 1$ et $i \neq j$, $\sigma(i) \neq n$ (seul $j$ reçoit le chapeau $n$) et $\sigma(i) \neq k$ (le chapeau $k$ est à l’invité $n$) ; donc $\tau(i) = \sigma(i)$ est dans $\{1, \ldots, n - 1\} \setminus \{k\}$. Avec $\tau(j) = k$, les valeurs de $\tau$ sont distinctes et dans $\{1, \ldots, n - 1\}$ : $\tau$ est une permutation de cet ensemble.
-  - Pas de point fixe : $\tau(j) = k \neq j$, et pour $i \neq j$, $\tau(i) = \sigma(i) \neq i$.
+  **Étape 2 : $\tau$ est une permutation de $\{1, \ldots, n - 1\}$.**
 
-  Inversement, à partir de $\tau$ (et de $k$), on retrouve $j$ comme l’unique invité tel que $\tau(j) = k$, puis $\sigma(j) = n$, $\sigma(n) = k$, et $\sigma(i) = \tau(i)$ pour les autres. Et toute permutation $\tau$ sans point fixe de $\{1, \ldots, n - 1\}$ donne ainsi une permutation $\sigma$ sans point fixe, avec $\sigma(n) = k$ et $\sigma(k) = \tau(k) \neq n$. C’est une bijection : il y a $d_{n-1}$ permutations $\sigma$ de ce type.
+  - Pour $i \leq n - 1$ et $i \neq j$, $\tau(i) = \sigma(i)$. Ce nombre n’est pas $n$ (seul $j$ reçoit le chapeau $n$), ni $k$ (le chapeau $k$ est à l’invité $n$).
+  - De plus $\tau(j) = k$.
+
+  Les valeurs de $\tau$ sont donc deux à deux distinctes et toutes dans $\{1, \ldots, n - 1\}$.
+
+  **Étape 3 : $\tau$ n’a pas de point fixe.** D’une part $\tau(j) = k \neq j$. D’autre part, pour $i \neq j$, $\tau(i) = \sigma(i) \neq i$.
+
+  **Étape 4 : l’opération inverse.** On part d’une permutation $\tau$ sans point fixe de $\{1, \ldots, n - 1\}$, et de $k$.
+
+  - On retrouve $j$ : c’est l’unique invité tel que $\tau(j) = k$.
+  - On pose $\sigma(j) = n$, $\sigma(n) = k$, et $\sigma(i) = \tau(i)$ pour les autres.
+
+  On obtient une permutation $\sigma$ sans point fixe, avec $\sigma(n) = k$. De plus $j \neq k$, car $\tau$ n’a pas de point fixe, donc $\sigma(k) = \tau(k) \neq n$ : $\sigma$ est bien du type étudié.
+
+  **Conclusion.** On a une bijection : il y a $d_{n-1}$ permutations $\sigma$ de ce type.
 
   > **2.c. Démarche.** On additionne les deux cas, puis on multiplie par le nombre de choix de $k = \sigma(n)$.
 
-  Pour chaque $k \in \{1, \ldots, n - 1\}$, il y a $d_{n-2} + d_{n-1}$ permutations sans point fixe telles que $\sigma(n) = k$ (principe additif). Dans une permutation sans point fixe, $\sigma(n) \neq n$ : $k$ prend $n - 1$ valeurs. Donc :
+  **Étape 1 : à $k$ fixé.** Pour chaque $k \in \{1, \ldots, n - 1\}$, les cas des questions 2.a et 2.b s’excluent. D’après le principe additif, il y a $d_{n-2} + d_{n-1}$ permutations sans point fixe telles que $\sigma(n) = k$.
+
+  **Étape 2 : choix de $k$.** Dans une permutation sans point fixe, $\sigma(n) \neq n$ : $k$ peut prendre $n - 1$ valeurs, et chacune donne le même nombre de permutations.
+
+  **Conclusion.**
 
   $$
   d_n = (n - 1)\left(d_{n-1} + d_{n-2}\right).
   $$
 
-  Pour $n = 2$ : $(2 - 1)(d_1 + d_0) = 0 + 1 = 1 = d_2$.
+  *Vérification pour $n = 2$ :* $(2 - 1)(d_1 + d_0) = 0 + 1 = 1 = d_2$.
 
   > **3. Démarche.** On applique la relation de proche en proche.
 
@@ -82,15 +99,33 @@ correction: |
 
   > **5. Démarche.** On divise l’égalité de la question 4 par $n!$, puis on additionne les égalités obtenues : la somme est télescopique.
 
-  En divisant par $n!$ : $\dfrac{d_n}{n!} - \dfrac{n\,d_{n-1}}{n!} = \dfrac{(-1)^n}{n!}$, et $\dfrac{n\,d_{n-1}}{n!} = \dfrac{d_{n-1}}{(n - 1)!}$. Donc $p_n - p_{n-1} = \dfrac{(-1)^n}{n!}$.
+  **Étape 1 : diviser par $n!$.** L’égalité de la question 4, $d_n - n\,d_{n-1} = (-1)^n$, devient
 
-  En additionnant ces égalités pour $1, 2, \ldots, n$ : $p_n - p_0 = \displaystyle\sum_{k=1}^{n} \frac{(-1)^k}{k!}$. Comme $p_0 = \dfrac{d_0}{0!} = 1 = \dfrac{(-1)^0}{0!}$, on obtient $p_n = \displaystyle\sum_{k=0}^{n} \frac{(-1)^k}{k!}$.
+  $$
+  \frac{d_n}{n!} - \frac{n\,d_{n-1}}{n!} = \frac{(-1)^n}{n!}.
+  $$
+
+  Comme $n! = n \times (n - 1)!$, on a $\dfrac{n\,d_{n-1}}{n!} = \dfrac{d_{n-1}}{(n - 1)!} = p_{n-1}$. Donc, pour tout $n \geq 1$ :
+
+  $$
+  p_n - p_{n-1} = \frac{(-1)^n}{n!}.
+  $$
+
+  **Étape 2 : additionner.** On additionne ces égalités pour $1$, $2$, …, $n$. À gauche, les termes se simplifient deux à deux :
+
+  $$
+  p_n - p_0 = \sum_{k=1}^{n} \frac{(-1)^k}{k!}.
+  $$
+
+  **Étape 3 : intégrer $p_0$ à la somme.** On a $p_0 = \dfrac{d_0}{0!} = 1 = \dfrac{(-1)^0}{0!}$ : c’est le terme d’indice $k = 0$.
+
+  **Conclusion.** $p_n = \displaystyle\sum_{k=0}^{n} \frac{(-1)^k}{k!}$.
 
   > **6. Démarche.** Calcul numérique ; l’événement « au moins un invité récupère son chapeau » est le contraire de « personne ».
 
-  $p_8 = \dfrac{14\,833}{40\,320} \approx 0{,}367\,882$, et $\dfrac{1}{\mathrm{e}} \approx 0{,}367\,879$ : l’écart est inférieur à $3 \times 10^{-6}$.
+  **Étape 1 : comparer avec $\dfrac{1}{\mathrm{e}}$.** $p_8 = \dfrac{14\,833}{40\,320} \approx 0{,}367\,882$, et $\dfrac{1}{\mathrm{e}} \approx 0{,}367\,879$ : l’écart est inférieur à $3 \times 10^{-6}$.
 
-  La probabilité qu’au moins un invité récupère son chapeau est $1 - p_n \approx 1 - \dfrac{1}{\mathrm{e}} \approx 0{,}632$, soit environ $63\,\%$. Elle ne dépend presque pas de $n$ dès que $n \geq 5$ ($1 - p_5 = \dfrac{76}{120} \approx 0{,}633$) : il y a à peu près autant de chances avec $10$ invités qu’avec $1\,000$.
+  **Étape 2 : revenir aux chapeaux.** La probabilité qu’au moins un invité récupère son chapeau est $1 - p_n \approx 1 - \dfrac{1}{\mathrm{e}} \approx 0{,}632$, soit environ $63\,\%$. Elle ne dépend presque pas de $n$ dès que $n \geq 5$ ($1 - p_5 = \dfrac{76}{120} \approx 0{,}633$) : il y a à peu près autant de chances avec $10$ invités qu’avec $1\,000$.
 
   > **7. Démarche.** On choisit d’abord les points fixes, puis on répartit les autres chapeaux sans point fixe : principe multiplicatif.
 
@@ -103,6 +138,8 @@ correction: |
 
   > **8. Démarche.** Équiprobabilité sur les $5! = 120$ permutations, avec la formule de la question 7.
 
+  **Étape 1 : loi de $X$.** On choisit les $k$ points fixes, puis un dérangement des $5 - k$ autres éléments.
+
   | $k$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
   | --- | --- | --- | --- | --- | --- | --- |
   | Nombre de permutations | $d_5 = 44$ | $5 \times d_4 = 45$ | $10 \times d_3 = 20$ | $10 \times d_2 = 10$ | $5 \times d_1 = 0$ | $1 \times d_0 = 1$ |
@@ -110,11 +147,17 @@ correction: |
 
   On vérifie que $44 + 45 + 20 + 10 + 0 + 1 = 120$. Il est impossible d’avoir exactement $4$ points fixes : le cinquième chapeau est alors forcément à son propriétaire.
 
+  **Étape 2 : espérance.**
+
   $$
-  E(X) = \frac{0 \times 44 + 1 \times 45 + 2 \times 20 + 3 \times 10 + 4 \times 0 + 5 \times 1}{120} = \frac{120}{120} = 1.
+  \begin{aligned}
+  E(X) &= \frac{0 \times 44 + 1 \times 45 + 2 \times 20 + 3 \times 10 + 4 \times 0 + 5 \times 1}{120} \\
+  &= \frac{120}{120} \\
+  &= 1.
+  \end{aligned}
   $$
 
-  En moyenne, un seul invité récupère son chapeau. (C’est vrai pour tout $n$ : chacun des $n$ invités récupère son chapeau avec probabilité $\dfrac{1}{n}$.)
+  **Conclusion.** En moyenne, un seul invité récupère son chapeau. (C’est vrai pour tout $n$ : chacun des $n$ invités récupère son chapeau avec probabilité $\dfrac{1}{n}$.)
 
   **À retenir.** Pour établir une relation de récurrence entre des nombres d’objets, on distingue des cas selon ce que devient le dernier élément, et on construit une bijection avec des objets plus petits. Une relation de récurrence d’ordre $2$ peut parfois se transformer en une suite géométrique, qui donne une formule explicite.
 ---

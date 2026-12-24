@@ -19,15 +19,29 @@ indices:
 correction: |
   > **Démarche générale.** On identifie $a$ et $b$ dans la forme $y' = ay + b$, on calcule la solution constante $-\dfrac{b}{a}$, puis on écrit $C\mathrm{e}^{ax} - \dfrac{b}{a}$. La condition initiale donne $C$.
 
-  **1.** Ici $a = 2$ et $b = -6$, donc $-\dfrac{b}{a} = 3$. Les solutions sont les fonctions $x \mapsto C\mathrm{e}^{2x} + 3$, $C \in \R$.
+  **1.** **Étape 1 : coefficients.** C’est une équation $y' = ay + b$ avec $a = 2$ et $b = -6$.
 
-  Vérification : la fonction constante $3$ vérifie bien $0 = 2 \times 3 - 6$.
+  **Étape 2 : solution constante.** $-\dfrac{b}{a} = -\dfrac{-6}{2} = 3$.
 
-  **2.** Ici $a = -3$ et $b = 12$, donc $-\dfrac{b}{a} = 4$. Les solutions sont $x \mapsto C\mathrm{e}^{-3x} + 4$. La condition $y(0) = 1$ donne $C + 4 = 1$, soit $C = -3$. La solution est $x \mapsto 4 - 3\mathrm{e}^{-3x}$.
+  **Conclusion.** Les solutions sur $\R$ sont les fonctions $x \mapsto C\mathrm{e}^{2x} + 3$, avec $C \in \R$.
 
-  Comme $\lim\limits_{x \to +\infty} \mathrm{e}^{-3x} = 0$, la limite en $+\infty$ vaut $4$ : la solution se rapproche de la solution constante.
+  *Vérification :* la fonction constante égale à $3$ a pour dérivée $0$, et $2 \times 3 - 6 = 0$.
 
-  **3.** $y' + 0,5y = 10 \iff y' = -0,5y + 10$, donc $a = -0,5$, $b = 10$ et $-\dfrac{b}{a} = 20$. Les solutions sont $x \mapsto C\mathrm{e}^{-0,5x} + 20$, et $y(0) = 0$ donne $C = -20$. La solution est $x \mapsto 20 - 20\mathrm{e}^{-0,5x}$, de limite $20$ en $+\infty$.
+  **2.** **Étape 1 : toutes les solutions.** $a = -3$ et $b = 12$, donc la solution constante est $-\dfrac{12}{-3} = 4$. Les solutions sont $x \mapsto C\mathrm{e}^{-3x} + 4$, avec $C \in \R$.
+
+  **Étape 2 : condition initiale.** $y(0) = 1$ donne $C + 4 = 1$, donc $C = -3$. La solution cherchée est $x \mapsto 4 - 3\mathrm{e}^{-3x}$.
+
+  **Étape 3 : limite.** Quand $x$ tend vers $+\infty$, $-3x$ tend vers $-\infty$, donc $\mathrm{e}^{-3x}$ tend vers $0$.
+
+  **Conclusion.** La solution est $x \mapsto 4 - 3\mathrm{e}^{-3x}$, et sa limite en $+\infty$ est $4$ : elle se rapproche de la solution constante.
+
+  **3.** **Étape 1 : forme $y' = ay + b$.** $y' + 0{,}5y = 10 \iff y' = -0{,}5y + 10$, donc $a = -0{,}5$ et $b = 10$.
+
+  **Étape 2 : toutes les solutions.** La solution constante est $-\dfrac{10}{-0{,}5} = 20$. Les solutions sont $x \mapsto C\mathrm{e}^{-0{,}5x} + 20$, avec $C \in \R$.
+
+  **Étape 3 : condition initiale.** $y(0) = 0$ donne $C + 20 = 0$, donc $C = -20$.
+
+  **Conclusion.** La solution est $x \mapsto 20 - 20\mathrm{e}^{-0{,}5x}$. Comme $\mathrm{e}^{-0{,}5x}$ tend vers $0$ en $+\infty$, sa limite est $20$.
 
   **À retenir.** La solution constante de $y' = ay + b$ est $-\dfrac{b}{a}$. Quand $a < 0$, toutes les solutions tendent vers cette valeur en $+\infty$ : c’est un état d’équilibre (température de la pièce, vitesse limite…).
 ---

@@ -33,33 +33,89 @@ indices:
     Question 3 : $10$ tests de groupes, puis $10$ tests individuels pour chaque groupe positif. Question 5.b : la dérivée de $x \mapsto 0,98^x = \mathrm{e}^{x\ln 0,98}$ est $x \mapsto \ln(0,98)\,0,98^x$.
 
 correction: |
-  > **1. Démarche.** On passe par le contraire : le test est négatif quand les $10$ personnes sont saines, ce qui a la probabilité $0,98^{10}$ par indépendance.
+  > **1. Démarche.** On passe par le contraire : le test est négatif quand les $10$ personnes sont saines, ce qui a la probabilité $0{,}98^{10}$ par indépendance.
 
-  $q = 1 - 0,98^{10} \approx 1 - 0,817 = 0,183$.
+  **Étape 1 : événement contraire.** Le test du groupe est négatif si les $10$ personnes sont saines. Chacune est saine avec la probabilité $1 - 0{,}02 = 0{,}98$, et elles sont indépendantes : la probabilité que les $10$ soient saines est $0{,}98^{10}$.
+
+  **Conclusion.** $q = 1 - 0{,}98^{10} \approx 1 - 0{,}817 = 0{,}183$.
 
   > **2. Démarche.** Les $10$ groupes sont formés de personnes différentes, donc indépendants ; chacun est positif avec la probabilité $q$.
 
-  $Y$ compte les « succès » (groupe positif) dans $10$ épreuves de Bernoulli identiques et indépendantes de paramètre $q$ : $Y$ suit $\mathcal{B}(10\,;\,q)$, et $E(Y) = 10q \approx 1,83$.
+  **Étape 1 : épreuve.** On teste un groupe. Le succès est « le groupe est positif », de probabilité $q$.
+
+  **Étape 2 : répétition.** Les $10$ groupes sont formés de personnes différentes : ils sont indépendants. $Y$ compte les succès.
+
+  **Conclusion.** $Y$ suit la loi $\mathcal{B}(10\,;\,q)$, et $E(Y) = 10q \approx 1{,}83$.
 
   > **3. Démarche.** On compte les tests : un par groupe, puis dix par groupe positif. Linéarité de l’espérance.
 
-  $T = 10 + 10Y$, donc $E(T) = 10 + 10E(Y) = 10 + 100q \approx 28,3$. En moyenne, la méthode demande environ $28$ tests au lieu de $100$ : une économie de plus de $70$ %.
+  **Étape 1 : nombre de tests.** On fait $10$ tests de groupe. Puis, pour chacun des $Y$ groupes positifs, on fait $10$ tests individuels. Donc $T = 10 + 10Y$.
+
+  **Étape 2 : espérance.**
+
+  $$
+  \begin{aligned}
+  E(T) &= 10 + 10E(Y) \\
+  &= 10 + 10 \times 10q \\
+  &= 10 + 100q \\
+  &\approx 28{,}3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** En moyenne, la méthode demande environ $28$ tests au lieu de $100$ : c’est une économie de plus de $70$ %.
 
   > **4. Démarche.** On traduit « plus de $40$ tests » en un événement sur $Y$.
 
-  $T > 40 \iff 10 + 10Y > 40 \iff Y > 3 \iff Y \geq 4$. Donc $P(T > 40) = 1 - P(Y \leq 3) \approx 1 - 0,9072 = 0,0928$.
+  **Étape 1 : traduction.**
+
+  $$
+  \begin{aligned}
+  T > 40 &\iff 10 + 10Y > 40 \\
+  &\iff 10Y > 30 \\
+  &\iff Y > 3.
+  \end{aligned}
+  $$
+
+  **Étape 2 : probabilité.** Le contraire de « $Y > 3$ » est « $Y \leq 3$ » :
+
+  $$
+  \begin{aligned}
+  P(T > 40) &= 1 - P(Y \leq 3) \approx 1 - 0{,}9072 \\
+  &= 0{,}0928.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La méthode demande plus de $40$ tests dans environ $9$ % des cas.
 
   > **5.a. Démarche.** On divise le nombre moyen de tests par le nombre de personnes.
 
-  $\dfrac{E(T)}{100} = \dfrac{10 + 100q}{100} = \dfrac{1}{10} + q = \dfrac{1}{10} + 1 - 0,98^{10} = f(10)$.
+  $$
+  \begin{aligned}
+  \frac{E(T)}{100} &= \frac{10 + 100q}{100} \\
+  &= \frac{1}{10} + q \\
+  &= \frac{1}{10} + 1 - 0{,}98^{10}.
+  \end{aligned}
+  $$
 
-  > **5.b. Démarche.** On écrit $0,98^x = \mathrm{e}^{x\ln 0,98}$ et on dérive terme à terme.
+  **Conclusion.** C’est bien $f(10)$, qui vaut environ $0{,}283$ test par personne.
 
-  $g'(x) = -\dfrac{1}{x^2} - \ln(0,98)\,\mathrm{e}^{x\ln 0,98} = -\dfrac{1}{x^2} - \ln(0,98)\,0,98^x$. (Le premier terme est négatif, le second positif, car $\ln 0,98 < 0$ : il y a une compétition entre le gain des grands groupes et le risque qu’ils soient positifs.)
+  > **5.b. Démarche.** On écrit $0{,}98^x = \mathrm{e}^{x\ln 0{,}98}$ et on dérive terme à terme.
+
+  **Étape 1 : dérivée de $x \mapsto 0{,}98^x$.** On écrit $0{,}98^x = \mathrm{e}^{x\ln 0{,}98}$, de la forme $\mathrm{e}^u$ avec $u'(x) = \ln 0{,}98$. Sa dérivée est $\ln(0{,}98)\,\mathrm{e}^{x\ln 0{,}98} = \ln(0{,}98)\,0{,}98^x$.
+
+  **Étape 2 : dérivée de $g$.** La dérivée de $\dfrac{1}{x}$ est $-\dfrac{1}{x^2}$, et celle de la constante $1$ est $0$.
+
+  **Conclusion.** $g'(x) = -\dfrac{1}{x^2} - \ln(0{,}98)\,0{,}98^x$.
+
+  *Interprétation :* le premier terme est négatif, le second est positif car $\ln 0{,}98 < 0$. Agrandir les groupes fait gagner des tests, mais augmente le risque qu’un groupe soit positif.
 
   > **5.c. Démarche.** On compare les valeurs données : la plus petite donne le nombre moyen de tests minimal.
 
-  La plus petite valeur est $f(8) \approx 0,2742$ : on conseille des groupes de $8$ personnes. Il faut alors en moyenne $100 \times 0,2742 \approx 27,4$ tests pour $100$ personnes.
+  **Étape 1 : comparaison.** $f(8) \approx 0{,}2742$ est plus petit que $f(7) \approx 0{,}2747$ et que $f(9) \approx 0{,}2774$.
+
+  **Étape 2 : nombre moyen de tests.** $100 \times 0{,}2742 = 27{,}42$.
+
+  **Conclusion.** On conseille des groupes de $8$ personnes. Il faut alors en moyenne un peu plus de $27$ tests pour $100$ personnes.
 
   **À retenir.** Une loi binomiale peut compter des groupes plutôt que des individus : ici, chaque groupe est positif avec la probabilité $1 - (1 - p)^k$. Le nombre de tests est une fonction affine de cette variable, et son espérance se calcule par linéarité.
 ---

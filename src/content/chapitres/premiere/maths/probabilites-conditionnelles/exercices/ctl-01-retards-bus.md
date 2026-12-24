@@ -26,38 +26,84 @@ indices:
     Pour la question 6, passe par l’événement contraire : « aucun des deux n’est en retard ». Les choix étant indépendants, on multiplie les probabilités.
 
 correction: |
-  **1.** *Arbre pondéré.* Premier niveau : $B$ avec $0{,}55$ et $\overline{B}$ avec $1 - 0{,}55 = 0{,}45$. Deuxième niveau :
+  > **1. Démarche.** On traduit les pourcentages : « parmi ceux qui… » indique une probabilité conditionnelle, à placer au second niveau. On complète les branches manquantes par différence avec $1$.
 
-  - après $B$ : $R$ avec $0{,}20$ et $\overline{R}$ avec $0{,}80$ ;
-  - après $\overline{B}$ : $R$ avec $0{,}05$ et $\overline{R}$ avec $0{,}95$.
-
-  **2.** D'après la formule des probabilités composées :
+  $P(B) = 0{,}55$, $P_B(R) = 0{,}20$ et $P_{\overline{B}}(R) = 0{,}05$. Donc $P(\overline{B}) = 0{,}45$, $P_B(\overline{R}) = 0{,}80$ et $P_{\overline{B}}(\overline{R}) = 0{,}95$.
 
   $$
-  P(B \cap R) = P(B) \times P_B(R) = 0{,}55 \times 0{,}20 = 0{,}11.
+  \begin{array}{ccccc}
+   & & & \overset{0{,}20}{\nearrow} & R \\
+   & \overset{0{,}55}{\nearrow} & B & & \\
+   & & & \underset{0{,}80}{\searrow} & \overline{R} \\
+  \bullet & & & & \\
+   & & & \overset{0{,}05}{\nearrow} & R \\
+   & \underset{0{,}45}{\searrow} & \overline{B} & & \\
+   & & & \underset{0{,}95}{\searrow} & \overline{R}
+  \end{array}
   $$
 
-  **3.** Les événements $B$ et $\overline{B}$ forment une partition de l'univers. D'après la formule des probabilités totales,
+  > **2. Démarche.** « En bus **et** en retard » est l’intersection $B \cap R$ : on multiplie le long du chemin.
 
   $$
-  P(R) = P(B \cap R) + P(\overline{B} \cap R) = 0{,}11 + 0{,}45 \times 0{,}05 = 0{,}11 + 0{,}0225 = 0{,}1325.
+  \begin{aligned}
+  P(B \cap R) &= P(B) \times P_B(R) \\
+  &= 0{,}55 \times 0{,}20 \\
+  &= 0{,}11.
+  \end{aligned}
   $$
 
-  **4.** On cherche $P_R(B)$ :
+  **Conclusion.** $11\ \%$ des élèves viennent en bus et arrivent en retard.
+
+  > **3. Démarche.** Un élève en retard est venu en bus ou non : on additionne les deux chemins qui mènent à $R$.
+
+  $B$ et $\overline{B}$ forment une partition de l’univers. D’après la formule des probabilités totales :
 
   $$
-  P_R(B) = \frac{P(B \cap R)}{P(R)} = \frac{0{,}11}{0{,}1325} = \frac{1100}{1325} = \frac{44}{53} \approx 0{,}83.
+  \begin{aligned}
+  P(R) &= P(B \cap R) + P(\overline{B} \cap R) \\
+  &= 0{,}11 + 0{,}45 \times 0{,}05 \\
+  &= 0{,}11 + 0{,}0225 \\
+  &= 0{,}1325.
+  \end{aligned}
   $$
 
-  (On simplifie $\dfrac{1100}{1325}$ par $25$.) Parmi les élèves en retard, environ $83\ \%$ sont venus en bus.
-
-  **5.** On compare $P_B(R) = 0{,}20$ et $P(R) = 0{,}1325$. Ces deux valeurs sont différentes, donc $B$ et $R$ ne sont **pas** indépendants. (On peut aussi remarquer que $P(B) \times P(R) = 0{,}55 \times 0{,}1325 \approx 0{,}0729 \neq 0{,}11 = P(B \cap R)$.)
-
-  **6.** Les deux élèves sont choisis de manière indépendante. Soit $E$ l'événement « au moins un des deux est en retard ». Son contraire est « aucun des deux n'est en retard », de probabilité
+  > **4. Démarche.** On sait que l’élève est en retard : on cherche $P_R(B)$, avec la définition.
 
   $$
-  P(\overline{E}) = \left(1 - P(R)\right)^2 = 0{,}8675^2 = 0{,}75255625.
+  P_R(B) = \frac{P(B \cap R)}{P(R)} = \frac{0{,}11}{0{,}1325}.
   $$
 
-  Donc $P(E) = 1 - 0{,}75255625 = 0{,}24744375$, soit environ $0{,}25$.
+  On multiplie en haut et en bas par $10\,000$, puis on simplifie par $25$ :
+
+  $$
+  P_R(B) = \frac{1\,100}{1\,325} = \frac{44}{53} \approx 0{,}83.
+  $$
+
+  **Conclusion.** Si un élève est en retard, la probabilité qu’il soit venu en bus est $\dfrac{44}{53}$, soit environ $0{,}83$.
+
+  > **5. Démarche.** $B$ et $R$ sont indépendants si et seulement si $P(B \cap R) = P(B) \times P(R)$. On compare les deux nombres.
+
+  $P(B) \times P(R) = 0{,}55 \times 0{,}1325 \approx 0{,}073$, alors que $P(B \cap R) = 0{,}11$.
+
+  **Conclusion.** Les deux nombres sont différents : $B$ et $R$ ne sont **pas** indépendants. On le voit aussi en comparant $P_B(R) = 0{,}20$ et $P(R) = 0{,}1325$ : prendre le bus augmente le risque de retard.
+
+  > **6. Démarche.** « Au moins un » : on passe par l’événement contraire, « aucun des deux n’est en retard ».
+
+  **Étape 1 : un élève à l’heure.** $P(\overline{R}) = 1 - 0{,}1325 = 0{,}8675$.
+
+  **Étape 2 : les deux à l’heure.** Les choix sont indépendants, donc on multiplie :
+
+  $$
+  0{,}8675 \times 0{,}8675 = 0{,}8675^2 \approx 0{,}7526.
+  $$
+
+  **Étape 3 : événement contraire.**
+
+  $$
+  1 - 0{,}8675^2 \approx 1 - 0{,}7526 \approx 0{,}25.
+  $$
+
+  **Conclusion.** La probabilité qu’au moins un des deux élèves soit en retard est d’environ $0{,}25$.
+
+  **À retenir.** Le vocabulaire guide la méthode : « et » donne une intersection, « parmi » ou « sachant » donne une probabilité conditionnelle, « au moins un » donne l’événement contraire.
 ---

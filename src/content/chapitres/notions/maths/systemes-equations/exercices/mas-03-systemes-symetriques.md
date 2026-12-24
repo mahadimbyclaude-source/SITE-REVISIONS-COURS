@@ -38,49 +38,188 @@ indices:
 correction: |
   > **1. Démarche.** On développe les puissances de $x + y$ et on isole ce qu’on cherche.
 
-  $S^2 = x^2 + 2xy + y^2$, donc $x^2 + y^2 = S^2 - 2P$. Et $S^3 = x^3 + 3x^2y + 3xy^2 + y^3 = x^3 + y^3 + 3xy(x + y)$, donc $x^3 + y^3 = S^3 - 3PS$.
+  On note $S = x + y$ et $P = xy$.
+
+  **Étape 1 : somme des carrés.** On développe $S^2$, puis on isole $x^2 + y^2$ :
+
+  $$
+  \begin{aligned}
+  S^2 &= x^2 + 2xy + y^2 \\
+  &= x^2 + y^2 + 2P,
+  \end{aligned}
+  $$
+
+  donc $x^2 + y^2 = S^2 - 2P$.
+
+  **Étape 2 : somme des cubes.** On développe $S^3$ :
+
+  $$
+  \begin{aligned}
+  S^3 &= x^3 + 3x^2y + 3xy^2 + y^3 \\
+  &= x^3 + y^3 + 3xy(x + y) \\
+  &= x^3 + y^3 + 3PS,
+  \end{aligned}
+  $$
+
+  donc $x^3 + y^3 = S^3 - 3PS$.
 
   > **2. Démarche.** On calcule le carré de la somme et le carré de la différence.
 
-  $(x + y)^2 = 25 + 24 = 49$ et $(x - y)^2 = 25 - 24 = 1$. Donc $x + y = \pm 7$ et $x - y = \pm 1$, ce qui donne quatre systèmes linéaires :
+  **Étape 1 : somme et différence.** On utilise $x^2 + y^2 = 25$ et $2xy = 24$ :
 
-  - $x + y = 7$, $x - y = 1$ : $(4\,;\,3)$ ;
-  - $x + y = 7$, $x - y = -1$ : $(3\,;\,4)$ ;
-  - $x + y = -7$, $x - y = 1$ : $(-3\,;\,-4)$ ;
-  - $x + y = -7$, $x - y = -1$ : $(-4\,;\,-3)$.
+  $$
+  \begin{aligned}
+  (x + y)^2 &= x^2 + y^2 + 2xy \\
+  &= 25 + 24 \\
+  &= 49, \\
+  (x - y)^2 &= x^2 + y^2 - 2xy \\
+  &= 25 - 24 \\
+  &= 1.
+  \end{aligned}
+  $$
 
-  On vérifie que les quatre couples conviennent ($16 + 9 = 25$ et $4 \times 3 = 12$). Il y a quatre solutions.
+  Donc $x + y = 7$ ou $x + y = -7$, et $x - y = 1$ ou $x - y = -1$.
+
+  **Étape 2 : quatre systèmes.** En additionnant les deux équations, on trouve $2x$, puis $x$ et $y$ :
+
+  $$
+  \begin{cases} x + y = 7 \\ x - y = 1 \end{cases}
+  \iff
+  \begin{cases} x = 4 \\ y = 3 \end{cases}
+  $$
+
+  $$
+  \begin{cases} x + y = 7 \\ x - y = -1 \end{cases}
+  \iff
+  \begin{cases} x = 3 \\ y = 4 \end{cases}
+  $$
+
+  $$
+  \begin{cases} x + y = -7 \\ x - y = 1 \end{cases}
+  \iff
+  \begin{cases} x = -3 \\ y = -4 \end{cases}
+  $$
+
+  $$
+  \begin{cases} x + y = -7 \\ x - y = -1 \end{cases}
+  \iff
+  \begin{cases} x = -4 \\ y = -3 \end{cases}
+  $$
+
+  **Étape 3 : vérification.** Dans les quatre cas, $x^2 + y^2 = 16 + 9 = 25$ et $xy = 12$ : les quatre couples conviennent.
+
+  **Conclusion.** Le système a quatre solutions : $(4\,;\,3)$, $(3\,;\,4)$, $(-3\,;\,-4)$ et $(-4\,;\,-3)$.
 
   > **3. Démarche.** On traduit la seconde équation avec $S$ et $P$ grâce à la question 1.
 
-  $S = 5$ et $S^3 - 3PS = 35$, donc $125 - 15P = 35$ et $P = 6$. Alors $x$ et $y$ sont les solutions de $X^2 - 5X + 6 = 0$, c’est-à-dire $2$ et $3$. Les solutions sont $(2\,;\,3)$ et $(3\,;\,2)$.
+  **Étape 1 : valeur de $P$.** On a $S = 5$ et, d’après la question 1, $S^3 - 3PS = 35$ :
+
+  $$
+  \begin{aligned}
+  125 - 15P = 35 &\iff 15P = 90 \\
+  &\iff P = 6.
+  \end{aligned}
+  $$
+
+  **Étape 2 : retour à $x$ et $y$.** Deux nombres de somme $5$ et de produit $6$ sont les solutions de $X^2 - 5X + 6 = 0$. Le discriminant vaut $25 - 24 = 1$, donc les solutions sont $\dfrac{5 - 1}{2} = 2$ et $\dfrac{5 + 1}{2} = 3$.
+
+  **Conclusion.** Les solutions du système sont $(2\,;\,3)$ et $(3\,;\,2)$.
+
+  *Vérification :* $2 + 3 = 5$ et $2^3 + 3^3 = 8 + 27 = 35$.
 
   > **4. Démarche.** Avec $S$ et $P$, le système devient $S^2 - P = 7$ et $S + P = 5$ ; on le résout, puis on revient à $x$ et $y$.
 
-  Comme $x^2 + xy + y^2 = S^2 - P$, on a $P = 5 - S$ et $S^2 + S - 5 = 7$, soit $S^2 + S - 12 = 0$ : $S = 3$ ou $S = -4$.
+  **Étape 1 : système en $S$ et $P$.** On a $x^2 + xy + y^2 = S^2 - 2P + P = S^2 - P$. Le système devient
 
-  - Si $S = 3$, $P = 2$ : $X^2 - 3X + 2 = 0$ a pour solutions $1$ et $2$, d’où $(1\,;\,2)$ et $(2\,;\,1)$.
-  - Si $S = -4$, $P = 9$ : $X^2 + 4X + 9 = 0$ a pour discriminant $16 - 36 < 0$, donc pas de solution réelle.
+  $$
+  \begin{aligned}
+  & \begin{cases} S^2 - P = 7 \\ S + P = 5 \end{cases} \\
+  \iff\ & \begin{cases} P = 5 - S \\ S^2 - (5 - S) = 7 \end{cases} \\
+  \iff\ & \begin{cases} P = 5 - S \\ S^2 + S - 12 = 0 \end{cases}
+  \end{aligned}
+  $$
 
-  Vérification : $1 + 2 + 4 = 7$ et $1 + 2 + 2 = 5$. Les solutions sont $(1\,;\,2)$ et $(2\,;\,1)$.
+  **Étape 2 : valeurs de $S$.** Le discriminant de $S^2 + S - 12$ est $1 + 48 = 49$, donc $S = \dfrac{-1 + 7}{2} = 3$ ou $S = \dfrac{-1 - 7}{2} = -4$.
+
+  **Étape 3 : retour à $x$ et $y$.**
+
+  - Si $S = 3$, alors $P = 2$. L’équation $X^2 - 3X + 2 = 0$ a pour solutions $1$ et $2$ : on obtient $(1\,;\,2)$ et $(2\,;\,1)$.
+  - Si $S = -4$, alors $P = 9$. L’équation $X^2 + 4X + 9 = 0$ a pour discriminant $16 - 36 = -20 < 0$ : il n’y a pas de solution réelle.
+
+  **Conclusion.** Les solutions du système sont $(1\,;\,2)$ et $(2\,;\,1)$.
+
+  *Vérification :* $1 + 2 + 4 = 7$ et $1 + 2 + 2 = 5$.
 
   > **5. Démarche.** On développe en deux étapes.
 
   $(X - x)(X - y) = X^2 - (x + y)X + xy$, puis
 
   $$
-  (X - x)(X - y)(X - z) = X^3 - (x + y + z)X^2 + (xy + yz + zx)X - xyz.
+  \begin{aligned}
+  & (X - x)(X - y)(X - z) \\
+  =\ & X^3 - (x + y + z)X^2 + (xy + yz + zx)X - xyz.
+  \end{aligned}
   $$
 
   > **6. Démarche.** On compare les coefficients du développement de la question 5 avec ceux du système.
 
-  Si $(x\,;\,y\,;\,z)$ est solution, on remplace $x + y + z$, $xy + yz + zx$ et $xyz$ par $6$, $11$ et $6$ dans la question 5 : $(X - x)(X - y)(X - z) = X^3 - 6X^2 + 11X - 6$ pour tout réel $X$. Réciproquement, si cette égalité est vraie pour tout $X$, les deux polynômes ont les mêmes coefficients : $x + y + z = 6$, $xy + yz + zx = 11$ et $xyz = 6$.
+  **Étape 1 : sens direct.** Si $(x\,;\,y\,;\,z)$ est solution, on remplace dans le développement de la question 5 $x + y + z$ par $6$, $xy + yz + zx$ par $11$ et $xyz$ par $6$. Pour tout réel $X$ :
+
+  $$
+  (X - x)(X - y)(X - z) = X^3 - 6X^2 + 11X - 6.
+  $$
+
+  **Étape 2 : réciproque.** Si cette égalité est vraie pour tout réel $X$, les deux polynômes ont les mêmes coefficients. On compare avec le développement de la question 5 :
+
+  $$
+  \begin{cases} x + y + z = 6 \\ xy + yz + zx = 11 \\ xyz = 6 \end{cases}
+  $$
+
+  Donc $(x\,;\,y\,;\,z)$ est solution.
+
+  **Conclusion.** L’équivalence est démontrée.
 
   > **7. Démarche.** On développe le produit proposé, puis on applique la question 6.
 
-  $(X - 1)(X - 2) = X^2 - 3X + 2$, puis $(X^2 - 3X + 2)(X - 3) = X^3 - 6X^2 + 11X - 6$.
+  **Étape 1 : développement.**
 
-  Si $(x\,;\,y\,;\,z)$ est solution, $(X - x)(X - y)(X - z) = (X - 1)(X - 2)(X - 3)$ pour tout $X$. Avec $X = 1$, le membre de droite est nul, donc $(1 - x)(1 - y)(1 - z) = 0$ : l’un des trois nombres vaut $1$. De même avec $X = 2$ et $X = 3$ : l’un vaut $2$ et l’un vaut $3$. Comme il n’y a que trois nombres, $(x\,;\,y\,;\,z)$ est une permutation de $(1\,;\,2\,;\,3)$. Réciproquement, ces six triplets conviennent ($1 + 2 + 3 = 6$, $2 + 6 + 3 = 11$, $1 \times 2 \times 3 = 6$). Le système a $6$ solutions : $(1\,;\,2\,;\,3)$, $(1\,;\,3\,;\,2)$, $(2\,;\,1\,;\,3)$, $(2\,;\,3\,;\,1)$, $(3\,;\,1\,;\,2)$ et $(3\,;\,2\,;\,1)$.
+  $$
+  \begin{aligned}
+  & (X - 1)(X - 2)(X - 3) \\
+  =\ & (X^2 - 3X + 2)(X - 3) \\
+  =\ & X^3 - 3X^2 - 3X^2 + 9X + 2X - 6 \\
+  =\ & X^3 - 6X^2 + 11X - 6.
+  \end{aligned}
+  $$
+
+  **Étape 2 : si $(x\,;\,y\,;\,z)$ est solution.** D’après la question 6, pour tout réel $X$ :
+
+  $$
+  \begin{aligned}
+  & (X - x)(X - y)(X - z) \\
+  =\ & (X - 1)(X - 2)(X - 3).
+  \end{aligned}
+  $$
+
+  Pour $X = 1$, le membre de droite est nul, donc $(1 - x)(1 - y)(1 - z) = 0$ : l’un des trois nombres $x$, $y$, $z$ vaut $1$. De même, avec $X = 2$ et $X = 3$, l’un vaut $2$ et l’un vaut $3$. Comme il n’y a que trois nombres, $(x\,;\,y\,;\,z)$ est formé de $1$, $2$ et $3$, dans un certain ordre.
+
+  **Étape 3 : réciproque.** L’ordre ne change ni la somme, ni le produit, ni la somme des produits deux à deux :
+
+  $$
+  1 + 2 + 3 = 6,
+  $$
+
+  $$
+  2 + 6 + 3 = 11,
+  $$
+
+  $$
+  1 \times 2 \times 3 = 6.
+  $$
+
+  Tous ces triplets conviennent.
+
+  **Conclusion.** Le système a $6$ solutions : $(1\,;\,2\,;\,3)$, $(1\,;\,3\,;\,2)$, $(2\,;\,1\,;\,3)$, $(2\,;\,3\,;\,1)$, $(3\,;\,1\,;\,2)$ et $(3\,;\,2\,;\,1)$.
 
   **À retenir.** Pour un système symétrique, on change d’inconnues : avec la somme et le produit (et, pour trois inconnues, la somme des produits deux à deux), on se ramène à des équations polynomiales dont $x$, $y$, $z$ sont les racines.
 ---

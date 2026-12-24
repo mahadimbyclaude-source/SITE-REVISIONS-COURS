@@ -46,24 +46,45 @@ correction: |
 
   > **2.a. Démarche.** On étudie le signe de $g'(x)$ en comparant $\sqrt{1 + x}$ à $1$, puis on lit le minimum de $g$ dans le tableau de variations.
 
-  Pour $x > -1$ :
+  **Étape 1 : dérivée.** Pour $x > -1$ :
 
   $$
-  g'(x) = \frac{1}{2} - \frac{1}{2\sqrt{1 + x}} = \frac{\sqrt{1 + x} - 1}{2\sqrt{1 + x}}.
+  \begin{aligned}
+  g'(x) &= \frac{1}{2} - \frac{1}{2\sqrt{1 + x}} \\
+  &= \frac{\sqrt{1 + x} - 1}{2\sqrt{1 + x}}.
+  \end{aligned}
   $$
 
-  Le dénominateur est positif. La fonction racine carrée étant croissante, $\sqrt{1 + x} \geq 1 \iff 1 + x \geq 1 \iff x \geq 0$. Donc $g'(x) < 0$ sur $\interoo{-1}{0}$ et $g'(x) > 0$ sur $\interoo{0}{+\infty}$ : $g$ est décroissante puis croissante, et son minimum sur $\interoo{-1}{+\infty}$ est $g(0) = 1 + 0 - 1 = 0$. Enfin, $g(-1) = 1 - \dfrac{1}{2} - 0 = \dfrac{1}{2} \geq 0$.
+  **Étape 2 : signe.** Le dénominateur est strictement positif, donc $g'(x)$ a le signe de $\sqrt{1 + x} - 1$. Comme la fonction racine carrée est croissante :
 
-  Donc $g(x) \geq 0$, c’est-à-dire $\sqrt{1 + x} \leq 1 + \dfrac{x}{2}$, pour tout $x \geq -1$.
+  $$
+  \begin{aligned}
+  \sqrt{1 + x} \geq 1 &\iff 1 + x \geq 1 \\
+  &\iff x \geq 0.
+  \end{aligned}
+  $$
 
-  Graphiquement, la courbe de $f$ est **en dessous de sa tangente** $T$ en $0$.
+  Donc $g'(x) < 0$ sur $\interoo{-1}{0}$ et $g'(x) > 0$ sur $\interoo{0}{+\infty}$.
+
+  **Étape 3 : minimum.** Sur $\interoo{-1}{+\infty}$, $g$ est décroissante puis croissante : son minimum est
+
+  $$
+  g(0) = 1 + 0 - \sqrt{1} = 0.
+  $$
+
+  Il reste la valeur $x = -1$ : $g(-1) = 1 - \dfrac{1}{2} - 0 = \dfrac{1}{2} \geq 0$.
+
+  **Conclusion.** Pour tout $x \geq -1$, $g(x) \geq 0$, c’est-à-dire $\sqrt{1 + x} \leq 1 + \dfrac{x}{2}$. Graphiquement, la courbe de $f$ est **en dessous de sa tangente** $T$ en $0$.
 
   > **2.b. Démarche.** Deux nombres positifs sont rangés dans le même ordre que leurs carrés.
 
   Pour $x \geq -1$, $1 + \dfrac{x}{2} \geq \dfrac{1}{2} > 0$ et $\sqrt{1 + x} \geq 0$. Or
 
   $$
-  \left(1 + \frac{x}{2}\right)^2 = 1 + x + \frac{x^2}{4} \geq 1 + x = \left(\sqrt{1 + x}\right)^2.
+  \begin{aligned}
+  \left(1 + \frac{x}{2}\right)^2 &= 1 + x + \frac{x^2}{4} \geq 1 + x \\
+  &= \left(\sqrt{1 + x}\right)^2.
+  \end{aligned}
   $$
 
   Les deux nombres étant positifs, on en déduit $1 + \dfrac{x}{2} \geq \sqrt{1 + x}$.
@@ -71,19 +92,29 @@ correction: |
   > **3.a. Démarche.** On dérive terme à terme, puis on réduit au même dénominateur $4\sqrt{1 + x}$.
 
   $$
-  h'(x) = \frac{1}{2\sqrt{1 + x}} - \frac{1}{2} + \frac{x}{4} = \frac{2 - 2\sqrt{1 + x} + x\sqrt{1 + x}}{4\sqrt{1 + x}} = \frac{2 - (2 - x)\sqrt{1 + x}}{4\sqrt{1 + x}}.
+  \begin{aligned}
+  h'(x) &= \frac{1}{2\sqrt{1 + x}} - \frac{1}{2} + \frac{x}{4} \\
+  &= \frac{2 - 2\sqrt{1 + x} + x\sqrt{1 + x}}{4\sqrt{1 + x}} \\
+  &= \frac{2 - (2 - x)\sqrt{1 + x}}{4\sqrt{1 + x}}.
+  \end{aligned}
   $$
 
   > **3.b. Démarche.** Quand $2 - x$ est négatif, l’inégalité est évidente. Sinon, les deux membres sont positifs et on compare leurs carrés.
+
+  **Étape 1 : distinguer deux cas.**
 
   - Si $x \geq 2$ : $2 - x \leq 0$, donc $(2 - x)\sqrt{1 + x} \leq 0 \leq 2$.
   - Si $0 \leq x < 2$ : les deux membres sont positifs. On développe :
 
   $$
-  (2 - x)^2(1 + x) = (4 - 4x + x^2)(1 + x) = 4 + 4x - 4x - 4x^2 + x^2 + x^3 = 4 - 3x^2 + x^3.
+  \begin{aligned}
+  (2 - x)^2(1 + x) &= (4 - 4x + x^2)(1 + x) \\
+  &= 4 + 4x - 4x - 4x^2 + x^2 + x^3 \\
+  &= 4 - 3x^2 + x^3.
+  \end{aligned}
   $$
 
-  Donc $(2 - x)^2(1 + x) - 4 = x^3 - 3x^2 = x^2(x - 3)$, qui est négatif car $x^2 \geq 0$ et $x - 3 < 0$. Ainsi $\left((2 - x)\sqrt{1 + x}\right)^2 \leq 2^2$, et comme les deux nombres sont positifs, $(2 - x)\sqrt{1 + x} \leq 2$.
+  **Étape 2 : comparer les carrés.** On obtient $(2 - x)^2(1 + x) - 4 = x^3 - 3x^2 = x^2(x - 3)$, qui est négatif car $x^2 \geq 0$ et $x - 3 < 0$. Ainsi $\left((2 - x)\sqrt{1 + x}\right)^2 \leq 2^2$, et comme les deux nombres sont positifs, $(2 - x)\sqrt{1 + x} \leq 2$.
 
   > **3.c. Démarche.** Le numérateur de $h'(x)$ est positif d’après 3.b, et le dénominateur aussi.
 
@@ -101,7 +132,11 @@ correction: |
 
   $$
   1{,}0049875 \leq \sqrt{1{,}01} \leq 1{,}005
-  \qquad\text{puis}\qquad
+  $$
+
+  puis
+
+  $$
   10{,}049875 \leq \sqrt{101} \leq 10{,}05.
   $$
 

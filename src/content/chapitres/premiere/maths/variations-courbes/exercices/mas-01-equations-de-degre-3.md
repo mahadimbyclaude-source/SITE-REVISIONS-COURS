@@ -65,13 +65,26 @@ correction: |
 
   > **2. Démarche.** On regarde, sur chacun des trois intervalles de monotonie, si $k$ est atteint, en faisant attention aux valeurs $16$ et $-16$ atteintes aux bornes.
 
+  **Étape 1 : lire le tableau de variations selon la valeur de $k$.**
+
   - Si $-16 < k < 16$ : une solution sur chacun des intervalles $\interoo{-\infty}{-2}$, $\interoo{-2}{2}$ et $\interoo{2}{+\infty}$, soit **trois** solutions.
   - Si $k = 16$ : la solution $-2$, et une solution dans $\interoo{2}{+\infty}$ (où $f$ passe de $-16$ à des valeurs aussi grandes qu’on veut) : **deux** solutions. De même pour $k = -16$.
   - Si $k > 16$ ou $k < -16$ : **une** seule solution, sur $\interoo{2}{+\infty}$ ou sur $\interoo{-\infty}{-2}$.
 
   > **3. Démarche.** On factorise par $(x - 4)$ en identifiant les coefficients, puis on résout le trinôme restant.
 
-  $4^3 - 12 \times 4 - 16 = 64 - 48 - 16 = 0$. On cherche $a$, $b$, $c$ tels que $x^3 - 12x - 16 = (x - 4)(ax^2 + bx + c) = ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c$ pour tout $x$. On identifie les coefficients avec ceux de $x^3 + 0x^2 - 12x - 16$, ce qui donne un système :
+  **Étape 1 : $4$ est solution.** $4^3 - 12 \times 4 - 16 = 64 - 48 - 16 = 0$.
+
+  **Étape 2 : factorisation.** On cherche $a$, $b$, $c$ tels que, pour tout $x$ :
+
+  $$
+  \begin{aligned}
+  x^3 - 12x - 16 &= (x - 4)(ax^2 + bx + c) \\
+  &= ax^3 + (b - 4a)x^2 + (c - 4b)x - 4c.
+  \end{aligned}
+  $$
+
+  On identifie les coefficients avec ceux de $x^3 + 0x^2 - 12x - 16$, ce qui donne un système :
 
   $$
   \begin{cases} a = 1 \\ b - 4a = 0 \\ c - 4b = -12 \\ -4c = -16 \end{cases}
@@ -82,10 +95,15 @@ correction: |
   La dernière équation est compatible avec les autres : $a = 1$, $b = 4$, $c = 4$, d’où
 
   $$
-  x^3 - 12x - 16 = (x - 4)(x^2 + 4x + 4) = (x - 4)(x + 2)^2.
+  \begin{aligned}
+  x^3 - 12x - 16 &= (x - 4)(x^2 + 4x + 4) \\
+  &= (x - 4)(x + 2)^2.
+  \end{aligned}
   $$
 
-  Les solutions sont $4$ et $-2$ : deux solutions, ce qui est cohérent avec la question 2 pour $k = 16$. La solution $-2$ est celle où la courbe a une tangente horizontale.
+  **Étape 3 : solutions.** Un produit est nul si et seulement si l’un de ses facteurs est nul : $x = 4$ ou $x = -2$.
+
+  **Conclusion.** Il y a deux solutions, $4$ et $-2$, ce qui est cohérent avec la question 2 pour $k = 16$. La solution $-2$ est celle où la courbe a une tangente horizontale.
 
   > **4. Démarche.** Si $p \geq 0$, la dérivée de $g$ est positive : $g$ est strictement croissante, et prend toutes les valeurs.
 
@@ -105,20 +123,42 @@ correction: |
 
   > **5.c. Démarche.** Deux nombres positifs sont rangés dans le même ordre que leurs carrés ; on calcule ensuite $s^6$ en fonction de $p$.
 
-  $|q|$ et $2s^3$ sont positifs, donc $|q| < 2s^3 \iff q^2 < 4s^6$. Or $s^6 = \left(s^2\right)^3 = \left(-\dfrac{p}{3}\right)^3 = -\dfrac{p^3}{27}$. Donc
+  **Étape 1 : passer aux carrés.** $|q|$ et $2s^3$ sont positifs, donc ils sont rangés dans le même ordre que leurs carrés :
 
   $$
-  |q| < 2s^3 \iff q^2 < -\frac{4p^3}{27} \iff 27q^2 + 4p^3 < 0.
+  |q| < 2s^3 \iff q^2 < 4s^6.
+  $$
+
+  **Étape 2 : exprimer $s^6$.** On sait que $s^2 = -\dfrac{p}{3}$, donc
+
+  $$
+  \begin{aligned}
+  s^6 &= \left(s^2\right)^3 \\
+  &= \left(-\frac{p}{3}\right)^3 \\
+  &= -\frac{p^3}{27}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : conclure.** On remplace, puis on multiplie par $27 > 0$ :
+
+  $$
+  \begin{aligned}
+  |q| < 2s^3 &\iff q^2 < -\frac{4p^3}{27} \\
+  &\iff 27q^2 < -4p^3 \\
+  &\iff 27q^2 + 4p^3 < 0.
+  \end{aligned}
   $$
 
   > **6. Démarche.** On regroupe les deux cas : si $p \geq 0$, il y a une seule solution et $4p^3 + 27q^2 \geq 0$ ; si $p < 0$, on applique 5.b et 5.c.
+
+  **Étape 1 : distinguer selon le signe de $p$.**
 
   - Si $p \geq 0$ : $4p^3 + 27q^2 \geq 0$, et $(E)$ a une seule solution.
   - Si $p < 0$ : $(E)$ a trois solutions si et seulement si $4p^3 + 27q^2 < 0$.
 
   Dans tous les cas, $(E)$ a trois solutions si et seulement si $4p^3 + 27q^2 < 0$. (De même, on voit qu’elle en a deux si $4p^3 + 27q^2 = 0$ avec $p \neq 0$, et une si $4p^3 + 27q^2 > 0$.)
 
-  Partie A : l’équation $x^3 - 12x - k = 0$ correspond à $p = -12$ et $q = -k$. La condition $4 \times (-1728) + 27k^2 < 0$ s’écrit $k^2 < 256$, soit $-16 < k < 16$ : on retrouve la question 2.
+  **Étape 2 : retour à la partie A.** Partie A : l’équation $x^3 - 12x - k = 0$ correspond à $p = -12$ et $q = -k$. La condition $4 \times (-1728) + 27k^2 < 0$ s’écrit $k^2 < 256$, soit $-16 < k < 16$ : on retrouve la question 2.
 
   > **7.a. Démarche.** On calcule $4p^3 + 27q^2$, puis on factorise grâce à une racine évidente.
 

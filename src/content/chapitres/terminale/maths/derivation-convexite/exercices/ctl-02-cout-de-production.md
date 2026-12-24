@@ -32,25 +32,82 @@ indices:
     Question 4 : $B'(x) = 39 - C'(x)$. Pour la question 5, compare le coefficient directeur de la tangente et celui de la droite d’équation $y = 39x$, qui représente la recette.
 
 correction: |
-  **1.** $C'(x) = 3x^2 - 24x + 60$. Et $3(x - 4)^2 + 12 = 3(x^2 - 8x + 16) + 12 = 3x^2 - 24x + 60$ : c’est bien $C'(x)$.
+  > **1. Démarche.** On dérive, on développe la forme donnée pour vérifier l’égalité, puis on utilise le fait qu’un carré est positif.
 
-  Comme $(x - 4)^2 \geq 0$, on a $C'(x) \geq 12 > 0$ : $C$ est **strictement croissante** sur $\interff{0}{10}$. Produire plus coûte toujours plus.
+  **Étape 1 : dérivée.** $C'(x) = 3x^2 - 24x + 60$.
 
-  **2.** $C''(x) = 6x - 24 = 6(x - 4)$, négatif sur $\interff{0}{4}$ et positif sur $\interff{4}{10}$. Donc $C$ est **concave** sur $\interff{0}{4}$ et **convexe** sur $\interff{4}{10}$.
+  **Étape 2 : vérification.**
 
-  $C''$ s’annule en changeant de signe en $4$, et $C(4) = 64 - 192 + 240 = 112$ : la courbe de $C$ admet le point d’inflexion $(4\,;\,112)$.
+  $$
+  \begin{aligned}
+  3(x - 4)^2 + 12 &= 3(x^2 - 8x + 16) + 12 \\
+  &= 3x^2 - 24x + 48 + 12 \\
+  &= 3x^2 - 24x + 60 \\
+  &= C'(x).
+  \end{aligned}
+  $$
 
-  **3.** $C'(x) = 3(x - 4)^2 + 12 \geq 12$, avec égalité pour $x = 4$. Le coût marginal est minimal pour une production de $400$ objets, et vaut alors $12$ milliers d’euros par centaine, soit $120$ euros par objet.
+  **Étape 3 : signe.** $(x - 4)^2 \geq 0$, donc $C'(x) \geq 12 > 0$.
 
-  Sur $\interff{0}{4}$, $C$ est concave : le coût marginal **diminue**, chaque centaine supplémentaire coûte moins cher que la précédente. Sur $\interff{4}{10}$, $C$ est convexe : le coût marginal **augmente**, chaque centaine supplémentaire coûte de plus en plus cher. Le point d’inflexion marque ce changement.
+  **Conclusion.** $C$ est strictement croissante sur $\interff{0}{10}$ : produire plus coûte toujours plus cher.
 
-  **4.a.** $B'(x) = 39 - C'(x) = 39 - 3x^2 + 24x - 60 = -3x^2 + 24x - 21 = -3(x^2 - 8x + 7)$. Or $(x - 1)(x - 7) = x^2 - 8x + 7$, donc $B'(x) = -3(x - 1)(x - 7)$.
+  > **2. Démarche.** On dérive $C'$, on étudie le signe de $C''$, puis on cherche où il change.
 
-  **4.b.** $B'(x)$ est un polynôme du second degré de coefficient dominant $-3 < 0$, positif entre ses racines $1$ et $7$. On calcule $B(x) = -x^3 + 12x^2 - 21x$, puis :
+  **Étape 1 : dérivée seconde.** $C''(x) = 6x - 24 = 6(x - 4)$.
 
-  - $B(0) = 0$ et $B(1) = -1 + 12 - 21 = -10$ ;
-  - $B(7) = -343 + 588 - 147 = 98$ ;
-  - $B(10) = -1\,000 + 1\,200 - 210 = -10$.
+  **Étape 2 : convexité.** $C''(x)$ est négatif si $x < 4$ et positif si $x > 4$. Donc $C$ est **concave** sur $\interff{0}{4}$ et **convexe** sur $\interff{4}{10}$.
+
+  **Étape 3 : point d’inflexion.** $C''$ change de signe en $4$, et $C(4) = 64 - 12 \times 16 + 240 = 64 - 192 + 240 = 112$.
+
+  **Conclusion.** La courbe de $C$ admet le point d’inflexion $(4\,;\,112)$.
+
+  > **3. Démarche.** La forme $3(x - 4)^2 + 12$ donne directement le minimum de $C'$. Pour l’interprétation, on relie convexité et variations de $C'$.
+
+  **Étape 1 : minimum.** $C'(x) \geq 12$, avec égalité seulement si $(x - 4)^2 = 0$, c’est-à-dire $x = 4$.
+
+  **Étape 2 : unités.** $x = 4$ correspond à $400$ objets. Le coût marginal vaut $12$ milliers d’euros par centaine d’objets, soit $\dfrac{12\,000}{100} = 120$ euros par objet.
+
+  **Étape 3 : interprétation.**
+
+  - Sur $\interff{0}{4}$, $C$ est concave, donc $C'$ diminue : chaque centaine supplémentaire coûte **moins** cher que la précédente.
+  - Sur $\interff{4}{10}$, $C$ est convexe, donc $C'$ augmente : chaque centaine supplémentaire coûte **plus** cher que la précédente.
+
+  **Conclusion.** Le coût marginal est minimal pour $400$ objets, et vaut alors $12$ milliers d’euros par centaine. Le point d’inflexion marque ce changement de tendance.
+
+  > **4.a. Démarche.** On dérive $B(x) = 39x - C(x)$, puis on développe la forme demandée pour comparer.
+
+  **Étape 1 : dérivée.**
+
+  $$
+  \begin{aligned}
+  B'(x) &= 39 - C'(x) \\
+  &= 39 - 3x^2 + 24x - 60 \\
+  &= -3x^2 + 24x - 21 \\
+  &= -3(x^2 - 8x + 7).
+  \end{aligned}
+  $$
+
+  **Étape 2 : factorisation.** $(x - 1)(x - 7) = x^2 - 7x - x + 7 = x^2 - 8x + 7$.
+
+  **Conclusion.** $B'(x) = -3(x - 1)(x - 7)$.
+
+  > **4.b. Démarche.** On étudie le signe de ce trinôme, puis on calcule les valeurs de $B$ aux bornes et aux extremums.
+
+  **Étape 1 : signe.** Les racines sont $1$ et $7$. Le coefficient dominant $-3$ est négatif : $B'(x)$ est positif **entre** les racines.
+
+  **Étape 2 : valeurs.** $B(x) = 39x - x^3 + 12x^2 - 60x = -x^3 + 12x^2 - 21x$. Donc :
+
+  $$
+  \begin{aligned}
+  B(0) &= 0 \\
+  B(1) &= -1 + 12 - 21 \\
+  &= -10 \\
+  B(7) &= -343 + 588 - 147 \\
+  &= 98 \\
+  B(10) &= -1\,000 + 1\,200 - 210 \\
+  &= -10
+  \end{aligned}
+  $$
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -66,7 +123,15 @@ correction: |
   \end{array}
   $$
 
-  Le bénéfice est maximal pour une production de $700$ objets, et vaut alors $98$ milliers d’euros, soit $98\,000$ euros.
+  **Conclusion.** Le bénéfice est maximal pour une production de $700$ objets par jour. Il vaut alors $98$ milliers d’euros, soit $98\,000$ euros.
 
-  **5.** $C'(7) = 3 \times 3^2 + 12 = 39$. La tangente à la courbe de $C$ au point d’abscisse $7$ a pour coefficient directeur $39$ : elle est **parallèle** à la droite d’équation $y = 39x$, qui représente la recette. C’est en ce point que l’écart entre la droite de recette et la courbe de coût, c’est-à-dire le bénéfice, est le plus grand.
+  > **5. Démarche.** On calcule $C'(7)$, puis on compare deux coefficients directeurs : celui de la tangente et celui de la droite de recette $y = 39x$.
+
+  **Étape 1 : calcul.** $C'(7) = 3(7 - 4)^2 + 12 = 3 \times 9 + 12 = 39$.
+
+  **Étape 2 : interprétation.** La tangente à la courbe de $C$ au point d’abscisse $7$ a pour coefficient directeur $39$, comme la droite d’équation $y = 39x$ qui représente la recette. Ces deux droites sont parallèles.
+
+  **Conclusion.** Au point où le bénéfice est maximal, la tangente à la courbe de coût est parallèle à la droite de recette. C’est là que l’écart entre recette et coût, c’est-à-dire le bénéfice, est le plus grand.
+
+  **À retenir.** Au bénéfice maximal, le coût marginal est égal au prix de vente : fabriquer une unité de plus coûterait plus cher que ce qu’elle rapporte.
 ---

@@ -17,11 +17,56 @@ indices:
     Plus précis : sur $\interff{0}{\pi}$, le sinus est positif. Sur $\interff{-\dfrac{\pi}{2}}{\dfrac{\pi}{2}}$, le cosinus est positif.
 
 correction: |
-  Pour tout réel $x$, $\cos^2 x + \sin^2 x = 1$. On en déduit la valeur au carré, puis on choisit le signe avec l'intervalle donné.
+  > **1. Démarche.** La relation $\cos^2 x + \sin^2 x = 1$ donne $\sin^2 x$. Il y a alors deux valeurs possibles, opposées : c’est l’intervalle qui permet de choisir le signe.
 
-  **1.** $\sin^2 x = 1 - \cos^2 x = 1 - \dfrac{9}{25} = \dfrac{16}{25}$. Sur $\interff{0}{\pi}$, $\sin x \geq 0$, donc $\sin x = \dfrac{4}{5}$.
+  **Étape 1 : carré du sinus.**
 
-  **2.** $\sin^2 x = 1 - \dfrac{25}{169} = \dfrac{144}{169}$. Sur $\interff{\dfrac{\pi}{2}}{\pi} \subset \interff{0}{\pi}$, $\sin x \geq 0$, donc $\sin x = \dfrac{12}{13}$.
+  $$
+  \begin{aligned}
+  \sin^2 x &= 1 - \cos^2 x \\
+  &= 1 - \left(\frac{3}{5}\right)^2 \\
+  &= \frac{25}{25} - \frac{9}{25} \\
+  &= \frac{16}{25}.
+  \end{aligned}
+  $$
 
-  **3.** $\cos^2 x = 1 - \sin^2 x = 1 - \dfrac{1}{9} = \dfrac{8}{9}$. Sur $\interff{-\dfrac{\pi}{2}}{0}$, $\cos x \geq 0$, donc $\cos x = \dfrac{\sqrt{8}}{3} = \dfrac{2\sqrt{2}}{3}$.
+  Donc $\sin x = \dfrac{4}{5}$ ou $\sin x = -\dfrac{4}{5}$.
+
+  **Étape 2 : signe.** Pour $x \in \interff{0}{\pi}$, le point est dans la moitié supérieure du cercle : $\sin x \geq 0$.
+
+  **Conclusion.** $\sin x = \dfrac{4}{5}$.
+
+  > **2. Démarche.** Même méthode. Attention au carré d’un nombre négatif : $\left(-\dfrac{5}{13}\right)^2 = +\dfrac{25}{169}$.
+
+  **Étape 1 : carré du sinus.**
+
+  $$
+  \begin{aligned}
+  \sin^2 x &= 1 - \left(-\frac{5}{13}\right)^2 \\
+  &= \frac{169}{169} - \frac{25}{169} \\
+  &= \frac{144}{169}.
+  \end{aligned}
+  $$
+
+  Donc $\sin x = \dfrac{12}{13}$ ou $\sin x = -\dfrac{12}{13}$.
+
+  **Étape 2 : signe.** L’intervalle $\interff{\dfrac{\pi}{2}}{\pi}$ correspond au quart en haut à gauche : $\sin x \geq 0$.
+
+  **Conclusion.** $\sin x = \dfrac{12}{13}$.
+
+  > **3. Démarche.** Cette fois, on connaît le sinus et on cherche le cosinus : $\cos^2 x = 1 - \sin^2 x$.
+
+  **Étape 1 : carré du cosinus.**
+
+  $$
+  \cos^2 x = 1 - \left(-\frac{1}{3}\right)^2 = \frac{9}{9} - \frac{1}{9} = \frac{8}{9}.
+  $$
+
+  Donc $\cos x = \dfrac{\sqrt{8}}{3}$ ou $\cos x = -\dfrac{\sqrt{8}}{3}$, avec $\sqrt{8} = \sqrt{4 \times 2} = 2\sqrt{2}$.
+
+  **Étape 2 : signe.** L’intervalle $\interff{-\dfrac{\pi}{2}}{0}$ correspond au quart en bas à droite : $\cos x \geq 0$.
+
+  **Conclusion.** $\cos x = \dfrac{2\sqrt{2}}{3}$.
+
+  **À retenir.** L’étape que l’on oublie le plus souvent est la justification du signe. Sans l’intervalle, il serait impossible de choisir entre les deux valeurs.
 ---

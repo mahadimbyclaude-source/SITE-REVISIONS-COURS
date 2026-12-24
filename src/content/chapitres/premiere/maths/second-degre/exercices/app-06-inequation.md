@@ -15,15 +15,28 @@ indices:
   - |
     Un trinôme est du signe de $a$, sauf entre ses racines. Pour la 1, $a = -1 < 0$ : le trinôme est donc positif **entre** les racines.
 correction: |
-  **1.** $a = -1$, $b = 1$, $c = 6$. $\Delta = 1 + 24 = 25 > 0$ et $\sqrt{25} = 5$ :
+  > **1. Démarche.** Pour résoudre une inéquation du second degré, on ne « résout » pas directement : on étudie le **signe** du trinôme. On cherche ses racines, on dresse le tableau de signes, puis on lit les valeurs de $x$ qui conviennent.
+
+  **Étape 1 : racines.** Pour $-x^2 + x + 6$, $a = -1$, $b = 1$ et $c = 6$ :
 
   $$
-  x_1 = \frac{-1 - 5}{-2} = 3
-  \qquad\text{et}\qquad
-  x_2 = \frac{-1 + 5}{-2} = -2.
+  \begin{aligned}
+  \Delta &= 1^2 - 4 \times (-1) \times 6 \\
+  &= 1 + 24 \\
+  &= 25 > 0
+  \end{aligned}
   $$
 
-  Comme $a < 0$, le trinôme est négatif à l’extérieur des racines et positif entre elles :
+  et $\sqrt{\Delta} = 5$. Les deux racines sont
+
+  $$
+  \begin{aligned}
+  x_1 &= \frac{-1 - 5}{2 \times (-1)} = \frac{-6}{-2} = 3 \\
+  x_2 &= \frac{-1 + 5}{2 \times (-1)} = \frac{4}{-2} = -2
+  \end{aligned}
+  $$
+
+  **Étape 2 : tableau de signes.** Un trinôme est du signe de $a$ à l’extérieur de ses racines, et du signe contraire entre elles. Ici $a = -1 < 0$ : le trinôme est négatif à l’extérieur de $-2$ et $3$, et positif entre ces deux nombres.
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -35,9 +48,27 @@ correction: |
   \end{array}
   $$
 
-  On cherche où il est positif ou nul : $S = \interff{-2}{3}$ (crochets fermés car l’inégalité est large).
+  **Étape 3 : lecture.** On cherche les réels $x$ pour lesquels le trinôme est **positif ou nul** : ce sont ceux de l’intervalle allant de $-2$ à $3$. L’inégalité est large ($\geq$), donc les racines conviennent et les crochets sont fermés.
 
-  **2.** $\Delta = 9 - 40 = -31 < 0$ : le trinôme n’a pas de racine et garde le signe de $a = 2 > 0$.
+  **Conclusion.** $S = \interff{-2}{3}$.
 
-  Il est donc strictement positif pour tout réel $x$ : $S = \R$.
+  *Vérification avec une valeur :* pour $x = 0$, on trouve $6 \geq 0$, et $0$ est bien dans l’intervalle.
+
+  > **2. Démarche.** Même méthode : on commence par le discriminant.
+
+  Pour $2x^2 - 3x + 5$, $a = 2$, $b = -3$ et $c = 5$ :
+
+  $$
+  \begin{aligned}
+  \Delta &= (-3)^2 - 4 \times 2 \times 5 \\
+  &= 9 - 40 \\
+  &= -31 < 0.
+  \end{aligned}
+  $$
+
+  Le trinôme n’a pas de racine : il ne s’annule jamais et garde toujours le même signe, celui de $a$. Comme $a = 2 > 0$, il est strictement positif pour tout réel $x$.
+
+  **Conclusion.** L’inégalité $2x^2 - 3x + 5 > 0$ est toujours vraie : $S = \R$.
+
+  **À retenir.** « Du signe de $a$ à l’extérieur des racines » : cette phrase suffit pour remplir le tableau. On choisit ensuite les crochets : fermés avec $\leq$ ou $\geq$, ouverts avec $<$ ou $>$.
 ---

@@ -37,37 +37,109 @@ indices:
 correction: |
   > **1. Démarche.** On calcule $f(-x)$ pour un réel quelconque.
 
-  Soit $x \in \R$ : $f(-x) = \dfrac{-4x}{(-x)^2 + 1} = -\dfrac{4x}{x^2 + 1} = -f(x)$. Donc $f$ est impaire.
+  Soit $x$ un réel quelconque :
+
+  $$
+  \begin{aligned}
+  f(-x) &= \frac{4 \times (-x)}{(-x)^2 + 1} \\
+  &= -\frac{4x}{x^2 + 1} \\
+  &= -f(x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\forall x \in \R,\ f(-x) = -f(x)$ : $f$ est impaire.
 
   > **2. Démarche.** On met au même dénominateur, on reconnaît une identité remarquable, puis on étudie le signe.
 
-  Soit $x \in \R$ : $2 - f(x) = \dfrac{2x^2 + 2 - 4x}{x^2 + 1} = \dfrac{2(x^2 - 2x + 1)}{x^2 + 1} = \dfrac{2(x - 1)^2}{x^2 + 1}$. Le numérateur est positif et le dénominateur strictement positif, donc $2 - f(x) \geq 0$, soit $f(x) \leq 2$.
+  **Étape 1 : calcul de $2 - f(x)$.** Soit $x$ un réel quelconque. On met au même dénominateur :
+
+  $$
+  \begin{aligned}
+  2 - f(x) &= \frac{2(x^2 + 1) - 4x}{x^2 + 1} \\
+  &= \frac{2x^2 - 4x + 2}{x^2 + 1} \\
+  &= \frac{2(x^2 - 2x + 1)}{x^2 + 1} \\
+  &= \frac{2(x - 1)^2}{x^2 + 1}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : signe.** Le numérateur est positif, et le dénominateur est strictement positif. Donc $2 - f(x) \geq 0$.
+
+  **Conclusion.** $\forall x \in \R,\ f(x) \leq 2$.
 
   > **3. Démarche.** On applique la question 2 au réel $-x$, puis l’imparité.
 
-  Soit $x \in \R$ : d’après la question 2 appliquée à $-x$, $f(-x) \leq 2$. Or $f(-x) = -f(x)$, donc $-f(x) \leq 2$, c’est-à-dire $f(x) \geq -2$. La fonction $f$ est minorée par $-2$ et majorée par $2$ : elle est bornée.
+  **Étape 1 : appliquer la question 2 à $-x$.** Soit $x$ un réel quelconque. $-x$ est aussi un réel, donc $f(-x) \leq 2$.
+
+  **Étape 2 : utiliser l’imparité.** $f(-x) = -f(x)$, donc $-f(x) \leq 2$. On multiplie par $-1$, ce qui change le sens : $f(x) \geq -2$.
+
+  **Conclusion.** $\forall x \in \R,\ -2 \leq f(x) \leq 2$ : la fonction $f$ est bornée.
 
   > **4. Démarche.** L’égalité de la question 2 s’annule pour $x = 1$.
 
-  $f(1) = \dfrac{4}{2} = 2$, donc $\exists x \in \R,\ f(x) = 2$. Si $M < 2$, alors $f(1) = 2 > M$, donc $M$ n’est pas un majorant. Avec des quantificateurs : $\forall M < 2,\ \exists x \in \R,\ f(x) > M$. Le réel $2$ est donc le plus petit des majorants de $f$ : c’est son maximum.
+  **Étape 1 : la valeur $2$ est atteinte.** D’après la question 2, $2 - f(x) = 0$ quand $x = 1$. En effet, $f(1) = \dfrac{4}{1 + 1} = 2$. Donc $\exists x \in \R,\ f(x) = 2$.
+
+  **Étape 2 : aucun $M < 2$ n’est un majorant.** Soit $M$ un réel tel que $M < 2$. Alors $f(1) = 2 > M$ : $M$ ne majore pas $f$.
+
+  **Conclusion.** Cette phrase s’écrit $\forall M < 2,\ \exists x \in \R,\ f(x) > M$.
+
+  *Remarque :* $2$ est le maximum de $f$, et le plus petit de ses majorants.
 
   > **5. Démarche.** On fait apparaître le début d’un carré.
 
-  $g(x) = x^2 - 2x = (x - 1)^2 - 1 \geq -1$ pour tout réel $x$ : $g$ est minorée par $-1$ (c’est son minimum, atteint en $1$).
+  **Étape 1 : forme canonique.**
+
+  $$
+  g(x) = x^2 - 2x = (x - 1)^2 - 1.
+  $$
+
+  **Étape 2 : minorant.** Pour tout réel $x$, $(x - 1)^2 \geq 0$, donc $g(x) \geq -1$.
+
+  **Conclusion.** $g$ est minorée sur $\R$ par $-1$. C’est même son minimum, atteint en $1$.
 
   > **6. Démarche.** On nie « $\exists M \in \R,\ \forall x \in \R,\ g(x) \leq M$ ».
 
-  $\forall M \in \R,\ \exists x \in \R,\ g(x) > M$.
+  **Étape 1 : « $g$ est majorée ».** $\exists M \in \R,\ \forall x \in \R,\ g(x) \leq M$.
+
+  **Étape 2 : négation.** On échange les deux quantificateurs, et $\leq$ devient $>$.
+
+  **Conclusion.** $\forall M \in \R,\ \exists x \in \R,\ g(x) > M$.
 
   > **7. Démarche.** On fixe $M$ quelconque et on vérifie que le réel proposé convient.
 
-  On a $x = |M| + 3 \geq 3$, donc $x - 2 \geq 1$ et $g(x) = x(x - 2) \geq x \times 1 = x$. Ainsi $g(x) \geq |M| + 3 > |M| \geq M$. Pour tout réel $M$, on a trouvé un réel $x$ tel que $g(x) > M$ : $g$ n’est pas majorée.
+  **Étape 1 : $g(x) \geq x$.** $|M| \geq 0$, donc $x = |M| + 3 \geq 3$ et $x - 2 \geq 1$. On multiplie cette inégalité par $x > 0$ :
+
+  $$
+  g(x) = x(x - 2) \geq x \times 1 = x.
+  $$
+
+  **Étape 2 : $g(x) > M$.**
+
+  $$
+  g(x) \geq x = |M| + 3 > |M| \geq M.
+  $$
+
+  **Conclusion.** Pour tout réel $M$, on a trouvé un réel $x$ tel que $g(x) > M$ : $g$ n’est pas majorée sur $\R$.
 
   > **8. Démarche.** On additionne les minorants ; pour la non-majoration, on utilise $f \geq -2$ et la question 7.
 
-  Soit $x \in \R$ : $h(x) = f(x) + g(x) \geq -2 + (-1) = -3$, donc $h$ est minorée par $-3$.
+  **Étape 1 : $h$ est minorée.** Soit $x$ un réel quelconque. D’après les questions 3 et 5, $f(x) \geq -2$ et $g(x) \geq -1$. On additionne :
 
-  Soit $M \in \R$. D’après la question 7 appliquée au réel $M + 2$, il existe $x$ tel que $g(x) > M + 2$. Alors $h(x) = f(x) + g(x) \geq -2 + g(x) > M$. Donc $\forall M \in \R,\ \exists x \in \R,\ h(x) > M$ : $h$ n’est pas majorée.
+  $$
+  h(x) = f(x) + g(x) \geq -3.
+  $$
+
+  $h$ est minorée par $-3$.
+
+  **Étape 2 : $h$ n’est pas majorée.** Soit $M$ un réel quelconque. On applique la question 7 au réel $M + 2$ : il existe un réel $x$ tel que $g(x) > M + 2$. Or $f(x) \geq -2$, donc :
+
+  $$
+  \begin{aligned}
+  h(x) &= f(x) + g(x) > -2 + M + 2 \\
+  &= M.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $h$ est minorée par $-3$, mais elle n’est pas majorée.
 
   **À retenir.** Pour montrer qu’une fonction n’est pas majorée, on prend un réel $M$ quelconque et on construit un $x$ qui dépend de $M$. Une propriété déjà démontrée « pour tout $M$ » peut être appliquée à $M + 2$.
 ---

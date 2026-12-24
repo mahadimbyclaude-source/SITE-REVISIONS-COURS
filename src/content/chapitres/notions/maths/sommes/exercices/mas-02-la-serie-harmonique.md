@@ -57,7 +57,10 @@ correction: |
   Pour $m = 0$ : $H_1 = 1$. Pour $m \geq 1$ :
 
   $$
-  H_{2^m} - H_1 = \sum_{i=0}^{m-1} \left(H_{2^{i+1}} - H_{2^i}\right) \geq \sum_{i=0}^{m-1} \frac{1}{2} = \frac{m}{2},
+  \begin{aligned}
+  H_{2^m} - H_1 &= \sum_{i=0}^{m-1} \left(H_{2^{i+1}} - H_{2^i}\right) \geq \sum_{i=0}^{m-1} \frac{1}{2} \\
+  &= \frac{m}{2},
+  \end{aligned}
   $$
 
   car chaque différence est de la forme $H_{2n} - H_n$ avec $n = 2^i$. Donc $H_{2^m} \geq 1 + \dfrac{m}{2}$.
@@ -68,9 +71,33 @@ correction: |
 
   > **5. Démarche.** On applique l’inégalité admise avec $x = \dfrac{1}{k}$, puis avec $x = -\dfrac{1}{k + 1}$, qui est bien strictement supérieur à $-1$.
 
-  Avec $x = \dfrac{1}{k}$ : $\ln(k + 1) - \ln(k) = \ln\left(1 + \dfrac{1}{k}\right) \leq \dfrac{1}{k}$.
+  **Étape 1 : inégalité de droite.** On prend $x = \dfrac{1}{k}$ dans $\ln(1 + x) \leq x$ :
 
-  Avec $x = -\dfrac{1}{k + 1}$ : $\ln(k) - \ln(k + 1) = \ln\left(\dfrac{k}{k + 1}\right) = \ln\left(1 - \dfrac{1}{k + 1}\right) \leq -\dfrac{1}{k + 1}$, donc $\ln(k + 1) - \ln(k) \geq \dfrac{1}{k + 1}$.
+  $$
+  \begin{aligned}
+  \ln(k + 1) - \ln(k) &= \ln\left(\frac{k + 1}{k}\right) \\
+  &= \ln\left(1 + \frac{1}{k}\right) \\
+  &\leq \frac{1}{k}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : inégalité de gauche.** On prend $x = -\dfrac{1}{k + 1}$, qui est bien strictement supérieur à $-1$ :
+
+  $$
+  \begin{aligned}
+  \ln(k) - \ln(k + 1) &= \ln\left(\frac{k}{k + 1}\right) \\
+  &= \ln\left(1 - \frac{1}{k + 1}\right) \\
+  &\leq -\frac{1}{k + 1}.
+  \end{aligned}
+  $$
+
+  En multipliant par $-1$, le sens de l’inégalité change : $\ln(k + 1) - \ln(k) \geq \dfrac{1}{k + 1}$.
+
+  **Conclusion.** Pour tout entier $k \geq 1$ :
+
+  $$
+  \frac{1}{k + 1} \leq \ln(k + 1) - \ln(k) \leq \frac{1}{k}.
+  $$
 
   > **6. Démarche.** On somme chaque inégalité ; la somme des $\ln(k + 1) - \ln(k)$ est télescopique.
 
@@ -80,7 +107,7 @@ correction: |
 
   > **7. Démarche.** On applique l’encadrement avec $n = 1\,000$.
 
-  $\ln(1\,001) \leq H_{1\,000} \leq 1 + \ln(1\,000)$, soit environ $6,909 \leq H_{1\,000} \leq 7,908$ : amplitude $1 + \ln(1\,000) - \ln(1\,001) < 1$. (La calculatrice donne $H_{1\,000} \approx 7,485$.)
+  $\ln(1\,001) \leq H_{1\,000} \leq 1 + \ln(1\,000)$, soit environ $6{,}909 \leq H_{1\,000} \leq 7{,}908$ : amplitude $1 + \ln(1\,000) - \ln(1\,001) < 1$. (La calculatrice donne $H_{1\,000} \approx 7{,}485$.)
 
   > **8. Démarche.** On étudie le signe de $u_{n+1} - u_n$ avec la question 5, puis on minore $u_n$ avec la question 6.
 

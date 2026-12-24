@@ -51,7 +51,11 @@ correction: |
   **Hérédité.** Soit $n \in \N$ tel que $(1 + a)^n \geq 1 + na$. Comme $1 + a \geq 0$, multiplier les deux membres par $1 + a$ conserve l’inégalité :
 
   $$
-  (1 + a)^{n+1} \geq (1 + na)(1 + a) = 1 + (n + 1)a + na^2 \geq 1 + (n + 1)a,
+  \begin{aligned}
+  (1 + a)^{n+1} &\geq (1 + na)(1 + a) \\
+  &= 1 + (n + 1)a + na^2 \\
+  &\geq 1 + (n + 1)a,
+  \end{aligned}
   $$
 
   car $na^2 \geq 0$. Donc $P(n + 1)$ est vraie.
@@ -67,7 +71,11 @@ correction: |
   > **3. Démarche.** On écrit le quotient, on fait apparaître le même exposant $n + 1$, puis on regroupe.
 
   $$
-  \frac{u_{n+1}}{u_n} = \left(\frac{n + 2}{n + 1}\right)^{n+1} \times \left(\frac{n}{n + 1}\right)^n = \left(\frac{n + 2}{n + 1}\right)^{n+1} \times \left(\frac{n}{n + 1}\right)^{n+1} \times \frac{n + 1}{n} = \frac{n + 1}{n} \left(\frac{n(n + 2)}{(n + 1)^2}\right)^{n+1}.
+  \begin{aligned}
+  \frac{u_{n+1}}{u_n} &= \left(\frac{n + 2}{n + 1}\right)^{n+1} \times \left(\frac{n}{n + 1}\right)^n \\
+  &= \left(\frac{n + 2}{n + 1}\right)^{n+1} \times \left(\frac{n}{n + 1}\right)^{n+1} \times \frac{n + 1}{n} \\
+  &= \frac{n + 1}{n} \left(\frac{n(n + 2)}{(n + 1)^2}\right)^{n+1}.
+  \end{aligned}
   $$
 
   Or $n(n + 2) = (n + 1)^2 - 1$, donc $\dfrac{n(n + 2)}{(n + 1)^2} = 1 - \dfrac{1}{(n + 1)^2}$, d’où l’égalité demandée.
@@ -77,7 +85,11 @@ correction: |
   Avec $a = -\dfrac{1}{(n + 1)^2}$, qui est bien supérieur ou égal à $-1$, et l’exposant $n + 1$ :
 
   $$
-  \left(1 - \frac{1}{(n + 1)^2}\right)^{n+1} \geq 1 - \frac{n + 1}{(n + 1)^2} = 1 - \frac{1}{n + 1} = \frac{n}{n + 1}.
+  \begin{aligned}
+  \left(1 - \frac{1}{(n + 1)^2}\right)^{n+1} &\geq 1 - \frac{n + 1}{(n + 1)^2} \\
+  &= 1 - \frac{1}{n + 1} \\
+  &= \frac{n}{n + 1}.
+  \end{aligned}
   $$
 
   Donc $\dfrac{u_{n+1}}{u_n} \geq \dfrac{n + 1}{n} \times \dfrac{n}{n + 1} = 1$. Comme $u_n > 0$, on obtient $u_{n+1} \geq u_n$ : la suite $(u_n)$ est croissante.
@@ -91,7 +103,11 @@ correction: |
   Avec $t = \dfrac{1}{n}$ : $0 < 1 + \dfrac{1}{n} \leq \mathrm{e}^{\frac{1}{n}}$. La fonction $x \mapsto x^n$ est croissante sur $\interfo{0}{+\infty}$, donc
 
   $$
-  u_n = \left(1 + \frac{1}{n}\right)^n \leq \left(\mathrm{e}^{\frac{1}{n}}\right)^n = \mathrm{e}^1 = \mathrm{e}.
+  \begin{aligned}
+  u_n &= \left(1 + \frac{1}{n}\right)^n \leq \left(\mathrm{e}^{\frac{1}{n}}\right)^n \\
+  &= \mathrm{e}^1 \\
+  &= \mathrm{e}.
+  \end{aligned}
   $$
 
   > **7. Démarche.** Même idée avec une inégalité « à l’envers », puis on passe aux inverses, ce qui change le sens.
@@ -106,21 +122,26 @@ correction: |
 
   > **8. Démarche.** Croissante et majorée donne la convergence ; l’écart $v_n - u_n$ se calcule et tend vers $0$, ce qui permet d’utiliser les gendarmes.
 
-  La suite $(u_n)$ est croissante (question 4) et majorée par $\mathrm{e}$ (question 6) : d’après le théorème de convergence monotone, elle converge.
+  **Étape 1 : $(u_n)$ converge.** La suite $(u_n)$ est croissante (question 4) et majorée par $\mathrm{e}$ (question 6) : d’après le théorème de convergence monotone, elle converge.
 
-  D’après les questions 6 et 7, $u_n \leq \mathrm{e} \leq v_n$, donc $0 \leq \mathrm{e} - u_n \leq v_n - u_n$. De plus :
+  **Étape 2 : majorer l’écart avec $\mathrm{e}$.** D’après les questions 6 et 7, $u_n \leq \mathrm{e} \leq v_n$, donc $0 \leq \mathrm{e} - u_n \leq v_n - u_n$. De plus :
 
   $$
-  v_n - u_n = u_n\left(1 + \frac{1}{n}\right) - u_n = \frac{u_n}{n} \leq \frac{\mathrm{e}}{n}.
+  \begin{aligned}
+  v_n - u_n &= u_n\left(1 + \frac{1}{n}\right) - u_n \\
+  &= \frac{u_n}{n} \leq \frac{\mathrm{e}}{n}.
+  \end{aligned}
   $$
 
-  Comme $\lim\limits_{n \to +\infty} \dfrac{\mathrm{e}}{n} = 0$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} (\mathrm{e} - u_n) = 0$, donc $\lim\limits_{n \to +\infty} u_n = \mathrm{e}$. Enfin $v_n = u_n\left(1 + \dfrac{1}{n}\right)$ tend vers $\mathrm{e} \times 1 = \mathrm{e}$.
+  **Étape 3 : limites.** Comme $\lim\limits_{n \to +\infty} \dfrac{\mathrm{e}}{n} = 0$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} (\mathrm{e} - u_n) = 0$, donc $\lim\limits_{n \to +\infty} u_n = \mathrm{e}$. Enfin $v_n = u_n\left(1 + \dfrac{1}{n}\right)$ tend vers $\mathrm{e} \times 1 = \mathrm{e}$.
+
+  **Conclusion.** Les deux suites convergent vers $\mathrm{e}$.
 
   > **9. Démarche.** On utilise la majoration de l’erreur $\mathrm{e} - u_n \leq \dfrac{\mathrm{e}}{n}$, avec $\mathrm{e} < 3$.
 
-  $0 \leq \mathrm{e} - u_{1000} \leq \dfrac{\mathrm{e}}{1000} < \dfrac{3}{1000}$. À la calculatrice, $u_{1000} \approx 2{,}7169$ et $\mathrm{e} \approx 2{,}7183$.
+  **Étape 1 : majorer l’erreur.** $0 \leq \mathrm{e} - u_{1000} \leq \dfrac{\mathrm{e}}{1000} < \dfrac{3}{1000}$. À la calculatrice, $u_{1000} \approx 2{,}7169$ et $\mathrm{e} \approx 2{,}7183$.
 
-  Pour avoir $\mathrm{e}$ à $10^{-6}$ près, il suffit que $\dfrac{3}{n} \leq 10^{-6}$, c’est-à-dire $n \geq 3 \times 10^6$. La convergence est **lente** : l’erreur est de l’ordre de $\dfrac{1}{n}$, alors que pour une suite géométrique de raison $\dfrac{1}{2}$, l’erreur est divisée par $2$ à chaque rang.
+  **Étape 2 : trouver un rang suffisant.** Pour avoir $\mathrm{e}$ à $10^{-6}$ près, il suffit que $\dfrac{3}{n} \leq 10^{-6}$, c’est-à-dire $n \geq 3 \times 10^6$. La convergence est **lente** : l’erreur est de l’ordre de $\dfrac{1}{n}$, alors que pour une suite géométrique de raison $\dfrac{1}{2}$, l’erreur est divisée par $2$ à chaque rang.
 
   **À retenir.** Pour encadrer une puissance $(1 + t)^n$, on dispose de deux outils : l’inégalité de Bernoulli pour la minorer, et l’inégalité $\mathrm{e}^t \geq 1 + t$ pour la majorer, car $(1 + t)^n \leq \mathrm{e}^{nt}$. Quand une suite est coincée entre deux suites dont l’écart tend vers $0$, le théorème des gendarmes donne la limite, et l’écart mesure la précision.
 ---

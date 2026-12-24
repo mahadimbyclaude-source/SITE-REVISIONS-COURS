@@ -19,6 +19,8 @@ indices:
 correction: |
   > **1. Démarche.** On remplace à chaque étape le couple $(a\,;\,b)$ par $(b\,;\,r)$, qui a le même PGCD, jusqu’à obtenir un reste nul.
 
+  **Étape 1 : divisions successives.** À chaque étape, on divise l’ancien diviseur par le reste :
+
   $$
   \begin{aligned}
   589 &= 247 \times 2 + 95 \\
@@ -29,19 +31,27 @@ correction: |
   \end{aligned}
   $$
 
-  Le dernier reste non nul est $19$ : $\operatorname{PGCD}(589\,;\,247) = 19$.
+  **Étape 2 : lecture.** Le PGCD est le dernier reste non nul.
+
+  **Conclusion.** $\operatorname{PGCD}(589\,;\,247) = 19$.
 
   > **2. Démarche.** On divise le numérateur et le dénominateur par leur PGCD.
 
-  $247 = 19 \times 13$ et $589 = 19 \times 31$, donc $\dfrac{247}{589} = \dfrac{13}{31}$. Cette fraction est irréductible car on a divisé par le PGCD (et $\operatorname{PGCD}(13\,;\,31) = 1$).
+  **Étape 1 : diviser par le PGCD.** $247 = 19 \times 13$ et $589 = 19 \times 31$ :
+
+  $$
+  \frac{247}{589} = \frac{19 \times 13}{19 \times 31} = \frac{13}{31}.
+  $$
+
+  **Étape 2 : justification.** On a divisé par le PGCD, donc $\operatorname{PGCD}(13\,;\,31) = 1$.
+
+  **Conclusion.** La forme irréductible de $\dfrac{247}{589}$ est $\dfrac{13}{31}$.
 
   > **3. Démarche.** On utilise les propriétés du PGCD plutôt qu’un calcul.
 
-  $1013$ divise $2026 = 2 \times 1013$, donc $\operatorname{PGCD}(2026\,;\,1013) = 1013$.
+  **Premier PGCD.** $2026 = 2 \times 1013$, donc $1013$ divise $2026$. Le plus grand diviseur commun est alors $1013$ lui-même : $\operatorname{PGCD}(2026\,;\,1013) = 1013$.
 
-  Un diviseur commun à $2026$ et $2027$ divise leur différence $1$ : $\operatorname{PGCD}(2026\,;\,2027) = 1$.
-
-  Conclusion : $\operatorname{PGCD}(589\,;\,247) = 19$, $\dfrac{247}{589} = \dfrac{13}{31}$, $\operatorname{PGCD}(2026\,;\,1013) = 1013$ et $\operatorname{PGCD}(2026\,;\,2027) = 1$.
+  **Second PGCD.** Un diviseur commun à $2026$ et $2027$ divise leur différence $2027 - 2026 = 1$. Le seul diviseur positif de $1$ est $1$ : $\operatorname{PGCD}(2026\,;\,2027) = 1$.
 
   **À retenir.** L’algorithme d’Euclide calcule un PGCD en peu d’étapes, même pour de grands nombres, sans chercher les diviseurs. Si $b$ divise $a$, le PGCD est $|b|$ ; deux entiers consécutifs sont premiers entre eux.
 ---

@@ -46,12 +46,16 @@ correction: |
 
   > **2. Démarche.** On dérive terme à terme la forme avec $\Sigma$ (une somme de fonctions puissances), puis on dérive le quotient ; les deux résultats sont égaux.
 
-  Terme à terme : la dérivée de $x^k$ est $k\,x^{k-1}$, et celle de $x^0 = 1$ est nulle, donc $f'(x) = \displaystyle\sum_{k=1}^{n} k\,x^{k-1}$.
+  **Étape 1 : dériver la somme terme à terme.** Terme à terme : la dérivée de $x^k$ est $k\,x^{k-1}$, et celle de $x^0 = 1$ est nulle, donc $f'(x) = \displaystyle\sum_{k=1}^{n} k\,x^{k-1}$.
 
-  Avec le quotient $\dfrac{u}{v}$, $u(x) = 1 - x^{n+1}$, $v(x) = 1 - x$, $u'(x) = -(n + 1)x^n$ et $v'(x) = -1$ :
+  **Étape 2 : dériver le quotient.** Avec le quotient $\dfrac{u}{v}$, $u(x) = 1 - x^{n+1}$, $v(x) = 1 - x$, $u'(x) = -(n + 1)x^n$ et $v'(x) = -1$ :
 
   $$
-  f'(x) = \frac{-(n + 1)x^n(1 - x) + (1 - x^{n+1})}{(1 - x)^2} = \frac{1 - (n + 1)x^n + (n + 1)x^{n+1} - x^{n+1}}{(1 - x)^2} = \frac{1 - (n + 1)x^n + n\,x^{n+1}}{(1 - x)^2}.
+  \begin{aligned}
+  f'(x) &= \frac{-(n + 1)x^n(1 - x) + (1 - x^{n+1})}{(1 - x)^2} \\
+  &= \frac{1 - (n + 1)x^n + (n + 1)x^{n+1} - x^{n+1}}{(1 - x)^2} \\
+  &= \frac{1 - (n + 1)x^n + n\,x^{n+1}}{(1 - x)^2}.
+  \end{aligned}
   $$
 
   > **3. Démarche.** On développe le membre de droite multiplié par $(1 - x)^2$ et on compare.
@@ -61,23 +65,41 @@ correction: |
   > **4. Démarche.** On applique la formule avec $x = 2$ et $n = 10$.
 
   $$
-  \sum_{k=1}^{10} k \times 2^{k-1} = \frac{1 - 11 \times 2^{10} + 10 \times 2^{11}}{(1 - 2)^2} = 1 - 11\,264 + 20\,480 = 9\,217.
+  \begin{aligned}
+  \sum_{k=1}^{10} k \times 2^{k-1} &= \frac{1 - 11 \times 2^{10} + 10 \times 2^{11}}{(1 - 2)^2} \\
+  &= 1 - 11\,264 + 20\,480 \\
+  &= 9\,217.
+  \end{aligned}
   $$
 
   > **5. Démarche.** L’événement $X = k$ est une succession de lancers indépendants : $k - 1$ échecs puis un succès. L’événement $X = 0$ correspond à $n$ échecs.
 
-  $P(X = k) = \left(\dfrac{5}{6}\right)^{k-1} \times \dfrac{1}{6} = \dfrac{1}{6}\,q^{k-1}$ et $P(X = 0) = q^n$. Puis, avec la somme géométrique :
+  On pose $q = \dfrac{5}{6}$, la probabilité de ne pas obtenir $6$ à un lancer.
+
+  **Étape 1 : loi de $X$.** Les lancers sont indépendants, donc on multiplie les probabilités.
+
+  - Pour $1 \leq k \leq n$, $X = k$ signifie « $k - 1$ échecs, puis un succès » : $P(X = k) = q^{k-1} \times \dfrac{1}{6}$.
+  - $X = 0$ signifie « $n$ échecs » : $P(X = 0) = q^n$.
+
+  **Étape 2 : somme des probabilités.** On utilise la somme géométrique, avec $1 - q = \dfrac{1}{6}$ :
 
   $$
-  \sum_{k=1}^{n} \frac{1}{6}\,q^{k-1} + q^n = \frac{1}{6} \times \frac{1 - q^n}{1 - q} + q^n = (1 - q^n) + q^n = 1,
+  \begin{aligned}
+  \sum_{k=1}^{n} \frac{1}{6}\,q^{k-1} + q^n &= \frac{1}{6} \times \frac{1 - q^n}{1 - q} + q^n \\
+  &= (1 - q^n) + q^n \\
+  &= 1.
+  \end{aligned}
   $$
 
-  car $1 - q = \dfrac{1}{6}$.
+  **Conclusion.** La somme des probabilités vaut bien $1$.
 
   > **6. Démarche.** On écrit l’espérance comme une somme, on reconnaît la partie A avec $x = q$, puis on simplifie.
 
   $$
-  E(X) = 0 \times q^n + \sum_{k=1}^{n} k \times \frac{1}{6}\,q^{k-1} = \frac{1}{6} \times \frac{1 - (n + 1)q^n + n\,q^{n+1}}{(1 - q)^2}.
+  \begin{aligned}
+  E(X) &= 0 \times q^n + \sum_{k=1}^{n} k \times \frac{1}{6}\,q^{k-1} \\
+  &= \frac{1}{6} \times \frac{1 - (n + 1)q^n + n\,q^{n+1}}{(1 - q)^2}.
+  \end{aligned}
   $$
 
   Comme $(1 - q)^2 = \dfrac{1}{36}$, $E(X) = 6\big(1 - (n + 1)q^n + n\,q^{n+1}\big)$. Or $(n + 1)q^n - n\,q^{n+1} = q^n\left(n + 1 - \dfrac{5n}{6}\right) = q^n \times \dfrac{n + 6}{6}$. Donc $E(X) = 6 - (n + 6)\,q^n$.
@@ -86,7 +108,7 @@ correction: |
 
   Pour $n = 1$ : $E(X) = 6 - 7 \times \dfrac{5}{6} = \dfrac{1}{6}$. Directement, $X$ vaut $1$ avec probabilité $\dfrac{1}{6}$ et $0$ sinon, donc $E(X) = \dfrac{1}{6}$.
 
-  Pour $n = 10$ : $E(X) = 6 - 16 \times \left(\dfrac{5}{6}\right)^{10} \approx 6 - 16 \times 0,1615 \approx 3,42$.
+  Pour $n = 10$ : $E(X) = 6 - 16 \times \left(\dfrac{5}{6}\right)^{10} \approx 6 - 16 \times 0{,}1615 \approx 3{,}42$.
 
   > **8. Démarche.** On utilise $(n + 6)q^n = n\,q^n + 6\,q^n$, et $q^n \to 0$ car $0 < q < 1$.
 

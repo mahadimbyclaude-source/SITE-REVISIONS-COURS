@@ -22,25 +22,63 @@ indices:
 correction: |
   > **1. Démarche.** On applique l’écriture complexe de la rotation avec $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}} = \mathrm{i}$.
 
-  $z_{A'} = \omega + \mathrm{i}(z_A - \omega) = 1 + \mathrm{i} + \mathrm{i} \times 2 = 1 + 3\mathrm{i}$.
+  L’écriture complexe de la rotation est $z' - \omega = \mathrm{i}(z - \omega)$, avec $\omega = 1 + \mathrm{i}$. On a $z_A - \omega = 3 + \mathrm{i} - 1 - \mathrm{i} = 2$ :
+
+  $$
+  \begin{aligned}
+  z_{A'} &= \omega + \mathrm{i}(z_A - \omega) \\
+  &= 1 + \mathrm{i} + 2\mathrm{i} \\
+  &= 1 + 3\mathrm{i}.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On applique l’écriture complexe de l’homothétie.
 
-  $z_{C'} = \omega + 3(z_C - \omega) = 1 + \mathrm{i} + 3(1 - \mathrm{i}) = 4 - 2\mathrm{i}$.
+  L’écriture complexe de l’homothétie est $z' - \omega = 3(z - \omega)$. On a $z_C - \omega = 2 - 1 - \mathrm{i} = 1 - \mathrm{i}$ :
+
+  $$
+  \begin{aligned}
+  z_{C'} &= \omega + 3(z_C - \omega) \\
+  &= 1 + \mathrm{i} + 3 - 3\mathrm{i} \\
+  &= 4 - 2\mathrm{i}.
+  \end{aligned}
+  $$
 
   > **3. Démarche.** Rotation de centre $O$ : on multiplie par $\mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$. Pour la nature du triangle, on utilise la définition de la rotation.
 
-  $z_{B'} = 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} = 2\left(\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\mathrm{i}\right) = 1 + \mathrm{i}\sqrt{3}$.
+  **Étape 1 : affixe de $B'$.** Pour une rotation de centre $O$, on multiplie par $\mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$ :
 
-  Par définition de la rotation, $OB' = OB$ et $\left(\overrightarrow{OB}, \overrightarrow{OB'}\right) = \dfrac{\pi}{3}$ : le triangle $OBB'$ est isocèle en $O$ avec un angle principal de $\dfrac{\pi}{3}$, il est donc équilatéral. Vérification : $BB' = \left|-1 + \mathrm{i}\sqrt{3}\right| = 2 = OB$.
+  $$
+  \begin{aligned}
+  z_{B'} &= 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} \\
+  &= 2\left(\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}\right) \\
+  &= 1 + \mathrm{i}\sqrt{3}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : triangle.** Par définition de la rotation, $OB' = OB$ et $\left(\overrightarrow{OB}, \overrightarrow{OB'}\right) = \dfrac{\pi}{3}\;[2\pi]$. Le triangle $OBB'$ est isocèle en $O$, avec un angle de $\dfrac{\pi}{3}$ en $O$. Les deux autres angles sont égaux, et leur somme est $\pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$ : chacun mesure $\dfrac{\pi}{3}$.
+
+  **Conclusion.** Le triangle $OBB'$ est équilatéral.
+
+  *Vérification :* $BB' = \left|-1 + \mathrm{i}\sqrt{3}\right| = \sqrt{1 + 3} = 2 = OB$.
 
   > **4. Démarche.** Cette fois, on connaît l’image et on cherche le point de départ.
 
-  $0 - \omega = \mathrm{i}(z_D - \omega) \iff z_D - \omega = \dfrac{-\omega}{\mathrm{i}} = \mathrm{i}\omega$ (car $\dfrac{1}{\mathrm{i}} = -\mathrm{i}$). Donc $z_D = \omega + \mathrm{i}\omega = (1 + \mathrm{i})^2 = 2\mathrm{i}$.
+  **Étape 1 : équation.** L’image de $D$ est $O$, d’affixe $0$ : $0 - \omega = \mathrm{i}(z_D - \omega)$.
 
-  Vérification : $\omega + \mathrm{i}(2\mathrm{i} - \omega) = 1 + \mathrm{i} + \mathrm{i}(-1 + \mathrm{i}) = 1 + \mathrm{i} - \mathrm{i} - 1 = 0$.
+  **Étape 2 : résolution.** Comme $\dfrac{1}{\mathrm{i}} = -\mathrm{i}$ :
 
-  Conclusion : $z_{A'} = 1 + 3\mathrm{i}$, $z_{C'} = 4 - 2\mathrm{i}$, $z_{B'} = 1 + \mathrm{i}\sqrt{3}$ (triangle $OBB'$ équilatéral) et $z_D = 2\mathrm{i}$.
+  $$
+  \begin{aligned}
+  z_D - \omega &= \frac{-\omega}{\mathrm{i}} = \mathrm{i}\omega \\
+  z_D &= \omega + \mathrm{i}\omega = \omega(1 + \mathrm{i}) \\
+  z_D &= (1 + \mathrm{i})^2 = 2\mathrm{i}
+  \end{aligned}
+  $$
+
+  **Conclusion.** $z_D = 2\mathrm{i}$.
+
+  *Vérification :* $\omega + \mathrm{i}(2\mathrm{i} - \omega) = 1 + \mathrm{i} + \mathrm{i}(-1 + \mathrm{i}) = 1 + \mathrm{i} - \mathrm{i} - 1 = 0$.
 
   **À retenir.** L’écriture complexe d’une rotation ou d’une homothétie se lit « à partir du centre » : on calcule $z - \omega$, on le multiplie par $\mathrm{e}^{\mathrm{i}\theta}$ ou par $k$, puis on rajoute $\omega$.
 ---

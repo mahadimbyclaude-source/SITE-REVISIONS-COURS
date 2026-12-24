@@ -28,67 +28,97 @@ indices:
 correction: |
   > **1. Démarche.** Coordonnées des milieux, puis non-colinéarité de $\overrightarrow{IJ}$ et $\overrightarrow{IH}$.
 
-  $I\left(\dfrac{1}{2}\,;\,0\,;\,0\right)$, $J\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$, $H(0\,;\,1\,;\,1)$. Alors $\overrightarrow{IJ}\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$ et $\overrightarrow{IH}\left(-\dfrac{1}{2}\,;\,1\,;\,1\right)$ ne sont pas colinéaires (la cote de l’un est nulle, pas celle de l’autre). Les points ne sont pas alignés : ils définissent un plan.
+  **Étape 1 : coordonnées.** $I$ est le milieu de $[AB]$ et $J$ celui de $[BC]$ : $I\left(\dfrac{1}{2}\,;\,0\,;\,0\right)$, $J\left(1\,;\,\dfrac{1}{2}\,;\,0\right)$ et $H(0\,;\,1\,;\,1)$.
+
+  **Étape 2 : vecteurs.** $\overrightarrow{IJ}\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\,;\,0\right)$ et $\overrightarrow{IH}\left(-\dfrac{1}{2}\,;\,1\,;\,1\right)$. La troisième coordonnée du premier est nulle, pas celle du second : ils ne sont pas colinéaires.
+
+  **Conclusion.** Les points $I$, $J$ et $H$ ne sont pas alignés : ils définissent un plan.
 
   > **2. Démarche.** On traduit l’appartenance au plan par une combinaison linéaire : trois équations, deux inconnues $a$ et $b$, et un paramètre $m$ à déterminer.
 
-  $\overrightarrow{IM}\left(-\dfrac{1}{2}\,;\,0\,;\,m\right)$. L’égalité $\overrightarrow{IM} = a\overrightarrow{IJ} + b\overrightarrow{IH}$ s’écrit
+  **Étape 1 : traduction.** $M \in (IJH)$ si et seulement s’il existe $a$ et $b$ tels que $\overrightarrow{IM} = a\overrightarrow{IJ} + b\overrightarrow{IH}$, avec $\overrightarrow{IM}\left(-\dfrac{1}{2}\,;\,0\,;\,m\right)$.
+
+  **Étape 2 : système.**
 
   $$
-  \begin{cases} -\dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] m = b \end{cases}
-  \iff
-  \begin{cases} -\dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] m = b \end{cases}
-  \iff
-  \begin{cases} b = \dfrac{1}{3} \\[4pt] a = -\dfrac{2}{3} \\[4pt] m = \dfrac{1}{3} \end{cases}
+  \begin{aligned}
+  & \begin{cases} -\dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] m = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} -\dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] m = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} b = \dfrac{1}{3} \\[4pt] a = -\dfrac{2}{3} \\[4pt] m = \dfrac{1}{3} \end{cases}
+  \end{aligned}
   $$
 
-  La deuxième équation donne $a = -2b$ ; la première devient $-\dfrac{1}{2} = -b - \dfrac{b}{2} = -\dfrac{3b}{2}$, soit $b = \dfrac{1}{3}$ (et $a = -\dfrac{2}{3}$). Le système a une solution si et seulement si $m = b = \dfrac{1}{3}$. Le point $M\left(0\,;\,0\,;\,\dfrac{1}{3}\right)$ est sur l’arête $[AE]$, au tiers en partant de $A$.
+  La deuxième équation donne $a = -2b$. On remplace dans la première : $-\dfrac{1}{2} = -b - \dfrac{b}{2} = -\dfrac{3b}{2}$, donc $b = \dfrac{1}{3}$.
+
+  **Conclusion.** Le système a une solution si et seulement si $m = \dfrac{1}{3}$. Le point $M\left(0\,;\,0\,;\,\dfrac{1}{3}\right)$ est sur l’arête $[AE]$, au tiers en partant de $A$.
 
   > **3. Démarche.** Même méthode avec un point $(1\,;\,1\,;\,\ell)$ de la droite $(CG)$.
 
-  $\overrightarrow{IL}\left(\dfrac{1}{2}\,;\,1\,;\,\ell\right)$. On multiplie les deux premières équations par $2$, puis on remplace la deuxième par sa différence avec la première ($L_2 \leftarrow L_2 - L_1$) :
+  **Étape 1 : traduction.** Un point de $(CG)$ s’écrit $L(1\,;\,1\,;\,\ell)$. Alors $\overrightarrow{IL}$ a pour coordonnées $\left(\dfrac{1}{2}\,;\,1\,;\,\ell\right)$, et on cherche $a$ et $b$ tels que $\overrightarrow{IL} = a\overrightarrow{IJ} + b\overrightarrow{IH}$.
+
+  **Étape 2 : système.** On multiplie les deux premières équations par $2$, puis on remplace la deuxième par sa différence avec la première ($L_2 \leftarrow L_2 - L_1$) :
 
   $$
-  \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 1 = \dfrac{a}{2} + b \\[4pt] \ell = b \end{cases}
-  \iff
-  \begin{cases} a - b = 1 \\ a + 2b = 2 \\ \ell = b \end{cases}
-  \iff
-  \begin{cases} a - b = 1 \\ 3b = 1 \\ \ell = b \end{cases}
-  \iff
-  \begin{cases} a = \dfrac{4}{3} \\[4pt] b = \dfrac{1}{3} \\[4pt] \ell = \dfrac{1}{3} \end{cases}
+  \begin{aligned}
+  & \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 1 = \dfrac{a}{2} + b \\[4pt] \ell = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a - b = 1 \\ a + 2b = 2 \\ \ell = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a - b = 1 \\ 3b = 1 \\ \ell = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} a = \dfrac{4}{3} \\[4pt] b = \dfrac{1}{3} \\[4pt] \ell = \dfrac{1}{3} \end{cases}
+  \end{aligned}
   $$
 
-  Donc $\ell = \dfrac{1}{3}$ : $L\left(1\,;\,1\,;\,\dfrac{1}{3}\right)$, sur l’arête $[CG]$.
+  **Conclusion.** $L\left(1\,;\,1\,;\,\dfrac{1}{3}\right)$ : ce point est sur l’arête $[CG]$, au tiers en partant de $C$.
 
   > **4. Démarche.** On compare les vecteurs directeurs, puis on utilise la propriété des plans parallèles coupés par un même plan.
 
-  $\overrightarrow{MH}\left(0\,;\,1\,;\,\dfrac{2}{3}\right)$ et $\overrightarrow{JL}\left(0\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{3}\right)$, donc $\overrightarrow{MH} = 2\,\overrightarrow{JL}$ : les droites sont parallèles.
+  **Étape 1 : vecteurs directeurs.**
 
-  C’était prévisible : $(MH)$ est l’intersection du plan $(IJH)$ avec la face $ADHE$, et $(JL)$ son intersection avec la face $BCGF$. Ces deux faces sont dans des plans parallèles ; un plan qui coupe deux plans parallèles les coupe selon deux droites parallèles.
+  $$
+  \begin{aligned}
+  \overrightarrow{MH}&\left(0\,;\,1\,;\,1 - \frac{1}{3}\right), \quad \text{soit } \left(0\,;\,1\,;\,\frac{2}{3}\right) \\
+  \overrightarrow{JL}&\left(0\,;\,1 - \frac{1}{2}\,;\,\frac{1}{3}\right), \quad \text{soit } \left(0\,;\,\frac{1}{2}\,;\,\frac{1}{3}\right)
+  \end{aligned}
+  $$
+
+  Donc $\overrightarrow{MH} = 2\,\overrightarrow{JL}$ : les droites $(MH)$ et $(JL)$ sont parallèles.
+
+  **Étape 2 : explication.** $(MH)$ est l’intersection du plan $(IJH)$ avec la face $ADHE$, et $(JL)$ son intersection avec la face $BCGF$. Ces deux faces sont dans des plans parallèles.
+
+  **Conclusion.** C’était prévisible : un plan qui coupe deux plans parallèles les coupe selon deux droites parallèles.
 
   > **5. Démarche.** On cherche le point de la droite $(BF)$ qui est dans le plan, et on regarde s’il est sur l’arête, c’est-à-dire si sa cote est entre $0$ et $1$.
 
-  Un point de $(BF)$ s’écrit $(1\,;\,0\,;\,z)$, et $\overrightarrow{IN}\left(\dfrac{1}{2}\,;\,0\,;\,z\right)$. La deuxième équation donne $a = -2b$, que l’on remplace dans la première :
+  **Étape 1 : traduction.** Un point de $(BF)$ s’écrit $N(1\,;\,0\,;\,z)$, et $\overrightarrow{IN}$ a pour coordonnées $\left(\dfrac{1}{2}\,;\,0\,;\,z\right)$.
+
+  **Étape 2 : système.** La deuxième équation donne $a = -2b$, que l’on remplace dans la première :
 
   $$
-  \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] z = b \end{cases}
-  \iff
-  \begin{cases} \dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] z = b \end{cases}
-  \iff
-  \begin{cases} b = -\dfrac{1}{3} \\[4pt] a = \dfrac{2}{3} \\[4pt] z = -\dfrac{1}{3} \end{cases}
+  \begin{aligned}
+  & \begin{cases} \dfrac{1}{2} = \dfrac{a}{2} - \dfrac{b}{2} \\[4pt] 0 = \dfrac{a}{2} + b \\[4pt] z = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} \dfrac{1}{2} = -\dfrac{3b}{2} \\[4pt] a = -2b \\[4pt] z = b \end{cases} \\[6pt]
+  \iff\ & \begin{cases} b = -\dfrac{1}{3} \\[4pt] a = \dfrac{2}{3} \\[4pt] z = -\dfrac{1}{3} \end{cases}
+  \end{aligned}
   $$
 
-  Donc $z = -\dfrac{1}{3}$ : le point d’intersection est en dessous de $B$, hors de l’arête. Le plan ne coupe pas l’arête $[BF]$.
+  **Étape 3 : position.** Un point de l’arête $[BF]$ a une cote comprise entre $0$ et $1$. Ici $z = -\dfrac{1}{3} < 0$ : le point d’intersection est en dessous de $B$.
+
+  **Conclusion.** Le plan $(IJH)$ coupe la droite $(BF)$ en dehors du cube : il ne coupe pas l’arête $[BF]$.
 
   > **6. Démarche.** On fait la liste des points de la section situés sur les arêtes, puis on les relie face par face.
 
-  Le plan coupe les arêtes en $I \in [AB]$, $J \in [BC]$, $L \in [CG]$, $H$ (sommet) et $M \in [AE]$. La section est le **pentagone** $IJLHM$ :
+  **Étape 1 : points de la section sur les arêtes.** Le plan passe par $I \in [AB]$, $J \in [BC]$, $L \in [CG]$, le sommet $H$ et $M \in [AE]$.
 
-  - $[IJ]$ est dans la face du bas $ABCD$ ;
-  - $[JL]$ dans la face $BCGF$ ;
-  - $[LH]$ dans la face $DCGH$ ;
-  - $[HM]$ dans la face $ADHE$ ;
-  - $[MI]$ dans la face $ABFE$.
+  **Étape 2 : côtés.** On relie deux points quand ils sont sur une même face :
+
+  | Côté | Face |
+  | --- | --- |
+  | $[IJ]$ | $ABCD$ (en bas) |
+  | $[JL]$ | $BCGF$ |
+  | $[LH]$ | $DCGH$ |
+  | $[HM]$ | $ADHE$ |
+  | $[MI]$ | $ABFE$ |
+
+  **Conclusion.** La section du cube par le plan $(IJH)$ est le **pentagone** $IJLHM$.
 
   **À retenir.** Pour trouver où un plan $(PQR)$ coupe une arête, on écrit un point général de l’arête avec une inconnue, et on traduit son appartenance au plan par $\overrightarrow{PM} = a\overrightarrow{PQ} + b\overrightarrow{PR}$. Un plan coupe deux faces parallèles selon des segments parallèles : c’est une vérification précieuse.
 ---

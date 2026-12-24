@@ -29,37 +29,59 @@ indices:
 correction: |
   > **1. Démarche.** $F(x)$ est l’intégrale de $0$ à $x$ d’une fonction continue : c’est donc la primitive de cette fonction qui s’annule en $0$. Sa dérivée est la fonction intégrée.
 
-  La fonction $f : t \mapsto \dfrac{1}{1 + t^4}$ est continue sur $\R$ (quotient de fonctions continues, dénominateur non nul). Donc $F$ est la primitive de $f$ qui s’annule en $0$ : elle est dérivable et $F'(x) = \dfrac{1}{1 + x^4}$.
+  **Étape 1 : continuité.** Pour tout réel $t$, $1 + t^4 \geq 1$ : le dénominateur ne s’annule pas. La fonction $f : t \mapsto \dfrac{1}{1 + t^4}$ est donc continue sur $\R$, comme quotient de fonctions continues.
 
-  Comme $F'(x) > 0$ pour tout $x$, la fonction $F$ est strictement croissante sur $\R$.
+  **Étape 2 : dérivée.** $F$ est alors la primitive de $f$ qui s’annule en $0$ : elle est dérivable sur $\R$ et
+
+  $$
+  F'(x) = f(x) = \frac{1}{1 + x^4}.
+  $$
+
+  **Conclusion.** $F'(x) > 0$ pour tout réel $x$ : $F$ est strictement croissante sur $\R$.
 
   > **2. Démarche.** Une intégrale dont les deux bornes sont égales est nulle. La croissance de $F$ donne ensuite le signe de part et d’autre de $0$.
 
-  $F(0) = \displaystyle\int_0^0 f(t)\,\mathrm{d}t = 0$. Comme $F$ est strictement croissante, $F(x) < 0$ pour $x < 0$ et $F(x) > 0$ pour $x > 0$.
+  **Étape 1 : valeur en $0$.** $F(0) = \displaystyle\int_0^0 f(t)\,\mathrm{d}t = 0$.
+
+  **Étape 2 : signe.** $F$ est strictement croissante :
+
+  - si $x < 0$, alors $F(x) < F(0) = 0$ ;
+  - si $x > 0$, alors $F(x) > F(0) = 0$.
+
+  **Conclusion.** $F(x)$ a le même signe que $x$.
 
   > **3. Démarche.** La tangente en $0$ a pour équation $y = F'(0)(x - 0) + F(0)$ : on connaît les deux nombres sans connaître $F$.
 
-  $F'(0) = 1$ et $F(0) = 0$ : la tangente a pour équation $y = x$.
+  **Étape 1 : les deux nombres.** $F(0) = 0$ et $F'(0) = \dfrac{1}{1 + 0^4} = 1$.
+
+  **Conclusion.** La tangente a pour équation $y = 1 \times (x - 0) + 0$, soit $y = x$.
 
   > **4. Démarche.** On majore la fonction intégrée par une constante, puis on intègre entre $0$ et $x$ : pour $x \geq 0$, les bornes sont dans l’ordre croissant.
 
-  Pour tout réel $t$, $1 + t^4 \geq 1$, donc $\dfrac{1}{1 + t^4} \leq 1$. Pour $x \geq 0$, par croissance de l’intégrale :
+  **Étape 1 : majorer la fonction.** Pour tout réel $t$, $t^4 \geq 0$, donc $1 + t^4 \geq 1$ et $\dfrac{1}{1 + t^4} \leq 1$.
+
+  **Étape 2 : intégrer.** Pour $x \geq 0$, les bornes $0$ et $x$ sont dans l’ordre croissant, donc :
 
   $$
   F(x) = \int_0^x \frac{1}{1 + t^4}\,\mathrm{d}t \leq \int_0^x 1\,\mathrm{d}t = x.
   $$
 
-  La courbe de $F$ est donc sous sa tangente en $0$ sur $\interfo{0}{+\infty}$.
+  **Conclusion.** Pour tout $x \geq 0$, $F(x) \leq x$ : la courbe de $F$ est sous sa tangente en $0$ sur $\interfo{0}{+\infty}$.
 
   > **5. Démarche.** On minore cette fois la fonction sur $\interff{0}{1}$ par une constante.
 
-  Pour $t \in \interff{0}{1}$, $t^4 \leq 1$, donc $1 + t^4 \leq 2$ et $\dfrac{1}{1 + t^4} \geq \dfrac{1}{2}$. Donc :
+  **Étape 1 : minorer la fonction.** Pour $t \in \interff{0}{1}$, $t^4 \leq 1$, donc $1 + t^4 \leq 2$ et $\dfrac{1}{1 + t^4} \geq \dfrac{1}{2}$.
+
+  **Étape 2 : intégrer.** Les bornes vérifient $0 \leq 1$ :
 
   $$
-  F(1) = \int_0^1 \frac{1}{1 + t^4}\,\mathrm{d}t \geq \int_0^1 \frac{1}{2}\,\mathrm{d}t = \frac{1}{2}.
+  \begin{aligned}
+  F(1) &= \int_0^1 \frac{1}{1 + t^4}\,\mathrm{d}t \geq \int_0^1 \frac{1}{2}\,\mathrm{d}t \\
+  &= \frac{1}{2}.
+  \end{aligned}
   $$
 
-  Avec la question 4, on a donc $\dfrac{1}{2} \leq F(1) \leq 1$.
+  **Conclusion.** $F(1) \geq \dfrac{1}{2}$. Avec la question 4, on a même $\dfrac{1}{2} \leq F(1) \leq 1$.
 
   **À retenir.** Si $f$ est continue sur un intervalle contenant $a$, alors $x \mapsto \displaystyle\int_a^x f(t)\,\mathrm{d}t$ est la primitive de $f$ qui s’annule en $a$ : sa dérivée est $f$. On peut ainsi étudier une fonction définie par une intégrale sans jamais la calculer.
 ---

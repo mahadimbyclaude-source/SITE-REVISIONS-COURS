@@ -43,14 +43,39 @@ correction: |
   Soit $K$ le point de $(AG)$ tel que $\overrightarrow{AK} = k\,\vec{n}$. $K$ est le projeté orthogonal de $M$ sur $(AG)$ si et seulement si $\overrightarrow{KM} \cdot \vec{n} = 0$, soit :
 
   $$
-  \left(\overrightarrow{AM} - k\,\vec{n}\right) \cdot \vec{n} = 0 \iff \overrightarrow{AM} \cdot \vec{n} = k\,\|\vec{n}\|^2 \iff x + y + z = 3k \iff k = \frac{x + y + z}{3}.
+  \begin{aligned}
+  & \left(\overrightarrow{AM} - k\,\vec{n}\right) \cdot \vec{n} = 0 \\
+  \iff\ & \overrightarrow{AM} \cdot \vec{n} = k\,\|\vec{n}\|^2 \\
+  \iff\ & x + y + z = 3k \\
+  \iff\ & k = \frac{x + y + z}{3}.
+  \end{aligned}
   $$
 
   > **3. Démarche.** La distance de $M$ à la droite est $KM$ ; on la calcule avec la relation de Pythagore $KM^2 = AM^2 - AK^2$.
 
-  Le triangle $AKM$ est rectangle en $K$, donc $KM^2 = AM^2 - AK^2$, avec $AK^2 = k^2\|\vec{n}\|^2 = \dfrac{(x + y + z)^2}{3}$.
+  **Étape 1 : formule de la distance.** $K$ est le projeté orthogonal de $M$ sur la droite, donc le triangle $AKM$ est rectangle en $K$. D’après le théorème de Pythagore :
 
-  Pour les six sommets $B$, $C$, $D$, $E$, $F$, $H$ : soit une seule coordonnée vaut $1$ ($B$, $D$, $E$), et alors $AM^2 = 1$ et $x + y + z = 1$ ; soit deux coordonnées valent $1$ ($C$, $F$, $H$), et alors $AM^2 = 2$ et $x + y + z = 2$. Dans le premier cas, $KM^2 = 1 - \dfrac{1}{3} = \dfrac{2}{3}$ ; dans le second, $KM^2 = 2 - \dfrac{4}{3} = \dfrac{2}{3}$. Les six sommets sont à la distance $\sqrt{\dfrac{2}{3}} = \dfrac{\sqrt{6}}{3} \approx 0{,}816$ de la droite $(AG)$.
+  $$
+  KM^2 = AM^2 - AK^2,
+  $$
+
+  avec
+
+  $$
+  \begin{aligned}
+  AK^2 &= k^2\|\vec{n}\|^2 \\
+  &= \frac{(x + y + z)^2}{3}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : les six sommets.** On distingue deux cas, selon le nombre de coordonnées égales à $1$.
+
+  | Sommets | $AM^2$ | $x + y + z$ | $AK^2$ | $KM^2$ |
+  | --- | --- | --- | --- | --- |
+  | $B$, $D$, $E$ | $1$ | $1$ | $\dfrac{1}{3}$ | $1 - \dfrac{1}{3} = \dfrac{2}{3}$ |
+  | $C$, $F$, $H$ | $2$ | $2$ | $\dfrac{4}{3}$ | $2 - \dfrac{4}{3} = \dfrac{2}{3}$ |
+
+  **Conclusion.** Les six sommets sont à la même distance de la droite $(AG)$ : $\sqrt{\dfrac{2}{3}} = \dfrac{\sqrt{6}}{3} \approx 0{,}816$.
 
   > **4. Démarche.** $M'$ est le point de la droite passant par $M$ et dirigée par $\vec{n}$ qui appartient à $\Pi$.
 
@@ -58,7 +83,9 @@ correction: |
 
   > **5. Démarche.** Pour chaque sommet, on calcule $\lambda$, puis $\overrightarrow{OM'} = \overrightarrow{OM} + \lambda\,\vec{n}$.
 
-  Pour $B$, $D$, $E$ ($x + y + z = 1$) : $\lambda = \dfrac{1}{6}$. Pour $C$, $F$, $H$ ($x + y + z = 2$) : $\lambda = -\dfrac{1}{6}$. Avec $\overrightarrow{OM}(x - \frac{1}{2}\,;\,y - \frac{1}{2}\,;\,z - \frac{1}{2})$ :
+  **Étape 1 : valeurs de $\lambda$.** Pour $B$, $D$, $E$ ($x + y + z = 1$) : $\lambda = \dfrac{1}{6}$. Pour $C$, $F$, $H$ ($x + y + z = 2$) : $\lambda = -\dfrac{1}{6}$. Avec $\overrightarrow{OM}(x - \frac{1}{2}\,;\,y - \frac{1}{2}\,;\,z - \frac{1}{2})$ :
+
+  **Étape 2 : coordonnées.** On ajoute $\lambda\,\vec{n}$, c’est-à-dire $\lambda$ à chaque coordonnée de $\overrightarrow{OM}$ :
 
   | Sommet | $B$ | $C$ | $D$ | $H$ | $E$ | $F$ |
   | --- | --- | --- | --- | --- | --- | --- |
@@ -68,25 +95,59 @@ correction: |
 
   > **6. Démarche.** Chaque vecteur a pour coordonnées $\pm\dfrac{2}{3}$, $\pm\dfrac{1}{3}$, $\pm\dfrac{1}{3}$ dans un certain ordre ; on calcule les produits scalaires de vecteurs consécutifs.
 
-  Chaque vecteur a une coordonnée égale à $\pm\dfrac{2}{3}$ et deux égales à $\pm\dfrac{1}{3}$ : sa norme vaut $\sqrt{\dfrac{4}{9} + \dfrac{1}{9} + \dfrac{1}{9}} = \dfrac{\sqrt{6}}{3}$.
+  **Étape 1 : normes.** Chaque vecteur a une coordonnée égale à $\pm\dfrac{2}{3}$ et deux égales à $\pm\dfrac{1}{3}$. Sa norme vaut donc
 
-  $\overrightarrow{OB'} \cdot \overrightarrow{OC'} = \dfrac{2}{9} - \dfrac{1}{9} + \dfrac{2}{9} = \dfrac{1}{3}$, donc $\cos\widehat{B'OC'} = \dfrac{\frac{1}{3}}{\frac{6}{9}} = \dfrac{1}{2}$ et $\widehat{B'OC'} = 60°$. On obtient de même $\dfrac{1}{3}$ pour $\overrightarrow{OC'} \cdot \overrightarrow{OD'}$, $\overrightarrow{OD'} \cdot \overrightarrow{OH'}$, $\overrightarrow{OH'} \cdot \overrightarrow{OE'}$, $\overrightarrow{OE'} \cdot \overrightarrow{OF'}$ et $\overrightarrow{OF'} \cdot \overrightarrow{OB'}$ (par exemple $\overrightarrow{OF'} \cdot \overrightarrow{OB'} = \dfrac{2}{9} + \dfrac{2}{9} - \dfrac{1}{9} = \dfrac{1}{3}$). Tous ces angles mesurent $60°$.
+  $$
+  \sqrt{\frac{4}{9} + \frac{1}{9} + \frac{1}{9}} = \sqrt{\frac{6}{9}} = \frac{\sqrt{6}}{3}.
+  $$
+
+  **Étape 2 : un premier angle.**
+
+  $$
+  \overrightarrow{OB'} \cdot \overrightarrow{OC'} = \frac{2}{9} - \frac{1}{9} + \frac{2}{9} = \frac{1}{3},
+  $$
+
+  $$
+  \begin{aligned}
+  \cos\widehat{B'OC'} &= \frac{\overrightarrow{OB'} \cdot \overrightarrow{OC'}}{OB' \times OC'} \\
+  &= \frac{\frac{1}{3}}{\frac{6}{9}} \\
+  &= \frac{1}{2},
+  \end{aligned}
+  $$
+
+  donc $\widehat{B'OC'} = 60^\circ$.
+
+  **Étape 3 : les autres angles.** Les cinq autres produits scalaires de vecteurs consécutifs, $\overrightarrow{OC'} \cdot \overrightarrow{OD'}$, $\overrightarrow{OD'} \cdot \overrightarrow{OH'}$, $\overrightarrow{OH'} \cdot \overrightarrow{OE'}$, $\overrightarrow{OE'} \cdot \overrightarrow{OF'}$ et $\overrightarrow{OF'} \cdot \overrightarrow{OB'}$, valent aussi $\dfrac{1}{3}$. Par exemple :
+
+  $$
+  \overrightarrow{OF'} \cdot \overrightarrow{OB'} = \frac{2}{9} + \frac{2}{9} - \frac{1}{9} = \frac{1}{3}.
+  $$
+
+  Le même calcul de cosinus donne à chaque fois $\dfrac{1}{2}$.
+
+  **Conclusion.** Les six angles consécutifs mesurent $60^\circ$.
 
   > **7. Démarche.** Les six triangles $OB'C'$, $OC'D'$, … sont isocèles en $O$ avec un angle de $60°$ : ils sont équilatéraux.
 
-  Les six points sont dans le plan $\Pi$, à la distance $r = \dfrac{\sqrt{6}}{3}$ de $O$, et les angles consécutifs mesurent $60°$, pour un tour complet de $6 \times 60° = 360°$. Chaque triangle comme $OB'C'$ est isocèle en $O$ avec un angle au sommet de $60°$ : il est équilatéral, et $B'C' = r$. L’hexagone $B'C'D'H'E'F'$ a six côtés égaux à $r$ et il est formé de six triangles équilatéraux : il est régulier.
+  **Étape 1 : six triangles équilatéraux.** Les six points sont dans le plan $\Pi$, à la distance $r = \dfrac{\sqrt{6}}{3}$ de $O$. Les angles consécutifs mesurent $60^\circ$, pour un tour complet de $6 \times 60^\circ = 360^\circ$. Un triangle comme $OB'C'$ est isocèle en $O$ avec un angle au sommet de $60^\circ$ : il est équilatéral, donc $B'C' = r$.
 
-  Son côté vaut $\dfrac{\sqrt{6}}{3}$. Un triangle équilatéral de côté $r$ a pour aire $\dfrac{\sqrt{3}}{4}r^2$, donc l’aire de l’hexagone est
+  **Étape 2 : l’hexagone est régulier.** $B'C'D'H'E'F'$ a six côtés égaux à $r$ et il est formé de six triangles équilatéraux : ses angles mesurent tous $120^\circ$. Il est régulier, de côté $\dfrac{\sqrt{6}}{3}$.
+
+  **Étape 3 : aire.** Un triangle équilatéral de côté $r$ a pour aire $\dfrac{\sqrt{3}}{4}r^2$, et $r^2 = \dfrac{6}{9}$. L’aire de l’hexagone est donc
 
   $$
   6 \times \frac{\sqrt{3}}{4} \times \frac{6}{9} = \sqrt{3} \approx 1{,}73.
   $$
 
+  **Conclusion.** L’hexagone $B'C'D'H'E'F'$ est régulier, de côté $\dfrac{\sqrt{6}}{3}$ et d’aire $\sqrt{3}$.
+
   > **8. Démarche.** $A$ et $G$ sont sur la droite $(AG)$, qui coupe $\Pi$ en $O$. Le cube est l’enveloppe de ses sommets : son ombre est le plus petit polygone convexe contenant les ombres des sommets.
 
-  Pour $A$ : $\lambda = \dfrac{1}{2}$ et $A' = O$ ; pour $G$ : $\lambda = -\dfrac{1}{2}$ et $G' = O$. Les sommets $A$ et $G$ se projettent au centre de l’hexagone.
+  **Étape 1 : projetés de $A$ et de $G$.** Pour $A$, $\lambda = \dfrac{1}{2}$ et $A' = O$. Pour $G$, $\lambda = -\dfrac{1}{2}$ et $G' = O$. Ces deux sommets se projettent au centre de l’hexagone.
 
-  Le cube est convexe et a pour sommets $A, \ldots, H$ ; la projection sur $\Pi$ parallèlement à $\vec{n}$ conserve les segments, donc l’ombre du cube est le plus petit polygone convexe contenant les projetés des huit sommets. Ce sont les six sommets de l’hexagone et son centre $O$ : l’ombre est exactement l’hexagone régulier. Son aire, $\sqrt{3} \approx 1{,}73$, est bien plus grande que celle d’une face, égale à $1$, qui est l’ombre du cube quand on le regarde de face.
+  **Étape 2 : ombre du cube.** La projection transforme les segments en segments. Le cube est convexe et a pour sommets $A$, …, $H$ : son ombre est donc le plus petit polygone convexe qui contient les projetés des huit sommets. Ces projetés sont les six sommets de l’hexagone et son centre $O$.
+
+  **Conclusion.** L’ombre est exactement l’hexagone régulier. Son aire, $\sqrt{3} \approx 1{,}73$, est bien plus grande que celle d’une face, égale à $1$, qui est l’ombre du cube quand on le regarde de face.
 
   **À retenir.** Le projeté orthogonal d’un point $M$ sur une droite passant par $A$ et dirigée par $\vec{n}$ est le point $K$ tel que $\overrightarrow{AK} = \dfrac{\overrightarrow{AM} \cdot \vec{n}}{\|\vec{n}\|^2}\,\vec{n}$. Pour montrer qu’un polygone est régulier, on peut vérifier que ses sommets sont à égale distance d’un centre, avec des angles au centre égaux, à l’aide du produit scalaire.
 ---

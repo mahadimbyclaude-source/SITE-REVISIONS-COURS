@@ -52,7 +52,10 @@ correction: |
   $4444 = 3 \times 1481 + 1$, donc
 
   $$
-  N = 4444^{4444} \equiv 7^{4444} = \left(7^3\right)^{1481} \times 7 \equiv 7\;[9].
+  \begin{aligned}
+  N &= 4444^{4444} \equiv 7^{4444} \\
+  &= \left(7^3\right)^{1481} \times 7 \equiv 7\;[9].
+  \end{aligned}
   $$
 
   > **4. Démarche.** On majore $4444$ par $10^4$ ; un nombre strictement inférieur à $10^m$ a au plus $m$ chiffres, chacun au plus égal à $9$.
@@ -61,10 +64,21 @@ correction: |
 
   > **5. Démarche.** On majore la somme des chiffres de tout entier compris entre $1$ et $159\,984$, en séparant les deux cas proposés.
 
-  - Si $A \leq 99\,999$, $A$ a au plus $5$ chiffres, donc $B = S(A) \leq 5 \times 9 = 45$.
-  - Si $100\,000 \leq A \leq 159\,984$, $A$ s’écrit avec $6$ chiffres, le premier étant $1$ : $B \leq 1 + 5 \times 9 = 46$.
+  On sait que $1 \leq A \leq 159\,984$. On distingue deux cas selon le nombre de chiffres de $A$.
 
-  Dans tous les cas, $B \leq 46$.
+  **Étape 1 : $A \leq 99\,999$.** $A$ a au plus $5$ chiffres, et chacun vaut au plus $9$, donc
+
+  $$
+  B = S(A) \leq 5 \times 9 = 45.
+  $$
+
+  **Étape 2 : $100\,000 \leq A \leq 159\,984$.** $A$ a $6$ chiffres, et le premier est $1$, donc
+
+  $$
+  B = S(A) \leq 1 + 5 \times 9 = 46.
+  $$
+
+  **Conclusion.** Dans tous les cas, $B \leq 46$.
 
   > **6. Démarche.** On cherche la plus grande somme des chiffres possible pour un entier entre $1$ et $46$.
 
@@ -76,7 +90,16 @@ correction: |
 
   > **8. Démarche.** On vérifie la congruence modulo $9$ et la majoration, puis on calcule.
 
-  $72\,601 \leq 159\,984$ : la majoration de la question 4 est respectée. Et $S(72\,601) = 7 + 2 + 6 + 0 + 1 = 16$, donc $A \equiv 16 \equiv 7\;[9]$, comme prévu par la partie A. Ainsi $B = 16$, qui vérifie bien $B \leq 46$, et $C = S(16) = 1 + 6 = 7$, comme trouvé à la question 7.
+  **Étape 1 : la majoration.** On a bien $72\,601 \leq 159\,984$, comme l’annonce la question 4.
+
+  **Étape 2 : la congruence.** $S(72\,601) = 7 + 2 + 6 + 0 + 1 = 16$, donc $A \equiv 16 \equiv 7\;[9]$, comme prévu par la partie A.
+
+  **Étape 3 : $B$ et $C$.**
+
+  - $B = S(A) = 16$, qui vérifie bien $B \leq 46$ ;
+  - $C = S(16) = 1 + 6 = 7$.
+
+  **Conclusion.** On retrouve la valeur $7$ de la question 7.
 
   **À retenir.** Un entier est congru modulo $9$ à la somme de ses chiffres. Pour déterminer un entier, il suffit parfois de connaître son reste modulo $9$ et de l’encadrer dans un intervalle de longueur inférieure à $9$.
 ---

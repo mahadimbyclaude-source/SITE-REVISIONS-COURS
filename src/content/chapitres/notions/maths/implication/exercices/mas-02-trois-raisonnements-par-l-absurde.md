@@ -42,13 +42,17 @@ correction: |
 
   > **2. Démarche.** Trois cas sont possibles, puisque $p$ et $q$ ne sont pas tous les deux pairs ; dans chacun, on montre que la somme est impaire, donc non nulle.
 
-  Rappelons que $a$, $b$, $c$ sont impairs, qu’un produit est impair si et seulement si tous ses facteurs le sont, et qu’une somme de trois termes dont un seul ou les trois sont impairs est impaire.
+  **Étape 1 : les règles de parité.** Rappelons que $a$, $b$, $c$ sont impairs, qu’un produit est impair si et seulement si tous ses facteurs le sont, et qu’une somme de trois termes dont un seul ou les trois sont impairs est impaire.
+
+  **Étape 2 : les trois cas possibles.** La fraction est irréductible, donc $p$ et $q$ ne sont pas tous les deux pairs.
 
   - $p$ et $q$ impairs : $ap^2$, $bpq$, $cq^2$ sont tous impairs ; la somme de trois impairs est impaire.
   - $p$ pair, $q$ impair : $ap^2$ et $bpq$ sont pairs, $cq^2$ est impair ; la somme est impaire.
   - $p$ impair, $q$ pair : $ap^2$ est impair, $bpq$ et $cq^2$ sont pairs ; la somme est impaire.
 
-  Dans tous les cas, $ap^2 + bpq + cq^2$ est impair, donc différent de $0$ : c’est absurde. L’équation n’a pas de solution rationnelle.
+  **Étape 3 : contradiction.** Dans tous les cas, $ap^2 + bpq + cq^2$ est impair, donc différent de $0$. Or il vaut $0$ d’après la question 1 : c’est absurde.
+
+  **Conclusion.** L’équation $ax^2 + bx + c = 0$ n’a pas de solution rationnelle.
 
   > **3. Démarche.** On applique la partie A avec $a = 1$, $b = 1$, $c = -1$, puis on raisonne encore par l’absurde.
 
@@ -76,7 +80,21 @@ correction: |
 
   > **9. Démarche.** On suppose qu’un tel plus grand nombre existe, et on en fabrique un plus grand.
 
-  Supposons que $r$ soit le plus grand rationnel strictement inférieur à $1$. Le nombre $s = \dfrac{r + 1}{2}$ est rationnel, et comme $r < 1$ : $r = \dfrac{r + r}{2} < \dfrac{r + 1}{2} = s$ et $s = \dfrac{r + 1}{2} < \dfrac{1 + 1}{2} = 1$. Ainsi $s$ est un rationnel strictement inférieur à $1$ et plus grand que $r$ : c’est absurde.
+  **Étape 1 : supposition.** On suppose, par l’absurde, qu’il existe un plus grand rationnel strictement inférieur à $1$, et on le note $r$. On pose $s = \dfrac{r + 1}{2}$, le milieu de $r$ et de $1$.
+
+  **Étape 2 : $s$ est rationnel.** $r + 1$ est rationnel, donc sa moitié aussi.
+
+  **Étape 3 : $s$ est plus grand que $r$ et plus petit que $1$.** Comme $r < 1$ :
+
+  $$
+  r = \frac{r + r}{2} < \frac{r + 1}{2} = s,
+  $$
+
+  $$
+  s = \frac{r + 1}{2} < \frac{1 + 1}{2} = 1.
+  $$
+
+  **Conclusion.** $s$ est un rationnel strictement inférieur à $1$ et strictement plus grand que $r$ : cela contredit la définition de $r$. Il n’existe donc pas de plus grand rationnel strictement inférieur à $1$.
 
   **À retenir.** Le raisonnement par l’absurde est l’outil naturel pour démontrer qu’un objet **n’existe pas** (une solution rationnelle, un plus grand élément) ou qu’une situation est **inévitable** (deux objets dans un même tiroir).
 ---

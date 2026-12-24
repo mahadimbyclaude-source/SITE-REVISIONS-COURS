@@ -41,62 +41,115 @@ correction: |
 
   > **1. Démarche.** On choisit un élève au hasard parmi $500$ : chaque probabilité est un effectif divisé par $500$.
 
-  $$
-  P(M) = \frac{300}{500} = 0{,}6,
-  \qquad
-  P(D) = \frac{300}{500} = 0{,}6,
-  \qquad
-  P(M \cap D) = \frac{180}{500} = 0{,}36.
-  $$
+  On lit les effectifs dans le tableau et on les divise par le total, $500$.
+
+  - $300$ élèves suivent la spécialité maths : $P(M) = \dfrac{300}{500} = 0{,}6$.
+  - $300$ élèves sont demi-pensionnaires : $P(D) = \dfrac{300}{500} = 0{,}6$.
+  - $180$ élèves sont dans les deux cas à la fois : $P(M \cap D) = \dfrac{180}{500} = 0{,}36$.
 
   > **2. Démarche.** Sachant $M$, on ne regarde plus que les $300$ élèves qui suivent la spécialité maths ; sachant $D$, que les $300$ demi-pensionnaires.
 
+  **Étape 1 : $P_M(D)$.** Parmi les $300$ élèves de spécialité maths (première ligne), $180$ sont demi-pensionnaires :
+
   $$
-  P_M(D) = \frac{180}{300} = 0{,}6
-  \qquad\text{et}\qquad
+  P_M(D) = \frac{180}{300} = 0{,}6.
+  $$
+
+  Parmi les élèves qui suivent la spécialité maths, $60\ \%$ sont demi-pensionnaires.
+
+  **Étape 2 : $P_D(M)$.** Parmi les $300$ demi-pensionnaires (première colonne), $180$ suivent la spécialité maths :
+
+  $$
   P_D(M) = \frac{180}{300} = 0{,}6.
   $$
 
-  - $P_M(D) = 0{,}6$ : parmi les élèves qui suivent la spécialité maths, $60\ \%$ sont demi-pensionnaires.
-  - $P_D(M) = 0{,}6$ : parmi les demi-pensionnaires, $60\ \%$ suivent la spécialité maths.
+  Parmi les demi-pensionnaires, $60\ \%$ suivent la spécialité maths.
 
-  Ce sont deux questions différentes, qui ont ici la même réponse.
+  *Attention :* ce sont deux questions différentes. Elles ont ici la même réponse parce que les effectifs $M$ et $D$ sont égaux ($300$ chacun) ; en général, $P_M(D) \neq P_D(M)$.
 
   > **3. Démarche.** On applique la méthode du cours : on compare $P(M \cap D)$ et $P(M) \times P(D)$.
 
-  $P(M) \times P(D) = 0{,}6 \times 0{,}6 = 0{,}36 = P(M \cap D)$ : les événements $M$ et $D$ sont **indépendants**.
+  **Étape 1 : calcul du produit.**
 
-  Interprétation : $P_M(D) = P(D) = 0{,}6$. Savoir qu’un élève suit la spécialité maths ne change pas la probabilité qu’il soit demi-pensionnaire.
+  $$
+  P(M) \times P(D) = 0{,}6 \times 0{,}6 = 0{,}36.
+  $$
+
+  **Étape 2 : comparaison.** On a trouvé $P(M \cap D) = 0{,}36$ : les deux nombres sont égaux.
+
+  **Conclusion.** Les événements $M$ et $D$ sont **indépendants**. Savoir qu’un élève suit la spécialité maths ne change pas la probabilité qu’il soit demi-pensionnaire : $P_M(D) = P(D) = 0{,}6$.
 
   **Partie B.**
 
   > **4. Démarche.** Sur chaque branche du deuxième niveau, on écrit une probabilité conditionnelle, calculée sur la bonne sous-population.
 
-  $P_M(A) = \dfrac{105}{300} = 0{,}35$ et $P_{\overline{M}}(A) = \dfrac{45}{200} = 0{,}225$.
+  **Étape 1 : premier niveau.** $P(M) = 0{,}6$, donc $P(\overline{M}) = 1 - 0{,}6 = 0{,}4$.
 
-  - Premier niveau : $M$ avec $0{,}6$, et $\overline{M}$ avec $0{,}4$.
-  - Après $M$ : $A$ avec $0{,}35$, et $\overline{A}$ avec $0{,}65$.
-  - Après $\overline{M}$ : $A$ avec $0{,}225$, et $\overline{A}$ avec $0{,}775$.
+  **Étape 2 : second niveau.**
+
+  - Parmi les $300$ élèves de spécialité maths, $105$ sont dans l’association : $P_M(A) = \dfrac{105}{300} = 0{,}35$, donc $P_M(\overline{A}) = 0{,}65$.
+  - Parmi les $200$ autres, $45$ sont dans l’association : $P_{\overline{M}}(A) = \dfrac{45}{200} = 0{,}225$, donc $P_{\overline{M}}(\overline{A}) = 0{,}775$.
+
+  **Étape 3 : arbre.**
+
+  $$
+  \begin{array}{ccccc}
+   & & & \overset{0{,}35}{\nearrow} & A \\
+   & \overset{0{,}6}{\nearrow} & M & & \\
+   & & & \underset{0{,}65}{\searrow} & \overline{A} \\
+  \bullet & & & & \\
+   & & & \overset{0{,}225}{\nearrow} & A \\
+   & \underset{0{,}4}{\searrow} & \overline{M} & & \\
+   & & & \underset{0{,}775}{\searrow} & \overline{A}
+  \end{array}
+  $$
 
   > **5. Démarche.** $M$ et $\overline{M}$ forment une partition de l’univers : on additionne les probabilités des deux chemins qui mènent à $A$.
 
+  D’après la formule des probabilités totales :
+
   $$
-  P(A) = P(M) \times P_M(A) + P(\overline{M}) \times P_{\overline{M}}(A) = 0{,}6 \times 0{,}35 + 0{,}4 \times 0{,}225 = 0{,}21 + 0{,}09 = 0{,}3.
+  \begin{aligned}
+  P(A) &= P(M) \times P_M(A) + P(\overline{M}) \times P_{\overline{M}}(A) \\
+  &= 0{,}6 \times 0{,}35 + 0{,}4 \times 0{,}225 \\
+  &= 0{,}21 + 0{,}09 \\
+  &= 0{,}3.
+  \end{aligned}
   $$
 
-  Vérification : $105 + 45 = 150$ élèves font partie de l’association, et $\dfrac{150}{500} = 0{,}3$.
+  **Conclusion.** $P(A) = 0{,}3$ : $30\ \%$ des élèves de Première font partie de l’association sportive.
+
+  *Vérification avec les effectifs :* $105 + 45 = 150$ élèves font partie de l’association, et $\dfrac{150}{500} = 0{,}3$.
 
   > **6. Démarche.** Même méthode qu’à la question 3.
 
-  $P(M \cap A) = 0{,}21$ alors que $P(M) \times P(A) = 0{,}6 \times 0{,}3 = 0{,}18$. Ces nombres sont différents : $M$ et $A$ ne sont **pas indépendants**. En effet, $P_M(A) = 0{,}35$ est supérieure à $P(A) = 0{,}3$.
+  **Étape 1 : intersection.** D’après l’arbre :
+
+  $$
+  P(M \cap A) = 0{,}6 \times 0{,}35 = 0{,}21.
+  $$
+
+  **Étape 2 : produit.**
+
+  $$
+  P(M) \times P(A) = 0{,}6 \times 0{,}3 = 0{,}18.
+  $$
+
+  **Conclusion.** $0{,}21 \neq 0{,}18$, donc $M$ et $A$ ne sont **pas indépendants**. Les élèves de spécialité maths font plus souvent partie de l’association que les autres : $P_M(A) = 0{,}35$, alors que $P(A) = 0{,}3$.
 
   > **7. Démarche.** On connaît le résultat du deuxième niveau ($A$) et on cherche le premier ($M$) : on « remonte » l’arbre avec la définition de la probabilité conditionnelle.
 
   $$
-  P_A(M) = \frac{P(M \cap A)}{P(A)} = \frac{0{,}21}{0{,}3} = 0{,}7.
+  \begin{aligned}
+  P_A(M) &= \frac{P(M \cap A)}{P(A)} \\
+  &= \frac{0{,}21}{0{,}3} \\
+  &= 0{,}7.
+  \end{aligned}
   $$
 
-  Vérification avec les effectifs : $\dfrac{105}{150} = 0{,}7$.
+  **Conclusion.** Sachant que l’élève fait partie de l’association sportive, la probabilité qu’il suive la spécialité maths est $0{,}7$.
+
+  *Vérification avec les effectifs :* $\dfrac{105}{150} = 0{,}7$.
 
   **À retenir.** Dans un tableau, une probabilité conditionnelle se calcule en se restreignant à une ligne ou à une colonne. Pour tester l’indépendance, on **calcule** $P(A \cap B)$ et $P(A) \times P(B)$ et on les compare : l’intuition ne suffit pas.
 ---

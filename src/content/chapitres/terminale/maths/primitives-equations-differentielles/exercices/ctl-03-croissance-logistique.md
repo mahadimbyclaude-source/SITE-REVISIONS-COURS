@@ -41,41 +41,88 @@ correction: |
 
   > **1. Démarche.** On reconnaît l’équation $y' = ay$, dont les solutions sont $C\mathrm{e}^{at}$, puis on utilise la condition initiale.
 
-  $y(t) = C\mathrm{e}^{0,5t}$ et $y(0) = C = 1$, donc $y(t) = \mathrm{e}^{0,5t}$, qui tend vers $+\infty$. Une population ne peut pas croître indéfiniment (place et nourriture limitées) : ce modèle n’est réaliste qu’au début.
+  **Étape 1 : solution.** C’est une équation $y' = ay$ avec $a = 0{,}5$ : $y(t) = C\mathrm{e}^{0{,}5t}$. La condition $y(0) = 1$ donne $C = 1$, donc $y(t) = \mathrm{e}^{0{,}5t}$.
+
+  **Étape 2 : limite.** $0{,}5t$ tend vers $+\infty$, donc $y(t)$ tend vers $+\infty$.
+
+  **Conclusion.** Une population ne peut pas augmenter indéfiniment, car la place et la nourriture sont limitées : ce modèle n’est réaliste qu’au début.
 
   **Partie B.**
 
   > **2. Démarche.** L’équation logistique n’est pas de la forme $y' = ay + b$ à cause du terme en $y^2$. Le changement de fonction $z = \dfrac{1}{y}$ la transforme en une équation que l’on sait résoudre : on dérive $z$ comme l’inverse d’une fonction.
 
-  $z = \dfrac{1}{y}$ donne $z' = -\dfrac{y'}{y^2}$. Or $y' = 0,5\,y - 0,05\,y^2$, donc :
+  **Étape 1 : dérivée de $z$.** $z = \dfrac{1}{y}$, donc $z' = -\dfrac{y'}{y^2}$.
+
+  **Étape 2 : remplacement de $y'$.** On développe : $y' = 0{,}5\,y - 0{,}05\,y^2$. Alors :
 
   $$
-  z' = -\frac{0,5\,y - 0,05\,y^2}{y^2} = -\frac{0,5}{y} + 0,05 = -0,5\,z + 0,05.
+  \begin{aligned}
+  z' &= -\frac{0{,}5\,y - 0{,}05\,y^2}{y^2} \\
+  &= -\frac{0{,}5}{y} + 0{,}05 \\
+  &= -0{,}5\,z + 0{,}05.
+  \end{aligned}
   $$
+
+  **Conclusion.** $z$ vérifie bien $z' = -0{,}5\,z + 0{,}05$.
 
   > **3. Démarche.** On résout l’équation $z' = az + b$, on fixe la constante avec $z(0) = \dfrac{1}{y(0)}$, puis on revient à $y = \dfrac{1}{z}$.
 
-  La solution constante est $-\dfrac{0,05}{-0,5} = 0,1$, donc $z(t) = C\mathrm{e}^{-0,5t} + 0,1$. Comme $z(0) = \dfrac{1}{y(0)} = 1$, on a $C + 0,1 = 1$, soit $C = 0,9$. Ainsi :
+  **Étape 1 : toutes les solutions.** $a = -0{,}5$ et $b = 0{,}05$, donc la solution constante est $-\dfrac{0{,}05}{-0{,}5} = 0{,}1$. Ainsi $z(t) = C\mathrm{e}^{-0{,}5t} + 0{,}1$, avec $C \in \R$.
+
+  **Étape 2 : condition initiale.** $z(0) = \dfrac{1}{y(0)} = 1$, donc $C + 0{,}1 = 1$ et $C = 0{,}9$.
+
+  **Étape 3 : retour à $y$.** $y = \dfrac{1}{z}$. On multiplie ensuite le numérateur et le dénominateur par $10$ :
 
   $$
-  y(t) = \frac{1}{0,1 + 0,9\,\mathrm{e}^{-0,5t}} = \frac{10}{1 + 9\,\mathrm{e}^{-0,5t}}.
+  \begin{aligned}
+  y(t) &= \frac{1}{0{,}1 + 0{,}9\,\mathrm{e}^{-0{,}5t}} \\
+  &= \frac{10}{1 + 9\,\mathrm{e}^{-0{,}5t}}.
+  \end{aligned}
   $$
 
-  > **4. Démarche.** Le dénominateur est une fonction décroissante de $t$ : l’inverse varie en sens contraire. La limite se calcule avec celle de $\mathrm{e}^{-0,5t}$.
+  *Vérification :* $y(0) = \dfrac{10}{1 + 9} = 1$.
 
-  La fonction $t \mapsto 1 + 9\,\mathrm{e}^{-0,5t}$ est strictement décroissante et strictement positive, donc $y$ est strictement croissante. On peut aussi le voir sur l’équation : $0 < y < 10$, donc $y' = 0,5\,y\left(1 - \dfrac{y}{10}\right) > 0$.
+  > **4. Démarche.** Le dénominateur est une fonction décroissante de $t$ : l’inverse varie en sens contraire. La limite se calcule avec celle de $\mathrm{e}^{-0{,}5t}$.
 
-  $\lim\limits_{t \to +\infty} \mathrm{e}^{-0,5t} = 0$, donc $\lim\limits_{t \to +\infty} y(t) = 10$. La population croît et se stabilise vers $10\,000$ bactéries : c’est la capacité maximale du milieu.
+  **Étape 1 : variations.** $t \mapsto \mathrm{e}^{-0{,}5t}$ est strictement décroissante, donc $t \mapsto 1 + 9\,\mathrm{e}^{-0{,}5t}$ aussi, et elle est strictement positive. En prenant l’inverse, le sens de variation change : $y$ est strictement croissante.
+
+  **Étape 2 : limite.** $\mathrm{e}^{-0{,}5t}$ tend vers $0$, donc $y(t)$ tend vers $\dfrac{10}{1 + 0} = 10$.
+
+  **Conclusion.** La population augmente et se stabilise vers $10$ milliers, soit $10\,000$ bactéries : c’est la capacité maximale du milieu.
 
   > **5. Démarche.** On résout une équation, puis une inéquation, en isolant l’exponentielle et en appliquant $\ln$.
 
-  $y(t) = 5 \iff 1 + 9\,\mathrm{e}^{-0,5t} = 2 \iff \mathrm{e}^{-0,5t} = \dfrac{1}{9} \iff t = 2\ln 9 \approx 4,4$ heures.
+  **Étape 1 : moitié de la valeur limite.**
 
-  $y(t) \geq 9 \iff 1 + 9\,\mathrm{e}^{-0,5t} \leq \dfrac{10}{9} \iff \mathrm{e}^{-0,5t} \leq \dfrac{1}{81} \iff t \geq 2\ln 81 \approx 8,8$ heures.
+  $$
+  \begin{aligned}
+  y(t) = 5 &\iff 1 + 9\,\mathrm{e}^{-0{,}5t} = 2 \\
+  &\iff \mathrm{e}^{-0{,}5t} = \frac{1}{9} \\
+  &\iff -0{,}5t = -\ln 9 \\
+  &\iff t = 2\ln 9.
+  \end{aligned}
+  $$
+
+  **Étape 2 : $90\,\%$ de la valeur limite.** On cherche $t$ tel que $y(t) \geq 9$. Tous les nombres sont positifs :
+
+  $$
+  \begin{aligned}
+  y(t) \geq 9 &\iff 1 + 9\,\mathrm{e}^{-0{,}5t} \leq \frac{10}{9} \\
+  &\iff 9\,\mathrm{e}^{-0{,}5t} \leq \frac{1}{9} \\
+  &\iff \mathrm{e}^{-0{,}5t} \leq \frac{1}{81} \\
+  &\iff t \geq 2\ln 81.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La population atteint la moitié de sa valeur limite au bout de $2\ln 9 \approx 4{,}4$ heures, et $90\,\%$ de cette valeur au bout de $2\ln 81 \approx 8{,}8$ heures.
 
   > **6. Démarche.** On calcule les deux effectifs en $t = 2$ et on compare.
 
-  Modèle exponentiel : $\mathrm{e}^{1} \approx 2,72$ milliers. Modèle logistique : $\dfrac{10}{1 + 9\,\mathrm{e}^{-1}} \approx 2,32$ milliers. Les deux modèles sont proches au début, mais le modèle logistique croît moins vite et reste borné.
+  **Modèle exponentiel :** $\mathrm{e}^{0{,}5 \times 2} = \mathrm{e} \approx 2{,}72$ milliers.
+
+  **Modèle logistique :** $\dfrac{10}{1 + 9\,\mathrm{e}^{-1}} \approx 2{,}32$ milliers.
+
+  **Conclusion.** Les deux modèles sont encore assez proches au bout de $2$ heures. Le modèle logistique augmente moins vite et reste borné, alors que le modèle exponentiel tend vers l’infini.
 
   **À retenir.** Une équation qui n’est pas de la forme $y' = ay + b$ peut s’y ramener par un changement de fonction suggéré par l’énoncé (ici $z = \dfrac{1}{y}$). On résout l’équation en $z$, puis on revient à $y$.
 ---

@@ -21,19 +21,33 @@ indices:
 correction: |
   > **1. Démarche.** Comme $2 + \mathrm{i} \neq 0$, on divise par $2 + \mathrm{i}$, puis on met le quotient sous forme algébrique avec le conjugué du dénominateur.
 
+  **Étape 1 : isoler $z$.** $2 + \mathrm{i} \neq 0$, donc $z = \dfrac{3 - \mathrm{i}}{2 + \mathrm{i}}$.
+
+  **Étape 2 : forme algébrique.** On multiplie par $2 - \mathrm{i}$, conjugué du dénominateur :
+
   $$
-  z = \frac{3 - \mathrm{i}}{2 + \mathrm{i}} = \frac{(3 - \mathrm{i})(2 - \mathrm{i})}{2^2 + 1^2} = \frac{6 - 3\mathrm{i} - 2\mathrm{i} + \mathrm{i}^2}{5} = \frac{5 - 5\mathrm{i}}{5} = 1 - \mathrm{i}.
+  \begin{aligned}
+  z &= \frac{(3 - \mathrm{i})(2 - \mathrm{i})}{2^2 + 1^2} \\
+  &= \frac{6 - 3\mathrm{i} - 2\mathrm{i} + \mathrm{i}^2}{5} \\
+  &= \frac{5 - 5\mathrm{i}}{5} \\
+  &= 1 - \mathrm{i}.
+  \end{aligned}
   $$
 
-  La solution est $1 - \mathrm{i}$.
+  **Conclusion.** L’équation a une seule solution : $1 - \mathrm{i}$.
 
   > **2. Démarche.** On ne peut pas « factoriser » $z$ et $\overline{z}$ ensemble. On pose $z = x + \mathrm{i}y$, donc $\overline{z} = x - \mathrm{i}y$, et on utilise l’unicité de la forme algébrique.
 
+  **Étape 1 : poser $z = x + \mathrm{i}y$.** $x$ et $y$ sont réels, et $\overline{z} = x - \mathrm{i}y$ :
+
   $$
-  z + 2\overline{z} = x + \mathrm{i}y + 2x - 2\mathrm{i}y = 3x - \mathrm{i}y.
+  \begin{aligned}
+  z + 2\overline{z} &= x + \mathrm{i}y + 2x - 2\mathrm{i}y \\
+  &= 3x - \mathrm{i}y.
+  \end{aligned}
   $$
 
-  L’équation s’écrit $3x - \mathrm{i}y = 6 - 3\mathrm{i}$. Comme $x$ et $y$ sont réels, on identifie parties réelles et parties imaginaires :
+  **Étape 2 : identifier.** L’équation s’écrit $3x - \mathrm{i}y = 6 - 3\mathrm{i}$. Deux complexes sont égaux si et seulement si leurs parties réelles sont égales et leurs parties imaginaires aussi :
 
   $$
   \begin{cases} 3x = 6 \\ -y = -3 \end{cases}
@@ -41,33 +55,39 @@ correction: |
   \begin{cases} x = 2 \\ y = 3 \end{cases}
   $$
 
-  La solution est $2 + 3\mathrm{i}$.
+  **Conclusion.** L’équation a une seule solution : $2 + 3\mathrm{i}$.
 
-  Vérification : $2 + 3\mathrm{i} + 2(2 - 3\mathrm{i}) = 6 - 3\mathrm{i}$.
+  *Vérification :* $2 + 3\mathrm{i} + 2(2 - 3\mathrm{i}) = 6 - 3\mathrm{i}$.
 
   > **3. Démarche.** Même méthode ; il faut développer $\mathrm{i}\,\overline{z}$ avec soin.
 
-  $$
-  2z + \mathrm{i}\,\overline{z} = 2x + 2\mathrm{i}y + \mathrm{i}(x - \mathrm{i}y) = 2x + 2\mathrm{i}y + \mathrm{i}x + y = (2x + y) + \mathrm{i}(x + 2y).
-  $$
-
-  On identifie avec $1 + 4\mathrm{i}$ :
-
-  On remplace la seconde équation par $2L_2 - L_1$ :
+  **Étape 1 : poser $z = x + \mathrm{i}y$.**
 
   $$
-  \begin{cases} 2x + y = 1 \\ x + 2y = 4 \end{cases}
-  \iff
-  \begin{cases} 2x + y = 1 \\ 3y = 7 \end{cases}
-  \iff
-  \begin{cases} x = -\dfrac{2}{3} \\[4pt] y = \dfrac{7}{3} \end{cases}
+  \begin{aligned}
+  2z + \mathrm{i}\,\overline{z} &= 2x + 2\mathrm{i}y + \mathrm{i}(x - \mathrm{i}y) \\
+  &= 2x + 2\mathrm{i}y + \mathrm{i}x + y \\
+  &= (2x + y) + \mathrm{i}(x + 2y).
+  \end{aligned}
   $$
 
-  La seconde équation donne $y = \dfrac{7}{3}$, puis la première $x = \dfrac{1 - y}{2} = -\dfrac{2}{3}$.
+  On a utilisé $-\mathrm{i}^2y = y$.
 
-  La solution est $z = -\dfrac{2}{3} + \dfrac{7}{3}\mathrm{i}$.
+  **Étape 2 : identifier avec $1 + 4\mathrm{i}$.** On remplace ensuite la seconde équation par $2L_2 - L_1$ :
 
-  Vérification : $2z = -\dfrac{4}{3} + \dfrac{14}{3}\mathrm{i}$ et $\mathrm{i}\,\overline{z} = \mathrm{i}\left(-\dfrac{2}{3} - \dfrac{7}{3}\mathrm{i}\right) = \dfrac{7}{3} - \dfrac{2}{3}\mathrm{i}$ ; la somme vaut $1 + 4\mathrm{i}$.
+  $$
+  \begin{aligned}
+  & \begin{cases} 2x + y = 1 \\ x + 2y = 4 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} 2x + y = 1 \\ 3y = 7 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = -\dfrac{2}{3} \\[4pt] y = \dfrac{7}{3} \end{cases}
+  \end{aligned}
+  $$
+
+  La seconde équation donne $y = \dfrac{7}{3}$, puis la première donne $x = \dfrac{1 - y}{2} = -\dfrac{2}{3}$.
+
+  **Conclusion.** L’équation a une seule solution : $-\dfrac{2}{3} + \dfrac{7}{3}\mathrm{i}$.
+
+  *Vérification :* $2z = -\dfrac{4}{3} + \dfrac{14}{3}\mathrm{i}$ et $\mathrm{i}\,\overline{z} = \mathrm{i}\left(-\dfrac{2}{3} - \dfrac{7}{3}\mathrm{i}\right) = \dfrac{7}{3} - \dfrac{2}{3}\mathrm{i}$. La somme est bien $1 + 4\mathrm{i}$.
 
   **À retenir.** Une équation qui ne contient que $z$ se résout comme dans $\R$. Dès que $\overline{z}$ apparaît, on pose $z = x + \mathrm{i}y$ et on identifie parties réelles et imaginaires : une équation complexe donne deux équations réelles.
 ---

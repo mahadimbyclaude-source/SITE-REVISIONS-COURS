@@ -36,13 +36,19 @@ correction: |
   Sur $\interff{0}{\pi}$, $\sin x \geq 0$, donc $BC = \sin x - (-\sin x) = 2\sin x$. La droite $(BC)$ est la droite verticale d’équation $X = \cos x$, et $\cos x \geq -1$ : la hauteur issue de $A$ vaut $\cos x - (-1) = 1 + \cos x$.
 
   $$
-  \mathcal{A}(x) = \frac{1}{2} \times 2\sin x \times (1 + \cos x) = \sin x\,(1 + \cos x).
+  \begin{aligned}
+  \mathcal{A}(x) &= \frac{1}{2} \times 2\sin x \times (1 + \cos x) \\
+  &= \sin x\,(1 + \cos x).
+  \end{aligned}
   $$
 
   > **2. Démarche.** On développe $\mathcal{A}(x) = \sin x + \sin x\cos x$, on dérive le produit, puis on utilise $\sin^2 x = 1 - \cos^2 x$ pour n’avoir que des cosinus.
 
   $$
-  \mathcal{A}'(x) = \cos x + \bigl(\cos x \times \cos x + \sin x \times (-\sin x)\bigr) = \cos x + \cos^2 x - \sin^2 x.
+  \begin{aligned}
+  \mathcal{A}'(x) &= \cos x + \bigl(\cos x \times \cos x + \sin x \times (-\sin x)\bigr) \\
+  &= \cos x + \cos^2 x - \sin^2 x.
+  \end{aligned}
   $$
 
   Avec $\sin^2 x = 1 - \cos^2 x$ : $\mathcal{A}'(x) = \cos x + \cos^2 x - 1 + \cos^2 x = 2\cos^2 x + \cos x - 1$.
@@ -51,8 +57,12 @@ correction: |
 
   > **3. Démarche.** On étudie le signe de chaque facteur sur $\interff{0}{\pi}$, en utilisant la décroissance du cosinus sur cet intervalle.
 
+  **Étape 1 : signe de chaque facteur de $\mathcal{A}'(x)$.**
+
   - $\cos x + 1 \geq 0$, et ne s’annule qu’en $x = \pi$.
   - Le cosinus est strictement décroissant sur $\interff{0}{\pi}$ et $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$ : $2\cos x - 1 > 0$ sur $\interfo{0}{\frac{\pi}{3}}$ et $2\cos x - 1 < 0$ sur $\interof{\frac{\pi}{3}}{\pi}$.
+
+  **Étape 2 : tableau de variations.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -70,28 +80,50 @@ correction: |
 
   avec $\mathcal{A}(0) = 0 \times 2 = 0$, $\mathcal{A}(\pi) = 0 \times 0 = 0$ et $\mathcal{A}\left(\dfrac{\pi}{3}\right) = \dfrac{\sqrt{3}}{2} \times \dfrac{3}{2} = \dfrac{3\sqrt{3}}{4}$.
 
+  **Conclusion.** $\mathcal{A}$ est croissante sur $\interff{0}{\frac{\pi}{3}}$, puis décroissante sur $\interff{\frac{\pi}{3}}{\pi}$. Son maximum est $\dfrac{3\sqrt{3}}{4}$, atteint en $\dfrac{\pi}{3}$.
+
   > **4. Démarche.** On lit le maximum dans le tableau, puis on calcule les trois côtés du triangle pour $x = \dfrac{\pi}{3}$.
 
-  L’aire maximale est $\dfrac{3\sqrt{3}}{4} \approx 1{,}30$, atteinte pour $x = \dfrac{\pi}{3}$. Alors $B\left(\dfrac{1}{2} \,;\, \dfrac{\sqrt{3}}{2}\right)$ et $C\left(\dfrac{1}{2} \,;\, -\dfrac{\sqrt{3}}{2}\right)$ :
+  **Étape 1 : aire maximale.** L’aire maximale est $\dfrac{3\sqrt{3}}{4} \approx 1{,}30$, atteinte pour $x = \dfrac{\pi}{3}$. Alors $B\left(\dfrac{1}{2} \,;\, \dfrac{\sqrt{3}}{2}\right)$ et $C\left(\dfrac{1}{2} \,;\, -\dfrac{\sqrt{3}}{2}\right)$ :
+
+  **Étape 2 : longueurs des côtés.** $BC = \sqrt{3}$, et
 
   $$
-  BC = \sqrt{3}
-  \qquad\text{et}\qquad
-  AB^2 = AC^2 = \left(\frac{1}{2} + 1\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2 = \frac{9}{4} + \frac{3}{4} = 3.
+  \begin{aligned}
+  AB^2 = AC^2 &= \left(\frac{1}{2} + 1\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2 \\
+  &= \frac{9}{4} + \frac{3}{4} \\
+  &= 3.
+  \end{aligned}
   $$
 
-  Les trois côtés mesurent $\sqrt{3}$ : parmi ces triangles inscrits, le plus grand est **équilatéral**.
+  **Conclusion.** Les trois côtés mesurent $\sqrt{3}$ : parmi ces triangles inscrits, le plus grand est **équilatéral**.
 
   > **5.a. Démarche.** On remplace $x$ par $\dfrac{\pi}{2}$. Pour la nature du triangle, on remarque que $[BC]$ est alors un diamètre du cercle.
 
-  $\mathcal{A}\left(\dfrac{\pi}{2}\right) = 1 \times (1 + 0) = 1$. Pour $x = \dfrac{\pi}{2}$, $B(0 \,;\, 1)$ et $C(0 \,;\, -1)$ : $[BC]$ est un diamètre de $\mathcal{C}$, et $A$ est sur ce cercle. Le triangle $ABC$ est donc **rectangle en $A$** (un triangle inscrit dans un cercle et dont un côté est un diamètre est rectangle). Il est rectangle isocèle.
+  **Étape 1 : aire.** On remplace $x$ par $\dfrac{\pi}{2}$ :
+
+  $$
+  \begin{aligned}
+  \mathcal{A}\left(\frac{\pi}{2}\right) &= \sin\frac{\pi}{2} \times \left(1 + \cos\frac{\pi}{2}\right) \\
+  &= 1 \times (1 + 0) \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Étape 2 : nature du triangle.** Pour $x = \dfrac{\pi}{2}$, on a $B(0 \,;\, 1)$ et $C(0 \,;\, -1)$ : $[BC]$ est un diamètre de $\mathcal{C}$, et $A$ est sur ce cercle. Un triangle inscrit dans un cercle et dont un côté est un diamètre est rectangle : $ABC$ est **rectangle en $A$**. De plus $AB = AC$, par symétrie par rapport à l’axe des abscisses.
+
+  **Conclusion.** L’aire vaut $1$, et le triangle $ABC$ est rectangle isocèle en $A$.
 
   > **5.b. Démarche.** On utilise le tableau de variations : sur chaque intervalle où $\mathcal{A}$ est strictement monotone, on regarde si $1$ est entre les valeurs aux bornes.
+
+  **Étape 1 : compter les solutions.**
 
   - Sur $\interff{0}{\frac{\pi}{3}}$, $\mathcal{A}$ est strictement croissante de $0$ à $\dfrac{3\sqrt{3}}{4} \approx 1{,}30$, et $0 < 1 < \dfrac{3\sqrt{3}}{4}$ : une unique solution $\alpha$.
   - Sur $\interff{\frac{\pi}{3}}{\pi}$, $\mathcal{A}$ est strictement décroissante de $\dfrac{3\sqrt{3}}{4}$ à $0$ : une unique solution, qui est $\dfrac{\pi}{2}$ d’après 5.a.
 
-  L’équation a donc exactement deux solutions. La calculatrice donne $\mathcal{A}(0{,}57) \approx 0{,}994 < 1$ et $\mathcal{A}(0{,}58) \approx 1{,}006 > 1$ ; comme $\mathcal{A}$ est croissante sur $\interff{0}{\frac{\pi}{3}}$, on a $0{,}57 < \alpha < 0{,}58$.
+  **Étape 2 : encadrer $\alpha$.** L’équation a donc exactement deux solutions. La calculatrice donne $\mathcal{A}(0{,}57) \approx 0{,}994 < 1$ et $\mathcal{A}(0{,}58) \approx 1{,}006 > 1$ ; comme $\mathcal{A}$ est croissante sur $\interff{0}{\frac{\pi}{3}}$, on a $0{,}57 < \alpha < 0{,}58$.
+
+  **Conclusion.** Les solutions sont $\alpha$, avec $0{,}57 < \alpha < 0{,}58$, et $\dfrac{\pi}{2}$.
 
   > **5.c. Démarche.** On lit l’inéquation $\mathcal{A}(x) \geq 1$ sur le tableau de variations, entre les deux solutions trouvées.
 

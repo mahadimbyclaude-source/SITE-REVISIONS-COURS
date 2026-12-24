@@ -22,21 +22,55 @@ indices:
 correction: |
   > **1. Démarche.** On cherche une combinaison linéaire égale à $1$.
 
-  $(n + 2) - (n + 1) = 1$, soit $(n + 1) \times (-1) + (n + 2) \times 1 = 1$. D’après le théorème de Bézout, $n + 1$ et $n + 2$ sont premiers entre eux.
+  **Étape 1 : combinaison linéaire.**
+
+  $$
+  (n + 2) \times 1 + (n + 1) \times (-1) = 1.
+  $$
+
+  **Conclusion.** D’après le théorème de Bézout, $n + 1$ et $n + 2$ sont premiers entre eux.
 
   > **2. Démarche.** On élimine $n$ en multipliant $2n + 1$ par $3$ et $3n + 1$ par $2$.
 
-  $3(2n + 1) - 2(3n + 1) = 6n + 3 - 6n - 2 = 1$. Donc $2n + 1$ et $3n + 1$ sont premiers entre eux.
+  **Étape 1 : éliminer $n$.** $3 \times 2n = 6n$ et $2 \times 3n = 6n$, donc on multiplie $2n + 1$ par $3$ et $3n + 1$ par $2$ :
+
+  $$
+  \begin{aligned}
+  3(2n + 1) - 2(3n + 1) &= 6n + 3 - 6n - 2 \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** D’après le théorème de Bézout, $2n + 1$ et $3n + 1$ sont premiers entre eux.
 
   > **3. Démarche.** On élimine $n$ avec les coefficients $7$ et $-5$.
 
-  $7(5n + 3) - 5(7n + 4) = 35n + 21 - 35n - 20 = 1$. Donc $5n + 3$ et $7n + 4$ sont premiers entre eux.
+  **Étape 1 : éliminer $n$.** $7 \times 5n = 35n$ et $5 \times 7n = 35n$ :
+
+  $$
+  \begin{aligned}
+  & 7(5n + 3) - 5(7n + 4) \\
+  =\ & 35n + 21 - 35n - 20 \\
+  =\ & 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** D’après le théorème de Bézout, $5n + 3$ et $7n + 4$ sont premiers entre eux.
 
   > **4. Démarche.** On cherche à la main des multiples de $14$ et $45$ qui diffèrent de $1$.
 
-  $14 \times 16 = 224$ et $45 \times 5 = 225$ : $45 \times 5 + 14 \times (-16) = 1$. Les coefficients $u = -16$ (pour $14$) et $v = 5$ (pour $45$) conviennent, et $14$ et $45$ sont premiers entre eux.
+  **Étape 1 : multiples voisins.** $45 \times 5 = 225$ et $14 \times 16 = 224$ : ils diffèrent de $1$.
 
-  Conclusion : dans les quatre cas, une combinaison linéaire à coefficients entiers vaut $1$, donc les deux entiers sont premiers entre eux.
+  **Étape 2 : relation de Bézout.**
+
+  $$
+  \begin{aligned}
+  14 \times (-16) + 45 \times 5 &= -224 + 225 \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les coefficients $u = -16$ et $v = 5$ conviennent : $14$ et $45$ sont premiers entre eux.
 
   **À retenir.** Pour prouver que $\operatorname{PGCD}(a\,;\,b) = 1$, trouver $u$ et $v$ tels que $au + bv = 1$ suffit. Avec des expressions en $n$, on choisit les coefficients qui annulent les termes en $n$.
 ---

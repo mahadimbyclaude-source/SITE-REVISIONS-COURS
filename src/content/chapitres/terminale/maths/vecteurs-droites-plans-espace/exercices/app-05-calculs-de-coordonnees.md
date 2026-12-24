@@ -23,31 +23,76 @@ indices:
 correction: |
   > **1. Démarche.** Pour chaque vecteur, coordonnées de l’extrémité moins coordonnées de l’origine.
 
-  $\overrightarrow{AB}(2\,;\,-2\,;\,2)$, $\overrightarrow{AC}(-2\,;\,-1\,;\,1)$ et $\overrightarrow{BC}(-4\,;\,1\,;\,-1)$.
+  $$
+  \begin{aligned}
+  \overrightarrow{AB}&\,(3 - 1\,;\,0 - 2\,;\,1 - (-1)) = (2\,;\,-2\,;\,2) \\
+  \overrightarrow{AC}&\,(-1 - 1\,;\,1 - 2\,;\,0 - (-1)) = (-2\,;\,-1\,;\,1) \\
+  \overrightarrow{BC}&\,(-1 - 3\,;\,1 - 0\,;\,0 - 1) = (-4\,;\,1\,;\,-1)
+  \end{aligned}
+  $$
+
+  *Vérification :* $\overrightarrow{AB} + \overrightarrow{BC}$ a pour coordonnées $(-2\,;\,-1\,;\,1)$, c’est bien $\overrightarrow{AC}$.
 
   > **2. Démarche.** Moyenne des coordonnées des extrémités.
 
-  $I\left(\dfrac{3 + (-1)}{2}\,;\,\dfrac{0 + 1}{2}\,;\,\dfrac{1 + 0}{2}\right)$, soit $I\left(1\,;\,\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$.
+  $$
+  I\left(\frac{3 + (-1)}{2}\,;\,\frac{0 + 1}{2}\,;\,\frac{1 + 0}{2}\right), \qquad \text{soit } I\left(1\,;\,\frac{1}{2}\,;\,\frac{1}{2}\right).
+  $$
 
   > **3. Démarche.** On traduit « $ABCD$ parallélogramme » par une égalité de vecteurs, puis on résout coordonnée par coordonnée.
 
-  $ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AD} = \overrightarrow{BC}$, c’est-à-dire $x_D - 1 = -4$, $y_D - 2 = 1$, $z_D + 1 = -1$. Donc $D(-3\,;\,3\,;\,-2)$.
+  **Étape 1 : égalité de vecteurs.** $ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AD} = \overrightarrow{BC}$.
 
-  *Vérification* : $\overrightarrow{DC}(2\,;\,-2\,;\,2) = \overrightarrow{AB}$.
+  **Étape 2 : coordonnées.** Avec $D(x_D\,;\,y_D\,;\,z_D)$ :
+
+  $$
+  \begin{cases} x_D - 1 = -4 \\ y_D - 2 = 1 \\ z_D + 1 = -1 \end{cases}
+  \iff
+  \begin{cases} x_D = -3 \\ y_D = 3 \\ z_D = -2 \end{cases}
+  $$
+
+  **Conclusion.** $D(-3\,;\,3\,;\,-2)$.
+
+  *Vérification :* $\overrightarrow{DC}$ a pour coordonnées $(2\,;\,-2\,;\,2)$, c’est bien $\overrightarrow{AB}$.
 
   > **4. Démarche.** Formule de la distance (repère orthonormé), puis réciproque du théorème de Pythagore avec le plus grand côté.
 
+  **Étape 1 : longueurs.** Le repère est orthonormé :
+
   $$
-  AB = \sqrt{4 + 4 + 4} = \sqrt{12}, \qquad AC = \sqrt{4 + 1 + 1} = \sqrt{6}, \qquad BC = \sqrt{16 + 1 + 1} = \sqrt{18}.
+  \begin{aligned}
+  AB &= \sqrt{2^2 + (-2)^2 + 2^2} = \sqrt{12} \\
+  AC &= \sqrt{(-2)^2 + (-1)^2 + 1^2} = \sqrt{6} \\
+  BC &= \sqrt{(-4)^2 + 1^2 + (-1)^2} = \sqrt{18}
+  \end{aligned}
   $$
 
-  Le plus grand côté est $[BC]$, et $AB^2 + AC^2 = 12 + 6 = 18 = BC^2$. D’après la réciproque du théorème de Pythagore, le triangle $ABC$ est rectangle en $A$.
+  **Étape 2 : réciproque du théorème de Pythagore.** Le plus grand côté est $[BC]$ :
+
+  $$
+  \begin{aligned}
+  BC^2 &= 18 \\
+  AB^2 + AC^2 &= 12 + 6 = 18
+  \end{aligned}
+  $$
+
+  **Conclusion.** $BC^2 = AB^2 + AC^2$ : le triangle $ABC$ est rectangle en $A$.
 
   > **5. Démarche.** On calcule $AI$ avec les coordonnées, puis on se souvient d’une propriété du triangle rectangle.
 
-  $\overrightarrow{AI}\left(0\,;\,-\dfrac{3}{2}\,;\,\dfrac{3}{2}\right)$, donc $AI = \sqrt{0 + \dfrac{9}{4} + \dfrac{9}{4}} = \sqrt{\dfrac{9}{2}} = \dfrac{3}{\sqrt{2}}$. Et $\dfrac{BC}{2} = \dfrac{\sqrt{18}}{2} = \dfrac{3\sqrt{2}}{2} = \dfrac{3}{\sqrt{2}}$.
+  **Étape 1 : longueur $AI$.** $\overrightarrow{AI}$ a pour coordonnées $\left(0\,;\,-\dfrac{3}{2}\,;\,\dfrac{3}{2}\right)$ :
 
-  Donc $AI = \dfrac{BC}{2}$. C’était prévisible : dans un triangle rectangle, le milieu de l’hypoténuse est le centre du cercle circonscrit, donc il est à la même distance des trois sommets. Le triangle $ABC$ est plan, et cette propriété de géométrie plane s’applique dans son plan.
+  $$
+  \begin{aligned}
+  AI &= \sqrt{0 + \frac{9}{4} + \frac{9}{4}} \\
+  &= \sqrt{\frac{18}{4}} \\
+  &= \frac{\sqrt{18}}{2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : comparaison.** $BC = \sqrt{18}$, donc $AI = \dfrac{BC}{2}$.
+
+  **Conclusion.** C’était prévisible : dans un triangle rectangle, le milieu de l’hypoténuse est le centre du cercle circonscrit, donc il est à la même distance des trois sommets. Cette propriété de géométrie plane s’applique dans le plan $(ABC)$.
 
   **À retenir.** Les formules du plan s’étendent à l’espace en ajoutant une troisième coordonnée : vecteur, milieu, et, dans un repère orthonormé, distance. Un parallélogramme se traduit par une égalité de vecteurs.
 ---

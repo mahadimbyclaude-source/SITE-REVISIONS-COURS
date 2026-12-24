@@ -27,39 +27,79 @@ indices:
     Pour la question 5, $f_m(x) \geq -1$ pour tout $x$ équivaut à : le minimum $-\mathrm{e}^{-m-1}$ est supérieur ou égal à $-1$.
 
 correction: |
-  **1.** Pour tout réel $m$, $f_m$ est dérivable sur $\R$. On pose $u(x) = x + m$ et $v(x) = \mathrm{e}^{x}$, donc $u'(x) = 1$ et $v'(x) = \mathrm{e}^{x}$. Alors
+  > **1. Démarche.** $m$ est un nombre fixé : on le traite comme une constante. On dérive le produit par rapport à $x$.
+
+  **Étape 1 : on pose $u$ et $v$.** $u(x) = x + m$, donc $u'(x) = 1$ ; $v(x) = \mathrm{e}^x$, donc $v'(x) = \mathrm{e}^x$.
+
+  **Étape 2 : dérivée.** $f_m$ est dérivable sur $\R$ et
 
   $$
-  f_m'(x) = 1 \times \mathrm{e}^{x} + (x + m)\,\mathrm{e}^{x} = (x + m + 1)\,\mathrm{e}^{x}.
+  \begin{aligned}
+  f_m'(x) &= 1 \times \mathrm{e}^{x} + (x + m)\,\mathrm{e}^{x} \\
+  &= (1 + x + m)\,\mathrm{e}^{x} \\
+  &= (x + m + 1)\,\mathrm{e}^{x}.
+  \end{aligned}
   $$
 
-  **2.** Comme $\mathrm{e}^{x} > 0$, $f_m'(x)$ a le signe de $x + m + 1$ : négatif pour $x < -m - 1$, nul en $-m - 1$, positif pour $x > -m - 1$. Le minimum est
+  > **2. Démarche.** Comme $\mathrm{e}^x > 0$, le signe de $f_m'(x)$ est celui de $x + m + 1$. On résout une inéquation d’inconnue $x$, dans laquelle $m$ est un nombre connu.
+
+  **Étape 1 : signe.** $x + m + 1 > 0 \iff x > -m - 1$.
+
+  **Étape 2 : valeur du minimum.** On remplace $x$ par $-m - 1$ :
 
   $$
-  f_m(-m - 1) = (-m - 1 + m)\,\mathrm{e}^{-m-1} = -\mathrm{e}^{-m-1}.
+  \begin{aligned}
+  f_m(-m - 1) &= (-m - 1 + m)\,\mathrm{e}^{-m - 1} \\
+  &= -\mathrm{e}^{-m - 1}.
+  \end{aligned}
   $$
 
+  **Étape 3 : tableau.**
+
   $$
-  \begin{array}{c|ccccc}
-  x & -\infty & & -m - 1 & & +\infty \\ \hline
-  f_m'(x) & & - & 0 & + & \\ \hline
-  f_m & & \searrow & -\mathrm{e}^{-m-1} & \nearrow &
+  \begin{array}{|c|ccccc|}
+  \hline
+  x & -\infty & & -m - 1 & & +\infty \\
+  \hline
+  f_m'(x) & & - & 0 & + & \\
+  \hline
+   & & & & & \\
+  f_m & & \searrow & & \nearrow & \\
+   & & & -\mathrm{e}^{-m - 1} & & \\
+  \hline
   \end{array}
   $$
 
-  **3.** On a $f_m(0) = m\,\mathrm{e}^{0} = m$ et $f_m'(0) = m + 1$. La tangente au point d'abscisse $0$ a pour équation
+  **Conclusion.** Le minimum de $f_m$ est $-\mathrm{e}^{-m - 1}$, atteint en $x = -m - 1$.
+
+  > **3. Démarche.** On applique $y = f_m'(0)(x - 0) + f_m(0)$.
+
+  $f_m(0) = (0 + m)\,\mathrm{e}^0 = m$ et $f_m'(0) = (0 + m + 1)\,\mathrm{e}^0 = m + 1$. Donc
 
   $$
-  y = (m + 1)(x - 0) + m = (m + 1)x + m.
+  y = (m + 1)x + m.
   $$
 
-  **4.** La tangente est horizontale si et seulement si son coefficient directeur est nul : $m + 1 = 0$, soit $m = -1$. Son équation est alors $y = -1$.
+  > **4. Démarche.** Une droite est horizontale si et seulement si son coefficient directeur est nul.
 
-  **5.** D'après le tableau de variations, le minimum de $f_m$ sur $\R$ est $-\mathrm{e}^{-m-1}$. L'inégalité $f_m(x) \geq -1$ est vraie pour tout réel $x$ si et seulement si ce minimum est supérieur ou égal à $-1$ :
+  Le coefficient directeur de la tangente est $m + 1$, et $m + 1 = 0 \iff m = -1$.
+
+  **Conclusion.** La tangente est horizontale pour $m = -1$. Son équation est alors $y = -1$.
+
+  > **5. Démarche.** « $f_m(x) \geq -1$ pour tout $x$ » équivaut à dire que le **minimum** de $f_m$ est supérieur ou égal à $-1$. On obtient une inéquation d’inconnue $m$.
 
   $$
-  -\mathrm{e}^{-m-1} \geq -1 \iff \mathrm{e}^{-m-1} \leq 1 = \mathrm{e}^{0} \iff -m - 1 \leq 0 \iff m \geq -1.
+  \begin{aligned}
+  -\mathrm{e}^{-m - 1} \geq -1 &\iff \mathrm{e}^{-m - 1} \leq 1 \\
+  &\iff \mathrm{e}^{-m - 1} \leq \mathrm{e}^{0} \\
+  &\iff -m - 1 \leq 0 \\
+  &\iff m \geq -1.
+  \end{aligned}
   $$
 
-  **Conclusion.** $f_m(x) \geq -1$ pour tout $x$ si et seulement si $m \geq -1$.
+  À la première ligne, on multiplie par $-1$ : le sens de l’inégalité change. À la troisième, on utilise la croissance de l’exponentielle.
+
+  **Conclusion.** $f_m(x) \geq -1$ pour tout réel $x$ si et seulement si $m \geq -1$, c’est-à-dire $m \in \interfo{-1}{+\infty}$.
+
+  **À retenir.** Avec un paramètre, on garde en tête qui est la variable ($x$) et qui est le nombre fixé ($m$). Une inégalité « pour tout $x$ » se ramène toujours à une condition sur le minimum ou le maximum de la fonction.
 ---

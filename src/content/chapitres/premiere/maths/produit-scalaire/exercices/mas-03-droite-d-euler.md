@@ -38,26 +38,37 @@ indices:
 correction: |
   > **1. Démarche.** $O$ est sur la médiatrice de $[BC]$, verticale car $B$ et $C$ ont la même ordonnée. On écrit ensuite $OA^2 = OB^2$ pour trouver l’ordonnée.
 
-  Le point $O(x \,;\, y)$ est équidistant de $A$, $B$ et $C$ si et seulement si $OB^2 = OC^2$ et $OA^2 = OB^2$. Le milieu de $[BC]$ est $(2 \,;\, 0)$ et $[BC]$ est horizontal : la première condition (médiatrice de $[BC]$) s’écrit $x = 2$. On reporte $x = 2$ dans la seconde :
+  **Étape 1 : conditions.** Le point $O(x \,;\, y)$ est à égale distance de $A$, $B$ et $C$ si et seulement si $OB^2 = OC^2$ et $OA^2 = OB^2$.
+
+  **Étape 2 : première condition.** Elle signifie que $O$ est sur la médiatrice de $[BC]$. Ce segment est horizontal et son milieu est $(2 \,;\, 0)$ : sa médiatrice est la droite verticale d’équation $x = 2$.
+
+  **Étape 3 : seconde condition.** On y remplace $x$ par $2$ :
 
   $$
-  \begin{cases} OB^2 = OC^2 \\ OA^2 = OB^2 \end{cases}
-  \iff
-  \begin{cases} x = 2 \\ 2^2 + (y - 6)^2 = 4^2 + y^2 \end{cases}
-  \iff
-  \begin{cases} x = 2 \\ 40 - 12y = 16 \end{cases}
-  \iff
-  \begin{cases} x = 2 \\ y = 2 \end{cases}
+  \begin{aligned}
+  & \begin{cases} OB^2 = OC^2 \\ OA^2 = OB^2 \end{cases} \\
+  \iff\ & \begin{cases} x = 2 \\ 2^2 + (y - 6)^2 = 4^2 + y^2 \end{cases} \\
+  \iff\ & \begin{cases} x = 2 \\ 40 - 12y = 16 \end{cases} \\
+  \iff\ & \begin{cases} x = 2 \\ y = 2 \end{cases}
+  \end{aligned}
   $$
 
-  Donc $O(2 \,;\, 2)$ et $R^2 = OB^2 = 16 + 4 = 20$, soit $R = 2\sqrt{5}$. (Vérification : $OC^2 = 16 + 4 = 20$.)
+  À la troisième ligne, on a développé $(y - 6)^2 = y^2 - 12y + 36$, puis simplifié $y^2$ de chaque côté.
+
+  **Étape 4 : rayon.** $R^2 = OB^2 = 4^2 + 2^2 = 20$, donc $R = \sqrt{20} = 2\sqrt{5}$.
+
+  **Conclusion.** $O(2 \,;\, 2)$ et $R = 2\sqrt{5}$.
+
+  *Vérification :* $OC^2 = 16 + 4 = 20$.
 
   > **2. Démarche.** La hauteur issue d’un sommet est la droite passant par ce sommet et de vecteur normal le côté opposé ; on écrit $\overrightarrow{AM} \cdot \overrightarrow{BC} = 0$, puis $\overrightarrow{BM} \cdot \overrightarrow{AC} = 0$.
+
+  **Étape 1 : équations de deux hauteurs.**
 
   - Hauteur issue de $A$ : $\overrightarrow{BC}(8 \,;\, 0)$, donc $8(x - 0) + 0 = 0$, soit $x = 0$.
   - Hauteur issue de $B$ : $\overrightarrow{AC}(6 \,;\, -6)$, donc $6(x + 2) - 6(y - 0) = 0$, soit $y = x + 2$.
 
-  Le point $H$ est sur ces deux hauteurs : ses coordonnées vérifient le système
+  **Étape 2 : intersection.** Le point $H$ est sur ces deux hauteurs : ses coordonnées vérifient le système
 
   $$
   \begin{cases} x = 0 \\ y = x + 2 \end{cases}
@@ -65,7 +76,9 @@ correction: |
   \begin{cases} x = 0 \\ y = 2 \end{cases}
   $$
 
-  Leur intersection est donc $H(0 \,;\, 2)$. Pour la hauteur issue de $C$ : $\overrightarrow{CH}(-6 \,;\, 2)$ et $\overrightarrow{AB}(-2 \,;\, -6)$, donc $\overrightarrow{CH} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : $H$ est bien sur la troisième hauteur.
+  **Étape 3 : la troisième hauteur.** Leur intersection est donc $H(0 \,;\, 2)$. Pour la hauteur issue de $C$ : $\overrightarrow{CH}(-6 \,;\, 2)$ et $\overrightarrow{AB}(-2 \,;\, -6)$, donc $\overrightarrow{CH} \cdot \overrightarrow{AB} = 12 - 12 = 0$ : $H$ est bien sur la troisième hauteur.
+
+  **Conclusion.** $H(0 \,;\, 2)$ est commun aux trois hauteurs : c’est l’orthocentre du triangle.
 
   > **3. Démarche.** On calcule $G$, puis on compare les vecteurs $\overrightarrow{OH}$ et $\overrightarrow{OG}$.
 
@@ -75,25 +88,65 @@ correction: |
 
   > **4. Démarche.** On insère $O$ avec la relation de Chasles, puis on reconnaît le produit scalaire d’une somme par une différence.
 
-  $\overrightarrow{AH} = \overrightarrow{AO} + \overrightarrow{OH} = -\overrightarrow{OA} + \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = \overrightarrow{OB} + \overrightarrow{OC}$, et $\overrightarrow{BC} = \overrightarrow{BO} + \overrightarrow{OC} = \overrightarrow{OC} - \overrightarrow{OB}$.
+  **Étape 1 : expression de $\overrightarrow{AH}$.** On insère le point $O$ et on utilise $\overrightarrow{OH} = \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}$ :
 
   $$
-  \overrightarrow{AH} \cdot \overrightarrow{BC} = \left(\overrightarrow{OC} + \overrightarrow{OB}\right) \cdot \left(\overrightarrow{OC} - \overrightarrow{OB}\right) = OC^2 - OB^2 = R^2 - R^2 = 0.
+  \begin{aligned}
+  \overrightarrow{AH} &= \overrightarrow{AO} + \overrightarrow{OH} \\
+  &= -\overrightarrow{OA} + \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} \\
+  &= \overrightarrow{OB} + \overrightarrow{OC}.
+  \end{aligned}
   $$
+
+  **Étape 2 : expression de $\overrightarrow{BC}$.** De même, $\overrightarrow{BC} = \overrightarrow{BO} + \overrightarrow{OC} = \overrightarrow{OC} - \overrightarrow{OB}$.
+
+  **Étape 3 : produit scalaire.** Les points $B$ et $C$ sont sur le cercle de centre $O$ et de rayon $R$, donc $OB = OC = R$ :
+
+  $$
+  \begin{aligned}
+  \overrightarrow{AH} \cdot \overrightarrow{BC} &= \left(\overrightarrow{OC} + \overrightarrow{OB}\right) \cdot \left(\overrightarrow{OC} - \overrightarrow{OB}\right) \\
+  &= OC^2 - OB^2 \\
+  &= R^2 - R^2 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\overrightarrow{AH} \cdot \overrightarrow{BC} = 0$.
 
   > **5. Démarche.** Les rôles de $A$, $B$ et $C$ sont symétriques dans la définition de $H$ : on refait le même calcul en changeant les lettres.
 
-  $\overrightarrow{BH} = \overrightarrow{OA} + \overrightarrow{OC}$ et $\overrightarrow{CA} = \overrightarrow{OA} - \overrightarrow{OC}$, donc $\overrightarrow{BH} \cdot \overrightarrow{CA} = OA^2 - OC^2 = 0$. De même, $\overrightarrow{CH} = \overrightarrow{OA} + \overrightarrow{OB}$ et $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$, donc $\overrightarrow{CH} \cdot \overrightarrow{AB} = OB^2 - OA^2 = 0$.
+  **Étape 1 : les deux autres produits scalaires.** Comme à la question 4, $\overrightarrow{BH} = \overrightarrow{OA} + \overrightarrow{OC}$ et $\overrightarrow{CA} = \overrightarrow{OA} - \overrightarrow{OC}$, donc
 
-  $\overrightarrow{AH} \cdot \overrightarrow{BC} = 0$ signifie que $H = A$ ou que $(AH)$ est perpendiculaire à $(BC)$ : dans les deux cas, $H$ est sur la hauteur issue de $A$. De même pour les deux autres hauteurs. Les trois hauteurs passent donc par $H$ : elles sont **concourantes**, et $H$ est l’orthocentre.
+  $$
+  \begin{aligned}
+  \overrightarrow{BH} \cdot \overrightarrow{CA} &= OA^2 - OC^2 \\
+  &= R^2 - R^2 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  De même, $\overrightarrow{CH} = \overrightarrow{OA} + \overrightarrow{OB}$ et $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$, donc
+
+  $$
+  \overrightarrow{CH} \cdot \overrightarrow{AB} = OB^2 - OA^2 = 0.
+  $$
+
+  **Étape 2 : interprétation.** L’égalité $\overrightarrow{AH} \cdot \overrightarrow{BC} = 0$ signifie que $H = A$, ou que $(AH)$ est perpendiculaire à $(BC)$. Dans les deux cas, $H$ est sur la hauteur issue de $A$. De la même façon, $H$ est sur les hauteurs issues de $B$ et de $C$.
+
+  **Conclusion.** Les trois hauteurs passent par $H$ : elles sont **concourantes**, et $H$ est l’orthocentre du triangle.
 
   > **6. Démarche.** On insère $G$ dans chacun des trois vecteurs, on additionne, et la somme $\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC}$ disparaît.
 
+  **Étape 1 : relation de Chasles avec le point $G$.**
+
   $$
-  \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} = 3\overrightarrow{OG} + \left(\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC}\right) = 3\overrightarrow{OG}.
+  \begin{aligned}
+  \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} &= 3\overrightarrow{OG} + \left(\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC}\right) \\
+  &= 3\overrightarrow{OG}.
+  \end{aligned}
   $$
 
-  Donc $\overrightarrow{OH} = 3\overrightarrow{OG}$ : si $O \neq G$, les vecteurs $\overrightarrow{OH}$ et $\overrightarrow{OG}$ sont colinéaires, et $O$, $G$, $H$ sont alignés. De plus, $G$ est situé au tiers de $[OH]$ en partant de $O$.
+  **Étape 2 : alignement.** On a $\overrightarrow{OH} = 3\overrightarrow{OG}$ : si $O \neq G$, les vecteurs $\overrightarrow{OH}$ et $\overrightarrow{OG}$ sont colinéaires, et $O$, $G$, $H$ sont alignés. De plus, $G$ est situé au tiers de $[OH]$ en partant de $O$.
 
   > **7. Démarche.** On calcule la somme des trois vecteurs avec les coordonnées de la partie A.
 

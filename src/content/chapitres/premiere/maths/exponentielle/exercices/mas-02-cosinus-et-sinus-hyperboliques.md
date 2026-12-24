@@ -46,87 +46,177 @@ indices:
 correction: |
   > **1.a. Démarche.** On remplace $x$ par $0$, puis par $-x$, dans les définitions.
 
-  $\operatorname{ch}(0) = \dfrac{1 + 1}{2} = 1$ et $\operatorname{sh}(0) = \dfrac{1 - 1}{2} = 0$.
+  **Étape 1 : valeurs en $0$.** $\operatorname{ch}(0) = \dfrac{1 + 1}{2} = 1$ et $\operatorname{sh}(0) = \dfrac{1 - 1}{2} = 0$.
+
+  **Étape 2 : parité.**
 
   $$
-  \operatorname{ch}(-x) = \frac{\mathrm{e}^{-x} + \mathrm{e}^{x}}{2} = \operatorname{ch}(x),
-  \qquad
-  \operatorname{sh}(-x) = \frac{\mathrm{e}^{-x} - \mathrm{e}^{x}}{2} = -\operatorname{sh}(x).
+  \begin{aligned}
+  \operatorname{ch}(-x) &= \frac{\mathrm{e}^{-x} + \mathrm{e}^{x}}{2} \\
+  &= \operatorname{ch}(x),
+  \end{aligned}
   $$
 
-  La fonction $\operatorname{ch}$ est paire : sa courbe est symétrique par rapport à l’axe des ordonnées. La fonction $\operatorname{sh}$ est impaire : sa courbe est symétrique par rapport à l’origine.
+  $$
+  \begin{aligned}
+  \operatorname{sh}(-x) &= \frac{\mathrm{e}^{-x} - \mathrm{e}^{x}}{2} \\
+  &= -\operatorname{sh}(x).
+  \end{aligned}
+  $$
+
+  **Étape 3 : interprétation graphique.** La fonction $\operatorname{ch}$ est paire : sa courbe est symétrique par rapport à l’axe des ordonnées. La fonction $\operatorname{sh}$ est impaire : sa courbe est symétrique par rapport à l’origine.
 
   > **1.b. Démarche.** On dérive terme à terme, avec $(\mathrm{e}^{-x})' = -\mathrm{e}^{-x}$.
 
   $$
-  \operatorname{ch}'(x) = \frac{\mathrm{e}^{x} - \mathrm{e}^{-x}}{2} = \operatorname{sh}(x),
-  \qquad
-  \operatorname{sh}'(x) = \frac{\mathrm{e}^{x} + \mathrm{e}^{-x}}{2} = \operatorname{ch}(x).
+  \begin{aligned}
+  \operatorname{ch}'(x) &= \frac{\mathrm{e}^{x} - \mathrm{e}^{-x}}{2} \\
+  &= \operatorname{sh}(x),
+  \end{aligned}
+  $$
+
+  $$
+  \begin{aligned}
+  \operatorname{sh}'(x) &= \frac{\mathrm{e}^{x} + \mathrm{e}^{-x}}{2} \\
+  &= \operatorname{ch}(x).
+  \end{aligned}
   $$
 
   > **1.c. Démarche.** On additionne et on soustrait les définitions, puis on factorise $\operatorname{ch}^2 - \operatorname{sh}^2$ comme une différence de deux carrés.
 
-  $\operatorname{ch}(x) + \operatorname{sh}(x) = \dfrac{2\mathrm{e}^{x}}{2} = \mathrm{e}^{x}$ et $\operatorname{ch}(x) - \operatorname{sh}(x) = \dfrac{2\mathrm{e}^{-x}}{2} = \mathrm{e}^{-x}$. Donc
+  **Étape 1 : somme et différence.**
 
   $$
-  \operatorname{ch}^2(x) - \operatorname{sh}^2(x) = \bigl(\operatorname{ch}(x) - \operatorname{sh}(x)\bigr)\bigl(\operatorname{ch}(x) + \operatorname{sh}(x)\bigr) = \mathrm{e}^{-x}\,\mathrm{e}^{x} = \mathrm{e}^{0} = 1.
+  \operatorname{ch}(x) + \operatorname{sh}(x) = \dfrac{2\mathrm{e}^{x}}{2} = \mathrm{e}^{x},
+  $$
+
+  $$
+  \operatorname{ch}(x) - \operatorname{sh}(x) = \dfrac{2\mathrm{e}^{-x}}{2} = \mathrm{e}^{-x}.
+  $$
+
+  **Étape 2 : différence des carrés.** On utilise $a^2 - b^2 = (a - b)(a + b)$ :
+
+  $$
+  \begin{aligned}
+  & \operatorname{ch}^2(x) - \operatorname{sh}^2(x) \\
+  =\ & \bigl(\operatorname{ch}(x) - \operatorname{sh}(x)\bigr)\bigl(\operatorname{ch}(x) + \operatorname{sh}(x)\bigr) \\
+  =\ & \mathrm{e}^{-x}\,\mathrm{e}^{x} \\
+  =\ & \mathrm{e}^{0} \\
+  =\ & 1.
+  \end{aligned}
   $$
 
   > **2.a. Démarche.** On se ramène à une comparaison d’exponentielles, puis on utilise $\mathrm{e}^{a} > \mathrm{e}^{b} \iff a > b$.
 
   $$
-  \operatorname{sh}(x) > 0 \iff \mathrm{e}^{x} > \mathrm{e}^{-x} \iff x > -x \iff x > 0.
+  \begin{aligned}
+  \operatorname{sh}(x) > 0 &\iff \mathrm{e}^{x} > \mathrm{e}^{-x} \\
+  &\iff x > -x \\
+  &\iff x > 0.
+  \end{aligned}
   $$
 
   De même, $\operatorname{sh}(x) < 0 \iff x < 0$.
 
   > **2.b. Démarche.** Le signe de $\operatorname{ch}' = \operatorname{sh}$ vient de 2.a ; celui de $\operatorname{sh}' = \operatorname{ch}$ est évident, car $\operatorname{ch}$ est une somme de nombres positifs.
 
-  $\operatorname{ch}'(x) = \operatorname{sh}(x)$ est négatif sur $\interoo{-\infty}{0}$ et positif sur $\interoo{0}{+\infty}$ : $\operatorname{ch}$ est strictement décroissante sur $\interof{-\infty}{0}$ et strictement croissante sur $\interfo{0}{+\infty}$. Son minimum est $\operatorname{ch}(0) = 1$, atteint seulement en $0$ : $\operatorname{ch}(x) \geq 1$, avec égalité si et seulement si $x = 0$.
+  **Étape 1 : variations de $\operatorname{ch}$.** Pour tout réel $x$, $\operatorname{ch}'(x) = \operatorname{sh}(x)$. D’après 2.a, cette dérivée est négative sur $\interoo{-\infty}{0}$ et positive sur $\interoo{0}{+\infty}$. Donc $\operatorname{ch}$ est strictement décroissante sur $\interof{-\infty}{0}$, puis strictement croissante sur $\interfo{0}{+\infty}$.
 
-  $\operatorname{sh}'(x) = \operatorname{ch}(x) \geq 1 > 0$ : $\operatorname{sh}$ est strictement croissante sur $\R$.
+  **Étape 2 : minimum de $\operatorname{ch}$.** Il est atteint en $0$, et seulement en $0$ :
+
+  $$
+  \operatorname{ch}(0) = \frac{\mathrm{e}^0 + \mathrm{e}^0}{2} = 1.
+  $$
+
+  **Étape 3 : variations de $\operatorname{sh}$.** Pour tout réel $x$, $\operatorname{sh}'(x) = \operatorname{ch}(x) \geq 1 > 0$.
+
+  **Conclusion.** Pour tout réel $x$, $\operatorname{ch}(x) \geq 1$, avec égalité si et seulement si $x = 0$. La fonction $\operatorname{sh}$ est strictement croissante sur $\R$.
 
   > **3. Démarche.** On part du membre de droite, on développe les deux produits d’exponentielles avec $\mathrm{e}^{a}\mathrm{e}^{b} = \mathrm{e}^{a + b}$, et on regroupe.
 
-  $$
-  4\bigl(\operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)\bigr) = (\mathrm{e}^{a} + \mathrm{e}^{-a})(\mathrm{e}^{b} + \mathrm{e}^{-b}) + (\mathrm{e}^{a} - \mathrm{e}^{-a})(\mathrm{e}^{b} - \mathrm{e}^{-b}).
-  $$
-
-  Le premier produit vaut $\mathrm{e}^{a + b} + \mathrm{e}^{a - b} + \mathrm{e}^{-a + b} + \mathrm{e}^{-a - b}$, le second $\mathrm{e}^{a + b} - \mathrm{e}^{a - b} - \mathrm{e}^{-a + b} + \mathrm{e}^{-a - b}$. Les termes du milieu s’éliminent :
+  **Étape 1 : partir du membre de droite, multiplié par $4$.**
 
   $$
-  4\bigl(\operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)\bigr) = 2\mathrm{e}^{a + b} + 2\mathrm{e}^{-(a + b)} = 4\operatorname{ch}(a + b).
+  \begin{aligned}
+  & 4\bigl(\operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)\bigr) \\
+  =\ & (\mathrm{e}^{a} + \mathrm{e}^{-a})(\mathrm{e}^{b} + \mathrm{e}^{-b}) + (\mathrm{e}^{a} - \mathrm{e}^{-a})(\mathrm{e}^{b} - \mathrm{e}^{-b}).
+  \end{aligned}
   $$
 
-  Avec $a = b = x$ et $\operatorname{sh}^2(x) = \operatorname{ch}^2(x) - 1$ (question 1.c) :
+  **Étape 2 : développer les deux produits.** Le premier produit vaut $\mathrm{e}^{a + b} + \mathrm{e}^{a - b} + \mathrm{e}^{-a + b} + \mathrm{e}^{-a - b}$, le second $\mathrm{e}^{a + b} - \mathrm{e}^{a - b} - \mathrm{e}^{-a + b} + \mathrm{e}^{-a - b}$. Les termes du milieu s’éliminent :
 
   $$
-  \operatorname{ch}(2x) = \operatorname{ch}^2(x) + \operatorname{sh}^2(x) = 2\operatorname{ch}^2(x) - 1.
+  \begin{aligned}
+  & 4\bigl(\operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)\bigr) \\
+  =\ & 2\mathrm{e}^{a + b} + 2\mathrm{e}^{-(a + b)} \\
+  =\ & 4\operatorname{ch}(a + b).
+  \end{aligned}
   $$
+
+  On divise par $4$ : $\operatorname{ch}(a + b) = \operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)$.
+
+  **Étape 3 : cas particulier.** On prend $a = b = x$, puis on remplace $\operatorname{sh}^2(x)$ par $\operatorname{ch}^2(x) - 1$ (question 1.c) :
+
+  $$
+  \begin{aligned}
+  \operatorname{ch}(2x) &= \operatorname{ch}^2(x) + \operatorname{sh}^2(x) \\
+  &= 2\operatorname{ch}^2(x) - 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux formules sont démontrées : $\operatorname{ch}(a + b) = \operatorname{ch}(a)\operatorname{ch}(b) + \operatorname{sh}(a)\operatorname{sh}(b)$ et $\operatorname{ch}(2x) = 2\operatorname{ch}^2(x) - 1$.
 
   > **4.a. Démarche.** D’après 1.c, le membre de gauche vaut $\mathrm{e}^{-x}$.
 
-  $\mathrm{e}^{-x} = \mathrm{e}^{2} \iff -x = 2 \iff x = -2$. L’ensemble des solutions est $\{-2\}$.
+  D’après 1.c, l’équation s’écrit $\mathrm{e}^{-x} = \mathrm{e}^{2}$. Deux exponentielles sont égales si et seulement si leurs exposants le sont :
+
+  $$
+  \begin{aligned}
+  \mathrm{e}^{-x} = \mathrm{e}^{2} &\iff -x = 2 \\
+  &\iff x = -2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble des solutions est $\{-2\}$.
 
   > **4.b. Démarche.** Avec $X = \mathrm{e}^{x}$, on a $\mathrm{e}^{-x} = \dfrac{1}{X}$. On multiplie par $X > 0$ pour obtenir un trinôme, puis on revient à $x$.
 
-  L’équation s’écrit $X + \dfrac{1}{X} = \mathrm{e} + \dfrac{1}{\mathrm{e}}$, soit, en multipliant par $X > 0$ :
+  **Étape 1 : équation en $X$.** On pose $X = \mathrm{e}^{x}$, avec $X > 0$. L’équation s’écrit $X + \dfrac{1}{X} = \mathrm{e} + \dfrac{1}{\mathrm{e}}$. On multiplie par $X$, qui est non nul :
 
   $$
   X^2 - \left(\mathrm{e} + \frac{1}{\mathrm{e}}\right)X + 1 = 0.
   $$
 
-  Les nombres $\mathrm{e}$ et $\dfrac{1}{\mathrm{e}}$ ont pour somme $\mathrm{e} + \dfrac{1}{\mathrm{e}}$ et pour produit $1$ : ce sont les deux racines du trinôme. (On peut aussi calculer $\Delta = \left(\mathrm{e} + \dfrac{1}{\mathrm{e}}\right)^2 - 4 = \left(\mathrm{e} - \dfrac{1}{\mathrm{e}}\right)^2$.)
+  **Étape 2 : racines du trinôme.** La somme des racines est $\mathrm{e} + \dfrac{1}{\mathrm{e}}$ et leur produit est $1$. Les nombres $\mathrm{e}$ et $\dfrac{1}{\mathrm{e}}$ ont cette somme et ce produit : ce sont les deux racines.
 
-  $\mathrm{e}^{x} = \mathrm{e} \iff x = 1$, et $\mathrm{e}^{x} = \dfrac{1}{\mathrm{e}} = \mathrm{e}^{-1} \iff x = -1$. L’ensemble des solutions est $\{-1 \,;\, 1\}$, ce qui est cohérent avec la parité de $\operatorname{ch}$.
+  *Autre méthode :* $\Delta = \left(\mathrm{e} + \dfrac{1}{\mathrm{e}}\right)^2 - 4 = \left(\mathrm{e} - \dfrac{1}{\mathrm{e}}\right)^2$, ce qui redonne les mêmes racines.
+
+  **Étape 3 : retour à $x$.**
+
+  - $\mathrm{e}^{x} = \mathrm{e} \iff x = 1$ ;
+  - $\mathrm{e}^{x} = \dfrac{1}{\mathrm{e}} \iff \mathrm{e}^{x} = \mathrm{e}^{-1} \iff x = -1$.
+
+  **Conclusion.** L’ensemble des solutions est $\{-1 \,;\, 1\}$, ce qui est cohérent avec la parité de $\operatorname{ch}$.
 
   > **4.c. Démarche.** On remplace $\operatorname{ch}(2x)$ par $2\operatorname{ch}^2(x) - 1$ : on obtient une équation du second degré en $Y = \operatorname{ch}(x)$.
 
+  **Étape 1 : factorisation.**
+
   $$
-  2\operatorname{ch}^2(x) - 1 = 2\operatorname{ch}(x) - 1 \iff 2\operatorname{ch}(x)\bigl(\operatorname{ch}(x) - 1\bigr) = 0 \iff \operatorname{ch}(x) = 0 \ \text{ou} \ \operatorname{ch}(x) = 1.
+  \begin{aligned}
+  & 2\operatorname{ch}^2(x) - 1 = 2\operatorname{ch}(x) - 1 \\
+  \iff\ & 2\operatorname{ch}^2(x) - 2\operatorname{ch}(x) = 0 \\
+  \iff\ & 2\operatorname{ch}(x)\bigl(\operatorname{ch}(x) - 1\bigr) = 0 \\
+  \iff\ & \operatorname{ch}(x) = 0 \ \text{ou} \ \operatorname{ch}(x) = 1.
+  \end{aligned}
   $$
 
-  $\operatorname{ch}(x) = 0$ est impossible car $\operatorname{ch}(x) \geq 1$, et $\operatorname{ch}(x) = 1 \iff x = 0$ d’après 2.b. L’ensemble des solutions est $\{0\}$.
+  **Étape 2 : les deux cas.** D’après 2.b :
+
+  - $\operatorname{ch}(x) = 0$ est impossible, car $\operatorname{ch}(x) \geq 1$ ;
+  - $\operatorname{ch}(x) = 1$ si et seulement si $x = 0$.
+
+  **Conclusion.** L’ensemble des solutions est $\{0\}$.
 
   > **5.a. Démarche.** On dérive $k$ : sa dérivée $\operatorname{ch}(x) - 1$ est positive d’après 2.b. Le signe de $k$ s’obtient ensuite avec $k(0) = 0$.
 
@@ -137,13 +227,13 @@ correction: |
 
   > **5.b. Démarche.** La dérivée de $g$ est exactement $k$, dont on connaît le signe : on en déduit les variations de $g$ et son minimum.
 
-  $g'(x) = \operatorname{sh}(x) - x = k(x)$ : $g$ est décroissante sur $\interof{-\infty}{0}$ et croissante sur $\interfo{0}{+\infty}$. Son minimum est $g(0) = 1 - 1 - 0 = 0$. Donc $g(x) \geq 0$ pour tout réel $x$, c’est-à-dire
+  **Étape 1 : variations et minimum de $g$.** $g'(x) = \operatorname{sh}(x) - x = k(x)$ : $g$ est décroissante sur $\interof{-\infty}{0}$ et croissante sur $\interfo{0}{+\infty}$. Son minimum est $g(0) = 1 - 1 - 0 = 0$. Donc $g(x) \geq 0$ pour tout réel $x$, c’est-à-dire
 
   $$
   \operatorname{ch}(x) \geq 1 + \frac{x^2}{2}.
   $$
 
-  Graphiquement, la chaînette est au-dessus de la parabole d’équation $y = 1 + \dfrac{x^2}{2}$, et elles se touchent au point $(0 \,;\, 1)$. Une chaînette ressemble à une parabole près de son sommet, mais elle monte plus vite.
+  **Étape 2 : interprétation graphique.** Graphiquement, la chaînette est au-dessus de la parabole d’équation $y = 1 + \dfrac{x^2}{2}$, et elles se touchent au point $(0 \,;\, 1)$. Une chaînette ressemble à une parabole près de son sommet, mais elle monte plus vite.
 
   **À retenir.** Les identités sur $\operatorname{ch}$ et $\operatorname{sh}$ se démontrent en revenant à la définition et en utilisant $\mathrm{e}^{a}\mathrm{e}^{b} = \mathrm{e}^{a + b}$. Le changement d’inconnue $X = \mathrm{e}^{x}$ transforme une équation en trinôme. Et quand le signe d’une dérivée n’est pas évident, on étudie les **variations de cette dérivée** : ici, le signe de $k' = \operatorname{ch} - 1$ donne celui de $k = g'$, qui donne les variations de $g$.
 ---

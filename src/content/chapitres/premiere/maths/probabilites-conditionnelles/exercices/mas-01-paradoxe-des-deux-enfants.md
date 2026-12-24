@@ -50,8 +50,21 @@ correction: |
 
   > **4. Démarche.** On applique la méthode du cours : on compare $P(E \cap F)$ et $P(E) \times P(F)$.
 
-  - « L’aîné est un garçon » $= \{GG \,;\, GF\}$ et « le cadet est un garçon » $= \{GG \,;\, FG\}$ ont chacun pour probabilité $\dfrac{1}{2}$, et leur intersection $\{GG\}$ a pour probabilité $\dfrac{1}{4} = \dfrac{1}{2} \times \dfrac{1}{2}$ : ils sont **indépendants** (c’est l’hypothèse de l’énoncé).
-  - « Au moins un garçon » et « au moins une fille » ont chacun pour probabilité $\dfrac{3}{4}$, et leur intersection $\{GF \,;\, FG\}$ a pour probabilité $\dfrac{1}{2}$. Or $\dfrac{3}{4} \times \dfrac{3}{4} = \dfrac{9}{16} \neq \dfrac{8}{16}$ : ils ne sont **pas indépendants**.
+  **Étape 1 : « l’aîné est un garçon » et « le cadet est un garçon ».** Ce sont les événements $\{GG \,;\, GF\}$ et $\{GG \,;\, FG\}$. Chacun a pour probabilité $\dfrac{2}{4} = \dfrac{1}{2}$, et leur intersection $\{GG\}$ a pour probabilité $\dfrac{1}{4}$. Or
+
+  $$
+  \frac{1}{2} \times \frac{1}{2} = \frac{1}{4} :
+  $$
+
+  ces deux événements sont **indépendants**. C’est l’hypothèse de l’énoncé.
+
+  **Étape 2 : « au moins un garçon » et « au moins une fille ».** Chacun contient $3$ issues sur $4$, donc a pour probabilité $\dfrac{3}{4}$. Leur intersection $\{GF \,;\, FG\}$ a pour probabilité $\dfrac{2}{4} = \dfrac{8}{16}$. Or
+
+  $$
+  \frac{3}{4} \times \frac{3}{4} = \frac{9}{16} \neq \frac{8}{16} :
+  $$
+
+  ces deux événements ne sont **pas indépendants**.
 
   **Partie B.**
 
@@ -69,25 +82,63 @@ correction: |
 
   > **7. Démarche.** $D \cap M$ : deux garçons, dont au moins un né un mardi. On compte les familles de deux garçons, puis on retire celles où aucun garçon n’est né un mardi.
 
-  Il y a $7 \times 7 = 49$ familles de deux garçons, dont $6 \times 6 = 36$ sans garçon né un mardi. Donc $D \cap M$ compte $49 - 36 = 13$ issues, et $P(D \cap M) = \dfrac{13}{196}$.
+  **Étape 1 : compter les familles.** Il y a $7 \times 7 = 49$ familles de deux garçons, dont $6 \times 6 = 36$ sans garçon né un mardi. Donc $D \cap M$ compte $49 - 36 = 13$ issues, et $P(D \cap M) = \dfrac{13}{196}$.
+
+  **Étape 2 : probabilité conditionnelle.**
 
   $$
-  P_M(D) = \frac{P(D \cap M)}{P(M)} = \frac{\frac{13}{196}}{\frac{27}{196}} = \frac{13}{27} \approx 0{,}48.
+  \begin{aligned}
+  P_M(D) &= \frac{P(D \cap M)}{P(M)} \\
+  &= \frac{\frac{13}{196}}{\frac{27}{196}} \\
+  &= \frac{13}{27} \approx 0{,}48.
+  \end{aligned}
   $$
 
-  C’est nettement plus que $\dfrac{1}{3}$ (question 3), et presque $\dfrac{1}{2}$. Explication : une famille de deux garçons a deux « chances » d’avoir un garçon né un mardi, alors qu’une famille d’un seul garçon n’en a qu’une. Parmi les familles de $M$, celles de deux garçons sont donc plus représentées.
+  **Étape 3 : comparer.** C’est nettement plus que $\dfrac{1}{3}$ (question 3), et presque $\dfrac{1}{2}$. Explication : une famille de deux garçons a deux « chances » d’avoir un garçon né un mardi, alors qu’une famille d’un seul garçon n’en a qu’une. Parmi les familles de $M$, celles de deux garçons sont donc plus représentées.
 
   > **8.a. Démarche.** On reprend le raisonnement de la partie B avec des probabilités au lieu de dénombrements : chaque enfant est « un garçon avec la caractéristique » avec la probabilité $\dfrac{1}{2} \times r = \dfrac{r}{2}$, et les enfants sont indépendants, donc on multiplie.
 
-  - $P(\overline{M_r}) = \left(1 - \dfrac{r}{2}\right)^2$, donc $P(M_r) = 1 - \left(1 - \dfrac{r}{2}\right)^2 = r - \dfrac{r^2}{4} = \dfrac{r(4 - r)}{4}$.
-  - $P(D) = \dfrac{1}{4}$. Deux garçons dont aucun n’a la caractéristique : chaque enfant est « garçon sans la caractéristique » avec la probabilité $\dfrac{1 - r}{2}$, d’où $P(D \cap \overline{M_r}) = \dfrac{(1 - r)^2}{4}$.
-  - $P(D \cap M_r) = P(D) - P(D \cap \overline{M_r}) = \dfrac{1 - (1 - r)^2}{4} = \dfrac{2r - r^2}{4} = \dfrac{r(2 - r)}{4}$.
+  **Étape 1 : calcul de $P(M_r)$.** L’événement contraire $\overline{M_r}$ est « aucun des deux enfants n’est un garçon avec la caractéristique ». Pour chaque enfant, cela arrive avec la probabilité $1 - \dfrac{r}{2}$, et les enfants sont indépendants :
 
   $$
-  P_{M_r}(D) = \frac{P(D \cap M_r)}{P(M_r)} = \frac{r(2 - r)}{r(4 - r)} = \frac{2 - r}{4 - r}.
+  \begin{aligned}
+  P(M_r) &= 1 - \left(1 - \frac{r}{2}\right)^2 \\
+  &= 1 - 1 + r - \frac{r^2}{4} \\
+  &= r - \frac{r^2}{4} \\
+  &= \frac{r(4 - r)}{4}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : deux garçons sans la caractéristique.** Chaque enfant est un garçon sans la caractéristique avec la probabilité $\dfrac{1}{2}(1 - r) = \dfrac{1 - r}{2}$, donc
+
+  $$
+  P(D \cap \overline{M_r}) = \left(\frac{1 - r}{2}\right)^2 = \frac{(1 - r)^2}{4}.
+  $$
+
+  **Étape 3 : calcul de $P(D \cap M_r)$.** Comme $P(D) = \dfrac{1}{4}$ :
+
+  $$
+  \begin{aligned}
+  P(D \cap M_r) &= P(D) - P(D \cap \overline{M_r}) \\
+  &= \frac{1 - (1 - r)^2}{4} \\
+  &= \frac{2r - r^2}{4} \\
+  &= \frac{r(2 - r)}{4}.
+  \end{aligned}
+  $$
+
+  **Étape 4 : probabilité conditionnelle.** Les dénominateurs $4$ et le facteur $r$ se simplifient :
+
+  $$
+  \begin{aligned}
+  P_{M_r}(D) &= \frac{P(D \cap M_r)}{P(M_r)} \\
+  &= \frac{r(2 - r)}{r(4 - r)} \\
+  &= \frac{2 - r}{4 - r}.
+  \end{aligned}
   $$
 
   > **8.b. Démarche.** On remplace $r$ par les valeurs des situations précédentes, puis on regarde ce que devient la formule quand $r$ est très petit.
+
+  **Étape 1 : trois valeurs de $r$.**
 
   - Pour $r = 1$, tous les garçons ont la caractéristique : $M_1$ = « au moins un garçon », et $\dfrac{2 - 1}{4 - 1} = \dfrac{1}{3}$ (question 3).
   - Pour $r = \dfrac{1}{7}$ (né un mardi) : $\dfrac{2 - \frac{1}{7}}{4 - \frac{1}{7}} = \dfrac{\frac{13}{7}}{\frac{27}{7}} = \dfrac{13}{27}$ (question 7).

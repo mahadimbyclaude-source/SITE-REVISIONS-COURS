@@ -25,18 +25,64 @@ indices:
 correction: |
   > **1. Démarche.** Linéarité pour les espérances. Pour les variances, on utilise l’indépendance et la règle « coefficient au carré » ; les constantes ne changent pas la variance.
 
-  1. $E(X + Y) = 3 - 1 = 2$ et $V(X + Y) = 2 + 5 = 7$.
-  2. $E(X - Y) = 3 + 1 = 4$ et $V(X - Y) = V(X) + (-1)^2V(Y) = 7$ : les variances s’ajoutent même pour une différence.
-  3. $E(2X + 3Y) = 6 - 3 = 3$ et $V(2X + 3Y) = 4 \times 2 + 9 \times 5 = 53$.
-  4. $E(4 - X) = 4 - 3 = 1$ et $V(4 - X) = (-1)^2V(X) = 2$.
+  **1.a.** $X$ et $Y$ sont indépendantes, donc les variances s’ajoutent :
+
+  $$
+  \begin{aligned}
+  E(X + Y) &= 3 + (-1) = 2 \\
+  V(X + Y) &= 2 + 5 = 7
+  \end{aligned}
+  $$
+
+  **1.b.** $X - Y = X + (-1) \times Y$, et $(-1)^2 = 1$ :
+
+  $$
+  \begin{aligned}
+  E(X - Y) &= 3 - (-1) \\
+  &= 4 \\
+  V(X - Y) &= V(X) + (-1)^2\,V(Y) \\
+  &= 2 + 5 \\
+  &= 7
+  \end{aligned}
+  $$
+
+  Les variances s’ajoutent même pour une différence.
+
+  **1.c.** Les coefficients sont élevés au carré dans la variance :
+
+  $$
+  \begin{aligned}
+  E(2X + 3Y) &= 2 \times 3 + 3 \times (-1) \\
+  &= 3 \\
+  V(2X + 3Y) &= 2^2 \times 2 + 3^2 \times 5 \\
+  &= 53
+  \end{aligned}
+  $$
+
+  **1.d.** La constante $4$ ne change pas la variance :
+
+  $$
+  \begin{aligned}
+  E(4 - X) &= 4 - 3 = 1 \\
+  V(4 - X) &= (-1)^2 \times 2 = 2
+  \end{aligned}
+  $$
 
   > **2. Démarche.** La formule $V(X + Y) = V(X) + V(Y)$ demande que les deux variables soient indépendantes ; on revient à $V(aX) = a^2V(X)$.
 
-  $X$ et $X$ ne sont pas indépendantes (connaître l’une, c’est connaître l’autre). En réalité $X + X = 2X$, donc $V(X + X) = 4V(X) = 8$.
+  **Étape 1 : l’erreur.** La formule $V(X + Y) = V(X) + V(Y)$ demande que les deux variables soient indépendantes. Or $X$ et $X$ ne le sont pas : si l’on connaît l’une, on connaît l’autre.
+
+  **Étape 2 : calcul correct.** $X + X = 2X$, donc $V(X + X) = V(2X) = 2^2\,V(X) = 4 \times 2 = 8$.
+
+  **Conclusion.** L’élève a oublié la condition d’indépendance. En réalité, $V(X + X) = 8$.
 
   > **3. Démarche.** L’écart-type est la racine carrée de la variance.
 
-  $\sigma(X + Y) = \sqrt{7} \approx 2,65$, alors que $\sigma(X) + \sigma(Y) = \sqrt{2} + \sqrt{5} \approx 3,65$. Les écarts-types ne s’additionnent pas : ce sont les variances qui s’additionnent (pour des variables indépendantes).
+  **Étape 1 : écart-type de la somme.** $\sigma(X + Y) = \sqrt{V(X + Y)} = \sqrt{7} \approx 2{,}65$.
+
+  **Étape 2 : somme des écarts-types.** $\sigma(X) + \sigma(Y) = \sqrt{2} + \sqrt{5} \approx 1{,}41 + 2{,}24 \approx 3{,}65$.
+
+  **Conclusion.** $\sigma(X + Y) < \sigma(X) + \sigma(Y)$ : les écarts-types ne s’additionnent pas. Ce sont les variances qui s’additionnent, pour des variables indépendantes.
 
   **À retenir.** $E(aX + bY) = aE(X) + bE(Y)$ toujours ; $V(aX + bY) = a^2V(X) + b^2V(Y)$ si $X$ et $Y$ sont indépendantes. On additionne des variances, jamais des écarts-types.
 ---

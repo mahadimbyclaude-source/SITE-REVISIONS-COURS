@@ -19,17 +19,49 @@ indices:
     Plus précis : $P_A(\overline{B}) = 1 - P_A(B)$, car $B$ et $\overline{B}$ sont contraires, y compris quand on se place « sachant $A$ ».
 
 correction: |
-  **1.** D'après la formule des probabilités composées :
+  > **1. Démarche.** On connaît $P(A)$ et $P_A(B)$ : la formule des probabilités composées donne la probabilité de l’intersection, $P(A \cap B) = P(A) \times P_A(B)$.
 
   $$
-  P(A \cap B) = P(A) \times P_A(B) = 0{,}4 \times 0{,}3 = 0{,}12.
+  \begin{aligned}
+  P(A \cap B) &= P(A) \times P_A(B) \\
+  &= 0{,}4 \times 0{,}3 \\
+  &= 0{,}12.
+  \end{aligned}
   $$
 
-  **2.** Les événements $B$ et $\overline{B}$ sont contraires, y compris lorsqu'on se place dans le cas où $A$ est réalisé. Donc
+  > **2. Démarche.** Une fois $A$ réalisé, soit $B$ se réalise, soit $\overline{B}$ se réalise : les deux probabilités conditionnelles ont pour somme $1$. On applique ensuite à nouveau la formule des probabilités composées.
+
+  **Étape 1 : probabilité conditionnelle.**
 
   $$
-  P_A(\overline{B}) = 1 - P_A(B) = 1 - 0{,}3 = 0{,}7 \qquad\text{et}\qquad P(A \cap \overline{B}) = P(A) \times P_A(\overline{B}) = 0{,}4 \times 0{,}7 = 0{,}28.
+  \begin{aligned}
+  P_A(\overline{B}) &= 1 - P_A(B) \\
+  &= 1 - 0{,}3 \\
+  &= 0{,}7.
+  \end{aligned}
   $$
 
-  **3.** On calcule $P(A \cap B) + P(A \cap \overline{B}) = 0{,}12 + 0{,}28 = 0{,}40 = P(A)$. C'est cohérent : $A$ se réalise soit avec $B$, soit avec $\overline{B}$, et ces deux cas sont incompatibles.
+  **Étape 2 : probabilité de l’intersection.**
+
+  $$
+  \begin{aligned}
+  P(A \cap \overline{B}) &= P(A) \times P_A(\overline{B}) \\
+  &= 0{,}4 \times 0{,}7 \\
+  &= 0{,}28.
+  \end{aligned}
+  $$
+
+  > **3. Démarche.** On additionne les deux résultats et on compare à $P(A)$.
+
+  $$
+  \begin{aligned}
+  P(A \cap B) + P(A \cap \overline{B}) &= 0{,}12 + 0{,}28 \\
+  &= 0{,}4 \\
+  &= P(A).
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’égalité est vérifiée. C’est logique : quand $A$ se réalise, c’est soit avec $B$, soit sans $B$, et ces deux cas ne peuvent pas se produire en même temps.
+
+  **À retenir.** Ne pas confondre $P_A(B)$ (on sait déjà que $A$ est réalisé) et $P(A \cap B)$ (on ne sait encore rien). Sur un arbre, la première est écrite sur une branche ; la seconde s’obtient en multipliant le long d’un chemin.
 ---

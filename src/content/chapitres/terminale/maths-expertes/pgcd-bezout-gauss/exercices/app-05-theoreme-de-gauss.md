@@ -19,21 +19,29 @@ indices:
 correction: |
   > **1. Démarche.** On vérifie que $4$ et $9$ sont premiers entre eux, puis on applique le théorème de Gauss.
 
-  $\operatorname{PGCD}(4\,;\,9) = 1$ et $4 \mid 9n$. D’après le théorème de Gauss, $4 \mid n$.
+  **Étape 1 : hypothèses.** $4$ divise le produit $9 \times n$, et $\operatorname{PGCD}(4\,;\,9) = 1$.
+
+  **Conclusion.** D’après le théorème de Gauss, $4$ divise $n$.
 
   > **2. Démarche.** On utilise Gauss pour obtenir la forme de $y$, puis on en déduit $x$, et on vérifie.
 
-  Si $7x = 12y$, alors $7 \mid 12y$ et $\operatorname{PGCD}(7\,;\,12) = 1$, donc $7 \mid y$ : $y = 7k$ avec $k \in \Z$. Alors $7x = 84k$, soit $x = 12k$.
+  **Étape 1 : forme de $y$.** Si $7x = 12y$, alors $7$ divise $12y$. Comme $\operatorname{PGCD}(7\,;\,12) = 1$, le théorème de Gauss donne $7 \mid y$ : $y = 7k$, avec $k \in \Z$.
 
-  Réciproquement, $7 \times 12k = 84k = 12 \times 7k$. Les solutions sont les couples $(12k\,;\,7k)$, $k \in \Z$.
+  **Étape 2 : valeur de $x$.** On remplace : $7x = 12 \times 7k$, donc $x = 12k$.
+
+  **Étape 3 : réciproque.** Pour tout $k \in \Z$, $7 \times 12k = 84k = 12 \times 7k$ : le couple $(12k\,;\,7k)$ est bien solution.
+
+  **Conclusion.** Les solutions sont les couples $(12k\,;\,7k)$, avec $k \in \Z$.
 
   > **3. Démarche.** $6$ et $4$ ne sont pas premiers entre eux : Gauss ne s’applique pas directement. On simplifie d’abord par leur PGCD.
 
-  On ne peut pas conclure que $6 \mid n$ : par exemple, $n = 3$ donne $4n = 12$, divisible par $6$, alors que $6 \nmid 3$.
+  **Étape 1 : contre-exemple.** Pour $n = 3$, $4n = 12$ est divisible par $6$, mais $3$ n’est pas divisible par $6$. On ne peut donc pas en déduire que $6 \mid n$. Le théorème de Gauss ne s’applique pas, car $\operatorname{PGCD}(6\,;\,4) = 2$.
 
-  En revanche, $6 \mid 4n$ s’écrit $4n = 6k$, soit $2n = 3k$. Alors $3 \mid 2n$ et $\operatorname{PGCD}(3\,;\,2) = 1$, donc $3 \mid n$. Réciproquement, si $n = 3m$, alors $4n = 12m$ est divisible par $6$. Donc $6 \mid 4n \iff 3 \mid n$.
+  **Étape 2 : ce que l’on peut dire.** $6 \mid 4n$ signifie que $4n = 6k$. On divise par $2$ : $2n = 3k$. Alors $3 \mid 2n$, et $\operatorname{PGCD}(3\,;\,2) = 1$. D’après le théorème de Gauss, $3 \mid n$.
 
-  Conclusion : $4 \mid n$ ; les solutions de $7x = 12y$ sont les $(12k\,;\,7k)$ ; et $6 \mid 4n$ équivaut à $3 \mid n$, pas à $6 \mid n$.
+  **Étape 3 : réciproque.** Si $n = 3m$, alors $4n = 12m = 6 \times 2m$, donc $6 \mid 4n$.
+
+  **Conclusion.** Non, on ne peut pas en déduire que $6 \mid n$. En revanche, $6 \mid 4n$ équivaut à $3 \mid n$.
 
   **À retenir.** Le théorème de Gauss permet d’« enlever » un facteur premier avec le diviseur. Si le facteur n’est pas premier avec le diviseur, on simplifie d’abord par leur PGCD.
 ---

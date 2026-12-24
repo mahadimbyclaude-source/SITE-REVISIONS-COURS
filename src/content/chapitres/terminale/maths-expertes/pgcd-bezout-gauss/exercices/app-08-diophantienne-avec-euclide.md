@@ -20,29 +20,77 @@ indices:
 correction: |
   > **1. Démarche.** On remonte l’algorithme d’Euclide.
 
-  $23 = 17 \times 1 + 6$, $17 = 6 \times 2 + 5$, $6 = 5 \times 1 + 1$. Donc
+  **Étape 1 : algorithme d’Euclide.**
 
   $$
-  1 = 6 - 5 = 6 - (17 - 2 \times 6) = 3 \times 6 - 17 = 3(23 - 17) - 17 = 3 \times 23 - 4 \times 17.
+  \begin{aligned}
+  23 &= 17 \times 1 + 6 \\
+  17 &= 6 \times 2 + 5 \\
+  6 &= 5 \times 1 + 1
+  \end{aligned}
   $$
 
-  $(3\,;\,-4)$ est solution de $23x + 17y = 1$ (vérification : $69 - 68 = 1$).
+  **Étape 2 : remontée.** On remplace $5$ par $17 - 2 \times 6$, puis $6$ par $23 - 17$ :
+
+  $$
+  \begin{aligned}
+  1 &= 6 - 5 \\
+  &= 6 - (17 - 2 \times 6) \\
+  &= 3 \times 6 - 17 \\
+  &= 3 \times (23 - 17) - 17 \\
+  &= 23 \times 3 + 17 \times (-4).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $(3\,;\,-4)$ est une solution de $23x + 17y = 1$.
+
+  *Vérification :* $69 - 68 = 1$.
 
   > **2. Démarche.** En multipliant par $5$, on obtient une solution de l’équation de second membre $5$.
 
-  $23 \times 15 + 17 \times (-20) = 5$ : $(15\,;\,-20)$ est solution de $(E)$ (vérification : $345 - 340 = 5$).
+  On multiplie l’égalité $23 \times 3 + 17 \times (-4) = 1$ par $5$ :
+
+  $$
+  23 \times 15 + 17 \times (-20) = 5.
+  $$
+
+  **Conclusion.** $(15\,;\,-20)$ est une solution particulière de $(E)$.
+
+  *Vérification :* $345 - 340 = 5$.
 
   > **3. Démarche.** Soustraction, puis théorème de Gauss, puis vérification.
 
-  Si $23x + 17y = 5$, alors $23(x - 15) = -17(y + 20)$. $17$ divise $23(x - 15)$ et est premier avec $23$, donc $17 \mid x - 15$ : $x = 15 + 17k$. En reportant, $23 \times 17k = -17(y + 20)$, d’où $y = -20 - 23k$.
+  **Étape 1 : soustraction.** Si $(x\,;\,y)$ est solution de $(E)$ :
 
-  Réciproquement, $23(15 + 17k) + 17(-20 - 23k) = 345 - 340 = 5$. Les solutions sont les couples $(15 + 17k\,;\,-20 - 23k)$, $k \in \Z$.
+  $$
+  \begin{cases} 23x + 17y = 5 \\ 23 \times 15 + 17 \times (-20) = 5 \end{cases}
+  $$
+
+  On soustrait : $23(x - 15) + 17(y + 20) = 0$, donc $23(x - 15) = -17(y + 20)$.
+
+  **Étape 2 : théorème de Gauss.** $17$ divise $23(x - 15)$ et $\operatorname{PGCD}(17\,;\,23) = 1$, donc $17 \mid x - 15$ : $x = 15 + 17k$, avec $k \in \Z$.
+
+  **Étape 3 : valeur de $y$.** $23 \times 17k = -17(y + 20)$, donc $y + 20 = -23k$ et $y = -20 - 23k$.
+
+  **Étape 4 : réciproque.** $23(15 + 17k) + 17(-20 - 23k) = 345 + 391k - 340 - 391k = 5$.
+
+  **Conclusion.** Les solutions de $(E)$ sont les couples $(15 + 17k\,;\,-20 - 23k)$, avec $k \in \Z$.
 
   > **4. Démarche.** On cherche $k$ tel que $0 \leq 15 + 17k \leq 16$.
 
-  $k = 0$ donne $x = 15$, qui convient ; $k = -1$ donne $x = -2$ et $k = 1$ donne $x = 32$, qui ne conviennent pas. La solution cherchée est $(15\,;\,-20)$.
+  **Étape 1 : encadrement.**
 
-  Conclusion : $23 \times 3 + 17 \times (-4) = 1$, et les solutions de $(E)$ sont les $(15 + 17k\,;\,-20 - 23k)$, $k \in \Z$ ; celle avec $0 \leq x \leq 16$ est $(15\,;\,-20)$.
+  $$
+  \begin{aligned}
+  & 0 \leq 15 + 17k \leq 16 \\
+  \iff\ & -15 \leq 17k \leq 1 \\
+  \iff\ & -\frac{15}{17} \leq k \leq \frac{1}{17}.
+  \end{aligned}
+  $$
+
+  Le seul entier possible est $k = 0$.
+
+  **Conclusion.** La solution cherchée est $(15\,;\,-20)$.
 
   **À retenir.** Quand aucune solution particulière n’est évidente, l’algorithme d’Euclide remonté donne une solution de $ax + by = 1$ ; il suffit de la multiplier par $c$ pour résoudre $ax + by = c$.
 ---

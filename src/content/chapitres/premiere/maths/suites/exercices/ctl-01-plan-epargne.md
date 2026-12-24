@@ -26,47 +26,88 @@ indices:
     Pour la question 5, calcule $S_{n+1} - S_n$ : que vaut cette différence ?
 
 correction: |
-  **1.** Chaque mois, la somme versée augmente de $20$ euros : pour tout $n \in \N$, $u_{n+1} = u_n + 20$. On ajoute toujours le même nombre, donc $(u_n)$ est une suite arithmétique de raison $20$ et de premier terme $u_0 = 100$. Son terme général est
+  > **1. Démarche.** On traduit la phrase « elle verse $20$ euros de plus que le mois précédent » par une relation entre $u_{n+1}$ et $u_n$. On reconnaît alors le type de suite.
+
+  Chaque mois, la somme versée augmente de $20$ euros : pour tout $n \in \N$, $u_{n+1} = u_n + 20$. On ajoute toujours le même nombre.
+
+  **Conclusion.** $(u_n)$ est une suite arithmétique de raison $r = 20$ et de premier terme $u_0 = 100$. Donc, pour tout $n \in \N$ :
 
   $$
   u_n = u_0 + nr = 100 + 20n.
   $$
 
-  **2.** $u_{10} = 100 + 20 \times 10 = 300$. La somme $S_{10} = u_0 + \cdots + u_{10}$ comporte $11$ termes :
+  > **2. Démarche.** On calcule $u_{10}$ avec la formule, puis on applique la formule de la somme : nombre de termes $\times$ moyenne du premier et du dernier.
+
+  **Étape 1 : $u_{10}$.** $u_{10} = 100 + 20 \times 10 = 300$.
+
+  **Étape 2 : nombre de termes.** De $u_0$ à $u_{10}$, il y a $10 - 0 + 1 = 11$ termes.
+
+  **Étape 3 : somme.**
 
   $$
-  S_{10} = 11 \times \frac{u_0 + u_{10}}{2} = 11 \times \frac{100 + 300}{2} = 11 \times 200 = 2200.
+  \begin{aligned}
+  S_{10} &= 11 \times \frac{u_0 + u_{10}}{2} \\
+  &= 11 \times \frac{100 + 300}{2} \\
+  &= 11 \times 200 \\
+  &= 2\,200.
+  \end{aligned}
   $$
 
-  **3.** La somme $S_n = u_0 + \cdots + u_n$ comporte $n + 1$ termes d'une suite arithmétique, donc
+  **Conclusion.** Le mois $10$, la personne verse $300$ euros. Au total, elle a alors versé $2\,200$ euros.
+
+  > **3. Démarche.** On refait le même calcul, mais avec $n$ à la place de $10$ : de $u_0$ à $u_n$, il y a $n + 1$ termes.
 
   $$
-  S_n = (n+1) \times \frac{u_0 + u_n}{2} = (n+1) \times \frac{100 + 100 + 20n}{2} = (n+1)(100 + 10n).
+  \begin{aligned}
+  S_n &= (n + 1) \times \frac{u_0 + u_n}{2} \\
+  &= (n + 1) \times \frac{100 + 100 + 20n}{2} \\
+  &= (n + 1)(100 + 10n) \\
+  &= 100n + 10n^2 + 100 + 10n \\
+  &= 10n^2 + 110n + 100.
+  \end{aligned}
   $$
 
-  En développant : $S_n = 100n + 10n^2 + 100 + 10n = 10n^2 + 110n + 100$.
+  *Vérification pour $n = 10$ :* $10 \times 100 + 110 \times 10 + 100 = 1\,000 + 1\,100 + 100 = 2\,200$. On retrouve $S_{10}$.
 
-  **4.** On résout l'inéquation $S_n \geq 1360$ :
+  > **4. Démarche.** On résout l’inéquation $S_n \geq 1\,360$. C’est une inéquation du second degré : on cherche les racines, puis le signe. À la fin, on se souvient que $n$ est un entier naturel.
 
-  $$
-  10n^2 + 110n + 100 \geq 1360 \iff 10n^2 + 110n - 1260 \geq 0 \iff n^2 + 11n - 126 \geq 0.
-  $$
-
-  Le discriminant est $\Delta = 11^2 + 4 \times 126 = 121 + 504 = 625$ et $\sqrt{\Delta} = 25$. Les racines sont
+  **Étape 1 : on se ramène à un trinôme plus simple.** On soustrait $1\,360$, puis on divise par $10 > 0$ :
 
   $$
-  n_1 = \frac{-11 - 25}{2} = -18 \qquad\text{et}\qquad n_2 = \frac{-11 + 25}{2} = 7.
+  \begin{aligned}
+  & S_n \geq 1\,360 \\
+  \iff\ & 10n^2 + 110n + 100 \geq 1\,360 \\
+  \iff\ & 10n^2 + 110n - 1\,260 \geq 0 \\
+  \iff\ & n^2 + 11n - 126 \geq 0.
+  \end{aligned}
   $$
 
-  Le coefficient de $n^2$ est positif, donc le trinôme est positif ou nul pour $n \leq -18$ ou $n \geq 7$. Comme $n \in \N$, on a $S_n \geq 1360$ si et seulement si $n \geq 7$.
-
-  Vérification : $S_7 = 10 \times 49 + 770 + 100 = 1360$.
-
-  **5.** Pour tout $n \in \N$ :
+  **Étape 2 : racines.** $\Delta = 11^2 - 4 \times 1 \times (-126) = 121 + 504 = 625$ et $\sqrt{\Delta} = 25$. Donc
 
   $$
-  S_{n+1} - S_n = u_{n+1} = 100 + 20(n+1) > 0.
+  \begin{aligned}
+  n_1 &= \frac{-11 - 25}{2} = -18 \\
+  n_2 &= \frac{-11 + 25}{2} = 7
+  \end{aligned}
   $$
 
-  La différence est strictement positive : la suite $(S_n)$ est **strictement croissante**.
+  **Étape 3 : signe.** Le coefficient de $n^2$ est positif : le trinôme est positif ou nul à l’extérieur des racines, donc pour $n \leq -18$ ou $n \geq 7$. Comme $n \in \N$, seul le cas $n \geq 7$ est possible.
+
+  **Conclusion.** $S_n \geq 1\,360$ à partir de $n = 7$. *Vérification :* $S_7 = 490 + 770 + 100 = 1\,360$.
+
+  > **5. Démarche.** Pour étudier les variations d’une suite de sommes, on calcule $S_{n+1} - S_n$ : il ne reste que le dernier terme ajouté.
+
+  $S_{n+1} = u_0 + \cdots + u_n + u_{n+1} = S_n + u_{n+1}$. Donc, pour tout $n \in \N$ :
+
+  $$
+  \begin{aligned}
+  S_{n+1} - S_n &= u_{n+1} \\
+  &= 100 + 20(n + 1) \\
+  &= 120 + 20n > 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La suite $(S_n)$ est strictement croissante. C’est logique : la somme totale augmente à chaque versement.
+
+  **À retenir.** De $u_0$ à $u_n$, il y a $n + 1$ termes, et non $n$. Et pour une suite de sommes, $S_{n+1} - S_n = u_{n+1}$ : le signe des termes donne les variations de $(S_n)$.
 ---

@@ -34,13 +34,35 @@ indices:
 correction: |
   > **1. Démarche.** On traduit la méthode d’Euler pour cette équation : la dérivée en un point est égale à l’ordonnée du point. On reconnaît une suite géométrique.
 
-  Pour $y' = y$, on a $y'_k = y_k$, donc $y_{k+1} = y_k + h\,y_k = (1 + h)\,y_k$. La suite $(y_k)$ est géométrique de raison $1 + h$ et de premier terme $y_0 = 1$ : $y_k = (1 + h)^k$, donc $y_n = \left(1 + \dfrac{1}{n}\right)^n$.
+  **Étape 1 : relation de récurrence.** L’équation est $y' = y$, donc $y'_k = y_k$ :
 
-  La suite $(x_k)$ est arithmétique de raison $h$ : $x_n = 0 + n \times \dfrac{1}{n} = 1$. Ainsi $y_n$ est une valeur approchée de $\exp(x_n) = \exp(1) = \mathrm{e}$.
+  $$
+  y_{k+1} = y_k + h \times y_k = (1 + h)\,y_k.
+  $$
+
+  **Étape 2 : expression de $y_n$.** La suite $(y_k)$ est géométrique de raison $1 + h$ et de premier terme $y_0 = 1$, donc $y_k = (1 + h)^k$. Avec $k = n$ et $h = \dfrac{1}{n}$ :
+
+  $$
+  y_n = \left(1 + \frac{1}{n}\right)^n.
+  $$
+
+  **Étape 3 : valeur de $x_n$.** La suite $(x_k)$ est arithmétique de raison $h$ et de premier terme $0$ : $x_n = 0 + n \times \dfrac{1}{n} = 1$.
+
+  **Conclusion.** $y_n = \left(1 + \dfrac{1}{n}\right)^n$ est une valeur approchée de $\exp(x_n) = \exp(1) = \mathrm{e}$.
 
   > **2. Démarche.** On applique la formule obtenue.
 
-  $y_1 = 2$, $y_2 = 1,5^2 = 2,25$ et $y_{10} = 1,1^{10} \approx 2,5937$. Ces valeurs se rapprochent de $\mathrm{e} \approx 2,7183$, mais lentement.
+  $$
+  \begin{aligned}
+  y_1 &= (1 + 1)^1 = 2 \\
+  y_2 &= \left(1 + \frac{1}{2}\right)^2 = 1{,}5^2 = 2{,}25 \\
+  y_{10} &= \left(1 + \frac{1}{10}\right)^{10} = 1{,}1^{10} \approx 2{,}5937
+  \end{aligned}
+  $$
+
+  (Le deuxième indice désigne ici la valeur choisie pour $n$.)
+
+  **Conclusion.** Ces valeurs se rapprochent de $\mathrm{e} \approx 2{,}7183$, mais lentement.
 
   > **3. Démarche.** À chaque tour de boucle, on applique la relation de récurrence de la question 1.
 
@@ -55,9 +77,21 @@ correction: |
 
   > **4. Démarche.** On observe les valeurs, puis on compare $1 + \dfrac{1}{n}$ à $\mathrm{e}^{\frac{1}{n}}$ grâce à l’inégalité de convexité $\mathrm{e}^x \geq 1 + x$.
 
-  Plus $n$ est grand (donc plus le pas est petit), plus l’approximation est précise : $2,7048$ puis $2,7169$, pour $\mathrm{e} \approx 2,7183$.
+  **Étape 1 : constat.** Plus $n$ est grand, donc plus le pas est petit, plus l’approximation est précise : $2{,}7048$ puis $2{,}7169$, pour $\mathrm{e} \approx 2{,}7183$.
 
-  Ces valeurs sont plus petites que $\mathrm{e}$ : d’après l’inégalité $\mathrm{e}^x \geq 1 + x$ (avec $x = \dfrac{1}{n}$), on a $1 + \dfrac{1}{n} \leq \mathrm{e}^{\frac{1}{n}}$, donc $y_n = \left(1 + \dfrac{1}{n}\right)^n \leq \left(\mathrm{e}^{\frac{1}{n}}\right)^n = \mathrm{e}$. Géométriquement, la méthode avance le long des tangentes, qui sont sous la courbe de l’exponentielle (fonction convexe).
+  **Étape 2 : plus petites que $\mathrm{e}$ ?** On sait que $\mathrm{e}^x \geq 1 + x$ pour tout réel $x$. Avec $x = \dfrac{1}{n}$ :
+
+  $$
+  0 < 1 + \frac{1}{n} \leq \mathrm{e}^{\frac{1}{n}}.
+  $$
+
+  On élève à la puissance $n$, ce qui conserve l’ordre entre nombres positifs :
+
+  $$
+  y_n = \left(1 + \frac{1}{n}\right)^n \leq \left(\mathrm{e}^{\frac{1}{n}}\right)^n = \mathrm{e}.
+  $$
+
+  **Conclusion.** Toutes ces valeurs sont plus petites que $\mathrm{e}$. Géométriquement, la méthode avance le long de tangentes, qui restent sous la courbe d’une fonction convexe.
 
   **À retenir.** La méthode d’Euler remplace la courbe par une succession de petits segments de tangente. Pour $y' = y$, elle donne la suite géométrique $\left(1 + \dfrac{1}{n}\right)^k$, et l’approximation de $\mathrm{e}$ s’améliore quand le pas diminue.
 ---

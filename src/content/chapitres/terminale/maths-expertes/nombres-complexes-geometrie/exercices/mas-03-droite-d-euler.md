@@ -47,7 +47,12 @@ correction: |
   $Z$ est défini car $b \neq c$. Et
 
   $$
-  \overline{Z} = \frac{\overline{b} + \overline{c}}{\overline{b} - \overline{c}} = \frac{\frac{R^2}{b} + \frac{R^2}{c}}{\frac{R^2}{b} - \frac{R^2}{c}} = \frac{c + b}{c - b} = -Z,
+  \begin{aligned}
+  \overline{Z} &= \frac{\overline{b} + \overline{c}}{\overline{b} - \overline{c}} \\
+  &= \frac{\frac{R^2}{b} + \frac{R^2}{c}}{\frac{R^2}{b} - \frac{R^2}{c}} \\
+  &= \frac{c + b}{c - b} \\
+  &= -Z,
+  \end{aligned}
   $$
 
   en multipliant le numérateur et le dénominateur par $\dfrac{bc}{R^2}$. Donc $Z$ est imaginaire pur.
@@ -77,29 +82,77 @@ correction: |
 
   > **7. Démarche.** On calcule $\omega - z_{A_1}$ et $\omega - z_{A_2}$ ; leurs modules donnent les distances, et leur somme nulle donne le milieu.
 
-  $z_{A_1} = \dfrac{b + c}{2}$ et $z_{A_2} = \dfrac{a + h}{2} = \dfrac{2a + b + c}{2}$. Donc
+  **Étape 1 : affixes.** $A_1$ est le milieu de $[BC]$ et $A_2$ celui de $[AH]$, avec $h = a + b + c$ :
 
   $$
-  z_{A_1} - \omega = -\frac{a}{2} \qquad \text{et} \qquad z_{A_2} - \omega = \frac{a}{2}.
+  z_{A_1} = \frac{b + c}{2}
   $$
 
-  D’où $\Omega A_1 = \Omega A_2 = \dfrac{|a|}{2} = \dfrac{R}{2}$. De plus $\dfrac{z_{A_1} + z_{A_2}}{2} = \omega$ : $\Omega$ est le milieu de $[A_1A_2]$.
+  et
+
+  $$
+  \begin{aligned}
+  z_{A_2} &= \frac{a + h}{2} \\
+  &= \frac{2a + b + c}{2}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : distances à $\Omega$.** Avec $\omega = \dfrac{a + b + c}{2}$ :
+
+  $$
+  z_{A_1} - \omega = -\frac{a}{2}
+  \qquad\text{et}\qquad
+  z_{A_2} - \omega = \frac{a}{2}.
+  $$
+
+  Comme $|a| = OA = R$ :
+
+  $$
+  \begin{aligned}
+  \Omega A_1 &= \Omega A_2 \\
+  &= \frac{|a|}{2} \\
+  &= \frac{R}{2}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : milieu.** Les deux différences de l’étape 2 sont opposées, donc $z_{A_1} + z_{A_2} = 2\omega$, c’est-à-dire $\dfrac{z_{A_1} + z_{A_2}}{2} = \omega$.
+
+  **Conclusion.** $\Omega A_1 = \Omega A_2 = \dfrac{R}{2}$, et $\Omega$ est le milieu de $[A_1A_2]$.
 
   > **8. Démarche.** Le calcul de la question 7 ne dépend pas du sommet choisi : on l’applique aux trois sommets.
 
-  Par symétrie des rôles, si $B_1$, $C_1$ sont les milieux de $[CA]$ et $[AB]$, et $B_2$, $C_2$ les milieux de $[BH]$ et $[CH]$, alors $\Omega B_1 = \Omega B_2 = \Omega C_1 = \Omega C_2 = \dfrac{R}{2}$. Les six points $A_1$, $B_1$, $C_1$ (milieux des côtés) et $A_2$, $B_2$, $C_2$ (milieux des segments joignant l’orthocentre aux sommets) sont sur le cercle de centre $\Omega$ et de rayon $\dfrac{R}{2}$.
+  **Étape 1 : appliquer la question 7 aux autres sommets.** Le calcul est le même si l’on échange les rôles de $a$, $b$ et $c$. On note $B_1$ et $C_1$ les milieux de $[CA]$ et $[AB]$, et $B_2$ et $C_2$ les milieux de $[BH]$ et $[CH]$. Alors
+
+  $$
+  \begin{aligned}
+  \Omega B_1 &= \Omega B_2 \\
+  &= \Omega C_1 \\
+  &= \Omega C_2 \\
+  &= \frac{R}{2}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Six points sont sur le cercle de centre $\Omega$ et de rayon $\dfrac{R}{2}$ :
+
+  - $A_1$, $B_1$, $C_1$, les milieux des côtés ;
+  - $A_2$, $B_2$, $C_2$, les milieux des segments qui joignent l’orthocentre aux sommets.
 
   > **9. Démarche.** On calcule les modules, puis $h$, puis le quotient $\dfrac{h - a}{c - b}$.
 
-  $|a| = 5$, $|b| = \sqrt{9 + 16} = 5$ et $|c| = \sqrt{16 + 9} = 5$ : $A$, $B$, $C$ sont sur le cercle de centre $O$ et de rayon $5$. Et $h = 5 + 3 + 4\mathrm{i} - 4 - 3\mathrm{i} = 4 + \mathrm{i}$.
+  **Étape 1 : cercle circonscrit et orthocentre.** $|a| = 5$, $|b| = \sqrt{9 + 16} = 5$ et $|c| = \sqrt{16 + 9} = 5$ : $A$, $B$, $C$ sont sur le cercle de centre $O$ et de rayon $5$. Et $h = 5 + 3 + 4\mathrm{i} - 4 - 3\mathrm{i} = 4 + \mathrm{i}$.
 
-  $h - a = -1 + \mathrm{i}$ et $c - b = -7 - 7\mathrm{i}$, donc
+  **Étape 2 : le quotient.** $h - a = -1 + \mathrm{i}$ et $c - b = -7 - 7\mathrm{i}$, donc
 
   $$
-  \frac{h - a}{c - b} = \frac{-1 + \mathrm{i}}{-7(1 + \mathrm{i})} = \frac{(-1 + \mathrm{i})(1 - \mathrm{i})}{-7 \times 2} = \frac{2\mathrm{i}}{-14} = -\frac{\mathrm{i}}{7}.
+  \begin{aligned}
+  \frac{h - a}{c - b} &= \frac{-1 + \mathrm{i}}{-7(1 + \mathrm{i})} \\
+  &= \frac{(-1 + \mathrm{i})(1 - \mathrm{i})}{-7 \times 2} \\
+  &= \frac{2\mathrm{i}}{-14} \\
+  &= -\frac{\mathrm{i}}{7}.
+  \end{aligned}
   $$
 
-  Ce nombre est imaginaire pur non nul : $(AH) \perp (BC)$.
+  **Conclusion.** Ce nombre est imaginaire pur non nul : $(AH) \perp (BC)$.
 
   **À retenir.** Quand des points sont sur un cercle de centre $O$ et de rayon $R$, la relation $\overline{z} = \dfrac{R^2}{z}$ permet de calculer les conjugués, donc de reconnaître des imaginaires purs, c’est-à-dire des orthogonalités.
 ---

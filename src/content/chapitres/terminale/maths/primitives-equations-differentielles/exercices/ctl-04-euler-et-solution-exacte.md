@@ -37,38 +37,82 @@ correction: |
 
   > **1. Démarche.** On reconnaît une équation $y' = ay + b$ : on écrit ses solutions, puis la condition initiale donne la constante.
 
-  Avec $a = -2$ et $b = 2$, la solution constante est $-\dfrac{b}{a} = 1$, et les solutions sont $x \mapsto C\mathrm{e}^{-2x} + 1$. La condition $y(0) = C + 1 = 0$ donne $C = -1$ : $f(x) = 1 - \mathrm{e}^{-2x}$. Ainsi $f(1) = 1 - \mathrm{e}^{-2} \approx 0,8647$.
+  **Étape 1 : toutes les solutions.** $a = -2$ et $b = 2$, donc la solution constante est $-\dfrac{2}{-2} = 1$. Les solutions sont $x \mapsto C\mathrm{e}^{-2x} + 1$, avec $C \in \R$.
+
+  **Étape 2 : condition initiale.** $y(0) = 0$ donne $C + 1 = 0$, donc $C = -1$.
+
+  **Conclusion.** $f(x) = 1 - \mathrm{e}^{-2x}$, et $f(1) = 1 - \mathrm{e}^{-2} \approx 0{,}8647$.
 
   **Partie B.**
 
   > **2. Démarche.** On développe la relation de la méthode d’Euler et on regroupe les termes en $y_k$.
 
-  $y_{k+1} = y_k - 2h\,y_k + 2h = (1 - 2h)\,y_k + 2h$.
-
-  > **3. Démarche.** C’est une suite arithmético-géométrique. On utilise la suite auxiliaire proposée, $v_k = y_k - 1$ (où $1$ est la solution constante), et on montre qu’elle est géométrique.
-
   $$
   \begin{aligned}
-  v_{k+1} &= y_{k+1} - 1 = (1 - 2h)\,y_k + 2h - 1 \\
-  &= (1 - 2h)\,y_k - (1 - 2h) = (1 - 2h)(y_k - 1) = (1 - 2h)\,v_k.
+  y_{k+1} &= y_k + h(-2y_k + 2) \\
+  &= y_k - 2h\,y_k + 2h \\
+  &= (1 - 2h)\,y_k + 2h.
   \end{aligned}
   $$
 
-  La suite $(v_k)$ est géométrique de raison $1 - 2h$ et de premier terme $v_0 = -1$. Donc $v_k = -(1 - 2h)^k$ et $y_k = 1 - (1 - 2h)^k$. Avec $h = \dfrac{1}{n}$ et $k = n$ : $y_n = 1 - \left(1 - \dfrac{2}{n}\right)^n$.
+  > **3. Démarche.** C’est une suite arithmético-géométrique. On utilise la suite auxiliaire proposée, $v_k = y_k - 1$ (où $1$ est la solution constante), et on montre qu’elle est géométrique.
+
+  **Étape 1 : $(v_k)$ est géométrique.** Pour tout entier $k$ :
+
+  $$
+  \begin{aligned}
+  v_{k+1} &= y_{k+1} - 1 \\
+  &= (1 - 2h)\,y_k + 2h - 1 \\
+  &= (1 - 2h)\,y_k - (1 - 2h) \\
+  &= (1 - 2h)(y_k - 1) \\
+  &= (1 - 2h)\,v_k.
+  \end{aligned}
+  $$
+
+  $(v_k)$ est géométrique de raison $1 - 2h$ et de premier terme $v_0 = y_0 - 1 = -1$.
+
+  **Étape 2 : expression de $y_k$.** $v_k = -(1 - 2h)^k$ et $y_k = v_k + 1$, donc $y_k = 1 - (1 - 2h)^k$.
+
+  **Étape 3 : cas $k = n$.** Avec $h = \dfrac{1}{n}$ :
+
+  $$
+  y_n = 1 - \left(1 - \frac{2}{n}\right)^n.
+  $$
 
   > **4. Démarche.** On applique la formule avec $n = 10$, puis on compare à la valeur exacte.
 
-  $y_{10} = 1 - 0,8^{10} \approx 1 - 0,1074 = 0,8926$. L’erreur vaut $y_{10} - f(1) \approx 0,028$ : la méthode d’Euler surestime ici la valeur exacte.
+  **Étape 1 : valeur approchée.**
+
+  $$
+  \begin{aligned}
+  y_{10} &= 1 - \left(1 - \frac{2}{10}\right)^{10} \\
+  &= 1 - 0{,}8^{10} \approx 0{,}8926.
+  \end{aligned}
+  $$
+
+  **Étape 2 : erreur.** $y_{10} - f(1) \approx 0{,}8926 - 0{,}8647 \approx 0{,}028$.
+
+  **Conclusion.** L’erreur est d’environ $0{,}028$. La méthode d’Euler surestime ici la valeur exacte.
 
   > **5. Démarche.** La limite de $\left(1 - \dfrac{2}{n}\right)^n$ est une forme « $1^\infty$ ». On passe par l’exponentielle et le logarithme, ce qui ramène le calcul à la limite de référence $\dfrac{\ln(1 + X)}{X} \to 1$.
 
-  Pour $n \geq 3$, $1 - \dfrac{2}{n} > 0$. Avec $X = -\dfrac{2}{n}$, qui tend vers $0$ :
+  **Étape 1 : limite de référence.** On pose $X = -\dfrac{2}{n}$, qui tend vers $0$. Alors $n = -\dfrac{2}{X}$, et $1 + X > 0$ car $n \geq 3$ :
 
   $$
-  n\ln\left(1 - \frac{2}{n}\right) = -2 \times \frac{\ln(1 + X)}{X} \longrightarrow -2 \times 1 = -2.
+  n\ln\left(1 - \frac{2}{n}\right) = -2 \times \frac{\ln(1 + X)}{X}.
   $$
 
-  Or $\left(1 - \dfrac{2}{n}\right)^n = \mathrm{e}^{n\ln\left(1 - \frac{2}{n}\right)}$. Par continuité de l’exponentielle en $-2$, cette quantité tend vers $\mathrm{e}^{-2}$. Donc $\lim\limits_{n \to +\infty} y_n = 1 - \mathrm{e}^{-2} = f(1)$ : la méthode d’Euler converge vers la valeur exacte quand le pas tend vers $0$.
+  Or $\dfrac{\ln(1 + X)}{X}$ tend vers $1$ quand $X$ tend vers $0$ (nombre dérivé de $\ln$ en $1$). Donc $n\ln\left(1 - \dfrac{2}{n}\right)$ tend vers $-2$.
+
+  **Étape 2 : passage à l’exponentielle.**
+
+  $$
+  \left(1 - \frac{2}{n}\right)^n = \mathrm{e}^{n\ln\left(1 - \frac{2}{n}\right)}.
+  $$
+
+  L’exponentielle est continue, donc cette quantité tend vers $\mathrm{e}^{-2}$.
+
+  **Conclusion.** $\lim\limits_{n \to +\infty} y_n = 1 - \mathrm{e}^{-2} = f(1)$ : la méthode d’Euler converge vers la valeur exacte quand le pas tend vers $0$.
 
   > **6. Démarche.** On traduit la récurrence par une boucle `for` de $n$ tours, avec le pas $h = \dfrac{1}{n}$.
 
@@ -81,7 +125,7 @@ correction: |
       return y
   ```
 
-  Il faut $272$ pas pour obtenir une erreur inférieure à $10^{-3}$ : l’erreur diminue à peu près comme $\dfrac{1}{n}$ (ici environ $\dfrac{0,27}{n}$), ce qui oblige à diviser le pas par $10$ pour gagner une décimale.
+  Il faut $272$ pas pour obtenir une erreur inférieure à $10^{-3}$ : l’erreur diminue à peu près comme $\dfrac{1}{n}$ (ici environ $\dfrac{0{,}27}{n}$), ce qui oblige à diviser le pas par $10$ pour gagner une décimale.
 
   **À retenir.** Pour une équation $y' = ay + b$, la méthode d’Euler donne une suite arithmético-géométrique, que l’on étudie avec une suite auxiliaire. La limite $\left(1 + \dfrac{a}{n}\right)^n \to \mathrm{e}^a$ s’obtient en passant au logarithme.
 ---

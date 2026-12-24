@@ -19,17 +19,57 @@ indices:
     Plus précis : $\mathrm{e}^{2(n+1)} = \mathrm{e}^{2n} \times \mathrm{e}^{2}$. Une suite géométrique de raison $q > 1$ et de premier terme positif est croissante, de raison $0 < q < 1$ elle est décroissante.
 
 correction: |
-  **1.** Pour montrer qu'une suite est géométrique, on exprime le terme suivant en fonction du terme précédent.
+  > **1. Démarche.** Une suite est géométrique si $u_{n+1} = q \times u_n$ avec $q$ constant. On calcule donc le terme de rang $n + 1$, et on sépare l’exposant avec $\mathrm{e}^{a+b} = \mathrm{e}^a \times \mathrm{e}^b$ pour faire apparaître le terme de rang $n$.
 
-  - Pour tout $n$, $u_{n+1} = \mathrm{e}^{2(n+1)} = \mathrm{e}^{2n + 2} = \mathrm{e}^{2} \times \mathrm{e}^{2n} = \mathrm{e}^{2}\,u_n$. La suite $(u_n)$ est géométrique de raison $\mathrm{e}^{2}$ et de premier terme $u_0 = \mathrm{e}^{0} = 1$.
-  - Pour tout $n$, $v_{n+1} = 3\mathrm{e}^{-(n+1)} = \mathrm{e}^{-1} \times 3\mathrm{e}^{-n} = \mathrm{e}^{-1}\,v_n$. La suite $(v_n)$ est géométrique de raison $\mathrm{e}^{-1} = \dfrac{1}{\mathrm{e}}$ et de premier terme $v_0 = 3$.
-  - Pour tout $n$, $w_{n+1} = \mathrm{e}^{n+2} = \mathrm{e} \times \mathrm{e}^{n+1} = \mathrm{e}\,w_n$. La suite $(w_n)$ est géométrique de raison $\mathrm{e}$ et de premier terme $w_0 = \mathrm{e}$.
+  **Suite $(u_n)$.** Pour tout $n \in \N$ :
 
-  **2.** Les trois premiers termes sont strictement positifs, donc le sens de variation dépend de la raison $q$ :
+  $$
+  \begin{aligned}
+  u_{n+1} &= \mathrm{e}^{2(n+1)} \\
+  &= \mathrm{e}^{2n + 2} \\
+  &= \mathrm{e}^{2n} \times \mathrm{e}^{2} \\
+  &= \mathrm{e}^{2}\,u_n.
+  \end{aligned}
+  $$
 
-  - $(u_n)$ : $q = \mathrm{e}^{2} > 1$, la suite est strictement croissante ;
-  - $(v_n)$ : $0 < q = \dfrac{1}{\mathrm{e}} < 1$, la suite est strictement décroissante ;
-  - $(w_n)$ : $q = \mathrm{e} > 1$, la suite est strictement croissante.
+  $(u_n)$ est géométrique, de raison $\mathrm{e}^2$ et de premier terme $u_0 = \mathrm{e}^0 = 1$.
 
-  **3.** $u_0 + u_1 + u_2 = \mathrm{e}^{0} + \mathrm{e}^{2} + \mathrm{e}^{4} = 1 + \mathrm{e}^{2} + \mathrm{e}^{4}$.
+  **Suite $(v_n)$.** Pour tout $n \in \N$ :
+
+  $$
+  \begin{aligned}
+  v_{n+1} &= 3\,\mathrm{e}^{-(n+1)} \\
+  &= 3\,\mathrm{e}^{-n - 1} \\
+  &= 3\,\mathrm{e}^{-n} \times \mathrm{e}^{-1} \\
+  &= \mathrm{e}^{-1}\,v_n.
+  \end{aligned}
+  $$
+
+  $(v_n)$ est géométrique, de raison $\mathrm{e}^{-1} = \dfrac{1}{\mathrm{e}}$ et de premier terme $v_0 = 3\,\mathrm{e}^0 = 3$.
+
+  **Suite $(w_n)$.** Pour tout $n \in \N$ :
+
+  $$
+  w_{n+1} = \mathrm{e}^{(n+1) + 1} = \mathrm{e}^{n + 1} \times \mathrm{e}^{1} = \mathrm{e}\,w_n.
+  $$
+
+  $(w_n)$ est géométrique, de raison $\mathrm{e}$ et de premier terme $w_0 = \mathrm{e}^{0 + 1} = \mathrm{e}$.
+
+  > **2. Démarche.** Les trois premiers termes sont strictement positifs. Dans ce cas, la suite est croissante si $q > 1$ et décroissante si $0 < q < 1$. On compare donc chaque raison à $1$, avec $\mathrm{e} \approx 2{,}718$.
+
+  - $(u_n)$ : $u_0 = 1 > 0$ et $q = \mathrm{e}^2 > 1$, donc la suite est strictement croissante.
+  - $(v_n)$ : $v_0 = 3 > 0$ et $0 < q = \dfrac{1}{\mathrm{e}} < 1$, donc la suite est strictement décroissante.
+  - $(w_n)$ : $w_0 = \mathrm{e} > 0$ et $q = \mathrm{e} > 1$, donc la suite est strictement croissante.
+
+  > **3. Démarche.** Il n’y a que trois termes : on les calcule et on les additionne.
+
+  $u_0 = \mathrm{e}^0 = 1$, $u_1 = \mathrm{e}^2$ et $u_2 = \mathrm{e}^4$. Donc
+
+  $$
+  u_0 + u_1 + u_2 = 1 + \mathrm{e}^{2} + \mathrm{e}^{4}.
+  $$
+
+  On ne peut pas simplifier davantage : les exposants s’additionnent dans un **produit**, pas dans une somme.
+
+  **À retenir.** Pour tout réel $a$, la suite $\left(\mathrm{e}^{na}\right)$ est géométrique de raison $\mathrm{e}^a$ : croissante si $a > 0$, décroissante si $a < 0$.
 ---

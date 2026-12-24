@@ -45,9 +45,27 @@ indices:
 correction: |
   > **1. Démarche.** On prend $x = y = 0$, puis seulement $y = 0$.
 
-  Avec $x = y = 0$ : $f(0) = f(0)^2$, donc $f(0)\big(f(0) - 1\big) = 0$, et $f(0) = 0$ ou $f(0) = 1$.
+  **Étape 1 : valeurs possibles de $f(0)$.** On prend $x = y = 0$ dans l’égalité $f(x + y) = f(x)\,f(y)$ :
 
-  Si $f(0) = 0$, alors pour tout réel $x$, avec $y = 0$ : $f(x) = f(x + 0) = f(x)\,f(0) = 0$. $f$ est la fonction nulle.
+  $$
+  \begin{aligned}
+  & f(0) = f(0)^2 \\
+  \iff\ & f(0)\big(f(0) - 1\big) = 0 \\
+  \iff\ & f(0) = 0 \ \text{ou} \ f(0) = 1.
+  \end{aligned}
+  $$
+
+  **Étape 2 : cas $f(0) = 0$.** On prend $y = 0$, avec $x$ quelconque :
+
+  $$
+  \begin{aligned}
+  f(x) &= f(x + 0) \\
+  &= f(x)\,f(0) \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $f(0)$ vaut $0$ ou $1$. Si $f(0) = 0$, $f$ est la fonction nulle.
 
   > **2. Démarche.** À $x$ fixé, les deux membres sont des fonctions de $y$ égales : leurs dérivées sont égales. On fait ensuite $y = 0$.
 
@@ -84,7 +102,11 @@ correction: |
   Pour $f(x) = x^2 + bx$, avec $b$ réel quelconque :
 
   $$
-  f(x + y) = x^2 + 2xy + y^2 + bx + by = (x^2 + bx) + (y^2 + by) + 2xy = f(x) + f(y) + 2xy.
+  \begin{aligned}
+  f(x + y) &= x^2 + 2xy + y^2 + bx + by \\
+  &= (x^2 + bx) + (y^2 + by) + 2xy \\
+  &= f(x) + f(y) + 2xy.
+  \end{aligned}
   $$
 
   Les solutions sont les fonctions $x \mapsto x^2 + bx$, avec $b \in \R$.
@@ -94,25 +116,58 @@ correction: |
   Pour tout réel $x$, $f'(x) = f(-x)$. La fonction $x \mapsto f(-x)$ est dérivable (composée de $f$, dérivable, et d’une fonction affine), de dérivée $x \mapsto -f'(-x)$. Donc $f'$ est dérivable et :
 
   $$
-  f''(x) = -f'(-x) = -f\big(-(-x)\big) = -f(x),
+  \begin{aligned}
+  f''(x) &= -f'(-x) \\
+  &= -f\big(-(-x)\big) \\
+  &= -f(x),
+  \end{aligned}
   $$
 
   en appliquant la relation au réel $-x$.
 
   > **8. Démarche.** Calcul direct, en utilisant $f'(0) = f(0) = A$ et $f'' = -f$.
 
-  $\varphi(0) = f(0) - A\cos 0 - A\sin 0 = A - A = 0$.
+  **Étape 1 : $\varphi(0)$.** On a $\varphi(x) = f(x) - A\cos x - A\sin x$, avec $f(0) = A$ :
 
-  $\varphi'(x) = f'(x) + A\sin x - A\cos x$, donc $\varphi'(0) = f'(0) - A = f(-0) - A = 0$.
+  $$
+  \varphi(0) = A - A \times 1 - A \times 0 = 0.
+  $$
 
-  $\varphi''(x) = f''(x) + A\cos x + A\sin x = -f(x) + A\cos x + A\sin x = -\varphi(x)$.
+  **Étape 2 : $\varphi'(0)$.** On dérive :
+
+  $$
+  \varphi'(x) = f'(x) + A\sin x - A\cos x.
+  $$
+
+  Comme $f'(0) = f(-0) = f(0) = A$ :
+
+  $$
+  \varphi'(0) = A + 0 - A = 0.
+  $$
+
+  **Étape 3 : $\varphi''$.** On dérive encore, et on utilise $f'' = -f$ :
+
+  $$
+  \begin{aligned}
+  \varphi''(x) &= f''(x) + A\cos x + A\sin x \\
+  &= -f(x) + A\cos x + A\sin x \\
+  &= -\big(f(x) - A\cos x - A\sin x\big) \\
+  &= -\varphi(x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\varphi(0) = 0$, $\varphi'(0) = 0$ et $\varphi'' = -\varphi$.
 
   > **9. Démarche.** On dérive $\psi$ et on utilise $\varphi'' = -\varphi$. Une fonction constante égale à $0$, somme de deux carrés, force chaque carré à être nul.
 
   $\psi$ est dérivable et :
 
   $$
-  \psi'(x) = 2\varphi(x)\,\varphi'(x) + 2\varphi'(x)\,\varphi''(x) = 2\varphi'(x)\big(\varphi(x) + \varphi''(x)\big) = 0.
+  \begin{aligned}
+  \psi'(x) &= 2\varphi(x)\,\varphi'(x) + 2\varphi'(x)\,\varphi''(x) \\
+  &= 2\varphi'(x)\big(\varphi(x) + \varphi''(x)\big) \\
+  &= 0.
+  \end{aligned}
   $$
 
   $\psi$ est donc constante sur $\R$, égale à $\psi(0) = 0^2 + 0^2 = 0$. Pour tout réel $x$, $\varphi(x)^2 + \varphi'(x)^2 = 0$ : deux carrés positifs de somme nulle sont nuls, donc $\varphi(x) = 0$.
@@ -122,7 +177,16 @@ correction: |
   D’après la question 9, $f(x) = A\cos x + A\sin x$ pour tout réel $x$. Réciproquement, si $f(x) = A(\cos x + \sin x)$ avec $A$ réel quelconque :
 
   $$
-  f'(x) = A(\cos x - \sin x) \qquad \text{et} \qquad f(-x) = A\big(\cos(-x) + \sin(-x)\big) = A(\cos x - \sin x).
+  f'(x) = A(\cos x - \sin x)
+  $$
+
+  et
+
+  $$
+  \begin{aligned}
+  f(-x) &= A\big(\cos(-x) + \sin(-x)\big) \\
+  &= A(\cos x - \sin x).
+  \end{aligned}
   $$
 
   Les solutions sont les fonctions $x \mapsto A(\cos x + \sin x)$, avec $A \in \R$.

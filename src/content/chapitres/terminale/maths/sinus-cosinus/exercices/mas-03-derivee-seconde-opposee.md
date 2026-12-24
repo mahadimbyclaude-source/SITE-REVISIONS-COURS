@@ -49,7 +49,11 @@ correction: |
   Avec la formule $(u^2)' = 2u'u$ :
 
   $$
-  E'(x) = 2g'(x)g(x) + 2g''(x)g'(x) = 2g'(x)\big(g(x) + g''(x)\big) = 0,
+  \begin{aligned}
+  E'(x) &= 2g'(x)g(x) + 2g''(x)g'(x) \\
+  &= 2g'(x)\big(g(x) + g''(x)\big) \\
+  &= 0,
+  \end{aligned}
   $$
 
   car $g'' = -g$. La dérivée de $E$ est nulle sur $\R$, donc $E$ est constante, égale à $E(0) = g(0)^2 + g'(0)^2 = 0$.
@@ -63,7 +67,8 @@ correction: |
   $$
   \begin{aligned}
   g''(x) &= f''(x) + f(0)\cos x + f'(0)\sin x \\
-  &= -f(x) + f(0)\cos x + f'(0)\sin x = -g(x).
+  &= -f(x) + f(0)\cos x + f'(0)\sin x \\
+  &= -g(x).
   \end{aligned}
   $$
 
@@ -98,7 +103,9 @@ correction: |
   $$
   \begin{aligned}
   g'(x) &= \frac{1}{\omega}f'\left(\frac{x}{\omega}\right), \\
-  g''(x) &= \frac{1}{\omega^2}f''\left(\frac{x}{\omega}\right) = \frac{1}{\omega^2} \times \left(-\omega^2 f\left(\frac{x}{\omega}\right)\right) = -g(x).
+  g''(x) &= \frac{1}{\omega^2}f''\left(\frac{x}{\omega}\right) \\
+  &= \frac{1}{\omega^2} \times \left(-\omega^2 f\left(\frac{x}{\omega}\right)\right) \\
+  &= -g(x).
   \end{aligned}
   $$
 
@@ -106,9 +113,9 @@ correction: |
 
   > **7. Démarche.** Le point $\left(\dfrac{A}{R}\,;\,\dfrac{B}{R}\right)$ est sur le cercle trigonométrique, donc associé à un réel $\varphi$. Ensuite, on développe $\cos(\omega x - \varphi)$ avec la question 5.
 
-  On a $\left(\dfrac{A}{R}\right)^2 + \left(\dfrac{B}{R}\right)^2 = \dfrac{A^2 + B^2}{R^2} = 1$ : le point de coordonnées $\left(\dfrac{A}{R}\,;\,\dfrac{B}{R}\right)$ est sur le cercle trigonométrique. Tout point de ce cercle est associé à un réel $\varphi$, dont il a pour coordonnées $(\cos\varphi\,;\,\sin\varphi)$.
+  **Étape 1 : choisir $\varphi$.** On a $\left(\dfrac{A}{R}\right)^2 + \left(\dfrac{B}{R}\right)^2 = \dfrac{A^2 + B^2}{R^2} = 1$ : le point de coordonnées $\left(\dfrac{A}{R}\,;\,\dfrac{B}{R}\right)$ est sur le cercle trigonométrique. Tout point de ce cercle est associé à un réel $\varphi$, dont il a pour coordonnées $(\cos\varphi\,;\,\sin\varphi)$.
 
-  D’après la question 5, avec $a = -\varphi$, et par parité de $\cos$ et imparité de $\sin$ :
+  **Étape 2 : développer.** D’après la question 5, avec $a = -\varphi$, et par parité de $\cos$ et imparité de $\sin$ :
 
   $$
   \begin{aligned}
@@ -119,43 +126,73 @@ correction: |
 
   > **8. Démarche.** On applique la question 6 avec $\omega = 10$, on trouve $A$ et $B$ avec les conditions initiales, puis on met $x(t)$ sous la forme de la question 7 pour lire l’amplitude et les instants où $x(t) = 0$.
 
-  **Position.** On a $\omega^2 = 100$, donc $\omega = 10$, et $x(t) = A\cos(10t) + B\sin(10t)$. Comme $x'(t) = -10A\sin(10t) + 10B\cos(10t)$, les deux conditions initiales forment un système :
+  **Étape 1 : forme de la solution.** On a $\omega^2 = 100$, donc $\omega = 10$. D’après la question 6 :
 
   $$
-  \begin{cases} x(0) = 0{,}03 \\ x'(0) = 0{,}4 \end{cases}
-  \iff
-  \begin{cases} A = 0{,}03 \\ 10B = 0{,}4 \end{cases}
-  \iff
-  \begin{cases} A = 0{,}03 \\ B = 0{,}04 \end{cases}
+  x(t) = A\cos(10t) + B\sin(10t),
   $$
 
-  Donc :
-
   $$
-  x(t) = 0{,}03\cos(10t) + 0{,}04\sin(10t).
+  x'(t) = -10A\sin(10t) + 10B\cos(10t).
   $$
 
-  **Amplitude.** $R = \sqrt{0{,}03^2 + 0{,}04^2} = \sqrt{0{,}0025} = 0{,}05$ : la masse oscille entre $-5$ cm et $5$ cm. D’après la question 7, $x(t) = 0{,}05\cos(10t - \varphi)$, avec $\cos\varphi = 0{,}6$ et $\sin\varphi = 0{,}8$. On peut prendre $\varphi \in \interoo{0}{\frac{\pi}{2}}$, et la calculatrice donne $\varphi \approx 0{,}927$.
+  **Étape 2 : conditions initiales.**
 
-  **Période.** $T = \dfrac{2\pi}{10} = \dfrac{\pi}{5} \approx 0{,}628$ s.
+  $$
+  \begin{aligned}
+  & \begin{cases} x(0) = 0{,}03 \\ x'(0) = 0{,}4 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} A = 0{,}03 \\ 10B = 0{,}4 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} A = 0{,}03 \\ B = 0{,}04 \end{cases}
+  \end{aligned}
+  $$
 
-  **Vitesse maximale.** $x'(t) = -0{,}5\sin(10t - \varphi)$, dont la valeur absolue est au plus $0{,}5$, atteinte quand $\sin(10t - \varphi) = \pm 1$ : la vitesse maximale est $0{,}5$ m/s.
+  Donc $x(t) = 0{,}03\cos(10t) + 0{,}04\sin(10t)$.
 
-  **Passage à l’équilibre.** $x(t) = 0 \iff \cos(10t - \varphi) = 0 \iff 10t - \varphi = \dfrac{\pi}{2} + k\pi$, avec $k \in \Z$, soit $t = \dfrac{\varphi + \frac{\pi}{2} + k\pi}{10}$. Pour $k = -1$, $\varphi - \dfrac{\pi}{2} < 0$ donne $t < 0$ ; le premier instant positif correspond à $k = 0$ :
+  **Étape 3 : amplitude.**
+
+  $$
+  \begin{aligned}
+  R &= \sqrt{0{,}03^2 + 0{,}04^2} \\
+  &= \sqrt{0{,}0025} \\
+  &= 0{,}05.
+  \end{aligned}
+  $$
+
+  La masse oscille entre $-5$ cm et $5$ cm. D’après la question 7, $x(t) = 0{,}05\cos(10t - \varphi)$, avec $\cos\varphi = \dfrac{0{,}03}{0{,}05} = 0{,}6$ et $\sin\varphi = \dfrac{0{,}04}{0{,}05} = 0{,}8$. On peut prendre $\varphi \in \interoo{0}{\frac{\pi}{2}}$, et la calculatrice donne $\varphi \approx 0{,}927$.
+
+  **Étape 4 : période.** $T = \dfrac{2\pi}{10} = \dfrac{\pi}{5} \approx 0{,}628$ s.
+
+  **Étape 5 : vitesse maximale.** On dérive la nouvelle expression : $x'(t) = -0{,}5\sin(10t - \varphi)$. Sa valeur absolue est au plus $0{,}5$, atteinte quand $\sin(10t - \varphi) = \pm 1$. La vitesse maximale est $0{,}5$ m/s.
+
+  **Étape 6 : premier passage à l’équilibre.** Avec $k \in \Z$ :
+
+  $$
+  \begin{aligned}
+  x(t) = 0 &\iff \cos(10t - \varphi) = 0 \\
+  &\iff 10t - \varphi = \frac{\pi}{2} + k\pi \\
+  &\iff t = \frac{\varphi + \frac{\pi}{2} + k\pi}{10}.
+  \end{aligned}
+  $$
+
+  Pour $k = -1$, $\varphi - \dfrac{\pi}{2} < 0$ donne $t < 0$. Le premier instant positif correspond donc à $k = 0$ :
 
   $$
   t = \frac{\varphi + \frac{\pi}{2}}{10} \approx 0{,}250 \text{ s}.
   $$
 
+  **Conclusion.** L’amplitude est $5$ cm, la période environ $0{,}628$ s, la vitesse maximale $0{,}5$ m/s, et la masse passe pour la première fois par sa position d’équilibre après environ $0{,}25$ s.
+
   > **9. Démarche.** D’après la partie A, $f(x) = A\cos x + B\sin x$. La condition $f(0) = 0$ donne $A = 0$ ; on regarde ensuite ce que la seconde condition impose à $B$.
 
-  Si $f'' = -f$ et $f(0) = 0$, alors $f(x) = B\sin x$ pour un réel $B$.
+  **Étape 1 : forme des solutions.** Si $f'' = -f$ et $f(0) = 0$, alors $f(x) = B\sin x$ pour un réel $B$.
+
+  **Étape 2 : les trois conditions.**
 
   - $f\left(\dfrac{\pi}{2}\right) = B = 3$ : il existe une unique fonction, $x \mapsto 3\sin x$.
   - $f(\pi) = B\sin\pi = 0$ pour tout $B$ : la condition $f(\pi) = 1$ est impossible, il n’existe **aucune** fonction.
   - La condition $f(\pi) = 0$ est vérifiée pour tout $B$ : il y a une **infinité** de fonctions, les $x \mapsto B\sin x$.
 
-  Ainsi, alors que les conditions $f(0)$ et $f'(0)$ déterminent toujours une unique solution, deux conditions en deux points différents peuvent donner une, zéro ou une infinité de solutions. C’est ce qui se passe pour une corde vibrante fixée à ses deux extrémités : seules certaines fréquences sont possibles.
+  **Conclusion.** Alors que les conditions $f(0)$ et $f'(0)$ déterminent toujours une unique solution, deux conditions en deux points différents peuvent donner une, zéro ou une infinité de solutions. C’est ce qui se passe pour une corde vibrante fixée à ses deux extrémités : seules certaines fréquences sont possibles.
 
   **À retenir.** Pour montrer qu’une fonction est nulle, on peut construire une quantité positive (ici $g^2 + g'^2$) dont la dérivée est nulle et qui vaut $0$ au départ. Ce principe d’unicité est très puissant : deux fonctions qui vérifient $f'' = -f$ avec les mêmes $f(0)$ et $f'(0)$ sont égales, ce qui suffit à démontrer les formules d’addition.
 ---

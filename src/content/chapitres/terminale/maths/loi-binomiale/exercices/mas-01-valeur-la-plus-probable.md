@@ -38,38 +38,101 @@ correction: |
   > **1. Démarche.** On écrit les deux probabilités et on simplifie le quotient des coefficients binomiaux avec les factorielles.
 
   $$
-  \frac{\pi_{k+1}}{\pi_k} = \frac{\binom{n}{k+1}p^{k+1}(1 - p)^{n-k-1}}{\binom{n}{k}p^k(1 - p)^{n-k}} = \frac{\binom{n}{k+1}}{\binom{n}{k}} \times \frac{p}{1 - p},
+  \begin{aligned}
+  \frac{\pi_{k+1}}{\pi_k} &= \frac{\binom{n}{k+1}p^{k+1}(1 - p)^{n-k-1}}{\binom{n}{k}p^k(1 - p)^{n-k}} \\
+  &= \frac{\binom{n}{k+1}}{\binom{n}{k}} \times \frac{p}{1 - p},
+  \end{aligned}
   $$
 
   et
 
   $$
-  \frac{\binom{n}{k+1}}{\binom{n}{k}} = \frac{n!}{(k + 1)!\,(n - k - 1)!} \times \frac{k!\,(n - k)!}{n!} = \frac{n - k}{k + 1}.
+  \begin{aligned}
+  \frac{\binom{n}{k+1}}{\binom{n}{k}} &= \frac{n!}{(k + 1)!\,(n - k - 1)!} \times \frac{k!\,(n - k)!}{n!} \\
+  &= \frac{n - k}{k + 1}.
+  \end{aligned}
   $$
 
   D’où $\dfrac{\pi_{k+1}}{\pi_k} = \dfrac{(n - k)\,p}{(k + 1)(1 - p)}$.
 
   > **2. Démarche.** $\pi_k > 0$, donc $\pi_{k+1} \geq \pi_k$ équivaut à un rapport supérieur ou égal à $1$ ; on multiplie par le dénominateur, qui est positif.
 
-  Comme $\pi_k > 0$ et $(k + 1)(1 - p) > 0$ :
+  **Étape 1 : passer au rapport.** Comme $\pi_k > 0$ :
 
   $$
-  \pi_{k+1} \geq \pi_k \iff (n - k)\,p \geq (k + 1)(1 - p) \iff np - kp \geq k + 1 - kp - p \iff k \leq (n + 1)p - 1.
+  \pi_{k+1} \geq \pi_k \iff \frac{\pi_{k+1}}{\pi_k} \geq 1.
   $$
 
-  Les mêmes équivalences, avec des égalités, donnent $\pi_{k+1} = \pi_k \iff k = (n + 1)p - 1$.
+  **Étape 2 : résoudre.** On remplace le rapport par l’expression de la question 1, puis on multiplie par $(k + 1)(1 - p) > 0$ :
+
+  $$
+  \begin{aligned}
+  & \pi_{k+1} \geq \pi_k \\
+  \iff\ & (n - k)\,p \geq (k + 1)(1 - p) \\
+  \iff\ & np - kp \geq k + 1 - kp - p \\
+  \iff\ & np + p - 1 \geq k \\
+  \iff\ & k \leq (n + 1)p - 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $\pi_{k+1} \geq \pi_k \iff k \leq (n + 1)p - 1$. Les mêmes équivalences, avec des égalités, donnent $\pi_{k+1} = \pi_k \iff k = (n + 1)p - 1$.
 
   > **3. Démarche.** La question 2 dit que la suite $(\pi_k)$ croît, puis décroît ; on regarde où se fait le changement, selon que $(n + 1)p$ est entier ou non.
 
-  Posons $x = (n + 1)p$, avec $0 < x < n + 1$, et $m = \lfloor x \rfloor$, donc $0 \leq m \leq n$.
+  On pose $x = (n + 1)p$, avec $0 < x < n + 1$, et $m = \lfloor x \rfloor$, donc $0 \leq m \leq n$. D’après la question 2, $\pi_{k+1} > \pi_k$ si $k < x - 1$, et $\pi_{k+1} < \pi_k$ si $k > x - 1$.
 
-  - Si $x$ n’est pas entier : pour $k \leq m - 1$, $k < x - 1$, donc $\pi_{k+1} > \pi_k$. Pour $k \geq m$, $k > x - 1$ (car $m > x - 1$), donc $\pi_{k+1} < \pi_k$. Ainsi $\pi_0 < \pi_1 < \cdots < \pi_m$ et $\pi_m > \pi_{m+1} > \cdots > \pi_n$ : $m$ est l’unique mode.
-  - Si $x$ est entier : $x = m$. Pour $k \leq m - 2$, $\pi_{k+1} > \pi_k$ ; pour $k = m - 1$, $\pi_m = \pi_{m-1}$ ; pour $k \geq m$, $\pi_{k+1} < \pi_k$. Le maximum est atteint exactement en $m - 1$ et en $m$. (Ici $1 \leq m \leq n$, car $0 < x < n + 1$.)
+  **Étape 1 : $x$ n’est pas entier.** Alors $m < x < m + 1$.
+
+  - Pour $k \leq m - 1$, on a $k < x - 1$, donc $\pi_{k+1} > \pi_k$.
+  - Pour $k \geq m$, on a $k > x - 1$, donc $\pi_{k+1} < \pi_k$.
+
+  Ainsi $\pi_0 < \pi_1 < \cdots < \pi_m$ et $\pi_m > \pi_{m+1} > \cdots > \pi_n$ : $m$ est l’unique mode.
+
+  **Étape 2 : $x$ est entier.** Alors $x = m$, avec $1 \leq m \leq n$.
+
+  - Pour $k \leq m - 2$, on a $k < x - 1$, donc $\pi_{k+1} > \pi_k$.
+  - Pour $k = m - 1$, on a $k = x - 1$, donc $\pi_m = \pi_{m-1}$.
+  - Pour $k \geq m$, on a $k > x - 1$, donc $\pi_{k+1} < \pi_k$.
+
+  Le maximum est atteint exactement en $m - 1$ et en $m$.
+
+  **Conclusion.** Si $(n + 1)p$ n’est pas entier, l’unique mode est sa partie entière. S’il est entier, il y a deux modes : $(n + 1)p - 1$ et $(n + 1)p$.
 
   > **4. Démarche.** On calcule $(n + 1)p$, puis les probabilités à la calculatrice.
 
-  - $\mathcal{B}(10\,;0{,}3)$ : $(n + 1)p = 3{,}3$ n’est pas entier, donc le mode est $3$, et $P(X = 3) = \dbinom{10}{3}0{,}3^3 \times 0{,}7^7 \approx 0{,}266\,8$.
-  - $\mathcal{B}(9\,;0{,}4)$ : $(n + 1)p = 4$ est entier, donc il y a deux modes, $3$ et $4$, et $P(X = 3) = P(X = 4) \approx 0{,}250\,8$. On vérifie : $\dbinom{9}{3}0{,}4^3 \times 0{,}6^6 = 84 \times 0{,}4^3 \times 0{,}6^6$ et $\dbinom{9}{4}0{,}4^4 \times 0{,}6^5 = 126 \times 0{,}4^4 \times 0{,}6^5$ ; le rapport vaut $\dfrac{126 \times 0{,}4}{84 \times 0{,}6} = \dfrac{50{,}4}{50{,}4} = 1$.
+  **Étape 1 : loi $\mathcal{B}(10\,;\,0{,}3)$.** $(n + 1)p = 11 \times 0{,}3 = 3{,}3$ n’est pas entier : le mode est $3$. À la calculatrice :
+
+  $$
+  P(X = 3) = \binom{10}{3}0{,}3^3 \times 0{,}7^7 \approx 0{,}266\,8.
+  $$
+
+  **Étape 2 : loi $\mathcal{B}(9\,;\,0{,}4)$.** $(n + 1)p = 10 \times 0{,}4 = 4$ est entier : il y a deux modes, $3$ et $4$. À la calculatrice, $P(X = 3) = P(X = 4) \approx 0{,}250\,8$.
+
+  *Vérification de l’égalité :*
+
+  $$
+  \begin{aligned}
+  P(X = 3) &= \binom{9}{3}0{,}4^3 \times 0{,}6^6 \\
+  &= 84 \times 0{,}4^3 \times 0{,}6^6,
+  \end{aligned}
+  $$
+
+  $$
+  \begin{aligned}
+  P(X = 4) &= \binom{9}{4}0{,}4^4 \times 0{,}6^5 \\
+  &= 126 \times 0{,}4^4 \times 0{,}6^5.
+  \end{aligned}
+  $$
+
+  Leur quotient vaut
+
+  $$
+  \begin{aligned}
+  \frac{P(X = 4)}{P(X = 3)} &= \frac{126 \times 0{,}4}{84 \times 0{,}6} \\
+  &= \frac{50{,}4}{50{,}4} \\
+  &= 1.
+  \end{aligned}
+  $$
 
   > **5. Démarche.** Un mode vaut $m$ ou $m - 1$, avec $x - 1 < m \leq x$ ; on écrit $x = np + p$ et on utilise $0 < p < 1$.
 
@@ -85,25 +148,35 @@ correction: |
   D’après la question 3 avec $n = 50$ : l’unicité du mode impose que $51p$ ne soit pas un entier, et le mode vaut alors $\lfloor 51p \rfloor = 4$. Donc $4 < 51p < 5$, soit :
 
   $$
-  \frac{4}{51} < p < \frac{5}{51}, \qquad \text{c’est-à-dire environ } 0{,}078\,4 < p < 0{,}098\,0.
+  \frac{4}{51} < p < \frac{5}{51},
+  $$
+
+  $$
+  \text{c’est-à-dire environ } 0{,}078\,4 < p < 0{,}098\,0.
   $$
 
   Si l’on avait $51p = 4$ ou $51p = 5$, il y aurait deux modes ($3$ et $4$, ou $4$ et $5$).
 
   > **7. Démarche.** On dérive $f$ comme un produit, on factorise, et on étudie le signe de la dérivée.
 
-  $f$ est dérivable sur $\interff{0}{1}$, et, avec $1 \leq k \leq n - 1$ :
+  **Étape 1 : dérivée.** $f$ est dérivable sur $\interff{0}{1}$, et $1 \leq k \leq n - 1$. On dérive le produit, puis on factorise :
 
   $$
   \begin{aligned}
   f'(p) &= \binom{n}{k}\left[k\,p^{k-1}(1 - p)^{n-k} - (n - k)\,p^k(1 - p)^{n-k-1}\right] \\
-  &= \binom{n}{k}p^{k-1}(1 - p)^{n-k-1}\big[k(1 - p) - (n - k)p\big] = \binom{n}{k}p^{k-1}(1 - p)^{n-k-1}(k - np).
+  &= \binom{n}{k}p^{k-1}(1 - p)^{n-k-1}\big[k(1 - p) - (n - k)p\big] \\
+  &= \binom{n}{k}p^{k-1}(1 - p)^{n-k-1}(k - np).
   \end{aligned}
   $$
 
-  Sur $\interoo{0}{1}$, $p^{k-1}(1 - p)^{n-k-1} > 0$, donc $f'(p)$ a le signe de $k - np$ : positif pour $p < \dfrac{k}{n}$, négatif pour $p > \dfrac{k}{n}$. $f$ est croissante sur $\interff{0}{\frac{k}{n}}$ et décroissante sur $\interff{\frac{k}{n}}{1}$ : elle admet un maximum en $p = \dfrac{k}{n}$.
+  **Étape 2 : signe.** Sur $\interoo{0}{1}$, $p^{k-1}(1 - p)^{n-k-1} > 0$, donc $f'(p)$ a le signe de $k - np$ :
 
-  Si l’on a observé $k$ succès en $n$ épreuves, la valeur de $p$ qui rend cette observation la plus probable est la fréquence observée $\dfrac{k}{n}$. C’est le principe du **maximum de vraisemblance**, qui justifie d’estimer une probabilité inconnue par une fréquence.
+  - $f'(p) > 0$ pour $p < \dfrac{k}{n}$ ;
+  - $f'(p) < 0$ pour $p > \dfrac{k}{n}$.
+
+  **Étape 3 : maximum.** $f$ est croissante sur $\interff{0}{\frac{k}{n}}$ et décroissante sur $\interff{\frac{k}{n}}{1}$ : elle a un maximum en $p = \dfrac{k}{n}$.
+
+  **Conclusion.** Si l’on a observé $k$ succès en $n$ épreuves, la valeur de $p$ qui rend cette observation la plus probable est la fréquence observée $\dfrac{k}{n}$. C’est le principe du **maximum de vraisemblance** : il justifie que l’on estime une probabilité inconnue par une fréquence.
 
   **À retenir.** Pour trouver le maximum d’une suite de termes positifs, on compare le rapport de deux termes consécutifs à $1$ : la suite croît tant que ce rapport est supérieur à $1$. Pour une loi binomiale, la valeur la plus probable est à moins d’une unité de l’espérance $np$.
 ---

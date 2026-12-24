@@ -54,11 +54,28 @@ correction: |
 
   > **5. Démarche.** On écrit $F_{n+1} - 1$ comme un carré, puis on factorise une différence de deux carrés.
 
-  $F_{n+1} - 1 = 2^{2^{n+1}} = 2^{2 \times 2^n} = \left(2^{2^n}\right)^2 = \left(F_n - 1\right)^2$. Donc
+  **Étape 1 : $F_{n+1} - 1$ est un carré.** On utilise $2^{n+1} = 2 \times 2^n$ :
 
   $$
-  F_{n+1} - 2 = \left(F_n - 1\right)^2 - 1 = \left(F_n - 1 - 1\right)\left(F_n - 1 + 1\right) = \left(F_n - 2\right)F_n.
+  \begin{aligned}
+  F_{n+1} - 1 &= 2^{2^{n+1}} \\
+  &= 2^{2 \times 2^n} \\
+  &= \left(2^{2^n}\right)^2 \\
+  &= \left(F_n - 1\right)^2.
+  \end{aligned}
   $$
+
+  **Étape 2 : factorisation.** On soustrait $1$, et on reconnaît une différence de deux carrés :
+
+  $$
+  \begin{aligned}
+  F_{n+1} - 2 &= \left(F_n - 1\right)^2 - 1 \\
+  &= \left(F_n - 1 - 1\right)\left(F_n - 1 + 1\right) \\
+  &= \left(F_n - 2\right)F_n.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Pour tout $n$, $F_{n+1} - 2 = F_n\left(F_n - 2\right)$.
 
   > **6. Démarche.** Récurrence sur $n \geq 1$, l’hérédité étant donnée par la question 5.
 

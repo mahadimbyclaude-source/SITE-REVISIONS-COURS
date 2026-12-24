@@ -38,18 +38,38 @@ correction: |
   > **1. Démarche.** On calcule la distance au carré avec les coordonnées, puis on utilise la croissance de la fonction racine carrée.
 
   $$
-  BM^2 = (x - 3)^2 + \left(x^2 - 0\right)^2 = x^2 - 6x + 9 + x^4 = x^4 + x^2 - 6x + 9.
+  \begin{aligned}
+  BM^2 &= (x - 3)^2 + \left(x^2 - 0\right)^2 \\
+  &= x^2 - 6x + 9 + x^4 \\
+  &= x^4 + x^2 - 6x + 9.
+  \end{aligned}
   $$
 
   Comme $BM = \sqrt{BM^2}$ et que la fonction racine carrée est strictement croissante sur $\interfo{0}{+\infty}$, $BM$ est minimale exactement quand $BM^2$ l’est.
 
   > **2. Démarche.** On dérive, on vérifie la factorisation en développant, puis on étudie le signe du trinôme $2x^2 + 2x + 3$.
 
-  $g'(x) = 4x^3 + 2x - 6$. En développant : $2(x - 1)(2x^2 + 2x + 3) = 2(2x^3 + 2x^2 + 3x - 2x^2 - 2x - 3) = 2(2x^3 + x - 3) = 4x^3 + 2x - 6$.
+  **Étape 1 : dérivée et factorisation.** On a $g'(x) = 4x^3 + 2x - 6$. On développe l’expression proposée :
 
-  Le trinôme $2x^2 + 2x + 3$ a pour discriminant $4 - 24 = -20 < 0$ : il est toujours strictement positif. Donc $g'(x)$ a le signe de $x - 1$ : $g$ est décroissante sur $\interof{-\infty}{1}$ et croissante sur $\interfo{1}{+\infty}$, et son minimum est $g(1) = 1 + 1 - 6 + 9 = 5$.
+  $$
+  \begin{aligned}
+  & 2(x - 1)(2x^2 + 2x + 3) \\
+  =\ & 2(2x^3 + 2x^2 + 3x - 2x^2 - 2x - 3) \\
+  =\ & 2(2x^3 + x - 3) \\
+  =\ & 4x^3 + 2x - 6 \\
+  =\ & g'(x).
+  \end{aligned}
+  $$
 
-  Le point le plus proche de $B$ est $M_0(1 \,;\, 1)$, et $BM_0 = \sqrt{5}$.
+  **Étape 2 : signe.** Le trinôme $2x^2 + 2x + 3$ a pour discriminant $4 - 24 = -20 < 0$, et son coefficient dominant est positif : il est toujours strictement positif. Donc $g'(x)$ a le signe de $x - 1$.
+
+  **Étape 3 : minimum.** $g$ est décroissante sur $\interof{-\infty}{1}$ et croissante sur $\interfo{1}{+\infty}$. Son minimum est
+
+  $$
+  g(1) = 1 + 1 - 6 + 9 = 5.
+  $$
+
+  **Conclusion.** Le point de la parabole le plus proche de $B$ est $M_0(1 \,;\, 1)$, et $BM_0 = \sqrt{5}$.
 
   > **3. Démarche.** La tangente en $M_0$ a pour coefficient directeur $2 \times 1 = 2$, donc pour vecteur directeur $\vec{u}(1 \,;\, 2)$. On calcule le produit scalaire avec $\overrightarrow{BM_0}$.
 
@@ -57,19 +77,39 @@ correction: |
 
   > **4. Démarche.** Même calcul de distance au carré, puis on dérive et on factorise par $2x$.
 
-  $AM^2 = x^2 + \left(x^2 - a\right)^2 = x^2 + x^4 - 2ax^2 + a^2 = x^4 + (1 - 2a)x^2 + a^2$, et
+  **Étape 1 : distance au carré.**
 
   $$
-  h'(x) = 4x^3 + 2(1 - 2a)x = 2x\left(2x^2 + 1 - 2a\right).
+  \begin{aligned}
+  AM^2 &= x^2 + \left(x^2 - a\right)^2 \\
+  &= x^2 + x^4 - 2ax^2 + a^2 \\
+  &= x^4 + (1 - 2a)x^2 + a^2 \\
+  &= h(x).
+  \end{aligned}
+  $$
+
+  **Étape 2 : dérivée.**
+
+  $$
+  \begin{aligned}
+  h'(x) &= 4x^3 + 2(1 - 2a)x \\
+  &= 2x\left(2x^2 + 1 - 2a\right).
+  \end{aligned}
   $$
 
   > **5. Démarche.** Si $a \leq \dfrac{1}{2}$, le facteur $2x^2 + 1 - 2a$ est positif : le signe de $h'(x)$ est celui de $x$.
 
-  $1 - 2a \geq 0$, donc $2x^2 + 1 - 2a \geq 0$, et cette quantité ne s’annule au plus qu’en $x = 0$. Le signe de $h'(x)$ est donc celui de $x$ : $h$ est décroissante sur $\interof{-\infty}{0}$ et croissante sur $\interfo{0}{+\infty}$. Son minimum est atteint en $0$ : le point le plus proche de $A$ est le sommet $O$, à la distance $\sqrt{a^2} = |a|$.
+  **Étape 1 : signe du second facteur.** Si $a \leq \dfrac{1}{2}$, alors $1 - 2a \geq 0$, donc $2x^2 + 1 - 2a \geq 0$. Ce facteur ne peut s’annuler qu’en $x = 0$.
+
+  **Étape 2 : variations de $h$.** Le signe de $h'(x) = 2x\left(2x^2 + 1 - 2a\right)$ est donc celui de $x$ : $h$ est décroissante sur $\interof{-\infty}{0}$ et croissante sur $\interfo{0}{+\infty}$.
+
+  **Étape 3 : minimum.** Il est atteint en $0$ et vaut $h(0) = a^2$.
+
+  **Conclusion.** Le point de la parabole le plus proche de $A$ est le sommet $O$, à la distance $\sqrt{a^2} = |a|$.
 
   > **6.a. Démarche.** On écrit $2x^2 + 1 - 2a = 2\left(x^2 - t\right) = 2\left(x - \sqrt{t}\right)\left(x + \sqrt{t}\right)$ et on fait un tableau de signes à trois facteurs.
 
-  $h'(x) = 4x\left(x - \sqrt{t}\right)\left(x + \sqrt{t}\right)$, avec $t > 0$.
+  **Étape 1 : signe de la dérivée et tableau de variations.** $h'(x) = 4x\left(x - \sqrt{t}\right)\left(x + \sqrt{t}\right)$, avec $t > 0$.
 
   $$
   \begin{array}{|c|ccccccccc|}
@@ -85,12 +125,21 @@ correction: |
   \end{array}
   $$
 
-  $h$ est paire, donc $h\left(-\sqrt{t}\right) = h\left(\sqrt{t}\right)$ : le minimum est atteint aux deux points d’abscisses $-\sqrt{t}$ et $\sqrt{t}$, symétriques par rapport à l’axe des ordonnées. Le sommet $O$ correspond maintenant à un **maximum local** de la distance.
+  **Étape 2 : lire le minimum.** $h$ est paire, donc $h\left(-\sqrt{t}\right) = h\left(\sqrt{t}\right)$ : le minimum est atteint aux deux points d’abscisses $-\sqrt{t}$ et $\sqrt{t}$, symétriques par rapport à l’axe des ordonnées. Le sommet $O$ correspond maintenant à un **maximum local** de la distance.
+
+  **Conclusion.** La distance est minimale aux deux points d’abscisses $-\sqrt{t}$ et $\sqrt{t}$.
 
   > **6.b. Démarche.** On calcule $h\left(\sqrt{t}\right)$ en remplaçant $1 - 2a$ par $-2t$, puis on compare avec $AO^2 = a^2$.
 
   $$
-  h\left(\sqrt{t}\right) = t^2 + (1 - 2a)t + a^2 = t^2 - 2t^2 + a^2 = a^2 - t^2 = a^2 - \frac{(2a - 1)^2}{4} = \frac{4a - 1}{4} = a - \frac{1}{4}.
+  \begin{aligned}
+  h\left(\sqrt{t}\right) &= t^2 + (1 - 2a)t + a^2 \\
+  &= t^2 - 2t^2 + a^2 \\
+  &= a^2 - t^2 \\
+  &= a^2 - \frac{(2a - 1)^2}{4} \\
+  &= \frac{4a - 1}{4} \\
+  &= a - \frac{1}{4}.
+  \end{aligned}
   $$
 
   La distance minimale est $\sqrt{a - \dfrac{1}{4}}$. Et $a^2 - \left(a - \dfrac{1}{4}\right) = \left(a - \dfrac{1}{2}\right)^2 > 0$ car $a \neq \dfrac{1}{2}$ : la distance minimale est strictement inférieure à $AO = a$.
@@ -103,9 +152,32 @@ correction: |
 
   > **7.b. Démarche.** Le centre $A(0 \,;\, a)$ doit être à la distance $1$ de la parabole, avec $a > \dfrac{1}{2}$ : on résout $a - \dfrac{1}{4} = 1$, puis on calcule $t$.
 
-  $\sqrt{a - \dfrac{1}{4}} = 1 \iff a = \dfrac{5}{4}$. Alors $t = \dfrac{\frac{5}{2} - 1}{2} = \dfrac{3}{4}$, et les points de contact ont pour abscisses $\pm\dfrac{\sqrt{3}}{2}$ et pour ordonnée $\dfrac{3}{4}$.
+  **Étape 1 : valeur de $a$.** La distance de $A$ à la parabole doit être égale au rayon $1$ :
 
-  Vérification : la distance de $\left(0 \,;\, \dfrac{5}{4}\right)$ à $\left(\dfrac{\sqrt{3}}{2} \,;\, \dfrac{3}{4}\right)$ vaut $\sqrt{\dfrac{3}{4} + \dfrac{1}{4}} = 1$.
+  $$
+  \begin{aligned}
+  \sqrt{a - \frac{1}{4}} = 1 &\iff a - \frac{1}{4} = 1 \\
+  &\iff a = \frac{5}{4}.
+  \end{aligned}
+  $$
+
+  On a bien $\dfrac{5}{4} > \dfrac{1}{2}$.
+
+  **Étape 2 : points de contact.**
+
+  $$
+  \begin{aligned}
+  t &= \frac{2a - 1}{2} \\
+  &= \frac{1}{2}\left(\frac{5}{2} - 1\right) \\
+  &= \frac{3}{4}.
+  \end{aligned}
+  $$
+
+  Leurs abscisses vérifient $x^2 = \dfrac{3}{4}$, donc $x = \pm\dfrac{\sqrt{3}}{2}$, et leur ordonnée est $x^2 = \dfrac{3}{4}$.
+
+  **Conclusion.** Le centre du cercle est $\left(0 \,;\, \dfrac{5}{4}\right)$, et les points de contact sont $\left(\dfrac{\sqrt{3}}{2} \,;\, \dfrac{3}{4}\right)$ et $\left(-\dfrac{\sqrt{3}}{2} \,;\, \dfrac{3}{4}\right)$.
+
+  *Vérification :* la distance du centre à un point de contact vaut $\sqrt{\dfrac{3}{4} + \left(\dfrac{1}{2}\right)^2} = \sqrt{\dfrac{3}{4} + \dfrac{1}{4}} = 1$.
 
   **À retenir.** Pour minimiser une distance, on minimise son **carré**, qui s’exprime sans racine carrée. Et quand un paramètre change la forme de la dérivée (ici selon que $a \leq \dfrac{1}{2}$ ou non), le tableau de variations peut changer de nature : un minimum peut devenir un maximum local.
 ---

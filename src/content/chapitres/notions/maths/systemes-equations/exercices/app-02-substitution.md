@@ -20,17 +20,43 @@ indices:
 correction: |
   > **1. Démarche.** On isole $x$ dans la première équation (coefficient $1$), puis on remplace dans la seconde.
 
+  **Étape 1 : isoler $x$.** Dans la première équation, $x$ a pour coefficient $1$ : $x = 8 - 2y$.
+
+  **Étape 2 : remplacer dans la seconde.** $3(8 - 2y) - y = 24 - 6y - y = 24 - 7y$ :
+
   $$
-  \begin{cases} x + 2y = 8 \\ 3x - y = 3 \end{cases} \iff \begin{cases} x = 8 - 2y \\ 3(8 - 2y) - y = 3 \end{cases} \iff \begin{cases} x = 8 - 2y \\ -7y = -21 \end{cases} \iff \begin{cases} x = 2 \\ y = 3 \end{cases}
+  \begin{aligned}
+  &\ \begin{cases} x + 2y = 8 \\ 3x - y = 3 \end{cases} \\
+  \iff&\ \begin{cases} x = 8 - 2y \\ 3(8 - 2y) - y = 3 \end{cases} \\
+  \iff&\ \begin{cases} x = 8 - 2y \\ -7y = -21 \end{cases} \\
+  \iff&\ \begin{cases} x = 8 - 2 \times 3 \\ y = 3 \end{cases} \\
+  \iff&\ \begin{cases} x = 2 \\ y = 3 \end{cases}
+  \end{aligned}
   $$
 
-  Vérification : $2 + 6 = 8$ et $6 - 3 = 3$. L’ensemble des solutions est $\{(2\,;\,3)\}$.
+  **Conclusion.** L’ensemble des solutions est $\{(2\,;\,3)\}$.
+
+  *Vérification :* $2 + 2 \times 3 = 8$ et $3 \times 2 - 3 = 3$.
 
   > **2. Démarche.** On isole $y$ dans la première équation (coefficient $-1$).
 
-  $y = 4x - 5$, puis $2x + 3(4x - 5) = 13$, soit $14x = 28$ : $x = 2$, et $y = 8 - 5 = 3$.
+  **Étape 1 : isoler $y$.** Dans la première équation, $y$ a pour coefficient $-1$ : $y = 4x - 5$.
 
-  Vérification : $8 - 3 = 5$ et $4 + 9 = 13$. L’ensemble des solutions est $\{(2\,;\,3)\}$.
+  **Étape 2 : remplacer dans la seconde.** $2x + 3(4x - 5) = 14x - 15$ :
+
+  $$
+  \begin{aligned}
+  &\ \begin{cases} 4x - y = 5 \\ 2x + 3y = 13 \end{cases} \\
+  \iff&\ \begin{cases} y = 4x - 5 \\ 2x + 3(4x - 5) = 13 \end{cases} \\
+  \iff&\ \begin{cases} y = 4x - 5 \\ 14x = 28 \end{cases} \\
+  \iff&\ \begin{cases} y = 4 \times 2 - 5 \\ x = 2 \end{cases} \\
+  \iff&\ \begin{cases} x = 2 \\ y = 3 \end{cases}
+  \end{aligned}
+  $$
+
+  **Conclusion.** L’ensemble des solutions est $\{(2\,;\,3)\}$.
+
+  *Vérification :* $4 \times 2 - 3 = 5$ et $2 \times 2 + 3 \times 3 = 13$.
 
   **À retenir.** La substitution est la méthode la plus rapide quand une inconnue a un coefficient $1$ ou $-1$ : il n’y a pas de fraction à gérer.
 ---

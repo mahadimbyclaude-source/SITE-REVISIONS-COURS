@@ -27,21 +27,51 @@ indices:
 correction: |
   > **1. Démarche.** On écrit le montant total.
 
-  $x$ pièces de $2$ euros et $y$ billets de $5$ euros font $2x + 5y$ euros. Le problème s’écrit $(E) : 2x + 5y = 37$, avec $x$ et $y$ entiers naturels.
+  $x$ pièces de $2$ euros font $2x$ euros, et $y$ billets de $5$ euros font $5y$ euros. Le total doit être $37$ euros.
+
+  **Conclusion.** Le problème s’écrit $(E) : 2x + 5y = 37$, avec $x$ et $y$ entiers naturels.
 
   > **2. Démarche.** On vérifie la condition d’existence, puis on cherche une solution « à la main ».
 
-  $\operatorname{PGCD}(2\,;\,5) = 1$ divise $37$ : $(E)$ a des solutions entières. Par exemple $(1\,;\,7)$ : $2 + 35 = 37$.
+  **Étape 1 : existence.** $\operatorname{PGCD}(2\,;\,5) = 1$, et $1$ divise $37$ : $(E)$ a des solutions dans $\Z^2$.
+
+  **Étape 2 : solution particulière.** On essaie $x = 1$ : $5y = 35$, donc $y = 7$.
+
+  **Conclusion.** $(1\,;\,7)$ est une solution, car $2 \times 1 + 5 \times 7 = 37$.
 
   > **3. Démarche.** Soustraction, Gauss, vérification.
 
-  Si $2x + 5y = 37$, alors $2(x - 1) = -5(y - 7)$. $5$ divise $2(x - 1)$ et $\operatorname{PGCD}(5\,;\,2) = 1$, donc $5 \mid x - 1$ : $x = 1 + 5k$, $k \in \Z$. Alors $10k = -5(y - 7)$, soit $y = 7 - 2k$.
+  **Étape 1 : soustraction.** Si $(x\,;\,y)$ est solution :
 
-  Réciproquement, $2(1 + 5k) + 5(7 - 2k) = 2 + 10k + 35 - 10k = 37$. Les solutions dans $\Z^2$ sont les $(1 + 5k\,;\,7 - 2k)$, $k \in \Z$.
+  $$
+  \begin{cases} 2x + 5y = 37 \\ 2 \times 1 + 5 \times 7 = 37 \end{cases}
+  $$
+
+  On soustrait : $2(x - 1) = -5(y - 7)$.
+
+  **Étape 2 : théorème de Gauss.** $5$ divise $2(x - 1)$ et $\operatorname{PGCD}(5\,;\,2) = 1$, donc $5 \mid x - 1$ : $x = 1 + 5k$, avec $k \in \Z$.
+
+  **Étape 3 : valeur de $y$.** $2 \times 5k = -5(y - 7)$, donc $y - 7 = -2k$ et $y = 7 - 2k$.
+
+  **Étape 4 : réciproque.** $2(1 + 5k) + 5(7 - 2k) = 2 + 10k + 35 - 10k = 37$.
+
+  **Conclusion.** Les solutions dans $\Z^2$ sont les couples $(1 + 5k\,;\,7 - 2k)$, avec $k \in \Z$.
 
   > **4. Démarche.** On impose $x \geq 0$ et $y \geq 0$, puis on compare les totaux.
 
-  $x \geq 0 \iff k \geq -\dfrac{1}{5} \iff k \geq 0$. $y \geq 0 \iff k \leq \dfrac{7}{2} \iff k \leq 3$. Donc $k \in \{0, 1, 2, 3\}$ :
+  **Étape 1 : contraintes.** Un nombre de pièces ou de billets est positif ou nul :
+
+  $$
+  \begin{aligned}
+  & 1 + 5k \geq 0 \\
+  \iff\ & k \geq -\frac{1}{5} \iff k \geq 0 \\
+  7 - 2k \geq 0 &\iff k \leq \frac{7}{2} \iff k \leq 3
+  \end{aligned}
+  $$
+
+  Donc $k = 0$, $1$, $2$ ou $3$.
+
+  **Étape 2 : solutions.**
 
   | $k$ | $0$ | $1$ | $2$ | $3$ |
   | --- | --- | --- | --- | --- |
@@ -49,15 +79,20 @@ correction: |
   | billets $y$ | $7$ | $5$ | $3$ | $1$ |
   | total $x + y$ | $8$ | $11$ | $14$ | $17$ |
 
-  Il y a quatre façons de rendre $37$ euros. Celle qui utilise le moins de pièces et billets est $1$ pièce et $7$ billets ($8$ en tout).
+  **Conclusion.** Il y a quatre façons de rendre $37$ euros. La plus économe utilise $1$ pièce et $7$ billets, soit $8$ en tout.
 
   > **5. Démarche.** On cherche $2x + 5y = 3$ avec $x, y \geq 0$, puis on teste les montants demandés.
 
-  Si $y \geq 1$, alors $2x + 5y \geq 5 > 3$ ; si $y = 0$, il faut $2x = 3$, impossible. On ne peut pas rendre $3$ euros. De même, $1$ euro est impossible (il faudrait $y = 0$ et $2x = 1$).
+  **Étape 1 : rendre $3$ euros.** Si $y \geq 1$, le montant est au moins $5$ euros : c’est trop. Si $y = 0$, il faut $2x = 3$, ce qui est impossible avec $x$ entier. On ne peut pas rendre $3$ euros. De même, $1$ euro est impossible.
 
-  Pour les autres montants : $2 = 2$, $4 = 2 + 2$, $5 = 5$, $6 = 2 + 2 + 2$, $7 = 2 + 5$, $8 = 2 \times 4$. Les seuls montants entiers impossibles sont $1$ et $3$ euros.
+  **Étape 2 : autres montants.**
 
-  Conclusion : il y a quatre façons de rendre $37$ euros, $(x\,;\,y) \in \{(1\,;\,7), (6\,;\,5), (11\,;\,3), (16\,;\,1)\}$, la plus économe étant $1$ pièce et $7$ billets ; seuls $1$ et $3$ euros ne peuvent pas être rendus.
+  | Montant | $2$ | $4$ | $5$ | $6$ | $7$ | $8$ |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Pièces de $2$ | $1$ | $2$ | $0$ | $3$ | $1$ | $4$ |
+  | Billets de $5$ | $0$ | $0$ | $1$ | $0$ | $1$ | $0$ |
+
+  **Conclusion.** D’après le résultat admis, tout montant à partir de $4$ euros peut être rendu. Les seuls montants entiers impossibles sont $1$ euro et $3$ euros.
 
   **À retenir.** Dans un problème concret, on résout d’abord l’équation dans $\Z^2$, puis on traduit les contraintes (positivité, bornes) en un encadrement de l’entier $k$, ce qui donne un nombre fini de solutions.
 ---

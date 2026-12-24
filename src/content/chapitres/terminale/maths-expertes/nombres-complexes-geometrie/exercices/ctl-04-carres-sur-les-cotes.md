@@ -41,63 +41,132 @@ correction: |
 
   > **1. Démarche.** Un nombre complexe non nul est déterminé par son module et son argument. On applique cela au quotient $Z = \dfrac{z_R - z_P}{z_Q - z_P}$.
 
-  Supposons $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = \dfrac{\pi}{2}$. Alors $R \neq P$, et $Z$ a pour module $\dfrac{PR}{PQ} = 1$ et pour argument $\dfrac{\pi}{2}$ : $Z = \cos\dfrac{\pi}{2} + \mathrm{i}\sin\dfrac{\pi}{2} = \mathrm{i}$, soit $z_R - z_P = \mathrm{i}(z_Q - z_P)$.
+  On pose $Z = \dfrac{z_R - z_P}{z_Q - z_P}$. Ce quotient existe car $P \neq Q$.
 
-  Réciproquement, si $z_R - z_P = \mathrm{i}(z_Q - z_P)$, alors $Z = \mathrm{i}$, de module $1$ et d’argument $\dfrac{\pi}{2}$ : $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = \dfrac{\pi}{2}\;[2\pi]$.
+  **Sens direct.** On suppose que $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = \dfrac{\pi}{2}\;[2\pi]$. Alors $R \neq P$, et :
+
+  - $|Z| = \dfrac{PR}{PQ} = 1$ ;
+  - $\arg Z = \left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = \dfrac{\pi}{2}\;[2\pi]$.
+
+  Donc $Z = \cos\dfrac{\pi}{2} + \mathrm{i}\sin\dfrac{\pi}{2} = \mathrm{i}$, c’est-à-dire $z_R - z_P = \mathrm{i}(z_Q - z_P)$.
+
+  **Réciproque.** On suppose que $z_R - z_P = \mathrm{i}(z_Q - z_P)$. Alors $Z = \mathrm{i}$, de module $1$ et d’argument $\dfrac{\pi}{2}$. Donc $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = \dfrac{\pi}{2}\;[2\pi]$.
+
+  **Conclusion.** Les deux propriétés sont équivalentes.
 
   > **2. Démarche.** Même raisonnement avec l’argument $-\dfrac{\pi}{2}$ : le complexe de module $1$ et d’argument $-\dfrac{\pi}{2}$ est $-\mathrm{i}$.
 
-  $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = -\dfrac{\pi}{2}\;[2\pi]$ si et seulement si $z_R - z_P = -\mathrm{i}(z_Q - z_P)$.
+  **Étape 1 : nombre associé.** Le complexe de module $1$ et d’argument $-\dfrac{\pi}{2}$ est $\cos\left(-\dfrac{\pi}{2}\right) + \mathrm{i}\sin\left(-\dfrac{\pi}{2}\right) = -\mathrm{i}$.
+
+  **Conclusion.** Avec le même raisonnement, $PR = PQ$ et $\left(\overrightarrow{PQ}, \overrightarrow{PR}\right) = -\dfrac{\pi}{2}\;[2\pi]$ si et seulement si $z_R - z_P = -\mathrm{i}(z_Q - z_P)$.
 
   **Partie B.**
 
   > **3. Démarche.** On applique la partie A avec $P = A$ (d’affixe $0$).
 
-  $z_E = z_A - \mathrm{i}(z_B - z_A) = -4\mathrm{i}$ et $z_G = z_A + \mathrm{i}(z_C - z_A) = \mathrm{i}(1 + 3\mathrm{i}) = -3 + \mathrm{i}$.
+  **Affixe de $E$.** On applique la question 2 avec $P = A$, $Q = B$ et $R = E$ :
 
-  On vérifie que les carrés sont bien à l’extérieur : $C$ est au-dessus de l’axe réel et $E$ en dessous ; $B$ est « à droite » de $(AC)$, et $G$ « à gauche ».
+  $$
+  \begin{aligned}
+  z_E &= z_A - \mathrm{i}(z_B - z_A) \\
+  &= 0 - 4\mathrm{i} \\
+  &= -4\mathrm{i}.
+  \end{aligned}
+  $$
+
+  **Affixe de $G$.** On applique la question 1 avec $P = A$, $Q = C$ et $R = G$ :
+
+  $$
+  \begin{aligned}
+  z_G &= z_A + \mathrm{i}(z_C - z_A) \\
+  &= \mathrm{i}(1 + 3\mathrm{i}) \\
+  &= -3 + \mathrm{i}.
+  \end{aligned}
+  $$
+
+  *Vérification :* $C$ est au-dessus de l’axe réel et $E$ en dessous ; $B$ est « à droite » de $(AC)$ et $G$ « à gauche ». Les carrés sont bien à l’extérieur du triangle.
 
   > **4. Démarche.** On calcule les deux vecteurs, puis leur quotient, qui donne le rapport des longueurs et l’angle.
 
-  $z_C - z_E = 1 + 3\mathrm{i} + 4\mathrm{i} = 1 + 7\mathrm{i}$ et $z_G - z_B = -3 + \mathrm{i} - 4 = -7 + \mathrm{i}$.
+  **Étape 1 : les deux différences.**
 
-  On remarque que $\mathrm{i}(1 + 7\mathrm{i}) = \mathrm{i} - 7 = -7 + \mathrm{i}$, donc $\dfrac{z_G - z_B}{z_C - z_E} = \mathrm{i}$. Ainsi $BG = EC = |1 + 7\mathrm{i}| = \sqrt{50} = 5\sqrt{2}$ et $\left(\overrightarrow{EC}, \overrightarrow{BG}\right) = \arg\mathrm{i} = \dfrac{\pi}{2}\;[2\pi]$.
+  $$
+  \begin{aligned}
+  z_C - z_E &= 1 + 3\mathrm{i} + 4\mathrm{i} = 1 + 7\mathrm{i} \\
+  z_G - z_B &= -3 + \mathrm{i} - 4 = -7 + \mathrm{i}
+  \end{aligned}
+  $$
+
+  **Étape 2 : lien entre elles.** $\mathrm{i}(1 + 7\mathrm{i}) = \mathrm{i} - 7 = -7 + \mathrm{i}$, donc $\dfrac{z_G - z_B}{z_C - z_E} = \mathrm{i}$.
+
+  **Étape 3 : longueurs et angle.** Le module de $\mathrm{i}$ est $1$, donc $BG = EC = |1 + 7\mathrm{i}| = \sqrt{50} = 5\sqrt{2}$. L’argument de $\mathrm{i}$ donne $\left(\overrightarrow{EC}, \overrightarrow{BG}\right) = \dfrac{\pi}{2}\;[2\pi]$.
+
+  **Conclusion.** $EC = BG = 5\sqrt{2}$, et les droites $(EC)$ et $(BG)$ sont perpendiculaires.
 
   **Partie C.**
 
   > **5. Démarche.** On traduit les définitions de $E$ et $G$ avec la partie A.
 
-  $z_E = z_A - \mathrm{i}(z_B - z_A)$ et $z_G = z_A + \mathrm{i}(z_C - z_A)$.
+  **Étape 1 : affixes.** Avec la partie A :
 
-  Les carrés sont bien à l’extérieur : $\left(\overrightarrow{AB}, \overrightarrow{AE}\right) = -\dfrac{\pi}{2}$ alors que $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ a une mesure dans $\interoo{0}{\pi}$, donc $E$ et $C$ sont de part et d’autre de la droite $(AB)$. De même, $\left(\overrightarrow{AC}, \overrightarrow{AG}\right) = \dfrac{\pi}{2}$ alors que $\left(\overrightarrow{AC}, \overrightarrow{AB}\right) = -\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ a une mesure dans $\interoo{-\pi}{0}$, donc $G$ et $B$ sont de part et d’autre de $(AC)$.
+  $$
+  \begin{aligned}
+  z_E &= z_A - \mathrm{i}(z_B - z_A) \\
+  z_G &= z_A + \mathrm{i}(z_C - z_A)
+  \end{aligned}
+  $$
+
+  **Étape 2 : le carré $ABDE$ est à l’extérieur.** $\left(\overrightarrow{AB}, \overrightarrow{AE}\right) = -\dfrac{\pi}{2}$, alors que $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ a une mesure dans $\interoo{0}{\pi}$ : $E$ et $C$ sont de part et d’autre de la droite $(AB)$.
+
+  **Étape 3 : le carré $ACFG$ est à l’extérieur.** $\left(\overrightarrow{AC}, \overrightarrow{AG}\right) = \dfrac{\pi}{2}$, alors que $\left(\overrightarrow{AC}, \overrightarrow{AB}\right)$ a une mesure dans $\interoo{-\pi}{0}$ : $G$ et $B$ sont de part et d’autre de la droite $(AC)$.
 
   > **6. Démarche.** On développe les deux membres séparément, puis on compare.
 
-  D’une part, $z_G - z_B = \mathrm{i}(z_C - z_A) - (z_B - z_A)$.
-
-  D’autre part, $z_C - z_E = (z_C - z_A) + \mathrm{i}(z_B - z_A)$, donc
+  **Étape 1 : premier membre.** D’après la question 5 :
 
   $$
-  \mathrm{i}(z_C - z_E) = \mathrm{i}(z_C - z_A) + \mathrm{i}^2(z_B - z_A) = \mathrm{i}(z_C - z_A) - (z_B - z_A).
+  \begin{aligned}
+  z_G - z_B &= z_A + \mathrm{i}(z_C - z_A) - z_B \\
+  &= \mathrm{i}(z_C - z_A) - (z_B - z_A).
+  \end{aligned}
   $$
 
-  Les deux expressions sont égales : $z_G - z_B = \mathrm{i}(z_C - z_E)$.
+  **Étape 2 : second membre.** $z_C - z_E = (z_C - z_A) + \mathrm{i}(z_B - z_A)$, donc :
+
+  $$
+  \begin{aligned}
+  \mathrm{i}(z_C - z_E) &= \mathrm{i}(z_C - z_A) + \mathrm{i}^2(z_B - z_A) \\
+  &= \mathrm{i}(z_C - z_A) - (z_B - z_A).
+  \end{aligned}
+  $$
+
+  **Conclusion.** Les deux expressions sont égales : $z_G - z_B = \mathrm{i}(z_C - z_E)$.
 
   > **7. Démarche.** On passe au module dans l’égalité de la question 6. Pour l’angle, on vérifie d’abord que $E \neq C$, puis on passe à l’argument.
 
-  En passant au module : $BG = |z_G - z_B| = |\mathrm{i}| \times |z_C - z_E| = EC$.
+  **Étape 1 : longueurs.** On passe au module dans l’égalité de la question 6 :
 
-  Montrons que $E \neq C$, par l’absurde. Si $E = C$, alors $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \left(\overrightarrow{AB}, \overrightarrow{AE}\right) = -\dfrac{\pi}{2}\;[2\pi]$ ; les mesures de cet angle sont alors les $-\dfrac{\pi}{2} + 2k\pi$, et aucune n’est dans $\interoo{0}{\pi}$, ce qui contredit l’hypothèse. Donc $z_C - z_E \neq 0$ ; de plus $z_G - z_B = \mathrm{i}(z_C - z_E) \neq 0$, donc $G \neq B$, et les droites $(EC)$ et $(BG)$ existent. On peut diviser :
+  $$
+  \begin{aligned}
+  BG &= |z_G - z_B| \\
+  &= |\mathrm{i}| \times |z_C - z_E| \\
+  &= EC.
+  \end{aligned}
+  $$
+
+  **Étape 2 : $E \neq C$.** On raisonne par l’absurde. Si $E = C$, alors $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \left(\overrightarrow{AB}, \overrightarrow{AE}\right) = -\dfrac{\pi}{2}\;[2\pi]$. Les mesures de cet angle sont les $-\dfrac{\pi}{2} + 2k\pi$, et aucune n’est dans $\interoo{0}{\pi}$ : c’est contraire à l’hypothèse. Donc $z_C - z_E \neq 0$. Alors $z_G - z_B = \mathrm{i}(z_C - z_E) \neq 0$ aussi : les droites $(EC)$ et $(BG)$ existent.
+
+  **Étape 3 : angle.** On peut diviser par $z_C - z_E$ :
 
   $$
   \frac{z_G - z_B}{z_C - z_E} = \mathrm{i}.
   $$
 
-  En passant à l’argument : $\left(\overrightarrow{EC}, \overrightarrow{BG}\right) = \arg\mathrm{i} = \dfrac{\pi}{2}\;[2\pi]$, donc $(EC) \perp (BG)$.
+  Donc $\left(\overrightarrow{EC}, \overrightarrow{BG}\right) = \arg\mathrm{i} = \dfrac{\pi}{2}\;[2\pi]$.
 
-  L’hypothèse sur l’angle est indispensable : avec $A(0)$, $B(4)$ et $C(-4\mathrm{i})$, le point $E$ défini comme ci-dessus est $C$ lui-même, et le carré $ABDE$ n’est plus à l’extérieur. Pour un triangle « indirect », on construit les carrés extérieurs avec les angles opposés, et le même calcul (avec $-\mathrm{i}$ à la place de $\mathrm{i}$) donne le même résultat.
+  **Conclusion.** Les segments $[EC]$ et $[BG]$ ont la même longueur, et les droites $(EC)$ et $(BG)$ sont perpendiculaires.
 
-  Conclusion : pour tout triangle $ABC$, si l’on construit les carrés $ABDE$ et $ACFG$ à l’extérieur, les segments $[EC]$ et $[BG]$ ont la même longueur et sont portés par des droites perpendiculaires. Dans l’exemple, cette longueur vaut $5\sqrt{2}$.
+  *Remarque :* l’hypothèse sur l’angle est indispensable. Avec $A(0)$, $B(4)$ et $C(-4\mathrm{i})$, le point $E$ est $C$ lui-même, et le carré $ABDE$ n’est plus à l’extérieur. Pour un triangle « indirect », on construit les carrés extérieurs avec les angles opposés, et le même calcul (avec $-\mathrm{i}$ à la place de $\mathrm{i}$) donne le même résultat.
 
   **À retenir.** « Faire un quart de tour direct autour de $P$ en gardant la longueur » se traduit par $z_R - z_P = \mathrm{i}(z_Q - z_P)$. Cette traduction transforme des propriétés de figures en calculs simples ; elle sera généralisée par les rotations dans le chapitre sur la forme exponentielle.
 ---

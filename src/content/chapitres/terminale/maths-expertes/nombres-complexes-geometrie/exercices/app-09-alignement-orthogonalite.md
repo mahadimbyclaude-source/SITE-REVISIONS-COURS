@@ -21,25 +21,50 @@ indices:
 correction: |
   > **1. Démarche.** On calcule le quotient sous forme algébrique : s’il est réel, les points sont alignés.
 
+  **Étape 1 : calcul.** $z_C - z_A = 4 + 2\mathrm{i}$ et $z_B - z_A = 2 + \mathrm{i}$ :
+
   $$
-  \frac{z_C - z_A}{z_B - z_A} = \frac{4 + 2\mathrm{i}}{2 + \mathrm{i}} = \frac{2(2 + \mathrm{i})}{2 + \mathrm{i}} = 2.
+  \begin{aligned}
+  \frac{z_C - z_A}{z_B - z_A} &= \frac{4 + 2\mathrm{i}}{2 + \mathrm{i}} \\
+  &= \frac{2(2 + \mathrm{i})}{2 + \mathrm{i}} \\
+  &= 2.
+  \end{aligned}
   $$
 
-  Le quotient est réel, donc $\overrightarrow{AC} = 2\overrightarrow{AB}$ : les points $A$, $B$, $C$ sont alignés (et $B$ est le milieu de $[AC]$).
+  **Étape 2 : interprétation.** Le quotient est réel, donc $\overrightarrow{AC} = 2\overrightarrow{AB}$.
+
+  **Conclusion.** Les points $A$, $B$, $C$ sont alignés, et $B$ est le milieu de $[AC]$.
 
   > **2. Démarche.** On calcule le quotient avec le conjugué du dénominateur, puis on interprète son module et son argument.
 
+  **Étape 1 : calcul.** $z_D - z_A = -1 + 2\mathrm{i}$. On multiplie par le conjugué de $2 + \mathrm{i}$ :
+
   $$
-  \frac{z_D - z_A}{z_B - z_A} = \frac{-1 + 2\mathrm{i}}{2 + \mathrm{i}} = \frac{(-1 + 2\mathrm{i})(2 - \mathrm{i})}{5} = \frac{-2 + \mathrm{i} + 4\mathrm{i} + 2}{5} = \mathrm{i}.
+  \begin{aligned}
+  \frac{z_D - z_A}{z_B - z_A} &= \frac{(-1 + 2\mathrm{i})(2 - \mathrm{i})}{(2 + \mathrm{i})(2 - \mathrm{i})} \\
+  &= \frac{-2 + \mathrm{i} + 4\mathrm{i} + 2}{5} \\
+  &= \mathrm{i}.
+  \end{aligned}
   $$
 
-  Le quotient vaut $\mathrm{i}$ : il est imaginaire pur, donc $(AB) \perp (AD)$ ; et son module vaut $1$, donc $AD = AB$. Le triangle $ABD$ est rectangle isocèle en $A$.
+  **Étape 2 : interprétation.**
+
+  - Le quotient est imaginaire pur, donc $(AB) \perp (AD)$.
+  - Son module est $1$, donc $\dfrac{AD}{AB} = 1$ et $AD = AB$.
+
+  **Conclusion.** Le triangle $ABD$ est rectangle isocèle en $A$.
 
   > **3. Démarche.** L’angle orienté est l’argument du quotient.
 
-  $\left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \arg\mathrm{i} = \dfrac{\pi}{2}\;[2\pi]$.
+  L’angle orienté est l’argument du quotient de la question 2 :
 
-  Conclusion : $A$, $B$, $C$ sont alignés ; $ABD$ est rectangle isocèle en $A$, avec $\left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \dfrac{\pi}{2}$.
+  $$
+  \begin{aligned}
+  \left(\overrightarrow{AB}, \overrightarrow{AD}\right) &= \arg\left(\frac{z_D - z_A}{z_B - z_A}\right) \\
+  &= \arg\mathrm{i} \\
+  &= \frac{\pi}{2}\;[2\pi].
+  \end{aligned}
+  $$
 
   **À retenir.** Le quotient $\dfrac{z_C - z_A}{z_B - z_A}$ résume la position de $C$ par rapport à $A$ et $B$ : réel pour l’alignement, imaginaire pur pour l’angle droit, module $1$ pour l’isocèle.
 ---

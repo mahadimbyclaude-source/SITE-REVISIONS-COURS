@@ -19,23 +19,75 @@ indices:
     Plus précis : pour montrer que $T$ est une période, vérifie que $f(x + T) = f(x)$ pour tout $x$.
 
 correction: |
-  Une fonction $f$ définie sur $\R$ est paire si $f(-x) = f(x)$ pour tout $x$, impaire si $f(-x) = -f(x)$ pour tout $x$ ; $T$ est une période si $f(x + T) = f(x)$ pour tout $x$.
+  > **1. Démarche.** Pour la parité, on calcule $f(-x)$ et on le compare à $f(x)$ et à $-f(x)$. Pour une période $T$, on vérifie que $f(x + T) = f(x)$ pour tout $x$.
 
-  **1.** Pour tout $x \in \R$, $f(-x) = \sin(-2x) = -\sin(2x) = -f(x)$ : $f$ est **impaire**. De plus,
-
-  $$
-  f(x + \pi) = \sin(2x + 2\pi) = \sin(2x) = f(x),
-  $$
-
-  donc $\pi$ est une période de $f$.
-
-  **2.** Pour tout $x \in \R$, $g(-x) = \cos(-x) + \cos(-2x) = \cos x + \cos(2x) = g(x)$ : $g$ est **paire**. De plus,
+  **Étape 1 : parité.** Pour tout réel $x$, comme le sinus est impair :
 
   $$
-  g(x + 2\pi) = \cos(x + 2\pi) + \cos(2x + 4\pi) = \cos x + \cos(2x) = g(x),
+  \begin{aligned}
+  f(-x) &= \sin(-2x) \\
+  &= -\sin(2x) \\
+  &= -f(x).
+  \end{aligned}
   $$
 
-  donc $2\pi$ est une période de $g$.
+  $f$ est **impaire** : sa courbe est symétrique par rapport à l’origine.
 
-  **3.** Pour tout $x \in \R$, $h(-x) = (-x)\cos(-x) = -x\cos x = -h(x)$ : $h$ est **impaire**.
+  **Étape 2 : période.** On remplace $x$ par $x + \pi$, avec des parenthèses :
+
+  $$
+  \begin{aligned}
+  f(x + \pi) &= \sin\left(2(x + \pi)\right) \\
+  &= \sin(2x + 2\pi) \\
+  &= \sin(2x) \\
+  &= f(x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $f$ est impaire et $\pi$ est une période de $f$.
+
+  > **2. Démarche.** Même méthode, avec un cosinus, qui est pair et de période $2\pi$.
+
+  **Étape 1 : parité.** Pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  g(-x) &= \cos(-x) + \cos(-2x) \\
+  &= \cos x + \cos(2x) \\
+  &= g(x).
+  \end{aligned}
+  $$
+
+  $g$ est **paire** : sa courbe est symétrique par rapport à l’axe des ordonnées.
+
+  **Étape 2 : période.**
+
+  $$
+  \begin{aligned}
+  g(x + 2\pi) &= \cos(x + 2\pi) + \cos\left(2(x + 2\pi)\right) \\
+  &= \cos(x + 2\pi) + \cos(2x + 4\pi) \\
+  &= \cos x + \cos(2x) \\
+  &= g(x).
+  \end{aligned}
+  $$
+
+  Ajouter $4\pi$, c’est faire deux tours : le cosinus ne change pas.
+
+  **Conclusion.** $g$ est paire et $2\pi$ est une période de $g$.
+
+  > **3. Démarche.** $h$ est le produit d’une fonction impaire, $x$, et d’une fonction paire, $\cos x$. On calcule $h(-x)$.
+
+  Pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  h(-x) &= (-x) \times \cos(-x) \\
+  &= -x\cos x \\
+  &= -h(x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** $h$ est **impaire**.
+
+  **À retenir.** Une seule valeur ne prouve jamais la parité : le calcul doit être fait pour **tout** $x$. Plus on multiplie $x$ à l’intérieur du sinus, plus la courbe oscille vite : $\sin(2x)$ a une période deux fois plus courte que $\sin x$.
 ---

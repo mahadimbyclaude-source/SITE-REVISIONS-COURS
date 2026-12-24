@@ -48,7 +48,19 @@ indices:
 correction: |
   > **1. Démarche.** Calcul direct, puis calculatrice.
 
-  $P_1 = 1 + 1 = 2$ et $P_2 = \left(1 + \dfrac{1}{4}\right)\left(1 + \dfrac{2}{4}\right) = \dfrac{5}{4} \times \dfrac{3}{2} = \dfrac{15}{8}$. À la calculatrice, $P_{10} \approx 1{,}7018$.
+  **Étape 1 : $P_1$.** Il n’y a qu’un facteur, avec $k = n = 1$ : $P_1 = 1 + 1 = 2$.
+
+  **Étape 2 : $P_2$.** Il y a deux facteurs, avec $n^2 = 4$ :
+
+  $$
+  \begin{aligned}
+  P_2 &= \left(1 + \frac{1}{4}\right)\left(1 + \frac{2}{4}\right) \\
+  &= \frac{5}{4} \times \frac{3}{2} \\
+  &= \frac{15}{8}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : $P_{10}$.** À la calculatrice, $P_{10} \approx 1{,}7018$.
 
   > **2. Démarche.** On étudie la différence $g(t) = \mathrm{e}^t - 1 - t$.
 
@@ -67,7 +79,11 @@ correction: |
   > **4. Démarche.** On factorise par $\dfrac{1}{n^2}$ et on utilise la somme des entiers de $1$ à $n$.
 
   $$
-  x_1 + \cdots + x_n = \frac{1 + 2 + \cdots + n}{n^2} = \frac{n(n + 1)}{2n^2} = \frac{n + 1}{2n}.
+  \begin{aligned}
+  x_1 + \cdots + x_n &= \frac{1 + 2 + \cdots + n}{n^2} \\
+  &= \frac{n(n + 1)}{2n^2} \\
+  &= \frac{n + 1}{2n}.
+  \end{aligned}
   $$
 
   > **5. Démarche.** On majore chaque facteur par une exponentielle, puis on multiplie des inégalités entre nombres positifs.
@@ -75,46 +91,99 @@ correction: |
   D’après la question 2, $0 < 1 + x_k \leq \mathrm{e}^{x_k}$ pour chaque $k$. Si $0 < a \leq b$ et $0 < c \leq d$, alors $ac \leq bd$ : on peut multiplier ces $n$ inégalités membre à membre. Donc
 
   $$
-  P_n \leq \mathrm{e}^{x_1} \times \mathrm{e}^{x_2} \times \cdots \times \mathrm{e}^{x_n} = \mathrm{e}^{x_1 + x_2 + \cdots + x_n} = \mathrm{e}^{\frac{n + 1}{2n}}.
+  \begin{aligned}
+  P_n \leq \mathrm{e}^{x_1} \times \mathrm{e}^{x_2} \times \cdots \times \mathrm{e}^{x_n} &= \mathrm{e}^{x_1 + x_2 + \cdots + x_n} \\
+  &= \mathrm{e}^{\frac{n + 1}{2n}}.
+  \end{aligned}
   $$
 
   > **6. Démarche.** On minore $\dfrac{x_k}{1 + x_k}$ en majorant son dénominateur, puis on minore chaque facteur avec la question 3.
 
-  Pour $1 \leq k \leq n$, $x_k \leq \dfrac{n}{n^2} = \dfrac{1}{n}$, donc $0 < 1 + x_k \leq 1 + \dfrac{1}{n} = \dfrac{n + 1}{n}$. Comme $x_k > 0$ :
+  **Étape 1 : minorer $\dfrac{x_k}{1 + x_k}$.** Pour $1 \leq k \leq n$, $x_k \leq \dfrac{n}{n^2} = \dfrac{1}{n}$, donc $0 < 1 + x_k \leq 1 + \dfrac{1}{n} = \dfrac{n + 1}{n}$. Comme $x_k > 0$ :
 
   $$
   \frac{x_k}{1 + x_k} \geq \frac{x_k}{\frac{n + 1}{n}} = \frac{n}{n + 1}\,x_k.
   $$
 
-  Avec la question 3 ($t = x_k \geq 0$) et la croissance de l’exponentielle : $1 + x_k \geq \mathrm{e}^{\frac{x_k}{1 + x_k}} \geq \mathrm{e}^{\frac{n}{n + 1}x_k}$. En multipliant ces inégalités entre nombres positifs :
+  **Étape 2 : minorer chaque facteur, puis le produit.** Avec la question 3 ($t = x_k \geq 0$) et la croissance de l’exponentielle : $1 + x_k \geq \mathrm{e}^{\frac{x_k}{1 + x_k}} \geq \mathrm{e}^{\frac{n}{n + 1}x_k}$. En multipliant ces inégalités entre nombres positifs :
 
   $$
-  P_n \geq \mathrm{e}^{\frac{n}{n + 1}\left(x_1 + \cdots + x_n\right)} = \mathrm{e}^{\frac{n}{n + 1} \times \frac{n + 1}{2n}} = \mathrm{e}^{\frac{1}{2}} = \sqrt{\mathrm{e}}.
+  \begin{aligned}
+  P_n \geq \mathrm{e}^{\frac{n}{n + 1}\left(x_1 + \cdots + x_n\right)} &= \mathrm{e}^{\frac{n}{n + 1} \times \frac{n + 1}{2n}} \\
+  &= \mathrm{e}^{\frac{1}{2}} \\
+  &= \sqrt{\mathrm{e}}.
+  \end{aligned}
   $$
+
+  **Conclusion.** Pour tout $n \geq 1$, $P_n \geq \mathrm{e}^{\frac{n}{n + 1}\left(x_1 + \cdots + x_n\right)} = \sqrt{\mathrm{e}}$.
 
   > **7. Démarche.** On a un encadrement : il reste à montrer que le majorant tend vers $\sqrt{\mathrm{e}}$, avec la limite d’une suite de la forme $f(u_n)$.
 
-  Pour tout $n \geq 1$, $\sqrt{\mathrm{e}} \leq P_n \leq \mathrm{e}^{\frac{n + 1}{2n}}$. Or $\dfrac{n + 1}{2n} = \dfrac{1}{2} + \dfrac{1}{2n}$ tend vers $\dfrac{1}{2}$, et $\lim\limits_{x \to \frac{1}{2}} \mathrm{e}^x = \mathrm{e}^{\frac{1}{2}}$ : d’après la propriété « suite définie par une fonction », $\mathrm{e}^{\frac{n + 1}{2n}}$ tend vers $\sqrt{\mathrm{e}}$. Par le théorème des gendarmes :
+  **Étape 1 : encadrement.** Pour tout $n \geq 1$ :
+
+  $$
+  \sqrt{\mathrm{e}} \leq P_n \leq \mathrm{e}^{\frac{n + 1}{2n}}.
+  $$
+
+  **Étape 2 : limite de l’exposant.** $\dfrac{n + 1}{2n} = \dfrac{1}{2} + \dfrac{1}{2n}$, donc il tend vers $\dfrac{1}{2}$.
+
+  **Étape 3 : limite du majorant.** Comme $\lim\limits_{x \to \frac{1}{2}} \mathrm{e}^x = \mathrm{e}^{\frac{1}{2}} = \sqrt{\mathrm{e}}$, $\mathrm{e}^{\frac{n + 1}{2n}}$ tend vers $\sqrt{\mathrm{e}}$ (suite définie par une fonction).
+
+  **Conclusion.** Les deux membres extrêmes tendent vers $\sqrt{\mathrm{e}}$. D’après le théorème des gendarmes :
 
   $$
   \lim_{n \to +\infty} P_n = \sqrt{\mathrm{e}} \approx 1{,}6487.
   $$
 
-  Pour $n = 10$ : $\sqrt{\mathrm{e}} \approx 1{,}6487 \leq P_{10} \approx 1{,}7018 \leq \mathrm{e}^{0{,}55} \approx 1{,}7333$.
+  *Vérification pour $n = 10$ :* $\sqrt{\mathrm{e}} \approx 1{,}6487 \leq P_{10} \approx 1{,}7018 \leq \mathrm{e}^{0{,}55} \approx 1{,}7333$.
 
   > **8. Démarche.** On refait exactement les mêmes étapes avec $y_k = \dfrac{ka}{n^2}$.
 
-  On pose $y_k = \dfrac{ka}{n^2} > 0$ pour $1 \leq k \leq n$. Alors $y_1 + \cdots + y_n = \dfrac{a(n + 1)}{2n}$.
-
-  **Majoration.** Comme à la question 5, $Q_n \leq \mathrm{e}^{\frac{a(n + 1)}{2n}}$.
-
-  **Minoration.** $y_k \leq \dfrac{a}{n}$, donc $1 + y_k \leq \dfrac{n + a}{n}$ et $\dfrac{y_k}{1 + y_k} \geq \dfrac{n}{n + a}\,y_k$. Comme à la question 6 :
+  **Étape 1 : notations.** Pour $1 \leq k \leq n$, on pose $y_k = \dfrac{ka}{n^2} > 0$. Comme $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$ :
 
   $$
-  Q_n \geq \mathrm{e}^{\frac{n}{n + a} \times \frac{a(n + 1)}{2n}} = \mathrm{e}^{\frac{a(n + 1)}{2(n + a)}}.
+  \begin{aligned}
+  y_1 + \cdots + y_n &= \frac{a}{n^2} \times \frac{n(n + 1)}{2} \\
+  &= \frac{a(n + 1)}{2n}.
+  \end{aligned}
   $$
 
-  Les deux exposants sont des quotients de polynômes en $n$ qui tendent vers $\dfrac{a}{2}$ (quotient des termes de plus haut degré : $\dfrac{an}{2n}$). Comme à la question 7, les deux exponentielles tendent vers $\mathrm{e}^{\frac{a}{2}}$, et le théorème des gendarmes donne $\lim\limits_{n \to +\infty} Q_n = \mathrm{e}^{\frac{a}{2}}$. Pour $a = 2$, on obtient par exemple une suite qui tend vers $\mathrm{e}$.
+  **Étape 2 : majoration.** Comme à la question 5, $1 + y_k \leq \mathrm{e}^{y_k}$ pour chaque $k$. En multipliant ces inégalités :
+
+  $$
+  Q_n \leq \mathrm{e}^{y_1 + \cdots + y_n} = \mathrm{e}^{\frac{a(n + 1)}{2n}}.
+  $$
+
+  **Étape 3 : minoration.** Comme $k \leq n$, $y_k \leq \dfrac{a}{n}$, donc $1 + y_k \leq \dfrac{n + a}{n}$ et
+
+  $$
+  \frac{y_k}{1 + y_k} \geq \frac{n}{n + a}\,y_k.
+  $$
+
+  Comme à la question 6, on en déduit
+
+  $$
+  \begin{aligned}
+  Q_n &\geq \mathrm{e}^{\frac{n}{n + a} \times \frac{a(n + 1)}{2n}} \\
+  &= \mathrm{e}^{\frac{a(n + 1)}{2(n + a)}}.
+  \end{aligned}
+  $$
+
+  **Étape 4 : limites des exposants.** On divise le numérateur et le dénominateur par $n$ :
+
+  $$
+  \frac{a(n + 1)}{2n} = \frac{a\left(1 + \frac{1}{n}\right)}{2}
+  $$
+
+  et
+
+  $$
+  \frac{a(n + 1)}{2(n + a)} = \frac{a\left(1 + \frac{1}{n}\right)}{2\left(1 + \frac{a}{n}\right)}.
+  $$
+
+  Les deux tendent vers $\dfrac{a}{2}$. Comme à la question 7, les deux exponentielles tendent vers $\mathrm{e}^{\frac{a}{2}}$.
+
+  **Conclusion.** D’après le théorème des gendarmes, $\lim\limits_{n \to +\infty} Q_n = \mathrm{e}^{\frac{a}{2}}$. Pour $a = 2$, par exemple, on obtient une suite qui tend vers $\mathrm{e}$.
 
   **À retenir.** Pour étudier un produit de nombreux facteurs proches de $1$, on encadre chaque facteur $1 + t$ entre $\mathrm{e}^{\frac{t}{1 + t}}$ et $\mathrm{e}^t$ : le produit est alors encadré par des exponentielles de sommes, que l’on sait calculer. On conclut avec la limite d’une composée et le théorème des gendarmes.
 ---

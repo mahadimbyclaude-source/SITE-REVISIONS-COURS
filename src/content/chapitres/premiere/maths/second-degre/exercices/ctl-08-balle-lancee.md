@@ -30,33 +30,85 @@ indices:
 correction: |
   > **1. Démarche.** Le lancer a lieu à l’instant $t = 0$.
 
-  $h(0) = 25$ : la balle est lancée à $25$ m au-dessus de la mer, c’est la hauteur de la falaise.
+  $$
+  h(0) = -5 \times 0^2 + 20 \times 0 + 25 = 25.
+  $$
+
+  **Conclusion.** La balle est lancée à $25$ m au-dessus de la mer : c’est la hauteur de la falaise.
 
   > **2. Démarche.** On développe la forme proposée et on retrouve $h(t)$.
 
+  Pour tout réel $t$ :
+
   $$
-  -5(t - 2)^2 + 45 = -5(t^2 - 4t + 4) + 45 = -5t^2 + 20t - 20 + 45 = -5t^2 + 20t + 25 = h(t).
+  \begin{aligned}
+  -5(t - 2)^2 + 45 &= -5\left(t^2 - 4t + 4\right) + 45 \\
+  &= -5t^2 + 20t - 20 + 45 \\
+  &= -5t^2 + 20t + 25 \\
+  &= h(t).
+  \end{aligned}
   $$
 
   > **3. Démarche.** Dans la forme canonique, le carré est toujours positif ou nul. Comme $a = -5 < 0$, le terme $-5(t - 2)^2$ est négatif ou nul : $h$ atteint son maximum quand il s’annule.
 
-  Pour tout $t$, $-5(t - 2)^2 \leq 0$, donc $h(t) \leq 45$, avec égalité pour $t = 2$. La balle atteint sa hauteur maximale, $45$ m, au bout de $2$ secondes.
+  **Étape 1 : majoration.** Pour tout réel $t$, $(t - 2)^2 \geq 0$. On multiplie par $-5$, qui est négatif, donc le sens de l’inégalité change :
+
+  $$
+  \begin{aligned}
+  -5(t - 2)^2 &\leq 0 \\
+  -5(t - 2)^2 + 45 &\leq 45 \\
+  h(t) &\leq 45.
+  \end{aligned}
+  $$
+
+  **Étape 2 : cas d’égalité.** On a $h(t) = 45$ si et seulement si $(t - 2)^2 = 0$, c’est-à-dire $t = 2$.
+
+  **Conclusion.** La balle atteint sa hauteur maximale, $45$ m, au bout de $2$ secondes.
 
   > **4. Démarche.** On résout $h(t) = 0$ avec $t \geq 0$. On simplifie par $-5$, puis on utilise une racine évidente et le produit des racines.
 
-  $h(t) = 0 \iff -5t^2 + 20t + 25 = 0 \iff t^2 - 4t - 5 = 0$.
+  **Étape 1 : simplification.** La balle tombe dans la mer quand sa hauteur est nulle. On divise les deux membres par $-5$ :
 
-  $t = -1$ est une racine évidente : $(-1)^2 - 4 \times (-1) - 5 = 1 + 4 - 5 = 0$. Le produit des racines vaut $\dfrac{c}{a} = -5$, donc l’autre racine est $t = 5$.
+  $$
+  \begin{aligned}
+  h(t) = 0 &\iff -5t^2 + 20t + 25 = 0 \\
+  &\iff t^2 - 4t - 5 = 0.
+  \end{aligned}
+  $$
 
-  La valeur $-1$ est négative, donc rejetée : la balle tombe dans la mer au bout de $5$ secondes.
+  **Étape 2 : racines.** $-1$ est une racine évidente :
+
+  $$
+  \begin{aligned}
+  (-1)^2 - 4 \times (-1) - 5 &= 1 + 4 - 5 \\
+  &= 0.
+  \end{aligned}
+  $$
+
+  Le produit des racines vaut $\dfrac{c}{a} = -5$ : l’autre racine $t_2$ vérifie $-1 \times t_2 = -5$, donc $t_2 = 5$.
+
+  **Étape 3 : tri.** Le temps $t$ est positif : on rejette $-1$.
+
+  **Conclusion.** La balle tombe dans la mer au bout de $5$ secondes.
 
   > **5. Démarche.** On résout l’inéquation $h(t) \geq 40$. En divisant par $-5$, nombre négatif, on change le sens de l’inégalité.
 
+  **Étape 1 : se ramener à $0$.**
+
   $$
-  h(t) \geq 40 \iff -5t^2 + 20t - 15 \geq 0 \iff t^2 - 4t + 3 \leq 0.
+  \begin{aligned}
+  & h(t) \geq 40 \\
+  \iff\ & -5t^2 + 20t + 25 \geq 40 \\
+  \iff\ & -5t^2 + 20t - 15 \geq 0 \\
+  \iff\ & t^2 - 4t + 3 \leq 0.
+  \end{aligned}
   $$
 
-  $t = 1$ est une racine évidente ($1 - 4 + 3 = 0$), et le produit des racines vaut $3$ : l’autre racine est $3$. Comme $a = 1 > 0$, le trinôme est négatif entre ses racines :
+  À la dernière ligne, on a divisé par $-5$, qui est négatif : le sens de l’inégalité change.
+
+  **Étape 2 : racines.** $1$ est une racine évidente, car $1 - 4 + 3 = 0$. Le produit des racines vaut $\dfrac{c}{a} = 3$, donc l’autre racine est $3$.
+
+  **Étape 3 : tableau de signes.** Le coefficient de $t^2$ est $1 > 0$, donc le trinôme est négatif entre ses racines. On se limite à $\interff{0}{5}$, la durée du vol :
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -68,15 +120,34 @@ correction: |
   \end{array}
   $$
 
-  La balle est à au moins $40$ m pour $t \in \interff{1}{3}$, c’est-à-dire pendant $2$ secondes.
+  **Conclusion.** La balle est à au moins $40$ m pour $t \in \interff{1}{3}$, c’est-à-dire pendant $3 - 1 = 2$ secondes.
 
-  *Variante avec la forme canonique :* $-5(t - 2)^2 + 45 \geq 40 \iff (t - 2)^2 \leq 1 \iff -1 \leq t - 2 \leq 1 \iff 1 \leq t \leq 3$.
+  *Autre méthode, avec la forme canonique :*
+
+  $$
+  \begin{aligned}
+  & -5(t - 2)^2 + 45 \geq 40 \\
+  \iff\ & (t - 2)^2 \leq 1 \\
+  \iff\ & -1 \leq t - 2 \leq 1 \\
+  \iff\ & 1 \leq t \leq 3.
+  \end{aligned}
+  $$
 
   > **6. Démarche.** On résout $h(t) = 25$ : le terme constant disparaît, et on factorise par $t$.
 
-  $h(t) = 25 \iff -5t^2 + 20t = 0 \iff -5t(t - 4) = 0 \iff t = 0 \ \text{ ou } \ t = 4$.
+  $$
+  \begin{aligned}
+  & h(t) = 25 \\
+  \iff\ & -5t^2 + 20t + 25 = 25 \\
+  \iff\ & -5t^2 + 20t = 0 \\
+  \iff\ & -5t(t - 4) = 0 \\
+  \iff\ & t = 0 \ \text{ ou }\ t = 4.
+  \end{aligned}
+  $$
 
-  L’instant $t = 0$ est celui du lancer : la balle repasse à la hauteur du haut de la falaise au bout de $4$ secondes. C’est cohérent avec la symétrie de la parabole par rapport à la droite $t = 2$ : $0$ et $4$ sont symétriques par rapport à $2$.
+  L’instant $t = 0$ est celui du lancer. La balle **repasse** donc à cette hauteur pour $t = 4$.
+
+  **Conclusion.** La balle repasse à la hauteur du haut de la falaise au bout de $4$ secondes. C’est cohérent avec la symétrie de la parabole par rapport à la droite d’équation $t = 2$ : $0$ et $4$ sont symétriques par rapport à $2$.
 
   **À retenir.** La forme canonique donne directement l’extremum d’un trinôme et son instant. Une racine évidente et le produit des racines $\dfrac{c}{a}$ permettent de trouver l’autre racine sans discriminant. En divisant une inéquation par un nombre négatif, on change son sens.
 ---

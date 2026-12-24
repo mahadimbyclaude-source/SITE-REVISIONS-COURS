@@ -16,7 +16,35 @@ indices:
     Plus précis : pour la question 2, cherche un nombre $c$ tel que $c^2 = 1{,}21$. Pense à $1{,}1^2$.
 
 correction: |
-  **1.** Une hausse de $10\ \%$ a pour coefficient multiplicateur $1{,}1$. Trois hausses successives ont pour coefficient global $1{,}1^3 = 1{,}331$. Le prix est multiplié par $1{,}331$, ce qui correspond à une hausse globale de $33{,}1\ \%$ (et non de $30\ \%$).
+  > **1. Démarche.** On répète trois fois la même évolution : on multiplie donc trois fois par le même coefficient multiplicateur.
 
-  **2.** Notons $c$ le coefficient multiplicateur annuel. Deux évolutions identiques ont pour coefficient global $c^2$, et une hausse de $21\ \%$ correspond à $1{,}21$. On cherche donc $c > 0$ tel que $c^2 = 1{,}21$. Comme $1{,}1^2 = 1{,}21$, on a $c = 1{,}1$ : le taux annuel est de $10\ \%$.
+  Une hausse de $10\ \%$ a pour coefficient $1 + \dfrac{10}{100} = 1{,}1$. Pour trois ans, le coefficient global est
+
+  $$
+  \begin{aligned}
+  1{,}1 \times 1{,}1 \times 1{,}1 &= 1{,}1^3 \\
+  &= 1{,}21 \times 1{,}1 \\
+  &= 1{,}331.
+  \end{aligned}
+  $$
+
+  On revient au pourcentage : $1{,}331 = 1 + 0{,}331 = 1 + \dfrac{33{,}1}{100}$.
+
+  **Conclusion.** La hausse globale est de $33{,}1\ \%$, et non de $30\ \%$ : chaque année, la hausse porte sur un prix déjà augmenté.
+
+  > **2. Démarche.** On connaît l’évolution globale et on cherche l’évolution annuelle. On note $c$ le coefficient multiplicateur annuel, inconnu, et on écrit que deux évolutions identiques donnent le coefficient global.
+
+  **Étape 1 : mise en équation.** Une hausse globale de $21\ \%$ a pour coefficient $1{,}21$. Deux évolutions de coefficient $c$ ont pour coefficient global $c \times c = c^2$. Donc
+
+  $$
+  c^2 = 1{,}21.
+  $$
+
+  **Étape 2 : résolution.** Un coefficient multiplicateur est positif, donc $c = \sqrt{1{,}21}$. Comme $11^2 = 121$, on a $1{,}1^2 = 1{,}21$, donc $c = 1{,}1$.
+
+  **Étape 3 : retour au pourcentage.** $1{,}1 = 1 + \dfrac{10}{100}$.
+
+  **Conclusion.** Le taux annuel est de $10\ \%$.
+
+  **À retenir.** Le taux moyen n’est pas la moyenne des pourcentages : ici, $21 \div 2 = 10{,}5$, ce qui est faux. On passe par le coefficient multiplicateur global, puis par une racine carrée s’il y a deux évolutions.
 ---

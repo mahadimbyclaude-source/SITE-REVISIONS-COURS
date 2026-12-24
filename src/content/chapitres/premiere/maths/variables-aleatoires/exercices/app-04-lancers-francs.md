@@ -22,31 +22,93 @@ indices:
 correction: |
   > **1. Démarche.** Chaque niveau de l’arbre est un tir ; on n’ajoute un niveau que si la joueuse continue, c’est-à-dire après un échec. On note $R_i$ « le $i$-ème tir est réussi ».
 
-  - Premier tir : $R_1$ avec $0,7$ (arrêt), $\overline{R_1}$ avec $0,3$.
-  - Après $\overline{R_1}$ : $R_2$ avec $0,7$ (arrêt), $\overline{R_2}$ avec $0,3$.
-  - Après $\overline{R_1}$ puis $\overline{R_2}$ : $R_3$ avec $0,7$ et $\overline{R_3}$ avec $0,3$ (arrêt dans les deux cas).
+  Chaque tir est réussi avec la probabilité $0{,}7$, donc manqué avec la probabilité $1 - 0{,}7 = 0{,}3$.
+
+  - Au premier tir, si elle réussit ($R_1$), elle s’arrête : la branche ne se prolonge pas.
+  - Si elle manque ($\overline{R_1}$), elle tire une deuxième fois, et s’arrête si elle réussit ($R_2$).
+  - Si elle manque encore ($\overline{R_2}$), elle tire une troisième et dernière fois, puis s’arrête dans tous les cas.
+
+  $$
+  \begin{array}{ccccccc}
+   & \overset{0{,}7}{\nearrow} & R_1 & & & & \\
+  \bullet & & & \overset{0{,}7}{\nearrow} & R_2 & & \\
+   & \underset{0{,}3}{\searrow} & \overline{R_1} & & & \overset{0{,}7}{\nearrow} & R_3 \\
+   & & & \underset{0{,}3}{\searrow} & \overline{R_2} & & \\
+   & & & & & \underset{0{,}3}{\searrow} & \overline{R_3}
+  \end{array}
+  $$
 
   > **2. Démarche.** On associe un nombre de tirs à chaque chemin de l’arbre et on multiplie les probabilités le long des chemins (tirs indépendants).
 
-  $X$ prend les valeurs $1$, $2$ et $3$.
+  **Étape 1 : valeurs.** Elle tire au moins une fois et au plus trois fois : $X$ prend les valeurs $1$, $2$ et $3$.
 
-  - $P(X = 1) = P(R_1) = 0,7$ ;
-  - $P(X = 2) = P(\overline{R_1} \cap R_2) = 0,3 \times 0,7 = 0,21$ ;
-  - $P(X = 3) = P(\overline{R_1} \cap \overline{R_2}) = 0,3 \times 0,3 = 0,09$ (le troisième tir a lieu, quel que soit son résultat).
+  **Étape 2 : $P(X = 1)$.** Elle ne tire qu’une fois quand le premier tir est réussi :
+
+  $$
+  P(X = 1) = P(R_1) = 0{,}7.
+  $$
+
+  **Étape 3 : $P(X = 2)$.** Elle tire exactement deux fois quand le premier tir est manqué et le deuxième réussi :
+
+  $$
+  \begin{aligned}
+  P(X = 2) &= P(\overline{R_1} \cap R_2) \\
+  &= 0{,}3 \times 0{,}7 \\
+  &= 0{,}21.
+  \end{aligned}
+  $$
+
+  **Étape 4 : $P(X = 3)$.** Le troisième tir a lieu dès que les deux premiers sont manqués, quel que soit son résultat :
+
+  $$
+  \begin{aligned}
+  P(X = 3) &= P(\overline{R_1} \cap \overline{R_2}) \\
+  &= 0{,}3 \times 0{,}3 \\
+  &= 0{,}09.
+  \end{aligned}
+  $$
+
+  **Conclusion.** La loi de $X$ est donnée par le tableau suivant :
 
   | $x_i$ | $1$ | $2$ | $3$ |
   | --- | --- | --- | --- |
-  | $P(X = x_i)$ | $0,7$ | $0,21$ | $0,09$ |
+  | $P(X = x_i)$ | $0{,}7$ | $0{,}21$ | $0{,}09$ |
 
-  Vérification : $0,7 + 0,21 + 0,09 = 1$.
+  *Vérification :* $0{,}7 + 0{,}21 + 0{,}09 = 1$.
 
   > **3. Démarche.** « Au moins deux tirs » est l’événement $\{X \geq 2\}$, contraire de $\{X = 1\}$.
 
-  $P(X \geq 2) = 1 - P(X = 1) = 1 - 0,7 = 0,3$. (On retrouve $0,21 + 0,09$.)
+  $$
+  \begin{aligned}
+  P(X \geq 2) &= 1 - P(X = 1) \\
+  &= 1 - 0{,}7 \\
+  &= 0{,}3.
+  \end{aligned}
+  $$
+
+  *Vérification :* $P(X = 2) + P(X = 3) = 0{,}21 + 0{,}09 = 0{,}3$.
+
+  **Conclusion.** La probabilité qu’elle tire au moins deux fois est $0{,}3$.
 
   > **4. Démarche.** Ne réussir aucun tir, c’est manquer les trois tirs : une seule feuille de l’arbre.
 
-  $P(\overline{R_1} \cap \overline{R_2} \cap \overline{R_3}) = 0,3^3 = 0,027$. Ce n’est pas l’événement $\{X = 3\}$ : quand $X = 3$, le troisième tir peut être réussi. En fait $P(X = 3) = 0,063 + 0,027 = 0,09$, où $0,063 = 0,3 \times 0,3 \times 0,7$.
+  **Étape 1 : calcul.** Les tirs sont indépendants, donc on multiplie les probabilités le long du chemin :
+
+  $$
+  \begin{aligned}
+  P(\overline{R_1} \cap \overline{R_2} \cap \overline{R_3}) &= 0{,}3 \times 0{,}3 \times 0{,}3 \\
+  &= 0{,}027.
+  \end{aligned}
+  $$
+
+  **Étape 2 : comparaison avec $\{X = 3\}$.** On a trouvé $P(X = 3) = 0{,}09$, et $0{,}027 \neq 0{,}09$ : ce n’est pas le même événement. En effet, quand $X = 3$, le troisième tir a lieu, mais il peut être réussi. L’événement $\{X = 3\}$ regroupe deux chemins :
+
+  - le troisième tir est réussi : $0{,}3 \times 0{,}3 \times 0{,}7 = 0{,}063$ ;
+  - le troisième tir est manqué : $0{,}3 \times 0{,}3 \times 0{,}3 = 0{,}027$.
+
+  On retrouve bien $0{,}063 + 0{,}027 = 0{,}09$.
+
+  **Conclusion.** Elle ne réussit aucun tir avec la probabilité $0{,}027$. Cet événement est contenu dans $\{X = 3\}$, mais il ne lui est pas égal.
 
   **À retenir.** Pour une expérience qui s’arrête dès un succès, on construit l’arbre au fur et à mesure et on associe à chaque chemin la valeur de $X$. Une valeur de $X$ peut correspondre à plusieurs chemins : on additionne leurs probabilités.
 ---

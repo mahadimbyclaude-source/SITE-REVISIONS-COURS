@@ -64,13 +64,21 @@ correction: |
 
   > **3. Démarche.** On dérive le quotient, on factorise, puis on étudie le signe ; les limites viennent du cours.
 
+  **Étape 1 : dérivée.**
+
   $$
-  g_n'(x) = \frac{\mathrm{e}^x \times x^n - \mathrm{e}^x \times n x^{n-1}}{x^{2n}} = \frac{\mathrm{e}^x x^{n-1}(x - n)}{x^{2n}} = \frac{\mathrm{e}^x (x - n)}{x^{n+1}}.
+  \begin{aligned}
+  g_n'(x) &= \frac{\mathrm{e}^x \times x^n - \mathrm{e}^x \times n x^{n-1}}{x^{2n}} \\
+  &= \frac{\mathrm{e}^x x^{n-1}(x - n)}{x^{2n}} \\
+  &= \frac{\mathrm{e}^x (x - n)}{x^{n+1}}.
+  \end{aligned}
   $$
 
-  Comme $\mathrm{e}^x > 0$ et $x^{n+1} > 0$, $g_n'(x)$ a le signe de $x - n$ : $g_n$ est décroissante sur $\interof{0}{n}$ et croissante sur $\interfo{n}{+\infty}$.
+  **Étape 2 : variations.** Comme $\mathrm{e}^x > 0$ et $x^{n+1} > 0$, $g_n'(x)$ a le signe de $x - n$ : $g_n$ est décroissante sur $\interof{0}{n}$ et croissante sur $\interfo{n}{+\infty}$.
 
-  En $0$, $\mathrm{e}^x$ tend vers $1$ et $x^n$ tend vers $0$ en restant positif, donc $\lim\limits_{x \to 0} g_n(x) = +\infty$. En $+\infty$, la limite vaut $+\infty$ (question 2.c). Le minimum est $g_n(n) = \dfrac{\mathrm{e}^n}{n^n} = \left(\dfrac{\mathrm{e}}{n}\right)^n$.
+  **Étape 3 : limites et minimum.** En $0$, $\mathrm{e}^x$ tend vers $1$ et $x^n$ tend vers $0$ en restant positif, donc $\lim\limits_{x \to 0} g_n(x) = +\infty$. En $+\infty$, la limite vaut $+\infty$ (question 2.c). Le minimum est $g_n(n) = \dfrac{\mathrm{e}^n}{n^n} = \left(\dfrac{\mathrm{e}}{n}\right)^n$.
+
+  **Conclusion.** $g_n$ est décroissante puis croissante, et son minimum est $\left(\dfrac{\mathrm{e}}{n}\right)^n$, atteint en $n$.
 
   > **4. Démarche.** $\mathrm{e}^x > x^n$ pour tout $x > 0$ signifie que $g_n(x) > 1$ partout, donc que le minimum de $g_n$ est strictement supérieur à $1$.
 
@@ -84,11 +92,13 @@ correction: |
 
   > **5.b. Démarche.** On utilise le sens de variation de $g_{10}$ sur chaque intervalle.
 
+  **Étape 1 : comparer $g_{10}(x)$ à $1$ sur chaque intervalle.**
+
   - Sur $\interff{2}{10}$, $g_{10}$ est décroissante : $g_{10}(x) \leq g_{10}(2) < 1$.
   - Sur $\interff{10}{35}$, $g_{10}$ est croissante : $g_{10}(x) \leq g_{10}(35) < 1$.
   - Sur $\interfo{36}{+\infty}$, $g_{10}$ est croissante : $g_{10}(x) \geq g_{10}(36) > 1$.
 
-  Comme $g_{10}(x) < 1 \iff \mathrm{e}^x < x^{10}$ pour $x > 0$, on obtient les deux résultats. Les courbes se croisent donc entre $1$ et $2$, puis à nouveau entre $35$ et $36$ (vers $35{,}8$).
+  **Conclusion.** Comme $g_{10}(x) < 1 \iff \mathrm{e}^x < x^{10}$ pour $x > 0$, on obtient les deux résultats. Les courbes se croisent donc entre $1$ et $2$, puis à nouveau entre $35$ et $36$ (vers $35{,}8$).
 
   > **5.c. Démarche.** On compare les deux seuils et la façon dont ils ont été obtenus.
 
@@ -101,19 +111,23 @@ correction: |
   > **6.b. Démarche.** On simplifie le quotient.
 
   $$
-  \frac{u_{n+1}}{u_n} = \frac{(n + 1)^{10}\,\mathrm{e}^{-(n+1)}}{n^{10}\,\mathrm{e}^{-n}} = \left(\frac{n + 1}{n}\right)^{10} \mathrm{e}^{-1} = \frac{1}{\mathrm{e}}\left(1 + \frac{1}{n}\right)^{10}.
+  \begin{aligned}
+  \frac{u_{n+1}}{u_n} &= \frac{(n + 1)^{10}\,\mathrm{e}^{-(n+1)}}{n^{10}\,\mathrm{e}^{-n}} \\
+  &= \left(\frac{n + 1}{n}\right)^{10} \mathrm{e}^{-1} \\
+  &= \frac{1}{\mathrm{e}}\left(1 + \frac{1}{n}\right)^{10}.
+  \end{aligned}
   $$
 
   > **6.c. Démarche.** Le quotient est supérieur à $1$ exactement quand $\left(1 + \dfrac{1}{n}\right)^{10} > \mathrm{e}$ ; cette quantité diminue quand $n$ augmente.
 
-  $\left(\dfrac{10}{9}\right)^{10} \approx 2{,}868 > \mathrm{e}$ et $\left(\dfrac{11}{10}\right)^{10} \approx 2{,}594 < \mathrm{e}$.
+  **Étape 1 : deux valeurs à la calculatrice.** $\left(\dfrac{10}{9}\right)^{10} \approx 2{,}868 > \mathrm{e}$ et $\left(\dfrac{11}{10}\right)^{10} \approx 2{,}594 < \mathrm{e}$.
 
-  La suite $\left(1 + \dfrac{1}{n}\right)^{10}$ est décroissante : $1 + \dfrac{1}{n}$ décroît en restant positif, et $y \mapsto y^{10}$ est croissante sur $\interfo{0}{+\infty}$.
+  **Étape 2 : comparer à $\mathrm{e}$.** La suite $\left(1 + \dfrac{1}{n}\right)^{10}$ est décroissante : $1 + \dfrac{1}{n}$ décroît en restant positif, et $y \mapsto y^{10}$ est croissante sur $\interfo{0}{+\infty}$.
 
   - Pour $n \leq 9$ : $\left(1 + \dfrac{1}{n}\right)^{10} \geq \left(\dfrac{10}{9}\right)^{10} > \mathrm{e}$, donc $u_{n+1} > u_n$.
   - Pour $n \geq 10$ : $\left(1 + \dfrac{1}{n}\right)^{10} \leq \left(\dfrac{11}{10}\right)^{10} < \mathrm{e}$, donc $u_{n+1} < u_n$.
 
-  Ainsi $u_1 < u_2 < \cdots < u_{10}$ puis $u_{10} > u_{11} > \cdots$ : le plus grand terme est $u_{10} = 10^{10}\,\mathrm{e}^{-10} \approx 454\,000$. La suite monte jusqu’à près d’un demi-million avant de tendre vers $0$.
+  **Conclusion.** $u_1 < u_2 < \cdots < u_{10}$ puis $u_{10} > u_{11} > \cdots$ : le plus grand terme est $u_{10} = 10^{10}\,\mathrm{e}^{-10} \approx 454\,000$. La suite monte jusqu’à près d’un demi-million avant de tendre vers $0$.
 
   **À retenir.** « L’exponentielle l’emporte sur les puissances » est un résultat **à l’infini** : pour des valeurs modérées, $x^n$ peut dépasser largement $\mathrm{e}^x$ ($x^{10} > \mathrm{e}^x$ sur tout l’intervalle $\interff{2}{35}$). Une limite dit ce qui se passe à partir d’un certain moment, sans dire lequel ; pour obtenir un seuil explicite, il faut une inégalité, comme $\mathrm{e}^t > \dfrac{t^2}{2}$.
 ---

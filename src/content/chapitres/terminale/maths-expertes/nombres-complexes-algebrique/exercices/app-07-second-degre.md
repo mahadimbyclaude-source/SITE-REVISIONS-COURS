@@ -22,39 +22,65 @@ indices:
 correction: |
   > **1. Démarche.** Les coefficients sont réels : on calcule $\Delta$ et on applique la formule adaptée à son signe.
 
-  $\Delta = (-4)^2 - 4 \times 1 \times 13 = 16 - 52 = -36 < 0$, et $\sqrt{-\Delta} = 6$. Les solutions sont
+  **Étape 1 : discriminant.** $\Delta = (-4)^2 - 4 \times 1 \times 13 = 16 - 52 = -36$.
+
+  **Étape 2 : solutions.** $\Delta < 0$ et $\sqrt{-\Delta} = \sqrt{36} = 6$. Il y a deux solutions complexes conjuguées :
 
   $$
-  z_1 = \frac{4 - 6\mathrm{i}}{2} = 2 - 3\mathrm{i}
-  \qquad\text{et}\qquad
-  z_2 = \frac{4 + 6\mathrm{i}}{2} = 2 + 3\mathrm{i}.
+  \begin{aligned}
+  z_1 &= \frac{4 - 6\mathrm{i}}{2} = 2 - 3\mathrm{i} \\
+  z_2 &= \frac{4 + 6\mathrm{i}}{2} = 2 + 3\mathrm{i}
+  \end{aligned}
   $$
+
+  **Conclusion.** Les solutions sont $2 - 3\mathrm{i}$ et $2 + 3\mathrm{i}$.
 
   > **2. Démarche.** Pas besoin de discriminant : on factorise une différence de deux carrés, puisque $-9 = (3\mathrm{i})^2$.
 
-  $z^2 + 9 = z^2 - (3\mathrm{i})^2 = (z - 3\mathrm{i})(z + 3\mathrm{i})$. Un produit est nul si et seulement si l’un des facteurs est nul : les solutions sont $3\mathrm{i}$ et $-3\mathrm{i}$.
+  **Étape 1 : factorisation.** $-9 = (3\mathrm{i})^2$, donc :
+
+  $$
+  \begin{aligned}
+  z^2 + 9 &= z^2 - (3\mathrm{i})^2 \\
+  &= (z - 3\mathrm{i})(z + 3\mathrm{i}).
+  \end{aligned}
+  $$
+
+  **Étape 2 : produit nul.** $z - 3\mathrm{i} = 0$ ou $z + 3\mathrm{i} = 0$.
+
+  **Conclusion.** Les solutions sont $3\mathrm{i}$ et $-3\mathrm{i}$.
 
   > **3. Démarche.** On calcule $\Delta$ ; les solutions ne sont pas entières, on les écrit sous forme algébrique.
 
-  $\Delta = 1 - 4 = -3 < 0$. Les solutions sont
+  **Étape 1 : discriminant.** $\Delta = 1^2 - 4 \times 1 \times 1 = -3$.
+
+  **Étape 2 : solutions.** $\Delta < 0$ et $\sqrt{-\Delta} = \sqrt{3}$ :
 
   $$
-  z_1 = \frac{-1 - \mathrm{i}\sqrt{3}}{2} = -\frac{1}{2} - \frac{\sqrt{3}}{2}\mathrm{i}
-  \qquad\text{et}\qquad
-  z_2 = -\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}.
+  \begin{aligned}
+  z_1 &= \frac{-1 - \mathrm{i}\sqrt{3}}{2} = -\frac{1}{2} - \frac{\sqrt{3}}{2}\mathrm{i} \\
+  z_2 &= \frac{-1 + \mathrm{i}\sqrt{3}}{2} = -\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}
+  \end{aligned}
   $$
+
+  **Conclusion.** Les solutions sont $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\mathrm{i}$ et $-\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\mathrm{i}$.
 
   > **4. Démarche.** Attention au coefficient $a = 3$ dans le dénominateur $2a$.
 
-  $\Delta = 4 - 12 = -8 < 0$ et $\sqrt{-\Delta} = \sqrt{8} = 2\sqrt{2}$. Les solutions sont
+  **Étape 1 : discriminant.** $\Delta = (-2)^2 - 4 \times 3 \times 1 = 4 - 12 = -8$.
+
+  **Étape 2 : solutions.** $\Delta < 0$ et $\sqrt{-\Delta} = \sqrt{8} = 2\sqrt{2}$. Le dénominateur est $2a = 6$ :
 
   $$
-  z_1 = \frac{2 - 2\mathrm{i}\sqrt{2}}{6} = \frac{1}{3} - \frac{\sqrt{2}}{3}\mathrm{i}
-  \qquad\text{et}\qquad
-  z_2 = \frac{1}{3} + \frac{\sqrt{2}}{3}\mathrm{i}.
+  \begin{aligned}
+  z_1 &= \frac{2 - 2\mathrm{i}\sqrt{2}}{6} = \frac{1}{3} - \frac{\sqrt{2}}{3}\mathrm{i} \\
+  z_2 &= \frac{2 + 2\mathrm{i}\sqrt{2}}{6} = \frac{1}{3} + \frac{\sqrt{2}}{3}\mathrm{i}
+  \end{aligned}
   $$
 
-  Conclusion : les solutions sont $2 \pm 3\mathrm{i}$, puis $\pm 3\mathrm{i}$, puis $-\dfrac{1}{2} \pm \dfrac{\sqrt{3}}{2}\mathrm{i}$, puis $\dfrac{1}{3} \pm \dfrac{\sqrt{2}}{3}\mathrm{i}$. Dans chaque cas, elles sont conjuguées, comme le prévoit le cours pour des coefficients réels.
+  **Conclusion.** Les solutions sont $\dfrac{1}{3} - \dfrac{\sqrt{2}}{3}\mathrm{i}$ et $\dfrac{1}{3} + \dfrac{\sqrt{2}}{3}\mathrm{i}$.
+
+  *Remarque :* dans les quatre cas, les solutions sont conjuguées, comme le prévoit le cours pour des coefficients réels.
 
   **À retenir.** Avec $\Delta < 0$, on écrit $\Delta = \left(\mathrm{i}\sqrt{-\Delta}\right)^2$ et on obtient deux solutions conjuguées $\dfrac{-b \pm \mathrm{i}\sqrt{-\Delta}}{2a}$. Vérification rapide : leur somme vaut $-\dfrac{b}{a}$ et leur produit $\dfrac{c}{a}$ (par exemple $(2 - 3\mathrm{i})(2 + 3\mathrm{i}) = 13$).
 ---

@@ -42,7 +42,11 @@ correction: |
   > **1. Démarche.** On développe chaque membre et on compare.
 
   $$
-  (a - b)(c - d) + (a - d)(b - c) = (ac - ad - bc + bd) + (ab - ac - bd + cd) = ab - ad - bc + cd.
+  \begin{aligned}
+  & (a - b)(c - d) + (a - d)(b - c) \\
+  =\ & (ac - ad - bc + bd) + (ab - ac - bd + cd) \\
+  =\ & ab - ad - bc + cd.
+  \end{aligned}
   $$
 
   Et $(a - c)(b - d) = ab - ad - bc + cd$. Les deux membres sont égaux.
@@ -68,22 +72,54 @@ correction: |
   $a - d = -q\mathrm{i}$, $b - c = -q\mathrm{i}$, $a - b = -p$ et $c - d = p$. Donc
 
   $$
-  \frac{(a - d)(b - c)}{(a - b)(c - d)} = \frac{(-q\mathrm{i})^2}{-p^2} = \frac{-q^2}{-p^2} = \frac{q^2}{p^2} > 0.
+  \begin{aligned}
+  \frac{(a - d)(b - c)}{(a - b)(c - d)} &= \frac{(-q\mathrm{i})^2}{-p^2} \\
+  &= \frac{-q^2}{-p^2} \\
+  &= \frac{q^2}{p^2} > 0.
+  \end{aligned}
   $$
 
   Il y a égalité. Or $AB = CD = p$, $AD = BC = q$, et $AC = BD$ est la diagonale : l’égalité s’écrit $p^2 + q^2 = AC^2$. C’est le **théorème de Pythagore** dans le triangle $ABC$ rectangle en $B$.
 
   > **5. Démarche.** On calcule les six distances.
 
-  $AB = |1 - \mathrm{i}| = \sqrt{2}$, et de même $BC = CD = DA = \sqrt{2}$ ; $AC = |1 - (-1)| = 2$ et $BD = |\mathrm{i} - (-\mathrm{i})| = 2$. Donc $AB \times CD + AD \times BC = 2 + 2 = 4 = AC \times BD$ : il y a égalité.
+  **Étape 1 : les côtés.** $AB = |1 - \mathrm{i}| = \sqrt{1 + 1} = \sqrt{2}$, et de même $BC = CD = DA = \sqrt{2}$.
+
+  **Étape 2 : les diagonales.** $AC = |1 - (-1)| = 2$ et $BD = |\mathrm{i} - (-\mathrm{i})| = |2\mathrm{i}| = 2$.
+
+  **Étape 3 : comparaison.**
+
+  $$
+  \begin{aligned}
+  AB \times CD + AD \times BC &= \sqrt{2} \times \sqrt{2} + \sqrt{2} \times \sqrt{2} \\
+  &= 4,
+  \end{aligned}
+  $$
+
+  $$
+  AC \times BD = 2 \times 2 = 4.
+  $$
+
+  **Conclusion.** Il y a égalité : c’est cohérent, car les sommets d’un carré sont sur un même cercle.
 
   > **6. Démarche.** Les cinq sommets d’un pentagone régulier sont sur un cercle ; on identifie côtés et diagonales du quadrilatère $ABCD$.
 
-  Dans $ABCD$, $AB = BC = CD = 1$ sont des côtés du pentagone, et $AD$, $AC$, $BD$ sont des diagonales, de longueur $\delta$. Les points $A$, $B$, $C$, $D$ sont dans cet ordre sur le cercle circonscrit au pentagone. Le théorème de Ptolémée donne
+  **Étape 1 : les longueurs.** Dans le quadrilatère $ABCD$ :
+
+  - $AB = BC = CD = 1$, car ce sont des côtés du pentagone ;
+  - $AD = AC = BD = \delta$, car ce sont des diagonales du pentagone.
+
+  **Étape 2 : théorème de Ptolémée.** Les points $A$, $B$, $C$ et $D$ sont dans cet ordre sur le cercle circonscrit au pentagone, donc il y a égalité :
 
   $$
-  AB \times CD + AD \times BC = AC \times BD \iff 1 \times 1 + \delta \times 1 = \delta \times \delta \iff \delta^2 = \delta + 1.
+  \begin{aligned}
+  & AB \times CD + AD \times BC = AC \times BD \\
+  \iff\ & 1 \times 1 + \delta \times 1 = \delta \times \delta \\
+  \iff\ & \delta^2 = \delta + 1.
+  \end{aligned}
   $$
+
+  **Conclusion.** La longueur $\delta$ des diagonales vérifie $\delta^2 = \delta + 1$.
 
   > **7. Démarche.** On résout l’équation du second degré et on garde la solution positive.
 
@@ -91,13 +127,41 @@ correction: |
 
   > **8. Démarche.** On choisit quatre points qui ne sont pas sur un même cercle, puis on calcule les distances.
 
-  Par exemple $A(0)$, $B(1)$, $C(1 + \mathrm{i})$, $D(2\mathrm{i})$ : $AB = 1$, $CD = |1 - \mathrm{i}| = \sqrt{2}$, $AD = 2$, $BC = 1$, $AC = \sqrt{2}$ et $BD = |1 - 2\mathrm{i}| = \sqrt{5}$. Alors
+  **Étape 1 : choix des points.** On prend $A(0)$, $B(1)$, $C(1 + \mathrm{i})$ et $D(2\mathrm{i})$.
+
+  **Étape 2 : les six distances.**
+
+  - $AB = 1$ et $CD = |1 - \mathrm{i}| = \sqrt{2}$ ;
+  - $AD = 2$ et $BC = |\mathrm{i}| = 1$ ;
+  - $AC = |1 + \mathrm{i}| = \sqrt{2}$ et $BD = |1 - 2\mathrm{i}| = \sqrt{5}$.
+
+  **Étape 3 : comparaison.**
 
   $$
-  AB \times CD + AD \times BC = \sqrt{2} + 2 \approx 3{,}41 \qquad \text{et} \qquad AC \times BD = \sqrt{10} \approx 3{,}16.
+  AB \times CD + AD \times BC = \sqrt{2} + 2 \approx 3{,}41,
   $$
 
-  L’inégalité est stricte. Le quotient vaut $\dfrac{(a - d)(b - c)}{(a - b)(c - d)} = \dfrac{(-2\mathrm{i})(-\mathrm{i})}{(-1)(1 - \mathrm{i})} = \dfrac{-2}{-1 + \mathrm{i}} = 1 + \mathrm{i}$, qui n’est pas réel.
+  $$
+  \begin{aligned}
+  AC \times BD &= \sqrt{2} \times \sqrt{5} \\
+  &= \sqrt{10} \approx 3{,}16.
+  \end{aligned}
+  $$
+
+  L’inégalité est stricte.
+
+  **Étape 4 : le quotient.** D’après la question 3, il ne doit pas être un réel positif :
+
+  $$
+  \begin{aligned}
+  \frac{(a - d)(b - c)}{(a - b)(c - d)} &= \frac{(-2\mathrm{i})(-\mathrm{i})}{(-1)(1 - \mathrm{i})} \\
+  &= \frac{-2}{-1 + \mathrm{i}} \\
+  &= \frac{-2(-1 - \mathrm{i})}{2} \\
+  &= 1 + \mathrm{i}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le quotient n’est pas réel, ce qui confirme que l’inégalité est stricte pour ces quatre points.
 
   **À retenir.** Une identité algébrique entre affixes, suivie de l’inégalité triangulaire $|u + v| \leq |u| + |v|$, donne une inégalité entre distances. Il y a égalité exactement quand $u$ et $v$ ont « la même direction et le même sens » : $\dfrac{v}{u}$ réel positif.
 ---

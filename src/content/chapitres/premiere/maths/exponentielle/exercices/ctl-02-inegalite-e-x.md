@@ -27,35 +27,82 @@ indices:
     Pour la question 3, la tangente à $\exp$ en $0$ a pour équation $y = x + 1$.
 
 correction: |
-  **1.** La fonction $g$ est dérivable sur $\R$ et $g'(x) = \mathrm{e}^{x} - 1$. L'exponentielle étant strictement croissante avec $\mathrm{e}^{0} = 1$, on a $\mathrm{e}^{x} > 1$ si et seulement si $x > 0$. Donc : $g'(x) < 0$ pour $x < 0$, $g'(0) = 0$ et $g'(x) > 0$ pour $x > 0$.
+  > **1. Démarche.** On dérive terme à terme, puis on étudie le signe de $g'(x)$ grâce au rappel de l’énoncé.
 
-  **2.** On a $g(0) = \mathrm{e}^{0} - 0 - 1 = 0$.
+  $g$ est dérivable sur $\R$, comme somme de fonctions dérivables, et
 
   $$
-  \begin{array}{c|ccccc}
-  x & -\infty & & 0 & & +\infty \\ \hline
-  g'(x) & & - & 0 & + & \\ \hline
-  g & & \searrow & 0 & \nearrow &
+  g'(x) = \mathrm{e}^{x} - 1.
+  $$
+
+  D’après le rappel, $\mathrm{e}^x > 1 \iff x > 0$, donc $g'(x) > 0 \iff x > 0$. De même, $g'(x) < 0 \iff x < 0$, et $g'(0) = \mathrm{e}^0 - 1 = 0$.
+
+  **Conclusion.** $g'(x)$ est négatif sur $\interoo{-\infty}{0}$, nul en $0$ et positif sur $\interoo{0}{+\infty}$.
+
+  > **2. Démarche.** Le tableau donne le minimum de $g$. Si ce minimum est $0$, alors $g(x) \geq 0$ pour tout $x$, ce qui est exactement l’inégalité cherchée.
+
+  **Étape 1 : valeur en $0$.** $g(0) = \mathrm{e}^0 - 0 - 1 = 0$.
+
+  **Étape 2 : tableau.**
+
+  $$
+  \begin{array}{|c|ccccc|}
+  \hline
+  x & -\infty & & 0 & & +\infty \\
+  \hline
+  g'(x) & & - & 0 & + & \\
+  \hline
+   & & & & & \\
+  g & & \searrow & & \nearrow & \\
+   & & & 0 & & \\
+  \hline
   \end{array}
   $$
 
-  La fonction $g$ admet donc un minimum égal à $0$, atteint en $0$. Ainsi $g(x) \geq 0$ pour tout réel $x$, c'est-à-dire $\mathrm{e}^{x} - x - 1 \geq 0$, soit $\mathrm{e}^{x} \geq x + 1$.
-
-  **3.** La tangente à la courbe de $\exp$ au point d'abscisse $0$ a pour équation $y = \exp'(0)\,x + \exp(0) = x + 1$. L'inégalité $\mathrm{e}^{x} \geq x + 1$ signifie que la courbe de la fonction exponentielle est située **au-dessus** de sa tangente en $0$, sur tout $\R$.
-
-  **4.** Soit $n \in \N^*$. On applique l'inégalité de la question 2 avec $x = \dfrac{1}{n}$ :
+  **Étape 3 : inégalité.** $g$ admet un minimum égal à $0$, atteint en $0$. Donc, pour tout réel $x$ :
 
   $$
-  \mathrm{e}^{\frac{1}{n}} \geq 1 + \frac{1}{n}.
+  \begin{aligned}
+  & g(x) \geq 0 \\
+  \iff\ & \mathrm{e}^{x} - x - 1 \geq 0 \\
+  \iff\ & \mathrm{e}^{x} \geq x + 1.
+  \end{aligned}
   $$
 
-  Les deux membres sont positifs et la fonction $t \mapsto t^{n}$ est croissante sur $\interfo{0}{+\infty}$, donc on peut élever à la puissance $n$ en conservant le sens :
+  > **3. Démarche.** On cherche l’équation de la tangente à la courbe de $\exp$ en $0$ et on la compare au membre de droite $x + 1$.
+
+  La dérivée de $\exp$ est $\exp$, donc $\exp'(0) = \mathrm{e}^0 = 1$, et $\exp(0) = 1$. La tangente au point d’abscisse $0$ a pour équation
 
   $$
-  \left(\mathrm{e}^{\frac{1}{n}}\right)^{n} \geq \left(1 + \frac{1}{n}\right)^{n}.
+  y = 1 \times (x - 0) + 1 = x + 1.
   $$
 
-  Or $\left(\mathrm{e}^{\frac{1}{n}}\right)^{n} = \mathrm{e}^{n \times \frac{1}{n}} = \mathrm{e}$. On obtient bien $\left(1 + \dfrac{1}{n}\right)^{n} \leq \mathrm{e}$.
+  **Conclusion.** L’inégalité $\mathrm{e}^x \geq x + 1$ signifie que la courbe de l’exponentielle est toujours **au-dessus de sa tangente** au point d’abscisse $0$. Elle ne la touche qu’en ce point.
 
-  **5.** Pour $n = 1$ : $(1 + 1)^1 = 2 \leq \mathrm{e} \approx 2,718$. Pour $n = 2$ : $\left(1 + \dfrac{1}{2}\right)^2 = \dfrac{9}{4} = 2,25 \leq \mathrm{e}$. L'inégalité est vérifiée dans les deux cas.
+  > **4. Démarche.** On remplace $x$ par $\dfrac{1}{n}$ dans l’inégalité, puis on élève les deux membres à la puissance $n$ pour faire apparaître $\mathrm{e}$.
+
+  **Étape 1 : on applique l’inégalité.** Avec $x = \dfrac{1}{n}$ :
+
+  $$
+  1 + \frac{1}{n} \leq \mathrm{e}^{\frac{1}{n}}.
+  $$
+
+  **Étape 2 : on élève à la puissance $n$.** Les deux membres sont positifs, et la fonction $t \mapsto t^n$ est croissante sur $\interfo{0}{+\infty}$ : le sens de l’inégalité est conservé.
+
+  $$
+  \left(1 + \frac{1}{n}\right)^{n} \leq \left(\mathrm{e}^{\frac{1}{n}}\right)^{n}.
+  $$
+
+  **Étape 3 : on simplifie.** $\left(\mathrm{e}^{\frac{1}{n}}\right)^{n} = \mathrm{e}^{\frac{1}{n} \times n} = \mathrm{e}^1 = \mathrm{e}$.
+
+  **Conclusion.** Pour tout entier $n \geq 1$, $\left(1 + \dfrac{1}{n}\right)^{n} \leq \mathrm{e}$.
+
+  > **5. Démarche.** On calcule le membre de gauche et on le compare à $\mathrm{e} \approx 2{,}718$.
+
+  - Pour $n = 1$ : $\left(1 + 1\right)^1 = 2 \leq \mathrm{e}$.
+  - Pour $n = 2$ : $\left(1 + \dfrac{1}{2}\right)^2 = \left(\dfrac{3}{2}\right)^2 = \dfrac{9}{4} = 2{,}25 \leq \mathrm{e}$.
+
+  L’inégalité est bien vérifiée dans les deux cas.
+
+  **À retenir.** Pour démontrer une inégalité $A(x) \geq B(x)$, on étudie la fonction différence $g = A - B$ et on montre que son minimum est positif ou nul. L’inégalité $\mathrm{e}^x \geq x + 1$ est un classique à connaître.
 ---

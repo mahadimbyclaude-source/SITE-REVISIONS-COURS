@@ -33,21 +33,48 @@ indices:
     Pour le programme, la boucle doit continuer tant que la concentration est supérieure ou égale à $1$ : la condition utilise $5 \times \exp(-0{,}4 \times n)$.
 
 correction: |
-  **1.** $C(0) = 5\,\mathrm{e}^{0} = 5$ : la concentration initiale est de $5$ mg/L.
+  > **1. Démarche.** On remplace $t$ par $0$, puis on dérive avec $\left(\mathrm{e}^{at}\right)' = a\,\mathrm{e}^{at}$. Le signe de $C'(t)$ donne le sens de variation.
 
-  La fonction $C$ est dérivable sur $\interfo{0}{+\infty}$ et $C'(t) = 5 \times (-0{,}4)\,\mathrm{e}^{-0{,}4t} = -2\,\mathrm{e}^{-0{,}4t}$. Comme $\mathrm{e}^{-0{,}4t} > 0$, on a $C'(t) < 0$ pour tout $t \geq 0$ : la fonction $C$ est **strictement décroissante**.
+  **Étape 1 : valeur initiale.** $C(0) = 5\,\mathrm{e}^{-0{,}4 \times 0} = 5\,\mathrm{e}^0 = 5$. La concentration au départ est de $5$ mg/L.
 
-  **2.** Pour tout entier $n$ :
+  **Étape 2 : dérivée.** $C$ est dérivable sur $\interfo{0}{+\infty}$ et, avec $a = -0{,}4$ :
 
   $$
-  c_{n+1} = 5\,\mathrm{e}^{-0{,}4(n+1)} = 5\,\mathrm{e}^{-0{,}4n} \times \mathrm{e}^{-0{,}4} = \mathrm{e}^{-0{,}4}\,c_n.
+  C'(t) = 5 \times (-0{,}4)\,\mathrm{e}^{-0{,}4t} = -2\,\mathrm{e}^{-0{,}4t}.
   $$
 
-  La suite $(c_n)$ est donc **géométrique** de raison $\mathrm{e}^{-0{,}4}$ et de premier terme $c_0 = C(0) = 5$.
+  **Étape 3 : signe.** Une exponentielle est strictement positive et $-2 < 0$, donc $C'(t) < 0$ pour tout $t \geq 0$.
 
-  **3.** $C(5) = 5\,\mathrm{e}^{-0{,}4 \times 5} = 5\,\mathrm{e}^{-2} \approx 5 \times 0{,}135 = 0{,}675$. Au bout de $5$ heures, la concentration est d'environ $0{,}68$ mg/L.
+  **Conclusion.** $C$ est strictement décroissante sur $\interfo{0}{+\infty}$ : le médicament est éliminé peu à peu.
 
-  **4.** On incrémente $n$ tant que la concentration est encore supérieure ou égale à $1$ mg/L :
+  > **2. Démarche.** On exprime $c_{n+1}$ en fonction de $c_n$, en séparant l’exposant.
+
+  Pour tout $n \in \N$ :
+
+  $$
+  \begin{aligned}
+  c_{n+1} &= 5\,\mathrm{e}^{-0{,}4(n + 1)} \\
+  &= 5\,\mathrm{e}^{-0{,}4n - 0{,}4} \\
+  &= 5\,\mathrm{e}^{-0{,}4n} \times \mathrm{e}^{-0{,}4} \\
+  &= \mathrm{e}^{-0{,}4}\,c_n.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $(c_n)$ est géométrique, de raison $\mathrm{e}^{-0{,}4}$ (environ $0{,}67$) et de premier terme $c_0 = C(0) = 5$. À chaque heure, il reste environ $67\ \%$ de la concentration de l’heure précédente.
+
+  > **3. Démarche.** On remplace $t$ par $5$ et on utilise la valeur approchée donnée.
+
+  $$
+  \begin{aligned}
+  C(5) &= 5\,\mathrm{e}^{-0{,}4 \times 5} \\
+  &= 5\,\mathrm{e}^{-2} \approx 5 \times 0{,}135 \\
+  &= 0{,}675.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Au bout de $5$ heures, la concentration est d’environ $0{,}68$ mg/L.
+
+  > **4. Démarche.** On veut s’arrêter dès que $C(n) < 1$. La boucle continue donc **tant que** $C(n) \geq 1$.
 
   ```python
   from math import exp
@@ -57,5 +84,14 @@ correction: |
   print(n)
   ```
 
-  Pour $n = 4$, $5\,\mathrm{e}^{-1{,}6} \approx 1,01 \geq 1$ : la boucle continue. Pour $n = 5$, $5\,\mathrm{e}^{-2} \approx 0,68 < 1$ : la boucle s'arrête. Le programme affiche **5** : c'est à partir de la $5^{\text{e}}$ heure que la concentration est inférieure à $1$ mg/L.
+  Pour trouver la valeur affichée, on calcule les termes autour du seuil :
+
+  - pour $n = 4$ : $C(4) = 5\,\mathrm{e}^{-1{,}6} \approx 1{,}01$, encore supérieur ou égal à $1$ : la boucle continue ;
+  - pour $n = 5$ : $C(5) \approx 0{,}68$, inférieur à $1$ : la boucle s’arrête.
+
+  Comme $C$ est décroissante, les valeurs précédentes sont toutes supérieures à $1$.
+
+  **Conclusion.** Le programme affiche **5** : la concentration est inférieure à $1$ mg/L à partir de la $5^{\text{e}}$ heure.
+
+  **À retenir.** Une fonction de la forme $k\,\mathrm{e}^{at}$, regardée aux instants entiers, donne une suite géométrique de raison $\mathrm{e}^a$. C’est le lien entre l’évolution continue et l’évolution étape par étape.
 ---

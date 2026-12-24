@@ -26,29 +26,48 @@ indices:
 correction: |
   > **1. Démarche.** Un point commun à toutes les droites a des coordonnées qui vérifient $y = mx + 2$ quel que soit $m$ : on cherche une abscisse qui fait disparaître $m$.
 
-  Pour $x = 0$, $y = m \times 0 + 2 = 2$ quel que soit $m$ : toutes les droites $D_m$ passent par $B(0\,;\,2)$.
+  **Étape 1 : point commun.** Pour $x = 0$, le terme $mx$ disparaît :
 
-  Comme $0^2 - 2 \times 0 + 3 = 3 \neq 2$, le point $B$ n’appartient pas à $\mathcal{P}$.
+  $$
+  y = m \times 0 + 2 = 2, \quad \text{quel que soit } m.
+  $$
+
+  Toutes les droites $D_m$ passent donc par le point $B(0\,;\,2)$.
+
+  **Étape 2 : $B$ et la parabole.** Sur $\mathcal{P}$, l’ordonnée du point d’abscisse $0$ est $0^2 - 2 \times 0 + 3 = 3$. Or $3 \neq 2$.
+
+  **Conclusion.** Toutes les droites $D_m$ passent par $B(0\,;\,2)$, qui n’appartient pas à $\mathcal{P}$.
 
   > **2. Démarche.** Un point $M(x\,;\,y)$ est commun aux deux courbes quand ses coordonnées vérifient les deux équations : on résout ce système par substitution, en remplaçant $y$ par $mx + 2$ dans la première équation.
 
   $$
-  \begin{cases} y = x^2 - 2x + 3 \\ y = mx + 2 \end{cases}
-  \iff
-  \begin{cases} y = mx + 2 \\ x^2 - 2x + 3 = mx + 2 \end{cases}
-  \iff
-  \begin{cases} y = mx + 2 \\ x^2 - (m + 2)x + 1 = 0 \end{cases}
+  \begin{aligned}
+  & \begin{cases} y = x^2 - 2x + 3 \\ y = mx + 2 \end{cases} \\
+  \iff\ & \begin{cases} y = mx + 2 \\ x^2 - 2x + 3 = mx + 2 \end{cases} \\
+  \iff\ & \begin{cases} y = mx + 2 \\ x^2 - 2x - mx + 3 - 2 = 0 \end{cases} \\
+  \iff\ & \begin{cases} y = mx + 2 \\ x^2 - (m + 2)x + 1 = 0 \end{cases}
+  \end{aligned}
   $$
 
-  Les abscisses des points d’intersection sont donc les solutions de l’équation $x^2 - (m + 2)x + 1 = 0$.
+  À la dernière ligne, on a regroupé les termes en $x$ : $-2x - mx = -(m + 2)x$.
+
+  **Conclusion.** Les abscisses des points d’intersection sont les solutions de l’équation $x^2 - (m + 2)x + 1 = 0$. À chaque solution $x$ correspond un seul point, d’ordonnée $mx + 2$.
 
   > **3. Démarche.** On applique $\Delta = b^2 - 4ac$ avec $a = 1$, $b = -(m + 2)$ et $c = 1$.
 
   $$
-  \Delta_m = (m + 2)^2 - 4 \times 1 \times 1 = m^2 + 4m + 4 - 4 = m^2 + 4m = m(m + 4).
+  \begin{aligned}
+  \Delta_m &= \left(-(m + 2)\right)^2 - 4 \times 1 \times 1 \\
+  &= (m + 2)^2 - 4 \\
+  &= m^2 + 4m + 4 - 4 \\
+  &= m^2 + 4m \\
+  &= m(m + 4).
+  \end{aligned}
   $$
 
   > **4. Démarche.** Le nombre de points communs est le nombre de solutions de l’équation, donné par le signe de $\Delta_m$. Or $\Delta_m$ est un trinôme en $m$, de racines $-4$ et $0$, de coefficient dominant $1 > 0$ : il est positif à l’extérieur des racines.
+
+  **Étape 1 : signe de $\Delta_m$.**
 
   $$
   \begin{array}{|c|ccccccc|}
@@ -60,36 +79,84 @@ correction: |
   \end{array}
   $$
 
-  - Si $m < -4$ ou $m > 0$ : $\Delta_m > 0$, il y a deux points d’intersection.
-  - Si $m = -4$ ou $m = 0$ : $\Delta_m = 0$, il y a un seul point d’intersection.
-  - Si $-4 < m < 0$ : $\Delta_m < 0$, il n’y a aucun point d’intersection.
+  **Étape 2 : discussion.**
+
+  - Si $m < -4$ ou $m > 0$, alors $\Delta_m > 0$ : l’équation a deux solutions, donc il y a **deux** points d’intersection.
+  - Si $m = -4$ ou $m = 0$, alors $\Delta_m = 0$ : l’équation a une seule solution, donc il y a **un seul** point d’intersection.
+  - Si $-4 < m < 0$, alors $\Delta_m < 0$ : l’équation n’a pas de solution réelle, donc il n’y a **aucun** point d’intersection.
 
   > **5. Démarche.** Pour $m = 0$ et $m = -4$, l’équation a une seule solution $x_0 = -\dfrac{b}{2a} = \dfrac{m + 2}{2}$. On calcule ensuite l’ordonnée avec l’équation de la droite.
 
-  - Pour $m = 0$ : la tangente est $D_0 : y = 2$. Ici $x_0 = 1$, et le point de contact est $(1\,;\,2)$. C’est le sommet de $\mathcal{P}$ : la tangente au sommet est horizontale.
-  - Pour $m = -4$ : la tangente est $D_{-4} : y = -4x + 2$. Ici $x_0 = \dfrac{-4 + 2}{2} = -1$ et $y = -4 \times (-1) + 2 = 6$ : le point de contact est $(-1\,;\,6)$.
+  D’après la question 4, $D_m$ est tangente à $\mathcal{P}$ pour $m = 0$ et pour $m = -4$.
 
-  Vérification sur $\mathcal{P}$ : $1 - 2 + 3 = 2$ et $(-1)^2 - 2 \times (-1) + 3 = 6$.
+  **Étape 1 : $m = 0$.** La droite $D_0$ a pour équation $y = 2$. L’abscisse du point de contact est $x_0 = \dfrac{0 + 2}{2} = 1$, et son ordonnée est $2$ : le point de contact est $(1\,;\,2)$. C’est le sommet de $\mathcal{P}$, où la tangente est horizontale.
+
+  **Étape 2 : $m = -4$.** La droite $D_{-4}$ a pour équation $y = -4x + 2$. L’abscisse du point de contact est
+
+  $$
+  x_0 = \frac{-4 + 2}{2} = -1,
+  $$
+
+  et son ordonnée est $y = -4 \times (-1) + 2 = 6$ : le point de contact est $(-1\,;\,6)$.
+
+  *Vérification sur $\mathcal{P}$ :* $1^2 - 2 \times 1 + 3 = 2$ et $(-1)^2 - 2 \times (-1) + 3 = 6$.
+
+  **Conclusion.** Les tangentes sont $D_0 : y = 2$, qui touche $\mathcal{P}$ au point $(1\,;\,2)$, et $D_{-4} : y = -4x + 2$, qui la touche au point $(-1\,;\,6)$.
 
   > **6.a. Démarche.** Pour $m > 0$, l’équation a deux solutions $x_M$ et $x_N$, dont le produit vaut $\dfrac{c}{a}$.
 
-  $x_M \times x_N = \dfrac{c}{a} = \dfrac{1}{1} = 1$, quelle que soit la valeur de $m$.
+  Pour $m > 0$, $\Delta_m > 0$ : l’équation $x^2 - (m + 2)x + 1 = 0$ a bien deux solutions $x_M$ et $x_N$. Ici $a = 1$ et $c = 1$, donc
+
+  $$
+  \begin{aligned}
+  x_M \times x_N &= \frac{c}{a} \\
+  &= \frac{1}{1} \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le produit des abscisses vaut $1$, quelle que soit la valeur de $m > 0$.
 
   > **6.b. Démarche.** L’abscisse du milieu de $[MN]$ est la moyenne $\dfrac{x_M + x_N}{2}$, et la somme des solutions vaut $-\dfrac{b}{a} = m + 2$.
 
+  **Étape 1 : valeur de $m$.** La somme des solutions est $x_M + x_N = -\dfrac{b}{a} = m + 2$, donc
+
   $$
-  \frac{x_M + x_N}{2} = 3 \iff \frac{m + 2}{2} = 3 \iff m = 4,
+  \begin{aligned}
+  \frac{x_M + x_N}{2} = 3 &\iff \frac{m + 2}{2} = 3 \\
+  &\iff m + 2 = 6 \\
+  &\iff m = 4.
+  \end{aligned}
   $$
 
-  et $m = 4$ vérifie bien $m > 0$. L’équation devient $x^2 - 6x + 1 = 0$ : $\Delta = 36 - 4 = 32$ et $\sqrt{32} = 4\sqrt{2}$, d’où
+  La valeur $4$ vérifie bien $m > 0$.
+
+  **Étape 2 : équation pour $m = 4$.** Elle s’écrit $x^2 - 6x + 1 = 0$ :
+
+  $$
+  \begin{aligned}
+  \Delta &= (-6)^2 - 4 \times 1 \times 1 \\
+  &= 32,
+  \end{aligned}
+  $$
+
+  et $\sqrt{32} = \sqrt{16 \times 2} = 4\sqrt{2}$.
+
+  **Étape 3 : abscisses.**
 
   $$
   x_M = \frac{6 - 4\sqrt{2}}{2} = 3 - 2\sqrt{2}
-  \qquad\text{et}\qquad
+  $$
+
+  et
+
+  $$
   x_N = \frac{6 + 4\sqrt{2}}{2} = 3 + 2\sqrt{2}.
   $$
 
-  Vérification : la somme vaut $6$ et le produit $(3 - 2\sqrt{2})(3 + 2\sqrt{2}) = 9 - 8 = 1$.
+  *Vérification :* la somme vaut $6$ et le produit vaut $(3 - 2\sqrt{2})(3 + 2\sqrt{2}) = 9 - 8 = 1$.
+
+  **Conclusion.** Pour $m = 4$, le milieu de $[MN]$ a pour abscisse $3$, et les abscisses de $M$ et de $N$ sont $3 - 2\sqrt{2}$ et $3 + 2\sqrt{2}$.
 
   **À retenir.** Les points d’intersection de deux courbes s’obtiennent en égalant leurs équations, et leur nombre dépend du signe du discriminant. Avec un paramètre, ce discriminant est souvent lui-même un trinôme dont on étudie le signe. La somme et le produit des racines donnent des informations sans calculer les racines.
 ---

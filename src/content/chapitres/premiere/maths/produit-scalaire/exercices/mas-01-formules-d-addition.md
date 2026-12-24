@@ -39,26 +39,58 @@ indices:
 correction: |
   > **1.a. Démarche.** On calcule la norme avec les coordonnées et la relation $\cos^2 + \sin^2 = 1$.
 
-  $\|\vec{u}\| = \sqrt{\cos^2 a + \sin^2 a} = \sqrt{1} = 1$, et de même $\|\vec{v}\| = 1$.
+  Le repère est orthonormé, $\vec{u}$ a pour coordonnées $(\cos a\,;\,\sin a)$, et $\cos^2 a + \sin^2 a = 1$ :
+
+  $$
+  \begin{aligned}
+  \|\vec{u}\| &= \sqrt{\cos^2 a + \sin^2 a} \\
+  &= \sqrt{1} \\
+  &= 1.
+  \end{aligned}
+  $$
+
+  Le même calcul avec $b$ donne $\|\vec{v}\| = 1$.
 
   > **1.b. Démarche.** Le même nombre $\vec{u} \cdot \vec{v}$ est calculé de deux manières ; on égale les deux résultats.
 
-  Avec les coordonnées (repère orthonormé) : $\vec{u} \cdot \vec{v} = \cos a \cos b + \sin a \sin b$.
+  **Étape 1 : avec les coordonnées.** Dans un repère orthonormé :
 
-  Avec l’angle : $\vec{u} \cdot \vec{v} = \|\vec{u}\| \times \|\vec{v}\| \times \cos(b - a) = \cos(b - a) = \cos(a - b)$, car le cosinus est pair.
+  $$
+  \vec{u} \cdot \vec{v} = \cos a \cos b + \sin a \sin b.
+  $$
 
-  En égalant : $\cos(a - b) = \cos a \cos b + \sin a \sin b$.
+  **Étape 2 : avec l’angle.** L’angle entre $\vec{u}$ et $\vec{v}$ est $b - a$, et les deux normes valent $1$ :
+
+  $$
+  \begin{aligned}
+  \vec{u} \cdot \vec{v} &= \|\vec{u}\| \times \|\vec{v}\| \times \cos(b - a) \\
+  &= \cos(b - a) \\
+  &= \cos(a - b),
+  \end{aligned}
+  $$
+
+  car le cosinus est une fonction paire.
+
+  **Conclusion.** Les deux expressions sont égales : $\cos(a - b) = \cos a \cos b + \sin a \sin b$.
 
   > **2.a. Démarche.** La formule de 1.b est vraie pour tous réels : on l’applique avec $-b$ au lieu de $b$, et on utilise $\cos(-b) = \cos b$, $\sin(-b) = -\sin b$.
 
   $$
-  \cos(a + b) = \cos\bigl(a - (-b)\bigr) = \cos a \cos(-b) + \sin a \sin(-b) = \cos a \cos b - \sin a \sin b.
+  \begin{aligned}
+  \cos(a + b) &= \cos\bigl(a - (-b)\bigr) \\
+  &= \cos a \cos(-b) + \sin a \sin(-b) \\
+  &= \cos a \cos b - \sin a \sin b.
+  \end{aligned}
   $$
 
   > **2.b. Démarche.** On transforme le sinus en cosinus, on applique 1.b, puis on retransforme.
 
   $$
-  \sin(a + b) = \cos\left(\frac{\pi}{2} - a - b\right) = \cos\left(\left(\frac{\pi}{2} - a\right) - b\right) = \cos\left(\frac{\pi}{2} - a\right)\cos b + \sin\left(\frac{\pi}{2} - a\right)\sin b.
+  \begin{aligned}
+  \sin(a + b) &= \cos\left(\frac{\pi}{2} - a - b\right) \\
+  &= \cos\left(\left(\frac{\pi}{2} - a\right) - b\right) \\
+  &= \cos\left(\frac{\pi}{2} - a\right)\cos b + \sin\left(\frac{\pi}{2} - a\right)\sin b.
+  \end{aligned}
   $$
 
   Or $\cos\left(\dfrac{\pi}{2} - a\right) = \sin a$ et $\sin\left(\dfrac{\pi}{2} - a\right) = \cos a$, donc $\sin(a + b) = \sin a \cos b + \cos a \sin b$.
@@ -71,34 +103,54 @@ correction: |
 
   > **3.a. Démarche.** On applique les formules de $\cos(a - b)$ et de $\sin(a - b)$ avec des valeurs remarquables. Pour $\sin(a - b)$, on remplace $b$ par $-b$ dans 2.b.
 
-  $\sin(a - b) = \sin a \cos b - \cos a \sin b$. Avec $a = \dfrac{\pi}{3}$ et $b = \dfrac{\pi}{4}$ :
+  **Étape 1 : choisir les angles.** $\sin(a - b) = \sin a \cos b - \cos a \sin b$. Avec $a = \dfrac{\pi}{3}$ et $b = \dfrac{\pi}{4}$ :
 
   $$
-  \cos\frac{\pi}{12} = \frac{1}{2} \times \frac{\sqrt{2}}{2} + \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} = \frac{\sqrt{2} + \sqrt{6}}{4},
-  \qquad
-  \sin\frac{\pi}{12} = \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} - \frac{1}{2} \times \frac{\sqrt{2}}{2} = \frac{\sqrt{6} - \sqrt{2}}{4}.
+  \begin{aligned}
+  \cos\frac{\pi}{12} &= \frac{1}{2} \times \frac{\sqrt{2}}{2} + \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} \\
+  &= \frac{\sqrt{2} + \sqrt{6}}{4},
+  \end{aligned}
   $$
 
-  Vérification : $\left(\sqrt{6} + \sqrt{2}\right)^2 = 8 + 2\sqrt{12}$ et $\left(\sqrt{6} - \sqrt{2}\right)^2 = 8 - 2\sqrt{12}$, donc la somme des carrés vaut $\dfrac{16}{16} = 1$.
+  $$
+  \begin{aligned}
+  \sin\frac{\pi}{12} &= \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} - \frac{1}{2} \times \frac{\sqrt{2}}{2} \\
+  &= \frac{\sqrt{6} - \sqrt{2}}{4}.
+  \end{aligned}
+  $$
+
+  **Étape 2 : vérifier que $\cos^2 + \sin^2 = 1$.** Vérification : $\left(\sqrt{6} + \sqrt{2}\right)^2 = 8 + 2\sqrt{12}$ et $\left(\sqrt{6} - \sqrt{2}\right)^2 = 8 - 2\sqrt{12}$, donc la somme des carrés vaut $\dfrac{16}{16} = 1$.
 
   > **3.b. Démarche.** On développe $2\cos\left(x - \dfrac{\pi}{3}\right)$ avec la formule de 1.b.
 
   $$
-  2\cos\left(x - \frac{\pi}{3}\right) = 2\left(\cos x \times \frac{1}{2} + \sin x \times \frac{\sqrt{3}}{2}\right) = \cos x + \sqrt{3}\sin x.
+  \begin{aligned}
+  2\cos\left(x - \frac{\pi}{3}\right) &= 2\left(\cos x \times \frac{1}{2} + \sin x \times \frac{\sqrt{3}}{2}\right) \\
+  &= \cos x + \sqrt{3}\sin x.
+  \end{aligned}
   $$
 
   > **3.c. Démarche.** Grâce à 3.b, l’équation devient $\cos X = \dfrac{\sqrt{2}}{2}$ avec $X = x - \dfrac{\pi}{3}$ : on la résout avec les valeurs remarquables, puis on revient à $x$.
 
-  $\cos\left(x - \dfrac{\pi}{3}\right) = \dfrac{\sqrt{2}}{2}$ équivaut à $x - \dfrac{\pi}{3} = \dfrac{\pi}{4} + 2k\pi$ ou $x - \dfrac{\pi}{3} = -\dfrac{\pi}{4} + 2k\pi$, avec $k$ entier, soit $x = \dfrac{7\pi}{12} + 2k\pi$ ou $x = \dfrac{\pi}{12} + 2k\pi$.
+  **Étape 1 : résolution dans $\R$.** On sait que $\cos\dfrac{\pi}{4} = \dfrac{\sqrt{2}}{2}$. Donc $\cos\left(x - \dfrac{\pi}{3}\right) = \dfrac{\sqrt{2}}{2}$ équivaut à l’une des deux égalités suivantes, avec $k$ entier :
 
-  Dans $\interof{-\pi}{\pi}$, les solutions sont $\dfrac{\pi}{12}$ et $\dfrac{7\pi}{12}$.
+  - $x - \dfrac{\pi}{3} = \dfrac{\pi}{4} + 2k\pi$, c’est-à-dire $x = \dfrac{\pi}{3} + \dfrac{\pi}{4} + 2k\pi = \dfrac{7\pi}{12} + 2k\pi$ ;
+  - $x - \dfrac{\pi}{3} = -\dfrac{\pi}{4} + 2k\pi$, c’est-à-dire $x = \dfrac{\pi}{3} - \dfrac{\pi}{4} + 2k\pi = \dfrac{\pi}{12} + 2k\pi$.
 
-  Comme $\cos\left(x - \dfrac{\pi}{3}\right) \leq 1$, on a $\cos x + \sqrt{3}\sin x \leq 2$, avec égalité si et seulement si $x - \dfrac{\pi}{3} = 2k\pi$. La valeur maximale est $2$, atteinte dans $\interof{-\pi}{\pi}$ pour $x = \dfrac{\pi}{3}$ seulement.
+  **Étape 2 : solutions dans $\interof{-\pi}{\pi}$.** Seul $k = 0$ convient : les solutions sont $\dfrac{\pi}{12}$ et $\dfrac{7\pi}{12}$.
+
+  **Étape 3 : valeur maximale.** D’après 3.b, $\cos x + \sqrt{3}\sin x = 2\cos\left(x - \dfrac{\pi}{3}\right)$. Un cosinus est au plus égal à $1$, donc $\cos x + \sqrt{3}\sin x \leq 2$, avec égalité si et seulement si $x - \dfrac{\pi}{3} = 2k\pi$.
+
+  **Conclusion.** La valeur maximale est $2$. Dans $\interof{-\pi}{\pi}$, elle est atteinte seulement pour $x = \dfrac{\pi}{3}$.
 
   > **3.d. Démarche.** On remplace $\cos(2x)$ par $2\cos^2 x - 1$ ; on obtient un trinôme en $X = \cos x$, que l’on factorise.
 
   $$
-  \cos(2x) = \cos x \iff 2\cos^2 x - \cos x - 1 = 0 \iff (2\cos x + 1)(\cos x - 1) = 0.
+  \begin{aligned}
+  & \cos(2x) = \cos x \\
+  \iff\ & 2\cos^2 x - \cos x - 1 = 0 \\
+  \iff\ & (2\cos x + 1)(\cos x - 1) = 0.
+  \end{aligned}
   $$
 
   - $\cos x = 1$ donne $x = 0$ dans $\interfo{0}{2\pi}$.

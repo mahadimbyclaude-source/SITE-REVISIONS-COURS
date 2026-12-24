@@ -19,21 +19,56 @@ indices:
     Plus précis : $x^2 - 3x + 2 = (x - 1)(x - 2)$. Le signe de $f'$ est celui d’un trinôme de coefficient dominant positif.
 
 correction: |
-  **1.** La fonction $f$ est dérivable sur $\R$ et $f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2)$. Or $x^2 - 3x + 2$ a pour racines $1$ et $2$, donc $x^2 - 3x + 2 = (x - 1)(x - 2)$ et
+  > **1. Démarche.** On dérive, puis on factorise le trinôme obtenu. On commence par mettre $6$ en facteur, ce qui donne des coefficients plus simples.
+
+  **Étape 1 : dérivée.** $f$ est dérivable sur $\R$ et
 
   $$
-  f'(x) = 6(x - 1)(x - 2).
+  \begin{aligned}
+  f'(x) &= 2 \times 3x^2 - 9 \times 2x + 12 \\
+  &= 6x^2 - 18x + 12.
+  \end{aligned}
   $$
 
-  **2.** Le trinôme $f'$ a un coefficient dominant positif : il est positif à l'extérieur des racines $1$ et $2$ et négatif entre elles. On calcule $f(1) = 2 - 9 + 12 + 1 = 6$ et $f(2) = 16 - 36 + 24 + 1 = 5$.
+  **Étape 2 : factorisation.** $f'(x) = 6(x^2 - 3x + 2)$. On cherche deux nombres de somme $3$ et de produit $2$ : ce sont $1$ et $2$. Donc $x^2 - 3x + 2 = (x - 1)(x - 2)$.
+
+  **Conclusion.** $f'(x) = 6(x - 1)(x - 2)$.
+
+  > **2. Démarche.** On étudie le signe du trinôme $f'(x)$, puis on calcule $f$ en ses racines.
+
+  **Étape 1 : signe.** Le coefficient de $x^2$ est $6 > 0$ : $f'(x)$ est positif à l’extérieur de $1$ et $2$, négatif entre ces deux nombres.
+
+  **Étape 2 : valeurs.**
 
   $$
-  \begin{array}{c|ccccccc}
-  x & -\infty & & 1 & & 2 & & +\infty \\ \hline
-  f'(x) & & + & 0 & - & 0 & + & \\ \hline
-  f & & \nearrow & 6 & \searrow & 5 & \nearrow &
+  \begin{aligned}
+  f(1) &= 2 - 9 + 12 + 1 = 6 \\
+  f(2) &= 16 - 36 + 24 + 1 = 5
+  \end{aligned}
+  $$
+
+  **Étape 3 : tableau.**
+
+  $$
+  \begin{array}{|c|ccccccc|}
+  \hline
+  x & -\infty & & 1 & & 2 & & +\infty \\
+  \hline
+  f'(x) & & + & 0 & - & 0 & + & \\
+  \hline
+   & & & 6 & & & & \\
+  f & & \nearrow & & \searrow & & \nearrow & \\
+   & & & & & 5 & & \\
+  \hline
   \end{array}
   $$
 
-  **3.** La dérivée s'annule en changeant de signe en $1$ (de $+$ à $-$) et en $2$ (de $-$ à $+$). Donc $f$ admet un **maximum local** égal à $6$ atteint en $x = 1$, et un **minimum local** égal à $5$ atteint en $x = 2$.
+  > **3. Démarche.** Il y a un extremum local là où la dérivée s’annule **en changeant de signe**. De « $+$ » à « $-$ », c’est un maximum ; de « $-$ » à « $+$ », c’est un minimum.
+
+  - En $x = 1$, $f'$ passe de positif à négatif : $f$ admet un **maximum local** égal à $6$.
+  - En $x = 2$, $f'$ passe de négatif à positif : $f$ admet un **minimum local** égal à $5$.
+
+  *Remarque :* le mot « local » est important. Par exemple, $f(3) = 54 - 81 + 36 + 1 = 10$, qui est plus grand que $6$ : ce n’est pas le maximum sur $\R$ tout entier.
+
+  **À retenir.** Dans une réponse sur les extremums, on donne toujours trois informations : la nature (maximum ou minimum), la valeur et l’abscisse où elle est atteinte.
 ---

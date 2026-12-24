@@ -27,17 +27,32 @@ indices:
     Question 5 : applique l’inégalité de la question 3 à $x = \dfrac{1}{n}$, puis élève les deux membres, positifs, à la puissance $n$.
 
 correction: |
-  **1.** En $-\infty$, $\mathrm{e}^x$ tend vers $0$ et $-x - 1$ tend vers $+\infty$. Par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$.
+  > **1. Démarche.** On cherche la limite de chaque terme, sans oublier que $-x$ tend vers $+\infty$ quand $x$ tend vers $-\infty$.
 
-  **2.** En $+\infty$, on a une forme « $\infty - \infty$ ». Pour $x > 0$ :
+  $\mathrm{e}^x$ tend vers $0$ et $-x - 1$ tend vers $+\infty$.
+
+  **Conclusion.** Par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$.
+
+  > **2. Démarche.** Forme « $\infty - \infty$ ». L’exponentielle l’emporte sur $x$ : on factorise par $x$ pour faire apparaître $\dfrac{\mathrm{e}^x}{x}$.
+
+  **Étape 1 : factorisation.** Pour $x > 0$ :
 
   $$
   f(x) = x\left(\frac{\mathrm{e}^x}{x} - 1 - \frac{1}{x}\right).
   $$
 
-  Par croissances comparées, $\dfrac{\mathrm{e}^x}{x}$ tend vers $+\infty$, donc la parenthèse aussi. Par produit, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+  **Étape 2 : limites.** Par croissances comparées, $\dfrac{\mathrm{e}^x}{x}$ tend vers $+\infty$, et $\dfrac{1}{x}$ tend vers $0$ : la parenthèse tend vers $+\infty$.
 
-  **3.** $f$ est dérivable sur $\R$ et $f'(x) = \mathrm{e}^x - 1$. L’exponentielle est strictement croissante et $\mathrm{e}^0 = 1$, donc $f'(x) < 0$ pour $x < 0$, $f'(0) = 0$ et $f'(x) > 0$ pour $x > 0$. De plus, $f(0) = 1 - 0 - 1 = 0$.
+  **Conclusion.** Par produit, $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+
+  > **3. Démarche.** On dérive, on étudie le signe de $\mathrm{e}^x - 1$, puis on lit le minimum de $f$. L’inégalité demandée signifie simplement que $f$ est positive.
+
+  **Étape 1 : dérivée et signe.** $f$ est dérivable sur $\R$ et $f'(x) = \mathrm{e}^x - 1$. L’exponentielle est strictement croissante et $\mathrm{e}^0 = 1$. Donc :
+
+  - si $x < 0$, $\mathrm{e}^x < 1$ et $f'(x) < 0$ ;
+  - si $x > 0$, $\mathrm{e}^x > 1$ et $f'(x) > 0$.
+
+  **Étape 2 : tableau.** $f(0) = \mathrm{e}^0 - 0 - 1 = 0$.
 
   $$
   \begin{array}{|c|ccccc|}
@@ -53,17 +68,44 @@ correction: |
   \end{array}
   $$
 
-  La fonction $f$ admet un minimum égal à $0$ en $x = 0$. Donc, pour tout réel $x$, $f(x) \geq 0$, c’est-à-dire $\mathrm{e}^x \geq x + 1$.
+  **Étape 3 : inégalité.** Le minimum de $f$ sur $\R$ est $0$. Donc $f(x) \geq 0$ pour tout réel $x$, c’est-à-dire $\mathrm{e}^x - x - 1 \geq 0$.
 
-  **4.** Pour tout réel $x$, $f(x) - (-x - 1) = \mathrm{e}^x$, et $\lim\limits_{x \to -\infty} \mathrm{e}^x = 0$. La droite d’équation $y = -x - 1$ est donc asymptote à la courbe de $f$ en $-\infty$.
+  **Conclusion.** Pour tout réel $x$, $\mathrm{e}^x \geq x + 1$.
 
-  Comme $\mathrm{e}^x > 0$ pour tout réel $x$, la courbe de $f$ est toujours **au-dessus** de cette droite.
+  > **4. Démarche.** On simplifie la différence : elle est égale à $\mathrm{e}^x$, dont on connaît la limite et le signe.
 
-  **5.** Soit $n \geq 1$. D’après la question 3 avec $x = \dfrac{1}{n}$ :
+  **Étape 1 : différence.** Pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  f(x) - (-x - 1) &= \mathrm{e}^x - x - 1 + x + 1 \\
+  &= \mathrm{e}^x.
+  \end{aligned}
+  $$
+
+  **Étape 2 : limite.** $\lim\limits_{x \to -\infty} \mathrm{e}^x = 0$, donc la différence tend vers $0$.
+
+  **Étape 3 : position.** $\mathrm{e}^x > 0$ pour tout réel $x$.
+
+  **Conclusion.** La droite d’équation $y = -x - 1$ est asymptote à la courbe de $f$ en $-\infty$, et la courbe est toujours au-dessus de cette droite.
+
+  > **5. Démarche.** On choisit $x$ pour faire apparaître $1 + \dfrac{1}{n}$ : on prend $x = \dfrac{1}{n}$. Puis on élève à la puissance $n$.
+
+  **Étape 1 : on applique la question 3.** Soit $n \geq 1$. Avec $x = \dfrac{1}{n}$ :
 
   $$
   \mathrm{e}^{\frac{1}{n}} \geq 1 + \frac{1}{n} > 0.
   $$
 
-  La fonction $t \mapsto t^n$ est croissante sur $\interfo{0}{+\infty}$, donc on peut élever les deux membres à la puissance $n$ : $\left(\mathrm{e}^{\frac{1}{n}}\right)^n \geq \left(1 + \dfrac{1}{n}\right)^n$. Or $\left(\mathrm{e}^{\frac{1}{n}}\right)^n = \mathrm{e}^{\frac{n}{n}} = \mathrm{e}$, d’où $\left(1 + \dfrac{1}{n}\right)^n \leq \mathrm{e}$.
+  **Étape 2 : on élève à la puissance $n$.** Les deux membres sont positifs et la fonction $t \mapsto t^n$ est croissante sur $\interfo{0}{+\infty}$ :
+
+  $$
+  \left(\mathrm{e}^{\frac{1}{n}}\right)^n \geq \left(1 + \frac{1}{n}\right)^n.
+  $$
+
+  **Étape 3 : simplification.** $\left(\mathrm{e}^{\frac{1}{n}}\right)^n = \mathrm{e}^{\frac{1}{n} \times n} = \mathrm{e}^1 = \mathrm{e}$.
+
+  **Conclusion.** Pour tout entier $n \geq 1$, $\left(1 + \dfrac{1}{n}\right)^n \leq \mathrm{e}$.
+
+  **À retenir.** L’inégalité $\mathrm{e}^x \geq x + 1$ se démontre en étudiant la différence. Elle dit que la courbe de l’exponentielle est au-dessus de sa tangente en $0$, et elle sert très souvent.
 ---

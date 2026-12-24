@@ -23,24 +23,64 @@ indices:
 correction: |
   > **1. Démarche.** On énumère méthodiquement, par nombre d’éléments.
 
-  $\varnothing$ ; $\{a\}$, $\{b\}$, $\{c\}$ ; $\{a\,;\,b\}$, $\{a\,;\,c\}$, $\{b\,;\,c\}$ ; $\{a\,;\,b\,;\,c\}$. Il y en a $8 = 2^3$.
+  - Aucun élément : $\varnothing$ ($1$ partie).
+  - Un élément : $\{a\}$, $\{b\}$, $\{c\}$ ($3$ parties).
+  - Deux éléments : $\{a\,;\,b\}$, $\{a\,;\,c\}$, $\{b\,;\,c\}$ ($3$ parties).
+  - Trois éléments : $\{a\,;\,b\,;\,c\}$ ($1$ partie).
+
+  **Conclusion.** $E$ a $1 + 3 + 3 + 1 = 8$ parties. On retrouve $2^3 = 8$.
+
+  *Attention :* on n’oublie ni l’ensemble vide $\varnothing$, ni l’ensemble $E$ tout entier.
 
   > **2. Démarche.** Un éclairage est déterminé par l’ensemble des lampes allumées, c’est-à-dire par une partie de l’ensemble des $6$ lampes. On peut aussi le voir comme un $6$-uplet de « allumée / éteinte ».
 
-  $2^6 = 64$ éclairages.
+  Pour chaque lampe, il y a $2$ possibilités : allumée ou éteinte. Avec $6$ lampes, on a :
+
+  $$
+  2 \times 2 \times 2 \times 2 \times 2 \times 2 = 2^6 = 64.
+  $$
+
+  **Conclusion.** On peut obtenir $64$ éclairages, y compris la pièce dans le noir (aucune lampe allumée).
 
   > **3. Démarche.** Une pizza correspond à la partie formée de ses ingrédients. Pour « au moins deux », on retire les cas « zéro » et « un ».
 
-  1. $2^5 = 32$ pizzas.
-  2. Il y a $1$ pizza sans ingrédient et $5$ pizzas à un seul ingrédient, donc $32 - 1 - 5 = 26$ pizzas à au moins deux ingrédients.
+  **3.a.** Pour chacun des $5$ ingrédients, on décide de le mettre ou non : $2^5 = 32$. On peut composer $32$ pizzas.
+
+  **3.b.** On retire les pizzas qui ont moins de deux ingrédients :
+
+  - $1$ pizza sans aucun ingrédient ;
+  - $5$ pizzas à un seul ingrédient (une par ingrédient).
+
+  $32 - 1 - 5 = 26$. Il y a donc $26$ pizzas à au moins deux ingrédients.
 
   > **4. Démarche.** Une partie qui contient $a$ s’écrit $\{a\} \cup B$, où $B$ est une partie quelconque des $9$ autres éléments : il y a autant de telles parties que de parties d’un ensemble à $9$ éléments.
 
-  $2^9 = 512$ parties contiennent $a$, sur $2^{10} = 1\,024$ : c’est exactement la moitié. (L’autre moitié, celles qui ne contiennent pas $a$, sont aussi les parties des $9$ autres éléments.)
+  **Étape 1 : nombre de parties contenant $a$.** L’élément $a$ est imposé. Pour chacun des $9$ autres éléments, on a deux possibilités : $2^9 = 512$ parties.
+
+  **Étape 2 : proportion.** $F$ a $2^{10} = 1\,024$ parties en tout, et
+
+  $$
+  \frac{2^9}{2^{10}} = \frac{1}{2}.
+  $$
+
+  **Conclusion.** $512$ parties contiennent $a$ : c’est exactement la moitié des parties de $F$.
 
   > **5. Démarche.** On cherche le plus petit $n$ tel que $2^n > 1\,000\,000$, en calculant des puissances de $2$ (ou avec le logarithme).
 
-  $2^{19} = 524\,288 < 10^6 < 2^{20} = 1\,048\,576$. Donc $n = 20$. (Avec le logarithme : $n > \dfrac{6\ln 10}{\ln 2} \approx 19,9$.)
+  **Étape 1 : inéquation.** Un ensemble à $n$ éléments a $2^n$ parties : on cherche le plus petit $n$ tel que $2^n > 1\,000\,000$.
+
+  **Étape 2 : calcul de puissances.**
+
+  $$
+  \begin{aligned}
+  2^{19} &= 524\,288 < 1\,000\,000 \\
+  2^{20} &= 1\,048\,576 > 1\,000\,000
+  \end{aligned}
+  $$
+
+  **Conclusion.** Le plus petit entier est $n = 20$.
+
+  *Autre méthode :* avec le logarithme, $2^n > 10^6 \iff n > \dfrac{6\ln 10}{\ln 2} \approx 19{,}9$.
 
   **À retenir.** Une partie d’un ensemble à $n$ éléments se construit en décidant, pour chaque élément, s’il en fait partie ou non : $2^n$ parties. Ce nombre double à chaque élément ajouté.
 ---

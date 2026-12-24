@@ -51,12 +51,27 @@ indices:
 correction: |
   > **1. Démarche.** On dérive $x \mapsto C\mathrm{e}^{kx}$ avec la formule de la dérivée de $\mathrm{e}^{ax + b}$.
 
-  Si $f(x) = C\mathrm{e}^{kx}$, alors $f'(x) = C \times k\,\mathrm{e}^{kx} = k \times C\mathrm{e}^{kx} = kf(x)$.
+  Soit $f(x) = C\mathrm{e}^{kx}$. La dérivée de $x \mapsto \mathrm{e}^{kx}$ est $x \mapsto k\,\mathrm{e}^{kx}$, donc, pour tout réel $x$ :
+
+  $$
+  \begin{aligned}
+  f'(x) &= C \times k\,\mathrm{e}^{kx} \\
+  &= k \times C\mathrm{e}^{kx} \\
+  &= kf(x).
+  \end{aligned}
+  $$
+
+  **Conclusion.** Toutes les fonctions $x \mapsto C\mathrm{e}^{kx}$ vérifient $f' = kf$.
 
   > **2.a. Démarche.** On dérive le produit $g = f \times \bigl(x \mapsto \mathrm{e}^{-kx}\bigr)$, puis on remplace $f'(x)$ par $kf(x)$.
 
   $$
-  g'(x) = f'(x)\,\mathrm{e}^{-kx} + f(x) \times \left(-k\,\mathrm{e}^{-kx}\right) = \bigl(f'(x) - kf(x)\bigr)\mathrm{e}^{-kx} = 0 \times \mathrm{e}^{-kx} = 0.
+  \begin{aligned}
+  g'(x) &= f'(x)\,\mathrm{e}^{-kx} + f(x) \times \left(-k\,\mathrm{e}^{-kx}\right) \\
+  &= \bigl(f'(x) - kf(x)\bigr)\mathrm{e}^{-kx} \\
+  &= 0 \times \mathrm{e}^{-kx} \\
+  &= 0.
+  \end{aligned}
   $$
 
   > **2.b. Démarche.** $g$ a une dérivée nulle sur l’intervalle $\R$ : elle est constante, égale à $g(0)$. On isole ensuite $f(x)$ en multipliant par $\mathrm{e}^{kx}$.
@@ -79,15 +94,46 @@ correction: |
 
   > **5. Démarche.** On dérive $u = f + 3$ et on utilise la relation vérifiée par $f$ pour faire apparaître $u$.
 
-  $u' = f' = 2f + 6 = 2(f + 3) = 2u$. D’après la partie A avec $k = 2$, $u(x) = C\mathrm{e}^{2x}$ pour un réel $C$, donc $f(x) = C\mathrm{e}^{2x} - 3$.
+  **Étape 1 : changement de fonction.** On pose $u = f + 3$. Comme $3$ est une constante, $u' = f'$. Donc
 
-  Réciproquement, ces fonctions conviennent : $f'(x) = 2C\mathrm{e}^{2x}$ et $2f(x) + 6 = 2C\mathrm{e}^{2x} - 6 + 6 = 2C\mathrm{e}^{2x}$.
+  $$
+  \begin{aligned}
+  u' &= f' \\
+  &= 2f + 6 \\
+  &= 2(f + 3) \\
+  &= 2u.
+  \end{aligned}
+  $$
 
-  La condition $f(0) = 0$ donne $C - 3 = 0$, soit $C = 3$ : $f(x) = 3\mathrm{e}^{2x} - 3$.
+  **Étape 2 : partie A.** Avec $k = 2$, il existe un réel $C$ tel que $u(x) = C\mathrm{e}^{2x}$. Comme $f = u - 3$, on obtient $f(x) = C\mathrm{e}^{2x} - 3$.
+
+  **Étape 3 : réciproque.** Si $f(x) = C\mathrm{e}^{2x} - 3$, alors $f'(x) = 2C\mathrm{e}^{2x}$ et
+
+  $$
+  2f(x) + 6 = 2C\mathrm{e}^{2x} - 6 + 6 = 2C\mathrm{e}^{2x}.
+  $$
+
+  Les deux expressions sont égales : ces fonctions conviennent toutes.
+
+  **Étape 4 : condition $f(0) = 0$.** Elle s’écrit $C\mathrm{e}^0 - 3 = 0$, donc $C = 3$.
+
+  **Conclusion.** Les solutions sont les fonctions $x \mapsto C\mathrm{e}^{2x} - 3$, avec $C$ réel. Celle qui s’annule en $0$ est $f(x) = 3\mathrm{e}^{2x} - 3$.
 
   > **6. Démarche.** On montre que $u = \theta - 20$ vérifie $u' = -0{,}1\,u$, puis on applique la partie A avec $k = -0{,}1$.
 
-  $u'(t) = \theta'(t) = -0{,}1\,\bigl(\theta(t) - 20\bigr) = -0{,}1\,u(t)$. Donc $u(t) = u(0)\,\mathrm{e}^{-0{,}1t}$ avec $u(0) = 90 - 20 = 70$. Ainsi $\theta(t) = 20 + 70\,\mathrm{e}^{-0{,}1t}$.
+  **Étape 1 : changement de fonction.** On pose $u(t) = \theta(t) - 20$. Alors
+
+  $$
+  \begin{aligned}
+  u'(t) &= \theta'(t) \\
+  &= -0{,}1\,\bigl(\theta(t) - 20\bigr) \\
+  &= -0{,}1\,u(t).
+  \end{aligned}
+  $$
+
+  **Étape 2 : partie A.** Avec $k = -0{,}1$, $u(t) = u(0)\,\mathrm{e}^{-0{,}1t}$, où $u(0) = \theta(0) - 20 = 90 - 20 = 70$.
+
+  **Conclusion.** Comme $\theta(t) = u(t) + 20$, on obtient $\theta(t) = 20 + 70\,\mathrm{e}^{-0{,}1t}$.
 
   > **7. Démarche.** On dérive avec la formule de $\mathrm{e}^{ax + b}$ et on utilise $\mathrm{e}^{X} > 0$.
 
@@ -115,13 +161,28 @@ correction: |
 
   > **10. Démarche.** On montre que $g = f - p$ vérifie $g' = g$, puis on applique la partie A avec $k = 1$.
 
-  $g'(x) = f'(x) - p'(x) = \bigl(f(x) + x\bigr) - \bigl(p(x) + x\bigr) = f(x) - p(x) = g(x)$. Donc $g(x) = C\mathrm{e}^{x}$ et
+  **Étape 1 : $g = f - p$ vérifie $g' = g$.** On utilise $f'(x) = f(x) + x$ et $p'(x) = p(x) + x$ :
+
+  $$
+  \begin{aligned}
+  g'(x) &= f'(x) - p'(x) \\
+  &= \bigl(f(x) + x\bigr) - \bigl(p(x) + x\bigr) \\
+  &= f(x) - p(x) \\
+  &= g(x).
+  \end{aligned}
+  $$
+
+  **Étape 2 : partie A.** Avec $k = 1$, il existe un réel $C$ tel que $g(x) = C\mathrm{e}^{x}$. Comme $f = g + p$ :
 
   $$
   f(x) = C\mathrm{e}^{x} - x - 1, \quad C \in \R.
   $$
 
-  Réciproquement, $f'(x) = C\mathrm{e}^{x} - 1$ et $f(x) + x = C\mathrm{e}^{x} - 1$ : ces fonctions conviennent. La condition $f(0) = 0$ donne $C - 1 = 0$, d’où $f(x) = \mathrm{e}^{x} - x - 1$.
+  **Étape 3 : réciproque.** Pour une telle fonction, $f'(x) = C\mathrm{e}^{x} - 1$ et $f(x) + x = C\mathrm{e}^{x} - 1$ : elle convient.
+
+  **Étape 4 : condition $f(0) = 0$.** Elle s’écrit $C - 0 - 1 = 0$, donc $C = 1$.
+
+  **Conclusion.** Les solutions sont les fonctions $x \mapsto C\mathrm{e}^{x} - x - 1$, et celle qui s’annule en $0$ est $f(x) = \mathrm{e}^{x} - x - 1$.
 
   **À retenir.** Pour montrer qu’une fonction est constante, on montre que sa dérivée est **nulle sur un intervalle**. L’astuce « multiplier par $\mathrm{e}^{-kx}$ » ramène toute relation $f' = kf$ à $g' = 0$, et un changement de fonction bien choisi ($f + 3$, $\theta - 20$, $f - p$) ramène les autres relations à ce cas.
 ---

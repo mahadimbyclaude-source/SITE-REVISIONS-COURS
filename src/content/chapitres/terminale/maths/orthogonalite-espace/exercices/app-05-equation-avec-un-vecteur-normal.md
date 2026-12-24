@@ -23,24 +23,49 @@ indices:
 correction: |
   > **1. Démarche.** Les coefficients de $x$, $y$, $z$ sont les coordonnées du vecteur normal ; le point $A$ donne $d$.
 
-  $\mathcal{P}$ a une équation de la forme $x + 3y - 2z + d = 0$. Comme $A \in \mathcal{P}$ : $2 - 3 - 2 + d = 0$, donc $d = 3$. Une équation de $\mathcal{P}$ est $x + 3y - 2z + 3 = 0$.
+  **Étape 1 : forme de l’équation.** $\vec{n}(1\,;\,3\,;\,-2)$ est normal à $\mathcal{P}$, donc $\mathcal{P}$ a une équation de la forme $x + 3y - 2z + d = 0$.
+
+  **Étape 2 : calcul de $d$.** $A(2\,;\,-1\,;\,1)$ appartient à $\mathcal{P}$ :
+
+  $$
+  \begin{aligned}
+  2 + 3 \times (-1) - 2 \times 1 + d &= 0 \\
+  -3 + d &= 0 \\
+  d &= 3.
+  \end{aligned}
+  $$
+
+  **Conclusion.** Une équation de $\mathcal{P}$ est $x + 3y - 2z + 3 = 0$.
 
   > **2. Démarche.** On remplace les coordonnées dans l’équation.
 
-  - $B$ : $1 + 0 - 4 + 3 = 0$, donc $B \in \mathcal{P}$.
-  - $C$ : $1 + 3 - 2 + 3 = 5 \neq 0$, donc $C \notin \mathcal{P}$.
+  **Point $B$.** $1 + 3 \times 0 - 2 \times 2 + 3 = 1 - 4 + 3 = 0$, donc $B \in \mathcal{P}$.
+
+  **Point $C$.** $1 + 3 \times 1 - 2 \times 1 + 3 = 5 \neq 0$, donc $C \notin \mathcal{P}$.
 
   > **3. Démarche.** On lit les coefficients (le coefficient de $y$ est nul), puis on choisit des valeurs pour trouver des points.
 
-  Un vecteur normal est $\vec{n}'(4\,;\,0\,;\,-1)$. Avec $x = 0$, on obtient $z = 7$, et $y$ est quelconque : par exemple $(0\,;\,0\,;\,7)$ et $(0\,;\,5\,;\,7)$ sont dans $\mathcal{Q}$.
+  **Étape 1 : vecteur normal.** L’équation s’écrit $4x + 0y - z + 7 = 0$, donc $\vec{n}'(4\,;\,0\,;\,-1)$ est normal à $\mathcal{Q}$.
+
+  **Étape 2 : deux points.** On choisit $x = 0$ : l’équation devient $-z + 7 = 0$, donc $z = 7$. Le nombre $y$ n’apparaît pas dans l’équation : on peut le choisir librement.
+
+  **Conclusion.** Par exemple, les points $(0\,;\,0\,;\,7)$ et $(0\,;\,5\,;\,7)$ appartiennent à $\mathcal{Q}$.
 
   > **4. Démarche.** Un plan parallèle à $\mathcal{P}$ a le même vecteur normal : seule la constante change.
 
-  Le plan cherché a une équation $x + 3y - 2z + d' = 0$ ; il passe par $O$, donc $d' = 0$. Équation : $x + 3y - 2z = 0$.
+  **Étape 1 : forme de l’équation.** Le plan cherché est parallèle à $\mathcal{P}$, donc $\vec{n}(1\,;\,3\,;\,-2)$ lui est aussi normal : son équation est de la forme $x + 3y - 2z + d' = 0$.
+
+  **Étape 2 : calcul de $d'$.** Il passe par $O(0\,;\,0\,;\,0)$ : $0 + 0 - 0 + d' = 0$, donc $d' = 0$.
+
+  **Conclusion.** Une équation de ce plan est $x + 3y - 2z = 0$.
 
   > **5. Démarche.** Le vecteur directeur de la droite est orthogonal au plan : c’est un vecteur normal.
 
-  Le plan a pour vecteur normal $\vec{u}(2\,;\,0\,;\,-1)$, donc une équation $2x - z + d = 0$. Avec $M$ : $2 - 1 + d = 0$, soit $d = -1$. Équation : $2x - z - 1 = 0$.
+  **Étape 1 : forme de l’équation.** Le plan est orthogonal à $d$, donc le vecteur directeur $\vec{u}(2\,;\,0\,;\,-1)$ de $d$ lui est normal : son équation est de la forme $2x - z + d = 0$.
+
+  **Étape 2 : calcul de la constante.** Il passe par $M(1\,;\,1\,;\,1)$ : $2 - 1 + d = 0$, donc $d = -1$.
+
+  **Conclusion.** Une équation de ce plan est $2x - z - 1 = 0$.
 
   **À retenir.** Dans un repère orthonormé, l’équation $ax + by + cz + d = 0$ se lit directement : $(a\,;\,b\,;\,c)$ est un vecteur normal. On trouve $d$ avec un point du plan. Plans parallèles : même vecteur normal ; plan orthogonal à une droite : son vecteur directeur est normal.
 ---

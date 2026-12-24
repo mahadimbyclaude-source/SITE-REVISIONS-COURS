@@ -25,47 +25,59 @@ indices:
 correction: |
   > **1. Démarche.** Le coefficient ligne $i$, colonne $j$ est la probabilité de passer de l’état $i$ à l’état $j$ en une étape.
 
-  Le coefficient ligne $3$ ($R$), colonne $1$ ($S$) signifie : un jour de pluie est suivi d’un jour ensoleillé avec la probabilité $0,25$. Le coefficient ligne $1$, colonne $3$ est nul : il ne pleut jamais le lendemain d’un jour ensoleillé (dans ce modèle).
+  **Ligne $3$, colonne $1$.** La ligne $3$ correspond à $R$ et la colonne $1$ à $S$ : un jour de pluie est suivi d’un jour ensoleillé avec la probabilité $0{,}25$.
+
+  **Pluie après un jour ensoleillé.** C’est la ligne $1$ et la colonne $3$ : ce coefficient est $0$.
+
+  **Conclusion.** Dans ce modèle, il ne peut pas pleuvoir le lendemain d’un jour ensoleillé.
 
   > **2. Démarche.** $\pi_0 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$, puis deux multiplications à droite par $P$.
 
-  $\pi_1 = \pi_0P$ est la troisième ligne de $P$ : $\pi_1 = \begin{pmatrix} 0,25 & 0,25 & 0,5 \end{pmatrix}$. Puis
+  **Étape 1 : $\pi_1$.** Il pleut au jour $0$ : $\pi_0 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$. Le produit $\pi_0P$ est la troisième ligne de $P$ :
 
   $$
-  \pi_2 = \pi_1P = \begin{pmatrix} 0,125 + 0,0625 + 0,125 & 0,125 + 0,125 + 0,125 & 0 + 0,0625 + 0,25 \end{pmatrix} = \begin{pmatrix} 0,3125 & 0,375 & 0,3125 \end{pmatrix}.
+  \pi_1 = \begin{pmatrix} 0{,}25 & 0{,}25 & 0{,}5 \end{pmatrix}.
   $$
 
-  Au jour $2$, il pleut avec la probabilité $0,3125$.
+  **Étape 2 : $\pi_2 = \pi_1P$.**
+
+  - $S$ : $0{,}25 \times 0{,}5 + 0{,}25 \times 0{,}25 + 0{,}5 \times 0{,}25 = 0{,}3125$ ;
+  - $N$ : $0{,}25 \times 0{,}5 + 0{,}25 \times 0{,}5 + 0{,}5 \times 0{,}25 = 0{,}375$ ;
+  - $R$ : $0{,}25 \times 0 + 0{,}25 \times 0{,}25 + 0{,}5 \times 0{,}5 = 0{,}3125$.
+
+  **Conclusion.** $\pi_2 = \begin{pmatrix} 0{,}3125 & 0{,}375 & 0{,}3125 \end{pmatrix}$ : au jour $2$, il pleut avec la probabilité $0{,}3125$.
 
   > **3. Démarche.** On écrit les équations de $\pi P = \pi$, on exprime tout en fonction de $z$, puis on utilise la somme.
 
-  $\pi P = \pi$ équivaut à
+  **Étape 1 : équations.** $\pi P = \pi$ équivaut à :
 
   $$
-  \begin{cases} 0,5x + 0,25y + 0,25z = x \\ 0,5x + 0,5y + 0,25z = y \\ 0,25y + 0,5z = z \end{cases}
+  \begin{cases} 0{,}5x + 0{,}25y + 0{,}25z = x \\ 0{,}5x + 0{,}5y + 0{,}25z = y \\ 0{,}25y + 0{,}5z = z \end{cases}
   $$
 
-  La troisième équation donne $0,25y = 0,5z$, soit $y = 2z$. La première donne $0,5x = 0,25y + 0,25z = 0,75z$, soit $x = 1,5z$. La deuxième est alors vérifiée : $0,75z + z + 0,25z = 2z = y$.
+  **Étape 2 : tout exprimer en fonction de $z$.**
 
-  On ajoute la condition de somme $x + y + z = 1$ :
+  - La troisième équation donne $0{,}25y = 0{,}5z$, donc $y = 2z$.
+  - La première donne $0{,}5x = 0{,}25y + 0{,}25z = 0{,}75z$, donc $x = 1{,}5z$.
+  - La deuxième est alors vérifiée : $0{,}75z + z + 0{,}25z = 2z = y$.
 
-  $$
-  \begin{cases} x = 1{,}5z \\ y = 2z \\ x + y + z = 1 \end{cases}
-  \iff
-  \begin{cases} x = 1{,}5z \\ y = 2z \\ 4{,}5z = 1 \end{cases}
-  \iff
-  \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{4}{9} \\[4pt] z = \dfrac{2}{9} \end{cases}
-  $$
+  **Étape 3 : condition de somme.**
 
   $$
-  \pi = \begin{pmatrix} \frac{1}{3} & \frac{4}{9} & \frac{2}{9} \end{pmatrix}.
+  \begin{aligned}
+  & \begin{cases} x = 1{,}5z \\ y = 2z \\ x + y + z = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = 1{,}5z \\ y = 2z \\ 4{,}5z = 1 \end{cases} \\[6pt]
+  \iff\ & \begin{cases} x = \dfrac{1}{3} \\[4pt] y = \dfrac{4}{9} \\[4pt] z = \dfrac{2}{9} \end{cases}
+  \end{aligned}
   $$
+
+  **Conclusion.** La distribution invariante est $\pi = \begin{pmatrix} \frac{1}{3} & \frac{4}{9} & \frac{2}{9} \end{pmatrix}$.
 
   > **4. Démarche.** La distribution invariante décrit le comportement à long terme.
 
-  À long terme, la probabilité qu’un jour soit pluvieux est proche de $\dfrac{2}{9} \approx 0,22$ : on peut s’attendre à environ $22$ % de jours de pluie, $33$ % de jours ensoleillés et $44$ % de jours nuageux.
+  $\pi_n$ converge vers $\pi$ : après un grand nombre de jours, la probabilité qu’un jour soit pluvieux est proche de $z = \dfrac{2}{9} \approx 0{,}22$.
 
-  Conclusion : $\pi_2 = \begin{pmatrix} 0,3125 & 0,375 & 0,3125 \end{pmatrix}$ et la distribution invariante est $\begin{pmatrix} \frac{1}{3} & \frac{4}{9} & \frac{2}{9} \end{pmatrix}$.
+  **Conclusion.** Sur une longue période, on peut attendre environ $22$ % de jours de pluie, $33$ % de jours ensoleillés et $44$ % de jours nuageux.
 
   **À retenir.** Pour une chaîne à trois états, le système $\pi P = \pi$ a une équation redondante : on exprime deux inconnues en fonction de la troisième, puis on conclut avec la condition de somme $1$.
 ---

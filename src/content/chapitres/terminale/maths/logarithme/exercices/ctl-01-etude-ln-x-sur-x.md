@@ -32,19 +32,35 @@ indices:
 correction: |
   > **1. Démarche.** On cherche la limite de chaque morceau, et on vérifie s’il y a une forme indéterminée. Une limite infinie en un réel donne une asymptote verticale ; une limite finie en l’infini, une asymptote horizontale.
 
-  En $0$ : $\ln x \to -\infty$ et $\dfrac{1}{x} \to +\infty$, donc par produit $\lim\limits_{x \to 0^+} f(x) = -\infty$. La droite d’équation $x = 0$ est asymptote verticale à $\mathcal{C}$.
+  **En $0$.** On écrit $f(x) = \ln x \times \dfrac{1}{x}$. Quand $x$ tend vers $0^+$, $\ln x$ tend vers $-\infty$ et $\dfrac{1}{x}$ tend vers $+\infty$. Par produit, $\lim\limits_{x \to 0^+} f(x) = -\infty$.
 
-  En $+\infty$ : par croissances comparées, $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$. La droite d’équation $y = 0$ est asymptote horizontale à $\mathcal{C}$ en $+\infty$.
+  **En $+\infty$.** Par croissances comparées, $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$.
+
+  **Conclusion.** La droite d’équation $x = 0$ est asymptote verticale à $\mathcal{C}$, et la droite d’équation $y = 0$ est asymptote horizontale à $\mathcal{C}$ en $+\infty$.
 
   > **2. Démarche.** On dérive le quotient, puis on étudie le signe : le dénominateur $x^2$ est positif, donc tout dépend du numérateur $1 - \ln x$, que l’on compare à $0$ grâce à la croissance de $\ln$.
 
-  Avec $u(x) = \ln x$ et $v(x) = x$ :
+  **Étape 1 : dérivée.** Avec $u(x) = \ln x$, $u'(x) = \dfrac{1}{x}$, $v(x) = x$ et $v'(x) = 1$ :
 
   $$
-  f'(x) = \frac{\frac{1}{x} \times x - \ln x \times 1}{x^2} = \frac{1 - \ln x}{x^2}.
+  \begin{aligned}
+  f'(x) &= \frac{\frac{1}{x} \times x - \ln x \times 1}{x^2} \\
+  &= \frac{1 - \ln x}{x^2}.
+  \end{aligned}
   $$
 
-  Comme $x^2 > 0$, $f'(x)$ a le signe de $1 - \ln x$, et $1 - \ln x > 0 \iff \ln x < 1 \iff x < \mathrm{e}$. De plus $f(\mathrm{e}) = \dfrac{\ln \mathrm{e}}{\mathrm{e}} = \dfrac{1}{\mathrm{e}}$.
+  **Étape 2 : signe.** $x^2 > 0$, donc $f'(x)$ a le signe de $1 - \ln x$ :
+
+  $$
+  \begin{aligned}
+  1 - \ln x > 0 &\iff \ln x < 1 \\
+  &\iff x < \mathrm{e}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : maximum.** $f(\mathrm{e}) = \dfrac{\ln \mathrm{e}}{\mathrm{e}} = \dfrac{1}{\mathrm{e}}$.
+
+  **Conclusion.**
 
   $$
   \begin{array}{|c|ccccc|}
@@ -62,43 +78,85 @@ correction: |
 
   > **3. Démarche.** Un quotient est nul quand son numérateur est nul. Pour la tangente, on calcule $f(1)$ et $f'(1)$ et on applique $y = f'(a)(x - a) + f(a)$.
 
-  $f(x) = 0 \iff \ln x = 0 \iff x = 1$. La courbe coupe l’axe des abscisses au seul point d’abscisse $1$.
+  **Étape 1 : équation.** Le dénominateur $x$ n’est pas nul :
 
-  $f(1) = 0$ et $f'(1) = \dfrac{1 - 0}{1} = 1$ : la tangente a pour équation $y = x - 1$.
+  $$
+  \begin{aligned}
+  f(x) = 0 &\iff \ln x = 0 \\
+  &\iff x = 1.
+  \end{aligned}
+  $$
+
+  **Étape 2 : tangente.** $f(1) = 0$ et $f'(1) = \dfrac{1 - \ln 1}{1^2} = 1$, donc $y = 1 \times (x - 1) + 0$.
+
+  **Conclusion.** L’équation $f(x) = 0$ a pour unique solution $1$. La tangente à $\mathcal{C}$ au point d’abscisse $1$ a pour équation $y = x - 1$.
 
   > **4. Démarche.** On dérive $f'$ en l’écrivant comme un quotient, on simplifie par $x$, puis on étudie le signe de $f''$ : un point d’inflexion correspond à un changement de signe de $f''$.
 
-  Avec $u(x) = 1 - \ln x$, $u'(x) = -\dfrac{1}{x}$, $v(x) = x^2$ et $v'(x) = 2x$ :
+  **Étape 1 : dérivée seconde.** Avec $u(x) = 1 - \ln x$, $u'(x) = -\dfrac{1}{x}$, $v(x) = x^2$ et $v'(x) = 2x$ :
 
   $$
-  f''(x) = \frac{-\frac{1}{x} \times x^2 - (1 - \ln x) \times 2x}{x^4} = \frac{-x - 2x + 2x\ln x}{x^4} = \frac{2\ln x - 3}{x^3}.
+  \begin{aligned}
+  f''(x) &= \frac{-\frac{1}{x} \times x^2 - (1 - \ln x) \times 2x}{x^4} \\
+  &= \frac{-x - 2x + 2x\ln x}{x^4} \\
+  &= \frac{x(2\ln x - 3)}{x^4} \\
+  &= \frac{2\ln x - 3}{x^3}.
+  \end{aligned}
   $$
 
-  Comme $x^3 > 0$, $f''(x)$ a le signe de $2\ln x - 3$, qui est négatif pour $\ln x < \dfrac{3}{2}$, c’est-à-dire $x < \mathrm{e}^{\frac{3}{2}}$, et positif ensuite. La fonction $f$ est concave sur $\interof{0}{\mathrm{e}^{\frac{3}{2}}}$ et convexe sur $\interfo{\mathrm{e}^{\frac{3}{2}}}{+\infty}$.
+  **Étape 2 : signe.** $x^3 > 0$, donc $f''(x)$ a le signe de $2\ln x - 3$ :
 
-  $f''$ s’annule en changeant de signe en un seul point : la courbe a un unique point d’inflexion, d’abscisse $\mathrm{e}^{\frac{3}{2}}$ et d’ordonnée $f\left(\mathrm{e}^{\frac{3}{2}}\right) = \dfrac{\frac{3}{2}}{\mathrm{e}^{\frac{3}{2}}} = \dfrac{3}{2}\mathrm{e}^{-\frac{3}{2}}$.
+  $$
+  \begin{aligned}
+  2\ln x - 3 > 0 &\iff \ln x > \frac{3}{2} \\
+  &\iff x > \mathrm{e}^{\frac{3}{2}}.
+  \end{aligned}
+  $$
+
+  $f$ est concave sur $\interof{0}{\mathrm{e}^{\frac{3}{2}}}$ et convexe sur $\interfo{\mathrm{e}^{\frac{3}{2}}}{+\infty}$.
+
+  **Étape 3 : ordonnée du point.**
+
+  $$
+  f\left(\mathrm{e}^{\frac{3}{2}}\right) = \frac{\ln\left(\mathrm{e}^{\frac{3}{2}}\right)}{\mathrm{e}^{\frac{3}{2}}} = \frac{3}{2}\mathrm{e}^{-\frac{3}{2}}.
+  $$
+
+  **Conclusion.** $f''$ s’annule en changeant de signe une seule fois : $\mathcal{C}$ a un unique point d’inflexion, de coordonnées $\left(\mathrm{e}^{\frac{3}{2}}\,;\,\dfrac{3}{2}\mathrm{e}^{-\frac{3}{2}}\right)$.
 
   > **5. Démarche.** On lit le tableau de variations intervalle par intervalle. Sur chaque intervalle où $f$ est continue et strictement monotone, le corollaire du théorème des valeurs intermédiaires dit si $m$ est atteint, et une seule fois. On additionne ensuite les solutions.
 
-  - Sur $\interof{0}{\mathrm{e}}$, $f$ est continue, strictement croissante, et prend toutes les valeurs de $\interof{-\infty}{\frac{1}{\mathrm{e}}}$ : l’équation $f(x) = m$ y a une unique solution si $m \leq \dfrac{1}{\mathrm{e}}$, aucune sinon.
-  - Sur $\interoo{\mathrm{e}}{+\infty}$, $f$ est continue, strictement décroissante, et prend toutes les valeurs de $\interoo{0}{\frac{1}{\mathrm{e}}}$ : une unique solution si $0 < m < \dfrac{1}{\mathrm{e}}$, aucune sinon.
+  **Étape 1 : sur $\interof{0}{\mathrm{e}}$.** $f$ est continue et strictement croissante, de $-\infty$ à $\dfrac{1}{\mathrm{e}}$. L’équation $f(x) = m$ a une unique solution si $m \leq \dfrac{1}{\mathrm{e}}$, et aucune sinon.
 
-  En regroupant :
+  **Étape 2 : sur $\interoo{\mathrm{e}}{+\infty}$.** $f$ est continue et strictement décroissante, de $\dfrac{1}{\mathrm{e}}$ (exclu) à $0$ (exclu). L’équation a une unique solution si $0 < m < \dfrac{1}{\mathrm{e}}$, et aucune sinon.
 
-  - si $m \leq 0$ : une solution (dans $\interof{0}{1}$) ;
-  - si $0 < m < \dfrac{1}{\mathrm{e}}$ : deux solutions ;
-  - si $m = \dfrac{1}{\mathrm{e}}$ : une solution, $x = \mathrm{e}$ ;
-  - si $m > \dfrac{1}{\mathrm{e}}$ : aucune solution.
+  **Conclusion.** On additionne les solutions des deux intervalles :
+
+  | Valeur de $m$ | Nombre de solutions |
+  | --- | --- |
+  | $m \leq 0$ | $1$ (dans $\interof{0}{1}$) |
+  | $0 < m < \dfrac{1}{\mathrm{e}}$ | $2$ |
+  | $m = \dfrac{1}{\mathrm{e}}$ | $1$ (c’est $x = \mathrm{e}$) |
+  | $m > \dfrac{1}{\mathrm{e}}$ | $0$ |
 
   > **6.a. Démarche.** On compare deux images en utilisant le sens de variation : sur un intervalle où $f$ est strictement décroissante, l’ordre des images est l’inverse de l’ordre des antécédents.
 
-  On a $\mathrm{e} < \pi$, et ces deux nombres appartiennent à $\interfo{\mathrm{e}}{+\infty}$, où $f$ est strictement décroissante. Donc $f(\pi) < f(\mathrm{e})$.
+  **Étape 1 : intervalle.** $\mathrm{e} \approx 2{,}72$ et $\pi \approx 3{,}14$, donc $\mathrm{e} < \pi$. Ces deux nombres sont dans $\interfo{\mathrm{e}}{+\infty}$.
+
+  **Étape 2 : sens de variation.** $f$ est strictement décroissante sur cet intervalle, donc elle change l’ordre.
+
+  **Conclusion.** $f(\pi) < f(\mathrm{e})$.
 
   > **6.b. Démarche.** On écrit l’inégalité de la question précédente, on fait disparaître les dénominateurs, puis on reconnaît des logarithmes de puissances. La croissance de $\ln$ permet de conclure.
 
-  $f(\pi) < f(\mathrm{e})$ s’écrit $\dfrac{\ln \pi}{\pi} < \dfrac{1}{\mathrm{e}}$. En multipliant par $\mathrm{e}\pi > 0$ : $\mathrm{e}\ln \pi < \pi$, c’est-à-dire $\ln\left(\pi^{\mathrm{e}}\right) < \pi = \ln\left(\mathrm{e}^\pi\right)$.
+  **Étape 1 : écrire l’inégalité.** $f(\pi) = \dfrac{\ln \pi}{\pi}$ et $f(\mathrm{e}) = \dfrac{1}{\mathrm{e}}$, donc $\dfrac{\ln \pi}{\pi} < \dfrac{1}{\mathrm{e}}$.
 
-  La fonction $\ln$ étant strictement croissante, on conclut que $\pi^{\mathrm{e}} < \mathrm{e}^\pi$. (Avec la calculatrice : $\pi^{\mathrm{e}} \approx 22,46$ et $\mathrm{e}^\pi \approx 23,14$.)
+  **Étape 2 : supprimer les dénominateurs.** On multiplie par $\mathrm{e}\pi > 0$ : $\mathrm{e}\ln \pi < \pi$.
+
+  **Étape 3 : reconnaître des logarithmes.** $\mathrm{e}\ln \pi = \ln\left(\pi^{\mathrm{e}}\right)$ et $\pi = \ln\left(\mathrm{e}^\pi\right)$. Donc $\ln\left(\pi^{\mathrm{e}}\right) < \ln\left(\mathrm{e}^\pi\right)$.
+
+  **Conclusion.** $\ln$ est strictement croissante, donc $\pi^{\mathrm{e}} < \mathrm{e}^\pi$.
+
+  *Vérification :* à la calculatrice, $\pi^{\mathrm{e}} \approx 22{,}46$ et $\mathrm{e}^\pi \approx 23{,}14$.
 
   **À retenir.** Pour compter les solutions de $f(x) = m$, on applique le corollaire du théorème des valeurs intermédiaires sur chaque intervalle du tableau de variations, puis on regroupe selon $m$. Pour comparer deux puissances comme $a^b$ et $b^a$, on passe au logarithme : on compare alors $\dfrac{\ln a}{a}$ et $\dfrac{\ln b}{b}$.
 ---

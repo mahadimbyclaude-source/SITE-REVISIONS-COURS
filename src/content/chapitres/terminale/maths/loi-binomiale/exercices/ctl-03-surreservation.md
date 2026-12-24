@@ -37,21 +37,49 @@ indices:
 correction: |
   > **1. Démarche.** On identifie le schéma de Bernoulli.
 
-  Chaque passager ayant réservé se présente avec la probabilité $0,92$, indépendamment des autres ; $X_n$ compte les passagers présents parmi les $n$ : $X_n$ suit $\mathcal{B}(n\,;\,0,92)$.
+  **Étape 1 : épreuve.** On considère un passager ayant réservé. Le succès est « il se présente à l’embarquement », de probabilité $0{,}92$.
+
+  **Étape 2 : répétition.** Les $n$ passagers se comportent de façon identique et indépendante, et $X_n$ compte les succès.
+
+  **Conclusion.** $X_n$ suit la loi $\mathcal{B}(n\,;\,0{,}92)$.
 
   > **2. Démarche.** Espérance $np$, puis probabilité que les $150$ passagers se présentent tous.
 
-  1. $E(X_{150}) = 150 \times 0,92 = 138$ : en moyenne, $12$ places restent vides.
-  2. $P(X_{150} = 150) = 0,92^{150} \approx 3,7 \times 10^{-6}$ : l’avion n’est presque jamais plein sans surréservation.
+  **2.a.** $E(X_{150}) = 150 \times 0{,}92 = 138$. En moyenne, $138$ passagers se présentent : il reste $150 - 138 = 12$ places vides.
+
+  **2.b.** L’avion est plein si les $150$ passagers se présentent tous :
+
+  $$
+  P(X_{150} = 150) = 0{,}92^{150} \approx 3{,}7 \times 10^{-6}.
+  $$
+
+  **Conclusion.** Sans surréservation, l’avion n’est presque jamais plein : cette probabilité est inférieure à $0{,}00001$.
 
   > **3. Démarche.** Un passager est refusé lorsque plus de $150$ passagers se présentent : c’est l’événement $\{X_{160} \geq 151\}$, contraire de $\{X_{160} \leq 150\}$.
 
-  1. $E(X_{160}) = 160 \times 0,92 = 147,2$.
-  2. $P(X_{160} \geq 151) = 1 - P(X_{160} \leq 150) \approx 1 - 0,8316 = 0,1684$. Même si, en moyenne, il y a moins de passagers que de places, le risque de devoir refuser quelqu’un est élevé : environ un vol sur six.
+  **3.a.** $E(X_{160}) = 160 \times 0{,}92 = 147{,}2$.
 
-  > **4. Démarche.** $q_n$ augmente avec $n$ : on cherche le plus grand $n$ du tableau vérifiant $q_n \leq 0,05$.
+  **3.b.** Un passager est refusé dès que plus de $150$ passagers se présentent : c’est l’événement $\{X_{160} \geq 151\}$, contraire de $\{X_{160} \leq 150\}$.
 
-  $q_{157} \approx 0,0285 \leq 0,05$ et $q_{158} \approx 0,0575 > 0,05$ : la compagnie peut vendre au maximum $157$ billets. Alors $E(X_{157}) = 157 \times 0,92 = 144,44$, soit environ $150 - 144,44 \approx 5,6$ places vides en moyenne, au lieu de $12$ sans surréservation.
+  $$
+  \begin{aligned}
+  P(X_{160} \geq 151) &= 1 - P(X_{160} \leq 150) \approx 1 - 0{,}8316 \\
+  &= 0{,}1684.
+  \end{aligned}
+  $$
+
+  **Conclusion.** En moyenne, il y a moins de passagers que de places. Pourtant, sur environ un vol sur six, il faut refuser quelqu’un : la moyenne ne suffit pas pour évaluer le risque.
+
+  > **4. Démarche.** $q_n$ augmente avec $n$ : on cherche le plus grand $n$ du tableau vérifiant $q_n \leq 0{,}05$.
+
+  **Étape 1 : lecture du tableau.** Plus on vend de billets, plus le risque $q_n$ augmente. On cherche le plus grand $n$ tel que $q_n \leq 0{,}05$ :
+
+  - $q_{157} \approx 0{,}0285 \leq 0{,}05$ : c’est acceptable ;
+  - $q_{158} \approx 0{,}0575 > 0{,}05$ : c’est trop.
+
+  **Étape 2 : places vides.** $E(X_{157}) = 157 \times 0{,}92 = 144{,}44$, et $150 - 144{,}44 \approx 5{,}6$.
+
+  **Conclusion.** La compagnie peut vendre au maximum $157$ billets. Il reste alors en moyenne un peu moins de $6$ places vides, au lieu de $12$ sans surréservation.
 
   > **5. Démarche.** On additionne les probabilités $P(X_n = k)$ pour $k$ allant de $151$ à $n$.
 

@@ -53,14 +53,28 @@ correction: |
   Pour $\lambda$ fixé, $x \mapsto \big(f(x) + \lambda g(x)\big)^2$ est continue et positive, donc $P(\lambda) \geq 0$. En développant :
 
   $$
-  P(\lambda) = \int_a^b \left(f(x)^2 + 2\lambda\,f(x)\,g(x) + \lambda^2\,g(x)^2\right)\mathrm{d}x = A + 2\lambda C + \lambda^2 B,
+  \begin{aligned}
+  P(\lambda) &= \int_a^b \left(f(x)^2 + 2\lambda\,f(x)\,g(x) + \lambda^2\,g(x)^2\right)\mathrm{d}x \\
+  &= A + 2\lambda C + \lambda^2 B,
+  \end{aligned}
   $$
 
   par linéarité de l’intégrale ($\lambda$ est une constante).
 
   > **3. Démarche.** $P$ est un trinôme du second degré en $\lambda$, positif sur $\R$ : il ne peut pas avoir deux racines distinctes.
 
-  Si $B > 0$, $P$ est un trinôme du second degré, de discriminant $\Delta = (2C)^2 - 4AB = 4\left(C^2 - AB\right)$. Si l’on avait $\Delta > 0$, $P$ aurait deux racines distinctes et serait strictement négatif entre elles, du signe contraire de $B$ : c’est impossible car $P(\lambda) \geq 0$ pour tout $\lambda$. Donc $\Delta \leq 0$, c’est-à-dire $C^2 \leq AB$.
+  **Étape 1 : discriminant.** Comme $B > 0$, $P$ est un trinôme du second degré en $\lambda$, de discriminant
+
+  $$
+  \begin{aligned}
+  \Delta &= (2C)^2 - 4AB \\
+  &= 4\left(C^2 - AB\right).
+  \end{aligned}
+  $$
+
+  **Étape 2 : $\Delta$ ne peut pas être strictement positif.** Si l’on avait $\Delta > 0$, $P$ aurait deux racines distinctes. Entre elles, il serait du signe contraire de $B$, donc strictement négatif. C’est impossible, car $P(\lambda) \geq 0$ pour tout réel $\lambda$. Donc $\Delta \leq 0$.
+
+  **Conclusion.** On obtient $4\left(C^2 - AB\right) \leq 0$, c’est-à-dire $C^2 \leq AB$.
 
   > **4. Démarche.** Une fonction affine positive sur tout $\R$ est constante : son coefficient directeur est nul.
 
@@ -70,25 +84,55 @@ correction: |
 
   > **5. Démarche.** On applique l’inégalité avec $g = 1$, puis on divise par $(b - a)^2$.
 
-  Avec $g(x) = 1$ : $B = b - a$, $C = \displaystyle\int_a^b f(x)\,\mathrm{d}x$, et l’inégalité donne $\left(\displaystyle\int_a^b f(x)\,\mathrm{d}x\right)^2 \leq (b - a)\displaystyle\int_a^b f(x)^2\,\mathrm{d}x$. En divisant par $(b - a)^2 > 0$ :
+  **Étape 1 : choisir $g(x) = 1$.** Avec $g(x) = 1$ : $B = b - a$, $C = \displaystyle\int_a^b f(x)\,\mathrm{d}x$, et l’inégalité donne $\left(\displaystyle\int_a^b f(x)\,\mathrm{d}x\right)^2 \leq (b - a)\displaystyle\int_a^b f(x)^2\,\mathrm{d}x$. En divisant par $(b - a)^2 > 0$ :
 
   $$
   \left(\frac{1}{b - a}\int_a^b f(x)\,\mathrm{d}x\right)^2 \leq \frac{1}{b - a}\int_a^b f(x)^2\,\mathrm{d}x.
   $$
 
-  Le carré de la moyenne est inférieur ou égal à la moyenne des carrés. C’est l’analogue, pour les fonctions, du fait qu’une variance est positive.
+  **Étape 2 : interprétation.** Le carré de la moyenne est inférieur ou égal à la moyenne des carrés. C’est l’analogue, pour les fonctions, du fait qu’une variance est positive.
 
   > **6. Démarche.** On écrit $\ln x = \displaystyle\int_1^x 1 \times \frac{1}{t}\,\mathrm{d}t$, puis on applique l’inégalité avec $f(t) = 1$ et $g(t) = \dfrac{1}{t}$, dont les carrés s’intègrent facilement.
 
-  Si $x = 1$, l’inégalité s’écrit $0 \leq 0$. Soit $x > 1$. Sur $\interff{1}{x}$, $f(t) = 1$ et $g(t) = \dfrac{1}{t}$ sont continues, et :
+  **Étape 1 : cas $x = 1$.** L’inégalité s’écrit $0 \leq 0$ : elle est vraie.
+
+  **Étape 2 : cas $x > 1$, les trois intégrales.** Les fonctions $f(t) = 1$ et $g(t) = \dfrac{1}{t}$ sont continues sur $\interff{1}{x}$, et :
 
   $$
-  \int_1^x f(t)\,g(t)\,\mathrm{d}t = \ln x, \qquad \int_1^x f(t)^2\,\mathrm{d}t = x - 1, \qquad \int_1^x g(t)^2\,\mathrm{d}t = \left[-\frac{1}{t}\right]_1^x = 1 - \frac{1}{x} = \frac{x - 1}{x}.
+  \int_1^x f(t)\,g(t)\,\mathrm{d}t = \int_1^x \frac{1}{t}\,\mathrm{d}t = \ln x,
   $$
 
-  L’inégalité de Cauchy-Schwarz donne $(\ln x)^2 \leq \dfrac{(x - 1)^2}{x}$. Comme $\ln x \geq 0$ et $\dfrac{x - 1}{\sqrt{x}} \geq 0$, la croissance de la racine carrée donne $\ln x \leq \dfrac{x - 1}{\sqrt{x}}$.
+  $$
+  \int_1^x f(t)^2\,\mathrm{d}t = x - 1,
+  $$
 
-  Pour $x = \mathrm{e}$ : $\dfrac{\mathrm{e} - 1}{\sqrt{\mathrm{e}}} \approx 1{,}042$, alors que $\mathrm{e} - 1 \approx 1{,}718$, pour $\ln \mathrm{e} = 1$. Pour $x = 4$ : $\dfrac{3}{2} = 1{,}5$, alors que $x - 1 = 3$, pour $\ln 4 \approx 1{,}386$. La nouvelle inégalité est bien plus précise. Elle l’est même toujours dès que $x > 1$, car $\sqrt{x} > 1$.
+  $$
+  \begin{aligned}
+  \int_1^x g(t)^2\,\mathrm{d}t &= \left[-\frac{1}{t}\right]_1^x \\
+  &= 1 - \frac{1}{x} \\
+  &= \frac{x - 1}{x}.
+  \end{aligned}
+  $$
+
+  **Étape 3 : inégalité de Cauchy-Schwarz.**
+
+  $$
+  \begin{aligned}
+  (\ln x)^2 &\leq (x - 1) \times \frac{x - 1}{x} \\
+  &= \frac{(x - 1)^2}{x}.
+  \end{aligned}
+  $$
+
+  La racine carrée est croissante, et les nombres $\ln x$ et $\dfrac{x - 1}{\sqrt{x}}$ sont positifs. Donc $\ln x \leq \dfrac{x - 1}{\sqrt{x}}$.
+
+  **Étape 4 : comparaison avec $\ln x \leq x - 1$.**
+
+  | $x$ | $\ln x$ | $\dfrac{x - 1}{\sqrt{x}}$ | $x - 1$ |
+  | --- | --- | --- | --- |
+  | $\mathrm{e}$ | $1$ | environ $1{,}042$ | environ $1{,}718$ |
+  | $4$ | environ $1{,}386$ | $1{,}5$ | $3$ |
+
+  **Conclusion.** Pour tout $x \geq 1$, $\ln x \leq \dfrac{x - 1}{\sqrt{x}}$. Cette inégalité est bien plus précise que $\ln x \leq x - 1$. Elle l’est même toujours dès que $x > 1$, car alors $\sqrt{x} > 1$.
 
   > **7.a. Démarche.** On applique l’inégalité sur $\interff{0}{1}$ avec $f(x) = 1$ et $g(x) = \sqrt{1 + x^3}$ : le carré de $g$ est un polynôme.
 
@@ -96,20 +140,41 @@ correction: |
 
   > **7.b. Démarche.** On étudie le signe de la dérivée seconde. Une fonction concave est au-dessus de ses cordes : ici, la corde entre $u = 0$ et $u = 1$. On intègre ensuite avec $u = x^3$.
 
-  Soit $h(u) = \sqrt{1 + u} = (1 + u)^{\frac{1}{2}}$ sur $\interff{0}{1}$. $h'(u) = \dfrac{1}{2\sqrt{1 + u}}$, qui est décroissante car $\sqrt{1 + u}$ est croissante et positive. Donc $h$ est concave sur $\interff{0}{1}$. (Ou bien : $h''(u) = -\dfrac{1}{4(1 + u)\sqrt{1 + u}} < 0$.)
+  **Étape 1 : concavité.** Soit $h(u) = \sqrt{1 + u}$ sur $\interff{0}{1}$. On a $h'(u) = \dfrac{1}{2\sqrt{1 + u}}$. Comme $u \mapsto \sqrt{1 + u}$ est croissante et strictement positive, son inverse est décroissant, donc $h'$ est décroissante : $h$ est concave sur $\interff{0}{1}$.
 
-  La corde entre les points d’abscisses $0$ et $1$ a pour équation $y = 1 + \left(\sqrt{2} - 1\right)u$. Une fonction concave est au-dessus de ses cordes, donc pour tout $u \in \interff{0}{1}$ : $\sqrt{1 + u} \geq 1 + \left(\sqrt{2} - 1\right)u$.
+  *Autre méthode :* $h''(u) = -\dfrac{1}{4(1 + u)\sqrt{1 + u}} < 0$.
 
-  Pour $x \in \interff{0}{1}$, $x^3 \in \interff{0}{1}$, donc $\sqrt{1 + x^3} \geq 1 + \left(\sqrt{2} - 1\right)x^3$. Par croissance de l’intégrale :
+  **Étape 2 : la corde.** On a $h(0) = 1$ et $h(1) = \sqrt{2}$. La corde entre les points d’abscisses $0$ et $1$ a pour équation $y = 1 + \left(\sqrt{2} - 1\right)u$. Une fonction concave est au-dessus de ses cordes, donc, pour tout $u \in \interff{0}{1}$ :
 
   $$
-  I \geq \int_0^1 \left(1 + \left(\sqrt{2} - 1\right)x^3\right)\mathrm{d}x = 1 + \frac{\sqrt{2} - 1}{4} = \frac{3 + \sqrt{2}}{4}.
+  \sqrt{1 + u} \geq 1 + \left(\sqrt{2} - 1\right)u.
   $$
+
+  **Étape 3 : remplacer $u$ par $x^3$.** Pour $x \in \interff{0}{1}$, $x^3 \in \interff{0}{1}$, donc $\sqrt{1 + x^3} \geq 1 + \left(\sqrt{2} - 1\right)x^3$.
+
+  **Étape 4 : intégrer.** Par croissance de l’intégrale :
+
+  $$
+  \begin{aligned}
+  I &\geq \int_0^1 \left(1 + \left(\sqrt{2} - 1\right)x^3\right)\mathrm{d}x \\
+  &= \left[x + \left(\sqrt{2} - 1\right)\frac{x^4}{4}\right]_0^1 \\
+  &= 1 + \frac{\sqrt{2} - 1}{4} \\
+  &= \frac{3 + \sqrt{2}}{4}.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $I \geq \dfrac{3 + \sqrt{2}}{4}$.
 
   > **7.c. Démarche.** On regroupe les deux inégalités et on calcule l’amplitude.
 
   $$
-  \frac{3 + \sqrt{2}}{4} \leq I \leq \frac{\sqrt{5}}{2}, \qquad \text{soit} \qquad 1{,}103 \leq I \leq 1{,}119.
+  \frac{3 + \sqrt{2}}{4} \leq I \leq \frac{\sqrt{5}}{2},
+  $$
+
+  soit
+
+  $$
+  1{,}103 \leq I \leq 1{,}119.
   $$
 
   L’amplitude vaut $\dfrac{\sqrt{5}}{2} - \dfrac{3 + \sqrt{2}}{4} \approx 0{,}014\,5 < 0{,}02$. (Une valeur approchée de $I$ obtenue à la calculatrice est $1{,}111\,4$.)

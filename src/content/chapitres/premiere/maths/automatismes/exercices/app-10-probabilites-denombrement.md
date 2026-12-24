@@ -18,15 +18,47 @@ indices:
     Plus précis : pour « au moins une fois », passe par l’événement contraire « aucune fois ».
 
 correction: |
-  **1.** Le dé est équilibré : on est en situation d'équiprobabilité. Parmi les $6$ faces, les multiples de $3$ sont $3$ et $6$ : $P = \dfrac{2}{6} = \dfrac{1}{3}$.
+  > **1. Démarche.** Le dé est équilibré : toutes les faces ont la même chance de sortir. La probabilité est donc $\dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.
 
-  **2.** Il y a $6 \times 6 = 36$ couples de résultats équiprobables. Ceux de somme $7$ sont $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ et $(6,1)$, soit $6$ couples. Donc $P = \dfrac{6}{36} = \dfrac{1}{6}$.
+  Il y a $6$ faces, et les multiples de $3$ sont $3$ et $6$, soit $2$ cas favorables. Donc
 
-  **3.** Un menu complet se construit en choisissant successivement une entrée, un plat et un dessert : il y a $3 \times 4 \times 2 = 24$ menus différents.
+  $$
+  P = \frac{2}{6} = \frac{1}{3}.
+  $$
 
-  **4.** L'événement contraire de « au moins une fois face » est « aucune fois face », c'est-à-dire « trois fois pile ». Les lancers étant indépendants, sa probabilité est $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$. Donc
+  > **2. Démarche.** On compte les **couples** de résultats (premier dé, second dé). Ils sont tous équiprobables, alors que les sommes, elles, ne le sont pas.
+
+  Il y a $6 \times 6 = 36$ couples possibles. Ceux dont la somme vaut $7$ sont
+
+  $$
+  (1\,;\,6),\ (2\,;\,5),\ (3\,;\,4),\ (4\,;\,3),\ (5\,;\,2),\ (6\,;\,1).
+  $$
+
+  Il y en a $6$, donc $P = \dfrac{6}{36} = \dfrac{1}{6}$.
+
+  > **3. Démarche.** On fait plusieurs choix à la suite, indépendants les uns des autres : on **multiplie** les nombres de possibilités.
+
+  Pour chacune des $3$ entrées, il y a $4$ plats possibles, et pour chaque plat, $2$ desserts possibles. Le nombre de menus est
+
+  $$
+  3 \times 4 \times 2 = 24.
+  $$
+
+  > **4. Démarche.** « Au moins une fois » : on passe par l’**événement contraire**, bien plus simple à calculer.
+
+  Le contraire de « obtenir au moins une fois face » est « n’obtenir que des piles ». Les trois lancers sont indépendants et la pièce est équilibrée, donc la probabilité d’obtenir trois piles est
+
+  $$
+  \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}.
+  $$
+
+  La probabilité cherchée est donc
 
   $$
   P = 1 - \frac{1}{8} = \frac{7}{8}.
   $$
+
+  **Conclusion.** Les réponses sont $\dfrac{1}{3}$ ; $\dfrac{1}{6}$ ; $24$ menus ; $\dfrac{7}{8}$.
+
+  **À retenir.** Choix successifs : on multiplie. « Au moins un » : on calcule $1 - P(\text{aucun})$.
 ---

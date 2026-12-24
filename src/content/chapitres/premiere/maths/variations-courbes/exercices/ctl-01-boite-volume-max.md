@@ -27,35 +27,75 @@ indices:
     Pour la conclusion, écris une phrase complète avec l’unité (cm³).
 
 correction: |
-  **1.** On découpe un carré de côté $x$ dans chaque coin. Sur chaque côté de la feuille, qui mesure $30$ cm, on retire deux longueurs $x$ : il faut donc $2x \leq 30$. De plus $x \geq 0$. Ainsi $x \in \interff{0}{15}$.
+  > **1. Démarche.** $x$ est une longueur, donc $x \geq 0$. De plus, on découpe deux carrés sur chaque côté de la feuille : leur largeur totale ne peut pas dépasser $30$ cm.
 
-  **2.** Une fois les coins découpés et les bords repliés, la boîte a pour hauteur $x$ et pour base un carré de côté $30 - 2x$. Son volume (en cm³) est donc
+  On doit avoir $2x \leq 30$, donc $x \leq 15$.
+
+  **Conclusion.** $x$ appartient à $\interff{0}{15}$.
+
+  > **2. Démarche.** On décrit la boîte une fois les bords repliés, puis on applique : volume $=$ aire de la base $\times$ hauteur.
+
+  - **Hauteur :** c’est le côté du carré découpé, soit $x$.
+  - **Base :** c’est un carré. On a retiré $x$ de chaque côté, donc son côté mesure $30 - 2x$.
 
   $$
-  V(x) = x \times (30 - 2x)^2.
+  \begin{aligned}
+  V(x) &= (30 - 2x) \times (30 - 2x) \times x \\
+  &= x(30 - 2x)^2.
+  \end{aligned}
   $$
 
-  **3.** La fonction $V$ est dérivable sur $\interff{0}{15}$. On pose $u(x) = x$ et $v(x) = (30 - 2x)^2$, donc $u'(x) = 1$ et $v'(x) = 2 \times (-2)(30 - 2x) = -4(30 - 2x)$. Alors
+  > **3. Démarche.** On développe $V(x)$ pour obtenir un polynôme, on dérive terme à terme, puis on factorise.
+
+  **Étape 1 : on développe.**
 
   $$
-  V'(x) = (30 - 2x)^2 - 4x(30 - 2x) = (30 - 2x)\left[(30 - 2x) - 4x\right] = (30 - 2x)(30 - 6x).
+  \begin{aligned}
+  V(x) &= x(900 - 120x + 4x^2) \\
+  &= 4x^3 - 120x^2 + 900x.
+  \end{aligned}
   $$
 
-  Comme $30 - 2x = -2(x - 15)$ et $30 - 6x = -6(x - 5)$, on obtient
+  **Étape 2 : on dérive.** $V$ est dérivable sur $\interff{0}{15}$ et
+
+  $$
+  \begin{aligned}
+  V'(x) &= 12x^2 - 240x + 900 \\
+  &= 12(x^2 - 20x + 75).
+  \end{aligned}
+  $$
+
+  **Étape 3 : on factorise.** On cherche deux nombres de somme $20$ et de produit $75$ : ce sont $5$ et $15$. Donc
 
   $$
   V'(x) = 12(x - 5)(x - 15).
   $$
 
-  **4.** Le trinôme $V'$ a un coefficient dominant positif et pour racines $5$ et $15$ : il est strictement positif sur $\interfo{0}{5}$ et strictement négatif sur $\interoo{5}{15}$. On calcule $V(0) = 0$, $V(5) = 5 \times 20^2 = 2000$ et $V(15) = 15 \times 0^2 = 0$.
+  > **4. Démarche.** On étudie le signe de $V'(x)$ sur $\interff{0}{15}$ seulement, puis on calcule les valeurs utiles.
+
+  **Étape 1 : signe.** Le trinôme a pour racines $5$ et $15$, et $12 > 0$ : il est positif avant $5$ et négatif entre $5$ et $15$.
+
+  **Étape 2 : valeurs.** $V(0) = 0$, $V(5) = 5 \times 20^2 = 5 \times 400 = 2\,000$ et $V(15) = 15 \times 0^2 = 0$.
+
+  **Étape 3 : tableau.**
 
   $$
-  \begin{array}{c|ccccc}
-  x & 0 & & 5 & & 15 \\ \hline
-  V'(x) & & + & 0 & - & \\ \hline
-  V & 0 & \nearrow & 2000 & \searrow & 0
+  \begin{array}{|c|ccccc|}
+  \hline
+  x & 0 & & 5 & & 15 \\
+  \hline
+  V'(x) & & + & 0 & - & 0 \\
+  \hline
+   & & & 2\,000 & & \\
+  V & & \nearrow & & \searrow & \\
+   & 0 & & & & 0 \\
+  \hline
   \end{array}
   $$
 
-  **5.** D'après le tableau de variations, le volume est maximal pour $x = 5$. **Conclusion :** en découpant des carrés de $5$ cm de côté, on obtient une boîte de volume maximal, égal à $2000$ cm³.
+  > **5. Démarche.** On lit le maximum dans le tableau, puis on revient au problème concret.
+
+  **Conclusion.** Le volume est maximal pour $x = 5$ cm. La boîte a alors une base carrée de $20$ cm de côté, une hauteur de $5$ cm et un volume de $2\,000$ cm³, soit $2$ litres.
+
+  **À retenir.** Un problème d’optimisation suit toujours le même plan : choisir l’inconnue, donner son intervalle, exprimer la grandeur, dériver, lire l’extremum, puis répondre par une phrase avec les unités.
 ---

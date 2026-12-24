@@ -59,22 +59,33 @@ correction: |
 
   > **4. Démarche.** On reprend l’argument de la question 3, mais seulement du côté de $+\infty$ : il interdit les pentes strictement positives. La positivité vient ensuite d’un raisonnement par l’absurde sur la limite.
 
-  Si l’on avait $f'(a) > 0$ pour un réel $a$, la question 1 donnerait $\lim\limits_{x \to +\infty} f(x) = +\infty$, et non $0$. Donc $f'(x) \leq 0$ pour tout réel $x$ : $f$ est décroissante sur $\R$.
+  **Étape 1 : $f$ est décroissante.** Si l’on avait $f'(a) > 0$ pour un réel $a$, la question 1 donnerait $\lim\limits_{x \to +\infty} f(x) = +\infty$, et non $0$. Donc $f'(x) \leq 0$ pour tout réel $x$ : $f$ est décroissante sur $\R$.
 
-  Supposons qu’il existe un réel $x_0$ tel que $f(x_0) < 0$. Pour tout $x \geq x_0$, la décroissance donne $f(x) \leq f(x_0)$. Par passage à la limite quand $x$ tend vers $+\infty$, on obtient $0 \leq f(x_0)$, ce qui est absurde. Donc $f(x) \geq 0$ pour tout réel $x$.
+  **Étape 2 : $f$ est positive.** On suppose, par l’absurde, qu’il existe un réel $x_0$ tel que $f(x_0) < 0$. Comme $f$ est décroissante, pour tout $x \geq x_0$, $f(x) \leq f(x_0)$. Quand $x$ tend vers $+\infty$, on obtient par passage à la limite $0 \leq f(x_0)$ : c’est absurde. Donc $f(x) \geq 0$ pour tout réel $x$.
 
-  Exemple : $f(x) = \mathrm{e}^{-x}$. On a $f''(x) = \mathrm{e}^{-x} > 0$, donc $f$ est convexe, et $\lim\limits_{x \to +\infty} \mathrm{e}^{-x} = 0$. Elle est bien décroissante et positive, sans être constante. Elle n’est pas majorée : elle tend vers $+\infty$ en $-\infty$, comme le prévoit la question 2 puisque $f'(0) = -1 < 0$.
+  **Étape 3 : un exemple.** Soit $f(x) = \mathrm{e}^{-x}$.
+
+  - $f''(x) = \mathrm{e}^{-x} > 0$, donc $f$ est convexe sur $\R$.
+  - $\lim\limits_{x \to +\infty} \mathrm{e}^{-x} = 0$.
+  - $f$ est bien décroissante et positive, sans être constante.
+
+  **Conclusion.** $f$ est décroissante et positive sur $\R$, et elle n’est pas forcément constante.
+
+  *Remarque :* l’exemple n’est pas majoré. Il tend vers $+\infty$ en $-\infty$, comme le prévoit la question 2, puisque $f'(0) = -1 < 0$.
 
   > **5. Démarche.** On cherche un contre-exemple : sur $\interfo{0}{+\infty}$, il n’y a plus de « côté $-\infty$ » où une pente négative ferait exploser la fonction.
 
-  Non. La fonction $x \mapsto \mathrm{e}^{-x}$ est convexe sur $\interfo{0}{+\infty}$ et majorée par $1$, puisqu’elle est décroissante et vaut $1$ en $0$. Pourtant, elle n’est pas constante.
+  **Étape 1 : un contre-exemple.** Non. La fonction $x \mapsto \mathrm{e}^{-x}$ est convexe sur $\interfo{0}{+\infty}$ et majorée par $1$, puisqu’elle est décroissante et vaut $1$ en $0$. Pourtant, elle n’est pas constante.
 
-  L’argument de la question 1 fonctionne encore : une pente strictement positive est toujours interdite. Mais celui de la question 2 utilise la limite en $-\infty$, qui n’a plus de sens sur $\interfo{0}{+\infty}$ : les pentes négatives restent possibles. On peut seulement affirmer qu’une fonction convexe et majorée sur $\interfo{0}{+\infty}$ est décroissante.
+  **Étape 2 : quel argument ne fonctionne plus ?** L’argument de la question 1 fonctionne encore : une pente strictement positive est toujours interdite. Mais celui de la question 2 utilise la limite en $-\infty$, qui n’a plus de sens sur $\interfo{0}{+\infty}$ : les pentes négatives restent possibles. On peut seulement affirmer qu’une fonction convexe et majorée sur $\interfo{0}{+\infty}$ est décroissante.
 
   > **6. Démarche.** On dérive le produit $x f'(x)$ : le terme $f'(x)$ se simplifie, et il reste un produit de deux facteurs positifs.
 
   $$
-  g'(x) = 1 \times f'(x) + x f''(x) - f'(x) = x f''(x).
+  \begin{aligned}
+  g'(x) &= 1 \times f'(x) + x f''(x) - f'(x) \\
+  &= x f''(x).
+  \end{aligned}
   $$
 
   Comme $f$ est convexe, $f''(x) \geq 0$, et $x \geq 0$ : donc $g'(x) \geq 0$. La fonction $g$ est croissante sur $\interfo{0}{+\infty}$, et $g(0) = 0 \times f'(0) - f(0) = 0$. Donc $g(x) \geq g(0) = 0$ pour tout $x \geq 0$.
@@ -99,34 +110,42 @@ correction: |
   \begin{aligned}
   f(a) + f(b) &= a\,\varphi(a) + b\,\varphi(b) \\
   &\leq a\,\varphi(a + b) + b\,\varphi(a + b) \\
-  &= (a + b)\,\varphi(a + b) = f(a + b).
+  &= (a + b)\,\varphi(a + b) \\
+  &= f(a + b).
   \end{aligned}
   $$
 
   > **9.a. Démarche.** On cherche une fonction convexe et nulle en $0$ qui fait apparaître les racines : on retire $1$ à $\sqrt{1 + x^2}$ pour qu’elle s’annule en $0$.
 
-  Soit $f(x) = \sqrt{1 + x^2} - 1$ sur $\interfo{0}{+\infty}$. On a $f(0) = 0$ et, avec la dérivée de $\sqrt{u}$, $f'(x) = \dfrac{2x}{2\sqrt{1 + x^2}} = \dfrac{x}{\sqrt{1 + x^2}}$. On dérive ce quotient :
+  **Étape 1 : une fonction convexe nulle en $0$.** Soit $f(x) = \sqrt{1 + x^2} - 1$ sur $\interfo{0}{+\infty}$. On a $f(0) = 0$ et, avec la dérivée de $\sqrt{u}$, $f'(x) = \dfrac{2x}{2\sqrt{1 + x^2}} = \dfrac{x}{\sqrt{1 + x^2}}$. On dérive ce quotient :
 
   $$
   \begin{aligned}
-  f''(x) &= \frac{\sqrt{1 + x^2} - x \times \dfrac{x}{\sqrt{1 + x^2}}}{1 + x^2} = \frac{(1 + x^2) - x^2}{(1 + x^2)\sqrt{1 + x^2}} \\
+  f''(x) &= \frac{\sqrt{1 + x^2} - x \times \dfrac{x}{\sqrt{1 + x^2}}}{1 + x^2} \\
+  &= \frac{(1 + x^2) - x^2}{(1 + x^2)\sqrt{1 + x^2}} \\
   &= \frac{1}{(1 + x^2)\sqrt{1 + x^2}} > 0.
   \end{aligned}
   $$
 
-  Donc $f$ est convexe. Pour $a > 0$ et $b > 0$, la question 8 donne :
+  La dérivée seconde est positive, donc $f$ est convexe.
+
+  **Étape 2 : utiliser la question 8.** Pour $a > 0$ et $b > 0$, la question 8 donne :
 
   $$
   \left(\sqrt{1 + a^2} - 1\right) + \left(\sqrt{1 + b^2} - 1\right) \leq \sqrt{1 + (a + b)^2} - 1,
   $$
 
-  d’où l’inégalité demandée en ajoutant $2$. Si $a = 0$ ou $b = 0$, les deux membres sont égaux : l’inégalité reste vraie.
+  On ajoute $2$ aux deux membres : c’est l’inégalité demandée.
+
+  **Étape 3 : cas où $a = 0$ ou $b = 0$.** Les deux membres sont égaux : l’inégalité reste vraie.
+
+  **Conclusion.** Pour tous réels positifs $a$ et $b$, $\sqrt{1 + a^2} + \sqrt{1 + b^2} \leq 1 + \sqrt{1 + (a + b)^2}$.
 
   > **9.b. Démarche.** Pour une fonction concave, $f'' \leq 0$ : toutes les inégalités de la partie B changent de sens.
 
-  Si $f$ est concave sur $\interfo{0}{+\infty}$ avec $f(0) = 0$, alors $g'(x) = x f''(x) \leq 0$, donc $g(x) \leq g(0) = 0$, donc $\varphi$ est décroissante. La question 8 devient : $f(a + b) \leq f(a) + f(b)$ pour tous réels $a > 0$ et $b > 0$.
+  **Étape 1 : adapter la question 8.** Si $f$ est concave sur $\interfo{0}{+\infty}$ avec $f(0) = 0$, alors $g'(x) = x f''(x) \leq 0$, donc $g(x) \leq g(0) = 0$, donc $\varphi$ est décroissante. La question 8 devient : $f(a + b) \leq f(a) + f(b)$ pour tous réels $a > 0$ et $b > 0$.
 
-  Soit $f(x) = \dfrac{x}{1 + x} = 1 - \dfrac{1}{1 + x}$ sur $\interfo{0}{+\infty}$. On a $f(0) = 0$, $f'(x) = \dfrac{1}{(1 + x)^2}$ et $f''(x) = -\dfrac{2}{(1 + x)^3} < 0$ : $f$ est concave. Donc, pour $a > 0$ et $b > 0$ :
+  **Étape 2 : une fonction concave nulle en $0$.** Soit $f(x) = \dfrac{x}{1 + x} = 1 - \dfrac{1}{1 + x}$ sur $\interfo{0}{+\infty}$. On a $f(0) = 0$, $f'(x) = \dfrac{1}{(1 + x)^2}$ et $f''(x) = -\dfrac{2}{(1 + x)^3} < 0$ : $f$ est concave. Donc, pour $a > 0$ et $b > 0$ :
 
   $$
   \frac{a + b}{1 + a + b} \leq \frac{a}{1 + a} + \frac{b}{1 + b}.

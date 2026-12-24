@@ -45,20 +45,62 @@ correction: |
 
   > **2. Démarche.** On dérive $f_2$ et on reconnaît $f_1$, dont on connaît maintenant le signe. Pour les $x$ négatifs, on utilise la parité.
 
-  $f_2'(x) = -\sin x + x = f_1(x) \geq 0$ pour $x \geq 0$. Donc $f_2$ est croissante sur $\interfo{0}{+\infty}$ et $f_2(x) \geq f_2(0) = 1 - 1 + 0 = 0$, soit $\cos x \geq 1 - \dfrac{x^2}{2}$.
+  **Étape 1 : dérivée.** Pour $x \geq 0$ :
 
-  Pour $x < 0$ : $-x > 0$, donc $\cos(-x) \geq 1 - \dfrac{(-x)^2}{2}$. Or $\cos(-x) = \cos x$ et $(-x)^2 = x^2$ : l’inégalité est vraie pour tout réel $x$.
+  $$
+  f_2'(x) = -\sin x + x = f_1(x) \geq 0,
+  $$
+
+  d’après la question 1. Donc $f_2$ est croissante sur $\interfo{0}{+\infty}$.
+
+  **Étape 2 : signe de $f_2$.** Pour $x \geq 0$, $f_2(x) \geq f_2(0)$, avec $f_2(0) = 1 - 1 + 0 = 0$. Donc $f_2(x) \geq 0$, c’est-à-dire $\cos x \geq 1 - \dfrac{x^2}{2}$.
+
+  **Étape 3 : cas $x < 0$.** Alors $-x > 0$, et on peut appliquer l’étape 2 à $-x$ :
+
+  $$
+  \cos(-x) \geq 1 - \frac{(-x)^2}{2}.
+  $$
+
+  Or $\cos(-x) = \cos x$ et $(-x)^2 = x^2$ : on retrouve la même inégalité pour $x$.
+
+  **Conclusion.** Pour tout réel $x$, $\cos x \geq 1 - \dfrac{x^2}{2}$.
 
   > **3. Démarche.** On répète le même raisonnement : la dérivée de chaque fonction est la fonction précédente, déjà connue positive.
 
-  $f_3'(x) = \cos x - 1 + \dfrac{3x^2}{6} = \cos x - 1 + \dfrac{x^2}{2} = f_2(x) \geq 0$. Donc $f_3$ est croissante sur $\interfo{0}{+\infty}$ et $f_3(x) \geq f_3(0) = 0$ : $\sin x \geq x - \dfrac{x^3}{6}$.
+  **Étape 1 : la fonction $f_3$.** Pour $x \geq 0$ :
 
-  $f_4'(x) = -x + \dfrac{4x^3}{24} + \sin x = \sin x - x + \dfrac{x^3}{6} = f_3(x) \geq 0$. Donc $f_4$ est croissante et $f_4(x) \geq f_4(0) = 1 - 1 = 0$ : $\cos x \leq 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$.
+  $$
+  \begin{aligned}
+  f_3'(x) &= \cos x - 1 + \frac{3x^2}{6} \\
+  &= \cos x - 1 + \frac{x^2}{2} \\
+  &= f_2(x) \geq 0.
+  \end{aligned}
+  $$
+
+  Donc $f_3$ est croissante sur $\interfo{0}{+\infty}$ et $f_3(x) \geq f_3(0) = 0$, c’est-à-dire $\sin x \geq x - \dfrac{x^3}{6}$.
+
+  **Étape 2 : la fonction $f_4$.** Pour $x \geq 0$ :
+
+  $$
+  \begin{aligned}
+  f_4'(x) &= -x + \frac{4x^3}{24} + \sin x \\
+  &= \sin x - x + \frac{x^3}{6} \\
+  &= f_3(x) \geq 0.
+  \end{aligned}
+  $$
+
+  Donc $f_4$ est croissante sur $\interfo{0}{+\infty}$ et $f_4(x) \geq f_4(0) = 1 - 1 = 0$, c’est-à-dire $\cos x \leq 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$.
+
+  **Conclusion.** Pour tout $x \geq 0$, $\sin x \geq x - \dfrac{x^3}{6}$ et $\cos x \leq 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$.
 
   > **4.a. Démarche.** On remplace $x$ par $\dfrac{\pi}{3}$ et $\cos\dfrac{\pi}{3}$ par $\dfrac{1}{2}$, puis on isole $\pi$.
 
   $$
-  \frac{1}{2} \geq 1 - \frac{1}{2}\left(\frac{\pi}{3}\right)^2 \iff \left(\frac{\pi}{3}\right)^2 \geq 1 \iff \frac{\pi}{3} \geq 1 \iff \pi \geq 3,
+  \begin{aligned}
+  \frac{1}{2} \geq 1 - \frac{1}{2}\left(\frac{\pi}{3}\right)^2 &\iff \left(\frac{\pi}{3}\right)^2 \geq 1 \\
+  &\iff \frac{\pi}{3} \geq 1 \\
+  &\iff \pi \geq 3,
+  \end{aligned}
   $$
 
   car $\dfrac{\pi}{3}$ est positif.
@@ -66,22 +108,60 @@ correction: |
   > **4.b. Démarche.** Même substitution dans l’inégalité de $f_4$, puis on multiplie par $24$ pour supprimer les fractions.
 
   $$
-  \frac{1}{2} \leq 1 - \frac{u}{2} + \frac{u^2}{24} \iff 12 \leq 24 - 12u + u^2 \iff u^2 - 12u + 12 \geq 0.
+  \begin{aligned}
+  & \frac{1}{2} \leq 1 - \frac{u}{2} + \frac{u^2}{24} \\
+  \iff\ & 12 \leq 24 - 12u + u^2 \\
+  \iff\ & u^2 - 12u + 12 \geq 0.
+  \end{aligned}
   $$
 
   > **4.c. Démarche.** On étudie le signe du trinôme $u^2 - 12u + 12$ : il est positif à l’extérieur de ses racines. L’information $\pi < 4$ permet d’éliminer l’un des deux cas.
 
-  $\Delta = 144 - 48 = 96 = 16 \times 6$, donc les racines sont $\dfrac{12 \pm 4\sqrt{6}}{2} = 6 \pm 2\sqrt{6}$. Le trinôme est positif si et seulement si $u \leq 6 - 2\sqrt{6}$ ou $u \geq 6 + 2\sqrt{6}$.
-
-  Or $\pi < 4$ donne $u = \left(\dfrac{\pi}{3}\right)^2 < \dfrac{16}{9} < 2$, alors que $6 + 2\sqrt{6} > 6$ : le second cas est impossible. Donc $u \leq 6 - 2\sqrt{6}$, puis, comme $\dfrac{\pi}{3} > 0$ :
+  **Étape 1 : racines du trinôme.**
 
   $$
-  \frac{\pi}{3} \leq \sqrt{6 - 2\sqrt{6}}
-  \qquad\text{d’où}\qquad
-  3 \leq \pi \leq 3\sqrt{6 - 2\sqrt{6}} \approx 3{,}148.
+  \begin{aligned}
+  \Delta &= (-12)^2 - 4 \times 12 \\
+  &= 144 - 48 \\
+  &= 96,
+  \end{aligned}
   $$
 
-  On a obtenu $\pi$ à moins de $0{,}15$ près, uniquement avec des dérivées et la valeur $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$.
+  et $\sqrt{96} = \sqrt{16 \times 6} = 4\sqrt{6}$. Les racines sont donc
+
+  $$
+  \frac{12 - 4\sqrt{6}}{2} = 6 - 2\sqrt{6}
+  $$
+
+  et
+
+  $$
+  \frac{12 + 4\sqrt{6}}{2} = 6 + 2\sqrt{6}.
+  $$
+
+  Le trinôme est positif ou nul si et seulement si $u \leq 6 - 2\sqrt{6}$ ou $u \geq 6 + 2\sqrt{6}$.
+
+  **Étape 2 : éliminer un cas.** Comme $\pi < 4$ :
+
+  $$
+  u = \left(\frac{\pi}{3}\right)^2 < \left(\frac{4}{3}\right)^2 = \frac{16}{9} < 2,
+  $$
+
+  alors que $6 + 2\sqrt{6} > 6$. Le second cas est impossible, donc $u \leq 6 - 2\sqrt{6}$.
+
+  **Étape 3 : retour à $\pi$.** Comme $\dfrac{\pi}{3} > 0$ et que la racine carrée est croissante :
+
+  $$
+  \frac{\pi}{3} \leq \sqrt{6 - 2\sqrt{6}},
+  $$
+
+  donc
+
+  $$
+  \pi \leq 3\sqrt{6 - 2\sqrt{6}}.
+  $$
+
+  **Conclusion.** $3 \leq \pi \leq 3\sqrt{6 - 2\sqrt{6}} \approx 3{,}148$. On a encadré $\pi$ à moins de $0{,}15$ près, uniquement avec des dérivées et la valeur $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$.
 
   > **5. Démarche.** On applique l’encadrement du cosinus avec $x = 0{,}1$ et on calcule les puissances à la main.
 

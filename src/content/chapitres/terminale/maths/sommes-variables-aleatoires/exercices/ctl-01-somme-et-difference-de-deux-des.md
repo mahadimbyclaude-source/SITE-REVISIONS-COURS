@@ -30,26 +30,85 @@ indices:
 correction: |
   > **1. Démarche.** Linéarité pour les espérances, additivité des variances grâce à l’indépendance des deux dés (avec $V(-Y) = V(Y)$).
 
-  $E(S) = 3,5 + 3,5 = 7$, $E(D) = 3,5 - 3,5 = 0$, et $V(S) = V(D) = \dfrac{35}{12} + \dfrac{35}{12} = \dfrac{35}{6}$.
+  **Étape 1 : espérances.** Par linéarité :
+
+  $$
+  \begin{aligned}
+  E(S) &= E(X) + E(Y) \\
+  &= 3{,}5 + 3{,}5 \\
+  &= 7 \\
+  E(D) &= E(X) - E(Y) \\
+  &= 3{,}5 - 3{,}5 \\
+  &= 0
+  \end{aligned}
+  $$
+
+  **Étape 2 : variances.** Les deux dés sont indépendants, donc les variances s’ajoutent. Pour la différence, $V(-Y) = (-1)^2\,V(Y) = V(Y)$ :
+
+  $$
+  \begin{aligned}
+  V(S) &= V(D) \\
+  &= \frac{35}{12} + \frac{35}{12} \\
+  &= \frac{35}{6}.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** On compte, parmi les $36$ couples équiprobables, ceux qui donnent chaque valeur de $x - y$.
+
+  **Étape 1 : compter les couples.** Parmi les $36$ couples équiprobables, la différence $x - y = 4$ est obtenue par exemple avec $(5\,;\,1)$ et $(6\,;\,2)$ : deux couples.
+
+  **Étape 2 : loi de $D$.**
 
   | $d$ | $-5$ | $-4$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
   | $36 \times P(D = d)$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $5$ | $4$ | $3$ | $2$ | $1$ |
 
-  La loi est symétrique par rapport à $0$, donc $E(D) = 0$.
+  **Conclusion.** La loi est symétrique par rapport à $0$ : dans le calcul de l’espérance, les termes $d$ et $-d$ se compensent. On retrouve $E(D) = 0$.
 
   > **3. Démarche.** On traduit l’événement par un écart à l’espérance $7$, puis on compare la majoration à la valeur exacte.
 
-  1. $S \leq 3 \iff S - 7 \leq -4$ et $S \geq 11 \iff S - 7 \geq 4$. Donc $A = \big\{|S - 7| \geq 4\big\}$.
-  2. $P(A) \leq \dfrac{V(S)}{4^2} = \dfrac{35}{96} \approx 0,365$.
-  3. $P(S \leq 3) = \dfrac{1 + 2}{36}$ et $P(S \geq 11) = \dfrac{2 + 1}{36}$, donc $P(A) = \dfrac{6}{36} = \dfrac{1}{6} \approx 0,167$ : la majoration est vraie, mais plus de deux fois trop grande.
+  **3.a.** On retranche $7$ à chaque membre :
 
-  > **4. Démarche.** Les $n$ sommes forment un échantillon de la loi de $S$ ; inégalité de concentration avec $\delta = 0,5$.
+  $$
+  \begin{aligned}
+  S \leq 3 &\iff S - 7 \leq -4 \\
+  S \geq 11 &\iff S - 7 \geq 4
+  \end{aligned}
+  $$
 
-  1. $E(M_n) = 7$ et $V(M_n) = \dfrac{35}{6n}$.
-  2. $P\big(|M_n - 7| \geq 0,5\big) \leq \dfrac{35}{6n \times 0,25} = \dfrac{70}{3n}$. On veut $\dfrac{70}{3n} \leq 0,01$, soit $n \geq \dfrac{7\,000}{3} \approx 2\,333,3$ : à partir de $2\,334$ répétitions.
+  L’un ou l’autre se produit exactement quand $|S - 7| \geq 4$. Donc $A = \big\{|S - 7| \geq 4\big\}$.
+
+  **3.b.** Avec $\mu = 7$, $V(S) = \dfrac{35}{6}$ et $\delta = 4$ :
+
+  $$
+  P(A) \leq \frac{\frac{35}{6}}{4^2} = \frac{35}{96} \approx 0{,}365.
+  $$
+
+  **3.c.** Les sommes $2$ et $3$ sont obtenues avec $1 + 2 = 3$ couples, et les sommes $11$ et $12$ avec $2 + 1 = 3$ couples :
+
+  $$
+  P(A) = \frac{3 + 3}{36} = \frac{1}{6} \approx 0{,}167.
+  $$
+
+  La majoration est vraie, mais plus de deux fois trop grande.
+
+  > **4. Démarche.** Les $n$ sommes forment un échantillon de la loi de $S$ ; inégalité de concentration avec $\delta = 0{,}5$.
+
+  **4.a.** $M_n$ est la moyenne d’un échantillon de taille $n$ de la loi de $S$ : $E(M_n) = E(S) = 7$ et $V(M_n) = \dfrac{V(S)}{n} = \dfrac{35}{6n}$.
+
+  **4.b.** Avec $\delta = 0{,}5$ et $\delta^2 = 0{,}25$ :
+
+  $$
+  P\big(|M_n - 7| \geq 0{,}5\big) \leq \frac{35}{6n \times 0{,}25} = \frac{70}{3n}.
+  $$
+
+  Il suffit que ce majorant ne dépasse pas $0{,}01$ :
+
+  $$
+  \frac{70}{3n} \leq 0{,}01 \iff n \geq \frac{7\,000}{3}.
+  $$
+
+  Or $\dfrac{7\,000}{3} \approx 2\,333{,}3$ : l’inégalité est garantie à partir de $n = 2\,334$ répétitions.
 
   **À retenir.** Pour des variables indépendantes, $V(X + Y) = V(X - Y) = V(X) + V(Y)$. L’inégalité de Bienaymé-Tchebychev s’applique à un événement de la forme « s’écarter d’au moins $\delta$ de l’espérance » : il faut parfois réécrire l’événement pour le mettre sous cette forme.
 ---

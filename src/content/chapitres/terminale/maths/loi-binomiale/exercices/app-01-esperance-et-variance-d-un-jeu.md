@@ -23,27 +23,67 @@ indices:
 correction: |
   > **1. Démarche.** On décrit l’univers (quatre issues équiprobables), puis on regroupe les issues selon la valeur du gain.
 
+  **Étape 1 : issues.** Les quatre issues (pile, pile), (pile, face), (face, pile) et (face, face) sont équiprobables, de probabilité $\dfrac{1}{4}$ chacune.
+
+  **Étape 2 : gains.**
+
+  - Deux « pile » : une seule issue, donc $P(G = 5) = \dfrac{1}{4}$.
+  - Un seul « pile » : deux issues, donc $P(G = 1) = \dfrac{2}{4} = \dfrac{1}{2}$.
+  - Aucun « pile » : une seule issue, donc $P(G = -4) = \dfrac{1}{4}$.
+
+  **Conclusion.**
+
   | $g$ | $5$ | $1$ | $-4$ |
   | --- | --- | --- | --- |
   | $P(G = g)$ | $\dfrac{1}{4}$ | $\dfrac{1}{2}$ | $\dfrac{1}{4}$ |
 
+  *Vérification :* $\dfrac{1}{4} + \dfrac{1}{2} + \dfrac{1}{4} = 1$.
+
   > **2. Démarche.** Formule de l’espérance : somme des valeurs pondérées par leurs probabilités.
 
-  $E(G) = 5 \times \dfrac{1}{4} + 1 \times \dfrac{1}{2} - 4 \times \dfrac{1}{4} = 1,25 + 0,5 - 1 = 0,75$.
+  $$
+  \begin{aligned}
+  E(G) &= 5 \times \frac{1}{4} + 1 \times \frac{1}{2} + (-4) \times \frac{1}{4} \\
+  &= 1{,}25 + 0{,}5 - 1 \\
+  &= 0{,}75.
+  \end{aligned}
+  $$
 
-  Sur un grand nombre de parties, le joueur gagne en moyenne $0,75$ € par partie : le jeu lui est favorable.
+  **Conclusion.** Sur un grand nombre de parties, le joueur gagne en moyenne $0{,}75$ € par partie : le jeu lui est favorable.
 
   > **3. Démarche.** On calcule $E\left(G^2\right)$ puis on applique la formule de König-Huygens.
 
-  $E\left(G^2\right) = 25 \times \dfrac{1}{4} + 1 \times \dfrac{1}{2} + 16 \times \dfrac{1}{4} = 10,75$, donc $V(G) = 10,75 - 0,75^2 = 10,1875$ et $\sigma(G) = \sqrt{10,1875} \approx 3,19$ €.
+  **Étape 1 : espérance du carré.** On élève les valeurs au carré, pas les probabilités :
+
+  $$
+  \begin{aligned}
+  E\left(G^2\right) &= 5^2 \times \frac{1}{4} + 1^2 \times \frac{1}{2} + (-4)^2 \times \frac{1}{4} \\
+  &= 6{,}25 + 0{,}5 + 4 \\
+  &= 10{,}75.
+  \end{aligned}
+  $$
+
+  **Étape 2 : variance.** $V(G) = E\left(G^2\right) - E(G)^2 = 10{,}75 - 0{,}75^2 = 10{,}1875$.
+
+  **Étape 3 : écart-type.** $\sigma(G) = \sqrt{10{,}1875} \approx 3{,}19$.
+
+  **Conclusion.** $V(G) = 10{,}1875$ et $\sigma(G) \approx 3{,}19$ €.
 
   > **4. Démarche.** On utilise la linéarité de l’espérance : $E(G - c) = E(G) - c$.
 
-  $E(G') = 0,75 - c = 0$ si et seulement si $c = 0,75$ € : une mise de $75$ centimes rend le jeu équitable.
+  **Étape 1 : espérance de $G'$.** $E(G') = E(G - c) = 0{,}75 - c$.
+
+  **Étape 2 : équation.** $0{,}75 - c = 0 \iff c = 0{,}75$.
+
+  **Conclusion.** Une mise de $0{,}75$ € par partie rend le jeu équitable.
 
   > **5. Démarche.** Multiplier une variable par $2$ multiplie son espérance et son écart-type par $2$ (et sa variance par $4$).
 
-  $E(2G) = 2 \times 0,75 = 1,5$ € et $\sigma(2G) = 2 \times 3,19 \approx 6,38$ €. Le jeu reste favorable, mais devient plus « risqué » : les gains sont plus dispersés.
+  **Étape 1 : espérance.** $E(2G) = 2E(G) = 2 \times 0{,}75 = 1{,}5$ €.
+
+  **Étape 2 : écart-type.** $\sigma(2G) = 2\sigma(G) = 2\sqrt{10{,}1875} \approx 6{,}38$ €.
+
+  **Conclusion.** Le jeu reste favorable au joueur, mais il devient plus « risqué » : les gains sont deux fois plus dispersés.
 
   **À retenir.** $E(X) = \sum p_i x_i$ et $V(X) = E\left(X^2\right) - E(X)^2$. Un jeu est équitable si l’espérance du gain est nulle. Pour une transformation affine : $E(aX + b) = aE(X) + b$ et $\sigma(aX + b) = |a|\,\sigma(X)$.
 ---

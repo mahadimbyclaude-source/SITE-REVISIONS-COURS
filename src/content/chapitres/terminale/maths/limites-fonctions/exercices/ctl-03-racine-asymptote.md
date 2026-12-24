@@ -25,36 +25,70 @@ indices:
     Question 4 : avec l’écriture de la question 3, $f(x) < \dfrac{1}{2}$ équivaut à $x < \sqrt{x^2 + x}$. Les deux membres sont positifs : compare leurs carrés.
 
 correction: |
-  **1.** $f(x)$ existe si et seulement si $x^2 + x \geq 0$. Or $x^2 + x = x(x + 1)$ est un trinôme de racines $-1$ et $0$, positif à l’extérieur des racines. Donc $f$ est définie sur $\interof{-\infty}{-1} \cup \interfo{0}{+\infty}$.
+  > **1. Démarche.** Une racine carrée existe si et seulement si ce qu’elle contient est positif ou nul. On étudie donc le signe de $x^2 + x$.
 
-  **2.** En $-\infty$, $x^2 + x$ tend vers $+\infty$ (terme de plus haut degré), donc $\sqrt{x^2 + x}$ tend vers $+\infty$ par composition. De plus $-x$ tend vers $+\infty$. Par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$.
+  **Étape 1 : factorisation.** $x^2 + x = x(x + 1)$. Les racines sont $-1$ et $0$.
 
-  **3.** En $+\infty$, on a une forme « $\infty - \infty$ ». Pour $x > 0$, on multiplie et on divise par $\sqrt{x^2 + x} + x > 0$ :
+  **Étape 2 : signe.** Le coefficient de $x^2$ est $1 > 0$ : le trinôme est positif à l’extérieur des racines.
+
+  **Conclusion.** $f$ est définie sur $\interof{-\infty}{-1} \cup \interfo{0}{+\infty}$.
+
+  > **2. Démarche.** On cherche la limite de $\sqrt{x^2 + x}$ par composition, puis celle de $-x$.
+
+  **Étape 1 : sous la racine.** $x^2 + x = x^2\left(1 + \dfrac{1}{x}\right)$ tend vers $+\infty$ en $-\infty$. Par composition, $\sqrt{x^2 + x}$ tend vers $+\infty$.
+
+  **Étape 2 : l’autre terme.** $-x$ tend vers $+\infty$.
+
+  **Conclusion.** Par somme, $\lim\limits_{x \to -\infty} f(x) = +\infty$ (pas d’indétermination).
+
+  > **3. Démarche.** Forme « $\infty - \infty$ » avec une racine : quantité conjuguée, puis factorisation par $x$.
+
+  **Étape 1 : quantité conjuguée.** Pour $x > 0$ :
 
   $$
-  f(x) = \frac{(x^2 + x) - x^2}{\sqrt{x^2 + x} + x} = \frac{x}{\sqrt{x^2 + x} + x}.
+  \begin{aligned}
+  f(x) &= \frac{\left(\sqrt{x^2 + x} - x\right)\left(\sqrt{x^2 + x} + x\right)}{\sqrt{x^2 + x} + x} \\
+  &= \frac{(x^2 + x) - x^2}{\sqrt{x^2 + x} + x} \\
+  &= \frac{x}{\sqrt{x^2 + x} + x}.
+  \end{aligned}
   $$
 
-  Pour $x > 0$, $\sqrt{x^2 + x} = \sqrt{x^2\left(1 + \frac{1}{x}\right)} = x\sqrt{1 + \frac{1}{x}}$, donc :
+  **Étape 2 : factorisation par $x$.** Comme $x > 0$, $\sqrt{x^2 + x} = x\sqrt{1 + \dfrac{1}{x}}$ :
 
   $$
-  f(x) = \frac{x}{x\left(\sqrt{1 + \frac{1}{x}} + 1\right)} = \frac{1}{\sqrt{1 + \frac{1}{x}} + 1}.
+  \begin{aligned}
+  f(x) &= \frac{x}{x\left(\sqrt{1 + \frac{1}{x}} + 1\right)} \\
+  &= \frac{1}{\sqrt{1 + \frac{1}{x}} + 1}.
+  \end{aligned}
   $$
 
-  Par composition, $\sqrt{1 + \frac{1}{x}}$ tend vers $1$. Donc $\lim\limits_{x \to +\infty} f(x) = \dfrac{1}{2}$ : la droite d’équation $y = \dfrac{1}{2}$ est asymptote horizontale à la courbe de $f$ en $+\infty$.
+  **Étape 3 : limite.** $1 + \dfrac{1}{x}$ tend vers $1$, donc la racine tend vers $1$ par composition.
 
-  **4.** Pour $x = 0$, $f(0) = 0 < \dfrac{1}{2}$. Pour $x > 0$, d’après la question 3, $f(x) = \dfrac{x}{\sqrt{x^2 + x} + x}$ avec un dénominateur strictement positif. Donc :
+  **Conclusion.** $\lim\limits_{x \to +\infty} f(x) = \dfrac{1}{2}$ : la droite d’équation $y = \dfrac{1}{2}$ est asymptote horizontale à la courbe en $+\infty$.
+
+  > **4. Démarche.** On traite $x = 0$ à part. Pour $x > 0$, on transforme l’inégalité en une inégalité équivalente plus simple, jusqu’à une évidence.
+
+  **Étape 1 : cas $x = 0$.** $f(0) = 0 < \dfrac{1}{2}$.
+
+  **Étape 2 : cas $x > 0$.** On utilise $f(x) = \dfrac{x}{\sqrt{x^2 + x} + x}$, avec un dénominateur strictement positif :
 
   $$
-  f(x) < \frac{1}{2} \iff 2x < \sqrt{x^2 + x} + x \iff x < \sqrt{x^2 + x}.
+  \begin{aligned}
+  f(x) < \frac{1}{2} &\iff 2x < \sqrt{x^2 + x} + x \\
+  &\iff x < \sqrt{x^2 + x} \\
+  &\iff x^2 < x^2 + x \\
+  &\iff 0 < x.
+  \end{aligned}
   $$
 
-  Les deux membres de la dernière inégalité sont positifs, et la fonction carré est strictement croissante sur $\interfo{0}{+\infty}$ : elle équivaut à $x^2 < x^2 + x$, soit $0 < x$, ce qui est vrai.
+  Pour passer à la troisième ligne, on a élevé au carré deux nombres positifs, ce qui conserve l’ordre. La dernière inégalité est vraie.
 
-  Ainsi $f(x) < \dfrac{1}{2}$ pour tout $x \geq 0$ : sur $\interfo{0}{+\infty}$, la courbe de $f$ est **en dessous** de son asymptote d’équation $y = \dfrac{1}{2}$.
+  **Conclusion.** Pour tout $x \geq 0$, $f(x) < \dfrac{1}{2}$ : sur $\interfo{0}{+\infty}$, la courbe est en dessous de son asymptote.
 
-  **5.** On pose $X = f(x)$.
+  > **5. Démarche.** $g$ est la composée de $f$ et de l’exponentielle. On pose $X = f(x)$ et on réutilise les limites déjà trouvées.
 
-  - En $-\infty$, $X$ tend vers $+\infty$ (question 2) et $\lim\limits_{X \to +\infty} \mathrm{e}^X = +\infty$. Donc $\lim\limits_{x \to -\infty} g(x) = +\infty$.
-  - En $+\infty$, $X$ tend vers $\dfrac{1}{2}$ (question 3) et $\lim\limits_{X \to \frac{1}{2}} \mathrm{e}^X = \mathrm{e}^{\frac{1}{2}} = \sqrt{\mathrm{e}}$. Donc $\lim\limits_{x \to +\infty} g(x) = \sqrt{\mathrm{e}}$.
+  - **En $-\infty$ :** $X$ tend vers $+\infty$ (question 2) et $\mathrm{e}^X$ tend vers $+\infty$. Donc $\lim\limits_{x \to -\infty} g(x) = +\infty$.
+  - **En $+\infty$ :** $X$ tend vers $\dfrac{1}{2}$ (question 3) et $\mathrm{e}^X$ tend vers $\mathrm{e}^{\frac{1}{2}} = \sqrt{\mathrm{e}}$. Donc $\lim\limits_{x \to +\infty} g(x) = \sqrt{\mathrm{e}}$.
+
+  **À retenir.** La quantité conjuguée est utile deux fois : pour calculer la limite, puis pour comparer la fonction à sa limite. Attention, $\sqrt{x^2} = x$ n’est vrai que pour $x \geq 0$.
 ---

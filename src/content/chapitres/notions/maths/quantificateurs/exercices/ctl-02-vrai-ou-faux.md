@@ -30,42 +30,98 @@ indices:
 correction: |
   > **1. Démarche.** On écrit la forme canonique.
 
-  Vraie. Soit $x \in \R$ : $x^2 + 4x + 5 = (x + 2)^2 + 1 \geq 1 > 0$.
+  Soit $x$ un réel quelconque. On écrit la forme canonique :
+
+  $$
+  \begin{aligned}
+  x^2 + 4x + 5 &= (x + 2)^2 - 4 + 5 \\
+  &= (x + 2)^2 + 1.
+  \end{aligned}
+  $$
+
+  Or $(x + 2)^2 \geq 0$, donc $x^2 + 4x + 5 \geq 1 > 0$.
+
+  **Conclusion.** La proposition est vraie.
 
   > **2. Démarche.** On calcule le discriminant.
 
-  Fausse : $\Delta = 9 - 12 = -3 < 0$, donc l’équation n’a aucune solution réelle.
+  $\Delta = 3^2 - 4 \times 1 \times 3 = 9 - 12 = -3 < 0$ : l’équation n’a aucune solution réelle.
+
+  **Conclusion.** Aucun réel ne convient : la proposition est fausse.
 
   > **3. Démarche.** On factorise et on utilise trois entiers consécutifs.
 
-  Vraie. Soit $n \in \N$ : $n^3 - n = n(n^2 - 1) = (n - 1)n(n + 1)$. Parmi trois entiers consécutifs, l’un est un multiple de $3$, donc leur produit est divisible par $3$. (Pour $n = 0$, le produit vaut $0$, qui est bien divisible par $3$.)
+  **Étape 1 : factorisation.** Soit $n$ un entier naturel quelconque :
+
+  $$
+  \begin{aligned}
+  n^3 - n &= n(n^2 - 1) \\
+  &= (n - 1)n(n + 1).
+  \end{aligned}
+  $$
+
+  **Étape 2 : divisibilité.** $n - 1$, $n$ et $n + 1$ sont trois entiers consécutifs. L’un d’eux est un multiple de $3$, donc leur produit aussi.
+
+  **Conclusion.** La proposition est vraie.
 
   > **4. Démarche.** On teste les petites valeurs de $n$.
 
-  Fausse : pour $n = 3$, $2^3 = 8 < 9 = 3^2$.
+  Pour $n = 3$, $2^3 = 8$ et $3^2 = 9$. Or $8 < 9$ : l’inégalité $2^n \geq n^2$ est fausse pour cet entier.
+
+  **Conclusion.** Ce contre-exemple suffit : la proposition est fausse.
 
   > **5. Démarche.** On choisit $y$ en fonction de $x$.
 
-  Vraie. Soit $x \in \R$ et $y = |x| + 1$. Comme $y \geq 1$, on a $y^2 \geq y = |x| + 1 > |x| \geq x$.
+  **Étape 1 : choix de $y$.** Soit $x$ un réel quelconque. On pose $y = |x| + 1$ : ce nombre dépend de $x$, ce qui est autorisé.
+
+  **Étape 2 : vérification.** $y \geq 1$. On multiplie par $y > 0$ : $y^2 \geq y$. Donc :
+
+  $$
+  y^2 \geq |x| + 1 > |x| \geq x.
+  $$
+
+  **Conclusion.** Pour tout réel $x$, on a trouvé un $y$ qui convient : la proposition est vraie.
 
   > **6. Démarche.** On montre qu’aucun $y$ ne convient pour tous les $x$.
 
-  Fausse. Soit $y \in \R$ ; pour $x = y^2$, on n’a pas $y^2 > x$. Aucun $y$ ne convient pour tous les $x$.
+  Un même réel $y$ devrait convenir pour tous les réels $x$. Soit $y$ un réel quelconque. Pour $x = y^2$, l’inégalité $y^2 > x$ devient $y^2 > y^2$, ce qui est faux.
+
+  **Conclusion.** Aucun $y$ ne convient pour tous les $x$ : la proposition est fausse.
 
   > **7. Démarche.** On étudie le signe de $x^2 - x$ sur l’intervalle.
 
-  Fausse. Soit $x \in \interoo{0}{1}$ : $x^2 - x = x(x - 1)$ avec $x > 0$ et $x - 1 < 0$, donc $x^2 - x < 0$, soit $x^2 < x$.
+  Soit $x$ un réel quelconque de $\interoo{0}{1}$ :
+
+  $$
+  x^2 - x = x(x - 1).
+  $$
+
+  Or $x > 0$ et $x - 1 < 0$, donc $x^2 - x < 0$, c’est-à-dire $x^2 < x$.
+
+  **Conclusion.** Aucun réel de $\interoo{0}{1}$ ne vérifie $x^2 > x$ : la proposition est fausse.
 
   > **8. Démarche.** Pour un $a$ quelconque, le discriminant garantit l’existence de $x$.
 
-  Vraie. Soit $a \in \R$ : le discriminant de $x^2 - ax - 1$ vaut $a^2 + 4 > 0$, donc l’équation a deux solutions réelles.
+  Soit $a$ un réel quelconque. On calcule le discriminant de $x^2 - ax - 1$ :
+
+  $$
+  \Delta = (-a)^2 - 4 \times 1 \times (-1) = a^2 + 4.
+  $$
+
+  Or $a^2 \geq 0$, donc $\Delta \geq 4 > 0$ : l’équation a deux solutions réelles.
+
+  **Conclusion.** Pour tout réel $a$, il existe un réel $x$ qui convient : la proposition est vraie.
 
   > **9. Démarche.** On échange les quantificateurs et on nie la propriété finale.
 
-  - Négation de 2 : $\forall x \in \R,\ x^2 + 3x + 3 \neq 0$.
-  - Négation de 4 : $\exists n \in \N,\ 2^n < n^2$.
-  - Négation de 6 : $\forall y \in \R,\ \exists x \in \R,\ y^2 \leq x$.
-  - Négation de 7 : $\forall x \in \interoo{0}{1},\ x^2 \leq x$.
+  Les propositions fausses sont les propositions 2, 4, 6 et 7. On échange $\forall$ et $\exists$, puis on nie la propriété finale :
+
+  | Proposition fausse | Négation (vraie) |
+  | --- | --- |
+  | 2 | $\forall x \in \R,\ x^2 + 3x + 3 \neq 0$ |
+  | 4 | $\exists n \in \N,\ 2^n < n^2$ |
+  | 6 | $\forall y \in \R,\ \exists x \in \R,\ y^2 \leq x$ |
+  | 7 | $\forall x \in \interoo{0}{1},\ x^2 \leq x$ |
 
   **À retenir.** Les propositions 5 et 6 ne diffèrent que par l’ordre des quantificateurs, et elles n’ont pas la même valeur de vérité.
 ---

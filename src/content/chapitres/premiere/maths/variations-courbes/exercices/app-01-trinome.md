@@ -20,29 +20,54 @@ indices:
     Plus précis : $f'(x) = -4x + 8$ s’annule en $x = 2$. Le coefficient directeur $-4$ est négatif.
 
 correction: |
-  **1.** La fonction $f$ est dérivable sur $\R$ (fonction polynôme) et, pour tout réel $x$ :
+  > **1. Démarche.** $f$ est une fonction polynôme : on dérive terme à terme, avec $(x^2)' = 2x$.
+
+  $f$ est dérivable sur $\R$ et, pour tout réel $x$ :
 
   $$
-  f'(x) = -2 \times 2x + 8 = -4x + 8.
+  f'(x) = -2 \times 2x + 8 - 0 = -4x + 8.
   $$
 
-  **2.** La dérivée est une fonction affine de coefficient directeur $-4 < 0$, qui s'annule en $x = 2$ :
+  > **2. Démarche.** $f'(x)$ est une expression affine : on cherche pour quelles valeurs de $x$ elle est positive.
 
   $$
-  -4x + 8 > 0 \iff x < 2.
+  \begin{aligned}
+  -4x + 8 > 0 &\iff -4x > -8 \\
+  &\iff x < 2.
+  \end{aligned}
   $$
 
-  Donc $f'(x) > 0$ sur $\interoo{-\infty}{2}$, $f'(2) = 0$ et $f'(x) < 0$ sur $\interoo{2}{+\infty}$.
+  On divise par $-4$, nombre négatif : le sens de l’inégalité change.
 
-  **3.** On en déduit que $f$ est strictement croissante sur $\interof{-\infty}{2}$ puis strictement décroissante sur $\interfo{2}{+\infty}$. On calcule $f(2) = -2 \times 4 + 16 - 3 = 5$.
+  **Conclusion.** $f'(x)$ est positif sur $\interoo{-\infty}{2}$, nul en $2$ et négatif sur $\interoo{2}{+\infty}$.
+
+  > **3. Démarche.** Quand $f'$ est positive, $f$ est croissante ; quand $f'$ est négative, $f$ est décroissante. On complète avec la valeur de $f$ en $2$.
+
+  **Étape 1 : valeur en $2$.** $f(2) = -2 \times 2^2 + 8 \times 2 - 3 = -8 + 16 - 3 = 5$.
+
+  **Étape 2 : tableau.**
 
   $$
-  \begin{array}{c|ccccc}
-  x & -\infty & & 2 & & +\infty \\ \hline
-  f'(x) & & + & 0 & - & \\ \hline
-  f & & \nearrow & 5 & \searrow &
+  \begin{array}{|c|ccccc|}
+  \hline
+  x & -\infty & & 2 & & +\infty \\
+  \hline
+  f'(x) & & + & 0 & - & \\
+  \hline
+   & & & 5 & & \\
+  f & & \nearrow & & \searrow & \\
+   & & & & & \\
+  \hline
   \end{array}
   $$
 
-  **4.** D'après le tableau, le maximum de $f$ sur $\R$ est $5$, atteint en $x = 2$.
+  **Conclusion.** $f$ est croissante sur $\interof{-\infty}{2}$ et décroissante sur $\interfo{2}{+\infty}$.
+
+  > **4. Démarche.** On lit le maximum dans le tableau.
+
+  **Conclusion.** Le maximum de $f$ est $5$, atteint en $x = 2$.
+
+  *Vérification avec le chapitre sur le second degré :* $\alpha = -\dfrac{b}{2a} = -\dfrac{8}{-4} = 2$. On retrouve l’abscisse du sommet.
+
+  **À retenir.** L’ordre des étapes est toujours le même : dérivée, signe de la dérivée, tableau de variations. La valeur $5$ se calcule avec $f$, et non avec $f'$ : $f'(2)$ vaut $0$.
 ---

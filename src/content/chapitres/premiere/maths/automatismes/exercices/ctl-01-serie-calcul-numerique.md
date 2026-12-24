@@ -28,23 +28,88 @@ indices:
     Plus précis : pour les racines, cherche le plus grand carré parfait qui divise. Pour la 10, c’est une identité remarquable.
 
 correction: |
-  **1.** On réduit au même dénominateur $12$ : $\dfrac{3}{4} + \dfrac{5}{6} = \dfrac{9}{12} + \dfrac{10}{12} = \dfrac{19}{12}$.
+  > **1. Démarche.** Pour additionner, on réduit au même dénominateur. Le plus petit multiple commun à $4$ et à $6$ est $12$.
 
-  **2.** Diviser par une fraction revient à multiplier par son inverse : $\dfrac{2}{5} \div \dfrac{4}{15} = \dfrac{2}{5} \times \dfrac{15}{4} = \dfrac{30}{20} = \dfrac{3}{2}$.
+  $$
+  \begin{aligned}
+  \frac{3}{4} + \frac{5}{6} &= \frac{3 \times 3}{4 \times 3} + \frac{5 \times 2}{6 \times 2} \\
+  &= \frac{9}{12} + \frac{10}{12} \\
+  &= \frac{19}{12}.
+  \end{aligned}
+  $$
 
-  **3.** $\dfrac{2^7}{2^4} = 2^{7-4} = 2^3 = 8$.
+  > **2. Démarche.** Diviser par une fraction, c’est multiplier par son inverse. On simplifie avant de calculer.
 
-  **4.** Le plus grand carré parfait qui divise $72$ est $36$ : $\sqrt{72} = \sqrt{36 \times 2} = 6\sqrt{2}$.
+  $$
+  \frac{2}{5} \div \frac{4}{15} = \frac{2}{5} \times \frac{15}{4} = \frac{2 \times 3 \times 5}{5 \times 2 \times 2} = \frac{3}{2}.
+  $$
 
-  **5.** $15\ \%$ de $240$ : $0{,}15 \times 240 = 36$.
+  > **3. Démarche.** Pour un quotient de puissances du même nombre, on soustrait les exposants.
 
-  **6.** Une baisse de $30\ \%$ a pour coefficient $0{,}7$ : $120 \times 0{,}7 = 84$ €.
+  $$
+  \frac{2^7}{2^4} = 2^{7 - 4} = 2^3 = 8.
+  $$
 
-  **7.** Les coefficients se multiplient : $1{,}2 \times 1{,}5 = 1{,}8$. La hausse globale est de $80\ \%$ (et non de $70\ \%$).
+  > **4. Démarche.** On cherche le plus grand carré parfait qui divise $72$ : c’est $36$, car $72 = 36 \times 2$.
 
-  **8.** Une baisse de $20\ \%$ a pour coefficient $0{,}8$. L'évolution qui l'annule a pour coefficient $\dfrac{1}{0{,}8} = 1{,}25$ : c'est une hausse de $25\ \%$.
+  $$
+  \begin{aligned}
+  \sqrt{72} &= \sqrt{36 \times 2} \\
+  &= \sqrt{36} \times \sqrt{2} \\
+  &= 6\sqrt{2}.
+  \end{aligned}
+  $$
 
-  **9.** $0{,}00045 \times 2\,000\,000 = 4{,}5 \times 10^{-4} \times 2 \times 10^{6} = 9 \times 10^{2}$.
+  > **5. Démarche.** Prendre $15\ \%$ d’un nombre, c’est le multiplier par $\dfrac{15}{100}$. De tête, on décompose $15\ \% = 10\ \% + 5\ \%$.
 
-  **10.** C'est l'identité remarquable $(a + b)(a - b) = a^2 - b^2$ : $\left(\sqrt{5} + 1\right)\left(\sqrt{5} - 1\right) = \left(\sqrt{5}\right)^2 - 1^2 = 5 - 1 = 4$.
+  $10\ \%$ de $240$ font $24$, et $5\ \%$ font la moitié, soit $12$. Donc $15\ \%$ de $240$ font $24 + 12 = 36$.
+
+  > **6. Démarche.** Une baisse de $30\ \%$ correspond au coefficient multiplicateur $1 - 0{,}3 = 0{,}7$.
+
+  $$
+  120 \times 0{,}7 = 84.
+  $$
+
+  L’article soldé coûte $84$ €.
+
+  > **7. Démarche.** Pour deux évolutions successives, on multiplie les coefficients multiplicateurs, puis on revient au pourcentage.
+
+  $$
+  1{,}2 \times 1{,}5 = 1{,}8 = 1 + \frac{80}{100}.
+  $$
+
+  La hausse globale est de $80\ \%$, et non de $70\ \%$ : la seconde hausse porte sur un prix déjà augmenté.
+
+  > **8. Démarche.** L’évolution qui annule une baisse a pour coefficient multiplicateur l’inverse de celui de cette baisse.
+
+  Une baisse de $20\ \%$ a pour coefficient $0{,}8$. Son inverse est
+
+  $$
+  \frac{1}{0{,}8} = \frac{10}{8} = 1{,}25 = 1 + \frac{25}{100}.
+  $$
+
+  C’est une **hausse de $25\ \%$** qui annule une baisse de $20\ \%$.
+
+  > **9. Démarche.** On écrit chaque facteur en notation scientifique, puis on regroupe les nombres d’un côté et les puissances de $10$ de l’autre.
+
+  $0{,}00045 = 4{,}5 \times 10^{-4}$ et $2\,000\,000 = 2 \times 10^6$. Donc
+
+  $$
+  \begin{aligned}
+  0{,}00045 \times 2\,000\,000 &= (4{,}5 \times 2) \times 10^{-4 + 6} \\
+  &= 9 \times 10^2.
+  \end{aligned}
+  $$
+
+  > **10. Démarche.** On reconnaît l’identité remarquable $(a + b)(a - b) = a^2 - b^2$, avec $a = \sqrt{5}$ et $b = 1$.
+
+  $$
+  \begin{aligned}
+  \left(\sqrt{5} + 1\right)\left(\sqrt{5} - 1\right) &= \left(\sqrt{5}\right)^2 - 1^2 \\
+  &= 5 - 1 \\
+  &= 4.
+  \end{aligned}
+  $$
+
+  **À retenir.** Sans calculatrice, on gagne du temps en simplifiant **avant** de multiplier, en décomposant les pourcentages ($15 = 10 + 5$) et en repérant les identités remarquables. Pour les évolutions, le réflexe est toujours le coefficient multiplicateur.
 ---

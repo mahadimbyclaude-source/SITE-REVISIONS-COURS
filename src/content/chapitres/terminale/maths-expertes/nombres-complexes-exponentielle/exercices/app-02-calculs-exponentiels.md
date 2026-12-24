@@ -24,23 +24,69 @@ indices:
 correction: |
   > **1. Démarche.** On applique les règles de calcul des exponentielles, comme pour des puissances.
 
-  $z_1 z_2 = 6\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{3} - \frac{\pi}{4}\right)} = 6\,\mathrm{e}^{\mathrm{i}\frac{\pi}{12}}$ et $\dfrac{z_1}{z_2} = \dfrac{2}{3}\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{3} + \frac{\pi}{4}\right)} = \dfrac{2}{3}\,\mathrm{e}^{\mathrm{i}\frac{7\pi}{12}}$.
+  **Produit.** On multiplie les modules et on ajoute les arguments :
+
+  $$
+  \begin{aligned}
+  z_1 z_2 &= 2 \times 3\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{3} - \frac{\pi}{4}\right)} \\
+  &= 6\,\mathrm{e}^{\mathrm{i}\frac{\pi}{12}}.
+  \end{aligned}
+  $$
+
+  **Quotient.** On divise les modules et on soustrait les arguments :
+
+  $$
+  \begin{aligned}
+  \frac{z_1}{z_2} &= \frac{2}{3}\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{3} + \frac{\pi}{4}\right)} \\
+  &= \frac{2}{3}\,\mathrm{e}^{\mathrm{i}\frac{7\pi}{12}}.
+  \end{aligned}
+  $$
 
   > **2. Démarche.** La puissance multiplie l’exposant ; l’inverse change son signe et inverse le module.
 
-  $z_1^{\,3} = 2^3\,\mathrm{e}^{\mathrm{i}\frac{3\pi}{3}} = 8\,\mathrm{e}^{\mathrm{i}\pi} = -8$.
+  **Cube.** On élève le module au cube et on multiplie l’argument par $3$ :
 
-  $\dfrac{1}{z_1} = \dfrac{1}{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{3}}$.
+  $$
+  \begin{aligned}
+  z_1^{\,3} &= 2^3\,\mathrm{e}^{\mathrm{i}\left(3 \times \frac{\pi}{3}\right)} \\
+  &= 8\,\mathrm{e}^{\mathrm{i}\pi} \\
+  &= -8.
+  \end{aligned}
+  $$
+
+  **Inverse.** On inverse le module et on change le signe de l’argument :
+
+  $$
+  \frac{1}{z_1} = \frac{1}{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{3}}.
+  $$
 
   > **3. Démarche.** Le conjugué change le signe de l’argument ; l’opposé ajoute $\pi$, car $-1 = \mathrm{e}^{\mathrm{i}\pi}$.
 
-  $\overline{z_2} = 3\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$ et $-z_2 = \mathrm{e}^{\mathrm{i}\pi} \times 3\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}} = 3\,\mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}$.
+  **Conjugué.** On change le signe de l’argument : $\overline{z_2} = 3\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$.
+
+  **Opposé.** On écrit $-1 = \mathrm{e}^{\mathrm{i}\pi}$ :
+
+  $$
+  \begin{aligned}
+  -z_2 &= \mathrm{e}^{\mathrm{i}\pi} \times 3\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}} \\
+  &= 3\,\mathrm{e}^{\mathrm{i}\left(\pi - \frac{\pi}{4}\right)} \\
+  &= 3\,\mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}.
+  \end{aligned}
+  $$
+
+  *Attention :* $-3\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}}$ n’est pas une forme exponentielle, car $-3 < 0$.
 
   > **4. Démarche.** On écrit $\mathrm{i}$ sous forme exponentielle.
 
-  $\mathrm{i}\,z_1 = \mathrm{e}^{\mathrm{i}\frac{\pi}{2}} \times 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} = 2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}$.
+  $\mathrm{i}$ a pour module $1$ et pour argument $\dfrac{\pi}{2}$ :
 
-  Conclusion : $z_1 z_2 = 6\,\mathrm{e}^{\mathrm{i}\frac{\pi}{12}}$, $\dfrac{z_1}{z_2} = \dfrac{2}{3}\,\mathrm{e}^{\mathrm{i}\frac{7\pi}{12}}$, $z_1^{\,3} = 8\,\mathrm{e}^{\mathrm{i}\pi} = -8$, $\dfrac{1}{z_1} = \dfrac{1}{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{3}}$, $\overline{z_2} = 3\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$, $-z_2 = 3\,\mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}$ et $\mathrm{i}\,z_1 = 2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}$.
+  $$
+  \begin{aligned}
+  \mathrm{i}\,z_1 &= \mathrm{e}^{\mathrm{i}\frac{\pi}{2}} \times 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} \\
+  &= 2\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{2} + \frac{\pi}{3}\right)} \\
+  &= 2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{6}}.
+  \end{aligned}
+  $$
 
   **À retenir.** En forme exponentielle, les produits, quotients, puissances, conjugués et opposés se calculent de tête : on travaille sur les modules d’un côté et sur les arguments de l’autre.
 ---

@@ -84,9 +84,17 @@ correction: |
 
   > **8. Démarche.** On applique deux fois le principe de la question 1.
 
-  Notons $G$ la proposition « le chemin de gauche mène au village ». D’après la question 1, l’habitant répondrait « oui » à la question « $G$ ? » si et seulement si $C_A \iff G$ est vraie. Notons $R$ cette proposition « il répondrait oui à $G$ ».
+  **Étape 1 : ce que l’habitant répondrait à la question simple.** Notons $G$ la proposition « le chemin de gauche mène au village ». D’après la question 1, l’habitant $A$ répondrait « oui » à la question « $G$ ? » si et seulement si $C_A \iff G$ est vraie. Notons $R$ cette proposition : « il répondrait oui à la question $G$ ».
 
-  À la vraie question posée, « $R$ ? », il répond « oui » si et seulement si $C_A \iff R$, c’est-à-dire $C_A \iff (C_A \iff G)$, qui a la même valeur que $G$ (question 7.a). Sa réponse est donc « oui » exactement quand le chemin de gauche mène au village, qu’il soit chevalier ou menteur.
+  **Étape 2 : ce qu’il répond à la vraie question.** On lui demande en fait « $R$ ? ». Toujours d’après la question 1, il répond « oui » si et seulement si $C_A \iff R$ est vraie, c’est-à-dire
+
+  $$
+  C_A \iff (C_A \iff G).
+  $$
+
+  **Étape 3 : simplification.** D’après la question 7.a, cette proposition a la même valeur que $G$.
+
+  **Conclusion.** Il répond « oui » exactement quand le chemin de gauche mène au village, qu’il soit chevalier ou menteur. S’il répond « oui », on prend à gauche ; s’il répond « non », on prend l’autre chemin.
 
   **À retenir.** Traduire un problème en propositions et en équivalences le transforme en calcul. Pour un chevalier comme pour un menteur, « $A$ affirme $P$ » se traduit par $C_A \iff P$.
 ---

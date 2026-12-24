@@ -37,41 +37,87 @@ indices:
 correction: |
   > **1. Démarche.** On calcule l’intégrale avec une primitive de $\dfrac{1}{x}$.
 
-  $I = \Big[\ln x\Big]_1^2 = \ln 2 - \ln 1 = \ln 2$.
+  Une primitive de $\dfrac{1}{x}$ sur $\interff{1}{2}$ est $\ln x$ :
+
+  $$
+  \begin{aligned}
+  I &= \Big[\ln x\Big]_1^2 \\
+  &= \ln 2 - \ln 1 \\
+  &= \ln 2.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $I = \ln 2$ : encadrer $I$ revient à encadrer $\ln 2$.
 
   > **2.a. Démarche.** On compare l’aire de chaque bande sous la courbe à celle de deux rectangles, grâce à la monotonie de $f$, puis on additionne.
 
-  Sur $\interff{x_k}{x_{k+1}}$, $f$ est décroissante, donc $f(x_{k+1}) \leq f(x) \leq f(x_k)$. La bande sous la courbe entre $x_k$ et $x_{k+1}$ contient le rectangle de hauteur $f(x_{k+1})$ et elle est contenue dans le rectangle de hauteur $f(x_k)$, tous deux de largeur $h$ :
+  **Étape 1 : sur une bande.** Sur $\interff{x_k}{x_{k+1}}$, $f$ est décroissante, donc $f(x_{k+1}) \leq f(x) \leq f(x_k)$. On intègre cet encadrement sur un intervalle de largeur $h$ :
 
   $$
   h\,f(x_{k+1}) \leq \int_{x_k}^{x_{k+1}} \frac{1}{x}\,\mathrm{d}x \leq h\,f(x_k).
   $$
 
-  En additionnant pour $k = 0, 1, 2, 3$ (relation de Chasles), on obtient $s_4 \leq I \leq S_4$.
+  La bande sous la courbe contient le petit rectangle, et elle est contenue dans le grand.
+
+  **Étape 2 : addition.** On additionne ces encadrements pour $k = 0$, $1$, $2$ et $3$. Au milieu, la relation de Chasles redonne $I$.
+
+  **Conclusion.** À gauche, on obtient $h\big(f(x_1) + f(x_2) + f(x_3) + f(x_4)\big) = s_4$. À droite, on obtient $h\big(f(x_0) + f(x_1) + f(x_2) + f(x_3)\big) = S_4$. Donc $s_4 \leq I \leq S_4$.
 
   > **2.b. Démarche.** On calcule les deux sommes avec les fractions exactes, puis on les compare à $\ln 2$.
 
-  $$
-  S_4 = \frac{1}{4}\left(1 + \frac{4}{5} + \frac{2}{3} + \frac{4}{7}\right) = \frac{1}{4} \times \frac{1\,276}{420} = \frac{319}{420} \approx 0,7595
-  $$
+  **Étape 1 : valeurs de $f$.**
+
+  | $x_k$ | $1$ | $1{,}25$ | $1{,}5$ | $1{,}75$ | $2$ |
+  | --- | --- | --- | --- | --- | --- |
+  | $f(x_k)$ | $1$ | $\dfrac{4}{5}$ | $\dfrac{2}{3}$ | $\dfrac{4}{7}$ | $\dfrac{1}{2}$ |
+
+  **Étape 2 : somme $S_4$.** Le dénominateur commun est $105$ :
 
   $$
-  s_4 = \frac{1}{4}\left(\frac{4}{5} + \frac{2}{3} + \frac{4}{7} + \frac{1}{2}\right) = \frac{1}{4} \times \frac{1\,066}{420} = \frac{533}{840} \approx 0,6345
+  \begin{aligned}
+  S_4 &= \frac{1}{4}\left(1 + \frac{4}{5} + \frac{2}{3} + \frac{4}{7}\right) \\
+  &= \frac{1}{4} \times \frac{105 + 84 + 70 + 60}{105} \\
+  &= \frac{319}{420} \approx 0{,}7595.
+  \end{aligned}
   $$
 
-  Donc $0,6345 \leq \ln 2 \leq 0,7596$ (on arrondit le minorant par défaut et le majorant par excès). La calculatrice donne $\ln 2 \approx 0,6931$ : c’est cohérent.
+  **Étape 3 : somme $s_4$.** Le dénominateur commun est $210$ :
+
+  $$
+  \begin{aligned}
+  s_4 &= \frac{1}{4}\left(\frac{4}{5} + \frac{2}{3} + \frac{4}{7} + \frac{1}{2}\right) \\
+  &= \frac{1}{4} \times \frac{168 + 140 + 120 + 105}{210} \\
+  &= \frac{533}{840} \approx 0{,}6345.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $0{,}6345 \leq \ln 2 \leq 0{,}7596$ (on arrondit le minorant par défaut et le majorant par excès).
+
+  *Vérification :* la calculatrice donne $\ln 2 \approx 0{,}6931$, qui est bien dans l’intervalle.
 
   > **3. Démarche.** On écrit les deux sommes l’une sous l’autre : elles ont tous leurs termes en commun sauf le premier de $S_n$ et le dernier de $s_n$.
 
-  $$
-  S_n - s_n = h\big(f(x_0) + \dots + f(x_{n-1})\big) - h\big(f(x_1) + \dots + f(x_n)\big) = h\big(f(x_0) - f(x_n)\big)
-  $$
+  **Étape 1 : différence.** Les termes $f(x_1), \dots, f(x_{n-1})$ sont dans les deux sommes : ils se simplifient. Il reste le premier terme de $S_n$ et le dernier de $s_n$ :
 
   $$
-  = \frac{1}{n}\left(1 - \frac{1}{2}\right) = \frac{1}{2n}.
+  \begin{aligned}
+  S_n - s_n &= h\big(f(x_0) - f(x_n)\big) \\
+  &= \frac{1}{n}\big(f(1) - f(2)\big) \\
+  &= \frac{1}{n}\left(1 - \frac{1}{2}\right) \\
+  &= \frac{1}{2n}.
+  \end{aligned}
   $$
 
-  On veut $\dfrac{1}{2n} < 10^{-3}$, soit $n > 500$ : il faut au moins $501$ intervalles.
+  **Étape 2 : nombre d’intervalles.**
+
+  $$
+  \begin{aligned}
+  \frac{1}{2n} < 10^{-3} &\iff 2n > 1\,000 \\
+  &\iff n > 500.
+  \end{aligned}
+  $$
+
+  **Conclusion.** $S_n - s_n = \dfrac{1}{2n}$, et il faut au moins $501$ intervalles.
 
   > **4. Démarche.** À l’étape $k$, le rectangle de gauche a pour hauteur $f(x_k)$ et celui de droite $f(x_{k+1})$, avec $x_k = 1 + kh$. Chacun a pour aire $h$ fois sa hauteur.
 
@@ -86,7 +132,7 @@ correction: |
       return s, S
   ```
 
-  `encadrement(501)` renvoie environ `(0.69265, 0.69365)`, qui encadre bien $\ln 2 \approx 0,69315$.
+  `encadrement(501)` renvoie environ `(0.69265, 0.69365)`, qui encadre bien $\ln 2 \approx 0{,}69315$.
 
   **À retenir.** Pour une fonction monotone, les sommes de rectangles « à gauche » et « à droite » encadrent l’intégrale, et leur écart vaut $h\,\big|f(b) - f(a)\big|$. On en déduit le nombre de rectangles nécessaires pour une précision donnée.
 ---

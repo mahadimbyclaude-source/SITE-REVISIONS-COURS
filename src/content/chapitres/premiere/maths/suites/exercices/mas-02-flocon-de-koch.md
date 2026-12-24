@@ -61,10 +61,21 @@ correction: |
 
   $$
   c_n = 3 \times 4^n,
-  \qquad
-  \ell_n = \left(\frac{1}{3}\right)^n = \frac{1}{3^n},
-  \qquad
-  p_n = c_n \times \ell_n = 3 \times \frac{4^n}{3^n} = 3\left(\frac{4}{3}\right)^n.
+  $$
+
+  $$
+  \begin{aligned}
+  \ell_n &= \left(\frac{1}{3}\right)^n \\
+  &= \frac{1}{3^n},
+  \end{aligned}
+  $$
+
+  $$
+  \begin{aligned}
+  p_n &= c_n \times \ell_n \\
+  &= 3 \times \frac{4^n}{3^n} \\
+  &= 3\left(\frac{4}{3}\right)^n.
+  \end{aligned}
   $$
 
   > **3. Démarche.** $(p_n)$ est géométrique de raison $\dfrac{4}{3} > 1$ et de premier terme positif. Pour le seuil, on calcule les termes à la calculatrice (ou avec une boucle) jusqu’à dépasser $1000$.
@@ -83,15 +94,20 @@ correction: |
 
   > **5. Démarche.** L’aire ajoutée est celle de $c_n$ petits triangles équilatéraux identiques, de côté $\dfrac{\ell_n}{3}$. On calcule cette aire avec les expressions de la question 2, puis on simplifie les puissances.
 
-  Chaque petit triangle a pour côté $\dfrac{\ell_n}{3} = \dfrac{1}{3^{n+1}}$, donc pour aire $\dfrac{\sqrt{3}}{4} \times \dfrac{1}{9^{n+1}}$. Il y en a $c_n = 3 \times 4^n$, d’où l’aire ajoutée :
+  **Étape 1 : aire ajoutée.** Chaque petit triangle a pour côté $\dfrac{\ell_n}{3} = \dfrac{1}{3^{n+1}}$, donc pour aire $\dfrac{\sqrt{3}}{4} \times \dfrac{1}{9^{n+1}}$. Il y en a $c_n = 3 \times 4^n$, d’où l’aire ajoutée :
 
   $$
-  3 \times 4^n \times \frac{\sqrt{3}}{4} \times \frac{1}{9^{n+1}} = \frac{3\sqrt{3}}{4 \times 9} \times \frac{4^n}{9^n} = \frac{\sqrt{3}}{12}\left(\frac{4}{9}\right)^n.
+  \begin{aligned}
+  3 \times 4^n \times \frac{\sqrt{3}}{4} \times \frac{1}{9^{n+1}} &= \frac{3\sqrt{3}}{4 \times 9} \times \frac{4^n}{9^n} \\
+  &= \frac{\sqrt{3}}{12}\left(\frac{4}{9}\right)^n.
+  \end{aligned}
   $$
 
-  Donc $\mathcal{A}_{n+1} = \mathcal{A}_n + \dfrac{\sqrt{3}}{12}\left(\dfrac{4}{9}\right)^n$.
+  **Conclusion.** $\mathcal{A}_{n+1} = \mathcal{A}_n + \dfrac{\sqrt{3}}{12}\left(\dfrac{4}{9}\right)^n$.
 
   > **6. Démarche.** On écrit la relation de la question 5 pour $k = 0$, $1$, …, $n - 1$, et on additionne membre à membre : les aires intermédiaires $\mathcal{A}_1$, …, $\mathcal{A}_{n-1}$ apparaissent des deux côtés et se simplifient. Il reste une somme de termes d’une suite géométrique.
+
+  **Étape 1 : additionner les relations.** On écrit la relation de la question 5 pour $k = 0$, $1$, …, $n - 1$ :
 
   $$
   \begin{aligned}
@@ -102,25 +118,45 @@ correction: |
   \end{aligned}
   $$
 
-  En additionnant : $\mathcal{A}_n = \mathcal{A}_0 + \dfrac{\sqrt{3}}{12}\left(1 + \dfrac{4}{9} + \cdots + \left(\dfrac{4}{9}\right)^{n-1}\right)$.
-
-  La parenthèse est la somme de $n$ termes d’une suite géométrique de premier terme $1$ et de raison $\dfrac{4}{9}$ :
+  En additionnant membre à membre, $\mathcal{A}_1$, …, $\mathcal{A}_{n-1}$ se simplifient. On met $\dfrac{\sqrt{3}}{12}$ en facteur :
 
   $$
-  1 + \frac{4}{9} + \cdots + \left(\frac{4}{9}\right)^{n-1} = \frac{1 - \left(\frac{4}{9}\right)^n}{1 - \frac{4}{9}} = \frac{9}{5}\left(1 - \left(\frac{4}{9}\right)^n\right).
+  \mathcal{A}_n = \mathcal{A}_0 + \frac{\sqrt{3}}{12}\left(1 + \frac{4}{9} + \cdots + \left(\frac{4}{9}\right)^{n-1}\right).
   $$
 
-  Donc
+  **Étape 2 : somme géométrique.** La parenthèse est la somme de $n$ termes d’une suite géométrique de premier terme $1$ et de raison $\dfrac{4}{9}$. Comme $1 - \dfrac{4}{9} = \dfrac{5}{9}$ :
 
   $$
-  \mathcal{A}_n = \frac{\sqrt{3}}{4} + \frac{\sqrt{3}}{12} \times \frac{9}{5}\left(1 - \left(\frac{4}{9}\right)^n\right) = \frac{\sqrt{3}}{4} + \frac{3\sqrt{3}}{20} - \frac{3\sqrt{3}}{20}\left(\frac{4}{9}\right)^n = \frac{2\sqrt{3}}{5} - \frac{3\sqrt{3}}{20}\left(\frac{4}{9}\right)^n,
+  \begin{aligned}
+  1 + \frac{4}{9} + \cdots + \left(\frac{4}{9}\right)^{n-1} &= \frac{1 - \left(\frac{4}{9}\right)^n}{1 - \frac{4}{9}} \\
+  &= \frac{9}{5}\left(1 - \left(\frac{4}{9}\right)^n\right).
+  \end{aligned}
   $$
 
-  car $\dfrac{\sqrt{3}}{4} + \dfrac{3\sqrt{3}}{20} = \dfrac{5\sqrt{3} + 3\sqrt{3}}{20} = \dfrac{8\sqrt{3}}{20} = \dfrac{2\sqrt{3}}{5}$.
+  **Étape 3 : expression de $\mathcal{A}_n$.** Avec $\mathcal{A}_0 = \dfrac{\sqrt{3}}{4}$ et $\dfrac{\sqrt{3}}{12} \times \dfrac{9}{5} = \dfrac{3\sqrt{3}}{20}$ :
 
-  Pour $n = 0$, la formule donne $\dfrac{8\sqrt{3}}{20} - \dfrac{3\sqrt{3}}{20} = \dfrac{\sqrt{3}}{4} = \mathcal{A}_0$ : elle est vraie pour tout $n \in \N$.
+  $$
+  \begin{aligned}
+  \mathcal{A}_n &= \frac{\sqrt{3}}{4} + \frac{3\sqrt{3}}{20}\left(1 - \left(\frac{4}{9}\right)^n\right) \\
+  &= \frac{\sqrt{3}}{4} + \frac{3\sqrt{3}}{20} - \frac{3\sqrt{3}}{20}\left(\frac{4}{9}\right)^n.
+  \end{aligned}
+  $$
 
-  Vérification pour $n = 1$ : $\mathcal{A}_1 = \dfrac{2\sqrt{3}}{5} - \dfrac{3\sqrt{3}}{20} \times \dfrac{4}{9} = \dfrac{6\sqrt{3}}{15} - \dfrac{\sqrt{3}}{15} = \dfrac{\sqrt{3}}{3}$, et directement $\mathcal{A}_0 + \dfrac{\sqrt{3}}{12} = \dfrac{3\sqrt{3} + \sqrt{3}}{12} = \dfrac{\sqrt{3}}{3}$.
+  Or
+
+  $$
+  \begin{aligned}
+  \frac{\sqrt{3}}{4} + \frac{3\sqrt{3}}{20} &= \frac{5\sqrt{3} + 3\sqrt{3}}{20} \\
+  &= \frac{8\sqrt{3}}{20} \\
+  &= \frac{2\sqrt{3}}{5}.
+  \end{aligned}
+  $$
+
+  **Étape 4 : le rang $0$.** Le raisonnement précédent suppose $n \geq 1$. Pour $n = 0$, la formule donne $\dfrac{8\sqrt{3}}{20} - \dfrac{3\sqrt{3}}{20} = \dfrac{\sqrt{3}}{4} = \mathcal{A}_0$ : elle reste vraie.
+
+  **Conclusion.** Pour tout $n \in \N$, $\mathcal{A}_n = \dfrac{2\sqrt{3}}{5} - \dfrac{3\sqrt{3}}{20}\left(\dfrac{4}{9}\right)^n$.
+
+  *Vérification pour $n = 1$ :* la formule donne $\dfrac{6\sqrt{3}}{15} - \dfrac{\sqrt{3}}{15} = \dfrac{\sqrt{3}}{3}$. Directement, $\mathcal{A}_0 + \dfrac{\sqrt{3}}{12} = \dfrac{3\sqrt{3} + \sqrt{3}}{12} = \dfrac{\sqrt{3}}{3}$.
 
   > **7. Démarche.** Comme $0 < \dfrac{4}{9} < 1$, les puissances $\left(\dfrac{4}{9}\right)^n$ se rapprochent de $0$ quand $n$ devient grand.
 

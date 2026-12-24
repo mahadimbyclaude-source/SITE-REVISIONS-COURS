@@ -47,55 +47,116 @@ correction: |
 
   > **Démarche.** Les trois inégalités se démontrent « en cascade » : on étudie chaque fois une fonction différence, et le signe de sa dérivée découle de l’inégalité précédente.
 
-  **1.** Soit $g(x) = x - \sin x$. Alors $g'(x) = 1 - \cos x \geq 0$, donc $g$ est croissante sur $\interfo{0}{+\infty}$ et $g(x) \geq g(0) = 0$ : $\sin x \leq x$.
+  **1.** **Étape 1 : fonction différence.** On pose $g(x) = x - \sin x$ sur $\interfo{0}{+\infty}$. Alors $g'(x) = 1 - \cos x \geq 0$, car $\cos x \leq 1$ : $g$ est croissante.
 
-  **2.** $k'(x) = -\sin x + x = g(x) \geq 0$ d’après la question 1. Donc $k$ est croissante sur $\interfo{0}{+\infty}$, et $k(x) \geq k(0) = 0$ : $\cos x \geq 1 - \dfrac{x^2}{2}$.
+  **Étape 2 : minimum.** Pour tout $x \geq 0$, $g(x) \geq g(0) = 0$.
 
-  **3.** $h'(x) = \cos x - 1 + \dfrac{x^2}{2} = k(x) \geq 0$ d’après la question 2. Donc $h$ est croissante sur $\interfo{0}{+\infty}$, et $h(x) \geq h(0) = 0$ : $\sin x \geq x - \dfrac{x^3}{6}$.
+  **Conclusion.** Pour tout $x \geq 0$, $\sin x \leq x$.
+
+  **2.** **Étape 1 : dérivée.** $k'(x) = -\sin x + x = g(x)$. D’après la question 1, $k'(x) \geq 0$ : $k$ est croissante sur $\interfo{0}{+\infty}$.
+
+  **Étape 2 : minimum.** Pour tout $x \geq 0$, $k(x) \geq k(0) = 1 - 1 + 0 = 0$.
+
+  **Conclusion.** Pour tout $x \geq 0$, $\cos x \geq 1 - \dfrac{x^2}{2}$.
+
+  **3.** **Étape 1 : dérivée.** La dérivée de $\dfrac{x^3}{6}$ est $\dfrac{3x^2}{6} = \dfrac{x^2}{2}$ :
+
+  $$
+  h'(x) = \cos x - 1 + \frac{x^2}{2} = k(x).
+  $$
+
+  D’après la question 2, $h'(x) \geq 0$ : $h$ est croissante sur $\interfo{0}{+\infty}$.
+
+  **Étape 2 : minimum.** Pour tout $x \geq 0$, $h(x) \geq h(0) = 0$.
+
+  **Conclusion.** Pour tout $x \geq 0$, $\sin x \geq x - \dfrac{x^3}{6}$.
 
   **Partie B.**
 
   > **4. Démarche.** On découpe le polygone en $n$ triangles isocèles identiques de sommet $O$. Dans l’un d’eux, la hauteur issue de $O$ crée un triangle rectangle, où l’on applique la définition du sinus.
 
-  Les $n$ angles au centre interceptent les $n$ côtés, qui ont la même longueur : ils sont égaux et font un tour complet, donc chacun mesure $\dfrac{2\pi}{n}$.
+  **Étape 1 : angle au centre.** Les $n$ côtés du polygone régulier ont la même longueur, donc les $n$ angles au centre sont égaux. Leur somme est $2\pi$ : chacun mesure $\dfrac{2\pi}{n}$.
 
-  Le triangle $AOB$ est isocèle en $O$ (avec $OA = OB = 1$). Soit $H$ le milieu de $[AB]$ : la droite $(OH)$ est la hauteur et la bissectrice issue de $O$, donc le triangle $AOH$ est rectangle en $H$ avec $\widehat{AOH} = \dfrac{\pi}{n}$. Ainsi $AH = OA \times \sin\dfrac{\pi}{n} = \sin\dfrac{\pi}{n}$, et $AB = 2AH = 2\sin\dfrac{\pi}{n}$.
+  **Étape 2 : triangle rectangle.** $OA = OB = 1$ : le triangle $AOB$ est isocèle en $O$. On note $H$ le milieu de $[AB]$. La droite $(OH)$ est à la fois hauteur et bissectrice issue de $O$ : le triangle $AOH$ est rectangle en $H$, et $\widehat{AOH} = \dfrac{\pi}{n}$.
 
-  Le périmètre vaut $n \times 2\sin\dfrac{\pi}{n}$, donc le demi-périmètre est $p_n = n\sin\left(\dfrac{\pi}{n}\right)$.
+  **Étape 3 : longueur du côté.**
+
+  $$
+  \begin{aligned}
+  AH &= OA \times \sin\left(\frac{\pi}{n}\right) = \sin\left(\frac{\pi}{n}\right) \\
+  AB &= 2AH = 2\sin\left(\frac{\pi}{n}\right)
+  \end{aligned}
+  $$
+
+  **Étape 4 : demi-périmètre.** Le périmètre est $n \times AB$, donc :
+
+  $$
+  p_n = \frac{n \times 2\sin\left(\frac{\pi}{n}\right)}{2} = n\sin\left(\frac{\pi}{n}\right).
+  $$
 
   > **5. Démarche.** On applique la formule avec $n = 6$ et une valeur remarquable, puis on reconnaît la figure.
 
-  $p_6 = 6\sin\dfrac{\pi}{6} = 6 \times \dfrac{1}{2} = 3$. L’hexagone régulier inscrit a des côtés égaux au rayon $1$ : son périmètre vaut $6$. C’est une première approximation, grossière, de $\pi$.
+  **Étape 1 : calcul.** $p_6 = 6\sin\left(\dfrac{\pi}{6}\right) = 6 \times \dfrac{1}{2} = 3$.
+
+  **Conclusion.** L’hexagone régulier inscrit a six côtés égaux au rayon $1$ : son périmètre est $6$ et son demi-périmètre est $3$. C’est une première approximation, grossière, de $\pi$.
 
   > **6. Démarche.** On applique l’encadrement de la partie A avec $x = \dfrac{\pi}{n} \geq 0$, puis on multiplie par $n > 0$ pour faire apparaître $p_n$.
 
-  Avec $x = \dfrac{\pi}{n}$ :
+  **Étape 1 : encadrement du sinus.** On applique la partie A avec $x = \dfrac{\pi}{n} \geq 0$, et $x^3 = \dfrac{\pi^3}{n^3}$ :
 
   $$
   \frac{\pi}{n} - \frac{\pi^3}{6n^3} \leq \sin\left(\frac{\pi}{n}\right) \leq \frac{\pi}{n}.
   $$
 
-  En multipliant par $n > 0$ : $\pi - \dfrac{\pi^3}{6n^2} \leq p_n \leq \pi$.
+  **Étape 2 : multiplication par $n > 0$.**
+
+  $$
+  \pi - \frac{\pi^3}{6n^2} \leq n\sin\left(\frac{\pi}{n}\right) \leq \pi.
+  $$
+
+  **Conclusion.** Pour tout $n \geq 3$, $\pi - \dfrac{\pi^3}{6n^2} \leq p_n \leq \pi$.
 
   > **7. Démarche.** L’encadrement a deux bornes qui tendent vers $\pi$ : le théorème des gendarmes conclut.
 
-  $\lim\limits_{n \to +\infty} \dfrac{\pi^3}{6n^2} = 0$, donc $\lim\limits_{n \to +\infty} \left(\pi - \dfrac{\pi^3}{6n^2}\right) = \pi$. Par le théorème des gendarmes, $\lim\limits_{n \to +\infty} p_n = \pi$.
+  **Étape 1 : limites des bornes.** $\dfrac{\pi^3}{6n^2}$ tend vers $0$, donc $\pi - \dfrac{\pi^3}{6n^2}$ tend vers $\pi$. L’autre borne est constante, égale à $\pi$.
 
-  Le périmètre $2p_n$ du polygone tend vers $2\pi$, le périmètre du cercle : quand le nombre de côtés augmente, le polygone « épouse » le cercle.
+  **Étape 2 : théorème des gendarmes.** $\lim\limits_{n \to +\infty} p_n = \pi$.
+
+  **Conclusion.** Le périmètre $2p_n$ du polygone tend vers $2\pi$, le périmètre du cercle : quand le nombre de côtés augmente, le polygone « épouse » le cercle.
 
   > **8. Démarche.** L’encadrement donne $0 \leq \pi - p_n \leq \dfrac{\pi^3}{6n^2}$ : il suffit d’évaluer ce majorant pour $n = 96$.
 
-  $0 \leq \pi - p_{96} \leq \dfrac{\pi^3}{6 \times 96^2} \approx 0,000\,56$. L’erreur est inférieure à $6 \times 10^{-4}$ : Archimède savait donc que $\pi \approx 3,141$.
+  **Étape 1 : majoration de l’erreur.** L’encadrement de la question 6 s’écrit $0 \leq \pi - p_n \leq \dfrac{\pi^3}{6n^2}$.
 
-  > **9. Démarche.** On ne peut pas utiliser la valeur de $\pi$ qu’on cherche à approcher : on majore $\pi^3$ avec $\pi < 3,2$, puis on résout une inéquation sur $n$.
-
-  Comme $\pi < 3,2$, on a $\dfrac{\pi^3}{6n^2} < \dfrac{3,2^3}{6n^2} = \dfrac{32,768}{6n^2}$. Il suffit donc que $\dfrac{32,768}{6n^2} \leq 10^{-4}$, c’est-à-dire :
+  **Étape 2 : cas $n = 96$.**
 
   $$
-  n^2 \geq \frac{32,768}{6 \times 10^{-4}} \approx 54\,613,3, \qquad\text{soit}\qquad n \geq 234.
+  \frac{\pi^3}{6 \times 96^2} = \frac{\pi^3}{55\,296} \approx 0{,}000\,56.
   $$
 
-  Pour $n = 234$, $0 \leq \pi - p_{234} < 10^{-4}$ : $p_{234}$ est une valeur approchée de $\pi$ à $10^{-4}$ près.
+  **Conclusion.** L’erreur est inférieure à $6 \times 10^{-4}$. Comme $p_{96} \approx 3{,}141\,03$, Archimède pouvait affirmer que $\pi$ est compris entre $3{,}141$ et $3{,}142$.
+
+  > **9. Démarche.** On ne peut pas utiliser la valeur de $\pi$ qu’on cherche à approcher : on majore $\pi^3$ avec $\pi < 3{,}2$, puis on résout une inéquation sur $n$.
+
+  **Étape 1 : majorer $\pi^3$.** On ne peut pas utiliser la valeur de $\pi$, qu’on cherche justement à approcher. Comme $\pi < 3{,}2$ :
+
+  $$
+  \frac{\pi^3}{6n^2} < \frac{3{,}2^3}{6n^2} = \frac{32{,}768}{6n^2}.
+  $$
+
+  **Étape 2 : inéquation.** Il suffit que ce majorant ne dépasse pas $10^{-4}$ :
+
+  $$
+  \begin{aligned}
+  & \frac{32{,}768}{6n^2} \leq 10^{-4} \\
+  \iff\ & n^2 \geq \frac{32{,}768}{6 \times 10^{-4}} \\
+  \iff\ & n \geq \sqrt{\frac{32{,}768}{6 \times 10^{-4}}}.
+  \end{aligned}
+  $$
+
+  Cette racine carrée est environ égale à $233{,}7$.
+
+  **Conclusion.** Pour $n = 234$, $0 \leq \pi - p_{234} < 10^{-4}$ : $p_{234}$ est une valeur approchée de $\pi$ à $10^{-4}$ près.
 
   **À retenir.** Des inégalités obtenues en cascade par l’étude de fonctions donnent des encadrements précis. Appliquées à une suite, elles fournissent à la fois sa limite (par les gendarmes) et une majoration explicite de l’erreur.
 ---

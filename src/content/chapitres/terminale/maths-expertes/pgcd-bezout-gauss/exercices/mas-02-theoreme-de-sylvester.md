@@ -56,11 +56,21 @@ correction: |
 
   > **3. Démarche.** On décrit toutes les écritures à partir de l’une d’entre elles grâce au théorème de Gauss, puis on choisit $k$ pour ramener $x$ entre $0$ et $b - 1$ : c’est une division euclidienne.
 
-  Soit $(x_0, y_0)$ une écriture donnée par la question 2. Si $n = ax + by$, alors $a(x - x_0) = b(y_0 - y)$ ; $b$ divise $a(x - x_0)$ et est premier avec $a$, donc, d’après le théorème de Gauss, $b$ divise $x - x_0$ : $x = x_0 + kb$, puis $y = y_0 - ka$. Réciproquement, ces couples conviennent.
+  **Étape 1 : toutes les écritures de $n$.** Soit $(x_0, y_0)$ une écriture donnée par la question 2. Si $n = ax + by$, alors $ax + by = ax_0 + by_0$, donc
 
-  **Existence.** On écrit la division euclidienne $x_0 = bq + r$ avec $0 \leq r \leq b - 1$ et on prend $k = -q$ : $x = r$ et $y = y_0 + qa$.
+  $$
+  a(x - x_0) = b(y_0 - y).
+  $$
 
-  **Unicité.** Si $x = x_0 + kb$ et $x' = x_0 + k'b$ sont tous deux dans $[0\,;\,b - 1]$, alors $|x - x'| = |k - k'|\,b \leq b - 1$, donc $k = k'$ et les couples sont égaux.
+  $b$ divise $a(x - x_0)$ et est premier avec $a$. D’après le théorème de Gauss, $b$ divise $x - x_0$ : il existe un entier $k$ tel que $x = x_0 + kb$, puis $y = y_0 - ka$.
+
+  Réciproquement, ces couples conviennent : $a(x_0 + kb) + b(y_0 - ka) = ax_0 + by_0 = n$.
+
+  **Étape 2 : existence.** On écrit la division euclidienne $x_0 = bq + r$, avec $0 \leq r \leq b - 1$, et on prend $k = -q$ : on obtient $x = r$ et $y = y_0 + qa$.
+
+  **Étape 3 : unicité.** Si $x = x_0 + kb$ et $x' = x_0 + k'b$ sont tous deux dans $[0\,;\,b - 1]$, alors $|x - x'| = |k - k'|\,b \leq b - 1$. Donc $k = k'$ et les couples sont égaux.
+
+  **Conclusion.** Il existe un unique couple $(x, y)$ tel que $n = ax + by$ et $0 \leq x \leq b - 1$.
 
   > **4. Démarche.** Un sens est immédiat ; pour l’autre, on part d’une écriture avec $x, y \geq 0$ et on la transforme en l’écriture privilégiée, en vérifiant que $y$ ne fait qu’augmenter.
 
@@ -77,7 +87,10 @@ correction: |
   Soit $n \geq ab - a - b + 1$, d’écriture privilégiée $n = ax + by$. Si l’on avait $y \leq -1$, alors, comme $x \leq b - 1$ :
 
   $$
-  n = ax + by \leq a(b - 1) - b = ab - a - b,
+  \begin{aligned}
+  n &= ax + by \leq a(b - 1) - b \\
+  &= ab - a - b,
+  \end{aligned}
   $$
 
   ce qui est faux. Donc $y \geq 0$, et $n$ est atteignable.
@@ -87,16 +100,32 @@ correction: |
   Soit $n = ax + by$ l’écriture privilégiée de $n$. Alors
 
   $$
-  g - n = a(b - 1) - b - ax - by = a(b - 1 - x) + b(-1 - y),
+  \begin{aligned}
+  g - n &= a(b - 1) - b - ax - by \\
+  &= a(b - 1 - x) + b(-1 - y),
+  \end{aligned}
   $$
 
   et $0 \leq b - 1 - x \leq b - 1$ : c’est l’écriture privilégiée de $g - n$. Or $y \geq 0$ si et seulement si $-1 - y \leq -1$, c’est-à-dire $-1 - y < 0$. D’après la question 4 : $n$ atteignable $\iff$ $g - n$ non atteignable.
 
   > **8. Démarche.** Les entiers non atteignables sont tous entre $1$ et $g$ ; dans $\{0, 1, \ldots, g\}$, l’application $n \mapsto g - n$ échange atteignables et non atteignables, qui sont donc en même nombre.
 
-  Les entiers négatifs ne sont pas atteignables, mais on ne compte que les entiers naturels. D’après la question 6, les entiers naturels non atteignables sont dans $\{0, 1, \ldots, g\}$, qui compte $g + 1 = ab - a - b + 1 = (a - 1)(b - 1)$ éléments. D’après la question 7, $n \mapsto g - n$ associe à chaque atteignable de cet ensemble un non atteignable, et réciproquement : il y en a autant de chaque sorte. Le nombre d’entiers naturels non atteignables est donc $\dfrac{(a - 1)(b - 1)}{2}$.
+  **Étape 1 : où sont les entiers non atteignables ?** On ne compte que les entiers naturels. D’après la question 6, ceux qui ne sont pas atteignables sont tous dans $\{0, 1, \ldots, g\}$. Cet ensemble a
 
-  Pour $a = 5$, $b = 7$ : $\dfrac{4 \times 6}{2} = 12$ et $g = 35 - 12 = 23$, ce qui correspond à la partie A.
+  $$
+  \begin{aligned}
+  g + 1 &= ab - a - b + 1 \\
+  &= (a - 1)(b - 1)
+  \end{aligned}
+  $$
+
+  éléments.
+
+  **Étape 2 : autant de chaque sorte.** D’après la question 7, l’application $n \mapsto g - n$ associe à chaque entier atteignable de cet ensemble un entier non atteignable, et réciproquement. Il y en a donc autant de chaque sorte : la moitié.
+
+  **Conclusion.** Il y a $\dfrac{(a - 1)(b - 1)}{2}$ entiers naturels non atteignables.
+
+  *Vérification pour $a = 5$ et $b = 7$ :* $\dfrac{4 \times 6}{2} = 12$ et $g = 35 - 12 = 23$, ce qui correspond à la partie A.
 
   > **9. Démarche.** $9$ et $20$ sont premiers entre eux ; on applique les questions 5, 6 et 8.
 
