@@ -44,7 +44,7 @@ for (const url of liste) {
   test(`rendu des formules : ${url}`, async ({ page }, info) => {
     // Pages d'exercices : beaucoup de cartes à vérifier une par une, donc plus de temps.
     // Glossaire : page très longue, dont la capture pleine page prend du temps.
-    test.slow(/\/(exercices-application|exos-controle|masochiste|exercices-personnalises|glossaire)\/$|^\/llg\/./.test(url), 'page longue');
+    test.slow(/\/(exercices-application|exos-controle|masochiste|exercices-personnalises|glossaire)\/$|^\/(llg|olympiades)\/./.test(url), 'page longue');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
 
@@ -878,6 +878,72 @@ test.describe('rubrique « LLG » : exercices du niveau des grands lycées', () 
     await page.goto('/premiere/physique-chimie/');
     await expect(page.locator('.chapitre-compact--llg')).toHaveCount(0);
   });
+});
+
+test.describe('rubrique « Road to Olympiades » : préparation aux Olympiades de Première', () => {
+  const ETAPES = [10, 10, 10, 10, 10, 8];
+
+  test('accueil et Première : on arrive à la liste des étapes', async ({ page }) => {
+    await page.goto('/');
+    const carte = page.locator('main a.carte', { has: page.locator('.carte-titre', { hasText: 'Road to Olympiades' }) });
+    await expect(carte).toHaveAttribute('href', '/olympiades/');
+    await expect(carte).toContainText('58 exercices en ligne');
+
+    await page.goto('/premiere/maths/');
+    await page.locator('.chapitre-compact--olympiades').click();
+    await expect(page).toHaveURL(/\/olympiades\/$/);
+    const etapes = page.locator('.olympiades-etapes a.chapitre-compact');
+    await expect(etapes).toHaveCount(6);
+    for (const i of ETAPES.keys()) await expect(etapes.nth(i)).toHaveAttribute('href', `/olympiades/etape-${i + 1}/`);
+    await expect(etapes.last()).toContainText('Exercices 51 à 58');
+    // Les exercices ne sont pas présentés comme des sujets officiels.
+    await expect(page.locator('main')).toContainText('ce ne sont pas des sujets officiels');
+
+    // La rubrique concerne les maths de Première : pas d'entrée ailleurs.
+    await page.goto('/terminale/maths/');
+    await expect(page.locator('.chapitre-compact--olympiades')).toHaveCount(0);
+  });
+
+  for (const [jour, texte] of [
+    ['2027-03-01T10:00:00+01:00', /9/],
+    ['2027-03-10T07:00:00+01:00', /./],
+    ['2027-03-11T10:00:00+01:00', null],
+  ] as const) {
+    test(`compte à rebours, vu le ${jour.slice(0, 10)}`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(jour));
+      await page.goto('/olympiades/');
+      const jours = page.locator('[data-jours]');
+      if (texte) await expect(jours).toHaveText(texte);
+      else await expect(jours).toBeHidden();
+    });
+  }
+
+  for (const [i, nb] of ETAPES.entries()) {
+    test(`étape ${i + 1} : exercices dans l’ordre, thème, durée, indices, correction et PDF`, async ({ page, request }) => {
+      await page.goto(`/olympiades/etape-${i + 1}/`);
+      await expect(page.locator('ul.outils li')).not.toHaveCount(0);
+      const exos = page.locator(EXO_SITE);
+      await expect(exos).toHaveCount(nb);
+      for (const exo of await exos.all()) {
+        const meta = exo.locator('.exo-meta');
+        await expect(meta).toContainText('Thème');
+        await expect(meta).toContainText('Durée estimée');
+        await expect(exo.locator('.btn-indice')).toHaveCount(1);
+        await expect(exo.locator('.correction-contenu')).toContainText('À retenir.');
+        await expect(exo.locator('.correction-contenu blockquote').first()).toContainText('Démarche.');
+      }
+
+      // La difficulté ne redescend jamais au cours d'une étape.
+      const difficultes = await exos.evaluateAll((l) => l.map((e) => Number((e as HTMLElement).dataset.difficulte)));
+      expect(difficultes).toEqual([...difficultes].sort((a, b) => a - b));
+
+      const lien = page.locator('a[data-pdf]');
+      await expect(lien).toHaveAttribute('href', `/pdf/olympiades/etape-${i + 1}.pdf`);
+      const reponse = await request.get(`/pdf/olympiades/etape-${i + 1}.pdf`);
+      expect(reponse.status()).toBe(200);
+      expect((await reponse.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+  }
 });
 
 test.describe('PDF des cours, des fiches et des exercices', () => {

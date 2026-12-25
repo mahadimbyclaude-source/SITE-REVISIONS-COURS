@@ -6,6 +6,7 @@
 //   exercices/<nom>.md     → un fichier par exercice ; le champ `type` choisit l'onglet
 //                            (application, controle, ou masochiste pour les exos très difficiles
 //                            du chapitre) ; « llg » range l'exercice dans la rubrique LLG (/llg/)
+//   olympiades/maths/etape-N/exercices/<nom>.md → rubrique « Road to Olympiades » (type « olympiade »)
 //
 // Ajouter un chapitre = créer un dossier avec ces fichiers. Rien d'autre à modifier.
 import { defineCollection, z } from 'astro:content';
@@ -90,9 +91,32 @@ const exerciceLlg = exerciceControle.extend({
   }),
 });
 
+// Exo « olympiade » : rubrique « Road to Olympiades » (voir src/lib/olympiades.ts), rangé par étape et
+// non par chapitre. Le thème est affiché sur la carte ; « ordre » donne la place dans l'étape.
+export const THEMES_OLYMPIADES = [
+  'Algèbre',
+  'Algorithmes',
+  'Arithmétique',
+  'Dénombrement',
+  'Géométrie',
+  'Jeux et stratégies',
+  'Logique',
+  'Probabilités',
+  'Suites',
+] as const;
+const exerciceOlympiade = z.object({
+  ...champsCommuns,
+  type: z.literal('olympiade'),
+  ordre: z.number().int().positive(),
+  theme: z.enum(THEMES_OLYMPIADES),
+  difficulte: z.enum(['Facile', 'Moyen', 'Difficile', 'Très difficile']),
+  duree_estimee: z.number().int().positive(),
+  chapitres_mobilises: z.array(z.string()).optional(),
+});
+
 const exercices = defineCollection({
   loader: glob({ pattern: '*/*/*/exercices/*.{md,mdx}', base: BASE, generateId: idDepuisChemin }),
-  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceMasochiste, exerciceLlg]),
+  schema: z.discriminatedUnion('type', [exerciceApplication, exerciceControle, exerciceMasochiste, exerciceLlg, exerciceOlympiade]),
 });
 
 export const collections = { cours, fiches, exercices };

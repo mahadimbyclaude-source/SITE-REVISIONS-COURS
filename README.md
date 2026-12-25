@@ -2,7 +2,7 @@
 
 Site statique de révisions de spécialité (lycée général) : cours, fiche de révision, exercices d’application, exos type contrôle et exercices « Masochiste », avec indices progressifs et corrections. Construit avec [Astro](https://astro.build), formules rendues par [KaTeX](https://katex.org), recherche par [Pagefind](https://pagefind.app), hébergé gratuitement sur Cloudflare Pages.
 
-Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul et de raisonnement utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations, les quantificateurs ∀ et ∃, l’implication et l’équivalence), avec les mêmes onglets que les chapitres. La rubrique « LLG » (`/llg/`) propose des exercices du niveau des grands lycées (Louis-le-Grand, Henri-IV…), regroupés par niveau : Première, Terminale et Maths expertes. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
+Matières : Mathématiques (Première et Terminale), Maths expertes (Terminale), Physique-chimie et Sciences de l’ingénieur. À côté des classes, la rubrique « Notions » (`/notions/maths/`) rassemble des outils de calcul et de raisonnement utiles en Première comme en Terminale (les sommes et le symbole Σ, les systèmes d’équations, les quantificateurs ∀ et ∃, l’implication et l’équivalence), avec les mêmes onglets que les chapitres. La rubrique « LLG » (`/llg/`) propose des exercices du niveau des grands lycées (Louis-le-Grand, Henri-IV…), regroupés par niveau : Première, Terminale et Maths expertes. La rubrique « Road to Olympiades » (`/olympiades/`) prépare aux Olympiades de mathématiques de Première, en six étapes de difficulté croissante, de l’échauffement à deux olympiades blanches. Une classe ou une matière sans chapitre s’affiche « Bientôt disponible » ; elle s’active automatiquement dès qu’on ajoute du contenu.
 
 Sans compte, le navigateur retient (localStorage) les exercices cochés « Fait », la dernière page de chapitre vue (bouton « Reprendre là où tu en étais » sur l’accueil) et les préférences d’affichage (tri, « Masquer les exercices faits », mode sombre). La page d’une matière affiche la progression de chaque chapitre dès qu’un exercice est coché. Avec un compte (pseudo et mot de passe, sans email, page `/compte/`), les exercices faits et la dernière page vue suivent l’élève sur tous ses appareils : voir *Comptes élèves*.
 
@@ -37,6 +37,8 @@ src/content/chapitres/premiere/maths/second-degre/
 
 Un exercice `llg` est rangé dans le dossier de son chapitre, mais il s’affiche seulement dans la rubrique « LLG », sous le titre de ce chapitre, et ne compte pas dans la progression du chapitre. Les niveaux sont décrits dans `src/lib/llg.ts` et dans `scripts/pdf-liste.mjs` (un PDF par niveau). Ces exercices sont écrits pour le site : ne pas recopier de vrais sujets de ces lycées.
 
+Les exercices de la rubrique « Road to Olympiades » sont rangés à part, dans `src/content/chapitres/olympiades/maths/etape-N/exercices/` (`type: olympiade`, avec un `theme` et un `ordre` obligatoires). Il n’y a pas de `cours.mdx` dans ces dossiers : ils ne forment donc pas de chapitres. Les étapes (nom, objectif, boîte à outils), la date de l’épreuve et celle des inscriptions sont dans `src/lib/olympiades.ts` : **à mettre à jour chaque année**. Il y a un PDF par étape. Ces exercices sont écrits pour le site : ne pas recopier de vrais sujets.
+
 Les animations pas à pas (`/animations/<slug>/`, le cercle trigonométrique, le produit scalaire, les droites et plans de l’espace) se lisent comme une vidéo : lecture, pause, étapes, voix enregistrée, puis manipulation libre. Elles sont dessinées en direct en SVG, sans fichier vidéo ; leurs mouvements sont calés sur les phrases de la voix. Après un changement du texte parlé, `npm run voix -- <slug>` refait l'enregistrement (outil à installer une fois, voir `scripts/voix/enregistrer.mjs`). La liste et la marche à suivre pour en ajouter une sont dans `src/lib/animations/catalogue.ts` ; un lien apparaît tout seul en haut du cours des chapitres indiqués (le cours et son PDF ne changent pas).
 
 Pour mettre un chapitre en avant sur la page de sa matière (comme les Automatismes sur `/premiere/maths/`, pour l’épreuve anticipée), ajoute-le à `CHAPITRES_EN_AVANT` dans `src/lib/catalogue.ts`.
@@ -70,17 +72,19 @@ Un fichier par exercice ; tout est dans le frontmatter. `enonce`, chaque indice 
 ```yaml
 ---
 titre: Calculer le discriminant et résoudre
-type: application            # application | controle | masochiste | llg
+type: application            # application | controle | masochiste | llg | olympiade
 notion: Discriminant et racines   # application : regroupe les exercices par notion
 difficulte: Facile           # application : Facile | Moyen
                              # controle    : Moyen | Difficile | Très difficile
                              # masochiste  : Très difficile
                              # llg         : Difficile | Très difficile
-duree_estimee: 40            # minutes — obligatoire pour un exo type contrôle, masochiste ou llg
+                             # olympiade   : Facile | Moyen | Difficile | Très difficile
+duree_estimee: 40            # minutes — obligatoire pour un exo type contrôle, masochiste, llg ou olympiade
 chapitres_mobilises:         # obligatoire pour un exo type contrôle, masochiste ou llg
   - derivation               # slug d’un chapitre → lien vers ce chapitre
   - Fonctions (Seconde)      # ou texte libre
-ordre: 3                     # facultatif : ordre d’affichage
+theme: Arithmétique          # olympiade seulement, à la place des chapitres : liste dans src/content.config.ts
+ordre: 3                     # ordre d’affichage : facultatif, sauf pour un exo olympiade
 enonce: |
   Résoudre $3x^2 - 5x - 2 = 0$.
 indices:                     # au moins deux, du plus général au plus précis

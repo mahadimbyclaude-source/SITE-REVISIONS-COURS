@@ -24,6 +24,7 @@ import {
 } from '../../../lib/catalogue';
 import { ancreExercice, chapitresDe } from '../../../lib/contenu';
 import { LLG, niveauLlg, urlLlg } from '../../../lib/llg';
+import { OLYMPIADES, etapesOlympiades, urlOlympiades } from '../../../lib/olympiades';
 
 export const getStaticPaths = (() =>
   CLASSES.flatMap((classe) =>
@@ -43,6 +44,11 @@ const nbPerso = chapitres.reduce((n, c) => n + c.perso.length, 0);
 // Exercices de la matière rangés dans la rubrique LLG (/llg/terminale/…), s'il y en a.
 const llg = niveauLlg(classe.slug, matiere.slug);
 const nbLlg = chapitres.reduce((n, c) => n + c.llg.length, 0);
+// Les Olympiades se passent en Première : la rubrique est aussi annoncée sur /premiere/maths/.
+const nbOlympiades =
+  classe.slug === 'premiere' && matiere.slug === 'maths'
+    ? (await etapesOlympiades()).reduce((n, e) => n + e.exos.length, 0)
+    : 0;
 ---
 
 <Base titre={titre}>
@@ -104,6 +110,19 @@ const nbLlg = chapitres.reduce((n, c) => n + c.llg.length, 0);
                 <span class="chapitre-compact-titre">
                   {LLG.nom}
                   <span class="chapitre-compact-note">{nbLlg} exercices du niveau des grands lycées</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {nbOlympiades > 0 && (
+            <li>
+              <a class="chapitre-compact chapitre-compact--olympiades" href={urlOlympiades()}>
+                <span class="chapitre-numero" aria-hidden="true">
+                  <Icone nom="medaille" />
+                </span>
+                <span class="chapitre-compact-titre">
+                  {OLYMPIADES.nom}
+                  <span class="chapitre-compact-note">{nbOlympiades} exercices pour préparer les Olympiades, du plus facile au plus dur</span>
                 </span>
               </a>
             </li>

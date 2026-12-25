@@ -1,0 +1,157 @@
+---
+// Une étape de la rubrique « Road to Olympiades » (ex. /olympiades/etape-1/) : boîte à outils, puis
+// exercices dans l'ordre de difficulté, numérotés d'une étape à l'autre.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Exercice from '../../components/Exercice.astro';
+import Fil from '../../components/Fil.astro';
+import Icone from '../../components/Icone.astro';
+import ProgressionExercices from '../../components/ProgressionExercices.astro';
+import { rendreMarkdownEnLigne } from '../../lib/markdown';
+import {
+  OLYMPIADES,
+  etapesOlympiades,
+  groupesEtape,
+  numeroEtape,
+  pdfEtape,
+  urlOlympiades,
+} from '../../lib/olympiades';
+
+export const getStaticPaths = (async () =>
+  (await etapesOlympiades()).map(({ etape }) => ({ params: { etape: etape.slug } }))) satisfies GetStaticPaths;
+
+const etapes = await etapesOlympiades();
+const rang = etapes.findIndex(({ etape }) => etape.slug === Astro.params.etape);
+const { etape, exos, premier } = etapes[rang];
+const numeros = new Map(exos.map((e, i) => [e.id, premier + i]));
+const groupes = groupesEtape(etape, exos);
+const outils = await Promise.all(etape.outils.map(async (o) => ({ nom: o.nom, html: await rendreMarkdownEnLigne(o.texte) })));
+const pdf = pdfEtape(etape);
+const n = numeroEtape(etape);
+const titre = `Étape ${n} : ${etape.nom}`;
+const precedente = etapes[rang - 1]?.etape;
+const suivante = etapes[rang + 1]?.etape;
+---
+
+<Base
+  titre={`${titre} · ${OLYMPIADES.nom}`}
+  description={`Préparation aux Olympiades de mathématiques de Première. ${etape.accroche}. ${exos.length} exercices avec indices et corrections détaillées.`}
+>
+  <Fil elements={[{ nom: OLYMPIADES.nom, url: urlOlympiades() }, { nom: `Étape ${n}` }]} />
+
+  <header class="chapitre-entete">
+    <p class="surtitre">{OLYMPIADES.nom} · étape {n} sur {etapes.length}</p>
+    <h1>{titre}</h1>
+    <p>{etape.accroche}.</p>
+  </header>
+
+  <section data-pagefind-body aria-label={titre}>
+    <div hidden data-pagefind-ignore>
+      <span data-pagefind-meta="title">{titre}</span>
+      <span data-pagefind-meta="chapitre">{titre}</span>
+      <span data-pagefind-meta="onglet">{OLYMPIADES.nom}</span>
+      <span data-pagefind-meta="classe" data-pagefind-filter="classe">Première</span>
+      <span data-pagefind-meta="matiere" data-pagefind-filter="matiere">Maths</span>
+      <span data-pagefind-filter="onglet">{OLYMPIADES.nom}</span>
+    </div>
+
+    <div class="onglet-intro" data-pagefind-ignore>
+      <p><strong>Objectif.</strong> {etape.objectif}</p>
+      <p>Cherche d’abord avec un brouillon, puis prends les indices un par un. Fais les dessins toi-même : cela fait partie de l’exercice.</p>
+      {
+        pdf && (
+          <p class="onglet-pdf">
+            <a class="bouton bouton--contour bouton--petit" href={pdf.url} download={pdf.nomFichier} data-pdf>
+              <Icone nom="telecharger" />
+              Télécharger en PDF
+            </a>
+            <span>{pdf.pages} pages à imprimer : les énoncés, puis les corrigés.</span>
+          </p>
+        )
+      }
+    </div>
+
+    <h2 class="section-titre">Ta boîte à outils</h2>
+    <ul class="outils">
+      {
+        outils.map((o) => (
+          <li>
+            <strong>{o.nom}</strong>
+            <span set:html={o.html} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div data-tri-racine>
+      {!etape.groupes && <h2 class="section-titre">Les exercices</h2>}
+      <ProgressionExercices />
+      {
+        groupes.map((g, i) => (
+          <section aria-labelledby={g.titre ? `groupe-${i + 1}` : undefined}>
+            {g.titre && (
+              <h2 class="titre-notion" id={`groupe-${i + 1}`}>
+                <span>{g.titre}</span>
+              </h2>
+            )}
+            <div class="exercices">
+              {g.exos.map((exo) => (
+                <Exercice exo={exo} numero={numeros.get(exo.id)!} chapitres={[]} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <nav class="chapitres-voisins" aria-label="Autres étapes">
+    {
+      precedente && (
+        <a class="precedent" href={urlOlympiades(precedente)}>
+          <span>Étape {numeroEtape(precedente)}</span>
+          {precedente.nom}
+        </a>
+      )
+    }
+    {
+      suivante && (
+        <a class="suivant" href={urlOlympiades(suivante)}>
+          <span>Étape {numeroEtape(suivante)}</span>
+          {suivante.nom}
+        </a>
+      )
+    }
+  </nav>
+
+  <span hidden data-visite data-titre={titre} data-onglet="Exercices" data-lieu={OLYMPIADES.nom}></span>
+</Base>
+
+<style>
+  .outils {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .outils li {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--bord);
+    border-left: 4px solid var(--jaune-500);
+    border-radius: var(--rayon-petit);
+    background: var(--fond-doux);
+    font-size: 0.95rem;
+  }
+  .outils strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--bleu-900);
+  }
+</style>
+
+<script>
+  import { enregistrerVisite } from '../../lib/progression';
+  enregistrerVisite();
+</script>

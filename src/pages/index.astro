@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { CLASSES, SITE, compterChapitres, urlClasse } from '../lib/catalogue';
 import { tousLesChapitres } from '../lib/contenu';
 import { LLG, NIVEAUX_LLG, exercicesLlg, urlLlg } from '../lib/llg';
+import { OLYMPIADES, etapesOlympiades, urlOlympiades } from '../lib/olympiades';
 
 const chapitres = await tousLesChapitres();
 const classes = CLASSES.map((c) => {
@@ -10,6 +11,7 @@ const classes = CLASSES.map((c) => {
   return { ...c, nbChapitres: liste.length, disponible: liste.length > 0 };
 });
 const nbLlg = (await Promise.all(NIVEAUX_LLG.map(exercicesLlg))).reduce((n, l) => n + l.exos.length, 0);
+const nbOlympiades = (await etapesOlympiades()).reduce((n, e) => n + e.exos.length, 0);
 ---
 
 <Base titre={SITE.nom}>
@@ -60,6 +62,16 @@ const nbLlg = (await Promise.all(NIVEAUX_LLG.map(exercicesLlg))).reduce((n, l) =
         <span class="carte-texte">{LLG.accroche}</span>
         <span class="carte-pied">
           <span class="etiquette etiquette--dispo">{nbLlg} exercices en ligne</span>
+        </span>
+      </a>
+    </li>
+    {/* Préparation aux Olympiades de Première, par étapes : voir src/lib/olympiades.ts. */}
+    <li>
+      <a class="carte" href={urlOlympiades()}>
+        <span class="carte-titre">{OLYMPIADES.nom}</span>
+        <span class="carte-texte">{OLYMPIADES.accroche}</span>
+        <span class="carte-pied">
+          <span class="etiquette etiquette--dispo">{nbOlympiades} exercices en ligne</span>
         </span>
       </a>
     </li>

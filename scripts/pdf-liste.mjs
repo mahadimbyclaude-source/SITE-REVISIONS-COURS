@@ -30,6 +30,9 @@ const NIVEAUX_LLG = [
   { slug: 'maths-expertes', classe: 'terminale', matiere: 'maths-expertes' },
 ];
 
+/** Rubrique « Road to Olympiades » : un PDF par dossier olympiades/maths/etape-N (voir src/lib/olympiades.ts). */
+const DOSSIER_OLYMPIADES = join(CHAPITRES, 'olympiades', 'maths');
+
 // Mise en page : modifier un de ces fichiers régénère les PDF concernés.
 const MISE_EN_PAGE_COMMUNE = [
   'src/layouts/Pdf.astro',
@@ -43,6 +46,11 @@ const MISE_EN_PAGE_LLG = [
   'src/components/FeuilleLlgPdf.astro',
   'src/pages/impression/llg/[niveau].astro',
   'src/lib/llg.ts',
+];
+const MISE_EN_PAGE_OLYMPIADES = [
+  'src/components/FeuilleOlympiadesPdf.astro',
+  'src/pages/impression/olympiades/[etape].astro',
+  'src/lib/olympiades.ts',
 ];
 // Le cours et la fiche utilisent aussi les encadrés, les mots du glossaire et les schémas
 // (dessins importés par le .mdx, ajoutés à l'empreinte de chaque cours et de chaque fiche).
@@ -85,7 +93,7 @@ function frontmatter(texte) {
   return m ? (yaml.load(m[1]) ?? {}) : {};
 }
 
-/** [{ cle, fichier, url, empreinte }] : cle = « classe/matiere/chapitre/slug-de-categorie », ou « llg/niveau ». */
+/** [{ cle, fichier, url, empreinte }] : cle = « classe/matiere/chapitre/slug-de-categorie », « llg/niveau » ou « olympiades/etape ». */
 export async function pdfAttendus() {
   const empreinteFichiers = async (fichiers) => {
     const h = createHash('sha256');
@@ -97,6 +105,7 @@ export async function pdfAttendus() {
     cours: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_COURS)}`,
     exercices: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_EXERCICES)}`,
     llg: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_LLG)}`,
+    olympiades: `${commune}\n${await empreinteFichiers(MISE_EN_PAGE_OLYMPIADES)}`,
   };
 
   const attendus = [];
@@ -175,6 +184,23 @@ export async function pdfAttendus() {
         });
       }
     }
+  }
+
+  // Les exercices sont numérotés d'une étape à l'autre : le numéro du premier entre dans l'empreinte.
+  let premier = 1;
+  for (const etape of await dossiers(DOSSIER_OLYMPIADES)) {
+    const dossier = join(DOSSIER_OLYMPIADES, etape, 'exercices');
+    const noms = existsSync(dossier) ? (await readdir(dossier)).filter((n) => /\.mdx?$/.test(n)).sort() : [];
+    if (noms.length === 0) continue;
+    const empreinte = createHash('sha256').update(`${miseEnPage.olympiades}\n${premier}\n`);
+    for (const nom of noms) empreinte.update(`${nom}\n${await lire(join(dossier, nom))}\n`);
+    attendus.push({
+      cle: `olympiades/${etape}`,
+      fichier: join(DOSSIER_PDF, 'olympiades', `${etape}.pdf`),
+      url: `/impression/olympiades/${etape}/`,
+      empreinte: empreinte.digest('hex').slice(0, 16),
+    });
+    premier += noms.length;
   }
   return attendus;
 }

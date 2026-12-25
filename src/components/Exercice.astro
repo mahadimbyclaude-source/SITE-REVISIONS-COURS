@@ -52,10 +52,13 @@ const slugsMobilises = perso
   : d.type === 'controle' || d.type === 'masochiste' || d.type === 'llg'
     ? d.chapitres_mobilises
     : [];
-const mobilises = nommerChapitresMobilises(slugsMobilises, chapitres).map((m) => ({
-  titre: m.titre,
-  url: m.chapitre ? urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug) : undefined,
-}));
+const mobilises =
+  d.type === 'olympiade'
+    ? [{ titre: d.theme }]
+    : nommerChapitresMobilises(slugsMobilises, chapitres).map((m) => ({
+        titre: m.titre,
+        url: m.chapitre ? urlChapitre(m.chapitre.classe, m.chapitre.matiere, m.chapitre.slug) : undefined,
+      }));
 
 const html = htmlExercice({
   ancre,
@@ -64,7 +67,7 @@ const html = htmlExercice({
   difficulte: d.difficulte,
   dureeEstimee: d.duree_estimee,
   mobilises,
-  libelleChapitres: perso ? 'Chapitres utilisés' : undefined,
+  libelleChapitres: perso ? 'Chapitres utilisés' : d.type === 'olympiade' ? 'Thème' : undefined,
   enonceHtml: enonce,
   indices: indices.map((h, i) => ({ html: h, etiquette: indicesPrepares[i].etiquette })),
   correctionHtml: correction,

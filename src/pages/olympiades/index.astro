@@ -1,0 +1,167 @@
+---
+// Rubrique « Road to Olympiades » (/olympiades/) : les étapes, le compte à rebours et le mode d'emploi.
+// Contenu et fonctionnement : src/lib/olympiades.ts.
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import { ancreExercice } from '../../lib/contenu';
+import { OLYMPIADES, cheminEtape, etapesOlympiades, numeroEtape, urlOlympiades } from '../../lib/olympiades';
+
+const etapes = await etapesOlympiades();
+const total = etapes.reduce((n, e) => n + e.exos.length, 0);
+---
+
+<Base
+  titre={OLYMPIADES.nom}
+  description={`${OLYMPIADES.accroche} : ${total} exercices avec indices progressifs et corrections détaillées.`}
+>
+  <Fil elements={[{ nom: OLYMPIADES.nom }]} />
+  <section class="intro">
+    <p class="surtitre">Olympiades nationales de mathématiques · Première</p>
+    <h1>{OLYMPIADES.nom}</h1>
+    <p class="chapeau">
+      {total} exercices en {etapes.length} étapes, du tout premier échauffement jusqu’à deux sujets complets. Tu peux
+      commencer avec un petit niveau : on part de zéro, et la difficulté monte pas à pas.
+    </p>
+  </section>
+
+  <section class="olympiades-epreuve" aria-labelledby="epreuve" data-pagefind-ignore>
+    <p class="olympiades-jours" data-jours data-date={OLYMPIADES.epreuve.date} hidden></p>
+    <div>
+      <h2 id="epreuve">L’épreuve {OLYMPIADES.session}</h2>
+      <ul>
+        <li><strong>Date :</strong> {OLYMPIADES.epreuve.texte} (la veille en Polynésie française).</li>
+        <li><strong>Format :</strong> 4 exercices en 4 heures, avec une partie individuelle et une partie en équipe.</li>
+        <li>
+          <strong>Inscription :</strong> elle est faite par ton lycée, jusqu’au {OLYMPIADES.inscriptions}. Parles-en à ton
+          prof de maths dès maintenant.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 class="section-titre">Les étapes</h2>
+  <p class="progression-exos progression-matiere" data-progression-matiere hidden data-pagefind-ignore>
+    <span data-progression-texte></span>
+    <span class="progression-barre" aria-hidden="true"><span data-progression-jauge></span></span>
+  </p>
+  <ol class="chapitres-compacts olympiades-etapes">
+    {
+      etapes.map(({ etape, exos, premier }) => (
+        <li>
+          <a
+            class="chapitre-compact"
+            href={urlOlympiades(etape)}
+            data-chapitre={cheminEtape(etape)}
+            data-exos={exos.map(ancreExercice).join(' ')}
+          >
+            <span class="chapitre-numero" aria-hidden="true">
+              {numeroEtape(etape)}
+            </span>
+            <span class="chapitre-compact-titre">
+              <span class="sr-only">Étape {numeroEtape(etape)} : </span>
+              {etape.nom}
+              <span class="chapitre-compact-note">{etape.accroche}</span>
+              <span class="chapitre-compact-note">
+                Exercices {premier} à {premier + exos.length - 1} · rythme conseillé : {etape.rythme.toLowerCase()}
+              </span>
+            </span>
+            <span class="chapitre-compact-progression" data-progression-chapitre hidden data-pagefind-ignore>
+              <span class="progression-barre" aria-hidden="true">
+                <span data-progression-jauge />
+              </span>
+              <span data-progression-texte />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="section-titre">Comment t’entraîner</h2>
+  <ol class="etapes">
+    <li><strong>Un exercice par jour</strong>Régulièrement et dans l’ordre : chaque étape prépare la suivante.</li>
+    <li><strong>Cherche vraiment</strong>Quinze à trente minutes avec un brouillon, même si tu ne vois pas où aller.</li>
+    <li><strong>Un indice à la fois</strong>Bloqué ? Prends un indice, puis cherche encore dix minutes.</li>
+    <li><strong>Refais-le plus tard</strong>Un exercice raté se refait trois jours après, sans regarder la correction.</li>
+  </ol>
+
+  <p class="olympiades-note">
+    Ces exercices ont été écrits pour ce site, dans l’esprit de l’épreuve : ce ne sont pas des sujets officiels, et le
+    site n’a aucun lien avec les organisateurs. Pour finir ta préparation, travaille aussi de vrais sujets : les annales
+    sont en ligne sur <a href="https://euler.ac-versailles.fr/" target="_blank" rel="noopener">le site Euler<span
+      class="sr-only"> (nouvel onglet)</span></a> de l’académie de Versailles et sur <a href="https://www.apmep.fr/" target="_blank" rel="noopener">celui de l’APMEP<span
+      class="sr-only"> (nouvel onglet)</span></a>.
+  </p>
+</Base>
+
+<style>
+  .olympiades-epreuve {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin: 0 0 2rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--jaune-500);
+    border-radius: var(--rayon);
+    background: var(--jaune-100);
+    color: var(--texte);
+  }
+  .olympiades-epreuve > div {
+    flex: 1 1 16rem;
+  }
+  .olympiades-epreuve h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    color: var(--bleu-900);
+  }
+  .olympiades-epreuve ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .olympiades-jours {
+    flex: none;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border-radius: var(--rayon-petit);
+    background: var(--jaune-400);
+    color: var(--sur-clair);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .olympiades-note {
+    margin-top: 1.5rem;
+  }
+  .olympiades-jours[hidden] {
+    display: none;
+  }
+  .olympiades-etapes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+</style>
+
+<script>
+  import { afficherProgressionMatiere } from '../../lib/progression';
+  afficherProgressionMatiere();
+
+  // Compte à rebours : jours entiers entre aujourd'hui et l'épreuve ; rien une fois la date passée.
+  const jours = document.querySelector<HTMLElement>('[data-jours]');
+  if (jours?.dataset.date) {
+    const [annee, mois, jour] = jours.dataset.date.split('-').map(Number);
+    const maintenant = new Date();
+    const reste = Math.round(
+      (Date.UTC(annee, mois - 1, jour) -
+        Date.UTC(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate())) /
+        86_400_000,
+    );
+    if (reste >= 0) {
+      jours.textContent = reste === 0 ? 'C’est aujourd’hui !' : `J − ${reste}`;
+      jours.setAttribute('aria-label', reste === 0 ? 'L’épreuve est aujourd’hui' : `${reste} jours avant l’épreuve`);
+      jours.hidden = false;
+    }
+  }
+</script>

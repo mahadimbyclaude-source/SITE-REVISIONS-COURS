@@ -1,0 +1,18 @@
+---
+// Page à imprimer en PDF : une étape de « Road to Olympiades » (/impression/olympiades/etape-1/ →
+// /pdf/olympiades/etape-1.pdf). Elle n'existe que pendant « npm run pdf » (PDF_IMPRESSION=1).
+import type { GetStaticPaths } from 'astro';
+import FeuilleOlympiadesPdf from '../../../components/FeuilleOlympiadesPdf.astro';
+import Pdf from '../../../layouts/Pdf.astro';
+import { ETAPES, OLYMPIADES, numeroEtape } from '../../../lib/olympiades';
+
+export const getStaticPaths = (() =>
+  process.env.PDF_IMPRESSION !== '1' ? [] : ETAPES.map((e) => ({ params: { etape: e.slug } }))) satisfies GetStaticPaths;
+
+const etape = ETAPES.find((e) => e.slug === Astro.params.etape)!;
+const nom = `Étape ${numeroEtape(etape)} : ${etape.nom}`;
+---
+
+<Pdf titre={`${OLYMPIADES.nom} — ${nom}`} pied={`${OLYMPIADES.nom} · ${nom}`}>
+  <FeuilleOlympiadesPdf etape={etape} />
+</Pdf>
